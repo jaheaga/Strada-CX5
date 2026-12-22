@@ -303,6 +303,7 @@ public class Main extends Activity {
                 mediaWatcher.start();
             } catch (Throwable e) { mediaWatcher = null; }
         }
+        Cx5Car.start(this);   // fork: datos del carro por la caja CAN (solo lectura)
         bt = new BtBridge(this, new BtBridge.Listener() {
             public void onBtState(NowPlaying.Track t) { showTrack(t); }
         });
@@ -17183,6 +17184,13 @@ public class Main extends Activity {
                 l < 0 ? I18n.t("Sin datos") : I18n.t(l == 1 ? "Encendidas" : "Apagadas"), new Runnable() { public void run() { showSettings(C_LOOK); } });
         }
         // 2.26: escáner OBD-II (motor del PR #42 de Jaacern). Apagado por defecto: sin él, nada cambia en el inicio
+        if (Cx5Car.present(this)) {
+            LinearLayout cx = section(body, "Mi CX-5 (solo lectura)");
+            row(cx, "Consumo promedio", "Lo informa el carro", Cx5Car.fuelText(), null);
+            row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
+            row(cx, "Bose CenterPoint", "El carro solo lo informa cuando cambia", Cx5Car.centerPointText(), null);
+            row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { showSettings(settingsCat); } });
+        }
         LinearLayout ob = section(body, "Escáner OBD-II");
         row(ob, "Guía del escáner", "Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet", null, obdGo("obd_guide"));
         toggle(ob, "Monitor del motor", "Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla",
