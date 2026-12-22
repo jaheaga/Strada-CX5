@@ -99,7 +99,15 @@ final class Cx5Car {
         Log.i(TAG, String.format(Locale.US, "0x%02X consumo=%.1f temp=%.0f km=%d bose=%d", code, avgFuel, coolant, distanceKm, bose));
     }
 
-    static String fuelText() { return Float.isNaN(avgFuel) ? "Sin dato" : String.format(Locale.getDefault(), "%.1f km/L · %.1f L/100 km", 100 / avgFuel, avgFuel); }
+    /** Unidades del consumo (preferencia «cx5_fuel»). El galón es el de Estados Unidos, que es el que se usa en Colombia. */
+    static final String[] FUEL_UNITS = {"km/L", "km/gal", "L/100 km"};
+    private static final float GALLON = 3.785412f;
+
+    static String fuelText(int unit) {
+        if (Float.isNaN(avgFuel)) return "Sin dato";
+        float kml = 100 / avgFuel, v = unit == 1 ? kml * GALLON : unit == 2 ? avgFuel : kml;
+        return String.format(Locale.getDefault(), "%.1f %s", v, FUEL_UNITS[unit < 0 || unit > 2 ? 0 : unit]);
+    }
     static String coolantText() { return Float.isNaN(coolant) ? "Sin dato" : Math.round(coolant) + " °C"; }
 
     /** Medido en el carro: CenterPoint cambia el bit 1 (la app de fábrica lo muestra, por error, como AudioPilot). */

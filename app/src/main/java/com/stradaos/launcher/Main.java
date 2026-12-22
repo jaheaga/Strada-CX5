@@ -17205,7 +17205,10 @@ public class Main extends Activity {
         // 2.26: escáner OBD-II (motor del PR #42 de Jaacern). Apagado por defecto: sin él, nada cambia en el inicio
         if (Cx5Car.present(this)) {
             LinearLayout cx = section(body, "Mi CX-5");
-            row(cx, "Consumo promedio", "Lo informa el carro", Cx5Car.fuelText(), null);
+            row(cx, "Consumo promedio", "Lo informa el carro", Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), null);
+            segmented(cx, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
+                prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
+            }});
             row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
             row(cx, "Bose CenterPoint", "Sonido envolvente · el carro solo avisa cuando cambia", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
             row(cx, "Bose AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
