@@ -595,8 +595,26 @@ public class Main extends Activity {
             h.postDelayed(idleRun, prefs.getInt("idle_min", 2) * 60000L);
     }
 
+    /** Fork: perilla central del carro (ver Perilla). */
+    private Perilla perilla;
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        int c = e.getKeyCode();
+        if (idleView != null && (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER)) {
+            if (e.getAction() == KeyEvent.ACTION_UP) { hideIdle(); idleReset(); }   // el giro que despierta la pantalla no hace nada más
+            return true;
+        }
+        if (root != null) {
+            if (perilla == null) perilla = new Perilla(getWindow().getDecorView());
+            if (perilla.key(e)) { idleReset(); return true; }
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
     @Override
     public boolean dispatchTouchEvent(MotionEvent e) {
+        if (perilla != null && e.getAction() == MotionEvent.ACTION_DOWN) perilla.hide();
         if (idleView != null || idleSwallow) {
             // el toque que despierta la pantalla no hace nada más
             if (e.getAction() == MotionEvent.ACTION_DOWN) { hideIdle(); idleSwallow = true; }

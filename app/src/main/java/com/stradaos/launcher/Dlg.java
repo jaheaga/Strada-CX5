@@ -104,6 +104,19 @@ class Dlg extends AlertDialog {
         if (counted) { counted = false; open = Math.max(0, open - 1); changed(); }
     }
 
+    /** Fork: la perilla central también recorre las ventanas. */
+    private Perilla perilla;
+
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (perilla == null && getWindow() != null) perilla = new Perilla(getWindow().getDecorView());
+        return perilla != null && perilla.key(e) || super.dispatchKeyEvent(e);
+    }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if (perilla != null && e.getAction() == android.view.MotionEvent.ACTION_DOWN) perilla.hide();
+        return super.dispatchTouchEvent(e);
+    }
+
     private static void changed() { Runnable r = onChange; if (r != null) r.run(); }
 
     private int px(float v) { return (int) (v * S); }
