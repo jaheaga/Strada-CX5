@@ -12,7 +12,7 @@ import java.util.List;
 final class Cx5Options {
     private Cx5Options() { }
 
-    static final String[] GROUPS = {"Seguros y puertas", "Luces", "Tablero proyectado", "Frenado y punto ciego (sin comprobar)", "Carril (sin comprobar)", "Límite de velocidad (sin comprobar)"};
+    static final String[] GROUPS = {"Seguros y puertas", "Luces", "Tablero proyectado", "Frenado y punto ciego", "Carril", "Límite de velocidad"};
 
     private static final String[][] T = {
         {
@@ -63,12 +63,17 @@ final class Cx5Options {
         },
     };
 
+    /** Lo que se comparó con la app de fábrica; el resto lleva «sin comprobar». */
+    private static final List<String> CHECKED = java.util.Arrays.asList("Bloqueo automático", "Volver a bloquear después de", "Al desbloquear se abren",
+        "Volumen al cerrar sin llave", "Limpiaparabrisas automático", "Altura", "Brillo", "Ajuste de brillo", "Calibración",
+        "Navegación en el tablero", "Volumen de punto ciego");
+
     /** «Título: valor» de cada opción del grupo, según lo último que informó el carro. */
     static String[] list(int group) {
         List<String> out = new ArrayList<String>();
         for (String l : T[group]) {
             String[] p = l.split("\\|");
-            out.add(I18n.t(p[0]) + "\n" + value(p));
+            out.add(I18n.t(p[0]) + "\n" + value(p) + (CHECKED.contains(p[0]) ? "" : " · sin comprobar"));
         }
         return out.toArray(new String[0]);
     }

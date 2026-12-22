@@ -44,13 +44,21 @@ final class Cx5Car {
 
     private Cx5Car() { }
 
+    private static boolean told;
+
     /** Solo en Topway y con el perfil CAN 558: en otro carro los mismos códigos pueden significar otra cosa. */
     static boolean present(Context c) {
         if (Build.VERSION.SDK_INT < 21) return false;
         try {
             c.getPackageManager().getPackageInfo("com.tw.service", 0);
-            return "558".equals(android.provider.Settings.System.getString(c.getContentResolver(), "MCUID"));
-        } catch (Throwable e) { return false; }
+            String id = android.provider.Settings.System.getString(c.getContentResolver(), "MCUID");
+            boolean ok = "558".equals(id);
+            if (!ok && !told) { told = true; state = "perfil CAN no reconocido: " + id; Log.w(TAG, state); }
+            return ok;
+        } catch (Throwable e) {
+            if (!told) { told = true; Log.w(TAG, "sin Topway o sin perfil CAN: " + e); }
+            return false;
+        }
     }
 
     /** Se suscribe a los mensajes del carro. Si Android no lo permite, queda anotado en {@link #state}. */
@@ -146,7 +154,7 @@ final class Cx5Car {
     static void askLater() { handler.postDelayed(new Runnable() { public void run() { ask(); } }, 400); }
 
     /** Se preguntó y el carro no contestó: lo que se sabía ya no vale. */
-    private static boolean stale() { return askAt > boseAt && SystemClock.elapsedRealtime() - askAt > 2000; }
+    private static boolean stale() { return askAt - boseAt > 1000 && SystemClock.elapsedRealtime() - askAt > 2000; }
 
     static final int CENTERPOINT = 0x50, AUDIOPILOT = 0x51;
 

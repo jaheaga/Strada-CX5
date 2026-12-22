@@ -17224,10 +17224,10 @@ public class Main extends Activity {
             row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
             row(cx, "Bose CenterPoint", "Sonido envolvente", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
             row(cx, "Bose AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
-            row(cx, "Opciones del carro", "Solo para ver · no todas están comprobadas", null, new Runnable() { public void run() { Cx5Car.ask(); carGroups(); } });
+            row(cx, "Opciones del carro", "Solo para ver · no todas están comprobadas", null, new Runnable() { public void run() { Cx5Car.ask(); h.postDelayed(new Runnable() { public void run() { if (settingsView != null) carGroups(); } }, 300); } });
             row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() {
                 Cx5Car.ask();
-                h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(settingsCat); } }, 700);
+                h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(settingsCat); } }, 2200);   // ya se sabe si contestó
             } });
         }
         LinearLayout ob = section(body, "Escáner OBD-II");
@@ -19173,6 +19173,8 @@ public class Main extends Activity {
         if (Canal.PLAY) {   // las actualizaciones las entrega Google Play
             row(u, "Instalado desde Google Play", "Las actualizaciones llegan por esa app", null, null);
             row(u, "Canal de actualizaciones", null, "Google Play", null);
+        } else if (getPackageName().startsWith("com.stradacx5.")) {   // fork: la versión oficial es otra app
+            row(u, "Strada CX-5 " + Updates.currentVersion(this), "Fork no oficial: las versiones oficiales de StradaOS son otra app", null, null);
         } else {
         final boolean fd = Updates.fromFdroid(this);
         if (fd) row(u, "Instalado desde " + Updates.storeName(this), "Las actualizaciones llegan por esa app", null, null);
@@ -19192,8 +19194,7 @@ public class Main extends Activity {
             }});
         row(u, "Canal de actualizaciones", null, fd ? Updates.storeName(this) : "GitHub Releases", null);
         long last = prefs.getLong("upd_last", 0);
-        if (getPackageName().startsWith("com.stradacx5.")) row(u, "Strada CX-5 " + Updates.currentVersion(this), "Fork no oficial: las versiones oficiales de StradaOS son otra app", null, null);
-        else row(u, "Buscar actualizaciones", last == 0 ? "Aún no se ha comprobado"
+        row(u, "Buscar actualizaciones", last == 0 ? "Aún no se ha comprobado"
                 : "Última comprobación: " + new SimpleDateFormat("yyyy-MM-dd HH:mm", ES).format(new Date(last)), null,
             new Runnable() { public void run() { checkUpdates(true); } });
         }
