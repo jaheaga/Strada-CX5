@@ -32,14 +32,14 @@ android {
     compileSdk play ? 36 : 35
 
     defaultConfig {
-        applicationId 'com.stradaos.launcher'
+        applicationId 'com.stradacx5.launcher'   // fork: se instala junto a StradaOS oficial
         // Android 4.1+: el objetivo del proyecto es revivir pantallas de carro antiguas.
         minSdk play ? 23 : 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
         targetSdk play ? 36 : 28
         versionCode 94
-        versionName '2.55.0'
-        manifestPlaceholders = [appLabel: 'StradaOS']
+        versionName '2.55.0-cx5.1'
+        manifestPlaceholders = [appLabel: 'Strada CX-5']
     }
 
     signingConfigs {

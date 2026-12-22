@@ -1,3 +1,5 @@
+> **Strada CX-5** es un fork **no oficial** de [StradaOS](https://github.com/lordnordic-debug/StradaOS) (GPL-3.0) con arreglos para pantallas Topway TS10S en un Mazda CX-5. No está afiliado a StradaOS ni a Mazda. Para la app oficial, usa el repositorio original.
+
 <div align="center">
 <img src="fastlane/metadata/android/es-ES/images/featureGraphic.png" alt="StradaOS">
 <h1>StradaOS</h1>
