@@ -16858,7 +16858,7 @@ public class Main extends Activity {
     private Runnable boseAsk(final int item, final String name) {
         return new Runnable() { public void run() {
             new TB(Main.this, dlg()).setTitle(name)
-                .setMessage("Si ya estaba así, el carro no contesta y el estado sigue «Sin confirmar».")
+                .setMessage("Estado que informa el carro: " + Cx5Car.boseText(item))
                 .setPositiveButton("Encender", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { boseSet(item, true); } })
                 .setNegativeButton("Apagar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { boseSet(item, false); } })
                 .show();
@@ -16879,6 +16879,7 @@ public class Main extends Activity {
 
     private void boseSet(int item, boolean on) {
         if (!Cx5Car.bose(item, on)) { toast("No se pudo enviar al carro"); return; }
+        Cx5Car.ask();
         final String cat = settingsSub;
         h.postDelayed(new Runnable() { public void run() {
             if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == cat) showSettings(settingsCat);
@@ -17222,7 +17223,7 @@ public class Main extends Activity {
                 prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
             }});
             row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
-            row(cx, "Bose CenterPoint", "Sonido envolvente · el carro solo avisa cuando cambia", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
+            row(cx, "Bose CenterPoint", "Sonido envolvente", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
             row(cx, "Bose AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
             row(cx, "Opciones del carro", "Seguros, luces, tablero y asistencias · solo para ver", null, new Runnable() { public void run() { Cx5Car.ask(); carGroups(); } });
             row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { showSettings(settingsCat); } });

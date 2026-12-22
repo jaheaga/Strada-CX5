@@ -63,6 +63,7 @@ final class Cx5Car {
             k.getMethod("start").invoke(t);
             tw = t;
             state = "escuchando";
+            handler.postDelayed(new Runnable() { public void run() { ask(); } }, 2000);   // estado de los ajustes al arrancar
         } catch (Throwable e) {
             Throwable z = e.getCause() != null ? e.getCause() : e;
             state = "no disponible: " + z.getClass().getSimpleName();
@@ -130,10 +131,10 @@ final class Cx5Car {
 
     static final int CENTERPOINT = 0x50, AUDIOPILOT = 0x51;
 
-    /** Bit que el carro cambia con cada orden. El de AudioPilot falta comprobarlo en el carro. */
+    /** Medido en el carro (22-dic-2026): 0x50 cambia el bit 1 y 0x51 el bit 0. El archivo de la app de fábrica dice 2 y 1. */
     static String boseText(int item) {
         if (bose < 0) return "Sin confirmar";
-        return (bose & (item == CENTERPOINT ? 2 : 4)) != 0 ? "Encendido" : "Apagado";
+        return (bose & (item == CENTERPOINT ? 2 : 1)) != 0 ? "Encendido" : "Apagado";
     }
 
     /**
