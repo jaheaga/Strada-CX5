@@ -16854,6 +16854,25 @@ public class Main extends Activity {
         v.setEllipsize(null);
     }
 
+    /** Fork: encender o apagar una función de Bose; el estado que se muestra es el que confirma el carro. */
+    private Runnable boseAsk(final int item, final String name) {
+        return new Runnable() { public void run() {
+            new TB(Main.this, dlg()).setTitle(name)
+                .setMessage("Si ya estaba así, el carro no contesta y el estado sigue «Sin confirmar».")
+                .setPositiveButton("Encender", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { boseSet(item, true); } })
+                .setNegativeButton("Apagar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { boseSet(item, false); } })
+                .show();
+        }};
+    }
+
+    private void boseSet(int item, boolean on) {
+        if (!Cx5Car.bose(item, on)) { toast("No se pudo enviar al carro"); return; }
+        final String cat = settingsSub;
+        h.postDelayed(new Runnable() { public void run() {
+            if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == cat) showSettings(settingsCat);
+        }}, 1500);
+    }
+
     private LinearLayout section(LinearLayout body, String name) {
         TextView h2 = tv(I18n.t(name).toUpperCase(I18n.loc), 11, MUTED, true);
         h2.setPadding((int) (6 * s), (int) (10 * s), 0, (int) (8 * s));
@@ -17185,10 +17204,11 @@ public class Main extends Activity {
         }
         // 2.26: escáner OBD-II (motor del PR #42 de Jaacern). Apagado por defecto: sin él, nada cambia en el inicio
         if (Cx5Car.present(this)) {
-            LinearLayout cx = section(body, "Mi CX-5 (solo lectura)");
+            LinearLayout cx = section(body, "Mi CX-5");
             row(cx, "Consumo promedio", "Lo informa el carro", Cx5Car.fuelText(), null);
             row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
-            row(cx, "Bose CenterPoint", "El carro solo lo informa cuando cambia", Cx5Car.centerPointText(), null);
+            row(cx, "Bose CenterPoint", "Sonido envolvente · el carro solo avisa cuando cambia", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
+            row(cx, "Bose AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
             row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { showSettings(settingsCat); } });
         }
         LinearLayout ob = section(body, "Escáner OBD-II");

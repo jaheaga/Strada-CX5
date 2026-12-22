@@ -12,12 +12,12 @@ import java.lang.reflect.Method;
 import java.util.Locale;
 
 /**
- * Fork Strada CX-5: datos del carro en pantallas Topway (TS10S) con el perfil CAN 558 (Mazda CX-5). SOLO LECTURA.
+ * Fork Strada CX-5: datos del carro en pantallas Topway (TS10S) con el perfil CAN 558 (Mazda CX-5).
  *
  * La caja CAN le cuenta al sistema de la pantalla lo que pasa en el carro y {@code android.tw.john.TWUtil} (parte del
  * Android de Topway) lo reparte a quien se suscriba: mensaje 0x501, arg1 = código, obj = byte[]. El significado sale de
- * los archivos CarServiceConfig.xml y CarSettingConfig.xml del perfil. Esta clase no llama nunca a write(): no manda
- * nada al carro. En cualquier otra pantalla no hace nada.
+ * los archivos CarServiceConfig.xml y CarSettingConfig.xml del perfil. Lo único que
+ * se puede enviar son las dos órdenes de sonido Bose de la app de fábrica, y solo cuando el usuario las toca (ver {@link #bose}). En cualquier otra pantalla no hace nada.
  */
 final class Cx5Car {
     private static final String TAG = "Cx5Car", NAME = "stradacx5";
@@ -99,11 +99,31 @@ final class Cx5Car {
         Log.i(TAG, String.format(Locale.US, "0x%02X consumo=%.1f temp=%.0f km=%d bose=%d", code, avgFuel, coolant, distanceKm, bose));
     }
 
-    static String fuelText() { return Float.isNaN(avgFuel) ? "Sin dato" : String.format(Locale.getDefault(), "%.1f L/100 km", avgFuel); }
+    static String fuelText() { return Float.isNaN(avgFuel) ? "Sin dato" : String.format(Locale.getDefault(), "%.1f km/L · %.1f L/100 km", 100 / avgFuel, avgFuel); }
     static String coolantText() { return Float.isNaN(coolant) ? "Sin dato" : Math.round(coolant) + " °C"; }
 
     /** Medido en el carro: CenterPoint cambia el bit 1 (la app de fábrica lo muestra, por error, como AudioPilot). */
-    static String centerPointText() { return bose < 0 ? "Sin confirmar" : (bose & 2) != 0 ? "Encendido" : "Apagado"; }
+    static final int CENTERPOINT = 0x50, AUDIOPILOT = 0x51;
+
+    /** Bit que el carro cambia con cada orden. El de AudioPilot falta comprobarlo en el carro. */
+    static String boseText(int item) {
+        if (bose < 0) return "Sin confirmar";
+        return (bose & (item == CENTERPOINT ? 2 : 4)) != 0 ? "Encendido" : "Apagado";
+    }
+
+    /**
+     * La misma orden que manda la app de fábrica: mensaje 0x501, destino 0x84, {opción, 0 o 1}. Cualquier otra opción se
+     * rechaza a propósito: asistencias de seguridad, luces y seguros no se tocan desde aquí.
+     */
+    static synchronized boolean bose(int item, boolean on) {
+        if (tw == null || (item != CENTERPOINT && item != AUDIOPILOT)) return false;
+        byte[] d = {(byte) item, (byte) (on ? 1 : 0)};
+        try {
+            Object r = tw.getClass().getMethod("write", int.class, int.class, int.class, Object.class).invoke(tw, MSG, 0x84, d.length, d);
+            Log.i(TAG, String.format(Locale.US, "bose 0x%02X %b -> %s", item, on, r));
+            return true;
+        } catch (Throwable e) { Log.w(TAG, "bose: " + e); return false; }
+    }
 
     static String report() {
         return state + (count > 0 ? " · " + count + " mensajes, el último hace " + (SystemClock.elapsedRealtime() - lastAt) / 1000 + " s" : "");
