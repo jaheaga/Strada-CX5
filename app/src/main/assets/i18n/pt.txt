@@ -2246,6 +2246,7 @@ botones por el servicio del equipo: {}	botões pelo serviço do aparelho: {}
 no disponible	não disponível
 sin permiso	sem permissão
 TW: botón {} por el servicio del equipo	TW: botão {} pelo serviço do aparelho
+NWD: botón {} por el servicio del equipo	NWD: botão {} pelo serviço do aparelho
 siguiente	próxima
 anterior	anterior
 play/pausa	play/pausa

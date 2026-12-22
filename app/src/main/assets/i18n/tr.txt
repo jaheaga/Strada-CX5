@@ -2245,6 +2245,7 @@ botones por el servicio del equipo: {}	cihaz hizmeti üzerinden düğmeler: {}
 no disponible	kullanılamıyor
 sin permiso	izin yok
 TW: botón {} por el servicio del equipo	TW: {} düğmesi cihaz hizmeti üzerinden
+NWD: botón {} por el servicio del equipo	NWD: {} düğmesi cihaz hizmeti üzerinden
 siguiente	sonraki
 anterior	önceki
 play/pausa	oynat/duraklat

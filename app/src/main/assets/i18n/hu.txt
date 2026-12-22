@@ -2228,6 +2228,7 @@ botones por el servicio del equipo: {}	gombok a készülék szolgáltatásán á
 no disponible	nem elérhető
 sin permiso	nincs engedély
 TW: botón {} por el servicio del equipo	TW: {} gomb a készülék szolgáltatásán át
+NWD: botón {} por el servicio del equipo	NWD: {} gomb a készülék szolgáltatásán át
 siguiente	következő
 anterior	előző
 play/pausa	lejátszás/szünet

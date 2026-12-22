@@ -1017,6 +1017,10 @@ public class Main extends Activity {
                     MediaWatcher.testOld254 = "1".equals(v.substring(11));
                     MediaWatcher.kick(Main.this);
                 }
+                else if (v.startsWith("nwd-botones:")) {
+                    // 2.55.1 (#157): «nwd-botones:0» = los botones como antes de la 2.55.1 (para ver el «antes»); 1 = el arreglo
+                    NwdBt.testOff = "0".equals(v.substring(12));
+                }
                 else if (v.startsWith("boton-musica:")) {
                     // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
                     int w = Integer.parseInt(v.substring(13));
@@ -1513,6 +1517,10 @@ public class Main extends Activity {
                     // 2.54.1: «musica-254:1» = elegir la sesión como la 2.54.0 (para ver el fallo de Phil); 0 = el arreglo
                     MediaWatcher.testOld254 = "1".equals(v.substring(11));
                     MediaWatcher.kick(Main.this);
+                }
+                else if (v.startsWith("nwd-botones:")) {
+                    // 2.55.1 (#157): «nwd-botones:0» = los botones como antes de la 2.55.1 (para ver el «antes»); 1 = el arreglo
+                    NwdBt.testOff = "0".equals(v.substring(12));
                 }
                 else if (v.startsWith("boton-musica:")) {
                     // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
@@ -14504,6 +14512,9 @@ public class Main extends Activity {
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         // 2.49 (#128, #127): pantallas FYT (com.syu.bt): por el módulo Bluetooth de com.syu.ms
         if (FytBt.present && FytBt.command(code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
+        // 2.55.1 (#157): pantallas con el Bluetooth NWD com.bt.bc03 + «Musica BT» com.nwd.bt.music y la canción de ese
+        // Bluetooth: por su servicio (en las demás pantallas NwdBt devuelve false y todo sigue igual)
+        if ("bt".equals(curOrigin) && NwdBt.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         if (!clwBt) return false; // sin la app de Clinkway (issue #30)
         String a = code == KeyEvent.KEYCODE_MEDIA_NEXT ? "com.clw.btmusic.next"
                 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? "com.clw.btmusic.previous" : "com.clw.btmusic.togglepause";
@@ -14872,7 +14883,7 @@ public class Main extends Activity {
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
                     : NowPlaying.avrcpCount + " avisos, el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
                     + " s: " + NowPlaying.avrcpLast)
-                + "\n" + NowPlaying.nwdReport()
+                + "\n" + NowPlaying.nwdReport(this)
                 + (btSameSkips > 0 ? "\nBluetooth con la misma canción de otra fuente: " + btSameSkips : "")
                 + "\nApp Bluetooth conectada: " + (bt != null && bt.isConnected() ? "sí" : "no")
                 + "\nAudio Bluetooth automático: " + (clwBt ? (btAutoOn() ? "activado" : "desactivado") : "no aplica (otra marca)")

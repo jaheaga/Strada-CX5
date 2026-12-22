@@ -1,0 +1,1 @@
+Botones de la música Bluetooth en pantallas Allwinner T3 con Bluetooth NWD (app «Musica BT»): anterior, pausa y siguiente ya funcionan desde el reproductor de StradaOS. En las demás pantallas todo sigue igual.

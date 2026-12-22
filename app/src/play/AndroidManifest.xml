@@ -58,6 +58,9 @@
         <package android:name="com.syu.ms"/>
         <package android:name="com.syu.ms.toolkit"/>
         <package android:name="net.easyconn.carman"/>
+        <!-- 2.55.1 (#157): Bluetooth de fábrica NWD (servicio de los botones) y su app «Musica BT» -->
+        <package android:name="com.bt.bc03"/>
+        <package android:name="com.nwd.bt.music"/>
     </queries>
 
     <!-- requestLegacyExternalStorage: Android 10 sigue leyendo la memoria como antes (los .map, la copia de seguridad).

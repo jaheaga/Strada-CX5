@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.bt.bc03" android:versionCode="1" android:versionName="1">
+<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
+<application android:label="BTService">
+<service android:name="com.bt.bc03.BTService" android:exported="true">
+<intent-filter><action android:name="com.bt.ACTION_START_SERVICE"/></intent-filter>
+</service>
+</application></manifest>

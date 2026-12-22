@@ -2222,6 +2222,7 @@ botones por el servicio del equipo: {}	przyciski przez usługę urządzenia: {}
 no disponible	niedostępne
 sin permiso	brak uprawnień
 TW: botón {} por el servicio del equipo	TW: przycisk {} przez usługę urządzenia
+NWD: botón {} por el servicio del equipo	NWD: przycisk {} przez usługę urządzenia
 siguiente	następny
 anterior	poprzedni
 play/pausa	odtwórz/pauza

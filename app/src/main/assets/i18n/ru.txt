@@ -2247,6 +2247,7 @@ botones por el servicio del equipo: {}	кнопки через службу ус
 no disponible	недоступно
 sin permiso	нет разрешения
 TW: botón {} por el servicio del equipo	TW: кнопка «{}» через службу устройства
+NWD: botón {} por el servicio del equipo	NWD: кнопка «{}» через службу устройства
 siguiente	следующий
 anterior	предыдущий
 play/pausa	воспроизведение/пауза

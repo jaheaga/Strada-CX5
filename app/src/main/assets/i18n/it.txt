@@ -2243,6 +2243,7 @@ botones por el servicio del equipo: {}	pulsanti tramite il servizio dell'unità:
 no disponible	non disponibile
 sin permiso	senza permesso
 TW: botón {} por el servicio del equipo	TW: pulsante {} tramite il servizio dell'unità
+NWD: botón {} por el servicio del equipo	NWD: pulsante {} tramite il servizio dell'unità
 siguiente	successivo
 anterior	precedente
 play/pausa	play/pausa

@@ -567,6 +567,44 @@ if part 2; then
   step musica-nwd diag-reproductor 5 1
   adb shell am broadcast -a com.bt.ACTION_AVRCP_RELEASE >/dev/null 2>&1; sleep 1
   step musica-nwd-fin inicio 3
+  # ── 2.55.1 (#157): botones del Bluetooth NWD por su servicio (com.bt.bc03 + «Musica BT» com.nwd.bt.music). SOPORTE A UNA
+  # PANTALLA: (1) con solo com.bt.bc03 (como otra pantalla NWD) NO debe usarse el camino nuevo; (2) con las dos apps,
+  # siguiente/anterior/play deben llegarle al servicio como playControl 2/3/0; (3) «ANTES» (nwd-botones:0) no le llega nada ──
+  if [ "$API" -ge 21 ]; then
+    NT=$OUT/nwd.txt
+    { bash .github/scripts/nwd-falso/build.sh /tmp/nwd-bc03.apk && adb install -r /tmp/nwd-bc03.apk \
+      && bash .github/scripts/nwd-falso/build.sh /tmp/nwd-musica.apk com.nwd.bt.music; } > $NT 2>&1
+    nwd_llego() {   # playControl que le llegaron al servicio falso desde la marca $1
+      adb logcat -d -s NWDFALSO:I | tr -d '\r' | awk -v m="$1" 'index($0,m){f=1;next} f' | grep -oE "playControl [0-9]+" | sed 's/playControl //' | tr '\n' ' ' | sed 's/ $//'
+    }
+    nwd_id3() { adb shell am broadcast -a com.bt.ACTION_AVRCP_MUSIC_ID3 --es extra_avrcp_id3_title Cancion_NWD --es extra_avrcp_id3_artist Artista_NWD >/dev/null 2>&1; sleep 2; }
+    # (1) solo com.bt.bc03: los botones siguen como antes (tecla multimedia)
+    adb shell log -p i -t NWDFALSO "== nwd solo-bc03 =="
+    nwd_id3; step nwd-solo-inicio inicio 3
+    step nwd-solo-siguiente boton-musica:1 3
+    L=$(nwd_llego "== nwd solo-bc03 =="); v=FALLA; [ -z "$L" ] && v=BIEN
+    echo "$v | solo com.bt.bc03 (otra pantalla): al servicio le llegó: ${L:-nada} (debe ser nada)" >> $NT
+    # (2) con «Musica BT» también (la pantalla del #157); NwdBt revisa las apps cada 30 s
+    adb install -r /tmp/nwd-musica.apk >> $NT 2>&1; sleep 31
+    adb shell log -p i -t NWDFALSO "== nwd arreglo =="
+    nwd_id3; step nwd-inicio inicio 3
+    step nwd-siguiente boton-musica:1 3
+    step nwd-anterior boton-musica:-1 3
+    step nwd-play boton-musica:0 3
+    step nwd-diag diag-reproductor 5 1
+    L=$(nwd_llego "== nwd arreglo =="); v=FALLA; [ "$L" = "2 3 0" ] && v=BIEN
+    echo "$v | ARREGLO (2.55.1, pantalla del #157): playControl ${L:-nada} (debe ser 2 3 0)" >> $NT
+    # (3) como antes de la 2.55.1
+    adb shell log -p i -t NWDFALSO "== nwd antes =="
+    step nwd-antes nwd-botones:0 3
+    step nwd-antes-siguiente boton-musica:1 3
+    L=$(nwd_llego "== nwd antes =="); echo "ANTES (2.55.0): playControl ${L:-nada} (sin el arreglo no le llega nada)" >> $NT
+    step nwd-antes-fin nwd-botones:1 3
+    adb shell am broadcast -a com.bt.ACTION_AVRCP_RELEASE >/dev/null 2>&1; sleep 1
+    adb uninstall com.nwd.bt.music >/dev/null 2>&1; adb uninstall com.bt.bc03 >/dev/null 2>&1; sleep 2
+    adb logcat -d -s NWDFALSO:I >> $NT 2>&1
+    step nwd-fin inicio 3
+  fi
   # ── 2.54 r2: Z-Link con la sesión multimedia VACÍA (app falsa com.falso.zlink, como la de Javier): el reproductor dice
   # «CarPlay · Z-Link» / «Música del celular» mientras suene; los botones siguen yendo por la tecla multimedia ──
   if [ "$API" -ge 21 ]; then

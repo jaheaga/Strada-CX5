@@ -2243,6 +2243,7 @@ botones por el servicio del equipo: {}	butang melalui perkhidmatan unit: {}
 no disponible	tidak tersedia
 sin permiso	tiada kebenaran
 TW: botón {} por el servicio del equipo	TW: butang {} melalui perkhidmatan unit
+NWD: botón {} por el servicio del equipo	NWD: butang {} melalui perkhidmatan unit
 siguiente	seterusnya
 anterior	sebelumnya
 play/pausa	main/jeda

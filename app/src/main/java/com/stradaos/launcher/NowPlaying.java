@@ -116,6 +116,9 @@ public class NowPlaying {
             ui.postDelayed(twAsk, 1500);
         }
         // 2.49 (#128, #127): pantallas FYT (com.syu.bt): la canción del Bluetooth por com.syu.ms (ver FytBt)
+        // 2.55.1 (#157): pantalla con el Bluetooth NWD com.bt.bc03 + «Musica BT» com.nwd.bt.music: conectarse a su
+        // servicio para los botones (solo si están esas dos apps; ver NwdBt)
+        if (NwdBt.check(ctx)) NwdBt.bind(ctx);
         active = this;
         if (FytBt.check(ctx)) FytBt.start(ctx, new FytBt.Listener() { public void onFytBt() { handleFytBt(); } });
     }
@@ -235,6 +238,8 @@ public class NowPlaying {
     static volatile long nwdAt;
     static volatile String nwdLast = "ninguno";
     private boolean nwdShown;
+    /** 2.55.1 (#157): la canción que se muestra llegó por el Bluetooth NWD (para los botones de NwdBt). */
+    static volatile boolean nwdOn;
 
     /** Título y artista del celular por el Bluetooth de fábrica NWD. El aviso no dice si suena ni por dónde va. */
     private void handleNwd(String a, Bundle x) {
@@ -252,19 +257,27 @@ public class NowPlaying {
         if (t.title == null && t.artist == null) {
             if (!nwdShown) return;             // celular desconectado o sin canción: se quita la que puso este aviso
             nwdShown = false;
+            nwdOn = false;
             btTitle = null; btArtist = null;
             t.clear = true;
             t.playing = false;
         } else {
             nwdShown = true;
+            nwdOn = true;
             btTitle = t.title; btArtist = t.artist;
         }
         emit(t);
     }
 
     static String nwdReport() {
+        return nwdReport(null);
+    }
+
+    /** 2.55.1 (#157): con Context suma, solo en esa pantalla, cómo van los botones por su servicio Bluetooth. */
+    static String nwdReport(Context c) {
         return "Bluetooth NWD (com.bt): " + (nwdAt == 0 ? "ningún aviso"
-            : nwdCount + " avisos, el último hace " + ((android.os.SystemClock.elapsedRealtime() - nwdAt) / 1000) + " s: " + nwdLast);
+            : nwdCount + " avisos, el último hace " + ((android.os.SystemClock.elapsedRealtime() - nwdAt) / 1000) + " s: " + nwdLast)
+            + (c != null ? NwdBt.report(c) : "");
     }
 
     // ── pantallas TW (com.tw.bt) ──

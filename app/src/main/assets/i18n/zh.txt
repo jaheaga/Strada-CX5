@@ -2243,6 +2243,7 @@ botones por el servicio del equipo: {}	通过主机服务控制按键：{}
 no disponible	不可用
 sin permiso	无权限
 TW: botón {} por el servicio del equipo	TW：通过主机服务按下 {}
+NWD: botón {} por el servicio del equipo	NWD：通过主机服务按下 {}
 siguiente	下一首
 anterior	上一首
 play/pausa	播放/暂停

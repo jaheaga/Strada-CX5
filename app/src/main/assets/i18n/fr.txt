@@ -2243,6 +2243,7 @@ botones por el servicio del equipo: {}	boutons via le service de l'appareil : {}
 no disponible	non disponible
 sin permiso	sans autorisation
 TW: botón {} por el servicio del equipo	TW : bouton {} via le service de l'appareil
+NWD: botón {} por el servicio del equipo	NWD : bouton {} via le service de l'appareil
 siguiente	suivant
 anterior	précédent
 play/pausa	lecture/pause

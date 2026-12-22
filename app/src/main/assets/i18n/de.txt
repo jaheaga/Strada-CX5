@@ -2243,6 +2243,7 @@ botones por el servicio del equipo: {}	Tasten über den Dienst des Geräts: {}
 no disponible	nicht verfügbar
 sin permiso	keine Berechtigung
 TW: botón {} por el servicio del equipo	TW: Taste {} über den Dienst des Geräts
+NWD: botón {} por el servicio del equipo	NWD: Taste {} über den Dienst des Geräts
 siguiente	weiter
 anterior	zurück
 play/pausa	Wiedergabe/Pause

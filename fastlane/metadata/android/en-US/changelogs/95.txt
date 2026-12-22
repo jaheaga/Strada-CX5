@@ -1,0 +1,1 @@
+Bluetooth music buttons on Allwinner T3 head units with NWD Bluetooth (“Musica BT” app): previous, pause and next now work from the StradaOS player. Everything else stays the same on other units.

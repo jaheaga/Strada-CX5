@@ -2,7 +2,7 @@ name: Compilar Strada CX-5
 
 on:
   push:
-    branches: [ cx5 ]
+    branches: [ cx5, 'prueba/**' ]
   workflow_dispatch:
 
 permissions:

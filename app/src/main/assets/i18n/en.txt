@@ -2247,6 +2247,7 @@ botones por el servicio del equipo: {}	buttons through the unit's service: {}
 no disponible	not available
 sin permiso	no permission
 TW: botón {} por el servicio del equipo	TW: {} button through the unit's service
+NWD: botón {} por el servicio del equipo	NWD: {} button through the unit's service
 siguiente	next
 anterior	previous
 play/pausa	play/pause

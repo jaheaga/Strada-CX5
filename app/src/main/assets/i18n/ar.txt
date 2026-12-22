@@ -2243,6 +2243,7 @@ botones por el servicio del equipo: {}	الأزرار عبر خدمة الجها
 no disponible	غير متاح
 sin permiso	بدون إذن
 TW: botón {} por el servicio del equipo	TW: زر {} عبر خدمة الجهاز
+NWD: botón {} por el servicio del equipo	NWD: زر {} عبر خدمة الجهاز
 siguiente	التالي
 anterior	السابق
 play/pausa	تشغيل/إيقاف مؤقت
