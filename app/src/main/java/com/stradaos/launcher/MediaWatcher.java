@@ -211,6 +211,24 @@ public class MediaWatcher {
         try { return w != null && w.zlShown && w.current != null ? w.current.getPackageName() : null; } catch (Throwable e) { return null; }
     }
 
+    /**
+     * true si una app distinta de «pkg» está sonando ahora y dice qué canción es (YouTube Music, Spotify…). Una sesión
+     * vacía (Z-Link) no cuenta: ahí el Bluetooth puede ser lo único que sabe la canción.
+     */
+    static boolean otherPlaying(String pkg) {
+        MediaWatcher w = instance;
+        if (w == null) return false;
+        for (MediaController m : w.all) {
+            try {
+                if (m.getPackageName().equals(pkg) || !playing(m)) continue;
+                MediaMetadata md = m.getMetadata();
+                if (md != null && (md.getString(MediaMetadata.METADATA_KEY_TITLE) != null
+                        || md.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE) != null)) return true;
+            } catch (Throwable ignored) { }
+        }
+        return false;
+    }
+
     /** true si hay una sesión activa de cualquier app (aunque esté en pausa). */
     public boolean hasSession() { return current != null; }
 

@@ -281,7 +281,7 @@ public class NowPlaying {
         t.title = btTitle;
         t.artist = btArtist;
         t.playing = false;
-        if (t.title != null || t.artist != null) emit(t);
+        if ((t.title != null || t.artist != null) && !twStale()) emit(t);
     }};
 
     private boolean handleTw(Bundle x) {
@@ -315,8 +315,17 @@ public class NowPlaying {
             t.clear = true;
             t.playing = false;
         }
+        if (twStale()) return true;
         emit(t);
         return true;
+    }
+
+    /**
+     * com.tw.bt recuerda la última canción del celular (aunque ya no suene ni esté conectado) y la repite cada vez que se
+     * le pregunta. Si su tiempo no avanza y otra app de la pantalla está sonando, ese aviso no reemplaza la canción real.
+     */
+    private boolean twStale() {
+        return !twPlaying && android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.otherPlaying(Tw.PKG);
     }
 
     /** Avisos propios de la pantalla (Bluetooth Autochips y widget multimedia Clinkway). */
