@@ -17,7 +17,8 @@ import java.util.Locale;
  * La caja CAN le cuenta al sistema de la pantalla lo que pasa en el carro y {@code android.tw.john.TWUtil} (parte del
  * Android de Topway) lo reparte a quien se suscriba: mensaje 0x501, arg1 = código, obj = byte[]. El significado sale de
  * los archivos CarServiceConfig.xml y CarSettingConfig.xml del perfil. Aparte de
- * preguntar el estado (ver {@link #ask}), lo único que se puede enviar son las dos órdenes de sonido Bose de la app de fábrica, y solo cuando el usuario las toca (ver {@link #bose}). En cualquier otra pantalla no hace nada.
+ * preguntar el estado (ver {@link #ask}), solo se envían las órdenes de Bose y las de comodidad de {@link Cx5Options#allowed}, y solo
+ * cuando el usuario las toca. Nada de frenado, carril, punto ciego ni límite de velocidad. En cualquier otra pantalla no hace nada.
  */
 final class Cx5Car {
     private static final String TAG = "Cx5Car", NAME = "stradacx5";
@@ -102,7 +103,13 @@ final class Cx5Car {
     private static void read(int code, byte[] d) {
         count++;
         lastAt = SystemClock.elapsedRealtime();
+        seen.put(code, lastAt);
         switch (code) {
+            case 0x02: if (d.length >= 2 && (doors != u(d[0]) || flags != u(d[1]))) {
+                doors = u(d[0]); flags = u(d[1]);
+                Log.i(TAG, "puertas=" + doors + " avisos=" + flags);
+                if (onDoors != null) onDoors.run();
+            } return;
             case 0x0B: if (d.length >= 2) { int v = u(d[0]) << 8 | u(d[1]); avgFuel = v == 0 || v >= 999 ? Float.NaN : v / 10f; } break;
             case 0x11: if (d.length >= 1) coolant = u(d[0]) - 40; break;
             case 0x10: if (d.length >= 4) distanceKm = (u(d[0]) & 1) == 1 ? u(d[1]) << 16 | u(d[2]) << 8 | u(d[3]) : -1; break;
@@ -111,7 +118,11 @@ final class Cx5Car {
                 Runnable r = onBose; onBose = null;
                 if (r != null) handler.post(r);
             } break;
-            case 0x09: sets.put(code, d.clone()); break;
+            case 0x09: {
+                sets.put(code, d.clone());
+                Runnable r = onSettings; onSettings = null;
+                if (r != null) handler.post(r);
+            } break;
             default: return;
         }
         Log.i(TAG, String.format(Locale.US, "0x%02X consumo=%.1f temp=%.0f km=%d bose=%d", code, avgFuel, coolant, distanceKm, bose));
@@ -136,25 +147,46 @@ final class Cx5Car {
     private static volatile long boseAt, askAt;
     /** Se llama una vez, en el hilo principal, cuando llega el próximo 0x0D. */
     static Runnable onBose;
+    /** Lo mismo con el próximo 0x09 (comodidad). */
+    static Runnable onSettings;
+
+    private static final int[] QUERY = {0x09, 0x0D, 0x02, 0x0B, 0x11};
+    private static final java.util.Map<Integer, Long> seen = new java.util.concurrent.ConcurrentHashMap<Integer, Long>();
+    private static final Runnable retry = new Runnable() { public void run() {
+        for (int k = 0; k < QUERY.length; k++) { Long t = seen.get(QUERY[k]); if (t == null || t < askAt) query(QUERY[k], k * 150); }
+    }};
 
     /**
      * Pide que se repita el estado (0x83): los ajustes que consulta la app de fábrica más 0x0D, que en este carro
-     * responde, y los datos que pide su servicio (consumo y temperatura). Es una pregunta: no cambia nada.
+     * responde, y los datos que pide su servicio (puertas, consumo y temperatura). Son preguntas: no cambian nada. Van
+     * separadas porque seguidas se pierde alguna, y al segundo se repite lo que no contestó.
      */
     static synchronized void ask() {
         if (tw == null) return;
-        for (int code : new int[]{0x09, 0x0D, 0x0B, 0x11}) try {
-            tw.getClass().getMethod("write", int.class, int.class, int.class, Object.class).invoke(tw, MSG, 0x83, 2, new byte[]{(byte) code, 0});
-        } catch (Throwable e) { Log.w(TAG, "consulta: " + e); return; }
         askAt = SystemClock.elapsedRealtime();
-        Log.i(TAG, "consulta de ajustes enviada");
+        for (int k = 0; k < QUERY.length; k++) query(QUERY[k], k * 150);
+        handler.removeCallbacks(retry);
+        handler.postDelayed(retry, 1100);
+    }
+
+    private static void query(final int code, long delay) {
+        handler.postDelayed(new Runnable() { public void run() { send(0x83, code, 0); } }, delay);
+    }
+
+    /** Escribe {código, valor}. Privado: solo lo usan la consulta y las órdenes permitidas. */
+    private static synchronized boolean send(int to, int code, int value) {
+        if (tw == null) return false;
+        try {
+            Object r = tw.getClass().getMethod("write", int.class, int.class, int.class, Object.class).invoke(tw, MSG, to, 2, new byte[]{(byte) code, (byte) value});
+            return !(r instanceof Integer) || (Integer) r > 0;
+        } catch (Throwable e) { Log.w(TAG, "enviar: " + e); return false; }
     }
 
     /** Pregunta un momento después de una orden, para no leer el estado de antes. */
     static void askLater() { handler.postDelayed(new Runnable() { public void run() { ask(); } }, 400); }
 
     /** Se preguntó y el carro no contestó: lo que se sabía ya no vale. */
-    private static boolean stale() { return askAt - boseAt > 1000 && SystemClock.elapsedRealtime() - askAt > 2000; }
+    private static boolean stale() { return askAt - boseAt > 1000 && SystemClock.elapsedRealtime() - askAt > 2500; }
 
     static final int CENTERPOINT = 0x50, AUDIOPILOT = 0x51;
 
@@ -164,18 +196,37 @@ final class Cx5Car {
         return (bose & (item == CENTERPOINT ? 2 : 1)) != 0 ? "Encendido" : "Apagado";
     }
 
-    /**
-     * La misma orden que manda la app de fábrica: mensaje 0x501, destino 0x84, {opción, 0 o 1}. Cualquier otra opción se
-     * rechaza a propósito: asistencias de seguridad, luces y seguros no se tocan desde aquí.
-     */
-    static synchronized boolean bose(int item, boolean on) {
-        if (tw == null || (item != CENTERPOINT && item != AUDIOPILOT)) return false;
-        byte[] d = {(byte) item, (byte) (on ? 1 : 0)};
-        try {
-            Object r = tw.getClass().getMethod("write", int.class, int.class, int.class, Object.class).invoke(tw, MSG, 0x84, d.length, d);
-            Log.i(TAG, String.format(Locale.US, "bose 0x%02X %b -> %s", item, on, r));
-            return !(r instanceof Integer) || (Integer) r > 0;
-        } catch (Throwable e) { Log.w(TAG, "bose: " + e); return false; }
+    /** La misma orden que manda la app de fábrica: destino 0x84, {opción, 0 o 1}. */
+    static boolean bose(int item, boolean on) {
+        if (item != CENTERPOINT && item != AUDIOPILOT) return false;
+        boolean ok = send(0x84, item, on ? 1 : 0);
+        Log.i(TAG, String.format(Locale.US, "bose 0x%02X %b -> %b", item, on, ok));
+        return ok;
+    }
+
+    /** Cambia una opción de comodidad. Lo que no esté en la lista se rechaza. Quien llama comprueba que el carro esté detenido. */
+    static boolean set(int code, int value) {
+        if (!Cx5Options.allowed(code, value)) { Log.w(TAG, "opción no permitida: " + code); return false; }
+        boolean ok = send(0x84, code, value);
+        Log.i(TAG, String.format(Locale.US, "opción 0x%02X = %d -> %b", code, value, ok));
+        return ok;
+    }
+
+    /** Puertas y luces (0x02), medido en el carro el 22-dic-2026. -1 = el carro no lo ha informado. */
+    static volatile int doors = -1, flags = -1;
+    static final int DRIVER = 0x80, PASSENGER = 0x40, REAR = 0x30, TRUNK = 0x08;
+    static final int BELTS = 0x30, BRAKE = 0x08, LIGHTS = 0x04;
+    /** Se llama en el hilo principal cuando cambian las puertas o las luces. */
+    static Runnable onDoors;
+
+    static String doorsText() {
+        if (doors < 0) return "Sin confirmar";
+        StringBuilder b = new StringBuilder();
+        if ((doors & DRIVER) != 0) b.append(", conductor");
+        if ((doors & PASSENGER) != 0) b.append(", pasajero");
+        if ((doors & REAR) != 0) b.append(", atrás");
+        if ((doors & TRUNK) != 0) b.append(", baúl");
+        return b.length() == 0 ? "Cerradas" : "Abiertas: " + b.substring(2);
     }
 
     static String report() {

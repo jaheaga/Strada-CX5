@@ -1,11 +1,12 @@
 package com.stradaos.launcher;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Fork Strada CX-5: qué significa cada opción del carro (perfil CAN 558, archivo CarSettingConfig.xml). SOLO PARA VER.
- * Cada línea: título | mensaje | byte | bit bajo | bit alto | valores separados por coma (o «=N» para un número centrado).
+ * Fork Strada CX-5: qué significa cada opción del carro (perfil CAN 558, archivo CarSettingConfig.xml). Cada línea:
+ * título | mensaje | byte | bit bajo | bit alto | valores separados por coma (o «=N» para un número centrado) | código de envío.
+ * Solo las que llevan código de envío se pueden cambiar; son de comodidad. Frenado, punto ciego, carril, límite y luces altas
+ * no lo llevan a propósito. El 0x14 no se debe usar nunca: en el archivo es a la vez luz ambiental y frenado en ciudad.
  * Comparado con la app de fábrica el 22-dic-2026: limpiaparabrisas, bloqueo, desbloqueo, volumen de punto ciego y tablero
  * proyectado. Lo demás sale del archivo, que se equivoca al menos en Bose. Lo del mensaje 0x0E no está: el carro no responde.
  */
@@ -16,30 +17,30 @@ final class Cx5Options {
 
     private static final String[][] T = {
         {
-            "Bloqueo automático|09|0|4|6|Apagado,Al arrancar,Al arrancar y abrir al parar,Al salir de Parqueo,Al salir de P y abrir al volver a P",
-            "Volver a bloquear después de|09|0|0|1|30,60,90",
-            "Al desbloquear se abren|09|1|7|7|Todas las puertas,Primero la del conductor",
-            "Bloqueo al alejarse|09|1|6|6|Apagado,Encendido",
-            "Volumen al cerrar sin llave|09|0|2|3|Apagado,Bajo,Medio,Alto",
-            "Limpiaparabrisas automático|09|0|7|7|Apagado,Encendido",
+            "Bloqueo automático|09|0|4|6|Apagado,Al arrancar,Al arrancar y abrir al parar,Al salir de Parqueo,Al salir de P y abrir al volver a P|02",
+            "Volver a bloquear después de|09|0|0|1|30,60,90|03",
+            "Al desbloquear se abren|09|1|7|7|Todas las puertas,Primero la del conductor|04",
+            "Bloqueo al alejarse|09|1|6|6|Apagado,Encendido|05",
+            "Volumen al cerrar sin llave|09|0|2|3|Apagado,Bajo,Medio,Alto|01",
+            "Limpiaparabrisas automático|09|0|7|7|Apagado,Encendido|00",
         }, {
-            "Direccionales de tres destellos|09|1|5|5|Apagado,Encendido",
-            "Volumen de las direccionales|09|1|4|4|Bajo,Alto",
-            "Luz interior con puerta abierta|09|1|2|3|10 min,30 min,60 min",
-            "Luz interior al cerrar|09|1|0|1|7.5 s,15 s,30 s,60 s",
-            "Aviso de luces encendidas|09|3|6|7|Apagado,Bajo,Alto",
-            "Apagado de los faros|09|3|3|5|Apagado,30 s,60 s,90 s,120 s",
-            "Sensibilidad de faros automáticos|09|3|0|2|Oscuro,Medio oscuro,Medio,Medio claro,Claro",
+            "Direccionales de tres destellos|09|1|5|5|Apagado,Encendido|06",
+            "Volumen de las direccionales|09|1|4|4|Bajo,Alto|07",
+            "Luz interior con puerta abierta|09|1|2|3|10 min,30 min,60 min|08",
+            "Luz interior al cerrar|09|1|0|1|7.5 s,15 s,30 s,60 s|09",
+            "Aviso de luces encendidas|09|3|6|7|Apagado,Bajo,Alto|0B",
+            "Apagado de los faros|09|3|3|5|Apagado,30 s,60 s,90 s,120 s|0C",
+            "Sensibilidad de faros automáticos|09|3|0|2|Oscuro,Medio oscuro,Medio,Medio claro,Claro|0D",
             "Faros adaptativos|09|2|7|7|Apagado,Encendido",
             "Control de luces altas|0D|0|6|6|Apagado,Encendido",
-            "Luces al llegar a casa|0D|0|3|5|Apagado,30 s,60 s,90 s,120 s",
+            "Luces al llegar a casa|0D|0|3|5|Apagado,30 s,60 s,90 s,120 s|21",
         }, {
             "Tablero proyectado|09|2|5|5|Apagado,Encendido",
             "Altura|09|4|0|7|=13",
-            "Brillo|09|2|6|6|Automático,Manual",
+            "Brillo|09|2|6|6|Automático,Manual|0F",
             "Ajuste de brillo|09|5|0|7|=20",
             "Calibración|09|6|0|7|=2",
-            "Navegación en el tablero|09|2|4|4|Apagado,Encendido",
+            "Navegación en el tablero|09|2|4|4|Apagado,Encendido|12",
         }, {
             "Frenado en ciudad (SCBS)|09|2|3|3|Apagado,Encendido",
             "Modo SBS/SCBS|09|7|7|7|Apagado,Encendido",
@@ -64,27 +65,52 @@ final class Cx5Options {
     };
 
     /** Lo que se comparó con la app de fábrica; el resto lleva «sin comprobar». */
-    private static final List<String> CHECKED = java.util.Arrays.asList("Bloqueo automático", "Volver a bloquear después de", "Al desbloquear se abren",
+    private static final List<String> CHECKED = java.util.Arrays.asList("Bloqueo automático", "Volver a bloquear después de", "Al desbloquear se abren", "Direccionales de tres destellos", "Volumen de las direccionales",
         "Volumen al cerrar sin llave", "Limpiaparabrisas automático", "Altura", "Brillo", "Ajuste de brillo", "Calibración",
         "Navegación en el tablero", "Volumen de punto ciego");
 
-    /** «Título: valor» de cada opción del grupo, según lo último que informó el carro. */
-    static String[] list(int group) {
-        List<String> out = new ArrayList<String>();
-        for (String l : T[group]) {
-            String[] p = l.split("\\|");
-            out.add(I18n.t(p[0]) + "\n" + value(p) + (CHECKED.contains(p[0]) ? "" : " · sin comprobar"));
-        }
-        return out.toArray(new String[0]);
+    static int size(int group) { return T[group].length; }
+    static String title(int group, int i) { return T[group][i].split("\\|")[0]; }
+
+    /** Lo último que informó el carro, con «sin comprobar» si nadie lo ha comparado todavía. */
+    static String text(int group, int i) {
+        String[] p = T[group][i].split("\\|");
+        int v = value(p);
+        if (v < 0) return "Sin confirmar";
+        String[] o = p[5].split(",");
+        String t = p[5].startsWith("=") ? String.valueOf(v - Integer.parseInt(p[5].substring(1))) : v < o.length ? o[v] : "Valor desconocido (" + v + ")";
+        return CHECKED.contains(p[0]) ? t : t + " · sin comprobar";
     }
 
-    private static String value(String[] p) {
+    /** Valor actual, o -1 si el carro no lo ha informado. */
+    static int current(int group, int i) { return value(T[group][i].split("\\|")); }
+
+    /** Lo que se puede elegir; null = solo para ver. */
+    static String[] choices(int group, int i) {
+        String[] p = T[group][i].split("\\|");
+        return p.length > 6 ? p[5].split(",") : null;
+    }
+
+    /** Mensaje en el que el carro informa esa opción. */
+    static int message(int group, int i) { return Integer.parseInt(T[group][i].split("\\|")[1], 16); }
+
+    static int code(int group, int i) {
+        String[] p = T[group][i].split("\\|");
+        return p.length > 6 ? Integer.parseInt(p[6], 16) : -1;
+    }
+
+    /** Única puerta de salida: el código tiene que estar en la tabla como opción que se puede cambiar, con un valor que exista. */
+    static boolean allowed(int code, int value) {
+        for (String[] g : T) for (String l : g) {
+            String[] p = l.split("\\|");
+            if (p.length > 6 && Integer.parseInt(p[6], 16) == code) return value >= 0 && value < p[5].split(",").length;
+        }
+        return false;
+    }
+
+    private static int value(String[] p) {
         byte[] d = Cx5Car.settings(Integer.parseInt(p[1], 16));
         int n = Integer.parseInt(p[2]), lo = Integer.parseInt(p[3]), hi = Integer.parseInt(p[4]);
-        if (d == null || n >= d.length) return "Sin confirmar";
-        int v = (d[n] & 0xFF) >> lo & (1 << hi - lo + 1) - 1;
-        if (p[5].startsWith("=")) return String.valueOf(v - Integer.parseInt(p[5].substring(1)));
-        String[] o = p[5].split(",");
-        return v < o.length ? o[v] : "Valor desconocido (" + v + ")";
+        return d == null || n >= d.length ? -1 : (d[n] & 0xFF) >> lo & (1 << hi - lo + 1) - 1;
     }
 }

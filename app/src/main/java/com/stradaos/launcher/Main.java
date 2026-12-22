@@ -304,6 +304,8 @@ public class Main extends Activity {
             } catch (Throwable e) { mediaWatcher = null; }
         }
         Cx5Car.start(this);   // fork: datos del carro por la caja CAN
+        cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(Main.this, prefs, currentKmh()); } };
+        Cx5Car.onDoors = cx5Doors;
         bt = new BtBridge(this, new BtBridge.Listener() {
             public void onBtState(NowPlaying.Track t) { showTrack(t); }
         });
@@ -493,6 +495,7 @@ public class Main extends Activity {
     @Override
     protected void onDestroy() {
         if (winSeen != null) winSeen.stop();
+        if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
         removeWelcome();
@@ -14381,6 +14384,7 @@ public class Main extends Activity {
     private float speedSim = Float.NaN;   // solo el gancho de prueba «vel-alerta» (StradaOS Prueba)
 
     private void showSpeed() {
+        if (Cx5Car.doors >= 0) Cx5Alerts.check(this, prefs, currentKmh());
         float ob = obdKmh();
         boolean fromObd = !Float.isNaN(ob);
         speedFromObd = fromObd;
@@ -16451,13 +16455,13 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Mi CX-5"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "speed"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11;
+        C_STYLE = 11, C_CX5 = 12;
     /** Orden en pantalla (los números de categoría no cambian: los usan los ganchos de prueba «ajustes:N»). */
     // 2.42 (Bloque 28): en tres grupos: Pantalla · Tu carro · StradaOS
-    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
+    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CX5, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
     /** Título del grupo que empieza en esta categoría (barra lateral de Ajustes), o null. */
     static String catGroup(int c) { return c == C_STYLE ? "Pantalla" : c == C_VEHICLE ? "Tu carro" : c == C_SYS ? "StradaOS" : null; }
 
@@ -16533,6 +16537,7 @@ public class Main extends Activity {
         side.addView(brand);
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
+            if (i == C_CX5 && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
             final int idx = i;
             boolean sel = i == cat;
             String grp = catGroup(i);
@@ -16603,6 +16608,7 @@ public class Main extends Activity {
         switch (cat) {
             case C_VEHICLE: if (settingsSub != null) obdPage(body, settingsSub); else catVehicle(body); break;
             case C_MAINT: catMaint(body); break;
+            case C_CX5: catCx5(body); break;
             case C_HOME: catHome(body); break;
             case C_DOCK: catDock(body); break;
             case C_LOOK: catLook(body); break;
@@ -16622,6 +16628,7 @@ public class Main extends Activity {
         final View[] chosen = new View[1];
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
+            if (i == C_CX5 && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
             final int idx = i;
             boolean sel = i == cat;
             LinearLayout it = new LinearLayout(this);
@@ -16854,7 +16861,80 @@ public class Main extends Activity {
         v.setEllipsize(null);
     }
 
-    /** Fork: encender o apagar una función de Bose; el estado que se muestra es el que confirma el carro. */
+    // ── fork: «Mi CX-5» ──
+    private Runnable cx5Doors;
+
+    private void catCx5(LinearLayout body) {
+        LinearLayout a = section(body, "Estado");
+        row(a, "Consumo promedio", "Lo informa el carro", Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), null);
+        segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
+            prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
+        }});
+        row(a, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
+        row(a, "Puertas y baúl", null, Cx5Car.doorsText(), null);
+        row(a, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { Cx5Car.ask(); cx5Later(2700); } });
+
+        LinearLayout b = section(body, "Sonido Bose");
+        row(b, "CenterPoint", "Sonido envolvente", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
+        row(b, "AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
+
+        LinearLayout v = section(body, "Avisos por voz");
+        cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras Strada CX-5 está en pantalla", Cx5Alerts.DOOR);
+        cx5Alert(v, "Freno de mano puesto", "Al andar · falta comprobarlo en la vía", Cx5Alerts.BRAKE);
+        cx5Alert(v, "Cinturones", "Al andar · puede avisar con el puesto vacío", Cx5Alerts.BELT);
+        cx5Alert(v, "Luces encendidas", "Al abrir la puerta del conductor, aunque el motor siga encendido", Cx5Alerts.LIGHTS);
+        row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { Cx5Alerts.speak(Main.this, "Los avisos de Mi CX-5 están listos"); } });
+
+        for (int g = 0; g < Cx5Options.GROUPS.length; g++) {
+            boolean edit = false;
+            for (int k = 0; k < Cx5Options.size(g); k++) if (Cx5Options.choices(g, k) != null) edit = true;
+            LinearLayout l = section(body, Cx5Options.GROUPS[g] + (edit ? "" : " · solo para ver"));
+            for (int k = 0; k < Cx5Options.size(g); k++)
+                row(l, Cx5Options.title(g, k), null, Cx5Options.text(g, k), Cx5Options.choices(g, k) == null ? null : cx5Pick(g, k));
+        }
+    }
+
+    private void cx5Alert(LinearLayout card, String title, String sub, final String key) {
+        toggle(card, title, sub, Cx5Alerts.on(prefs, key), new IntCb() { public void on(int i) { prefs.edit().putBoolean(key, i == 1).apply(); showSettings(settingsCat); } });
+    }
+
+    private void cx5Later(long ms) {
+        h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CX5) showSettings(C_CX5); } }, ms);
+    }
+
+    /** Detenido: lo dice el GPS o el escáner; sin velocidad (un parqueadero cubierto), vale el freno de mano puesto. */
+    private boolean cx5Stopped() {
+        float v = currentKmh();
+        return Float.isNaN(v) ? Cx5Car.flags >= 0 && (Cx5Car.flags & Cx5Car.BRAKE) != 0 : v < 3;
+    }
+
+    private Runnable cx5Pick(final int g, final int k) {
+        return new Runnable() { public void run() {
+            if (!cx5Stopped()) { toast("Solo con el carro detenido"); return; }
+            new TB(Main.this, dlg()).wide().setTitle(Cx5Options.title(g, k))
+                .setSingleChoiceItems(Cx5Options.choices(g, k), Cx5Options.current(g, k), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    d.dismiss();
+                    if (!cx5Stopped()) { toast("Solo con el carro detenido"); return; }
+                    if (!Cx5Car.set(Cx5Options.code(g, k), w)) { toast("No se pudo enviar al carro"); return; }
+                    cx5Wait(Cx5Options.message(g, k) == 0x0D);
+                }})
+                .setNegativeButton("Cancelar", null).show();
+        }};
+    }
+
+    /** Pregunta el estado y repinta con la respuesta del carro (0x0D o 0x09), o a los 3 s si no contestó. */
+    private void cx5Wait(boolean from0D) {
+        final Runnable paint = new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CX5) showSettings(C_CX5); } };
+        if (from0D) Cx5Car.onBose = paint; else Cx5Car.onSettings = paint;
+        Cx5Car.askLater();
+        h.postDelayed(new Runnable() { public void run() {
+            boolean mine = Cx5Car.onBose == paint || Cx5Car.onSettings == paint;
+            if (Cx5Car.onBose == paint) Cx5Car.onBose = null;
+            if (Cx5Car.onSettings == paint) Cx5Car.onSettings = null;
+            if (mine) paint.run();
+        } }, 3000);
+    }
+
     private Runnable boseAsk(final int item, final String name) {
         return new Runnable() { public void run() {
             new TB(Main.this, dlg()).setTitle(name)
@@ -16865,24 +16945,9 @@ public class Main extends Activity {
         }};
     }
 
-    /** Fork: las opciones del carro por grupos, solo para ver. */
-    private void carGroups() {
-        new TB(this, dlg()).wide().setTitle("Opciones del carro")
-            .setItems(Cx5Options.GROUPS, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, final int w) {
-                new TB(Main.this, dlg()).wide().setTitle(Cx5Options.GROUPS[w])
-                    .setItems(Cx5Options.list(w), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d2, int i) { carGroups(); } })
-                    .setNegativeButton("Volver", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d2, int i) { carGroups(); } })
-                    .show();
-            }})
-            .setNegativeButton("Cerrar", null).show();
-    }
-
     private void boseSet(int item, boolean on) {
         if (!Cx5Car.bose(item, on)) { toast("No se pudo enviar al carro"); return; }
-        Cx5Car.askLater();
-        final Runnable paint = new Runnable() { public void run() { if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(settingsCat); } };
-        Cx5Car.onBose = paint;
-        h.postDelayed(new Runnable() { public void run() { if (Cx5Car.onBose == paint) { Cx5Car.onBose = null; paint.run(); } } }, 3000);   // no contestó
+        cx5Wait(true);
     }
 
     private LinearLayout section(LinearLayout body, String name) {
@@ -17215,21 +17280,6 @@ public class Main extends Activity {
                 l < 0 ? I18n.t("Sin datos") : I18n.t(l == 1 ? "Encendidas" : "Apagadas"), new Runnable() { public void run() { showSettings(C_LOOK); } });
         }
         // 2.26: escáner OBD-II (motor del PR #42 de Jaacern). Apagado por defecto: sin él, nada cambia en el inicio
-        if (Cx5Car.present(this)) {
-            LinearLayout cx = section(body, "Mi CX-5");
-            row(cx, "Consumo promedio", "Lo informa el carro", Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), null);
-            segmented(cx, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
-                prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
-            }});
-            row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
-            row(cx, "Bose CenterPoint", "Sonido envolvente", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
-            row(cx, "Bose AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
-            row(cx, "Opciones del carro", "Solo para ver · no todas están comprobadas", null, new Runnable() { public void run() { Cx5Car.ask(); h.postDelayed(new Runnable() { public void run() { if (settingsView != null) carGroups(); } }, 300); } });
-            row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() {
-                Cx5Car.ask();
-                h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(settingsCat); } }, 2200);   // ya se sabe si contestó
-            } });
-        }
         LinearLayout ob = section(body, "Escáner OBD-II");
         row(ob, "Guía del escáner", "Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet", null, obdGo("obd_guide"));
         toggle(ob, "Monitor del motor", "Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla",
