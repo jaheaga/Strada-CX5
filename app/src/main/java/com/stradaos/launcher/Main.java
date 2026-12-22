@@ -303,7 +303,7 @@ public class Main extends Activity {
                 mediaWatcher.start();
             } catch (Throwable e) { mediaWatcher = null; }
         }
-        Cx5Car.start(this);   // fork: datos del carro por la caja CAN (solo lectura)
+        Cx5Car.start(this);   // fork: datos del carro por la caja CAN
         bt = new BtBridge(this, new BtBridge.Listener() {
             public void onBtState(NowPlaying.Track t) { showTrack(t); }
         });
@@ -16879,11 +16879,10 @@ public class Main extends Activity {
 
     private void boseSet(int item, boolean on) {
         if (!Cx5Car.bose(item, on)) { toast("No se pudo enviar al carro"); return; }
-        Cx5Car.ask();
-        final String cat = settingsSub;
-        h.postDelayed(new Runnable() { public void run() {
-            if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == cat) showSettings(settingsCat);
-        }}, 1500);
+        Cx5Car.askLater();
+        final Runnable paint = new Runnable() { public void run() { if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(settingsCat); } };
+        Cx5Car.onBose = paint;
+        h.postDelayed(new Runnable() { public void run() { if (Cx5Car.onBose == paint) { Cx5Car.onBose = null; paint.run(); } } }, 3000);   // no contestó
     }
 
     private LinearLayout section(LinearLayout body, String name) {
@@ -17225,8 +17224,11 @@ public class Main extends Activity {
             row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
             row(cx, "Bose CenterPoint", "Sonido envolvente", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
             row(cx, "Bose AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
-            row(cx, "Opciones del carro", "Seguros, luces, tablero y asistencias · solo para ver", null, new Runnable() { public void run() { Cx5Car.ask(); carGroups(); } });
-            row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { showSettings(settingsCat); } });
+            row(cx, "Opciones del carro", "Solo para ver · no todas están comprobadas", null, new Runnable() { public void run() { Cx5Car.ask(); carGroups(); } });
+            row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() {
+                Cx5Car.ask();
+                h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(settingsCat); } }, 700);
+            } });
         }
         LinearLayout ob = section(body, "Escáner OBD-II");
         row(ob, "Guía del escáner", "Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet", null, obdGo("obd_guide"));
@@ -19190,7 +19192,8 @@ public class Main extends Activity {
             }});
         row(u, "Canal de actualizaciones", null, fd ? Updates.storeName(this) : "GitHub Releases", null);
         long last = prefs.getLong("upd_last", 0);
-        row(u, "Buscar actualizaciones", last == 0 ? "Aún no se ha comprobado"
+        if (getPackageName().startsWith("com.stradacx5.")) row(u, "Strada CX-5 " + Updates.currentVersion(this), "Fork no oficial: las versiones oficiales de StradaOS son otra app", null, null);
+        else row(u, "Buscar actualizaciones", last == 0 ? "Aún no se ha comprobado"
                 : "Última comprobación: " + new SimpleDateFormat("yyyy-MM-dd HH:mm", ES).format(new Date(last)), null,
             new Runnable() { public void run() { checkUpdates(true); } });
         }

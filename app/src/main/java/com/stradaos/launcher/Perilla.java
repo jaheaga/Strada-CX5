@@ -45,9 +45,18 @@ final class Perilla {
         boolean up = c == KeyEvent.KEYCODE_DPAD_UP, down = c == KeyEvent.KEYCODE_DPAD_DOWN;
         if (Build.VERSION.SDK_INT < 18 || !(ok || next || prev || up || down)) return false;
         if (root.findFocus() instanceof EditText) return false;      // escribiendo: las flechas y Enter son del texto
-        if (ok && !shown) return false;
-        if (e.getAction() != KeyEvent.ACTION_DOWN) return true;
-        if (ok) { if (e.getRepeatCount() == 0) press(); return true; }
+        if (e.getAction() != KeyEvent.ACTION_DOWN) { boolean mine = downKey == c; downKey = 0; return mine; }
+        if (ok && !shown) { downKey = 0; return false; }
+        if (ok) { if (e.getRepeatCount() == 0) press(); downKey = c; return true; }
+        boolean done = turn(next, up, down);
+        downKey = done ? c : 0;
+        return done;
+    }
+
+    /** Tecla que se atendió al bajar: solo entonces se atiende también al soltarla. */
+    private int downKey;
+
+    private boolean turn(boolean next, boolean up, boolean down) {
         List<View> l = targets();
         if (l.isEmpty()) { hide(); return false; }
         int i = cur == null ? -1 : l.indexOf(cur);
@@ -126,7 +135,7 @@ final class Perilla {
         lv.setSelection(want);
         lv.post(new Runnable() { public void run() {
             View n = lv.getChildAt(want - lv.getFirstVisiblePosition());
-            if (n != null) select(n);
+            if (n != null && shown && lv.isShown()) select(n);
         }});
         return true;
     }

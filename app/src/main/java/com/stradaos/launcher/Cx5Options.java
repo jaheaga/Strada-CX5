@@ -6,12 +6,13 @@ import java.util.List;
 /**
  * Fork Strada CX-5: qué significa cada opción del carro (perfil CAN 558, archivo CarSettingConfig.xml). SOLO PARA VER.
  * Cada línea: título | mensaje | byte | bit bajo | bit alto | valores separados por coma (o «=N» para un número centrado).
- * Comprobado contra la app de fábrica el 22-dic-2026: limpiaparabrisas, seguros, bloqueo, desbloqueo y punto ciego.
+ * Comparado con la app de fábrica el 22-dic-2026: limpiaparabrisas, bloqueo, desbloqueo, volumen de punto ciego y tablero
+ * proyectado. Lo demás sale del archivo, que se equivoca al menos en Bose. Lo del mensaje 0x0E no está: el carro no responde.
  */
 final class Cx5Options {
     private Cx5Options() { }
 
-    static final String[] GROUPS = {"Seguros y puertas", "Luces", "Tablero proyectado", "Frenado y punto ciego", "Carril", "Límite de velocidad", "Cámara y sensores"};
+    static final String[] GROUPS = {"Seguros y puertas", "Luces", "Tablero proyectado", "Frenado y punto ciego (sin comprobar)", "Carril (sin comprobar)", "Límite de velocidad (sin comprobar)"};
 
     private static final String[][] T = {
         {
@@ -32,7 +33,6 @@ final class Cx5Options {
             "Faros adaptativos|09|2|7|7|Apagado,Encendido",
             "Control de luces altas|0D|0|6|6|Apagado,Encendido",
             "Luces al llegar a casa|0D|0|3|5|Apagado,30 s,60 s,90 s,120 s",
-            "Luz ambiental|0E|2|6|7|Apagado,Tenue,Media,Fuerte",
         }, {
             "Tablero proyectado|09|2|5|5|Apagado,Encendido",
             "Altura|09|4|0|7|=13",
@@ -40,7 +40,6 @@ final class Cx5Options {
             "Ajuste de brillo|09|5|0|7|=20",
             "Calibración|09|6|0|7|=2",
             "Navegación en el tablero|09|2|4|4|Apagado,Encendido",
-            "Inclinación|0E|2|3|5|=3",
         }, {
             "Frenado en ciudad (SCBS)|09|2|3|3|Apagado,Encendido",
             "Modo SBS/SCBS|09|7|7|7|Apagado,Encendido",
@@ -61,11 +60,6 @@ final class Cx5Options {
             "Mostrar el límite|0D|2|7|7|Apagado,Encendido",
             "Tipo de aviso|0D|2|5|6|Solo mostrar,Visual,Sonido y visual",
             "Avisar al pasar por|0D|2|3|4|0 km/h,5 km/h,10 km/h",
-        }, {
-            "Indicador de sensores de parqueo|0E|1|7|7|Apagado,Encendido",
-            "Vista 360 automática|0E|1|6|6|Apagado,Encendido",
-            "Líneas dinámicas|0E|1|5|5|Apagado,Encendido",
-            "Cámara frontal|0E|1|4|4|Apagado,Encendido",
         },
     };
 
