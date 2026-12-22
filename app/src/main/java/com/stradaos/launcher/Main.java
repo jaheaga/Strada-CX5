@@ -16865,6 +16865,18 @@ public class Main extends Activity {
         }};
     }
 
+    /** Fork: las opciones del carro por grupos, solo para ver. */
+    private void carGroups() {
+        new TB(this, dlg()).wide().setTitle("Opciones del carro")
+            .setItems(Cx5Options.GROUPS, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, final int w) {
+                new TB(Main.this, dlg()).wide().setTitle(Cx5Options.GROUPS[w])
+                    .setItems(Cx5Options.list(w), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d2, int i) { carGroups(); } })
+                    .setNegativeButton("Volver", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d2, int i) { carGroups(); } })
+                    .show();
+            }})
+            .setNegativeButton("Cerrar", null).show();
+    }
+
     private void boseSet(int item, boolean on) {
         if (!Cx5Car.bose(item, on)) { toast("No se pudo enviar al carro"); return; }
         final String cat = settingsSub;
@@ -17212,6 +17224,7 @@ public class Main extends Activity {
             row(cx, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
             row(cx, "Bose CenterPoint", "Sonido envolvente · el carro solo avisa cuando cambia", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
             row(cx, "Bose AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
+            row(cx, "Opciones del carro", "Seguros, luces, tablero y asistencias · solo para ver", null, new Runnable() { public void run() { Cx5Car.ask(); carGroups(); } });
             row(cx, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { showSettings(settingsCat); } });
         }
         LinearLayout ob = section(body, "Escáner OBD-II");

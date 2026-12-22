@@ -16,8 +16,8 @@ import java.util.Locale;
  *
  * La caja CAN le cuenta al sistema de la pantalla lo que pasa en el carro y {@code android.tw.john.TWUtil} (parte del
  * Android de Topway) lo reparte a quien se suscriba: mensaje 0x501, arg1 = código, obj = byte[]. El significado sale de
- * los archivos CarServiceConfig.xml y CarSettingConfig.xml del perfil. Lo único que
- * se puede enviar son las dos órdenes de sonido Bose de la app de fábrica, y solo cuando el usuario las toca (ver {@link #bose}). En cualquier otra pantalla no hace nada.
+ * los archivos CarServiceConfig.xml y CarSettingConfig.xml del perfil. Aparte de
+ * preguntar el estado (ver {@link #ask}), lo único que se puede enviar son las dos órdenes de sonido Bose de la app de fábrica, y solo cuando el usuario las toca (ver {@link #bose}). En cualquier otra pantalla no hace nada.
  */
 final class Cx5Car {
     private static final String TAG = "Cx5Car", NAME = "stradacx5";
@@ -93,7 +93,8 @@ final class Cx5Car {
             case 0x0B: if (d.length >= 2) { int v = u(d[0]) << 8 | u(d[1]); avgFuel = v == 0 || v >= 999 ? Float.NaN : v / 10f; } break;
             case 0x11: if (d.length >= 1) coolant = u(d[0]) - 40; break;
             case 0x10: if (d.length >= 4) distanceKm = (u(d[0]) & 1) == 1 ? u(d[1]) << 16 | u(d[2]) << 8 | u(d[3]) : -1; break;
-            case 0x0D: if (d.length >= 3) bose = u(d[2]); break;
+            case 0x0D: if (d.length >= 3) bose = u(d[2]); sets.put(code, d.clone()); break;
+            case 0x09: case 0x0E: sets.put(code, d.clone()); break;
             default: return;
         }
         Log.i(TAG, String.format(Locale.US, "0x%02X consumo=%.1f temp=%.0f km=%d bose=%d", code, avgFuel, coolant, distanceKm, bose));
@@ -111,6 +112,22 @@ final class Cx5Car {
     static String coolantText() { return Float.isNaN(coolant) ? "Sin dato" : Math.round(coolant) + " °C"; }
 
     /** Medido en el carro: CenterPoint cambia el bit 1 (la app de fábrica lo muestra, por error, como AudioPilot). */
+    /** Últimos mensajes de ajustes (0x09, 0x0D, 0x0E); null = el carro no lo ha informado. */
+    private static final java.util.Map<Integer, byte[]> sets = new java.util.concurrent.ConcurrentHashMap<Integer, byte[]>();
+    static byte[] settings(int code) { return sets.get(code); }
+
+    /**
+     * Le pide al sistema de la pantalla que repita el estado de los ajustes (0x83, la misma consulta que hace la app de
+     * fábrica al abrirse). Es una pregunta: no cambia nada.
+     */
+    static synchronized void ask() {
+        if (tw == null) return;
+        for (int code : new int[]{0x09, 0x0D, 0x0E}) try {
+            tw.getClass().getMethod("write", int.class, int.class, int.class, Object.class).invoke(tw, MSG, 0x83, 2, new byte[]{(byte) code, 0});
+        } catch (Throwable e) { Log.w(TAG, "consulta: " + e); return; }
+        Log.i(TAG, "consulta de ajustes enviada");
+    }
+
     static final int CENTERPOINT = 0x50, AUDIOPILOT = 0x51;
 
     /** Bit que el carro cambia con cada orden. El de AudioPilot falta comprobarlo en el carro. */
