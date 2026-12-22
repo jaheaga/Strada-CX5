@@ -16880,10 +16880,10 @@ public class Main extends Activity {
 
         LinearLayout v = section(body, "Avisos por voz");
         cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras Strada CX-5 está en pantalla", Cx5Alerts.DOOR);
-        cx5Alert(v, "Freno de mano puesto", "Al andar · falta comprobarlo en la vía", Cx5Alerts.BRAKE);
-        cx5Alert(v, "Cinturones", "Al andar · puede avisar con el puesto vacío", Cx5Alerts.BELT);
+        cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", Cx5Alerts.BRAKE);
+        cx5Alert(v, "Cinturones", "Al andar · sin comprobar todavía", Cx5Alerts.BELT);
         cx5Alert(v, "Luces encendidas", "Al abrir la puerta del conductor, aunque el motor siga encendido", Cx5Alerts.LIGHTS);
-        row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { Cx5Alerts.speak(Main.this, "Los avisos de Mi CX-5 están listos"); } });
+        row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { if (!Cx5Alerts.speak(Main.this, "Los avisos de Mi CX-5 están listos")) toast("Falta un motor de voz en la pantalla"); } });
 
         for (int g = 0; g < Cx5Options.GROUPS.length; g++) {
             boolean edit = false;
@@ -16902,19 +16902,19 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CX5) showSettings(C_CX5); } }, ms);
     }
 
-    /** Detenido: lo dice el GPS o el escáner; sin velocidad (un parqueadero cubierto), vale el freno de mano puesto. */
+    /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     private boolean cx5Stopped() {
         float v = currentKmh();
-        return Float.isNaN(v) ? Cx5Car.flags >= 0 && (Cx5Car.flags & Cx5Car.BRAKE) != 0 : v < 3;
+        return !Float.isNaN(v) && v < 5;   // detenido, el GPS puede marcar 2 o 3 km/h
     }
 
     private Runnable cx5Pick(final int g, final int k) {
         return new Runnable() { public void run() {
-            if (!cx5Stopped()) { toast("Solo con el carro detenido"); return; }
+            if (!cx5Stopped()) { toast(Float.isNaN(currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido"); return; }
             new TB(Main.this, dlg()).wide().setTitle(Cx5Options.title(g, k))
                 .setSingleChoiceItems(Cx5Options.choices(g, k), Cx5Options.current(g, k), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                     d.dismiss();
-                    if (!cx5Stopped()) { toast("Solo con el carro detenido"); return; }
+                    if (!cx5Stopped()) { toast(Float.isNaN(currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido"); return; }
                     if (!Cx5Car.set(Cx5Options.code(g, k), w)) { toast("No se pudo enviar al carro"); return; }
                     cx5Wait(Cx5Options.message(g, k) == 0x0D);
                 }})

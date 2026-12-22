@@ -18,7 +18,7 @@ final class Cx5Options {
     private static final String[][] T = {
         {
             "Bloqueo automático|09|0|4|6|Apagado,Al arrancar,Al arrancar y abrir al parar,Al salir de Parqueo,Al salir de P y abrir al volver a P|02",
-            "Volver a bloquear después de|09|0|0|1|30,60,90|03",
+            "Volver a bloquear después de|09|0|0|1|30 (s o min),60 (s o min),90 (s o min)|03",
             "Al desbloquear se abren|09|1|7|7|Todas las puertas,Primero la del conductor|04",
             "Bloqueo al alejarse|09|1|6|6|Apagado,Encendido|05",
             "Volumen al cerrar sin llave|09|0|2|3|Apagado,Bajo,Medio,Alto|01",
@@ -76,7 +76,7 @@ final class Cx5Options {
     static String text(int group, int i) {
         String[] p = T[group][i].split("\\|");
         int v = value(p);
-        if (v < 0) return "Sin confirmar";
+        if (v < 0 || Cx5Car.old(message(group, i))) return "Sin confirmar";
         String[] o = p[5].split(",");
         String t = p[5].startsWith("=") ? String.valueOf(v - Integer.parseInt(p[5].substring(1))) : v < o.length ? o[v] : "Valor desconocido (" + v + ")";
         return CHECKED.contains(p[0]) ? t : t + " · sin comprobar";

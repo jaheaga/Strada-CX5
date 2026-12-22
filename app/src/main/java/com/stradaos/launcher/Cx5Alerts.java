@@ -18,22 +18,30 @@ final class Cx5Alerts {
     /** Desde esta velocidad se considera que el carro va andando (el GPS detenido puede marcar 2 o 3 km/h). */
     private static final float MOVING = 10;
     private static final long AGAIN_MS = 30000;
+    /** Veces que se repite cada aviso mientras no cambie nada: insistir más distrae. */
+    private static final int TIMES = 3;
 
     private static TextToSpeech tts;
     private static boolean ready;
     private static String waiting;
     private static int lastDoors = -1;
+    private static int lastFlags = -1;
     private static final HashMap<String, Long> said = new HashMap<String, Long>();
+    private static final HashMap<String, Integer> times = new HashMap<String, Integer>();
 
     private Cx5Alerts() { }
 
-    static boolean on(SharedPreferences p, String key) { return p.getBoolean(key, DOOR.equals(key) || BRAKE.equals(key)); }
+    static boolean on(SharedPreferences p, String key) { return p.getBoolean(key, DOOR.equals(key)); }   // los demás, apagados: sus bits son probables, no comprobados
 
     /** Con cada velocidad del GPS y con cada cambio de puertas. kmh = NaN si no se sabe. Siempre en el hilo principal. */
     static void check(Context c, SharedPreferences p, float kmh) {
-        int d = Cx5Car.doors, f = Cx5Car.flags;
-        if (d < 0) return;
+        if (Cx5Car.doors < 0) return;
+        int d = Cx5Car.doors & Cx5Car.ANY, f = Cx5Car.flags;
+        if (d != lastDoors) times.remove(DOOR);
+        if (f != lastFlags) { times.remove(BRAKE); times.remove(BELT); }
+        lastFlags = f;
         boolean opened = lastDoors >= 0 && (d & Cx5Car.DRIVER) != 0 && (lastDoors & Cx5Car.DRIVER) == 0;
+        if (opened) times.remove(LIGHTS);
         lastDoors = d;
         if (kmh >= MOVING) {
             if (d != 0 && on(p, DOOR)) say(c, DOOR, doorText(d));
@@ -54,31 +62,56 @@ final class Cx5Alerts {
         long now = SystemClock.elapsedRealtime();
         Long t = said.get(key);
         if (t != null && now - t < AGAIN_MS) return;
+        Integer n = times.get(key);
+        if (n != null && n >= TIMES) return;
         said.put(key, now);
+        times.put(key, n == null ? 1 : n + 1);
+        Cx5Car.askDoors();   // para la próxima vez, el estado fresco
         speak(c, text);
     }
 
-    /** También lo usa «Probar la voz». */
-    static void speak(Context c, String text) {
+    /** También lo usa «Probar la voz». false = la pantalla no tiene motor de voz. */
+    static boolean speak(Context c, String text) {
         Log.i("Cx5Car", "aviso: " + text);
-        if (tts == null) {
-            waiting = text;
-            tts = new TextToSpeech(c.getApplicationContext(), new TextToSpeech.OnInitListener() { public void onInit(int st) {
-                ready = st == TextToSpeech.SUCCESS && tts != null;
-                if (!ready) { Log.w("Cx5Car", "sin motor de voz"); stop(); return; }
-                try { tts.setLanguage(I18n.loc); } catch (Throwable ignored) { }
-                String w = waiting; waiting = null;
-                if (w != null) out(w);
-            }});
-        } else if (ready) out(text);
-        else waiting = text;
+        am = (AudioManager) c.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
+        if (tts != null) { if (ready) out(text); else waiting = text; return true; }
+        waiting = text;
+        failed = false;
+        TextToSpeech t = new TextToSpeech(c.getApplicationContext(), new TextToSpeech.OnInitListener() { public void onInit(int st) {
+            if (st != TextToSpeech.SUCCESS) { failed = true; Log.w("Cx5Car", "sin motor de voz"); stop(); return; }
+            ready = true;
+            if (tts == null) return;      // contestó antes de terminar el constructor: sigue abajo
+            begin();
+        }});
+        if (failed) { try { t.shutdown(); } catch (Throwable ignored) { } return false; }   // sin motor, Android contesta dentro del constructor
+        tts = t;
+        if (ready) begin();
+        return true;
+    }
+
+    private static boolean failed;
+    private static AudioManager am;
+    private static final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static final AudioManager.OnAudioFocusChangeListener focus = new AudioManager.OnAudioFocusChangeListener() { public void onAudioFocusChange(int x) { } };
+    @SuppressWarnings("deprecation")
+    private static final Runnable release = new Runnable() { public void run() { try { if (am != null) am.abandonAudioFocus(focus); } catch (Throwable ignored) { } } };
+
+    private static void begin() {
+        try { tts.setLanguage(I18n.loc); } catch (Throwable ignored) { }
+        String w = waiting; waiting = null;
+        if (w != null) out(w);
     }
 
     @SuppressWarnings("deprecation")
     private static void out(String text) {
         HashMap<String, String> p = new HashMap<String, String>();
         p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
-        try { tts.speak(text, TextToSpeech.QUEUE_FLUSH, p); } catch (Throwable e) { Log.w("Cx5Car", "voz: " + e); }
+        try {
+            am.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);   // baja la música un momento
+            ui.removeCallbacks(release);
+            ui.postDelayed(release, 4000);
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
+        } catch (Throwable e) { Log.w("Cx5Car", "voz: " + e); }
     }
 
     static void stop() {

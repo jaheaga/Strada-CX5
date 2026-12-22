@@ -169,6 +169,12 @@ final class Cx5Car {
         handler.postDelayed(retry, 1100);
     }
 
+    /** Se preguntó por ese mensaje y no llegó ninguna respuesta. */
+    static boolean old(int code) {
+        Long t = seen.get(code);
+        return t == null || askAt - t > 1000 && SystemClock.elapsedRealtime() - askAt > 2500;
+    }
+
     private static void query(final int code, long delay) {
         handler.postDelayed(new Runnable() { public void run() { send(0x83, code, 0); } }, delay);
     }
@@ -214,10 +220,13 @@ final class Cx5Car {
 
     /** Puertas y luces (0x02), medido en el carro el 22-dic-2026. -1 = el carro no lo ha informado. */
     static volatile int doors = -1, flags = -1;
-    static final int DRIVER = 0x80, PASSENGER = 0x40, REAR = 0x30, TRUNK = 0x08;
+    static final int DRIVER = 0x80, PASSENGER = 0x40, REAR = 0x30, TRUNK = 0x08, ANY = 0xF8;
     static final int BELTS = 0x30, BRAKE = 0x08, LIGHTS = 0x04;
     /** Se llama en el hilo principal cuando cambian las puertas o las luces. */
     static Runnable onDoors;
+
+    /** Vuelve a preguntar por las puertas: si se perdió el mensaje de una que se cerró, se corrige. */
+    static void askDoors() { query(0x02, 0); }
 
     static String doorsText() {
         if (doors < 0) return "Sin confirmar";
@@ -226,7 +235,7 @@ final class Cx5Car {
         if ((doors & PASSENGER) != 0) b.append(", pasajero");
         if ((doors & REAR) != 0) b.append(", atrás");
         if ((doors & TRUNK) != 0) b.append(", baúl");
-        return b.length() == 0 ? "Cerradas" : "Abiertas: " + b.substring(2);
+        return b.length() == 0 ? (doors & ANY) != 0 ? "Alguna abierta" : "Cerradas" : "Abiertas: " + b.substring(2);
     }
 
     static String report() {
