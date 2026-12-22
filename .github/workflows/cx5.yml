@@ -19,6 +19,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
       - run: bash ./gradlew --no-daemon assembleRelease
       - uses: actions/upload-artifact@v4
         with:
