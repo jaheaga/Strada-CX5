@@ -509,6 +509,8 @@ public class Main extends Activity {
             try { if (o1 != null) cres.unregisterContentObserver(o1); } catch (Throwable ignored) { }
             try { if (o2 != null) cres.unregisterContentObserver(o2); } catch (Throwable ignored) { }
         }}, "StradaObsOff").start();
+        h.removeCallbacks(aaCx5Tick);
+        h.removeCallbacks(updTick);
         h.removeCallbacks(themeRecheck);
         stopFyt();
         try { unregisterReceiver(screenReceiver); } catch (Throwable ignored) { }
@@ -3451,7 +3453,8 @@ public class Main extends Activity {
                     place(board, videoBig, cdBodyX, cdBodyY, cdBodyW, cdBodyH);
                 } else if (premium && Prem.aauto()) {
                     // Aauto: mapa + columna derecha (la fila mínima de arriba se queda libre)
-                    place(board, videoBig, mapX, mapY, premW() - 10 - mapX, boardH - 10 - mapY);
+                    float vx0 = Math.min(mapX, aaPlX), vx1 = Math.max(mapX + mapW, aaPlX + aaPlW);   // la columna puede ir a cualquier lado
+                    place(board, videoBig, vx0, mapY, vx1 - vx0, boardH - 10 - mapY);
                 } else if (premium && Prem.carb()) {
                     // Carbono: tarjeta del vehículo + mapa (debajo de su barra de arriba y sin tapar la barra de apps)
                     place(board, videoBig, cbVX, cbVY, mapX + mapW - cbVX, mapY + mapH - cbVY);
@@ -5075,7 +5078,8 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaBoseTv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaBoseTv = null; aaRailClock = null;   // fork
+        aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
         if (Prem.mirage()) { buildMirage(); setGps(false, 0); return; }
@@ -7405,7 +7409,7 @@ public class Main extends Activity {
         return f;
     }
 
-    private String winBtnKey() { return "mapbtn_cristal" + (vertical ? "_v" : "_h"); }
+    private String winBtnKey() { return (Prem.aauto() ? "mapbtn_aauto" : "mapbtn_cristal") + (vertical ? "_v" : "_h"); }
 
     /**
      * Lo lleva a su sitio: el guardado, o el de fábrica. Es el mismo con nuestro mapa y con la app, para que tocarlo dos veces
@@ -7423,9 +7427,14 @@ public class Main extends Activity {
         }
         if (!saved) {
             // al pie de las pestañas del panel (al lado de ellas en vertical), o encima de la pestañita si está escondido
-            float[] q = crPlaces(crRight(), crHid);
+            float[] q = Prem.aauto() ? null : crPlaces(crRight(), crHid);
             float x, y;
-            if (vertical) { x = crHid ? crEdgeL + 30 : q[0] + 380; y = crHid ? q[4] + crHH / 2 : q[1] + 41; }
+            if (q == null) {
+                // fork, Aauto: en la franja entre el mapa y la columna de tarjetas, a la altura de la unión de las dos tarjetas
+                boolean colLeft = aaPlX < mapX;
+                x = vertical ? mapX + 30 : colLeft ? mapX - 4 : mapX + mapW + 4;
+                y = vertical ? mapY + mapH + 4 : aaSpH > 0 ? aaSpY - 2 : boardH - 34;
+            } else if (vertical) { x = crHid ? crEdgeL + 30 : q[0] + 380; y = crHid ? q[4] + crHH / 2 : q[1] + 41; }
             else { x = crHid ? q[3] + crHW / 2 : q[0] + 33; y = crHid ? q[4] - 34 : q[1] + crPH - 44; }
             fx = (board.getLeft() + x * s) / root.getWidth();
             fy = (board.getTop() + y * s) / root.getHeight();
@@ -12074,11 +12083,8 @@ public class Main extends Activity {
     float y = aaRailY, rh = aaRailH;
 
     // ── 1. ARRIBA: Hora (estilo Android Auto), fecha en 2 líneas e iconos de estado ──
-    android.widget.TextClock clock = new android.widget.TextClock(this);
-    clock.setFormat12Hour("HH:mm");
-    clock.setFormat24Hour("HH:mm");
-    clock.setTextColor(TEXT);
-    clock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 20 * s);
+    // fork: un texto normal que pone updateClock (TextClock es de Android 4.2 y no seguía el ajuste de 12 o 24 horas)
+    TextView clock = aaRailClock = tv("", 20, TEXT, true);
     clock.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
     clock.setGravity(Gravity.CENTER);
     clock.setSingleLine(true);
@@ -12849,7 +12855,7 @@ public class Main extends Activity {
      * con el velocímetro que se elige en Ajustes → Tarjetas (digital, analógico o mixto).
      */
     // ── fork: tarjeta «Mi CX-5» de Aauto (puertas, consumo, temperatura del motor y Bose) ──
-    private TextView aaDoorsTv, aaFuelTv, aaTempTv, aaBoseTv;
+    private TextView aaDoorsTv, aaFuelTv, aaTempTv, aaBoseTv, aaRailClock;
     private long aaCx5Asked;
 
     private void buildAautoCx5(float x, float y, float w, float hh) {
@@ -12883,7 +12889,7 @@ public class Main extends Activity {
         aaFuelTv = vals[0]; aaTempTv = vals[1]; aaBoseTv = vals[2];
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_CX5); } });
         h.removeCallbacks(aaCx5Tick);
-        h.post(aaCx5Tick);
+        if (resumed) h.post(aaCx5Tick);   // en pausa lo arranca onResume
     }
 
     /** Lo que el carro informó por última vez; «—» mientras no haya dato. */
@@ -12902,7 +12908,7 @@ public class Main extends Activity {
     /** Refresca la tarjeta cada 5 s mientras se ve, y le vuelve a preguntar al carro cada minuto (solo lectura). */
     private final Runnable aaCx5Tick = new Runnable() { public void run() {
         h.removeCallbacks(this);
-        if (aaFuelTv == null || !(premium && Prem.aauto())) return;
+        if (aaFuelTv == null || !resumed || isFinishing() || !(premium && Prem.aauto())) return;
         long now = SystemClock.elapsedRealtime();
         if (now - aaCx5Asked > 60000) { aaCx5Asked = now; Cx5Car.ask(); }
         aaCx5Paint();
@@ -15201,6 +15207,7 @@ public class Main extends Activity {
         String fmt = prefs.getString("clock", "auto");
         boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(this));
         // Aauto: sin «A. M. / P. M.», como en Android Auto
+        if (aaRailClock != null) aaRailClock.setText(I18n.sdf(h24 ? "HH:mm" : "h:mm").format(now));
         timeTv.setText(I18n.sdf(premium && Prem.aauto() ? (h24 ? "HH:mm" : "h:mm") : (h24 ? "HH:mm" : "h:mm a")).format(now));
         if ((cardsClock || ckClock || mgClock || arClock) && !h24) {
             // Premium Cards: la hora llena la tarjeta; «a. m.»/«PM» en pequeño para que quepa (Sport Cockpit: un poco)
@@ -15701,6 +15708,7 @@ public class Main extends Activity {
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
         boolean on = playingState != null ? playingState : am.isMusicActive();
         playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
+        if (premium && Prem.aauto()) playIc.setTag(on ? "pause" : "play");   // Aauto: la ola de la línea de tiempo se mueve solo si suena
         if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
         crPlaying();
     }
@@ -18255,7 +18263,7 @@ public class Main extends Activity {
         else if ("map_gauge".equals(opt)) r = "{} tiene su propio velocímetro";
         else if ("nav_btn".equals(opt)) r = fa || cb || cd || ck || aa ? "Con {} se navega con «Ir a…» del mapa" : null;
         else if ("dock_labels".equals(opt)) r = au || cob || fa || cb || aa ? "La barra de {} no tiene espacio para los nombres" : null;
-        else if ("oil_home".equals(opt)) r = fa || cb || cd || ck ? "{} tiene su propia tarjeta de mantenimientos" : aa ? "{} no muestra el mantenimiento en el inicio" : null;
+        else if ("oil_home".equals(opt)) r = fa || cb || cd || ck ? "{} tiene su propia tarjeta de mantenimientos" : null;
         return r == null ? null : r.replace("{}", Prem.name(id));
     }
 

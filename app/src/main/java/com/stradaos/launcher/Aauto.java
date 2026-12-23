@@ -266,9 +266,10 @@ final class Aauto {
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(Math.max(1f, gs * 0.06f));
             p.setColor(Aurora.a(muted, 0.5f));
-            c.drawArc(gx - gs / 2f, gy - gs / 2f, gx + gs / 2f, gy + gs / 2f, 150, 240, false, p);
+            android.graphics.RectF ar = new android.graphics.RectF(gx - gs / 2f, gy - gs / 2f, gx + gs / 2f, gy + gs / 2f);   // con RectF: sirve desde Android 4.1
+            c.drawArc(ar, 150, 240, false, p);
             p.setColor(accent(light));
-            c.drawArc(gx - gs / 2f, gy - gs / 2f, gx + gs / 2f, gy + gs / 2f, 150, 150, false, p);
+            c.drawArc(ar, 150, 150, false, p);
             android.graphics.Path nd = new android.graphics.Path();
             nd.moveTo(gx, gy);
             double a = Math.toRadians(300);
