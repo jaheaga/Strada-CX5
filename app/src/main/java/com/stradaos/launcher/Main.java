@@ -16902,9 +16902,6 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CX5) showSettings(C_CX5); } }, ms);
     }
 
-    /** Andando, según el GPS o el escáner. Sin velocidad conocida no se sabe: false. */
-    private boolean cx5Moving() { float v = currentKmh(); return !Float.isNaN(v) && v >= 5; }
-
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     private boolean cx5Stopped() {
         float v = currentKmh();
@@ -19230,7 +19227,7 @@ public class Main extends Activity {
         final boolean fd = Updates.fromFdroid(this);
         if (fd) row(u, "Instalado desde " + Updates.storeName(this), "Las actualizaciones llegan por esa app", null, null);
         toggle(u, fd ? "Avisar también de versiones en GitHub" : "Comprobar actualizaciones automáticamente",
-            fd ? "Opcional: las descargas de GitHub no pasan por la revisión de la tienda" : "Al abrir StradaOS con internet, una vez al día",
+            fd ? "Opcional: las descargas de GitHub no pasan por la revisión de la tienda" : "Con internet, una vez al día y solo con el carro detenido",
             prefs.getBoolean("auto_update", !fd), new IntCb() { public void on(final int i) {
                 if (i == 1 && fd) {
                     new TB(Main.this, dlg()).setTitle("Actualizaciones desde GitHub")
@@ -19255,8 +19252,6 @@ public class Main extends Activity {
             new Runnable() { public void run() { linkDialog("Dar una estrella ⭐", "Abre el repositorio y toca «Star». ¡Gracias!", Updates.REPO_URL); } });
         if (!Canal.PLAY) row(k, "Donar", "Si StradaOS revivió tu pantalla, invítame un café", "☕",
             new Runnable() { public void run() { linkDialog("Apoya el proyecto ☕", "StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.", Updates.donateUrl(Main.this)); } });
-        row(k, "Reportar un problema o sugerir algo", "Crea un «issue» en GitHub (adjunta el diagnóstico)", null,
-            new Runnable() { public void run() { linkDialog("Reportar un problema", "Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).", Updates.ISSUES_URL); } });
         row(k, "Código fuente", Updates.FORK_URL.replace("https://", "") + " · fork no oficial de StradaOS", null,
             new Runnable() { public void run() { linkDialog("Código fuente", "Licencia GPL-3.0", Updates.FORK_URL); } });
 
@@ -19285,7 +19280,7 @@ public class Main extends Activity {
         boolean auto = prefs.getBoolean("auto_update", !Updates.fromFdroid(this));
         if (getPackageName().endsWith(".debug")) auto = false;   // la versión de prueba no ofrece actualizar a la normal
         if (Canal.PLAY) auto = false;                            // en Play actualiza la tienda
-        if (cx5Moving()) auto = false;                           // fork: nada de avisos andando; se intenta al detenerse
+        if (!cx5Stopped()) auto = false;                         // fork: el aviso, solo con el carro detenido y con GPS
         if (auto && now - prefs.getLong("upd_last", 0) > 20L * 3600 * 1000) { checkUpdates(false); return; }
         // recuadro tipo SimpMusic: tras 5 días de uso y 15 aperturas, y luego cada 45 días si eligió «Más tarde»
         int opens = prefs.getInt("opens", 0) + 1;
@@ -19309,7 +19304,7 @@ public class Main extends Activity {
                 h.post(new Runnable() { public void run() {
                     updBusy = false;
                     if (settingsView != null && settingsCat == C_ABOUT) showSettings(C_ABOUT);
-                    if (r != null && !manual && cx5Moving()) prefs.edit().remove("upd_last").apply();   // arrancó mientras buscaba: otro día o al detenerse
+                    if (r != null && !manual && !cx5Stopped()) prefs.edit().remove("upd_last").apply();   // arrancó mientras buscaba: otro día o al detenerse
                     else if (r != null) {
                         if (manual || !r.version.equals(prefs.getString("upd_skip", ""))) updateDialog(r);
                     } else if (manual) {
@@ -19420,7 +19415,7 @@ public class Main extends Activity {
                 File dir = getExternalFilesDir(null);
                 if (dir == null) dir = getFilesDir();
                 dir.mkdirs();
-                out = new File(dir, "StradaOS-" + r.version + ".apk");
+                out = new File(dir, "Strada-CX5-" + r.version + ".apk");
                 java.io.FileOutputStream os = new java.io.FileOutputStream(out);
                 os.write(data);
                 os.close();

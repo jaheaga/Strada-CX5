@@ -114,6 +114,7 @@ public class Updates {
                 // Se consultan todas las fuentes y gana la versión más alta: una copia en caché (jsDelivr)
                 // puede estar atrasada horas, y en Android 4.x algunas fuentes fallan por el cifrado.
                 Release r = null;
+                lastError = "";
                 StringBuilder rep = new StringBuilder();
                 String[] names = {"GitHub", "GitHub (raw)", "jsDelivr", "jsDelivr (http)"};
                 boolean secureOk = false;
@@ -132,6 +133,12 @@ public class Updates {
                 }
                 lastReport = rep.toString().trim();
                 SharedPreferences p = ctx.getSharedPreferences("launcher", 0);
+                if (r == null && lastError.contains("404")) {   // el repositorio todavía no tiene versiones publicadas
+                    lastReport = "GitHub: sin versiones publicadas";
+                    p.edit().putLong("upd_last", System.currentTimeMillis()).apply();
+                    l.onResult(null, null);
+                    return;
+                }
                 if (r == null) { l.onResult(null, lastError); return; }
                 p.edit().putLong("upd_last", System.currentTimeMillis()).putString("upd_latest", r.version).apply();
                 l.onResult(compare(r.version, currentVersion(ctx)) > 0 ? r : null, null);
@@ -164,7 +171,7 @@ public class Updates {
     /** Solo versiones de este fork (p. ej. «2.55.1-cx5.11»); cualquier otra cosa se rechaza. */
     static String safeVersion(String tag) throws Exception {
         String v = clean(tag);
-        if (!v.matches("\\d{1,4}(\\.\\d{1,4}){1,3}-cx5\\.\\d{1,4}")) throw new Exception("versión no válida");
+        if (!v.matches("\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}-cx5\\.\\d{1,4}")) throw new Exception("versión no válida");
         return v;
     }
 

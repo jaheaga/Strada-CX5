@@ -29,7 +29,7 @@ jobs:
         id: v
         run: |
           V=$(grep -oP "versionName '\K[^']+" app/build.gradle | head -1)
-          [[ "$V" =~ ^[0-9]+(\.[0-9]+){1,3}-cx5\.[0-9]+$ ]] || { echo "::error::versión no válida"; exit 1; }
+          [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+-cx5\.[0-9]+$ ]] || { echo "::error::versión no válida"; exit 1; }
           [ "$GITHUB_REF_NAME" = "v$V" ] || { echo "::error::la etiqueta no coincide con versionName ($V)"; exit 1; }
           git merge-base --is-ancestor "$GITHUB_SHA" origin/cx5 || { echo "::error::el commit no está en cx5"; exit 1; }
           [ -s "docs/cx5-$V.md" ] || { echo "::error::faltan las notas docs/cx5-$V.md"; exit 1; }

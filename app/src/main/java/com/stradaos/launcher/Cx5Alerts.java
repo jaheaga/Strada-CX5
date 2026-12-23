@@ -66,7 +66,7 @@ final class Cx5Alerts {
     private static boolean say(Context c, String key, String text) {
         long now = SystemClock.elapsedRealtime();
         Long t = said.get(key);
-        if (t != null && now - t < AGAIN_MS || lastSay > 0 && now - lastSay < GAP_MS) return false;
+        if (t != null && now - t < AGAIN_MS || !LIGHTS.equals(key) && lastSay > 0 && now - lastSay < GAP_MS) return false;   // el de luces tiene una sola oportunidad
         Integer n = times.get(key);
         if (n != null && n >= TIMES) return false;
         lastSay = now;
