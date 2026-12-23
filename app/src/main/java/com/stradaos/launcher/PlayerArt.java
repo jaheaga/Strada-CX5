@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -48,6 +49,46 @@ public class PlayerArt extends View {
         tile = true;
         bg.setColor(fill);
         invalidate();
+    }
+
+    /** Tema Aauto: la carátula ocupa toda la vista (al fondo), con degradado abajo para el texto; el avance
+     *  lo lleva la barra ondulada de la tarjeta, no un anillo aquí. */
+    private boolean fill;
+    private float fillCorner;
+    private final Paint scrim = new Paint(Paint.ANTI_ALIAS_FLAG);
+    void setFill(int fill, float cornerPx) {
+        this.fill = true;
+        bg.setColor(fill);
+        fillCorner = cornerPx;
+        invalidate();
+    }
+
+    private void drawFill(Canvas c, float w, float h) {
+        float k = Math.min(fillCorner, Math.min(w, h) / 2f);
+        box.set(0, 0, w, h);
+        if (bitmap != null && !bitmap.isRecycled()) {
+            BitmapShader sh = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            float scale = Math.max(box.width() / bitmap.getWidth(), box.height() / bitmap.getHeight());
+            Matrix m = new Matrix();
+            m.setScale(scale, scale);
+            m.postTranslate(box.centerX() - bitmap.getWidth() * scale / 2f, box.centerY() - bitmap.getHeight() * scale / 2f);
+            sh.setLocalMatrix(m);
+            art.setShader(sh);
+            c.drawRoundRect(box, k, k, art);
+        } else {
+            c.drawRoundRect(box, k, k, bg);
+            if (placeholder != null) {
+                float sz = Math.min(w, h) * 0.3f;
+                RectF d = new RectF(w / 2f - sz / 2, h / 2f - sz / 2, w / 2f + sz / 2, h / 2f + sz / 2);
+                Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
+                p.setAlpha(150);
+                if (Main.LIGHT) p.setColorFilter(new android.graphics.PorterDuffColorFilter(Main.MUTED, android.graphics.PorterDuff.Mode.SRC_IN));
+                c.drawBitmap(placeholder, null, d, p);
+            }
+        }
+        // degradado abajo para que se lea la canción sobre cualquier carátula
+        scrim.setShader(new LinearGradient(0, h * 0.45f, 0, h, new int[]{0x00000000, 0xB8000000}, null, Shader.TileMode.CLAMP));
+        c.drawRoundRect(box, k, k, scrim);
     }
 
     private void drawTile(Canvas c, float w, float h) {
@@ -203,6 +244,7 @@ public class PlayerArt extends View {
     @Override
     protected void onDraw(Canvas c) {
         float w = getWidth(), h = getHeight();
+        if (fill) { drawFill(c, w, h); return; }
         if (disc) { drawDisc(c, w, h); return; }
         if (tile) { drawTile(c, w, h); return; }
         if (square) { drawSquare(c, w, h); return; }
