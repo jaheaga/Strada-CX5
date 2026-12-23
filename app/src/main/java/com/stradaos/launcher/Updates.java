@@ -22,6 +22,7 @@ public class Updates {
      * Fork Strada CX-5: las versiones salen de nuestro repositorio. OWNER y REPO siguen siendo los de StradaOS (créditos,
      * estrella y donaciones son para su autor).
      */
+    public static final String BASE = "2.55.1";   // versión de StradaOS de la que parte
     public static final String FORK = "jaheaga/Strada-CX5", FORK_URL = "https://github.com/" + FORK;
     public static final String RELEASES_URL = FORK_URL + "/releases/latest";
     /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */
@@ -168,10 +169,10 @@ public class Updates {
         return r;
     }
 
-    /** Solo versiones de este fork (p. ej. «2.55.1-cx5.11»); cualquier otra cosa se rechaza. */
+    /** Solo versiones de este fork (p. ej. «1.0.0»); cualquier otra cosa se rechaza. */
     static String safeVersion(String tag) throws Exception {
         String v = clean(tag);
-        if (!v.matches("\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}-cx5\\.\\d{1,4}")) throw new Exception("versión no válida");
+        if (!v.matches("\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}")) throw new Exception("versión no válida");
         return v;
     }
 
