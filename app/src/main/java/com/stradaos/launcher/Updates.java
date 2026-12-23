@@ -18,7 +18,12 @@ public class Updates {
     public static final String OWNER = "lordnordic-debug";
     public static final String REPO = "StradaOS";
     public static final String REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
-    public static final String RELEASES_URL = REPO_URL + "/releases/latest";
+    /**
+     * Fork Strada CX-5: las versiones salen de nuestro repositorio. OWNER y REPO siguen siendo los de StradaOS (créditos,
+     * estrella y donaciones son para su autor).
+     */
+    public static final String FORK = "jaheaga/Strada-CX5", FORK_URL = "https://github.com/" + FORK;
+    public static final String RELEASES_URL = FORK_URL + "/releases/latest";
     /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */
     public static final String SITE_URL = "https://stradaos.org/";   // dominio propio desde la 2.51 (antes OWNER.github.io/REPO, que redirige)
     /** Ficha de StradaOS en Google Play (mismo paquete que la de GitHub). */
@@ -39,13 +44,10 @@ public class Updates {
     public static final String ISSUES_URL = REPO_URL + "/issues";
     public static final String DONATE_DEFAULT = REPO_URL + "#-apoya-el-proyecto";
     /** Único lugar del que se descarga el APK (los Releases del repositorio). */
-    static final String APK_PREFIX = REPO_URL + "/releases/download/v";
+    static final String APK_PREFIX = FORK_URL + "/releases/download/v";
 
-    static final String[] JSON_URLS = {
-        "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/main/update.json",
-        "https://cdn.jsdelivr.net/gh/" + OWNER + "/" + REPO + "@main/update.json",
-        "http://cdn.jsdelivr.net/gh/" + OWNER + "/" + REPO + "@main/update.json",
-    };
+    /** Vacío en el fork: la API de GitHub siempre está al día y no hay copias que mantener. */
+    static final String[] JSON_URLS = {};
 
     public static class Release {
         public String source;
@@ -138,7 +140,7 @@ public class Updates {
     }
 
     private static Release fromApi() throws Exception {
-        JSONObject o = new JSONObject(new String(Net.get("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest", 10000), "UTF-8"));
+        JSONObject o = new JSONObject(new String(Net.get("https://api.github.com/repos/" + FORK + "/releases/latest", 10000), "UTF-8"));
         Release r = new Release();
         r.version = safeVersion(o.getString("tag_name"));
         r.notes = o.optString("body", "");
@@ -159,17 +161,17 @@ public class Updates {
         return r;
     }
 
-    /** Solo números y puntos (p. ej. «2.11.1»); cualquier otra cosa se rechaza. */
+    /** Solo versiones de este fork (p. ej. «2.55.1-cx5.11»); cualquier otra cosa se rechaza. */
     static String safeVersion(String tag) throws Exception {
         String v = clean(tag);
-        if (!v.matches("\\d{1,4}(\\.\\d{1,4}){0,3}")) throw new Exception("versión no válida");
+        if (!v.matches("\\d{1,4}(\\.\\d{1,4}){1,3}-cx5\\.\\d{1,4}")) throw new Exception("versión no válida");
         return v;
     }
 
-    /** Página y APK de la versión, siempre en github.com/lordnordic-debug/StradaOS. */
+    /** Página y APK de la versión, siempre en nuestro repositorio. */
     static void links(Release r) {
-        r.pageUrl = REPO_URL + "/releases/tag/v" + r.version;
-        r.apkUrl = APK_PREFIX + r.version + "/StradaOS-" + r.version + ".apk";
+        r.pageUrl = FORK_URL + "/releases/tag/v" + r.version;
+        r.apkUrl = APK_PREFIX + r.version + "/Strada-CX5-" + r.version + ".apk";
     }
 
     static boolean trustedDonate(String u) {

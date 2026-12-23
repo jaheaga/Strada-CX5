@@ -20,6 +20,8 @@ final class Cx5Alerts {
     private static final long AGAIN_MS = 30000;
     /** Veces que se repite cada aviso mientras no cambie nada: insistir más distrae. */
     private static final int TIMES = 3;
+    private static final long GAP_MS = 8000;
+    private static long lastSay;
 
     private static TextToSpeech tts;
     private static boolean ready;
@@ -38,15 +40,17 @@ final class Cx5Alerts {
         if (Cx5Car.doors < 0) return;
         int d = Cx5Car.doors & Cx5Car.ANY, f = Cx5Car.flags;
         if (d != lastDoors) times.remove(DOOR);
-        if (f != lastFlags) { times.remove(BRAKE); times.remove(BELT); }
+        if (((f ^ lastFlags) & Cx5Car.BRAKE) != 0) times.remove(BRAKE);
+        if (((f ^ lastFlags) & Cx5Car.BELTS) != 0) times.remove(BELT);
         lastFlags = f;
         boolean opened = lastDoors >= 0 && (d & Cx5Car.DRIVER) != 0 && (lastDoors & Cx5Car.DRIVER) == 0;
         if (opened) times.remove(LIGHTS);
         lastDoors = d;
         if (kmh >= MOVING) {
-            if (d != 0 && on(p, DOOR)) say(c, DOOR, doorText(d));
-            else if ((f & Cx5Car.BRAKE) != 0 && on(p, BRAKE)) say(c, BRAKE, "Revisa el freno de mano");
-            else if ((f & Cx5Car.BELTS) != 0 && on(p, BELT)) say(c, BELT, "Revisa los cinturones");
+            // uno por vez: si el primero ya sonó hace poco o se agotó, sigue el siguiente
+            if (d != 0 && on(p, DOOR) && say(c, DOOR, doorText(d))) return;
+            if ((f & Cx5Car.BRAKE) != 0 && on(p, BRAKE) && say(c, BRAKE, "Revisa el freno de mano")) return;
+            if ((f & Cx5Car.BELTS) != 0 && on(p, BELT)) say(c, BELT, "Revisa los cinturones");
         } else if (opened && (f & Cx5Car.LIGHTS) != 0 && on(p, LIGHTS)) say(c, LIGHTS, "Las luces están encendidas");
     }
 
@@ -58,16 +62,19 @@ final class Cx5Alerts {
         return "Hay puertas abiertas";
     }
 
-    private static void say(Context c, String key, String text) {
+    /** true si habló. Entre un aviso y otro, sea cual sea, pasan al menos {@link #GAP_MS}. */
+    private static boolean say(Context c, String key, String text) {
         long now = SystemClock.elapsedRealtime();
         Long t = said.get(key);
-        if (t != null && now - t < AGAIN_MS) return;
+        if (t != null && now - t < AGAIN_MS || lastSay > 0 && now - lastSay < GAP_MS) return false;
         Integer n = times.get(key);
-        if (n != null && n >= TIMES) return;
+        if (n != null && n >= TIMES) return false;
+        lastSay = now;
         said.put(key, now);
         times.put(key, n == null ? 1 : n + 1);
         Cx5Car.askDoors();   // para la próxima vez, el estado fresco
         speak(c, text);
+        return true;
     }
 
     /** También lo usa «Probar la voz». false = la pantalla no tiene motor de voz. */

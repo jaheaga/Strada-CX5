@@ -16902,6 +16902,9 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CX5) showSettings(C_CX5); } }, ms);
     }
 
+    /** Andando, según el GPS o el escáner. Sin velocidad conocida no se sabe: false. */
+    private boolean cx5Moving() { float v = currentKmh(); return !Float.isNaN(v) && v >= 5; }
+
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     private boolean cx5Stopped() {
         float v = currentKmh();
@@ -19223,8 +19226,6 @@ public class Main extends Activity {
         if (Canal.PLAY) {   // las actualizaciones las entrega Google Play
             row(u, "Instalado desde Google Play", "Las actualizaciones llegan por esa app", null, null);
             row(u, "Canal de actualizaciones", null, "Google Play", null);
-        } else if (getPackageName().startsWith("com.stradacx5.")) {   // fork: la versión oficial es otra app
-            row(u, "Strada CX-5 " + Updates.currentVersion(this), "Fork no oficial: las versiones oficiales de StradaOS son otra app", null, null);
         } else {
         final boolean fd = Updates.fromFdroid(this);
         if (fd) row(u, "Instalado desde " + Updates.storeName(this), "Las actualizaciones llegan por esa app", null, null);
@@ -19256,8 +19257,8 @@ public class Main extends Activity {
             new Runnable() { public void run() { linkDialog("Apoya el proyecto ☕", "StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.", Updates.donateUrl(Main.this)); } });
         row(k, "Reportar un problema o sugerir algo", "Crea un «issue» en GitHub (adjunta el diagnóstico)", null,
             new Runnable() { public void run() { linkDialog("Reportar un problema", "Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).", Updates.ISSUES_URL); } });
-        row(k, "Código fuente", Updates.REPO_URL.replace("https://", ""), null,
-            new Runnable() { public void run() { linkDialog("Código fuente", "Licencia GPL-3.0", Updates.REPO_URL); } });
+        row(k, "Código fuente", Updates.FORK_URL.replace("https://", "") + " · fork no oficial de StradaOS", null,
+            new Runnable() { public void run() { linkDialog("Código fuente", "Licencia GPL-3.0", Updates.FORK_URL); } });
 
         LinearLayout l = section(body, "Créditos y licencias");
         row(l, "Licencia", "GNU General Public License v3.0", null, null);
@@ -19284,7 +19285,7 @@ public class Main extends Activity {
         boolean auto = prefs.getBoolean("auto_update", !Updates.fromFdroid(this));
         if (getPackageName().endsWith(".debug")) auto = false;   // la versión de prueba no ofrece actualizar a la normal
         if (Canal.PLAY) auto = false;                            // en Play actualiza la tienda
-        if (getPackageName().startsWith("com.stradacx5.")) auto = false;   // fork: la actualización oficial instalaría otra app
+        if (cx5Moving()) auto = false;                           // fork: nada de avisos andando; se intenta al detenerse
         if (auto && now - prefs.getLong("upd_last", 0) > 20L * 3600 * 1000) { checkUpdates(false); return; }
         // recuadro tipo SimpMusic: tras 5 días de uso y 15 aperturas, y luego cada 45 días si eligió «Más tarde»
         int opens = prefs.getInt("opens", 0) + 1;
@@ -19308,7 +19309,8 @@ public class Main extends Activity {
                 h.post(new Runnable() { public void run() {
                     updBusy = false;
                     if (settingsView != null && settingsCat == C_ABOUT) showSettings(C_ABOUT);
-                    if (r != null) {
+                    if (r != null && !manual && cx5Moving()) prefs.edit().remove("upd_last").apply();   // arrancó mientras buscaba: otro día o al detenerse
+                    else if (r != null) {
                         if (manual || !r.version.equals(prefs.getString("upd_skip", ""))) updateDialog(r);
                     } else if (manual) {
                         if (err != null) linkDialog("No se pudo comprobar", "Esta pantalla no logró conectarse con GitHub (" + shortNetErr(err) + "). Puedes revisar las versiones desde tu celular:", Updates.RELEASES_URL);
@@ -19347,7 +19349,7 @@ public class Main extends Activity {
         // con el aviso contra estafas las notas quedan un poco más bajas, para que la ventana quepa en 600 px
         box.addView(sc, new LinearLayout.LayoutParams(-1, (int) ((Updates.scamNotice(r.notes) ? 150 : 200) * s)));
         AlertDialog.Builder b = new TB(this, dlg())
-            .setTitle("Nueva versión de StradaOS")
+            .setTitle("Nueva versión de Strada CX-5")
             .setView(box);
         if (Updates.fromFdroid(this) && !prefs.getBoolean("auto_update", false)) {
             // instalada desde una tienda: se actualiza por ahí; GitHub queda como opción explícita
@@ -19409,7 +19411,7 @@ public class Main extends Activity {
     /** Descarga el APK y abre el instalador; si esta pantalla no puede conectarse, muestra el código QR. */
     private void downloadUpdate(final Updates.Release r) {
         if (Canal.PLAY || !unknownSourcesOk()) return;   // en Play actualiza la tienda
-        final ProgressDialogLite pd = new ProgressDialogLite("Descargando StradaOS " + r.version + "…");
+        final ProgressDialogLite pd = new ProgressDialogLite("Descargando Strada CX-5 " + r.version + "…");
         new Thread(new Runnable() { public void run() {
             File out = null;
             try {
@@ -19432,7 +19434,7 @@ public class Main extends Activity {
             final File f = out;
             runOnUiThread(new Runnable() { public void run() {
                 pd.dismiss();
-                if (f != null) installFile(f, "StradaOS " + r.version);
+                if (f != null) installFile(f, "Strada CX-5 " + r.version);
                 else linkDialog("Descárgala desde tu celular", "Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.", r.pageUrl);
             }});
         }}).start();

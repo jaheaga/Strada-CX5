@@ -1,0 +1,93 @@
+name: Publicar Strada CX-5
+
+# Al subir una etiqueta vX.Y.Z-cx5.N: compila sin secretos, espera la aprobación del dueño (entorno «release»), firma con
+# apksigner y publica. La llave solo existe en el segundo trabajo, que no ejecuta Gradle ni código del repositorio.
+on:
+  push:
+    tags: [ 'v*-cx5.*' ]
+
+permissions: {}
+
+concurrency:
+  group: cx5-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: La etiqueta coincide con la versión y sale de cx5
+        id: v
+        run: |
+          V=$(grep -oP "versionName '\K[^']+" app/build.gradle | head -1)
+          [[ "$V" =~ ^[0-9]+(\.[0-9]+){1,3}-cx5\.[0-9]+$ ]] || { echo "::error::versión no válida"; exit 1; }
+          [ "$GITHUB_REF_NAME" = "v$V" ] || { echo "::error::la etiqueta no coincide con versionName ($V)"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/cx5 || { echo "::error::el commit no está en cx5"; exit 1; }
+          [ -s "docs/cx5-$V.md" ] || { echo "::error::faltan las notas docs/cx5-$V.md"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          cache-read-only: true
+      - run: bash ./gradlew --no-daemon assembleRelease
+      - name: Reunir el APK sin firmar y las notas
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          mkdir out
+          cp "app/build/outputs/apk/release/StradaOS-$V.apk" out/unsigned.apk
+          cp "docs/cx5-$V.md" out/notes.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: unsigned
+          path: out/
+          retention-days: 5
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+    env:
+      V: ${{ needs.build.outputs.version }}
+      CERT: 4c2a44ece8cd2c3505ce47d4d5ea3066fa14002f0c2d31d905c169970ecfdd6b
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: unsigned
+      - name: Firmar y comprobar
+        env:
+          CX5_KEYSTORE_B64: ${{ secrets.CX5_KEYSTORE_B64 }}
+          CX5_KEYSTORE_PASSWORD: ${{ secrets.CX5_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          umask 077
+          KS="$RUNNER_TEMP/k.p12"; trap 'rm -f "$KS"' EXIT
+          printf '%s' "$CX5_KEYSTORE_B64" | base64 -d > "$KS"
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias strada-cx5 --ks-pass env:CX5_KEYSTORE_PASSWORD --min-sdk-version 16 --out "Strada-CX5-$V.apk" unsigned.apk
+          "$BT/apksigner" verify --print-certs "Strada-CX5-$V.apk" > certs.txt 2>/dev/null
+          grep -q "SHA-256 digest: $CERT" certs.txt || { echo "::error::la firma no es la de Strada CX-5"; exit 1; }
+          "$BT/aapt" dump badging "Strada-CX5-$V.apk" | grep -q "^package: name='com.stradacx5.launcher' versionCode='[0-9]*' versionName='$V'" || { echo "::error::paquete o versión inesperados"; exit 1; }
+          sha256sum "Strada-CX5-$V.apk" | tee "Strada-CX5-$V.apk.sha256"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release create "v$V" "Strada-CX5-$V.apk" "Strada-CX5-$V.apk.sha256" --verify-tag --latest --title "Strada CX-5 $V" --notes-file notes.md
