@@ -557,6 +557,8 @@ public class Main extends Activity {
         guardUsb();
         maybeWeather();
         h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, 4000);
+        h.removeCallbacks(updTick);
+        h.postDelayed(updTick, 20000);
         updateClock();
         refreshStates();
         startGps();
@@ -765,6 +767,7 @@ public class Main extends Activity {
     }
 
     private void pauseAll() {
+        h.removeCallbacks(updTick);
         resumed = false;
         front = false;
         if (videoCard != null) videoCard.onPause();
@@ -19270,6 +19273,23 @@ public class Main extends Activity {
     private boolean updBusy, promptShown;
 
     /** Al volver al inicio: busca versión nueva (1 vez al día) o, si toca, el recuadro «¿Te gusta StradaOS?». */
+    /**
+     * Fork: busca versiones nuevas una vez al día. El GPS tarda en fijar y el carro casi siempre arranca andando, así que
+     * se mira cada 30 s mientras la pantalla está a la vista, y solo se busca con el carro detenido y sin nada abierto.
+     */
+    private final Runnable updTick = new Runnable() { public void run() {
+        h.removeCallbacks(this);
+        h.postDelayed(this, 30000);
+        if (Canal.PLAY || getPackageName().endsWith(".debug") || !prefs.getBoolean("auto_update", !Updates.fromFdroid(Main.this))) return;
+        if (System.currentTimeMillis() - prefs.getLong("upd_last", 0) <= 20L * 3600 * 1000) return;
+        long now = SystemClock.elapsedRealtime();
+        if (updTried > 0 && now - updTried < 30 * 60000L) return;      // sin internet: no insistir
+        if (updBusy || welcome != null || settingsView != null || drawer != null || Dlg.open > 0 || !hasWindowFocus() || !cx5Stopped()) return;
+        updTried = now;
+        checkUpdates(false);
+    }};
+    private long updTried;
+
     private void autoChecks() {
         if (welcome != null) { h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, welcome.remaining() + 800); return; }
         if (!hasWindowFocus() || settingsView != null || drawer != null) return;
@@ -19277,11 +19297,6 @@ public class Main extends Activity {
         if (oilAlert()) return;
         if (maintAlert()) return;
         long now = System.currentTimeMillis();
-        boolean auto = prefs.getBoolean("auto_update", !Updates.fromFdroid(this));
-        if (getPackageName().endsWith(".debug")) auto = false;   // la versión de prueba no ofrece actualizar a la normal
-        if (Canal.PLAY) auto = false;                            // en Play actualiza la tienda
-        if (!cx5Stopped()) auto = false;                         // fork: el aviso, solo con el carro detenido y con GPS
-        if (auto && now - prefs.getLong("upd_last", 0) > 20L * 3600 * 1000) { checkUpdates(false); return; }
         // recuadro tipo SimpMusic: tras 5 días de uso y 15 aperturas, y luego cada 45 días si eligió «Más tarde»
         int opens = prefs.getInt("opens", 0) + 1;
         long first = prefs.getLong("first_use", 0);
@@ -19304,7 +19319,7 @@ public class Main extends Activity {
                 h.post(new Runnable() { public void run() {
                     updBusy = false;
                     if (settingsView != null && settingsCat == C_ABOUT) showSettings(C_ABOUT);
-                    if (r != null && !manual && !cx5Stopped()) prefs.edit().remove("upd_last").apply();   // arrancó mientras buscaba: otro día o al detenerse
+                    if (r != null && !manual && !cx5Stopped()) { prefs.edit().remove("upd_last").apply(); updTried = 0; }   // arrancó mientras buscaba: al volver a detenerse
                     else if (r != null) {
                         if (manual || !r.version.equals(prefs.getString("upd_skip", ""))) updateDialog(r);
                     } else if (manual) {
