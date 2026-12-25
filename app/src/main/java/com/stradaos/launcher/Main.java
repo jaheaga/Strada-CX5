@@ -12900,6 +12900,7 @@ public class Main extends Activity {
             t.addView(l, new LinearLayout.LayoutParams(-1, -2));
             place(card, t, p + i * (tw + gap), ty, tw, th);
         }
+        gpsDot = new View(this); gpsTv = tv("GPS", 10, MUTED, false);   // no se ven, pero showSpeed los usa junto con speedTv
         speedTv = vals[0]; aaTempTv = vals[1]; aaFuelTv = vals[2];   // la velocidad la pone showSpeed, como en los demás temas
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_CX5); } });
         h.removeCallbacks(aaCx5Tick);

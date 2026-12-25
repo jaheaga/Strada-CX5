@@ -66,7 +66,7 @@ final class TwSource {
     static void wanted() { if (Tw.present) { wantedAt = SystemClock.elapsedRealtime(); claims = 0; } }
 
     /** El celular se desconectó. */
-    static void gone() { claims = 0; sinceAt = 0; wantedAt = 0; }
+    static void gone() { claims = 0; sinceAt = 0; wantedAt = 0; claimedAt = 0; }
 
     /** Se llama cada vez que avanza el tiempo de la canción del celular (más o menos cada segundo), en el hilo principal. */
     static void playing(Context c) {
