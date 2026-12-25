@@ -15266,7 +15266,16 @@ public class Main extends Activity {
         String fmt = prefs.getString("clock", "auto");
         boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(this));
         // Aauto: sin «A. M. / P. M.», como en Android Auto
-        if (aaRailClock != null) aaRailClock.setText(I18n.sdf(h24 ? "HH:mm" : "h:mm").format(now));
+        if (aaRailClock != null) {
+            String rc = I18n.sdf(h24 ? "HH:mm" : "h:mm").format(now);
+            // que quepa siempre en la barra: con 24 horas y letra grande salía «18:…»
+            float full = 20 * s, room = aaRailW * s - 4 * s;
+            aaRailClock.setPadding(0, 0, 0, 0);
+            aaRailClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, full);
+            float wide = aaRailClock.getPaint().measureText(rc);
+            if (wide > room && room > 0) aaRailClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, full * room / wide * 0.98f);
+            aaRailClock.setText(rc);
+        }
         timeTv.setText(I18n.sdf(premium && Prem.aauto() ? (h24 ? "HH:mm" : "h:mm") : (h24 ? "HH:mm" : "h:mm a")).format(now));
         if ((cardsClock || ckClock || mgClock || arClock) && !h24) {
             // Premium Cards: la hora llena la tarjeta; «a. m.»/«PM» en pequeño para que quepa (Sport Cockpit: un poco)
