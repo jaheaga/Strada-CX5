@@ -5078,7 +5078,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaBoseTv = null; aaRailClock = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaBoseTv = null; aaRailClock = null; aaWinBack = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7288,8 +7288,17 @@ public class Main extends Activity {
             if (crNavBox != null) crNavBox.setAlpha(on ? 0 : 1);
             if (crSearch != null) { crSearch.setAlpha(on ? 0 : 1); crSearch.setEnabled(!on); }
         }
+        if (premium && Prem.aauto()) aaWinLook(on);
         winBtnLook(ready, on);
     }
+
+    /** Fork, Aauto: con Waze o Maps en el lugar del mapa, detrás va una tarjeta lisa (si no, el otro mapa y sus botones se asoman por los bordes). */
+    private void aaWinLook(boolean on) {
+        if (aaWinBack == null) return;
+        aaWinBack.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
+    }
+    private View aaWinBack;
 
     private Drawable winIcon() {
         try { return getPackageManager().getApplicationIcon(winPkg()); } catch (Throwable e) { return null; }
@@ -12014,6 +12023,11 @@ public class Main extends Activity {
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
         buildAaCard();
+        aaWinBack = new View(this);
+        GradientDrawable wb = round(Aauto.glass(LIGHT), 18);
+        aaWinBack.setBackground(wb);
+        place(board, aaWinBack, mapX, mapY, mapW, mapH);
+        aaWinLook(winShown);
         if (!noDock) buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
         if (noDock || !showPlayer) buildAautoTop();
