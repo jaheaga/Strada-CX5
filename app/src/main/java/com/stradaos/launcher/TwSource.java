@@ -97,6 +97,19 @@ final class TwSource {
         Log.i(TAG, "se pide la fuente Bluetooth (estaba en " + source + ", intento " + claims + ")");
         BtBridge.log("TW: se pide el sonido para el Bluetooth (fuente " + source + ")");
         write(MSG_REQUEST, MAIN, BT);
+        final Context app = c.getApplicationContext();
+        final long mine = now;
+        handler.postDelayed(new Runnable() { public void run() { resume(app, mine); } }, 4500);
+    }
+
+    /**
+     * Al recibir la fuente, com.tw.bt a veces le manda «play/pausa» al celular creyendo que estaba en pausa, y la canción que
+     * ya andaba se detiene (visto en el carro el 25 dic.). Si se detuvo justo después de pedirla, se reanuda una sola vez.
+     */
+    private static void resume(Context c, long mine) {
+        if (claimedAt != mine || source != BT || SystemClock.elapsedRealtime() - lastAt < 3000) return;
+        Log.i(TAG, "la canción quedó en pausa al cambiar de fuente: se reanuda");
+        Tw.command(c, 0);
     }
 
     private static void write(int what, int... a) {

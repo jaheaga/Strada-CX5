@@ -5078,7 +5078,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaBoseTv = null; aaRailClock = null; aaWinBack = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaRailClock = null; aaWinBack = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -12868,8 +12868,8 @@ public class Main extends Activity {
      * ícono del carro si no hay foto, toca para ponerla, presión larga para el menú) y la velocidad a la derecha,
      * con el velocímetro que se elige en Ajustes → Tarjetas (digital, analógico o mixto).
      */
-    // ── fork: tarjeta «Mi CX-5» de Aauto (puertas, consumo, temperatura del motor y Bose) ──
-    private TextView aaDoorsTv, aaFuelTv, aaTempTv, aaBoseTv, aaRailClock;
+    // ── fork: tarjeta «Mi CX-5» de Aauto (puertas, velocidad, temperatura del motor y consumo) ──
+    private TextView aaDoorsTv, aaFuelTv, aaTempTv, aaRailClock;
     private long aaCx5Asked;
 
     private void buildAautoCx5(float x, float y, float w, float hh) {
@@ -12885,14 +12885,14 @@ public class Main extends Activity {
         float ty = p + headH, th = hh - ty - p, tw = (w - 2 * p - 2 * gap) / 3f;
         boolean small = th < 56;
         TextView[] vals = new TextView[3];
-        String[] labels = {"Consumo", "Motor", "Bose CenterPoint"};
+        String[] labels = {useMph() ? "mph" : "km/h", "Motor", "Consumo"};
         for (int i = 0; i < 3; i++) {
             LinearLayout t = new LinearLayout(this);
             t.setOrientation(LinearLayout.VERTICAL);
             t.setGravity(Gravity.CENTER_VERTICAL);
             t.setPadding((int) (10 * s), 0, (int) (6 * s), 0);
             t.setBackground(round(Aauto.soft(LIGHT), 12));
-            vals[i] = tv("—", small ? 14 : 17, TEXT, true);
+            vals[i] = tv(i == 0 ? "0" : "—", i == 0 ? (small ? 20 : 26) : small ? 14 : 17, TEXT, true);
             vals[i].setSingleLine(true);
             t.addView(vals[i], new LinearLayout.LayoutParams(-1, -2));
             TextView l = tv(labels[i], 10.5f, MUTED, false);
@@ -12900,7 +12900,7 @@ public class Main extends Activity {
             t.addView(l, new LinearLayout.LayoutParams(-1, -2));
             place(card, t, p + i * (tw + gap), ty, tw, th);
         }
-        aaFuelTv = vals[0]; aaTempTv = vals[1]; aaBoseTv = vals[2];
+        speedTv = vals[0]; aaTempTv = vals[1]; aaFuelTv = vals[2];   // la velocidad la pone showSpeed, como en los demás temas
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_CX5); } });
         h.removeCallbacks(aaCx5Tick);
         if (resumed) h.post(aaCx5Tick);   // en pausa lo arranca onResume
@@ -12909,10 +12909,11 @@ public class Main extends Activity {
     /** Lo que el carro informó por última vez; «—» mientras no haya dato. */
     private void aaCx5Paint() {
         if (aaFuelTv == null) return;
-        String f = Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), c = Cx5Car.coolantText(), b = Cx5Car.boseText(Cx5Car.CENTERPOINT);
+        String f = Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), c = Cx5Car.coolantText();
         aaFuelTv.setText(f.startsWith("Sin") ? "—" : f);
         aaTempTv.setText(c.startsWith("Sin") ? "—" : c);
-        aaBoseTv.setText(b.startsWith("Sin") ? "—" : I18n.t(b));
+        // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
+        aaTempTv.setTextColor(!Float.isNaN(Cx5Car.coolant) && Cx5Car.coolant >= 105 ? (LIGHT ? 0xFFB45309 : 0xFFFFB74D) : TEXT);
         int d = Cx5Car.doors;
         boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
         aaDoorsTv.setText(d < 0 ? "" : I18n.t(open ? Cx5Car.doorsText() : "Puertas cerradas"));
