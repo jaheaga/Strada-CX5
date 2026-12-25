@@ -511,6 +511,7 @@ public class Main extends Activity {
         }}, "StradaObsOff").start();
         h.removeCallbacks(aaCx5Tick);
         h.removeCallbacks(updTick);
+        WinCorners.hide();
         h.removeCallbacks(themeRecheck);
         stopFyt();
         try { unregisterReceiver(screenReceiver); } catch (Throwable ignored) { }
@@ -7027,6 +7028,7 @@ public class Main extends Activity {
 
     /** Se deja de ver la app, sin cerrarla. */
     private void winCover() {
+        WinCorners.hide();
         winShown = winOver = false;
         winFocus(true);
         winHiddenAt = SystemClock.elapsedRealtime();
@@ -7166,6 +7168,7 @@ public class Main extends Activity {
     @Override protected void onStop() {
         super.onStop();
         winStarted = false;
+        WinCorners.hide();
         winSure = false;   // por fuera de StradaOS la pueden cerrar (Recientes) o abrir otra vez
         if (winHeld) { winHeld = false; pauseAll(); }
         if (!winShown) return;
@@ -7298,6 +7301,8 @@ public class Main extends Activity {
         }
         if (premium && Prem.aauto()) aaWinLook(on);
         winBtnLook(ready, on);
+        if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical) WinCorners.show(this, winSent, 18 * s, premBg, Aauto.base(LIGHT));
+        else WinCorners.hide();
     }
 
     /** Fork, Aauto: con Waze o Maps en el lugar del mapa, detrás va una tarjeta lisa (si no, el otro mapa y sus botones se asoman por los bordes). */
@@ -12022,6 +12027,7 @@ public class Main extends Activity {
     }
 
     private void buildAauto() {
+        WinCorners.hide();   // cambian el fondo o las medidas: winLook las vuelve a poner
         premHeadViews.clear();
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; faroPillIc = null;
         carbMaintBox = null; carbSetOpen = null;
