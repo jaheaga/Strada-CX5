@@ -29,7 +29,7 @@ final class TwSource {
     private static int source = -1;
     private static Object tw;
     private static boolean failed;
-    private static long askedAt, claimedAt, sinceAt, lastAt, wantedAt;
+    private static long askedAt, answeredAt, claimedAt, sinceAt, lastAt, busyAt, wantedAt;
     private static int claims;
 
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
@@ -38,7 +38,8 @@ final class TwSource {
             int v = m.arg1 & 0xFF;
             if (v != source) Log.i(TAG, "fuente " + source + " -> " + v);
             source = v;
-            if (v == BT) { claims = 0; wantedAt = 0; }
+            answeredAt = SystemClock.elapsedRealtime();
+            if (v == BT) wantedAt = 0;   // «claims» no se borra: si la unidad la suelta sola, no se insiste sin fin
         }
     };
 
@@ -70,18 +71,26 @@ final class TwSource {
     /** Se llama cada vez que avanza el tiempo de la canción del celular (más o menos cada segundo), en el hilo principal. */
     static void playing(Context c) {
         long now = SystemClock.elapsedRealtime();
-        if (sinceAt == 0 || now - lastAt > 4000) sinceAt = now;     // empezó (o volvió) a sonar
+        if (sinceAt == 0 || now - lastAt > 4000) { sinceAt = now; claims = 0; }     // empezó (o volvió) a sonar
         lastAt = now;
-        if (source == BT || !open()) return;
-        if (now - askedAt > 5000) { askedAt = now; write(MSG_SOURCE, ASK); }   // por si se perdió un aviso; es una pregunta
+        if (!open()) return;
+        // se pregunta siempre, también con el Bluetooth activo: por si se perdió el aviso de un cambio
+        if (now - askedAt > (source == BT ? 15000 : 5000)) { askedAt = now; write(MSG_SOURCE, ASK); return; }
         boolean want = wantedAt > 0 && now - wantedAt < 10000;
-        if (source < 0 || now - sinceAt < 2500 || now - askedAt < 500) return;   // que alcance a contestar
-        if (source != 0 && !want) return;
+        if (source == BT) return;
+        if (!want) {
+            boolean busy;
+            try {
+                busy = ((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).isMusicActive()
+                    || android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.otherPlaying(Tw.PKG);
+            } catch (Throwable e) { busy = true; }
+            if (busy) busyAt = now;
+            // sola: la unidad contestó a la última pregunta que no hay fuente, y todo lleva 2,5 s callado
+            if (source != 0 || answeredAt < askedAt || now - sinceAt < 2500 || busyAt > 0 && now - busyAt < 2500) return;
+        }
         if (claims >= 3 || claimedAt > 0 && now - claimedAt < 4000) return;
         try {
-            AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
-            if (am.getMode() != AudioManager.MODE_NORMAL) return;
-            if (!want && (am.isMusicActive() || android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.otherPlaying(Tw.PKG))) return;
+            if (((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).getMode() != AudioManager.MODE_NORMAL) return;   // llamada
         } catch (Throwable e) { return; }
         claimedAt = now;
         claims++;
