@@ -75,7 +75,18 @@ public class MediaWatcher {
         watchAll(null);
     }
 
+    /**
+     * Fork: en Topway, NavRadio+ sigue diciendo «sonando» aunque la unidad ya haya pasado el sonido a otra fuente, y la
+     * tarjeta alternaba entre la emisora y la canción del celular (visto en el carro el 25 dic. 2026). La radio solo cuenta
+     * si la unidad informa que la fuente activa es la radio, o si no ha informado ninguna.
+     */
+    private static boolean radioSilent(MediaController m) {
+        try { return m != null && "com.navimods.radio".equals(m.getPackageName()) && TwSource.notRadio(); }
+        catch (Throwable e) { return false; }
+    }
+
     private static boolean playing(MediaController m) {
+        if (radioSilent(m)) return false;
         try {
             PlaybackState st = m.getPlaybackState();
             return st != null && (st.getState() == PlaybackState.STATE_PLAYING || st.getState() == PlaybackState.STATE_BUFFERING);
@@ -127,7 +138,7 @@ public class MediaWatcher {
             MediaController.Callback c = new MediaController.Callback() {
                 public void onPlaybackStateChanged(PlaybackState st) {
                     // otra app empezó a sonar y la que se muestra no: pasar a la que suena
-                    if (st != null && st.getState() == PlaybackState.STATE_PLAYING
+                    if (st != null && st.getState() == PlaybackState.STATE_PLAYING && !radioSilent(m)
                             && (current == null || (!current.getSessionToken().equals(m.getSessionToken()) && !playing(current)))) {
                         switchTo(m);
                     } else if (skipEmpty(current) && !same(current, m) && useful(m)) switchTo(m);
@@ -161,10 +172,10 @@ public class MediaWatcher {
             for (MediaController m : list) if (playing(m)) { best = m; break; }
             // nada suena: se mantiene la que se mostraba si sigue activa; si no, la primera de la lista
             if (best == null && current != null)
-                for (MediaController m : list) if (same(m, current)) { best = m; break; }
+                for (MediaController m : list) if (same(m, current) && !radioSilent(m)) { best = m; break; }
             // solo en la regresión (como la 2.54.0): la que se mostraba está vacía → la primera que tenga algo
             if (skipEmpty(best)) for (MediaController m : list) if (useful(m)) { best = m; break; }
-            if (best == null && !list.isEmpty()) best = list.get(0);
+            if (best == null) for (MediaController m : list) if (!radioSilent(m)) { best = m; break; }
         }
         switchTo(best);
     }
@@ -273,6 +284,7 @@ public class MediaWatcher {
     }
 
     private void emit() {
+        if (radioSilent(current)) return;
         final NowPlaying.Track t = new NowPlaying.Track();
         t.origin = "ms";
         // 2.54 r2: Z-Link con la sesión vacía

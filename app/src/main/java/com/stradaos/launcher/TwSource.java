@@ -21,7 +21,7 @@ import android.util.Log;
  */
 final class TwSource {
     private static final String TAG = "TwSource", NAME = "stradacx5src";
-    private static final int MSG_SOURCE = 0x0301, MSG_REQUEST = 0x9E11, ASK = 0xFF, MAIN = 0xC0, BT = 8;
+    private static final int MSG_SOURCE = 0x0301, MSG_REQUEST = 0x9E11, ASK = 0xFF, MAIN = 0xC0, RADIO = 1, BT = 8;
 
     private TwSource() { }
 
@@ -36,8 +36,10 @@ final class TwSource {
         @Override public void handleMessage(Message m) {
             if (m.what != MSG_SOURCE) return;
             int v = m.arg1 & 0xFF;
-            if (v != source) Log.i(TAG, "fuente " + source + " -> " + v);
+            boolean changed = v != source;
+            if (changed) Log.i(TAG, "fuente " + source + " -> " + v);
             source = v;
+            if (changed && android.os.Build.VERSION.SDK_INT >= 21) MediaWatcher.kick(null);   // que la tarjeta elija otra vez qué mostrar
             answeredAt = SystemClock.elapsedRealtime();
             if (v == BT) wantedAt = 0;   // «claims» no se borra: si la unidad la suelta sola, no se insiste sin fin
         }
@@ -64,6 +66,9 @@ final class TwSource {
 
     /** La persona tocó reproducir en la tarjeta con el Bluetooth: vale por 10 s. */
     static void wanted() { if (Tw.present) { wantedAt = SystemClock.elapsedRealtime(); claims = 0; } }
+
+    /** La unidad informó una fuente y no es la radio. */
+    static boolean notRadio() { return source >= 0 && source != RADIO; }
 
     /** El celular se desconectó. */
     static void gone() { claims = 0; sinceAt = 0; wantedAt = 0; claimedAt = 0; }
