@@ -318,6 +318,7 @@ public class NowPlaying {
                 t.playing = true;
                 ui.removeCallbacks(twPause);
                 ui.postDelayed(twPause, 3000);
+                TwSource.playing(ctx);   // fork: que suene sin abrir la app de fábrica
             } else if (twPlaying) t.playing = true;
             twLastPos = pos;
         }
@@ -325,6 +326,7 @@ public class NowPlaying {
             // el celular se desconectó (com.tw.bt borra la canción): se deja de mostrar
             if (btTitle == null && btArtist == null) return true;
             btTitle = null; btArtist = null; twPlaying = false; twLastPos = -1;
+            TwSource.gone();
             t.clear = true;
             t.playing = false;
         }
