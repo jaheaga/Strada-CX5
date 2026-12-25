@@ -12197,7 +12197,10 @@ public class Main extends Activity {
     }
 
     // ── Cálculo global de tamaño según configuración (dock_icon_size) ──
-    final int n = dockCount;
+    // fork: «Apps» y «Ajustes» ya tienen su botón fijo abajo; los de la barra no se repiten (si la persona puso otra app, sí va)
+    final List<Integer> slots = new ArrayList<Integer>();
+    for (int i = 0; i < dockCount; i++) { String t = dockTarget(i); if (!"fn:apps".equals(t) && !"fn:settings".equals(t)) slots.add(i); }
+    final int n = slots.size();
     int isz = prefs.getInt("dock_icon_size", 1);
     float ik = isz == 0 ? 0.86f : isz == 2 ? 1.12f : 1f;
     final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
@@ -12224,6 +12227,8 @@ public class Main extends Activity {
     gear.setBackground(gd);
     place(board, gear, x + (rw - btnSz) / 2f, bottomBound + 4, btnSz, btnSz);
     gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
+    // sostenido: los ajustes de Android, que antes abría el engranaje repetido de la barra
+    gear.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(4); return true; } });
 
     FrameLayout apps = circleIcon("apps", btnSz, btnSz * 0.82f, RED);
     place(board, apps, x + (rw - btnSz) / 2f, bottomBound + 4 + btnSz + gap, btnSz, btnSz);
@@ -12237,8 +12242,8 @@ public class Main extends Activity {
     list.setGravity(Gravity.CENTER);
 
     for (int i = 0; i < n; i++) {
-        final int idx = i;
-        String t = dockTarget(i);
+        final int idx = slots.get(i);
+        String t = dockTarget(idx);
         Drawable appIc = t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
         FrameLayout b = new FrameLayout(this);
         View inner;
@@ -12248,7 +12253,7 @@ public class Main extends Activity {
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
             inner = iv;
         } else {
-            String id = t.startsWith("fn:") ? t.substring(3) : dockDefault(i);
+            String id = t.startsWith("fn:") ? t.substring(3) : dockDefault(idx);
             FrameLayout tile = new FrameLayout(this);
             View g;
             float gs;
