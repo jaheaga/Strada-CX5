@@ -12255,16 +12255,20 @@ public class Main extends Activity {
         } else {
             String id = t.startsWith("fn:") ? t.substring(3) : dockDefault(idx);
             FrameLayout tile = new FrameLayout(this);
+            // fork: el mismo círculo y el mismo tamaño de ícono que el engranaje de abajo
+            GradientDrawable td = round(Aauto.tile(LIGHT), tsz / 2f);
+            td.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
+            tile.setBackground(td);
             View g;
             float gs;
             if ("apps".equals(id)) {
                 g = new Faro.Icon(this, Faro.I_APPS, Faro.pillIcon(LIGHT));
-                gs = tsz * 0.52f;
+                gs = tsz * 0.72f;
             } else {
-                ImageView iv = icon(dockFn(id)[2], tsz * 0.54f);
+                ImageView iv = icon(dockFn(id)[2], tsz * 0.72f);
                 iv.setColorFilter(Faro.pillIcon(LIGHT));
                 g = iv;
-                gs = tsz * 0.54f;
+                gs = tsz * 0.72f;
             }
             FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams((int) (gs * s), (int) (gs * s));
             glp.gravity = Gravity.CENTER;
