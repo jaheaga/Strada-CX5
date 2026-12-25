@@ -5078,7 +5078,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaRailClock = null; aaWinBack = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7259,6 +7259,14 @@ public class Main extends Activity {
         t += a.top <= 1 ? edge : in;
         r -= r >= o[0] + W - 1 ? edge : in;
         b -= b >= o[1] + H - 1 ? edge : in;
+        if (Prem.aauto() && !vertical) {
+            // fork: más ancha que en Cristal. Android se queda con los toques a unos 30 dp de la ventana, y ahí solo hay bordes
+            // de tarjetas; del lado de la barra de apps se deja más, para que sus íconos respondan (medido en el carro: 16 dp)
+            boolean railL = !noDock && aaRailX < mapX, colL = showPlayer && aaPlX < mapX;
+            boolean railR = !noDock && !railL, colR = showPlayer && !colL;
+            l = o[0] + a.left * s + (railL && !colL ? 16 : 5) * d;
+            r = o[0] + a.right * s - (railR && !colR ? 16 : 5) * d;
+        }
         android.graphics.Point z = new android.graphics.Point();
         getWindowManager().getDefaultDisplay().getRealSize(z);
         android.graphics.Rect br = MapWin.bars(root);
@@ -7296,9 +7304,12 @@ public class Main extends Activity {
     private void aaWinLook(boolean on) {
         if (aaWinBack == null) return;
         aaWinBack.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (aaWxBtn != null) aaWxBtn.setVisibility(on ? View.GONE : View.VISIBLE);
         if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
     }
-    private View aaWinBack;
+    private View aaWinBack, aaWxBtn;
+    private ImageView aaWx2Ic;
+    private TextView aaWx2Tv;
 
     private Drawable winIcon() {
         try { return getPackageManager().getApplicationIcon(winPkg()); } catch (Throwable e) { return null; }
@@ -10184,8 +10195,13 @@ public class Main extends Activity {
 
     /** Aauto: el botón de clima del reproductor (ícono, temperatura y estado). */
     private void renderAautoWx() {
-        if (aaWxIc == null) return;
         Weather.Now n = weatherNow;
+        if (aaWx2Tv != null) {
+            aaWx2Ic.setVisibility(n != null ? View.VISIBLE : View.GONE);
+            if (n != null) aaWx2Ic.setImageBitmap(asset("ic/" + Weather.icon(n.code, n.day) + ".png"));
+            aaWx2Tv.setText(n != null ? deg(n.temp) + "  " + I18n.t(Weather.describe(n.code)) : "");
+        }
+        if (aaWxIc == null) return;
         aaWxIc.setImageBitmap(n != null ? asset("ic/" + Weather.icon(n.code, n.day) + ".png") : asset("ic/cloud.png"));
         aaWxTemp.setText(n != null ? deg(n.temp) : "--°");
         aaWxDesc.setText(n != null ? I18n.t(Weather.describe(n.code)) : I18n.t("Clima"));
@@ -12023,9 +12039,17 @@ public class Main extends Activity {
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
         buildAaCard();
-        aaWinBack = new View(this);
-        GradientDrawable wb = round(Aauto.glass(LIGHT), 18);
-        aaWinBack.setBackground(wb);
+        // Android no deja subir la ventana a la franja de su barra de iconos: ahí va el clima, que así no tapa la carátula
+        LinearLayout wb = new LinearLayout(this);
+        wb.setGravity(Gravity.CENTER_VERTICAL);
+        aaWx2Ic = icon("cloud", 22);
+        wb.addView(aaWx2Ic, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
+        aaWx2Tv = tv("", 15, SOFT, true);
+        aaWx2Tv.setSingleLine(true);
+        aaWx2Tv.setPadding((int) (8 * s), 0, 0, 0);
+        wb.addView(aaWx2Tv);
+        aaWinBack = new FrameLayout(this);
+        placeWrap((FrameLayout) aaWinBack, wb, 24, 8);
         place(board, aaWinBack, mapX, mapY, mapW, mapH);
         aaWinLook(winShown);
         if (!noDock) buildAautoDock();
@@ -12378,6 +12402,8 @@ public class Main extends Activity {
         wxcLp.gravity = Gravity.CENTER;
         wxIn.addView(wxc, wxcLp);
         placeWrap(card, wxBtn, p, 8);
+        aaWxBtn = wxBtn;
+        if (winShown) wxBtn.setVisibility(View.GONE);
         wxBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
         renderAautoWx();
     }
@@ -12641,6 +12667,8 @@ public class Main extends Activity {
         wxcLp.gravity = Gravity.CENTER;
         wxIn.addView(wxc, wxcLp);
         placeWrap(card, wxBtn, p, 8);
+        aaWxBtn = wxBtn;
+        if (winShown) wxBtn.setVisibility(View.GONE);
         wxBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
         renderAautoWx();
     }
