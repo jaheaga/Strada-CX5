@@ -364,6 +364,8 @@ public class MediaWatcher {
     private static boolean screenApp(MediaController m) {
         try {
             String p = m.getPackageName();
+            // fork: la radio no confirma los botones, y el reintento saltaría varias emisoras; recibe el botón una vez, por command()
+            if ("com.navimods.radio".equals(p)) return false;
             return p != null && !Tw.PKG.equals(p) && !isZlink(p) && useful(m);
         } catch (Throwable e) { return false; }
     }

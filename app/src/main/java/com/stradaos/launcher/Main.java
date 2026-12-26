@@ -16819,7 +16819,9 @@ public class Main extends Activity {
                 // 2.55.2 (Phil Gable): SOPORTE SOLO PARA PANTALLAS TW (com.tw.bt). Con una app de música de la pantalla
                 // (Apple Music…) los botones se iban al Bluetooth de la TW. Si el Bluetooth de la TW no suena y una app de
                 // la pantalla suena (o fue la última en sonar), le llegan a ella. En las demás pantallas no entra aquí.
-                if (Tw.present && !twAppTestOff && SDK >= 21 && mediaWatcher != null && nowPlaying != null && !nowPlaying.twPlaying()) {
+                // Fork: con el Bluetooth en la tarjeta y ninguna app sonando, el botón es para el celular (y pide el sonido, TwSource)
+                boolean btCard = "Bluetooth".equals(curSource) && SDK >= 21 && !MediaWatcher.otherPlaying(Tw.PKG);
+                if (Tw.present && !btCard && !twAppTestOff && SDK >= 21 && mediaWatcher != null && nowPlaying != null && !nowPlaying.twPlaying()) {
                     try {
                         String app = mediaWatcher.twCommand(which, nowPlaying.twMovedAt());
                         if (app != null) done = true;   // r2: cada camino y su resultado quedan en el registro (MediaWatcher.twStep)

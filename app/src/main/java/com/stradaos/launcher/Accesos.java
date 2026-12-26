@@ -185,7 +185,7 @@ final class Accesos {
             icons.add(r.activityInfo.packageName + "/" + r.activityInfo.name);
         List<App> out = new ArrayList<App>();
         for (ApplicationInfo ap : pm.getInstalledApplications(0)) {
-            if (!ap.enabled || ap.packageName.startsWith("com.stradaos.")) continue;
+            if (!ap.enabled || (ap.packageName.startsWith("com.stradaos.") || ap.packageName.equals(c.getPackageName()))) continue;
             App x = new App();
             x.pkg = ap.packageName;
             ActivityInfo any = null;
@@ -328,7 +328,7 @@ final class Accesos {
         PackageManager pm = c.getPackageManager();
         try {
             for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_CREATE_SHORTCUT), 0))
-                if (!r.activityInfo.packageName.startsWith("com.stradaos.") && canOpen(pm, c.getPackageName(), r.activityInfo)) out.add(r);
+                if (!r.activityInfo.packageName.startsWith("com.stradaos.") && !r.activityInfo.packageName.equals(c.getPackageName()) && canOpen(pm, c.getPackageName(), r.activityInfo)) out.add(r);
             java.util.Collections.sort(out, new ResolveInfo.DisplayNameComparator(pm));
         } catch (Throwable e) { Guard.log("Accesos de otras apps: " + e); }
         return out;
