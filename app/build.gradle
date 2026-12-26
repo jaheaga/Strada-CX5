@@ -37,7 +37,7 @@ android {
         minSdk play ? 23 : 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
         targetSdk play ? 36 : 28
-        versionCode 130
+        versionCode 131
         versionName '1.1.0'   // numeración propia; la base oficial está en Updates.BASE
         manifestPlaceholders = [appLabel: 'Strada CX-5']
     }

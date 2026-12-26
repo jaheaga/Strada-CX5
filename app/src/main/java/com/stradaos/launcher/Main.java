@@ -1745,6 +1745,32 @@ public class Main extends Activity {
     private int stormCount;
     private boolean noImmersive;
 
+    /**
+     * Fork: en la TS10S los botones de Android quedaron encima de la hora y el clima (26 dic. 2026). Con la app del mapa en su
+     * ventana, StradaOS no tiene el foco y onWindowFocusChanged no vuelve a pedir la pantalla completa. Se mira cada 4 s; si la
+     * barra está a la vista dos veces seguidas se pide de nuevo, hasta 3 veces por cada vuelta a StradaOS.
+     */
+    private int barSeen, barTries;
+    private final Runnable barWatch = new Runnable() { public void run() {
+        h.removeCallbacks(this);
+        if (!winStarted || isFinishing() || SDK < 30) return;
+        h.postDelayed(this, 4000);
+        if (!winShown || hlOpen || noImmersive) { barSeen = 0; return; }
+        try {
+            if (!Bars.statusShown(getWindow())) { barSeen = 0; return; }
+            if (++barSeen < 2 || barTries >= 3) return;
+            barSeen = 0;
+            barTries++;
+            android.util.Log.i("StradaVentana", "barra de Android a la vista: se esconde otra vez (" + barTries + ")");
+            Bars.status(getWindow(), true);   // repetir la misma petición no hace nada: primero se suelta
+            h.postDelayed(new Runnable() { public void run() {
+                if (isFinishing() || hlOpen || noImmersive) return;
+                try { Bars.status(getWindow(), false); } catch (Throwable ignored) { }
+                immersive();
+            } }, 150);
+        } catch (Throwable ignored) { }
+    } };
+
     private void immersive() {
         if (noImmersive) return;
         // 2.21.1 (PR #26 de wsx79): «Ocultar la barra del sistema» esconde también la barra de navegación (abajo o
@@ -7336,6 +7362,9 @@ public class Main extends Activity {
     @Override protected void onStart() {
         super.onStart();
         winStarted = true;
+        barSeen = barTries = 0;
+        h.removeCallbacks(barWatch);
+        h.postDelayed(barWatch, 4000);
         if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         if (hlWin != null) { hlWin.onStart(); hlSoon(350, false); }
@@ -7344,6 +7373,7 @@ public class Main extends Activity {
     @Override protected void onStop() {
         super.onStop();
         winStarted = false;
+        h.removeCallbacks(barWatch);
         WinCorners.hide();
         if (hlWin != null) hlWin.onStop();
         winSure = false;   // por fuera de StradaOS la pueden cerrar (Recientes) o abrir otra vez

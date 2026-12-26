@@ -27,6 +27,20 @@ class Bars {
         content.requestApplyInsets();
     }
 
+    /** Fork: la barra de estado está a la vista (la que asoma un momento al deslizar no cuenta). */
+    static boolean statusShown(Window w) {
+        WindowInsets in = w.getDecorView().getRootWindowInsets();
+        return in != null && in.isVisible(WindowInsets.Type.statusBars());
+    }
+
+    /** Fork: muestra o esconde solo la barra de estado. */
+    static void status(Window w, boolean show) {
+        WindowInsetsController c = w.getInsetsController();
+        if (c == null) return;
+        if (show) c.show(WindowInsets.Type.statusBars());
+        else c.hide(WindowInsets.Type.statusBars());
+    }
+
     static void navigation(Window w, boolean hide) {
         WindowInsetsController c = w.getInsetsController();
         if (c == null) return;
