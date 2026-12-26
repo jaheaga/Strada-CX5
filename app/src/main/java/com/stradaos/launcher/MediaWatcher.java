@@ -81,8 +81,10 @@ public class MediaWatcher {
      * tarjeta alternaba entre la emisora y la canción del celular (visto en el carro el 25 dic. 2026). La radio solo cuenta
      * si la unidad informa que la fuente activa es la radio, o si no ha informado ninguna.
      */
-    private static boolean radioSilent(MediaController m) {
-        try { return m != null && "com.navimods.radio".equals(m.getPackageName()) && TwSource.notRadio(); }
+    private static boolean radioSilent(MediaController m) { return isRadio(m) && TwSource.notRadio(); }
+
+    private static boolean isRadio(MediaController m) {
+        try { return m != null && "com.navimods.radio".equals(m.getPackageName()); }
         catch (Throwable e) { return false; }
     }
 
@@ -394,6 +396,9 @@ public class MediaWatcher {
      */
     private MediaController twTarget(long btMovedAt) {
         for (MediaController m : all) if (playing(m) && screenApp(m)) return m;
+        // fork: con la radio sonando (o en la tarjeta) el botón es para ella, no para la app que quedó en pausa
+        for (MediaController m : all) if (isRadio(m) && playing(m)) return null;
+        if (isRadio(current) && !radioSilent(current)) return null;
         if (twAppToken == null || twAppAt <= btMovedAt || SystemClock.elapsedRealtime() - twAppAt > 10 * 60 * 1000L) return null;
         for (MediaController m : all) {
             try { if (twAppToken.equals(m.getSessionToken()) && screenApp(m) && !radioSilent(m)) return m; } catch (Throwable ignored) { }
