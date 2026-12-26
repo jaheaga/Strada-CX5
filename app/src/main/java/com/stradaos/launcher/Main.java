@@ -627,6 +627,8 @@ public class Main extends Activity {
             board.getLocationInWindow(b);
             float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
             int col = v == aaWinBack ? 1 : !noDock && x >= aaRailX && x <= aaRailX + aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
+            if (aaRailList != null && v.getParent() == aaRailList) return 10000000L + v.getTop();
+            if (col == 0 && y > aaRailY + aaRailH / 2) return 20000000L + (long) y;
             return col * 100000000L + (long) Math.max(0, y / 16) * 10000 + (long) Math.max(0, x);
         }
         public int compare(View a, View b) { long d = at(a) - at(b); return d < 0 ? -1 : d > 0 ? 1 : 0; }
@@ -4819,7 +4821,6 @@ public class Main extends Activity {
     /** Lo que hace el botón N: "app:…" o "fn:…". Si la app elegida ya no está instalada, vuelve a lo de siempre. */
     private String dockTarget(int i) {
         String t = prefs.getString("dock_" + i, null);
-        if ("fn:none".equals(t)) return premium && Prem.aauto() ? t : "fn:" + dockDefault(i);   // fork: quitado; los demás temas no dejan huecos
         if (t != null && t.startsWith("app:")) {
             if (compOk(t.substring(4))) return t;
             t = null;
@@ -4839,7 +4840,7 @@ public class Main extends Activity {
         String t = dockTarget(i);
         if (t.startsWith("app:")) return labelOf(t.substring(4));
         String id = t.substring(3);
-        return "none".equals(id) ? "Quitado" : "web".equals(id) ? "Navegador" : dockFn(id)[1];
+        return "web".equals(id) ? "Navegador" : dockFn(id)[1];
     }
 
     /** Pack de íconos elegido (2.19); null = íconos de siempre. */
@@ -5316,7 +5317,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7602,7 +7603,7 @@ public class Main extends Activity {
     private static final int WIN_B = 44;
 
     private void winBtnLook(boolean ready, boolean on) {
-        boolean rail = premium && Prem.aauto() && (aaMapIv != null || !prefs.getBoolean("aa_map_btn", true));
+        boolean rail = premium && Prem.aauto() && !noDock && !vertical;   // con barra, el botón va ahí (o la persona lo quitó)
         if (rail) aaMapLook(on);
         if (!ready || rail) {
             if (winBtn != null && winBtn.getParent() instanceof ViewGroup) ((ViewGroup) winBtn.getParent()).removeView(winBtn);
@@ -13293,6 +13294,7 @@ public class Main extends Activity {
     /** Fork: el botón del mapa, en la barra: va y vuelve entre nuestro mapa y Waze o Maps; sostenido, se elige cuál. */
     private ImageView aaMapIv;
     private FrameLayout aaMapHit;
+    private LinearLayout aaRailList;
 
     private FrameLayout aaMapBtn(float size) {
         FrameLayout f = aaMapHit = new FrameLayout(this), tile = new FrameLayout(this);
@@ -13386,6 +13388,7 @@ public class Main extends Activity {
      */
     private void buildAautoDock() {
     aaMapIv = null;
+    aaRailList = null;
     float rw = aaRailW;
     float x = aaRailX;
     float y = aaRailY, rh = aaRailH;
@@ -13463,7 +13466,8 @@ public class Main extends Activity {
     // ── Cálculo global de tamaño según configuración (dock_icon_size) ──
     // fork: «Apps» y «Ajustes» ya tienen su botón fijo abajo; los de la barra no se repiten (si la persona puso otra app, sí va)
     final List<Integer> slots = new ArrayList<Integer>();
-    for (int i = 0; i < dockCount; i++) { String t = dockTarget(i); if (aaDockShown(t)) slots.add(i); }
+    final List<String[]> dock = aaDock();
+    for (int i = 0; i < dock.size(); i++) slots.add(i);
     if (MapWin.possible() && !vertical && prefs.getBoolean("aa_map_btn", true)) slots.add(Math.min(2, slots.size()), -1);   // el botón del mapa (antes flotaba sobre la carátula)
     final int n = slots.size();
     int isz = prefs.getInt("dock_icon_size", 1);
@@ -13506,14 +13510,15 @@ public class Main extends Activity {
     // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
     if (n <= 0) return;
 
-    LinearLayout list = new LinearLayout(this);
+    LinearLayout list = aaRailList = new LinearLayout(this);
     list.setOrientation(LinearLayout.VERTICAL);
     list.setGravity(Gravity.CENTER);
 
     for (int i = 0; i < n; i++) {
         final int idx = slots.get(i);
         if (idx < 0) { list.addView(aaMapBtn(tsz), new LinearLayout.LayoutParams((int) (rw * s), (int) (item * s))); continue; }
-        String t = dockTarget(idx);
+        final String[] slot = dock.get(idx);
+        String t = slot[0];
         Drawable appIc = t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
         FrameLayout b = new FrameLayout(this);
         View inner;
@@ -13523,7 +13528,7 @@ public class Main extends Activity {
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
             inner = iv;
         } else {
-            String id = t.startsWith("fn:") ? t.substring(3) : dockDefault(idx);
+            String id = t.substring(t.indexOf(':') + 1);
             FrameLayout tile = new FrameLayout(this);
             // fork: el mismo círculo y el mismo tamaño de ícono que el engranaje de abajo
             GradientDrawable td = round(Aauto.tile(LIGHT), tsz / 2f);
@@ -13548,10 +13553,10 @@ public class Main extends Activity {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (tsz * s), (int) (tsz * s));
         lp.gravity = Gravity.CENTER;
         b.addView(inner, lp);
-        b.setContentDescription(t.startsWith("app:") ? labelOf(t.substring(4)) : I18n.t(dockFn(t.substring(3))[1]));
+        b.setContentDescription(aaDockName(slot));
         list.addView(b, new LinearLayout.LayoutParams((int) (rw * s), (int) (item * s)));
-        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runDock(idx); } });
-        b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { dockMenu(idx, null); return true; } });
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runTarget(slot[0], aaDockName(slot)); } });
+        b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { aaDockMenu(idx, null); return true; } });
     }
 
     float listH = item * n;
@@ -15642,8 +15647,9 @@ public class Main extends Activity {
             .show();
     }
 
-    private void runDock(int i) {
-        String t = dockTarget(i);
+    private void runDock(int i) { runTarget(dockTarget(i), dockName(i)); }
+
+    private void runTarget(String t, String name) {
         if (t.startsWith("app:")) {
             try {
                 Intent it = new Intent(Intent.ACTION_MAIN);
@@ -15652,7 +15658,7 @@ public class Main extends Activity {
                 it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
                 startActivity(it);
             } catch (Throwable e) {
-                toast("No se pudo abrir «" + dockName(i) + "». Déjalo presionado para elegir otra app.");
+                toast("No se pudo abrir «" + name + "». Déjalo presionado para elegir otra app.");
             }
             return;
         }
@@ -15690,53 +15696,104 @@ public class Main extends Activity {
 
 
     /** Menú del botón N: cambiar app o función, cambiar nombre, volver a lo de siempre. */
-    /** Fork, Aauto: ese botón sale en la barra (Ajustes y Apps ya tienen el suyo, fijo). */
-    private static boolean aaDockShown(String t) { return !"fn:apps".equals(t) && !"fn:settings".equals(t) && !"fn:none".equals(t); }
+    // ── fork: la barra de Aauto tiene su propia lista (se agrega, se quita y se ordena); los demás temas usan los lugares numerados ──
 
-    /** Fork, Aauto: pone un botón más: en un lugar quitado o, si no hay, en uno nuevo (hasta 10). */
-    private void dockAdd(Runnable after) {
-        int at = -1;
-        for (int i = 0; i < dockCount && at < 0; i++) if ("fn:none".equals(dockTarget(i))) at = i;
-        if (at < 0) {
-            if (dockCount >= 10) { toast("Ya no caben más. Quita uno primero"); return; }
-            // el último lugar es el de «Apps» mientras no se le ponga otra cosa: al crecer la barra, pasa al nuevo
-            at = prefs.contains("dock_" + (dockCount - 1)) ? dockCount : dockCount - 1;
-            prefs.edit().putInt("dock_count", dockCount + 1).putString("dock_" + at, "fn:none").apply();
-            dockCount++;
+    private static final int AA_DOCK_MAX = 12;
+
+    /** Cada botón: {destino, nombre propio o ""}. Sin lista guardada: Radio, Bluetooth y lo que la persona ya hubiera puesto. */
+    private List<String[]> aaDock() {
+        List<String[]> l = new ArrayList<String[]>();
+        String j = prefs.getString("aa_dock", null);
+        if (j != null) try {
+            org.json.JSONArray a = new org.json.JSONArray(j);
+            for (int i = 0; i < a.length() && l.size() < AA_DOCK_MAX; i++) {
+                String t = a.getJSONArray(i).getString(0);
+                if (t.startsWith("fn:") || t.startsWith("app:") && compOk(t.substring(4))) l.add(new String[]{t, a.getJSONArray(i).optString(1, "")});
+            }
+            return l;
+        } catch (Throwable e) { l.clear(); }
+        for (int i = 0; i < dockCount; i++) {
+            String t = dockTarget(i);
+            if ("fn:apps".equals(t) || "fn:settings".equals(t)) continue;   // ya tienen su botón fijo
+            if (prefs.contains("dock_" + i) || "fn:radio".equals(t) || "fn:bt".equals(t)) l.add(new String[]{t, prefs.getString("dock_" + i + "_name", "").trim()});
         }
-        pickDock(at, after);
+        return l;
     }
 
-    /** Fork, Aauto: lo cambia de lugar con el vecino que se ve. */
-    private void dockMove(int i, int dir, Runnable after) {
-        int j = i + dir;
-        while (j >= 0 && j < dockCount && !aaDockShown(dockTarget(j))) j += dir;
-        if (j < 0 || j >= dockCount) { toast(dir < 0 ? "Ya es el primero" : "Ya es el último"); return; }
-        String a = dockTarget(i), b = dockTarget(j), an = prefs.getString("dock_" + i + "_name", null), bn = prefs.getString("dock_" + j + "_name", null);
-        SharedPreferences.Editor e = prefs.edit().putString("dock_" + i, b).putString("dock_" + j, a);
-        if (bn == null) e.remove("dock_" + i + "_name"); else e.putString("dock_" + i + "_name", bn);
-        if (an == null) e.remove("dock_" + j + "_name"); else e.putString("dock_" + j + "_name", an);
-        e.apply();
+    private void aaDockSave(List<String[]> l, Runnable after) {
+        org.json.JSONArray a = new org.json.JSONArray();
+        for (String[] b : l) a.put(new org.json.JSONArray(java.util.Arrays.asList(b)));
+        prefs.edit().putString("aa_dock", a.toString()).apply();
         dockChanged(after);
+    }
+
+    private String aaDockName(String[] b) {
+        if (b[1].length() > 0) return b[1];
+        if (b[0].startsWith("app:")) return labelOf(b[0].substring(4));
+        for (String[] f : aaFnRows()) if (f[0].equals(b[0])) return I18n.t(f[1]);
+        return b[0].substring(3);
+    }
+
+    /** Las funciones que se pueden poner: todas menos Apps y los ajustes de StradaOS, que ya están fijos abajo. */
+    private static List<String[]> aaFnRows() {
+        List<String[]> l = new ArrayList<String[]>();
+        for (String[] f : fnRows()) if (!"fn:apps".equals(f[0]) && !"fn:strada".equals(f[0])) l.add(f);
+        return l;
+    }
+
+    /** at < 0: uno nuevo, al final. */
+    private void aaDockPick(final int at, final Runnable after) {
+        if (at < 0 && aaDock().size() >= AA_DOCK_MAX) { toast("Ya no caben más. Quita uno primero"); return; }
+        final TargetCb save = new TargetCb() { public void on(String target) {
+            List<String[]> l = aaDock();
+            String[] b = {target, ""};
+            if (at >= 0 && at < l.size()) l.set(at, b); else l.add(b);
+            aaDockSave(l, after);
+            toast("Guardado: " + aaDockName(b));
+        }};
+        List<String[]> extra = new ArrayList<String[]>();
+        extra.add(new String[]{"fns", "★  Funciones de StradaOS (Música, Navegación, Android Auto…)", "apps"});
+        pickAppAcc(at < 0 ? "¿Qué abre el botón nuevo?" : "¿Qué abre este botón?", extra, new TargetCb() { public void on(String target) {
+            if ("fns".equals(target)) pickApp("Función del botón", aaFnRows(), null, false, save); else save.on(target);
+        }});
+    }
+
+    private void aaDockMenu(final int at, final Runnable after) {
+        final List<String[]> l = aaDock();
+        if (at < 0 || at >= l.size()) return;
+        new TB(this, dlg())
+            .setTitle(aaDockName(l.get(at)))
+            .setItems(new String[]{"Cambiar app o función", "Cambiar el nombre", "Mover arriba", "Mover abajo", "Quitar de la barra", "Agregar otro botón"},
+                new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    if (w == 0) aaDockPick(at, after);
+                    else if (w == 1) askText("Nombre del botón", aaDockName(l.get(at)), new TextCb() { public void on(String v) {
+                        l.get(at)[1] = v == null ? "" : v.trim();
+                        aaDockSave(l, after);
+                    }});
+                    else if (w == 2 || w == 3) {
+                        int to = at + (w == 2 ? -1 : 1);
+                        if (to < 0 || to >= l.size()) { toast(w == 2 ? "Ya es el primero" : "Ya es el último"); return; }
+                        java.util.Collections.swap(l, at, to);
+                        aaDockSave(l, after);
+                    } else if (w == 4) {
+                        l.remove(at);
+                        aaDockSave(l, after);
+                        toast("Quitado. Para poner otro: Ajustes, Barra de apps");
+                    } else aaDockPick(-1, after);
+                }})
+            .setNegativeButton("Cerrar", null)
+            .show();
     }
 
     private void dockMenu(final int i, final Runnable after) {
         final String def = dockFn(dockDefault(i))[1];
-        boolean aaMenu = premium && Prem.aauto() && !"fn:none".equals(dockTarget(i));   // fork
         new TB(this, dlg())
-            .setTitle(aaMenu ? dockName(i) : "Botón " + (i + 1) + " · " + dockName(i))
-            .setItems(aaMenu ? new String[]{"Cambiar app o función", "Cambiar el nombre", "Restablecer (" + ("web".equals(dockDefault(i)) ? "Navegador" : def) + ")", "Quitar de la barra", "Mover arriba", "Mover abajo"}
-                    : new String[]{"Cambiar app o función", "Cambiar el nombre", "Restablecer (" + ("web".equals(dockDefault(i)) ? "Navegador" : def) + ")"},
+            .setTitle("Botón " + (i + 1) + " · " + dockName(i))
+            .setItems(new String[]{"Cambiar app o función", "Cambiar el nombre", "Restablecer (" + ("web".equals(dockDefault(i)) ? "Navegador" : def) + ")"},
                 new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
                         if (w == 0) pickDock(i, after);
                         else if (w == 1) renameDock(i, after);
-                        else if (w == 4 || w == 5) dockMove(i, w == 4 ? -1 : 1, after);
-                        else if (w == 3) {
-                            prefs.edit().putString("dock_" + i, "fn:none").remove("dock_" + i + "_name").apply();
-                            toast("Quitado. Para poner otro: Ajustes, Barra de apps");
-                            dockChanged(after);
-                        }
                         else {
                             prefs.edit().remove("dock_" + i).remove("dock_" + i + "_name").apply();
                             toast("Botón restablecido");
@@ -20792,17 +20849,22 @@ public class Main extends Activity {
             final boolean aaDock = premium && Prem.aauto();   // fork: se ponen, se quitan y se ordenan
             final Runnable dockBack = new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } };
             if (aaDock) {
-                row(c, "Agregar un botón", "Cualquier app instalada o una función de StradaOS", null, new Runnable() { public void run() { dockAdd(dockBack); } });
+                row(c, "Agregar un botón", "Cualquier app instalada o una función de StradaOS", null, new Runnable() { public void run() { aaDockPick(-1, dockBack); } });
                 toggle(c, "Botón del mapa", "Cambia entre nuestro mapa y Waze o Google Maps", prefs.getBoolean("aa_map_btn", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("aa_map_btn", i == 1).apply(); rebuild(); showSettings(settingsCat);
                 }});
             }
-        for (int i = 0; i < dockCount; i++) {
+        if (aaDock) {
+            List<String[]> l = aaDock();
+            for (int i = 0; i < l.size(); i++) {
+                final int idx = i;
+                row(c, aaDockName(l.get(i)), "Toca para cambiarlo, moverlo o quitarlo", null, new Runnable() { public void run() { aaDockMenu(idx, dockBack); } });
+            }
+        } else for (int i = 0; i < dockCount; i++) {
             final int idx = i;
             String t = dockTarget(i);
-            if (aaDock && !aaDockShown(t)) continue;
             String what = t.startsWith("app:") ? "App: " + labelOf(t.substring(4)) : "Función: " + ("web".equals(t.substring(3)) ? "Navegador web" : dockFn(t.substring(3))[1]);
-            row(c, aaDock ? dockName(i) : "Botón " + (i + 1) + " · " + dockName(i), aaDock ? what + ". Toca para cambiarlo, moverlo o quitarlo" : what, null, new Runnable() { public void run() {
+            row(c, "Botón " + (i + 1) + " · " + dockName(i), what, null, new Runnable() { public void run() {
                 dockMenu(idx, new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } });
             }});
         }
@@ -23828,6 +23890,13 @@ public class Main extends Activity {
     }
 
     private void accToDock(final Accesos.A a) {
+        if (premium && Prem.aauto()) {   // fork: un botón más
+            List<String[]> l = aaDock();
+            if (l.size() >= AA_DOCK_MAX) { toast("Ya no caben más. Quita uno primero"); return; }
+            l.add(new String[]{"app:" + a.target(), ""});
+            aaDockSave(l, null);
+            return;
+        }
         String[] it = new String[dockCount];
         for (int i = 0; i < it.length; i++) it[i] = I18n.t("Botón " + (i + 1) + " · " + dockName(i));
         new TB(this, dlg()).raw()
