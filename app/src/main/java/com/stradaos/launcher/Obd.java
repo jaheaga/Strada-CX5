@@ -741,15 +741,18 @@ public class Obd {
     /** Sin datos del auto más de este tiempo (auto apagado), el viaje siguiente empieza de cero. */
     static final long TRIP_GAP_MS = 30 * 60000L;
     private static final Object TRIP = new Object();
+    /** Fork: en el Mazda, viaje nuevo cada vez que se enciende (3 min sin datos del escáner). En los demás, lo de siempre. */
+    private static volatile long tripGap = TRIP_GAP_MS;
     private static double tripL, tripKm;
     private static long tripFuelAt, tripLast, tripSaved;
 
     /** El viaje que iba (si el auto se apagó hace menos de {@link #TRIP_GAP_MS}, sigue; si no, empieza de cero). */
     private static void tripLoad() {
+        try { if (Cx5Car.present(app)) tripGap = 3 * 60000L; } catch (Throwable ignored) { }
         synchronized (TRIP) {
             SharedPreferences p = prefs(app);
             long t = p.getLong("obd_trip_t", 0), now = System.currentTimeMillis();
-            boolean keep = t > 0 && now - t >= 0 && now - t < TRIP_GAP_MS;
+            boolean keep = t > 0 && now - t >= 0 && now - t < tripGap;
             tripL = keep ? p.getFloat("obd_trip_l", 0) : 0;
             tripKm = keep ? p.getFloat("obd_trip_km", 0) : 0;
             tripLast = keep ? t : 0;
@@ -761,7 +764,7 @@ public class Obd {
     /** Llegó un dato del viaje: si el auto estuvo apagado mucho rato, el viaje empieza de nuevo. Dentro de TRIP. */
     private static void tripTouch() {
         long now = System.currentTimeMillis();
-        if (tripLast > 0 && (now - tripLast > TRIP_GAP_MS || now < tripLast)) {
+        if (tripLast > 0 && (now - tripLast > tripGap || now < tripLast)) {
             tripL = 0; tripKm = 0; tripFuelAt = 0;
             AVG.value = Float.NaN;
             AVG.clearHistory();
@@ -778,7 +781,8 @@ public class Obd {
             tripTouch();
             if (tripFuelAt > 0) {
                 float dt = (now - tripFuelAt) / 1000f;
-                if (dt > 0 && dt <= 5) tripL += lph * dt / 3600f;
+                // fork: el mismo plazo que los kilómetros (antes 5 s): con un escáner lento faltaba gasolina y el promedio salía de más
+                if (dt > 0 && dt <= DIST_GAP_MS / 1000f) tripL += lph * dt / 3600f;
             }
             tripFuelAt = now;
         }
