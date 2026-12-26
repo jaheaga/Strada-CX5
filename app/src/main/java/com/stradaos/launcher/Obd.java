@@ -1029,6 +1029,8 @@ public class Obd {
     static Float decode(int pid, byte[] b) { return Elm.value(pid, b); }
 
     /** Decide las alertas con los valores actuales. */
+    private static long voltOffSaid;
+
     private static void evaluate() {
         long now = System.currentTimeMillis();
         boolean engineOn = RPM.has() && RPM.value > 400;
@@ -1036,7 +1038,17 @@ public class Obd {
         for (Sensor s : ALL) {
             int raw = s.rawLevel();
             // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
-            if (s == VOLT && !engineOn && s.value > 11.8f) raw = OK;
+            // fork: con menos de 6 V el escáner ni prendería: es una lectura falsa (el 26 dic. 2026, al poner el contacto, decía
+            // «0,0 V» y avisaba cada 20 s). Con el motor apagado, solo si de verdad está baja, y una vez cada 30 min
+            if (s == VOLT && s.value < 6f) raw = OK;
+            if (s == VOLT && !engineOn && s.value > 11.3f) raw = OK;
+            if (s == VOLT && !engineOn && raw != OK && s.badSince != 0 && now - s.badSince >= s.holdS * 1000L) {
+                if (now - voltOffSaid < 30 * 60000L && now >= voltOffSaid) { s.level = WARN; continue; }
+                voltOffSaid = now;
+                s.level = WARN;
+                raise(s.key, WARN, "Batería baja con el motor apagado: " + s.full(), "Enciende el motor o apaga la pantalla para no descargarla.");
+                continue;
+            }
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
             if (s == LOAD && !engineOn) raw = OK;
             if (!s.enabled) raw = OK;
