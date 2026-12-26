@@ -667,7 +667,11 @@ public class Obd {
                 if (v != null) { s.push(v); got++; }
             }
             // consumo: el dato del auto (PID 5E), el MAF o, en los Kia/Hyundai sin MAF, la presión del múltiple
-            float lph = fuelRateLph();
+            // fork: con el contacto o el motor apagados los sensores conservan su última lectura; si se seguía sumando, el viaje
+            // gastaba gasolina que no existía y nunca empezaba de cero
+            boolean engine = got > 1 && (!RPM.has() || RPM.value > 200);
+            float lph = engine ? fuelRateLph() : Float.NaN;
+            if (!engine) tripPause();
             if (!Float.isNaN(lph)) {
                 FUEL_H.push(lph);
                 if (SPEED.has() && SPEED.value > 3)
@@ -799,6 +803,14 @@ public class Obd {
                     .putLong("obd_trip_t", tripLast).apply();
             }
         }
+    }
+
+    /** Motor apagado: lo que pase hasta la próxima lectura no es gasolina gastada. */
+    private static void tripPause() { synchronized (TRIP) { tripFuelAt = 0; } }
+
+    /** El viaje es el de ahora: llegó algún dato suyo hace menos que el plazo para empezar otro. */
+    static boolean tripFresh() {
+        synchronized (TRIP) { long d = System.currentTimeMillis() - tripLast; return tripLast > 0 && d >= 0 && d < tripGap; }
     }
 
     /** Kilómetros del viaje (para Ajustes). */

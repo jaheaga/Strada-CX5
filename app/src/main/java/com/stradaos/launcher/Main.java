@@ -18094,6 +18094,7 @@ public class Main extends Activity {
         cx5FuelTv = lastValue(a);
         row(a, "Consumo de este viaje", "Desde que se enciende el carro, con el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca",
             tripFuelText(), new Runnable() { public void run() { cx5TripCal(); } });
+        cx5TripTv = valueOf(a);
         segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
             prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
         }});
@@ -18132,7 +18133,7 @@ public class Main extends Activity {
      * corrige con el factor «cx5_trip_cal» que sale de comparar un viaje con el tablero.
      */
     private String tripFuelText() {
-        float v = Obd.running() && Obd.AVG.has() ? Obd.AVG.value * prefs.getFloat("cx5_trip_cal", 1f) : Float.NaN;
+        float v = Obd.running() && Obd.AVG.has() && Obd.tripFresh() ? Obd.AVG.value * prefs.getFloat("cx5_trip_cal", 1f) : Float.NaN;
         return Cx5Car.fuelText(v, prefs.getInt("cx5_fuel", 0));
     }
 
@@ -18154,12 +18155,13 @@ public class Main extends Activity {
     }
 
     /** Estado que se actualiza solo mientras se ve Mi CX-5 (antes quedaba como estaba al abrir la página). */
-    private TextView cx5FuelTv, cx5TempTv, cx5DoorsTv;
+    private TextView cx5FuelTv, cx5TempTv, cx5DoorsTv, cx5TripTv;
 
     private void cx5LivePaint() {
         if (settingsView == null || settingsCat != C_CX5) return;
         if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0))));
         if (cx5TempTv != null) cx5TempTv.setText(I18n.t(Cx5Car.coolantText()));
+        if (cx5TripTv != null) cx5TripTv.setText(I18n.t(tripFuelText()));
         if (cx5DoorsTv != null) cx5DoorsTv.setText(I18n.t(Cx5Car.doorsText()));
     }
 
@@ -18169,6 +18171,17 @@ public class Main extends Activity {
             if (!(card.getChildAt(i) instanceof LinearLayout)) continue;
             LinearLayout r = (LinearLayout) card.getChildAt(i);
             View v = r.getChildAt(r.getChildCount() - 1);
+            return v instanceof TextView ? (TextView) v : null;
+        }
+        return null;
+    }
+
+    /** Lo mismo cuando la fila se toca: el valor va antes de la flecha. */
+    private static TextView valueOf(LinearLayout card) {
+        for (int i = card.getChildCount() - 1; i >= 0; i--) {
+            if (!(card.getChildAt(i) instanceof LinearLayout)) continue;
+            LinearLayout r = (LinearLayout) card.getChildAt(i);
+            View v = r.getChildCount() > 2 ? r.getChildAt(r.getChildCount() - 2) : null;
             return v instanceof TextView ? (TextView) v : null;
         }
         return null;
