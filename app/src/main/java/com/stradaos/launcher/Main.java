@@ -4819,6 +4819,7 @@ public class Main extends Activity {
     /** Lo que hace el botón N: "app:…" o "fn:…". Si la app elegida ya no está instalada, vuelve a lo de siempre. */
     private String dockTarget(int i) {
         String t = prefs.getString("dock_" + i, null);
+        if ("fn:none".equals(t)) return premium && Prem.aauto() ? t : "fn:" + dockDefault(i);   // fork: quitado; los demás temas no dejan huecos
         if (t != null && t.startsWith("app:")) {
             if (compOk(t.substring(4))) return t;
             t = null;
@@ -4838,7 +4839,7 @@ public class Main extends Activity {
         String t = dockTarget(i);
         if (t.startsWith("app:")) return labelOf(t.substring(4));
         String id = t.substring(3);
-        return "web".equals(id) ? "Navegador" : dockFn(id)[1];
+        return "none".equals(id) ? "Quitado" : "web".equals(id) ? "Navegador" : dockFn(id)[1];
     }
 
     /** Pack de íconos elegido (2.19); null = íconos de siempre. */
@@ -5315,7 +5316,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7601,7 +7602,9 @@ public class Main extends Activity {
     private static final int WIN_B = 44;
 
     private void winBtnLook(boolean ready, boolean on) {
-        if (!ready) {
+        boolean rail = premium && Prem.aauto() && aaMapIv != null;
+        if (rail) aaMapLook(on);
+        if (!ready || rail) {
             if (winBtn != null && winBtn.getParent() instanceof ViewGroup) ((ViewGroup) winBtn.getParent()).removeView(winBtn);
             winBtn = null;
             return;
@@ -13287,6 +13290,38 @@ public class Main extends Activity {
         updateOilBadge();
     }
 
+    /** Fork: el botón del mapa, en la barra: va y vuelve entre nuestro mapa y Waze o Maps; sostenido, se elige cuál. */
+    private ImageView aaMapIv;
+    private FrameLayout aaMapHit;
+
+    private FrameLayout aaMapBtn(float size) {
+        FrameLayout f = aaMapHit = new FrameLayout(this), tile = new FrameLayout(this);
+        GradientDrawable d = round(Aauto.tile(LIGHT), size / 2f);
+        d.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
+        tile.setBackground(d);
+        aaMapIv = new ImageView(this);
+        aaMapIv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams((int) (size * 0.72f * s), (int) (size * 0.72f * s));
+        ip.gravity = Gravity.CENTER;
+        tile.addView(aaMapIv, ip);
+        FrameLayout.LayoutParams tp = new FrameLayout.LayoutParams((int) (size * s), (int) (size * s));
+        tp.gravity = Gravity.CENTER;
+        f.addView(tile, tp);
+        f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (winReady()) winToggle(); else winPick(); } });
+        f.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { winPick(); return true; } });
+        aaMapLook(winReady() && winWant);
+        return f;
+    }
+
+    /** Muestra a dónde lleva: el mapa de StradaOS o el ícono de la otra app. */
+    private void aaMapLook(boolean on) {
+        if (aaMapIv == null) return;
+        Drawable app = on || winPkg() == null ? null : winIcon();
+        if (app != null) { aaMapIv.clearColorFilter(); aaMapIv.setImageDrawable(app); }
+        else { aaMapIv.setImageBitmap(asset("ic/map.png")); aaMapIv.setColorFilter(Faro.pillIcon(LIGHT)); }
+        aaMapHit.setContentDescription(app != null ? winLabel() : I18n.t("Mapa de StradaOS"));
+    }
+
     /** Fork: un botón de la barra con toda su franja como zona de toque, no solo el círculo. */
     private FrameLayout aaHit(View inner, float size, String name, float x, float y, float w, float hh) {
         FrameLayout f = new FrameLayout(this);
@@ -13350,6 +13385,7 @@ public class Main extends Activity {
      * siempre (dock_count, dock_icon_size, dock_style).
      */
     private void buildAautoDock() {
+    aaMapIv = null;
     float rw = aaRailW;
     float x = aaRailX;
     float y = aaRailY, rh = aaRailH;
@@ -13427,7 +13463,8 @@ public class Main extends Activity {
     // ── Cálculo global de tamaño según configuración (dock_icon_size) ──
     // fork: «Apps» y «Ajustes» ya tienen su botón fijo abajo; los de la barra no se repiten (si la persona puso otra app, sí va)
     final List<Integer> slots = new ArrayList<Integer>();
-    for (int i = 0; i < dockCount; i++) { String t = dockTarget(i); if (!"fn:apps".equals(t) && !"fn:settings".equals(t)) slots.add(i); }
+    for (int i = 0; i < dockCount; i++) { String t = dockTarget(i); if (!"fn:apps".equals(t) && !"fn:settings".equals(t) && !"fn:none".equals(t)) slots.add(i); }
+    if (MapWin.possible() && !vertical) slots.add(Math.min(2, slots.size()), -1);   // el botón del mapa (antes flotaba sobre la carátula)
     final int n = slots.size();
     int isz = prefs.getInt("dock_icon_size", 1);
     float ik = isz == 0 ? 0.86f : isz == 2 ? 1.12f : 1f;
@@ -13438,7 +13475,7 @@ public class Main extends Activity {
     float bottomBound = y + rh - bottomH;
     float availH = Math.max(0, bottomBound - topBound);
 
-    float item = Math.min(58, availH / Math.max(1, n));
+    float item = Math.min(66, availH / Math.max(1, n));
     float tsz = Math.min(rw - 12, item - 10) * ik;
     tsz = Math.min(tsz, rw - 6);
 
@@ -13458,7 +13495,10 @@ public class Main extends Activity {
     // sostenido: los ajustes de Android, que antes abría el engranaje repetido de la barra
     gearHit.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(4); return true; } });
 
-    FrameLayout apps = circleIcon("apps", btnSz, btnSz * 0.82f, RED);
+    FrameLayout apps = circleIcon("apps", btnSz, btnSz * 0.82f, 0);
+    GradientDrawable ad = round(Aauto.tile(LIGHT), btnSz / 2f);
+    ad.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
+    apps.setBackground(ad);
     aaHit(apps, btnSz, "Apps", x, bottomBound + 4 + btnSz + gap / 2, rw, btnSz + gap).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
 
     // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
@@ -13470,6 +13510,7 @@ public class Main extends Activity {
 
     for (int i = 0; i < n; i++) {
         final int idx = slots.get(i);
+        if (idx < 0) { list.addView(aaMapBtn(tsz), new LinearLayout.LayoutParams((int) (rw * s), (int) (item * s))); continue; }
         String t = dockTarget(idx);
         Drawable appIc = t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
         FrameLayout b = new FrameLayout(this);
@@ -13788,21 +13829,20 @@ public class Main extends Activity {
     place(card, prev, x0, by + (ps - bsH) / 2f, bsW, bsH);
 
     // 2. Botón Play/Pause central con aro dinámico según el color de acento (RED)
-    int accentRingColor = (RED & 0x00FFFFFF) | 0x80000000; // Color RED con ~70% opacidad
+    // fork: sólido, lo que más resalta de la tarjeta
+    int playBg = LIGHT && prefs.getInt("aa_media_style", 0) == 1 ? 0xFF14161B : 0xFFFFFFFF;
     FrameLayout play = new FrameLayout(this);
     GradientDrawable outerRing = new GradientDrawable();
     outerRing.setShape(GradientDrawable.OVAL);
-    outerRing.setColor(0x66181A1E);
-    outerRing.setStroke((int) (4.5f * s), accentRingColor);
+    outerRing.setColor(playBg);
     play.setBackground(outerRing);
 
     FrameLayout innerCircle = new FrameLayout(this);
     GradientDrawable innerBg = new GradientDrawable(
         GradientDrawable.Orientation.TOP_BOTTOM,
-        new int[]{0xAA767e8f, 0x883A3E44}
+        new int[]{playBg, playBg}
     );
     innerBg.setShape(GradientDrawable.OVAL);
-    innerBg.setStroke(Math.max(1, (int) s), 0x33FFFFFF);
     innerCircle.setBackground(innerBg);
     int inset = (int) (6.5f * s);
     FrameLayout.LayoutParams innerLp = new FrameLayout.LayoutParams(
@@ -13811,9 +13851,9 @@ public class Main extends Activity {
     innerLp.gravity = Gravity.CENTER;
     play.addView(innerCircle, innerLp);
 
-    playIc = icon("play_arrow", 32);
-    playIc.setColorFilter(0xFFFFFFFF);
-    FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+    playIc = icon("play_arrow", 40);
+    playIc.setColorFilter(playBg == 0xFFFFFFFF ? 0xFF14161B : 0xFFFFFFFF);
+    FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (40 * s), (int) (40 * s));
     playIvLp.gravity = Gravity.CENTER;
     innerCircle.addView(playIc, playIvLp);
     place(card, play, x0 + bsW + gap, by, ps, ps);
@@ -14055,21 +14095,20 @@ public class Main extends Activity {
     place(card, prev, x0, by + (ps - bsH) / 2f, bsW, bsH);
 
     // 2. Botón Play/Pause central con aro dinámico según el color de acento (RED)
-    int accentRingColor = (RED & 0x00FFFFFF) | 0x80000000; // Color RED con ~70% opacidad
+    // fork: sólido, lo que más resalta de la tarjeta
+    int playBg = LIGHT && prefs.getInt("aa_media_style", 0) == 1 ? 0xFF14161B : 0xFFFFFFFF;
     FrameLayout play = new FrameLayout(this);
     GradientDrawable outerRing = new GradientDrawable();
     outerRing.setShape(GradientDrawable.OVAL);
-    outerRing.setColor(0x66181A1E);
-    outerRing.setStroke((int) (4.5f * s), accentRingColor);
+    outerRing.setColor(playBg);
     play.setBackground(outerRing);
 
     FrameLayout innerCircle = new FrameLayout(this);
     GradientDrawable innerBg = new GradientDrawable(
         GradientDrawable.Orientation.TOP_BOTTOM,
-        new int[]{0xAA767e8f, 0x883A3E44}
+        new int[]{playBg, playBg}
     );
     innerBg.setShape(GradientDrawable.OVAL);
-    innerBg.setStroke(Math.max(1, (int) s), 0x33FFFFFF);
     innerCircle.setBackground(innerBg);
     int inset = (int) (6.5f * s);
     FrameLayout.LayoutParams innerLp = new FrameLayout.LayoutParams(
@@ -14078,9 +14117,9 @@ public class Main extends Activity {
     innerLp.gravity = Gravity.CENTER;
     play.addView(innerCircle, innerLp);
 
-    playIc = icon("play_arrow", 32);
-    playIc.setColorFilter(LIGHT ? ICON : 0xFFFFFFFF);
-    FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+    playIc = icon("play_arrow", 40);
+    playIc.setColorFilter(playBg == 0xFFFFFFFF ? 0xFF14161B : 0xFFFFFFFF);
+    FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (40 * s), (int) (40 * s));
     playIvLp.gravity = Gravity.CENTER;
     innerCircle.addView(playIc, playIvLp);
     place(card, play, x0 + bsW + gap, by, ps, ps);
@@ -14125,26 +14164,6 @@ public class Main extends Activity {
     card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
     card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
     }
-
-    // Botón para cambiar el estilo de la tarjeta (arriba a la derecha): alterna entre el estilo actual
-    // (carátula a todo lo ancho) y el de disco (carátula arriba de la barra de progreso)
-    FrameLayout aaStyleBtn = new FrameLayout(this);
-    GradientDrawable aaStyleBg = round(0x52767e8f, 14);
-    aaStyleBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
-    aaStyleBtn.setBackground(aaStyleBg);
-    ImageView aaStyleIv = icon("palette", 18);
-    aaStyleIv.setColorFilter(0xFFE0E2E6);
-    FrameLayout.LayoutParams aaStyleLp = new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s));
-    aaStyleLp.gravity = Gravity.CENTER;
-    aaStyleBtn.addView(aaStyleIv, aaStyleLp);
-    FrameLayout aaStyleHit = new FrameLayout(this);
-    place(card, aaStyleHit, w - 60, 0, 60, 56);
-    place(aaStyleHit, aaStyleBtn, 60 - p - 36, 8, 36, 32);
-    aaStyleHit.setContentDescription(I18n.t("Estilo de la tarjeta"));
-    aaStyleHit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-        prefs.edit().putInt("aa_media_style", prefs.getInt("aa_media_style", 0) == 0 ? 1 : 0).apply();
-        rebuild();
-    }});
 
     renderTrack();
 }
@@ -15665,13 +15684,20 @@ public class Main extends Activity {
     /** Menú del botón N: cambiar app o función, cambiar nombre, volver a lo de siempre. */
     private void dockMenu(final int i, final Runnable after) {
         final String def = dockFn(dockDefault(i))[1];
+        boolean aaMenu = premium && Prem.aauto() && !"fn:none".equals(dockTarget(i));   // fork
         new TB(this, dlg())
             .setTitle("Botón " + (i + 1) + " · " + dockName(i))
-            .setItems(new String[]{"Cambiar app o función", "Cambiar el nombre", "Restablecer (" + ("web".equals(dockDefault(i)) ? "Navegador" : def) + ")"},
+            .setItems(aaMenu ? new String[]{"Cambiar app o función", "Cambiar el nombre", "Restablecer (" + ("web".equals(dockDefault(i)) ? "Navegador" : def) + ")", "Quitar de la barra"}
+                    : new String[]{"Cambiar app o función", "Cambiar el nombre", "Restablecer (" + ("web".equals(dockDefault(i)) ? "Navegador" : def) + ")"},
                 new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
                         if (w == 0) pickDock(i, after);
                         else if (w == 1) renameDock(i, after);
+                        else if (w == 3) {
+                            prefs.edit().putString("dock_" + i, "fn:none").remove("dock_" + i + "_name").apply();
+                            toast("Quitado. Para volver a ponerlo: Ajustes, Barra de apps");
+                            dockChanged(after);
+                        }
                         else {
                             prefs.edit().remove("dock_" + i).remove("dock_" + i + "_name").apply();
                             toast("Botón restablecido");
@@ -20727,7 +20753,7 @@ public class Main extends Activity {
         for (int i = 0; i < dockCount; i++) {
             final int idx = i;
             String t = dockTarget(i);
-            String what = t.startsWith("app:") ? "App: " + labelOf(t.substring(4)) : "Función: " + ("web".equals(t.substring(3)) ? "Navegador web" : dockFn(t.substring(3))[1]);
+            String what = t.startsWith("app:") ? "App: " + labelOf(t.substring(4)) : "fn:none".equals(t) ? "No sale en la barra. Toca para ponerle una app" : "Función: " + ("web".equals(t.substring(3)) ? "Navegador web" : dockFn(t.substring(3))[1]);
             row(c, "Botón " + (i + 1) + " · " + dockName(i), what, null, new Runnable() { public void run() {
                 dockMenu(idx, new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } });
             }});
@@ -21474,6 +21500,8 @@ public class Main extends Activity {
         row(ma, "App de música preferida", "Se abre al tocar el reproductor del inicio", autoLabel("music_app", MUSIC_PKGS, "Toca para elegir"),
             new Runnable() { public void run() { pickFor("music_app", "Música"); } });
         LinearLayout c = section(body, "Pista en reproducción");
+        if (premium && Prem.aauto()) segmented(c, "Estilo de la tarjeta", "La carátula de fondo o como un disco", new String[]{"Fondo", "Disco"}, prefs.getInt("aa_media_style", 0) == 1 ? 1 : 0,
+            new IntCb() { public void on(int i) { prefs.edit().putInt("aa_media_style", i).apply(); rebuild(); showSettings(settingsCat); }});
         // Play pide que la accesibilidad sea solo para personas con discapacidad: en esa versión no va (manifiesto de Play)
         if (!Canal.PLAY) row(c, "Carátula de Android Auto", "Lee la notificación de Open Headunit (accesibilidad)", NotifArt.running ? "Activada" : "Desactivada",
             new Runnable() { public void run() { openAccessibility(); } });
