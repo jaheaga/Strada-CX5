@@ -7131,7 +7131,11 @@ public class Main extends Activity {
         // (y si se pide dos veces seguidas, p. ej. abrirla y tocar Inicio, vale la marca de la primera: con una nueva se perdía)
         final int before = same && winMark > 0 ? winMark : winSure && MapWin.known(this, p) ? 0 : MapWin.mark(this);
         winMark = before;
-        String e = MapWin.open(this, p, r, winForm());
+        // fork: desde cero al despertar la unidad o al cambiar de app, que es cuando Waze se quedaba sin dibujar
+        boolean fresh = winFresh || screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L;
+        winFresh = false;
+        if (fresh) android.util.Log.i("StradaVentana", "desde cero: " + p);
+        String e = MapWin.open(this, p, r, winForm(), fresh);
         android.util.Log.i("StradaVentana", "abrir " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { winShown = false; winWant = false; winFocus(true); winLook(); toast("No se pudo abrir la app"); return; }
         h.postDelayed(new Runnable() { public void run() {
@@ -7767,7 +7771,30 @@ public class Main extends Activity {
             .setNegativeButton(I18n.t("Cancelar"), null).show();
     }
 
+    /** Fork: la próxima vez, la app del mapa se abre desde cero (ver MapWin.open). */
+    private boolean winFresh;
+
+    /** Fork: Android no deja cerrar otra app; la anterior puede seguir hablando por detrás. Se ofrece ir a cerrarla. */
+    private void winOld(final String old) {
+        String n;
+        try { n = getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(old, 0)).toString(); } catch (Throwable e) { return; }
+        new TB(this, dlg()).setTitle(I18n.t("¿Cerrar {}?").replace("{}", n))
+            .setMessage(I18n.t("Sigue abierta por detrás y puede dar avisos de voz. Para cerrarla, toca «Forzar detención» en la pantalla que se abre."))
+            .setPositiveButton("Ir a cerrarla", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + old)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Throwable e) { openSystemSettings(); }
+            }})
+            .setNegativeButton("Dejarla", null).show();
+    }
+
     private void winSet(String pkg) {
+        String old = winPkg();
+        if (old != null && !old.equals(pkg)) {
+            try { ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(old); } catch (Throwable ignored) { }
+            if (cx5Stopped()) winOld(old);   // andando no se distrae con una pregunta
+        }
+        if (pkg.length() > 0 && !pkg.equals(old)) winFresh = true;
         if (winShown) winCover();
         winWant = false;
         prefs.edit().putString("map_home", pkg).apply();
@@ -21626,7 +21653,7 @@ public class Main extends Activity {
         public void onReceive(Context c, Intent i) {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
             obdEnsure("se encendió la pantalla", true);
-            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) winBoot(1500);
+            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) { winFresh = true; winBoot(1500); }
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
                 runBootApp(1500);
