@@ -177,6 +177,12 @@ final class Cx5Car {
         handler.postDelayed(retry, 1100);
     }
 
+    /** Ese mensaje llegó hace menos de «ms». */
+    static boolean recent(int code, long ms) {
+        Long t = seen.get(code);
+        return t != null && SystemClock.elapsedRealtime() - t < ms;
+    }
+
     /** Se preguntó por ese mensaje y no llegó ninguna respuesta. */
     static boolean old(int code) {
         Long t = seen.get(code);

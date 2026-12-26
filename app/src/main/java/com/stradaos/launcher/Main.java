@@ -14158,7 +14158,7 @@ public class Main extends Activity {
     private List<AaItem> aaItems() {
         List<AaItem> l = new ArrayList<AaItem>();
         // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
-        boolean hot = !Float.isNaN(Cx5Car.coolant) && Cx5Car.coolant >= 105;
+        boolean hot = Cx5Car.coolant >= 105 && Cx5Car.recent(0x11, 150000);   // se pregunta cada minuto; NaN da falso
         int ml = aaFresh(Obd.COOLANT) && Obd.COOLANT.level == Obd.CRIT ? 2 : hot ? 1 : 0;
         String c = Cx5Car.coolantText();
         l.add(new AaItem("motor", "Motor", c.startsWith("Sin") ? "—" : c, ml));
