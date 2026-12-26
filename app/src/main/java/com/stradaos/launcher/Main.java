@@ -12952,6 +12952,7 @@ public class Main extends Activity {
 
     /** Lo que el carro informó por última vez; «—» mientras no haya dato. */
     private void aaCx5Paint() {
+        cx5LivePaint();
         if (aaFuelTv == null) return;
         String f = Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), c = Cx5Car.coolantText();
         aaFuelTv.setText(f.startsWith("Sin") ? "—" : f);
@@ -18090,11 +18091,14 @@ public class Main extends Activity {
     private void catCx5(LinearLayout body) {
         LinearLayout a = section(body, "Estado");
         row(a, "Consumo promedio", "Lo informa el carro", Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), null);
+        cx5FuelTv = lastValue(a);
         segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
             prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
         }});
         row(a, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
+        cx5TempTv = lastValue(a);
         row(a, "Puertas y baúl", null, Cx5Car.doorsText(), null);
+        cx5DoorsTv = lastValue(a);
         row(a, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { Cx5Car.ask(); cx5Later(2700); } });
 
         LinearLayout b = section(body, "Sonido Bose");
@@ -18119,6 +18123,27 @@ public class Main extends Activity {
 
     private void cx5Alert(LinearLayout card, String title, String sub, final String key) {
         toggle(card, title, sub, Cx5Alerts.on(prefs, key), new IntCb() { public void on(int i) { prefs.edit().putBoolean(key, i == 1).apply(); showSettings(settingsCat); } });
+    }
+
+    /** Estado que se actualiza solo mientras se ve Mi CX-5 (antes quedaba como estaba al abrir la página). */
+    private TextView cx5FuelTv, cx5TempTv, cx5DoorsTv;
+
+    private void cx5LivePaint() {
+        if (settingsView == null || settingsCat != C_CX5) return;
+        if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0))));
+        if (cx5TempTv != null) cx5TempTv.setText(I18n.t(Cx5Car.coolantText()));
+        if (cx5DoorsTv != null) cx5DoorsTv.setText(I18n.t(Cx5Car.doorsText()));
+    }
+
+    /** El texto del valor de la última fila de la tarjeta, o null. */
+    private static TextView lastValue(LinearLayout card) {
+        for (int i = card.getChildCount() - 1; i >= 0; i--) {
+            if (!(card.getChildAt(i) instanceof LinearLayout)) continue;
+            LinearLayout r = (LinearLayout) card.getChildAt(i);
+            View v = r.getChildAt(r.getChildCount() - 1);
+            return v instanceof TextView ? (TextView) v : null;
+        }
+        return null;
     }
 
     private void cx5Later(long ms) {
