@@ -1746,29 +1746,29 @@ public class Main extends Activity {
     private boolean noImmersive;
 
     /**
-     * Fork: en la TS10S los botones de Android quedaron encima de la hora y el clima (26 dic. 2026). Con la app del mapa en su
-     * ventana, StradaOS no tiene el foco y onWindowFocusChanged no vuelve a pedir la pantalla completa. Se mira cada 4 s; si la
-     * barra está a la vista dos veces seguidas se pide de nuevo, hasta 3 veces por cada vuelta a StradaOS.
+     * Fork: en la TS10S los botones de Android quedan encima de la hora y el clima cuando la app del mapa se abre estando cerrada
+     * del todo (26 dic. 2026): Android le quita a StradaOS el control de la barra y pedir la pantalla completa no hace nada.
+     * Esconder la ventana y volver a mostrarla lo devuelve. Hasta 2 veces cada 5 minutos.
      */
     private int barSeen, barTries;
+    private long barAt;
     private final Runnable barWatch = new Runnable() { public void run() {
         h.removeCallbacks(this);
         if (!winStarted || isFinishing() || SDK < 30) return;
-        h.postDelayed(this, 4000);
-        if (!winShown || hlOpen || noImmersive) { barSeen = 0; return; }
-        try {
-            if (!Bars.statusShown(getWindow())) { barSeen = 0; return; }
-            if (++barSeen < 2 || barTries >= 3) return;
-            barSeen = 0;
-            barTries++;
-            android.util.Log.i("StradaVentana", "barra de Android a la vista: se esconde otra vez (" + barTries + ")");
-            Bars.status(getWindow(), true);   // repetir la misma petición no hace nada: primero se suelta
-            h.postDelayed(new Runnable() { public void run() {
-                if (isFinishing() || hlOpen || noImmersive) return;
-                try { Bars.status(getWindow(), false); } catch (Throwable ignored) { }
-                immersive();
-            } }, 150);
-        } catch (Throwable ignored) { }
+        boolean shown = false;
+        try { shown = winShown && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
+        barSeen = shown ? barSeen + 1 : 0;
+        h.postDelayed(this, barSeen == 1 ? 1500 : 4000);
+        if (barSeen < 2 || winBusy()) return;
+        long now = SystemClock.elapsedRealtime();
+        if (barAt > 0 && now - barAt > 5 * 60000L) barTries = 0;
+        if (barTries >= 2) return;
+        barSeen = 0;
+        barTries++;
+        barAt = now;
+        android.util.Log.i("StradaVentana", "barra de Android a la vista: se vuelve a mostrar la ventana (" + barTries + ")");
+        winCover();
+        winSoon(1300);   // después de winCheckHidden
     } };
 
     private void immersive() {
@@ -7362,7 +7362,7 @@ public class Main extends Activity {
     @Override protected void onStart() {
         super.onStart();
         winStarted = true;
-        barSeen = barTries = 0;
+        barSeen = 0;
         h.removeCallbacks(barWatch);
         h.postDelayed(barWatch, 4000);
         if (winBack) { winBack = false; winWant = winPkg() != null; }

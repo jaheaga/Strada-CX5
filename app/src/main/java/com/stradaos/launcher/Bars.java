@@ -33,14 +33,6 @@ class Bars {
         return in != null && in.isVisible(WindowInsets.Type.statusBars());
     }
 
-    /** Fork: muestra o esconde solo la barra de estado. */
-    static void status(Window w, boolean show) {
-        WindowInsetsController c = w.getInsetsController();
-        if (c == null) return;
-        if (show) c.show(WindowInsets.Type.statusBars());
-        else c.hide(WindowInsets.Type.statusBars());
-    }
-
     static void navigation(Window w, boolean hide) {
         WindowInsetsController c = w.getInsetsController();
         if (c == null) return;
