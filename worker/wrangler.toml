@@ -6,7 +6,7 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-THEMES = "faro,carbono,cards,cockpit,mirage,cristal"
+THEMES = "faro,carbono,cards,cockpit,mirage,cristal,halo"
 MINUTES = "30"
 HOURS = "20"
 

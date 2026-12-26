@@ -1,66 +1,51 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>Política de privacidad · StradaOS y StradaOS Link</title>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Política de privacidad · StradaOS</title>
 <meta content="Política de privacidad de StradaOS y StradaOS Link: qué datos usan, cuáles salen del equipo y para qué." name="description"/>
 <meta content="#0A0B0E" name="theme-color"/>
-<link href="img/favicon.png" rel="icon"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Política de privacidad · StradaOS" property="og:title"/>
+<meta content="Política de privacidad de StradaOS y StradaOS Link: qué datos usan, cuáles salen del equipo y para qué." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/privacidad.html" property="og:url"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
 <link href="https://stradaos.org/privacidad.html" rel="canonical"/>
-<style>
-@font-face{font-family:R;font-weight:400;font-display:swap;src:url(fonts/roboto-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:R;font-weight:700;font-display:swap;src:url(fonts/roboto-latin-700-normal.woff2) format("woff2")}
-:root{--bg:#0A0B0E;--panel:#14171D;--line:rgba(255,255,255,.08);--t:#F2F3F5;--m:#9AA0AA;--a:#FE3211}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--t);font-family:R,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
-a{color:var(--a)}
-.wrap{width:min(860px,100% - 32px);margin:0 auto;padding:28px 0 64px}
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
-.top img{width:44px;height:44px;border-radius:12px}
-.top b{font-size:20px}
-.top a.home{color:var(--t);text-decoration:none;display:flex;align-items:center;gap:12px}
-.lang{margin-left:auto;display:flex;gap:6px}
-.lang button{background:var(--panel);color:var(--m);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
-.lang button.on{background:var(--a);color:#fff;border-color:var(--a)}
-h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin-bottom:8px}
-h2{font-size:21px;margin:34px 0 12px}
-h3{font-size:17px;margin:22px 0 8px}
-p,li{color:#D5D8DD;font-size:16px}
-p{margin:0 0 12px}
-ul{margin:0 0 12px 22px}
-li{margin:4px 0}
-.muted{color:var(--m);font-size:14px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:16px 0}
-.tbl{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
-.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-.tbl th{color:var(--m);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-@media (max-width:640px){.tbl thead{display:none}.tbl tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.tbl td{display:block;border:0;padding:3px 0}.tbl td:first-child{font-weight:700;color:var(--t)}}
-[data-l]{display:none}
-html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
-</style>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/privacidad.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/privacidad.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/privacidad.html"/>
+<link href="/web.css" rel="stylesheet"/>
+
+<link href="/doc.css" rel="stylesheet"/>
 <meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
 </head>
 <body>
-<div class="wrap">
-<div class="top">
-<a class="home" href="./"><img alt="" src="img/logo-192.png"/><b>StradaOS</b></a>
-<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button></div>
-</div>
-
-<!-- ───────────────────────── ESPAÑOL ───────────────────────── -->
-<main data-l="es">
-<h1>Política de privacidad de StradaOS y StradaOS Link</h1>
-<p class="muted">Última actualización: 12 de diciembre de 2026</p>
-
-<div class="box">
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/preguntas.html">Preguntas</a></li><li><a href="/novedades.html">Novedades</a></li><li><a href="/acerca.html">Acerca de</a></li><li><a href="/donar.html">Donar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>ES</button><div class="lang-menu"><a href="/privacidad.html" hreflang="es" lang="es" class="on"><b>ES</b>Español</a><a href="/en/privacidad.html" hreflang="en" lang="en"><b>EN</b>English</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Cambiar entre modo claro y oscuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/descargar.html" aria-label="Descargar"><i data-ico="download" data-s="20"></i><span>Descargar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menú"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><h1>Política de privacidad de StradaOS y StradaOS Link</h1><p class="muted">Última actualización: 12 de diciembre de 2026</p></div></div><div class="wrap cuerpo"><aside class="toc"><b>En esta página</b><ol><li><a href="#s1">StradaOS</a></li><li><a href="#s2">StradaOS Link</a></li><li><a href="#s3">Esta página web (stradaos.org)</a></li><li><a href="#s4">Niños</a></li><li><a href="#s5">Conservación y eliminación</a></li><li><a href="#s6">Seguridad</a></li><li><a href="#s7">Servicios de terceros</a></li><li><a href="#s8">Cambios</a></li></ol></aside><article class="doc"><div class="box">
 <p><b>En resumen:</b> StradaOS y StradaOS Link no tienen cuentas, anuncios, rastreadores ni analíticas, y no envían tus datos personales a servidores propios. La única excepción es opcional: si pides probar un tema viendo un anuncio, nuestro servicio de pruebas recibe el ID anónimo de la pantalla y el tema (abajo lo explicamos). No vendemos ni compartimos datos con fines publicitarios. Lo que se guarda, se guarda en tu equipo.</p>
 </div>
 
 <p>Esta política aplica a las apps <b>StradaOS</b> (launcher para pantallas Android de carro, paquete <code>com.stradaos.launcher</code>) y <b>StradaOS Link</b> (app para mostrar la pantalla del celular en StradaOS), en la versión de Google Play y en la de GitHub. Las publica <b>StradaOS</b>, un proyecto independiente hecho en Colombia. Contacto: <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
 
-<h2>StradaOS</h2>
+<h2 id="s1">StradaOS</h2>
 <h3>Qué usa, para qué y si sale del equipo</h3>
 <table class="tbl">
 <thead><tr><th>Dato</th><th>Para qué</th><th>¿Sale del equipo?</th></tr></thead>
@@ -91,7 +76,7 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <li><b>Accesibilidad</b> (opcional, solo en la versión de GitHub): leer la carátula de las notificaciones de Open Headunit.</li>
 </ul>
 
-<h2>StradaOS Link</h2>
+<h2 id="s2">StradaOS Link</h2>
 <ul>
 <li><b>Captura de pantalla:</b> cuando empiezas a transmitir y lo aceptas en el aviso de Android, el video de la pantalla de tu celular se envía <b>solo por tu red Wi-Fi local</b> a la pantalla con StradaOS que elegiste. No pasa por internet ni por servidores, no se graba y no se guarda. El sonido sigue saliendo por el Bluetooth del carro, como siempre.</li>
 <li><b>Control táctil con Accesibilidad</b> (opcional): StradaOS Link usa el servicio de Accesibilidad de Android solo para hacer en el celular los toques, deslizamientos y los botones Atrás, Inicio y Recientes que haces desde la pantalla del carro mientras transmites. No lee ni guarda el contenido de la pantalla ni lo que escribes, y no recoge ni comparte datos. Se puede apagar en cualquier momento en la app o en los ajustes de Accesibilidad.</li>
@@ -99,103 +84,42 @@ html[lang=es] [data-l=es],html[lang=en] [data-l=en]{display:block}
 <li><b>Notificaciones:</b> el aviso de que se está transmitiendo, con el botón para detenerlo.</li>
 </ul>
 
-<h2>Esta página web (stradaos.org)</h2>
+<h2 id="s3">Esta página web (stradaos.org)</h2>
 <p>La página no tiene cuentas ni formularios. Para sostener el proyecto puede mostrar anuncios de <b>Google AdSense</b>. Google y sus socios usan cookies o identificadores para mostrar los anuncios, medirlos y, si lo permites, personalizarlos según tus visitas a este y otros sitios. Puedes desactivar los anuncios personalizados en <a href="https://adssettings.google.com" rel="noopener">la configuración de anuncios de Google</a> y ver cómo usa Google los datos en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">esta página</a>. En los países donde la ley lo pide, la página te pregunta antes de usar esas cookies. La página la sirve GitHub Pages, que registra datos técnicos de la visita (como la dirección IP) por seguridad; StradaOS no recibe esos registros. Los botones de descarga consultan la API de GitHub para encontrar la última versión.</p>
 
-<h2>Niños</h2>
+<h2 id="s4">Niños</h2>
 <p>Las apps no están dirigidas a menores de 13 años y no recogen datos de niños a sabiendas.</p>
 
-<h2>Conservación y eliminación</h2>
+<h2 id="s5">Conservación y eliminación</h2>
 <p>Todo lo que las apps guardan (ajustes, foto del vehículo, kilometraje, mantenimientos, carátulas, diagnóstico) queda en tu equipo. Para borrarlo, usa <i>Ajustes de Android → Apps → StradaOS (o StradaOS Link) → Almacenamiento → Borrar datos</i>, o desinstala la app. No tenemos datos tuyos en servidores que borrar; si tienes una pregunta, escríbenos a <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
 
-<h2>Seguridad</h2>
+<h2 id="s6">Seguridad</h2>
 <p>Las conexiones a internet van cifradas (HTTPS). En la versión de Google Play nunca se usa una conexión sin cifrar. En la versión de GitHub, en pantallas con Android 4.x que no logran la conexión segura, el clima, las carátulas y las rutas pueden repetir la consulta sin cifrar (con la posición del clima redondeada a unos 10 km).</p>
 
-<h2>Servicios de terceros</h2>
+<h2 id="s7">Servicios de terceros</h2>
 <p>Cada servicio tiene su propia política: <a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a>, <a href="https://www.bigdatacloud.com/privacy-policy" rel="noopener">BigDataCloud</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap</a> (mapas, Nominatim), <a href="https://www.komoot.com/privacy" rel="noopener">Komoot (Photon)</a>, <a href="https://opentopomap.org/about" rel="noopener">OpenTopoMap</a>, <a href="https://www.esri.com/en-us/privacy/overview" rel="noopener">Esri</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google Play</a> y, solo si los activas, MusicBrainz, Apple (iTunes), Deezer, TomTom y el proveedor de IA que configures.</p>
 
-<h2>Cambios</h2>
-<p>Si esta política cambia, la nueva versión se publica en esta misma página con su fecha. El código de StradaOS es abierto: <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">github.com/lordnordic-debug/StradaOS</a>.</p>
+<h2 id="s8">Cambios</h2>
+<p>Si esta política cambia, la nueva versión se publica en esta misma página con su fecha. El código de StradaOS es abierto: <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">github.com/lordnordic-debug/StradaOS</a>.</p></article></div>
 </main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde stradaos.org o desde GitHub. Hecho en Colombia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Producto</b><a href="/descargar.html">Descargar</a><a href="/guias/">Guías</a><a href="/guia.html">Guía de instalación</a><a href="/novedades.html">Novedades</a></div><div><b>Proyecto</b><a href="/acerca.html">Acerca de</a><a href="/donar.html">Donar</a><a href="/contacto.html">Contacto</a><a href="/preguntas.html">Preguntas</a></div><div><b>Comunidad</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Reportar un problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos de uso</a></div></div>
+<p class="legal">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante de vehículos o pantallas. Android Auto es marca de Google LLC y CarPlay, de Apple Inc. No manipules la pantalla mientras conduces.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Volver al principio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
 
-<!-- ───────────────────────── ENGLISH ───────────────────────── -->
-<main data-l="en">
-<h1>Privacy policy for StradaOS and StradaOS Link</h1>
-<p class="muted">Last updated: December 12, 2026</p>
+<script src="/web.js"></script>
 
-<div class="box">
-<p><b>In short:</b> StradaOS and StradaOS Link have no accounts, ads, trackers or analytics, and they don't send your personal data to servers of our own. The only exception is optional: if you ask to try a theme by watching an ad, our trial service receives the screen's anonymous ID and the theme (explained below). We don't sell data or share it for advertising. What is saved stays on your device.</p>
-</div>
-
-<p>This policy applies to the <b>StradaOS</b> app (launcher for Android car screens, package <code>com.stradaos.launcher</code>) and the <b>StradaOS Link</b> app (shows your phone screen on StradaOS), both the Google Play and the GitHub versions. They are published by <b>StradaOS</b>, an independent project made in Colombia. Contact: <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
-
-<h2>StradaOS</h2>
-<h3>What it uses, why, and whether it leaves the device</h3>
-<table class="tbl">
-<thead><tr><th>Data</th><th>Why</th><th>Does it leave the device?</th></tr></thead>
-<tbody>
-<tr><td>Location (GPS)</td><td>Speedometer, map, navigation, street name, weather and, if you turn it on, the oil change reminder (only the distance driven is kept, not places).</td><td>Yes, only what each feature needs: map servers receive which area to draw (like any web map); Open-Meteo receives the latitude and longitude for the weather; BigDataCloud, the city name if the device doesn't know it; Photon (Komoot), the position for the street name; OpenStreetMap's Overpass servers, which area of streets to download for the speed limit and road alerts; and routing servers (OSRM, routing.openstreetmap.de), the start and destination when you ask for a route. No location history is kept.</td></tr>
-<tr><td>Destinations you search</td><td>Guided navigation (optional).</td><td>Yes: the text you type is sent to Photon (Komoot) and Nominatim (OpenStreetMap) to find the place.</td></tr>
-<tr><td>Song playing</td><td>Show the title, artist and cover in the player.</td><td>No, unless you turn on <i>Settings → Music → Find album art online</i>: then, if a song has no cover, its title and artist are sent to MusicBrainz and, if not found there, to iTunes (Apple) and Deezer.</td></tr>
-<tr><td>Vehicle photo, wallpapers and icons</td><td>Customize the home screen.</td><td>No. Saved on the device.</td></tr>
-<tr><td>List of installed apps</td><td>Shortcuts and app drawer.</td><td>No.</td></tr>
-<tr><td>Engine data (OBD-II), VIN and trouble codes</td><td>“Vehicle” screen and voice alerts, if you connect a scanner.</td><td>No, unless you set up an AI with your own key: when explaining a code, the code, the vehicle you typed and the engine data of that moment are sent to that provider (Anthropic, OpenAI, Google Gemini, Groq, OpenRouter or the address you enter). The VIN only if you turn it on. Never your location.</td></tr>
-<tr><td>TomTom traffic</td><td>Traffic and incidents (optional).</td><td>Only if you enter your own TomTom key: the map area and routes are looked up on TomTom.</td></tr>
-<tr><td>Theme purchases (Google Play version)</td><td>Unlock paid themes.</td><td>Payment is processed by Google Play. StradaOS only receives Google's confirmation of which theme you bought; it never sees your card details. <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a> applies.</td></tr>
-<tr><td>Diagnostics</td><td><i>Settings → System → Export diagnostics</i>, to report problems.</td><td>No. Saved on the device (StradaDiag folder) and only shared by you, if you want.</td></tr>
-<tr><td>Backup</td><td>Save and restore your settings.</td><td>No. It's a file on the device or a USB drive; nothing is uploaded.</td></tr>
-</tbody>
-</table>
-<p><b>Phone screen (StradaOS Link):</b> if you turn it on, StradaOS announces itself on your local network (Wi-Fi) and receives the video from the phone you connect with StradaOS Link. Everything stays inside your network: it doesn't go through the internet or any server, and nothing is saved.</p>
-<p><b>Trying a paid theme by watching an ad (optional):</b> if you tap "Try" on a theme, the screen shows a QR code. Your phone opens stradaos.org/probar, where Google shows a rewarded ad. When it finishes, the page sends our trial service (on Cloudflare) the screen's ID (8 random characters derived on the device, with no name or contact details), the theme and a one-time number; the screen asks that same service for the code. The service keeps that data only to limit trials to 1 per theme per day: it deletes itself after 20 hours (the code, after 30 minutes). The StradaOS app shows no ads and contains no ad code: the ad only appears on your phone and only if you ask for it.</p>
-<p><b>Updates (GitHub version only):</b> it checks GitHub (api.github.com, raw.githubusercontent.com) and jsDelivr for a new version. The Google Play version is updated by Google Play.</p>
-
-<h3>StradaOS permissions</h3>
-<ul>
-<li><b>Location:</b> speedometer, map, navigation and weather.</li>
-<li><b>Nearby devices / Bluetooth:</b> connect the OBD-II scanner and show the Bluetooth status.</li>
-<li><b>Notifications:</b> the OBD-II scanner service notice while it's connected.</li>
-<li><b>Notification access</b> (optional): only to read the song that is playing.</li>
-<li><b>Photos, videos and files:</b> chosen with the Android picker (offline map, videos, vehicle photo, backups). StradaOS only reads what you choose.</li>
-<li><b>Accessibility</b> (optional, GitHub version only): read the cover from Open Headunit notifications.</li>
-</ul>
-
-<h2>StradaOS Link</h2>
-<ul>
-<li><b>Screen capture:</b> when you start casting and accept Android's prompt, the video of your phone screen is sent <b>only over your local Wi-Fi network</b> to the StradaOS screen you chose. It doesn't go through the internet or any server, and it isn't recorded or saved. Sound keeps coming out through the car's Bluetooth, as usual.</li>
-<li><b>Touch control with Accessibility</b> (optional): StradaOS Link uses the Android Accessibility service only to perform on the phone the taps, swipes and Back, Home and Recents buttons you make from the car screen while casting. It doesn't read or save what is on the screen or what you type, and it doesn't collect or share data. You can turn it off at any time in the app or in Accessibility settings.</li>
-<li><b>Display over other apps</b> (optional): only to turn the phone to landscape when you ask from the car screen.</li>
-<li><b>Notifications:</b> the casting notice, with a button to stop it.</li>
-</ul>
-
-<h2>This website (stradaos.org)</h2>
-<p>The site has no accounts or forms. To support the project it may show <b>Google AdSense</b> ads. Google and its partners use cookies or identifiers to show ads, measure them and, if you allow it, personalize them based on your visits to this and other sites. You can turn off personalized ads in <a href="https://adssettings.google.com" rel="noopener">Google's ad settings</a> and see how Google uses data on <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">this page</a>. In countries where the law requires it, the site asks you before using those cookies. The site is served by GitHub Pages, which logs technical visit data (such as the IP address) for security; StradaOS doesn't receive those logs. The download buttons query GitHub's API to find the latest version.</p>
-
-<h2>Children</h2>
-<p>The apps are not directed at children under 13 and don't knowingly collect children's data.</p>
-
-<h2>Retention and deletion</h2>
-<p>Everything the apps save (settings, vehicle photo, mileage, maintenance, covers, diagnostics) stays on your device. To delete it, use <i>Android Settings → Apps → StradaOS (or StradaOS Link) → Storage → Clear data</i>, or uninstall the app. We hold no data of yours on servers to delete; if you have a question, write to <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
-
-<h2>Security</h2>
-<p>Internet connections are encrypted (HTTPS). The Google Play version never uses an unencrypted connection. In the GitHub version, on Android 4.x screens that can't make the secure connection, weather, covers and routes may retry without encryption (with the weather position rounded to about 10 km).</p>
-
-<h2>Third-party services</h2>
-<p>Each service has its own policy: <a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a>, <a href="https://www.bigdatacloud.com/privacy-policy" rel="noopener">BigDataCloud</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap</a> (maps, Nominatim), <a href="https://www.komoot.com/privacy" rel="noopener">Komoot (Photon)</a>, <a href="https://opentopomap.org/about" rel="noopener">OpenTopoMap</a>, <a href="https://www.esri.com/en-us/privacy/overview" rel="noopener">Esri</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google Play</a> and, only if you turn them on, MusicBrainz, Apple (iTunes), Deezer, TomTom and the AI provider you set up.</p>
-
-<h2>Changes</h2>
-<p>If this policy changes, the new version is posted on this same page with its date. StradaOS is open source: <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">github.com/lordnordic-debug/StradaOS</a>.</p>
-</main>
-</div>
 <script>
 (function(){
-  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
-  var l=q||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');
-  function set(x){document.documentElement.lang=x;document.title=x==='es'?'Política de privacidad · StradaOS y StradaOS Link':'Privacy policy · StradaOS and StradaOS Link';
-    var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-set')===x?'on':'';}
-  set(l);
-  var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.getAttribute('data-set'));};
+  var O={"en": "/en/privacidad.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='es';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
 })();
 </script>
+<script defer src="/ads.js"></script>
 </body>
 </html>

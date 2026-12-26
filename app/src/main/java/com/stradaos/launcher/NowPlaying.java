@@ -102,6 +102,9 @@ public class NowPlaying {
         f.addAction(Tw.SEND_ID3);
         boolean tw = Tw.check(ctx);
         if (tw) f.addAction(Tw.BT_CONNECTED);
+        // 2.56.1 (Jeffer, NWD K2401): música USB de la app de fábrica com.nwd.android.music.ui (solo si está; ver NwdMusic)
+        boolean nwdMusic = NwdMusic.check(ctx);
+        if (nwdMusic) { f.addAction(NwdMusic.TIME); f.addAction(NwdMusic.DIED); }
         // Versión Play (targetSdk 36): desde Android 14 hay que decir que el receptor escucha a otras apps (los avisos
         // de música de la radio y de los reproductores no son del sistema); sin eso Android no lo registra
         try {
@@ -120,6 +123,7 @@ public class NowPlaying {
         // servicio para los botones (solo si están esas dos apps; ver NwdBt)
         if (NwdBt.check(ctx)) NwdBt.bind(ctx);
         active = this;
+        if (nwdMusic) ui.postDelayed(nwdMusicAsk, 1500);
         if (FytBt.check(ctx)) FytBt.start(ctx, new FytBt.Listener() { public void onFytBt() { handleFytBt(); } });
     }
 
@@ -199,6 +203,8 @@ public class NowPlaying {
         FytBt.stop();
         ui.removeCallbacks(twAsk);
         ui.removeCallbacks(twPause);
+        ui.removeCallbacks(nwdMusicAsk);
+        ui.removeCallbacks(nwdMusicQuiet);
         if (registered) { try { ctx.unregisterReceiver(receiver); } catch (Throwable ignored) { } registered = false; }
         unregisterDisplay();
     }
@@ -212,7 +218,9 @@ public class NowPlaying {
                 String a = i.getAction();
                 for (String k : CASTS) if (k.equals(a)) { Projection.cast(a, x); return; }
                 if (NWD_ID3.equals(a) || NWD_ON.equals(a) || NWD_OFF.equals(a)) { handleNwd(a, x); return; }
+                if (NwdMusic.present && NwdMusic.DIED.equals(a)) { emit(NwdMusic.onDied()); return; }
                 if (x == null) return;
+                if (NwdMusic.present && handleNwdMusic(a, x)) return;
                 if (handleVendor(a, x)) return;
                 if (AvrcpMeta.ACTION.equals(a) && android.os.Build.VERSION.SDK_INT >= 21 && handleAvrcp(x)) return;
                 Track t = new Track();
@@ -232,6 +240,38 @@ public class NowPlaying {
             } catch (Throwable ignored) { }
         }
     };
+
+    // ── pantallas NWD: música USB de la app de fábrica com.nwd.android.music.ui (2.56.1; ver NwdMusic) ──
+    /** StradaOS abrió con la música ya sonando: se pide la canción (si ya llegó un aviso, no hace falta). */
+    private final Runnable nwdMusicAsk = new Runnable() { public void run() {
+        if (!NwdMusic.known()) NwdMusic.ask(ctx);
+    }};
+    private final Runnable nwdMusicQuiet = new Runnable() { public void run() {
+        Track t = NwdMusic.onQuiet();
+        if (t != null) emit(t);
+    }};
+
+    private boolean handleNwdMusic(String a, Bundle x) {
+        Track t;
+        if (NwdMusic.TIME.equals(a)) {
+            t = NwdMusic.onTime(x);
+            if (t == null) NwdMusic.ask(ctx);
+            ui.removeCallbacks(nwdMusicQuiet);
+            ui.postDelayed(nwdMusicQuiet, 4000);
+        } else if (NwdMusic.mine(a, x)) t = NwdMusic.onSong(x);
+        else return false;
+        if (t == null) return true;
+        emit(t);
+        final String p = NwdMusic.toRead();
+        if (p != null) new Thread(new Runnable() { public void run() {
+            final NwdMusic.Tags r = NwdMusic.read(p);
+            ui.post(new Runnable() { public void run() {
+                Track n = NwdMusic.onTags(p, r);
+                if (n != null && registered) listener.onTrack(n);
+            }});
+        }}, "nwd-etiquetas").start();
+        return true;
+    }
 
     // ── pantallas NWD (com.bt.bc03) ──
     static volatile int nwdCount;
@@ -284,6 +324,11 @@ public class NowPlaying {
     private long twLastPos = -1, twMovedAt;
     private boolean twPlaying;
 
+    /** 2.55.2 (Phil Gable, pantalla TW): ¿el Bluetooth de com.tw.bt está sonando ahora (su tiempo avanza)? */
+    boolean twPlaying() { return twPlaying; }
+    /** 2.55.2: última vez (elapsedRealtime) que avanzó el tiempo del Bluetooth de com.tw.bt; 0 = nunca. */
+    long twMovedAt() { return twMovedAt; }
+
     /** El aviso de com.tw.bt no dice si suena: si el tiempo avanza, suena; si deja de avanzar 3 s, está en pausa. */
     private final Runnable twPause = new Runnable() { public void run() {
         if (!twPlaying || android.os.SystemClock.elapsedRealtime() - twMovedAt < 2900) return;
@@ -330,17 +375,19 @@ public class NowPlaying {
             t.clear = true;
             t.playing = false;
         }
-        if (twStale()) return true;
+        if (!t.clear && twStale()) return true;   // el «borrar» siempre pasa: quita la canción si era la que se mostraba
         emit(t);
         return true;
     }
 
     /**
-     * com.tw.bt recuerda la última canción del celular (aunque ya no suene ni esté conectado) y la repite cada vez que se
+     * 2.56.1 (#162, idea y código de jaheaga; SOPORTE, solo pantallas con com.tw.bt): com.tw.bt recuerda la última canción del celular (aunque ya no suene ni esté conectado) y la repite cada vez que se
      * le pregunta. Si su tiempo no avanza y otra app de la pantalla está sonando, ese aviso no reemplaza la canción real.
      */
+    static boolean twOldTest;   // solo para la regresión (gancho «tw-tapa:0»): como antes de la 2.56.1
+
     private boolean twStale() {
-        return !twPlaying && android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.otherPlaying(Tw.PKG);
+        return !twOldTest && !twPlaying && android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.otherPlaying(Tw.PKG);
     }
 
     /** Avisos propios de la pantalla (Bluetooth Autochips y widget multimedia Clinkway). */

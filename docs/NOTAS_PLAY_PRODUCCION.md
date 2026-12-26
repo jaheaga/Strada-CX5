@@ -20,6 +20,18 @@ Cómo funciona por dentro (por qué los pasos sirven):
   versión más nueva) en el S23 Ultra.
 - En la ficha y las notas de **Play** no se nombra Ko-fi (reglas de pagos de Play); en las de **GitHub** sí.
 
+## 0. Qué hacer cuando llegue el correo de Google aprobando producción (en orden)
+
+1. **Antes de lanzar:** probar en el S23 Ultra la forma 1 (StradaOS de GitHub → actualizar desde Play sin perder temas ni ajustes).
+2. **Imágenes nuevas de la ficha (borrador desde el 22 dic. 2026, español e inglés):** Play Console → StradaOS → Ficha de
+   Play Store predeterminada → comprobar que siguen las 8 capturas y el gráfico de funciones en los dos idiomas → **Siguiente** →
+   revisar y guardar. En la etiqueta de IA: sí hay imágenes creadas con IA (los interiores de carro). Si el borrador se
+   perdió, los archivos están en `docs/play/strada/`.
+3. **Versión de producción de StradaOS:** el .aab más reciente, con las notas de la sección 2.
+4. **Descripción general de la publicación → enviar los cambios a revisión** (la ficha y la versión juntas).
+5. **StradaOS Link:** su aprobación llega aparte; crear también su versión de producción.
+6. No encender `prueba.json` sin revisar antes Anuncios y Seguridad de los datos en Play.
+
 ## 1. Notas de GitHub (changelog de esa versión: aviso de la app y Release) — van PRIMERO, antes de las novedades
 
 ```markdown

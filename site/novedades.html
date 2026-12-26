@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
 <title>Novedades de cada versión · StradaOS</title>
 <meta content="Todo lo que cambió en cada versión de StradaOS, el launcher gratis y de código abierto para pantallas Android de carro." name="description"/>
 <meta content="#0A0B0E" name="theme-color"/>
@@ -11,27 +12,107 @@
 <meta content="Todo lo que cambió en cada versión de StradaOS, el launcher gratis y de código abierto para pantallas Android de carro." property="og:description"/>
 <meta content="https://stradaos.org/img/og.png" property="og:image"/>
 <meta content="https://stradaos.org/novedades.html" property="og:url"/>
-<link href="img/favicon.png" rel="icon"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
 <link href="https://stradaos.org/novedades.html" rel="canonical"/>
-<link href="doc.css" rel="stylesheet"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/novedades.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/novedades.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/novedades.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
 <meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
 </head>
 <body>
-<div class="wrap">
-<div class="top">
-<a class="home" href="./"><img alt="" src="img/logo-192.png"/><b>StradaOS</b></a>
-<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button></div>
-</div>
-<nav class="nav"><a href="./"><span data-l="es">Inicio</span><span data-l="en">Home</span></a><a href="guia.html"><span data-l="es">Guía</span><span data-l="en">Guide</span></a><a href="preguntas.html"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a><a href="novedades.html" class="on"><span data-l="es">Novedades</span><span data-l="en">What's new</span></a><a href="acerca.html"><span data-l="es">Acerca de</span><span data-l="en">About</span></a><a href="privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a></nav>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/preguntas.html">Preguntas</a></li><li><a href="/novedades.html" class="on" aria-current="page">Novedades</a></li><li><a href="/acerca.html">Acerca de</a></li><li><a href="/donar.html">Donar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>ES</button><div class="lang-menu"><a href="/novedades.html" hreflang="es" lang="es" class="on"><b>ES</b>Español</a><a href="/en/novedades.html" hreflang="en" lang="en"><b>EN</b>English</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Cambiar entre modo claro y oscuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/descargar.html" aria-label="Descargar"><i data-ico="download" data-s="20"></i><span>Descargar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menú"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><h1>Novedades de cada versión</h1><p class="muted">StradaOS se actualiza solo: cuando sale una versión, la pantalla te avisa con un código QR. Aquí está todo lo que cambió, de la más nueva a la más antigua.</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><div data-vivo="cockpit"></div></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>En esta página</b><ol><li><a href="#v2.55.1">StradaOS 2.55.1</a></li><li><a href="#v2.55.0">StradaOS 2.55.0</a></li><li><a href="#v2.54.1">StradaOS 2.54.1</a></li><li><a href="#v2.54.0">StradaOS 2.54.0</a></li><li><a href="#v2.53.0">StradaOS 2.53.0</a></li><li><a href="#v2.52.0">StradaOS 2.52.0</a></li><li><a href="#v2.51.0">StradaOS 2.51.0</a></li><li><a href="#v2.50.0">StradaOS 2.50.0</a></li><li><a href="#v2.49.0">StradaOS 2.49.0</a></li><li><a href="#v2.48.0">StradaOS 2.48.0</a></li><li><a href="#v2.47.1">StradaOS 2.47.1</a></li><li><a href="#v2.47.0">StradaOS 2.47.0</a></li><li><a href="#v2.46.0">StradaOS 2.46.0</a></li><li><a href="#v2.45.0">StradaOS 2.45.0</a></li></ol></aside><article class="doc"><a class="btn" href="/descargar.html">Descargar la última versión</a>
 
-<!-- ───────────────────────── ESPAÑOL ───────────────────────── -->
-<main data-l="es">
-<h1>Novedades de cada versión</h1>
-<p class="muted">StradaOS se actualiza solo: cuando sale una versión, la pantalla te avisa con un código QR. Aquí está todo lo que cambió, de la más nueva a la más antigua.</p>
-<a class="btn" href="./#instalar">Descargar la última versión</a>
+<section class="ver"><h2 id="v2.55.1">StradaOS 2.55.1 <span class="muted">· 21 de diciembre de 2026</span></h2>
+<ul>
+<li><b>Botones de la música en pantallas Allwinner T3 con Bluetooth NWD</b> (por ejemplo, las K2001Q con la app «Musica BT»): anterior, pausa y siguiente ya controlan la música Bluetooth desde el reproductor de StradaOS. Esas pantallas no reciben las teclas multimedia normales, así que StradaOS ahora le habla directo a su servicio Bluetooth de fábrica. Solo cambia en esas pantallas; en las demás todo sigue igual. Gracias a Vardarts por las pruebas y la exportación (#157).</li>
+</ul>
+<p>Descarga StradaOS solo desde <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> o desde este GitHub. StradaOS es gratis; los temas de pago son opcionales.</p>
 
-<h2 id="v2.50.0">StradaOS 2.50.0 <span class="muted">· 12 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.55.0">StradaOS 2.55.0 <span class="muted">· 19 de diciembre de 2026</span></h2>
+<ul>
+<li><b>Nuevo tema gratis: Arco.</b> Un velocímetro grande en arco con tu color de acento: al acelerar deja una estela de luz y cada 20 km/h suelta un anillo. Deslízalo a un lado y el mapa se abre en círculo; el velocímetro queda chico encima y lo puedes arrastrar a cualquier parte y agrandarlo o achicarlo con su agarradera. Debajo, tus mantenimientos (los más próximos primero, con flechas) y el reproductor con la carátula y la línea de tiempo en ola. A la derecha, Android Auto y CarPlay, el volumen y la foto de tu vehículo. Una sola barra de apps, a la izquierda o a la derecha. Nace del boceto de marcellomazzini (#88). Personalización → Temas premium → Arco.</li>
+<li><b>Navegación en 3D:</b> la línea de la ruta ya no desaparece ni pinta franjas raras al recalcular, recalcula antes si te sales o vas al revés, y la ruta nueva sale hacia donde va el carro. Gracias a linorks-maker (#140).</li>
+<li><b>OBD-II:</b> cuando el carro no tiene un dato de temperatura (por ejemplo, la de admisión), ya no sale «215 °C» ni salta una alerta falsa: sale «—» (#133).</li>
+<li><b>OBD-II:</b> los datos de la barra de arriba se ven más grandes y legibles donde hay espacio (#152).</li>
+</ul>
+<p>Descarga StradaOS solo desde <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> o desde este GitHub. StradaOS es gratis; los temas de pago son opcionales.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.54.1">StradaOS 2.54.1 <span class="muted">· 19 de diciembre de 2026</span></h2>
+<ul>
+<li><b>Corregido:</b> desde la 2.54.0, en algunas pantallas los botones de la tarjeta de música (anterior, siguiente y pausa) no hacían nada en ningún tema. Pasaba cuando otra app tenía una canción vieja en pausa: StradaOS se pasaba a esa app y los botones le llegaban a ella. La tarjeta de música vuelve a escoger la app igual que en la 2.53.</li>
+<li>Z-Link sigue igual que en la 2.54.0: cuando suena algo por Z-Link, el reproductor dice «Z-Link · Música del celular».</li>
+<li>Todo lo demás de la 2.54.0 se mantiene (OBD-II que se reconecta solo, cajón de apps más rápido, Cristal en pantallas TS10, NWD).</li>
+</ul>
+<p>Descarga StradaOS solo desde <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> o desde este GitHub. StradaOS es gratis; los temas de pago son opcionales.</p>
+
+</section><section class="ver"><h2 id="v2.54.0">StradaOS 2.54.0 <span class="muted">· 18 de diciembre de 2026</span></h2>
+<ul>
+<li><b>El escáner OBD-II se reconecta solo.</b> Si la conexión se cuelga, StradaOS la reinicia en menos de un minuto; si el escáner se apaga y vuelve, se conecta en segundos; y al encender la pantalla el servicio vuelve aunque Android lo haya cerrado. Si apagaste «Conectar al iniciar StradaOS», no se enciende nada por su cuenta.</li>
+<li><b>Cajón de apps más rápido</b>, también con muchas apps instaladas. Nuevo: tamaño de los íconos y número de columnas, en el cajón («Tamaño») o en Ajustes → Barra de apps → Cajón de apps. De fábrica se ve igual que antes.</li>
+<li><b>Z-Link (CarPlay o Android Auto inalámbrico):</b> Z-Link no comparte el nombre de la canción con otras apps. Ahora, cuando suena algo por Z-Link, el reproductor dice «Z-Link · Música del celular» en vez de «Nada sonando», y anterior, siguiente y pausa siguen funcionando.</li>
+<li><b>Pantallas NWD:</b> la canción por Bluetooth de fábrica ya aparece en el reproductor.</li>
+<li><b>Tema Cristal:</b> en algunas pantallas con Android 10 a 14 (por ejemplo, radios TS10), la ventana de Waze o Google Maps quedaba encima al abrir Ajustes o el cajón. Ahora se aparta por la esquina y vuelve a su sitio al regresar al inicio. Antes de comprar Cristal, un aviso explica que las otras apps se abren en una ventana al lado del panel.</li>
+<li><b>Exportar la app de Bluetooth de fábrica</b> (Ajustes → Música) es más confiable: el archivo .zip se comprueba al final e incluye las apps de CarPlay y Android Auto.</li>
+<li>Corregido un cierre en algunas pantallas cuando una ventana de StradaOS se abría justo al cerrar la app.</li>
+</ul>
+<p>Descarga StradaOS solo desde <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> o desde este GitHub. StradaOS es gratis; los temas de pago son opcionales.</p>
+
+</section><section class="ver"><h2 id="v2.53.0">StradaOS 2.53.0 <span class="muted">· 16 de diciembre de 2026</span></h2>
+<ul>
+<li><b>Nuevo tema de pago «Cristal».</b> El mapa llena toda la pantalla y lo demás flota encima en vidrio: una barra con tus apps, un reproductor grande con línea de tiempo en ola, los mantenimientos, el clima, 12 accesos y el velocímetro con los datos del motor. El panel se pasa de un lado a otro o se esconde con un toque. Claro, oscuro y vertical, con tu color de acento. El tema funciona desde Android 4.1; desde Android 12 el vidrio se mueve en vivo con el mapa.</li>
+<li><b>Abre cualquier app en el lugar del mapa (solo en el tema Cristal, Android 9 o más nuevo).</b> No solo Waze o Google Maps: la app que elijas se abre en una ventana dentro del inicio, al lado de tu música. Se abre sola al encender, se acomoda cuando mueves el panel y un botón redondo, que puedes arrastrar, cambia entre el mapa de StradaOS y la app.</li>
+<li>Se elige en Ajustes → Mapa y clima → Mapa del inicio.</li>
+<li>La pantalla debe permitir ventanas libres. Si están apagadas, StradaOS te muestra cómo encenderlas. Algunas pantallas no traen esa opción y algunas apps no aceptan abrirse en ventana.</li>
+<li>Con Android 8 o anterior, Cristal usa el mapa de StradaOS.</li>
+<li>En los demás temas no cambia nada: las apps se abren a pantalla completa, como siempre.</li>
+<li><b>El mapa ya no parpadea</b> cuando el archivo del mapa sin conexión no se puede abrir (por ejemplo, por falta de permiso o porque la USB no está). Pasaba en todos los temas.</li>
+<li><b>StradaOS Link:</b> al ampliar la pantalla del celular, a veces se quedaba en «Conectando…». Corregido.</li>
+</ul>
+<p>Descarga StradaOS solo desde <a href="https://stradaos.org/" rel="noopener">stradaos.org</a> o desde este GitHub. StradaOS es gratis; los temas de pago son opcionales.</p>
+
+</section><section class="ver"><h2 id="v2.52.0">StradaOS 2.52.0 <span class="muted">· 15 de diciembre de 2026</span></h2>
+<ul>
+<li><b>Datos del motor en la barra de arriba.</b> Con el escáner OBD-II conectado, toca el nuevo botón del medidor (al lado del Wi-Fi) y verás en vivo hasta 4 datos del motor arriba, en cualquier tema: de fábrica la batería, el refrigerante, el consumo instantáneo y el consumo promedio del viaje. Tócalo otra vez y la barra queda como siempre. Gracias a afwsfsfeng por la idea (#105).</li>
+<li><b>Tú eliges qué ver.</b> En Ajustes → Tu vehículo → Escáner OBD-II → Barra de arriba eliges hasta 4 datos y su orden: batería, refrigerante, consumo instantáneo o promedio, RPM, velocidad, nivel de combustible, aceite, aire de admisión, temperatura exterior y carga del motor. Los textos nunca se cortan: si en tu pantalla no caben todos juntos, se turnan cada pocos segundos. Si un dato sale de lo normal, se pinta de ámbar o rojo.</li>
+<li><b>Consumo promedio del viaje.</b> StradaOS lo calcula con lo que gasta el motor y lo que recorres. Empieza de cero al encender el auto si estuvo apagado más de 30 minutos, o cuando tú quieras desde Ajustes.</li>
+<li><b>Unidades imperiales en el escáner.</b> °F, mph, millas, psi y mpg (de EE. UU. o del Reino Unido) en la barra, el panel del vehículo, los gráficos, las alertas y el informe. De fábrica siguen a las unidades que ya usas en StradaOS. Gracias a shadowline-dot (#115).</li>
+<li><b>Escáneres Wi-Fi que se conectaban y desconectaban sin parar.</b> StradaOS ahora reconoce los escáneres que se cortan al leer varios datos a la vez o al reiniciarlos, lo recuerda y se conecta de la forma que aguantan. En pantallas con 4G o con otra red con internet, la conexión sale por la Wi-Fi del escáner y Android ya no la suelta. Gracias a RGalindo2004 (#137).</li>
+</ul>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.51.0">StradaOS 2.51.0 <span class="muted">· 13 de diciembre de 2026</span></h2>
+<ul>
+<li><b>Nueva página oficial: stradaos.org.</b> Trae guía de instalación, preguntas frecuentes, las novedades de cada versión y la política de privacidad. La página muestra anuncios para sostener el proyecto; la app no. StradaOS sigue siendo gratis y de código abierto: descárgalo solo desde stradaos.org o GitHub.</li>
+<li><b>Prueba gratis los temas de pago.</b> Ahora puedes probar los temas de pago (Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass y todos los que vengan) durante 30 minutos antes de decidir si los compras. Toca «Probar 30 min gratis» en Ajustes → Personalización, mira un anuncio corto y el tema se pone solo. Ver ese anuncio también es una forma de apoyar StradaOS sin pagar. <i>Esta opción se enciende en los próximos días, sin que tengas que volver a actualizar.</i></li>
+<li><b>StradaOS sigue sin anuncios.</b> La app no muestra anuncios ni trae código de anuncios. El único anuncio es el que tú pides para probar un tema, y sale en tu celular (o en el navegador de la pantalla, si tú lo eliges). Nunca aparece en la pantalla principal ni mientras manejas. Si no quieres ver anuncios, no pasa nada: todas las funciones siguen gratis y los temas se pueden comprar como siempre.</li>
+<li><b>Tus datos se quedan contigo.</b> El anuncio lo pone Google en la página stradaos.org, y StradaOS no recibe tus datos. Para entregarte el código solo se usa el ID anónimo de la pantalla, que se borra a las 20 horas.</li>
+<li><b>Justa y sin sorpresas.</b> Cada tema se puede probar 1 vez al día. Los minutos solo cuentan con la pantalla encendida, y te avisa 2 minutos antes de terminar. Si vas manejando cuando se acaba, el tema cambia cuando el carro se detiene.</li>
+<li><b>Sirve en cualquier pantalla.</b> Escaneas un código QR con el celular. Si la pantalla tiene internet, el tema se activa solo; si no, escribes un código de 8 letras. En pantallas con Android 5 o más nuevo también puedes ver el anuncio en la misma pantalla.</li>
+</ul>
+
+</section><section class="ver"><h2 id="v2.50.0">StradaOS 2.50.0 <span class="muted">· 12 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Estilos de mapa.</b> Ahora eliges cómo se ve el mapa: uno para el día y otro para la noche (Ajustes → Mapa y clima). <b>Limpio</b> (día): gris muy claro y casi sin colores. <b>Medianoche</b> (noche): casi negro, sin brillos. <b>Contraste</b> (día y noche): calles más gruesas y nombres más grandes, para pantallas que ven el mapa apagado. <b>Clásico</b> sigue de fábrica, así que a nadie le cambia el mapa si no lo elige. Son estilos propios de StradaOS, sin licencias de terceros. En el mapa sin conexión (.map) se ven completos; en el mapa de internet se aplican como un filtro de color.</li>
 <li><b>Alerta de velocidad.</b> Ahora va de 20 a 165 km/h (15 a 100 mph), y con «Quitar la alerta» se puede quitar sola, y deja de pitar, a los 30 s o al minuto. Vuelve si bajas y la pasas otra vez.</li>
@@ -43,7 +124,7 @@
 <li><b>Ruso</b> al día, gracias a jadjer (PR #95).</li>
 </ul>
 
-<h2 id="v2.49.0">StradaOS 2.49.0 <span class="muted">· 11 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.49.0">StradaOS 2.49.0 <span class="muted">· 11 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Calles que cruzan, como en Google Maps.</b> Mientras manejas salen globitos con el nombre de las calles que vas a cruzar («Cl. 11», «Cra. 19D»), como a una cuadra del cruce, y se quitan cuando quedan atrás. Salen del mapa sin conexión (.map) o, si no tienes uno, de OpenStreetMap por internet. Se apagan en Ajustes → Mapa y clima → Calles que cruzan.</li>
 <li><b>Nombre de la calle debajo del carro.</b> Responde más rápido con el mapa sin conexión en pantallas lentas, y el Diagnóstico del mapa muestra de dónde sale el nombre.</li>
@@ -55,9 +136,7 @@
 <li><b>Botón Inicio.</b> El botón de la casita de la pantalla cierra los Ajustes y los paneles y vuelve al tablero.</li>
 </ul>
 
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.48.0">StradaOS 2.48.0 <span class="muted">· 9 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.48.0">StradaOS 2.48.0 <span class="muted">· 9 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Límite de velocidad de la vía, con o sin ruta.</b> Sobre el mapa sale la señal redonda con el límite de la calle por donde vas (en Faro y Sport Cockpit, en el velocímetro) y se pone roja si te pasas. Puedes activar un pitido al pasarte, o además un pitido repetido desde el margen que elijas. Los datos son de OpenStreetMap: necesitan internet la primera vez que pasas por un camino y luego quedan guardados para usarlos sin conexión. Si la vía no tiene el límite cargado en el mapa, la señal no sale.</li>
 <li><b>Alertas de vía.</b> Un aviso arriba de la pantalla antes de llegar a radares de velocidad, pasos a nivel del tren, reductores de velocidad, peajes o túneles, con la distancia que falta. Tú eliges cuáles, si avisa solo en la pantalla, con un pitido o con voz, y si avisa antes. Vienen apagadas: actívalas en Ajustes → Mapa y clima → Límites y alertas de vía.</li>
@@ -68,14 +147,14 @@
 <li><b>GPS.</b> StradaOS también aprovecha la ubicación que la pantalla ya consiguió para otras apps, y el Diagnóstico del mapa muestra cuántos satélites ve el GPS.</li>
 </ul>
 
-<h2 id="v2.47.1">StradaOS 2.47.1 <span class="muted">· 7 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.47.1">StradaOS 2.47.1 <span class="muted">· 7 de diciembre de 2026</span></h2>
 <ul>
 <li><b>StradaOS llega a Google Play.</b> Esta versión prepara la llegada a la Play Store: sale al mismo tiempo en GitHub y en Google Play, con el mismo código. La versión de GitHub sigue igual, gratis y de código abierto.</li>
 <li><b>Más pantallas compatibles en Google Play.</b> StradaOS ya no pide que la pantalla tenga Wi-Fi o ubicación por red para instalarse desde la Play Store (en GitHub nunca fue necesario).</li>
 <li><b>Temas en Google Play:</b> en la versión de la Play Store, si un tema no se puede comprar, el aviso muestra un detalle para que podamos ayudarte.</li>
 </ul>
 
-<h2 id="v2.47.0">StradaOS 2.47.0 <span class="muted">· 7 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.47.0">StradaOS 2.47.0 <span class="muted">· 7 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Música en pantallas TW / Topway.</b> En pantallas con la app Bluetooth de fábrica <code>com.tw.bt</code> (por ejemplo las de muchos Volkswagen Jetta), el reproductor ahora muestra la canción, el artista y el tiempo de lo que suena por Bluetooth, y los botones de anterior, play/pausa y siguiente funcionan. Gracias a Marco por exportar su app Bluetooth y probarlo.</li>
 <li><b>«Abrir StradaOS al encender» en Android 10 o más.</b> Desde Android 10, una app solo puede abrirse sola al encender con el permiso «Mostrar sobre otras apps». Al activar la opción, StradaOS te lleva a darlo.</li>
@@ -84,7 +163,9 @@
 <li><b>Bienvenida:</b> en pantallas lentas al encender, el saludo por voz espera a que cargue la voz de la pantalla y vuelve a intentarlo si no estaba lista.</li>
 </ul>
 
-<h2 id="v2.46.0">StradaOS 2.46.0 <span class="muted">· 5 de diciembre de 2026</span></h2>
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.46.0">StradaOS 2.46.0 <span class="muted">· 5 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Nuevo tema premium «Mirage Glass».</b> Tarjetas de vidrio flotando sobre el fondo de pantalla que elijas: 9 fondos hechos para StradaOS (Atardecer, Líquido, Ciudad, Boreal, Océano, Dunas, Neón, Grafito y Bosque) o una imagen tuya de la memoria, una USB o la galería.</li>
 <li><b>La pantalla de tu celular en una ventana al costado.</b> Con StradaOS Link conectado, tu celular se ve y se toca en la ventana, con Atrás, Inicio, Recientes, Girar y Ampliar. Si giras el celular a horizontal, el inicio se reacomoda solo. Sin celular, la ventana muestra el mapa en vivo. Va a la izquierda o a la derecha (botón ⇄).</li>
@@ -93,9 +174,7 @@
 <li><b>Arreglo:</b> en pantallas táctiles muy sensibles, como algunas tablets, un toque en el panel del celular podía llegarle como toque sostenido y abrir el menú de la app. Ahora llega como un toque normal.</li>
 </ul>
 
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.45.0">StradaOS 2.45.0 <span class="muted">· 4 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.45.0">StradaOS 2.45.0 <span class="muted">· 4 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Toca tu celular desde la pantalla del carro (nuevo, gratis).</b> Con <b>StradaOS Link 1.1</b> ya no solo ves el celular en el panel: tocas, deslizas, escribes y mueves el mapa desde la pantalla del carro, y debajo del video tienes los botones <b>Atrás, Inicio y Recientes</b> del celular. Necesita Android 7 o más nuevo en el celular y activar una sola vez el control táctil en StradaOS Link (Accesibilidad; la app te guía, también en Android 13 o más nuevo con «Permitir ajustes restringidos»). En Android 5 y 6 el panel sigue siendo solo para ver.</li>
 <li><b>Botón Girar</b> junto a Atrás, Inicio y Recientes: pone el celular en horizontal y el panel se vuelve ancho, así todo se ve más grande en pantallas pequeñas (Maps, Waze, YouTube, el teclado). Otro toque lo deja como estaba. Necesita el permiso «Mostrar sobre otras apps» en StradaOS Link; también se activa ahí con «Celular en horizontal». Las apps que solo funcionan en vertical (Instagram, Facebook) pueden verse raras en horizontal.</li>
@@ -105,19 +184,19 @@
 <li>Mientras manejas, usa la pantalla del celular solo para mapas, música y llamadas.</li>
 </ul>
 
-<h2 id="v2.44.0">StradaOS 2.44.0 <span class="muted">· 3 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.44.0">StradaOS 2.44.0 <span class="muted">· 3 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Pantalla del celular (nuevo, gratis).</b> Con la app <b>StradaOS Link</b> en tu celular, lo que ves en él sale en un panel de StradaOS, encima de cualquier tema: Google Maps, Waze, tu música y más. La pantalla del carro se conecta al punto de acceso Wi-Fi del celular (no gasta datos). El panel se adapta al celular en vertical u horizontal, se amplía a pantalla completa y trae al lado el clima, la velocidad y 6 accesos directos. Actívalo en Ajustes → Conexión → «Pantalla del celular». StradaOS Link (<code>StradaOS-Link.apk</code>) se instala en el <b>celular</b>, no en la pantalla.</li>
 <li>Por ahora la pantalla del celular <b>solo se ve</b>: el control táctil y el tapado automático de videos y juegos en movimiento llegan en una próxima versión. Mientras manejas, úsala solo para mapas, música y llamadas.</li>
 </ul>
 
-<h2 id="v2.43.0">StradaOS 2.43.0 <span class="muted">· 1 de diciembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.43.0">StradaOS 2.43.0 <span class="muted">· 1 de diciembre de 2026</span></h2>
 <ul>
 <li><b>Nombre de la calle debajo del carro</b>, como en Waze, también sin ruta (gracias, RGalindo2004). Con el mapa sin conexión sale del archivo .map, sin gastar internet; si no, se pregunta por internet. Se apaga en Ajustes → Mapa y clima → «Nombre de la calle».</li>
 <li><b>Mapa en 3D (vista inclinada).</b> En Ajustes → Mapa y clima → «Vista del mapa» elige 3D: el mapa se inclina y ves más camino por delante, mejor con «El mapa apunta: Según tu dirección» (gracias, asasaa06-netizen). Explorando, el mapa vuelve a quedar plano. Si tu pantalla va lenta, vuelve a 2D.</li>
 </ul>
 
-<h2 id="v2.42.0">StradaOS 2.42.0 <span class="muted">· 30 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.42.0">StradaOS 2.42.0 <span class="muted">· 30 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Ajustes según tu tema.</b> Con un tema premium, las opciones que ese tema no usa salen atenuadas y dicen por qué (por ejemplo, «Con Carbono el reproductor va sobre el mapa»). Vuelven a funcionar solas si cambias de tema.</li>
 <li><b>Volante a la derecha.</b> Carbono puede llevar la barra de apps a la derecha, y Premium Cards el reproductor a la derecha (gracias, a808designs-cell). El lado de la barra de Premium Cards y Sport Cockpit ahora está en Ajustes → Barra de apps.</li>
@@ -125,7 +204,7 @@
 <li><b>Personalización con pestañas</b> «Temas gratis» y «Temas premium», dos temas por fila y un selector Oscuro | Claro en cada miniatura.</li>
 </ul>
 
-<h2 id="v2.41.0">StradaOS 2.41.0 <span class="muted">· 29 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.41.0">StradaOS 2.41.0 <span class="muted">· 29 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Cuidado con las páginas falsas.</b> StradaOS es gratis y no se vende: stradaos.com y páginas parecidas no son nuestras. Las únicas fuentes oficiales son GitHub y lordnordic-debug.github.io/StradaOS. Este aviso sale ahora en la ventana de cada nueva versión, y en Ajustes → Acerca de está la «Descarga oficial».</li>
 <li><b>Íconos propios para tus apps.</b> En el cajón, deja presionada una app → «Editar ícono»: el mismo ícono para los dos temas o uno para el claro y otro para el oscuro. Salen en el cajón, en la barra y en los temas premium, y entran en la copia de seguridad (gracias, linorks-maker).</li>
@@ -137,7 +216,7 @@
 <li>Sport Cockpit: la atribución del mapa sin conexión ya no se corta en el círculo.</li>
 </ul>
 
-<h2 id="v2.40.0">StradaOS 2.40.0 <span class="muted">· 28 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.40.0">StradaOS 2.40.0 <span class="muted">· 28 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Nuevo tema premium «Sport Cockpit».</b> Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa en círculos, con el logo al medio, y en la pestaña de abajo la hora, el clima y la fecha.</li>
 <li><b>Desliza la píldora</b> para agrandar el mapa (el velocímetro queda chico en una esquina; también puedes tocar el mapa redondo) y, con «Mapa y video», para ver tus videos. Al empezar una navegación guiada, el mapa grande aparece solo.</li>
@@ -146,9 +225,7 @@
 <li>Arriba quedan Android Auto y CarPlay a la izquierda, y Wi-Fi, Bluetooth y Ajustes a la derecha. Funciona en horizontal y en vertical, en oscuro y claro, y se desbloquea con una donación, como los demás temas de pago.</li>
 </ul>
 
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.39.0">StradaOS 2.39.0 <span class="muted">· 27 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.39.0">StradaOS 2.39.0 <span class="muted">· 27 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Nuevo tema premium «Premium Cards».</b> Tarjetas sobrias en tres columnas sobre un fondo casi negro (o gris claro con tarjetas blancas en el modo claro), con tu color de acento.</li>
 <li><b>El reproductor alto</b> con la carátula grande, el volumen, los controles y los minutos de la canción. Deslízalo hacia la izquierda (o toca su flechita) para esconderlo: la música sigue sonando y el mapa crece hasta ocupar su espacio. Lo vuelves a sacar con la pestaña del borde del mapa.</li>
@@ -157,7 +234,9 @@
 <li>Funciona en horizontal y en vertical, y se desbloquea con una donación, como Faro y Carbono.</li>
 </ul>
 
-<h2 id="v2.38.0">StradaOS 2.38.0 <span class="muted">· 26 de noviembre de 2026</span></h2>
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.38.0">StradaOS 2.38.0 <span class="muted">· 26 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Bienvenida al encender</b> (Ajustes → Sistema → Al encender, apagada de fábrica). Pantalla negra con el logo de StradaOS sobre el nombre. Una luz suave pasa por detrás e ilumina poco a poco el logo, el nombre y tu saludo, hasta que todo queda encendido. Dura unos 7 segundos y se salta tocando la pantalla.</li>
 <li><b>Saludo por voz.</b> Te saluda por tu nombre en el idioma del launcher con la voz de la pantalla, sin internet. Si tu pantalla no tiene voz para ese idioma, solo sale el texto. Se puede apagar. Pon tu nombre en Tu vehículo → Tu nombre.</li>
@@ -166,7 +245,7 @@
 </ul>
 <p>Gracias, Audex-ia, por la idea de la bienvenida; zer0bytz, por la del saludo por voz; y LexicoON, por la de exportar la app de Bluetooth.</p>
 
-<h2 id="v2.37.0">StradaOS 2.37.0 <span class="muted">· 26 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.37.0">StradaOS 2.37.0 <span class="muted">· 26 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Mapa más suave.</b> El zoom ya no salta de golpe: se desliza al acercar o alejar, y el zoom automático tiene un margen para no ir y venir justo en el límite de velocidad.</li>
 <li><b>«Navegar hasta aquí».</b> Con la navegación de StradaOS, mantén presionado cualquier punto del mapa y elige «Navegar». La ventana sale al lado contrario del alfiler para que veas a dónde vas.</li>
@@ -175,7 +254,7 @@
 </ul>
 <p>Gracias, linorks-maker, por estas mejoras del mapa.</p>
 
-<h2 id="v2.36.0">StradaOS 2.36.0 <span class="muted">· 25 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.36.0">StradaOS 2.36.0 <span class="muted">· 25 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Íconos más grandes en la barra de apps.</b> Dos tamaños nuevos, «Muy grande» y «Enorme», en Ajustes → Barra de apps → Tamaño de los íconos. También agrandan los nombres y, con la barra a un lado, juntan los botones en el centro. Los tamaños de siempre no cambian. (Gracias, shaharyarz.)</li>
 <li><b>Ruso.</b> StradaOS ya está en 13 idiomas. (Gracias, solovey1.)</li>
@@ -183,7 +262,7 @@
 <li><b>«Probar la búsqueda de carátulas»</b> en el mismo lugar: si no te sale ninguna, te muestra qué servidor falla y por qué. Se guarda en StradaDiag/caratulas.txt para que nos lo mandes.</li>
 </ul>
 
-<h2 id="v2.35.0">StradaOS 2.35.0 <span class="muted">· 25 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.35.0">StradaOS 2.35.0 <span class="muted">· 25 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Mapa y video en la tarjeta del centro.</b> Desliza la tarjeta para pasar del mapa a tus videos (de la memoria de la pantalla o de una USB). Actívalo en Ajustes → Mapa y clima → «En la tarjeta del centro: Mapa y video». (Gracias, Jaacern.)</li>
 <li><b>Elegir video</b> con miniaturas, duración y carpetas, como un gestor de archivos, y una línea de tiempo para adelantar o retroceder.</li>
@@ -202,7 +281,7 @@
 <li>¿Qué pantallas no tienen este problema? Las de Android 9 o más reciente con chips actuales (por ejemplo UIS7862, SC9863A, Rockchip PX6) suelen reproducir 1080p, 60 fps y H.265. Ojo: muchas radios dicen una versión de Android que no es la real; la verdadera la ves en StradaOS → Ajustes → Acerca de (número de API: 17 = Android 4.2).</li>
 </ul>
 
-<h2 id="v2.34.0">StradaOS 2.34.0 <span class="muted">· 24 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.34.0">StradaOS 2.34.0 <span class="muted">· 24 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Escáner OBD más rápido.</b> En autos CAN pide hasta 6 datos en una sola consulta: unas 5 lecturas por segundo en vez de 1,4, así la velocidad, las RPM y las alertas reaccionan antes. Si el escáner pierde una respuesta se recupera solo, sin reconectar, y si tu escáner o tu auto no entienden la consulta agrupada, StradaOS vuelve solo a la lectura de siempre. Los gráficos tienen una ventana nueva de 15 s. (Gracias, Jaacern.)</li>
 <li><b>Revoluciones junto al velocímetro.</b> Un cuentarrevoluciones chico al lado del velocímetro, con las RPM del escáner; en Carbono va en digital junto a la velocidad. Se activa en Ajustes → Pantalla de inicio → «Revoluciones junto al velocímetro». (Gracias, Jaacern.)</li>
@@ -211,12 +290,12 @@
 <li>Corrección en polaco (gracias, darlo-Pl) y tabla de contribuidores en el README.</li>
 </ul>
 
-<h2 id="v2.33.0">StradaOS 2.33.0 <span class="muted">· 22 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.33.0">StradaOS 2.33.0 <span class="muted">· 22 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Nuevo tema premium «Carbono».</b> Tarjetas limpias sobre un fondo azul noche (o seda azul clara en el modo claro). Tu vehículo en grande, visto desde arriba y en 8 colores, con el velocímetro digital y los dos mantenimientos más cercanos; el mapa con el reproductor y el clima flotando encima, que puedes esconder con la flechita; Android Auto y CarPlay siempre a la vista arriba, y una barra de apps tipo píldora que se desliza si no caben todos los botones. Funciona en horizontal y en vertical, y se desbloquea con una donación (con Faro, los dos por 8 USD).</li>
 </ul>
 
-<h2 id="v2.32.0">StradaOS 2.32.0 <span class="muted">· 22 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.32.0">StradaOS 2.32.0 <span class="muted">· 22 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Traducciones completas.</b> Las partes nuevas de las últimas versiones (panel del escáner OBD-II, tarjetas y widgets del inicio, viaje e IA) ya están traducidas en los 12 idiomas; antes, en varios idiomas aparecían en español. Los diagnósticos del reproductor y del mapa también salen completos en cada idioma.</li>
 <li><b>Turco:</b> completo y con su ficha en la tienda. Gracias a <b>mryusufcan</b>.</li>
@@ -224,16 +303,14 @@
 <li>Revisión automática de los archivos de idioma en cada cambio, para que no vuelvan a quedar frases sin traducir sin darnos cuenta (gracias a <b>mryusufcan</b>).</li>
 </ul>
 
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.31.0">StradaOS 2.31.0 <span class="muted">· 21 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.31.0">StradaOS 2.31.0 <span class="muted">· 21 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Escáner OBD-II por cable USB.</b> Además de Bluetooth y Wi-Fi, StradaOS ahora habla con los escáneres ELM327 de cable USB (chips CH340, FTDI, PL2303, CP2102 y los de puerto serie estándar), sin apps extra. Es la solución para las pantallas cuyo Bluetooth no ve el escáner, como muchas FYT (#51). Se elige en Ajustes → Tu vehículo → Escáner OBD-II → Conexión → «Escáner por cable USB»; Android pide permiso para usar el cable la primera vez.</li>
 <li>La guía del escáner explica qué cable comprar y cómo conectarlo, en los 12 idiomas.</li>
 <li>Más estable en pantallas con poca memoria: si un ícono no cabe en memoria al abrir la lista de apps, se muestra uno genérico en vez de cerrarse.</li>
 </ul>
 
-<h2 id="v2.30.0">StradaOS 2.30.0 <span class="muted">· 21 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.30.0">StradaOS 2.30.0 <span class="muted">· 21 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Clima sin internet:</b> StradaOS guarda el último pronóstico (5 días, hora por hora) y, si arranca sin conexión, muestra el de la hora que toca en vez de quedar vacío. Cuando vuelve internet se actualiza solo (#46).</li>
 <li><b>Música con Android Auto o CarPlay:</b> si Android Auto o CarPlay está reproduciendo, ▶ ya no arranca la app de música de la pantalla (antes podían sonar dos canciones a la vez) (#50).</li>
@@ -241,17 +318,19 @@
 <li>El diagnóstico del reproductor muestra las apps de Android Auto / CarPlay que detecta.</li>
 </ul>
 
-<h2 id="v2.29.0">StradaOS 2.29.0 <span class="muted">· 21 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.29.0">StradaOS 2.29.0 <span class="muted">· 21 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Velocímetro con la velocidad del escáner OBD-II.</b> Con el escáner conectado, el inicio muestra la velocidad real del carro en vez de la del GPS: más exacta, sin retraso y también en túneles. Junto a la velocidad se ve «OBD». Si el escáner deja de responder, vuelve solo al GPS. Se puede apagar en Ajustes → Tu vehículo → Escáner OBD-II → Avanzado → Velocímetro.</li>
 </ul>
 
-<h2 id="v2.28.1">StradaOS 2.28.1 <span class="muted">· 20 de noviembre de 2026</span></h2>
+<div class="ad-slot" aria-hidden="true"></div>
+
+</section><section class="ver"><h2 id="v2.28.1">StradaOS 2.28.1 <span class="muted">· 20 de noviembre de 2026</span></h2>
 <ul>
 <li>Pequeños ajustes en el desbloqueo de temas y mejoras menores.</li>
 </ul>
 
-<h2 id="v2.28.0">StradaOS 2.28.0 <span class="muted">· 20 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.28.0">StradaOS 2.28.0 <span class="muted">· 20 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Nuevo idioma: polaco (Polski).</b> Traducción aportada por <b>darlo-Pl</b> (PR #49); completamos los textos nuevos de las últimas versiones para que toda la app quede en polaco, incluida la Guía del escáner OBD-II.</li>
 <li>En polaco también: fecha de la pantalla de inicio en formato polaco e indicaciones de la ruta guiada en polaco (la voz depende de que la pantalla tenga voz en polaco instalada).</li>
@@ -259,14 +338,14 @@
 <li><b>Húngaro mejorado:</b> correcciones de Kazsmerlaca, que revisó la traducción.</li>
 </ul>
 
-<h2 id="v2.27.0">StradaOS 2.27.0 <span class="muted">· 20 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.27.0">StradaOS 2.27.0 <span class="muted">· 20 de noviembre de 2026</span></h2>
 <ul>
 <li><b>Tema Faro disponible:</b> se desbloquea con una donación de 4 USD en Ko-fi. Todas las funciones de StradaOS siguen siendo gratis, igual que los temas Clásico, Aurora y Cobalto.</li>
 <li>Cómo funciona: en Ajustes → Personalización → Faro → «Desbloquear» ves el ID de tu pantalla; lo escribes en el mensaje de la donación y te llega un código STRD-XXXX-XXXX para escribirlo en «Tengo un código» (internet solo esa vez). Sin internet, el archivo de licencia por USB.</li>
 <li>El tema queda en esa pantalla; si cambias de radio o la restableces, te enviamos otro código sin costo.</li>
 </ul>
 
-<h2 id="v2.26.0">StradaOS 2.26.0 <span class="muted">· 20 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.26.0">StradaOS 2.26.0 <span class="muted">· 20 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.26.0 — Escáner OBD-II</h3>
 <p>Gracias a <b>Jaacern</b>, que escribió el motor del escáner (conexión, lectura, alertas, códigos e IA) y lo probó en su auto.</p>
 <h3>Nuevo</h3>
@@ -282,14 +361,14 @@
 <li>Todo el escáner está traducido a los 11 idiomas; si cambias de idioma, las alertas que ya estaban también cambian.</li>
 </ul>
 
-<h2 id="v2.25.2">StradaOS 2.25.2 <span class="muted">· 19 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.25.2">StradaOS 2.25.2 <span class="muted">· 19 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.25.2 — Magyar (húngaro)</h3>
 <h3>Nuevo</h3>
 <ul>
 <li><b>Húngaro:</b> StradaOS ya está en magyar (Ajustes → Sistema → Idioma → Magyar), con la fecha en formato húngaro. Gracias a <b>Kazsmerlaca</b>, que lo pidió y nos ayuda a revisarlo. Ya son 11 idiomas.</li>
 </ul>
 
-<h2 id="v2.25.1">StradaOS 2.25.1 <span class="muted">· 19 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.25.1">StradaOS 2.25.1 <span class="muted">· 19 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.25.1 — Pantallas FYT</h3>
 <p>Gracias a <b>linorks-maker</b>, que hizo y probó estas funciones en su pantalla EKIY T7 (FYT).</p>
 <h3>Nuevo</h3>
@@ -304,7 +383,7 @@
 <li>Pantalla de inicio → Reproductor de música: los botones ahora van «Izquierda / Derecha», en el mismo orden que la pantalla.</li>
 </ul>
 
-<h2 id="v2.25.0">StradaOS 2.25.0 <span class="muted">· 19 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.25.0">StradaOS 2.25.0 <span class="muted">· 19 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.25.0 — Reproductor de fábrica, Bluetooth y tema Faro (pronto)</h3>
 <h3>Arreglado</h3>
 <ul>
@@ -323,9 +402,7 @@
 <li>Con los carros del tema Faro, la app pesa alrededor de 1 MB.</li>
 </ul>
 
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.24.1">StradaOS 2.24.1 <span class="muted">· 18 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.24.1">StradaOS 2.24.1 <span class="muted">· 18 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.24.1 — Arreglos y pedidos de la comunidad</h3>
 <h3>Arreglado</h3>
 <ul>
@@ -340,7 +417,7 @@
 <li>El diagnóstico del reproductor (mantener presionada la tarjeta de música) muestra de dónde sale el tiempo de la canción.</li>
 </ul>
 
-<h2 id="v2.24.0">StradaOS 2.24.0 <span class="muted">· 18 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.24.0">StradaOS 2.24.0 <span class="muted">· 18 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.24.0 — Personalización: temas para tu inicio</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -353,7 +430,7 @@
 </ul>
 <p>Quien actualiza no ve ningún cambio: el inicio queda igual hasta que elijas un tema en Personalización. Para volver al diseño de siempre, toca «Quitar el tema premium».</p>
 
-<h2 id="v2.23.0">StradaOS 2.23.0 <span class="muted">· 16 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.23.0">StradaOS 2.23.0 <span class="muted">· 16 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.23.0 — Navegación en el mapa de StradaOS</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -365,7 +442,7 @@
 <p>Gracias a nothanks91, que escribió el código base (#31, #35).</p>
 <p>Quien actualiza no ve ningún cambio: la navegación viene apagada y el botón del mapa sigue abriendo Waze, Maps o la app que hayas elegido.</p>
 
-<h2 id="v2.22.0">StradaOS 2.22.0 <span class="muted">· 16 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.22.0">StradaOS 2.22.0 <span class="muted">· 16 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.22.0 — Pantalla en reposo, orden de apps, diseño vertical automático y chino</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -382,7 +459,7 @@
 </ul>
 <p>Quien actualiza ve StradaOS igual que antes: todo lo nuevo viene apagado o como estaba, hasta que lo elijas en Ajustes.</p>
 
-<h2 id="v2.21.2">StradaOS 2.21.2 <span class="muted">· 15 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.21.2">StradaOS 2.21.2 <span class="muted">· 15 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.21.2 — Android Auto solo por cable y menos trabajo en radios de otras marcas</h3>
 <h3>Corregido</h3>
 <ul>
@@ -391,7 +468,7 @@
 <li>El diagnóstico del reproductor muestra lo que se leyó de la notificación de Android Auto.</li>
 </ul>
 
-<h2 id="v2.21.1">StradaOS 2.21.1 <span class="muted">· 14 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.21.1">StradaOS 2.21.1 <span class="muted">· 14 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.21.1 — Pantalla completa de verdad y corrección del velocímetro</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -399,7 +476,7 @@
 <li><b>Corrección del velocímetro</b> (Ajustes → Tu vehículo → Unidades): suma o resta km/h, mph o un porcentaje a la velocidad del GPS para que coincida con el tablero. Solo cambia el número que se ve; el kilometraje y los mantenimientos siguen con la distancia real. Gracias a wsx79 (#26).</li>
 </ul>
 
-<h2 id="v2.21.0">StradaOS 2.21.0 <span class="muted">· 14 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.21.0">StradaOS 2.21.0 <span class="muted">· 14 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.21.0 — Diseño vertical, copia de seguridad, ventanas nuevas y francés</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -415,7 +492,7 @@
 <li><b>Fecha y hora</b> se eligen con flechas grandes ▲▼ en vez de los selectores del sistema.</li>
 </ul>
 
-<h2 id="v2.20.1">StradaOS 2.20.1 <span class="muted">· 13 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.20.1">StradaOS 2.20.1 <span class="muted">· 13 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.20.1 — Mantenimientos por días y semanas, turco</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -428,7 +505,7 @@
 <li><b>Árabe</b>: textos de la 2.17 revisados para que usen las mismas palabras que el resto. Gracias a MartinDean07 (#21).</li>
 </ul>
 
-<h2 id="v2.20.0">StradaOS 2.20.0 <span class="muted">· 13 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.20.0">StradaOS 2.20.0 <span class="muted">· 13 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.20.0 — Velocímetro y mantenimientos</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -438,7 +515,7 @@
 <li><b>Ajustes reordenados</b>: Tu vehículo, Mantenimientos, Pantalla de inicio, Barra de apps, Apariencia, Conexión, Mapa y clima, Música, Sistema y Acerca de. Cada opción está donde uno la busca y ya no hay opciones repetidas.</li>
 </ul>
 
-<h2 id="v2.19.0">StradaOS 2.19.0 <span class="muted">· 13 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.19.0">StradaOS 2.19.0 <span class="muted">· 13 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.19.0 — La barra a tu manera</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -454,7 +531,7 @@
 <li>En Ajustes, los textos ya no quedan pegados a los botones de la derecha.</li>
 </ul>
 
-<h2 id="v2.18.0">StradaOS 2.18.0 <span class="muted">· 13 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.18.0">StradaOS 2.18.0 <span class="muted">· 13 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.18.0 — El inicio a tu medida</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -471,7 +548,7 @@
 <li>«Toca para poner la foto de tu vehículo» queda centrado con cualquier tipo de letra.</li>
 </ul>
 
-<h2 id="v2.17.0">StradaOS 2.17.0 <span class="muted">· 12 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.17.0">StradaOS 2.17.0 <span class="muted">· 12 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.17.0 — Tema a tu horario, Wi-Fi y Bluetooth a la vista</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -489,7 +566,7 @@
 <li>En Ajustes, las opciones de los selectores ya no cortan la última letra en Android 11 y más nuevos.</li>
 </ul>
 
-<h2 id="v2.16.0">StradaOS 2.16.0 <span class="muted">· 10 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.16.0">StradaOS 2.16.0 <span class="muted">· 10 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.16.0 — Mapa sin conexión</h3>
 <p>Todo en <i>Ajustes → Mapa y clima → Mapa sin conexión</i>:</p>
 <h3>Nuevo</h3>
@@ -505,7 +582,7 @@
 <li>Al cambiar un ajuste, la página de Ajustes se queda donde estaba en vez de volver arriba.</li>
 </ul>
 
-<h2 id="v2.15.0">StradaOS 2.15.0 <span class="muted">· 9 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.15.0">StradaOS 2.15.0 <span class="muted">· 9 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.15.0 — Diseña tu inicio</h3>
 <p>Todo en <i>Ajustes → Apariencia → Diseño del inicio</i>:</p>
 <h3>Nuevo</h3>
@@ -521,7 +598,7 @@
 <li>Ajustes y el cajón de apps conservan su tamaño normal con la barra lateral (antes podían quedar cortados).</li>
 </ul>
 
-<h2 id="v2.14.0">StradaOS 2.14.0 <span class="muted">· 9 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.14.0">StradaOS 2.14.0 <span class="muted">· 9 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.14.0 — Música más cómoda, mapa sin internet y salidas seguras</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -539,7 +616,7 @@
 <li>El archivo de instalación es un poco más liviano.</li>
 </ul>
 
-<h2 id="v2.13.0">StradaOS 2.13.0 <span class="muted">· 8 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.13.0">StradaOS 2.13.0 <span class="muted">· 8 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.13.0 — Oculta apps del cajón y corrige el último cambio de aceite</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -556,7 +633,7 @@
 <li>En modo claro, el texto de los campos de las ventanas (kilometraje, nombres, buscador) ya no sale blanco sobre blanco.</li>
 </ul>
 
-<h2 id="v2.12.0">StradaOS 2.12.0 <span class="muted">· 7 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.12.0">StradaOS 2.12.0 <span class="muted">· 7 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.12.0 — Recordatorio de cambio de aceite, mapa según tu dirección, italiano y alemán</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -569,7 +646,7 @@
 <li>Las actualizaciones descargadas desde la app ahora se verifican antes de instalarlas: solo se aceptan del repositorio oficial y con la misma firma de la versión instalada. Además se envían menos datos por conexiones sin cifrar.</li>
 </ul>
 
-<h2 id="v2.11.1">StradaOS 2.11.1 <span class="muted">· 6 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.11.1">StradaOS 2.11.1 <span class="muted">· 6 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.11.1 — El mapa vuelve a cargar en pantallas con Android 9</h3>
 <h3>Corregido</h3>
 <ul>
@@ -577,7 +654,7 @@
 <li>En Android 4 el mapa conecta con más servidores, así que carga más rápido.</li>
 </ul>
 
-<h2 id="v2.11.0">StradaOS 2.11.0 <span class="muted">· 6 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.11.0">StradaOS 2.11.0 <span class="muted">· 6 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.11.0 — Pantallas anchas, mapa que explica qué pasa y mph</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -586,7 +663,7 @@
 <li><b>Velocidad en km/h o mph:</b> <i>Ajustes → Apariencia → Unidades</i>. En «Auto» usa mph en EE. UU. y Reino Unido.</li>
 </ul>
 
-<h2 id="v2.10.1">StradaOS 2.10.1 <span class="muted">· 6 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.10.1">StradaOS 2.10.1 <span class="muted">· 6 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.10.1 — Fijar StradaOS como inicio con un toque</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -596,7 +673,7 @@
 <li><i>Ajustes → Música</i>: ayuda para cuando la <b>música Bluetooth se corta</b> al salir de su app o no aparece en el inicio.</li>
 </ul>
 
-<h2 id="v2.10.0">StradaOS 2.10.0 <span class="muted">· 6 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.10.0">StradaOS 2.10.0 <span class="muted">· 6 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.10.0 — Tu barra, tus apps, tu idioma</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -614,7 +691,7 @@
 <li>Versión de prueba «StradaOS Prueba» que se instala junto a la normal, y pruebas automáticas en Android 4.1 a 14 (ver <code>docs/PRUEBAS.md</code>).</li>
 </ul>
 
-<h2 id="v2.9.8">StradaOS 2.9.8 <span class="muted">· 6 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.8">StradaOS 2.9.8 <span class="muted">· 6 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.8 — El botón «Ajustes» abre los ajustes de tu pantalla</h3>
 <h3>Corregido</h3>
 <ul>
@@ -623,7 +700,7 @@
 <li>En Android 4 a 9 el botón funciona igual que antes.</li>
 </ul>
 
-<h2 id="v2.9.7">StradaOS 2.9.7 <span class="muted">· 6 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.7">StradaOS 2.9.7 <span class="muted">· 6 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.7 — Registro de fallos y protección en pantallas nuevas</h3>
 <h3>Nuevo</h3>
 <ul>
@@ -638,7 +715,7 @@
 <li>Preguntas frecuentes: qué hacer si la pantalla queda en negro (reiniciar y, si se quiere, desinstalar).</li>
 </ul>
 
-<h2 id="v2.9.6">StradaOS 2.9.6 <span class="muted">· 6 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.6">StradaOS 2.9.6 <span class="muted">· 6 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.6 — Al quitar el cable de Android Auto, vuelve el Bluetooth</h3>
 <h3>Corregido</h3>
 <ul>
@@ -650,7 +727,7 @@
 <li><i>Diagnóstico del reproductor</i> muestra si el celular está conectado por USB en modo Android Auto y si StradaOS considera conectado Android Auto.</li>
 </ul>
 
-<h2 id="v2.9.5">StradaOS 2.9.5 <span class="muted">· 5 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.5">StradaOS 2.9.5 <span class="muted">· 5 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.5 — Reproductor estable con Android Auto</h3>
 <h3>Corregido</h3>
 <ul>
@@ -663,7 +740,7 @@
 <li><i>Música → Diagnóstico del reproductor</i> muestra si Open Headunit está corriendo.</li>
 </ul>
 
-<h2 id="v2.9.4">StradaOS 2.9.4 <span class="muted">· 5 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.4">StradaOS 2.9.4 <span class="muted">· 5 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.4 — Lista para tiendas F-Droid</h3>
 <h3>Novedades</h3>
 <ul>
@@ -675,7 +752,7 @@
 <li>Compatibilidad: decía «Android Android 4.2».</li>
 </ul>
 
-<h2 id="v2.9.3">StradaOS 2.9.3 <span class="muted">· 5 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.3">StradaOS 2.9.3 <span class="muted">· 5 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.3 — El inicio vuelve a ser lo primero que ves</h3>
 <h3>Corregido</h3>
 <ul>
@@ -687,7 +764,7 @@
 <li><b>¿Qué app abre cada botón?</b> El asistente inicial ahora muestra qué app abre Radio, Bluetooth, Música Bluetooth, Cámara, Archivos y Android Auto en tu pantalla, y deja cambiar cualquiera con un toque. También está en <b>Ajustes → Accesos y apps → Revisar todos los botones</b>, y cada botón muestra la app que se detectó automáticamente.</li>
 </ul>
 
-<h2 id="v2.9.2">StradaOS 2.9.2 <span class="muted">· 5 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.2">StradaOS 2.9.2 <span class="muted">· 5 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.2 — Avisos de actualización confiables y tabla de compatibilidad</h3>
 <h3>Corregido</h3>
 <ul>
@@ -699,7 +776,7 @@
 <li><b>Compatibilidad</b> (Ajustes → Sistema, o tocando «Android de la pantalla» en Acerca de): una lista de cada función, desde qué versión de Android o marca de pantalla sirve, y cómo está en tu pantalla, con qué falta activar. También muestra el Android real cuando la pantalla dice otro.</li>
 </ul>
 
-<h2 id="v2.9.1">StradaOS 2.9.1 <span class="muted">· 5 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.1">StradaOS 2.9.1 <span class="muted">· 5 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.1 — Arreglo del audio Bluetooth</h3>
 <h3>Corregido</h3>
 <ul>
@@ -712,7 +789,7 @@
 <li>La opción quedó activada de nuevo: <b>Ajustes → Música → Audio Bluetooth → Pasar el sonido a Bluetooth automáticamente</b>. Ahí mismo está <b>«Probar ahora»</b>.</li>
 </ul>
 
-<h2 id="v2.9.0">StradaOS 2.9.0 <span class="muted">· 5 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.9.0">StradaOS 2.9.0 <span class="muted">· 5 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.9.0 — Audio Bluetooth sin abrir la app de fábrica 🎵</h3>
 <h3>Novedades</h3>
 <ul>
@@ -724,7 +801,7 @@
 </ul>
 <p>&gt; Se instala encima de la versión anterior sin perder tu configuración.</p>
 
-<h2 id="v2.8.0">StradaOS 2.8.0 <span class="muted">· 4 de noviembre de 2026</span></h2>
+</section><section class="ver"><h2 id="v2.8.0">StradaOS 2.8.0 <span class="muted">· 4 de noviembre de 2026</span></h2>
 <h3>StradaOS 2.8.0 — Primera versión pública 🎉</h3>
 <h3>Novedades</h3>
 <ul>
@@ -740,743 +817,26 @@
 <li>Android Auto (Open Headunit o app de la pantalla) y CarPlay (pantalla o adaptador).</li>
 <li>Pista y carátula por Bluetooth y Android Auto.</li>
 </ul>
-<p>&gt; Si vienes de una versión anterior instalada a mano, esta se instala encima sin perder tu configuración.</p>
+<p>&gt; Si vienes de una versión anterior instalada a mano, esta se instala encima sin perder tu configuración.</p></section></article></div><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Pruébala en tu pantalla</h2><p>Gratis, sin cuentas y desde Android 4.1. Si no te convence, la quitas y todo queda como estaba.</p></div><div class="fila"><a class="btn btn-a" href="/descargar.html"><i data-ico="download" data-s="22"></i>Descargar</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
 </main>
-
-<!-- ───────────────────────── ENGLISH ───────────────────────── -->
-<main data-l="en">
-<h1>What's new in each version</h1>
-<p class="muted">StradaOS updates itself: when a version comes out, the screen tells you with a QR code. Here is everything that changed, newest first.</p>
-<a class="btn" href="./#instalar">Download the latest version</a>
-
-<h2 id="v2.50.0">StradaOS 2.50.0 <span class="muted">· December 12, 2026</span></h2>
-<ul>
-<li><b>Map styles.</b> Now you choose how the map looks: one style for the day and one for the night (Settings → Map &amp; weather). <b>Clean</b> (day): very light gray, almost no colors. <b>Midnight</b> (night): almost black, no glare. <b>Contrast</b> (day and night): thicker streets and bigger names, for screens that show the map washed out. <b>Classic</b> stays as the default, so nobody's map changes unless they pick another. They are StradaOS's own styles, with no third-party licenses. On the offline map (.map) they look complete; on the internet map they work as a color filter.</li>
-<li><b>Speed alert.</b> It now goes from 20 to 165 km/h (15 to 100 mph), and with "Hide the alert" it can go away on its own, and stop beeping, after 30 s or 1 minute. It comes back if you slow down and pass it again.</li>
-<li><b>Cobalto with your accent color.</b> New switch in Settings → Appearance (with Cobalto on): the glow, the glass of the cards and the bar take your accent color. It comes off (the usual blue).</li>
-<li><b>Voice greeting.</b> Half a second of silence before the greeting, for screens that swallowed the voice while switching audio channels. New "Greeting sound" (Android 5+): like music or like navigation, and below it says what happened with the last greeting.</li>
-<li><b>"Bottom" in every theme.</b> With the map following your direction, the car moves down even before the GPS has a heading (parked at startup), and also with the Android Auto and CarPlay panel folded (free themes, Aurora and Cobalto). The street name goes below the car without covering the names of the crossing streets; in Sport Cockpit it no longer hides behind the clock tab, and in Cabin the map credits move to the top of the circle to make room for the car.</li>
-<li><b>Android Auto and Bluetooth at the same time.</b> On screens that report the Open Headunit song, the label no longer jumps between "Open Headunit" and "Bluetooth" when the phone sends the same song over Bluetooth.</li>
-<li><b>Names always upright (in testing).</b> New switch in Settings → Map &amp; weather → Offline map: street, neighborhood and place names from the .map stay upright when the map turns or tilts. It comes off; if your screen gets slow, leave it that way. Thanks to small2cats (PR #107).</li>
-<li><b>Russian</b> updated, thanks to jadjer (PR #95).</li>
-</ul>
-
-<h2 id="v2.49.0">StradaOS 2.49.0 <span class="muted">· December 11, 2026</span></h2>
-<ul>
-<li><b>Cross streets, like in Google Maps.</b> While you drive, labels with the names of the streets you are about to cross appear ("Cl. 11", "Cra. 19D") about a block before the intersection, and disappear once you pass it. They come from the offline map (.map) or, if you don't have one, from OpenStreetMap over the internet. Turn them off in Settings → Map &amp; weather → Cross streets.</li>
-<li><b>Street name under the car.</b> Faster with the offline map on slow screens, and the Map diagnostics show where the name comes from.</li>
-<li><b>Internet map when connected.</b> New switch in Settings → Map &amp; weather → Offline map: "Use the internet map when connected". The .map file stays as a backup for when there is no internet. It comes turned off (everything works as before).</li>
-<li><b>Beeps you can hear.</b> Road-limit, speed-alert and road-alert beeps now sound like navigation prompts: the music or radio is lowered for a moment and then continues. Before, on some screens they couldn't be heard or the radio stayed silent. New in Settings → Map &amp; weather → Road speed limits and alerts: "How beeps sound" (to go back to the old way) and "Test the beep".</li>
-<li><b>Zoom out with speed.</b> On small maps or in 3D the map no longer zooms out so much at speed, so streets stay readable. Choose in Settings → Map &amp; weather: Automatic, Always (as before) or Never.</li>
-<li><b>Music on FYT screens</b> (com.syu.bt / com.syu.music). The Bluetooth song, with time and buttons, and USB music from the stock app now show on the music card.</li>
-<li><b>The offline map no longer shows up blank when you start the car.</b> If the map's storage or USB wasn't ready yet, StradaOS tries again on its own; no need to open Settings anymore.</li>
-<li><b>Home button.</b> The screen's Home button closes Settings and panels and goes back to the dashboard.</li>
-</ul>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.48.0">StradaOS 2.48.0 <span class="muted">· December 9, 2026</span></h2>
-<ul>
-<li><b>Road speed limit, with or without a route.</b> A round sign with the speed limit of the street you're on appears on the map (in Faro and Sport Cockpit, on the speedometer) and turns red if you go over. You can turn on a beep when you go over, or also a repeated beep from the margin you choose. The data comes from OpenStreetMap: it needs internet the first time you drive a road and is then saved so it works offline. If the road has no limit mapped, the sign doesn't show.</li>
-<li><b>Road alerts.</b> A warning at the top of the screen before speed cameras, railway crossings, speed bumps, tolls or tunnels, with the distance left. You choose which ones, whether it warns only on screen, with a beep or with voice, and whether it warns earlier. They come turned off: turn them on in Settings → Map &amp; weather → Road speed limits and alerts.</li>
-<li><b>Speed alert.</b> In Settings → Your vehicle → Units you can pick a speed (for example 100 km/h). When you reach it, a red warning appears at the top of the screen, with any theme, and a beep sounds (you can turn it off). It comes turned off.</li>
-<li><b>Car at the "Bottom" without a route too.</b> With the map in direction of travel, the "Bottom" option now always shows more of the road ahead, not only while navigating.</li>
-<li><b>Arrow in the 3D view.</b> The car arrow now lies flat on the road instead of looking like it floats.</li>
-<li><b>More accurate mileage with the OBD-II scanner.</b> With some slow scanners, stretches were lost and the mileage came up short. Now they are counted, and whatever the scanner misses is added by the GPS.</li>
-<li><b>GPS.</b> StradaOS also uses the location the screen already got for other apps, and the Map diagnostics show how many satellites the GPS sees.</li>
-</ul>
-
-<h2 id="v2.47.1">StradaOS 2.47.1 <span class="muted">· December 7, 2026</span></h2>
-<ul>
-<li><b>StradaOS is coming to Google Play.</b> This version gets ready for the Play Store: it comes out on GitHub and Google Play at the same time, with the same code. The GitHub version stays the same, free and open source.</li>
-<li><b>More compatible screens on Google Play.</b> StradaOS no longer requires the screen to have Wi-Fi or network location to install from the Play Store (it was never needed on GitHub).</li>
-<li><b>Themes on Google Play:</b> in the Play Store version, if a theme can't be bought, the notice shows a detail so we can help you.</li>
-</ul>
-
-<h2 id="v2.47.0">StradaOS 2.47.0 <span class="muted">· December 7, 2026</span></h2>
-<ul>
-<li><b>Music on TW / Topway screens.</b> On screens with the factory Bluetooth app <code>com.tw.bt</code> (like many Volkswagen Jetta units), the player now shows the song, artist and time of what's playing over Bluetooth, and the previous, play/pause and next buttons work. Thanks to Marco for exporting his Bluetooth app and testing it.</li>
-<li><b>"Open StradaOS at startup" on Android 10 or newer.</b> Since Android 10, an app can only open by itself at startup with the "Display over other apps" permission. When you turn the option on, StradaOS takes you there to allow it.</li>
-<li><b>New: "Return to StradaOS on Home"</b> (Settings → System). For screens that open their factory menu at startup or when you tap Home even when StradaOS is the launcher: StradaOS comes back by itself when that menu appears. It uses StradaOS Accessibility. To get into the factory menu: Settings → System → Open the factory launcher.</li>
-<li><b>OBD-II scanner:</b> the full scan report follows the language you chose in StradaOS, and "Clear codes" also shows up when the codes are only pending.</li>
-<li><b>Welcome:</b> on screens that are slow at startup, the voice greeting waits for the screen's voice to load and tries again if it wasn't ready.</li>
-</ul>
-
-<h2 id="v2.46.0">StradaOS 2.46.0 <span class="muted">· December 5, 2026</span></h2>
-<ul>
-<li><b>New premium theme “Mirage Glass”.</b> Glass cards floating over the wallpaper you choose: 9 wallpapers made for StradaOS (Sunset, Liquid, City, Boreal, Ocean, Dunes, Neon, Graphite and Forest) or your own image from storage, a USB drive or the gallery.</li>
-<li><b>Your phone's screen in a window on the side.</b> With StradaOS Link connected, you see and touch your phone in the window, with Back, Home, Recents, Rotate and Expand. If you turn the phone to landscape, the home screen rearranges itself. With no phone, the window shows the live map. It goes on the left or on the right (⇄ button).</li>
-<li><b>The time and weather, the speedometer and the player.</b> The speedometer is shown large in the style you choose (digital, analog or mixed) with your next maintenance, and the player puts the album art behind the glass.</li>
-<li><b>Choose how it looks:</b> long-press an empty spot of the home screen (or go to Settings → Personalization → Mirage Glass settings) to change the wallpaper, the glass strength, how much the wallpaper is darkened, and dark, light or automatic mode. It's unlocked with a donation, like the other paid themes.</li>
-<li><b>Fix:</b> on very sensitive touchscreens, such as some tablets, a tap on the phone panel could reach the phone as a long press and open the app's menu. Now it arrives as a normal tap.</li>
-</ul>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.45.0">StradaOS 2.45.0 <span class="muted">· December 4, 2026</span></h2>
-<ul>
-<li><b>Use your phone from the car screen (new, free).</b> With <b>StradaOS Link 1.1</b> you no longer just see your phone in the panel: tap, swipe, type and move the map from the car screen, with your phone's <b>Back, Home and Recents</b> buttons under the video. Needs Android 7 or newer on the phone and turning on touch control once in StradaOS Link (Accessibility; the app guides you, including “Allow restricted settings” on Android 13 or newer). On Android 5 and 6 the panel stays view-only.</li>
-<li><b>Rotate button</b> next to Back, Home and Recents: puts the phone in landscape and the panel becomes wide, so everything looks bigger on small screens (Maps, Waze, YouTube, the keyboard). Tap again to go back. Needs the “Display over other apps” permission in StradaOS Link; you can also turn it on there with “Phone in landscape”. Apps that only work in portrait (Instagram, Facebook) may look odd in landscape.</li>
-<li>StradaOS Link keeps the phone screen on while casting: since Android 15, locking the phone stops the casting (Android doesn't allow avoiding it). If it stops, a notice on the phone casts again with one tap.</li>
-<li>Also update <b>StradaOS Link</b> on your phone (<code>StradaOS-Link.apk</code>, from the same Release). Older versions still work together, without touch control.</li>
-<li>The phone panel now closes by swiping only from its top bar (the video takes your touches).</li>
-<li>While driving, use the phone screen only for maps, music and calls.</li>
-</ul>
-
-<h2 id="v2.44.0">StradaOS 2.44.0 <span class="muted">· December 3, 2026</span></h2>
-<ul>
-<li><b>Phone screen (new, free).</b> With the <b>StradaOS Link</b> app on your phone, what you see on it appears in a StradaOS panel, over any theme: Google Maps, Waze, your music and more. The car screen connects to your phone's Wi-Fi hotspot (no data used). The panel adapts to the phone in portrait or landscape, expands to full screen and shows the weather, the speed and 6 shortcuts next to it. Turn it on in Settings → Connection → “Phone screen”. StradaOS Link (<code>StradaOS-Link.apk</code>) goes on your <b>phone</b>, not on the car screen.</li>
-<li>For now the phone screen is <b>view-only</b>: touch control and automatic covering of videos and games while moving come in a future version. While driving, use it only for maps, music and calls.</li>
-</ul>
-
-<h2 id="v2.43.0">StradaOS 2.43.0 <span class="muted">· December 1, 2026</span></h2>
-<ul>
-<li><b>Street name below the car</b>, like in Waze, even without a route (thanks, RGalindo2004). With the offline map it comes from the .map file, with no data used; otherwise it is looked up online. Turn it off in Settings → Map &amp; weather → “Street name”.</li>
-<li><b>3D map (tilted view).</b> In Settings → Map &amp; weather → “Map view” choose 3D: the map tilts and you see more road ahead, best with “Map points: Direction of travel” (thanks, asasaa06-netizen). While exploring, the map goes flat again. If your screen gets slow, go back to 2D.</li>
-</ul>
-
-<h2 id="v2.42.0">StradaOS 2.42.0 <span class="muted">· November 30, 2026</span></h2>
-<ul>
-<li><b>Settings that follow your theme.</b> With a premium theme, the options that theme doesn't use are dimmed and say why (for example, “In Carbono the player sits on the map”). They work again on their own if you change themes.</li>
-<li><b>Right-hand drive.</b> Carbono can put the app bar on the right, and Premium Cards the music player on the right (thanks, a808designs-cell). The bar position for Premium Cards and Sport Cockpit is now in Settings → App bar.</li>
-<li><b>Settings in three groups:</b> Display, Your car and StradaOS. The map buttons moved to Map &amp; weather; the idle screen and full screen to System; the bar icons to App bar; the theme's car color and map intensity to Personalization.</li>
-<li><b>Personalization with tabs</b> “Free themes” and “Premium themes”, two themes per row and a Dark | Light switch on each preview.</li>
-</ul>
-
-<h2 id="v2.41.0">StradaOS 2.41.0 <span class="muted">· November 29, 2026</span></h2>
-<ul>
-<li><b>Beware of fake websites.</b> StradaOS is free and not for sale: stradaos.com and similar sites are not ours. The only official sources are GitHub and lordnordic-debug.github.io/StradaOS. This notice now appears in every new-version window, and Settings → About has the “Official download”.</li>
-<li><b>Custom icons for your apps.</b> In the app drawer, long-press an app → “Edit icon”: the same icon for both themes, or one for light and another for dark. They show in the drawer, the app bar and the premium themes, and they're included in the backup (thanks, linorks-maker).</li>
-<li><b>Separate map mode.</b> Settings → Map &amp; weather → “Map mode”: same as the interface, always dark, always light, by schedule or following the system. For example, dark menus and a light map during the day.</li>
-<li><b>Maintenance in miles or km</b>, separate from the speed (Your vehicle → Units → Maintenance), for imported cars whose odometer shows miles.</li>
-<li><b>Play when opened.</b> With “Open an app at startup”, your music app can start playing on its own (System → At startup).</li>
-<li>The weather at the top right now lines up with the date and the speed.</li>
-<li>At startup with “Open an app at startup”, StradaOS returns to the home screen properly on Android 4 to 9.</li>
-<li>Sport Cockpit: the offline map attribution no longer gets cut off in the circle.</li>
-</ul>
-
-<h2 id="v2.40.0">StradaOS 2.40.0 <span class="muted">· November 28, 2026</span></h2>
-<ul>
-<li><b>New premium theme “Sport Cockpit”.</b> A pill-shaped dashboard in your accent color: the sporty speedometer and the map in circles, the logo in the middle, and the time, weather and date on the tab below.</li>
-<li><b>Swipe the pill</b> to enlarge the map (the speedometer shrinks into a corner; you can also tap the round map) and, with “Map and video”, to watch your videos. When guided navigation starts, the large map appears on its own.</li>
-<li><b>With the OBD-II scanner</b> and “RPM next to the speedometer”, the RPM bar and value appear under the speed.</li>
-<li><b>Below, the player</b> with round cover art and volume −/+, and <b>your upcoming maintenance</b> with what's left for each one. You can swap their sides, and the app bar goes on the left, on the right or at the bottom (Settings → Home screen).</li>
-<li>On top, Android Auto and CarPlay on the left, and Wi-Fi, Bluetooth and Settings on the right. It works in landscape and portrait, dark and light, and it's unlocked with a donation, like the other paid themes.</li>
-</ul>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.39.0">StradaOS 2.39.0 <span class="muted">· November 27, 2026</span></h2>
-<ul>
-<li><b>New premium theme “Premium Cards”.</b> Clean cards in three columns over an almost black background (or light gray with white cards in light mode), in your accent color.</li>
-<li><b>A tall player</b> with big cover art, volume, controls and the song's minutes. Slide it to the left (or tap its little arrow) to hide it: the music keeps playing and the map grows to take its place. Bring it back with the tab on the edge of the map.</li>
-<li><b>The map</b> with your city on top, <b>a large clock</b> with the date below, <b>the weather</b> for the coming days and <b>your next maintenance</b> with three shortcuts to the apps you choose (tap “+”; long-press to change or remove one).</li>
-<li><b>The app bar at the bottom, on the left or on the right</b> (Settings → Home screen). On the sides, the cards reach all the way down.</li>
-<li>It works in landscape and portrait, and it's unlocked with a donation, like Faro and Carbono.</li>
-</ul>
-
-<h2 id="v2.38.0">StradaOS 2.38.0 <span class="muted">· November 26, 2026</span></h2>
-<ul>
-<li><b>Welcome at startup</b> (Settings → System → At startup, off by default). A black screen with the StradaOS logo above the name. A soft light glides behind them, gradually lighting up the logo, the name and your greeting until everything is lit. It lasts about 7 seconds; tap the screen to skip it.</li>
-<li><b>Voice greeting.</b> It greets you by name in the launcher's language, using the screen's own voice, with no internet. If your screen has no voice for that language, only the text appears. It can be turned off. Enter your name in Your vehicle → Your name.</li>
-<li>It plays when the screen powers on, or when you start the car again after 5 minutes or more. The app you open at startup waits until it finishes.</li>
-<li><b>Export the factory Bluetooth app</b> (Settings → Music, or Player diagnostics). If your screen's Bluetooth music doesn't show on the home screen, this saves that app to a .zip file (on the screen or a USB drive) so you can send it and StradaOS can learn to read it. No ADB needed.</li>
-</ul>
-<p>Thanks, Audex-ia, for the welcome idea; zer0bytz, for the voice greeting; and LexicoON, for exporting the Bluetooth app.</p>
-
-<h2 id="v2.37.0">StradaOS 2.37.0 <span class="muted">· November 26, 2026</span></h2>
-<ul>
-<li><b>Smoother map.</b> Zoom no longer jumps: it glides in and out, and the automatic zoom has a margin so it doesn't flip back and forth right at a speed threshold.</li>
-<li><b>"Navigate here".</b> With StradaOS navigation, long-press any point on the map and choose "Navigate". The window opens on the opposite side of the pin so you can see where you're going.</li>
-<li><b>When a route starts,</b> the map goes back to following the car, even if you were exploring.</li>
-<li><b>Car position: Bottom</b> (Settings → Map &amp; weather). While navigating with the map in your direction of travel, you see more road ahead. Center is still the default.</li>
-</ul>
-<p>Thanks, linorks-maker, for these map improvements.</p>
-
-<h2 id="v2.36.0">StradaOS 2.36.0 <span class="muted">· November 25, 2026</span></h2>
-<ul>
-<li><b>Bigger icons in the app bar.</b> Two new sizes, "Extra large" and "Huge", in Settings → App bar → Icon size. They also make the names bigger and, with the bar on one side, group the buttons in the middle. The usual sizes don't change. (Thanks, shaharyarz.)</li>
-<li><b>Russian.</b> StradaOS now speaks 13 languages. (Thanks, solovey1.)</li>
-<li><b>Album art from the internet (optional).</b> When a song arrives without album art, as almost always happens over Bluetooth, StradaOS can look it up on MusicBrainz, iTunes or Deezer. On Android 4 head units (like the test Picanto) it uses Deezer, the one that accepts their connection. It's off by default: turn it on in Settings → Music → "Find album art online". Only the title and artist are sent, and each cover is saved on the screen. (Thanks, iznDev.)</li>
-<li><b>"Test the album art search"</b> in the same place: if you don't get any, it shows which server fails and why. It's saved to StradaDiag/caratulas.txt so you can send it to us.</li>
-</ul>
-
-<h2 id="v2.35.0">StradaOS 2.35.0 <span class="muted">· November 25, 2026</span></h2>
-<ul>
-<li><b>Map and video on the center card.</b> Swipe the card to switch from the map to your videos (from the screen's storage or a USB stick). Turn it on in Settings → Map &amp; weather → "Center card: Map and video". (Thanks, Jaacern.)</li>
-<li><b>Choose video</b> with thumbnails, duration and folders, like a file manager, plus a timeline to skip forward or back.</li>
-<li><b>Safety while driving.</b> When the car is moving, the video is covered with a blur and asks whether you want to keep watching. Without GPS or a scanner, StradaOS treats the car as moving.</li>
-<li><b>Explorable map.</b> Tap the map to drag it, zoom with two fingers or a double tap, and go back to following the car with the center button (or automatically when you drive off).</li>
-<li><b>OBD scanner: no more reconnecting every 5 seconds.</b> Some generic ELM327 adapters (the "v1.5" ones) went silent with the fast reading added in 2.34, and StradaOS kept reconnecting. Now it notices, goes back to the classic reading on its own and remembers it for that scanner. You can also turn it off in Settings → Your vehicle → OBD-II scanner → Advanced → "Read several values per request". (Thanks, Pierre747.)</li>
-<li><b>What's new in each version, in your language.</b> This notice now shows in English when the screen isn't set to Spanish.</li>
-<li><b>Video diagnostics</b> (Settings → Map &amp; weather): tells you whether your screen can play each video and why not.</li>
-</ul>
-<p><b>Videos on old (Android 4.x) or low-end head units.</b> Whether a video plays is decided by the screen's chip, not by StradaOS: if it doesn't open in the head unit's own player either, the screen can't show it. In "Choose video", the ones your screen can't play are shown in red. To make them play:</p>
-<ul>
-<li>Convert them to <b>H.264 (AVC), landscape, 720p or 1080p, 30 frames per second</b> with AAC audio. Free: HandBrake with "Fast 720p30" or "Fast 1080p30". In CapCut: export at 1080p, 30 fps.</li>
-<li>Avoid <b>portrait</b> phone videos (1080×1920), <b>60 fps</b>, <b>4K/8K</b>, <b>HEVC/H.265</b> and <b>HDR</b>: head units with the Autochips AC8227 chip (like the test Picanto) only go up to H.264 level 4.1.</li>
-<li>File names without unusual characters help on some units.</li>
-<li>As a last resort, VLC (Android 4.2 or newer) with hardware acceleration turned off: long-press the video's fullscreen button.</li>
-<li>Which screens don't have this problem? Units with Android 9 or newer and current chips (for example UIS7862, SC9863A, Rockchip PX6) usually play 1080p, 60 fps and H.265. Note: many head units report an Android version that isn't the real one; you can see the real one in StradaOS → Settings → About (API number: 17 = Android 4.2).</li>
-</ul>
-
-<h2 id="v2.34.0">StradaOS 2.34.0 <span class="muted">· November 24, 2026</span></h2>
-<ul>
-<li><b>Escáner OBD más rápido.</b> En autos CAN pide hasta 6 datos en una sola consulta: unas 5 lecturas por segundo en vez de 1,4, así la velocidad, las RPM y las alertas reaccionan antes. Si el escáner pierde una respuesta se recupera solo, sin reconectar, y si tu escáner o tu auto no entienden la consulta agrupada, StradaOS vuelve solo a la lectura de siempre. Los gráficos tienen una ventana nueva de 15 s. (Gracias, Jaacern.)</li>
-<li><b>Revoluciones junto al velocímetro.</b> Un cuentarrevoluciones chico al lado del velocímetro, con las RPM del escáner; en Carbono va en digital junto a la velocidad. Se activa en Ajustes → Pantalla de inicio → «Revoluciones junto al velocímetro». (Gracias, Jaacern.)</li>
-<li><b>Mantenimientos con el escáner, sin internet.</b> Si tu auto entrega su odómetro por OBD, StradaOS usa ese kilometraje exacto. Si no, suma lo recorrido con la velocidad del escáner en vez del GPS. (Idea de Pierre747.)</li>
-<li>La alerta de subida rápida del refrigerante ahora empieza en 99 °C: menos avisos falsos con el carro detenido.</li>
-<li>Corrección en polaco (gracias, darlo-Pl) y tabla de contribuidores en el README.</li>
-</ul>
-
-<h2 id="v2.33.0">StradaOS 2.33.0 <span class="muted">· November 22, 2026</span></h2>
-<ul>
-<li><b>Nuevo tema premium «Carbono».</b> Tarjetas limpias sobre un fondo azul noche (o seda azul clara en el modo claro). Tu vehículo en grande, visto desde arriba y en 8 colores, con el velocímetro digital y los dos mantenimientos más cercanos; el mapa con el reproductor y el clima flotando encima, que puedes esconder con la flechita; Android Auto y CarPlay siempre a la vista arriba, y una barra de apps tipo píldora que se desliza si no caben todos los botones. Funciona en horizontal y en vertical, y se desbloquea con una donación (con Faro, los dos por 8 USD).</li>
-</ul>
-
-<h2 id="v2.32.0">StradaOS 2.32.0 <span class="muted">· November 22, 2026</span></h2>
-<ul>
-<li><b>Traducciones completas.</b> Las partes nuevas de las últimas versiones (panel del escáner OBD-II, tarjetas y widgets del inicio, viaje e IA) ya están traducidas en los 12 idiomas; antes, en varios idiomas aparecían en español. Los diagnósticos del reproductor y del mapa también salen completos en cada idioma.</li>
-<li><b>Turco:</b> completo y con su ficha en la tienda. Gracias a <b>mryusufcan</b>.</li>
-<li><b>Polaco:</b> correcciones en mantenimientos (gracias a <b>darlo-Pl</b>), en «Velocímetro sobre el mapa» y en el tema automático.</li>
-<li>Revisión automática de los archivos de idioma en cada cambio, para que no vuelvan a quedar frases sin traducir sin darnos cuenta (gracias a <b>mryusufcan</b>).</li>
-</ul>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.31.0">StradaOS 2.31.0 <span class="muted">· November 21, 2026</span></h2>
-<ul>
-<li><b>Escáner OBD-II por cable USB.</b> Además de Bluetooth y Wi-Fi, StradaOS ahora habla con los escáneres ELM327 de cable USB (chips CH340, FTDI, PL2303, CP2102 y los de puerto serie estándar), sin apps extra. Es la solución para las pantallas cuyo Bluetooth no ve el escáner, como muchas FYT (#51). Se elige en Ajustes → Tu vehículo → Escáner OBD-II → Conexión → «Escáner por cable USB»; Android pide permiso para usar el cable la primera vez.</li>
-<li>La guía del escáner explica qué cable comprar y cómo conectarlo, en los 12 idiomas.</li>
-<li>Más estable en pantallas con poca memoria: si un ícono no cabe en memoria al abrir la lista de apps, se muestra uno genérico en vez de cerrarse.</li>
-</ul>
-
-<h2 id="v2.30.0">StradaOS 2.30.0 <span class="muted">· November 21, 2026</span></h2>
-<ul>
-<li><b>Clima sin internet:</b> StradaOS guarda el último pronóstico (5 días, hora por hora) y, si arranca sin conexión, muestra el de la hora que toca en vez de quedar vacío. Cuando vuelve internet se actualiza solo (#46).</li>
-<li><b>Música con Android Auto o CarPlay:</b> si Android Auto o CarPlay está reproduciendo, ▶ ya no arranca la app de música de la pantalla (antes podían sonar dos canciones a la vez) (#50).</li>
-<li><b>Audio Bluetooth al conectar el celular:</b> en Android 5 y más nuevos, después de abrir un momento la app de música Bluetooth, StradaOS vuelve solo al inicio como debía (#47).</li>
-<li>El diagnóstico del reproductor muestra las apps de Android Auto / CarPlay que detecta.</li>
-</ul>
-
-<h2 id="v2.29.0">StradaOS 2.29.0 <span class="muted">· November 21, 2026</span></h2>
-<ul>
-<li><b>Velocímetro con la velocidad del escáner OBD-II.</b> Con el escáner conectado, el inicio muestra la velocidad real del carro en vez de la del GPS: más exacta, sin retraso y también en túneles. Junto a la velocidad se ve «OBD». Si el escáner deja de responder, vuelve solo al GPS. Se puede apagar en Ajustes → Tu vehículo → Escáner OBD-II → Avanzado → Velocímetro.</li>
-</ul>
-
-<h2 id="v2.28.1">StradaOS 2.28.1 <span class="muted">· November 20, 2026</span></h2>
-<ul>
-<li>Pequeños ajustes en el desbloqueo de temas y mejoras menores.</li>
-</ul>
-
-<h2 id="v2.28.0">StradaOS 2.28.0 <span class="muted">· November 20, 2026</span></h2>
-<ul>
-<li><b>Nuevo idioma: polaco (Polski).</b> Traducción aportada por <b>darlo-Pl</b> (PR #49); completamos los textos nuevos de las últimas versiones para que toda la app quede en polaco, incluida la Guía del escáner OBD-II.</li>
-<li>En polaco también: fecha de la pantalla de inicio en formato polaco e indicaciones de la ruta guiada en polaco (la voz depende de que la pantalla tenga voz en polaco instalada).</li>
-<li>StradaOS ya está en 12 idiomas.</li>
-<li><b>Húngaro mejorado:</b> correcciones de Kazsmerlaca, que revisó la traducción.</li>
-</ul>
-
-<h2 id="v2.27.0">StradaOS 2.27.0 <span class="muted">· November 20, 2026</span></h2>
-<ul>
-<li><b>Tema Faro disponible:</b> se desbloquea con una donación de 4 USD en Ko-fi. Todas las funciones de StradaOS siguen siendo gratis, igual que los temas Clásico, Aurora y Cobalto.</li>
-<li>Cómo funciona: en Ajustes → Personalización → Faro → «Desbloquear» ves el ID de tu pantalla; lo escribes en el mensaje de la donación y te llega un código STRD-XXXX-XXXX para escribirlo en «Tengo un código» (internet solo esa vez). Sin internet, el archivo de licencia por USB.</li>
-<li>El tema queda en esa pantalla; si cambias de radio o la restableces, te enviamos otro código sin costo.</li>
-</ul>
-
-<h2 id="v2.26.0">StradaOS 2.26.0 <span class="muted">· November 20, 2026</span></h2>
-<h3>StradaOS 2.26.0 — Escáner OBD-II</h3>
-<p>Gracias a <b>Jaacern</b>, que escribió el motor del escáner (conexión, lectura, alertas, códigos e IA) y lo probó en su auto.</p>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Escáner OBD-II</b> con un ELM327 por Bluetooth clásico o Wi-Fi: Ajustes → Tu vehículo → Escáner OBD-II. Viene apagado: si no lo usas, nada cambia.</li>
-<li><b>Panel del vehículo</b> encima de cualquier tema, con el inicio difuminado detrás: refrigerante, batería y RPM, datos del motor, alertas y códigos de falla. Se abre con la pestaña del borde, con un botón de la barra («Vehículo (OBD-II)») o solo cuando hay una alerta grave.</li>
-<li><b>Alertas por voz</b> (motor caliente, batería que no carga, revoluciones altas…) aunque estés en Waze o con música.</li>
-<li><b>Códigos de falla explicados</b> sin internet, con qué hacer, en los 11 idiomas de StradaOS, y borrarlos con el motor apagado.</li>
-<li><b>Datos en vivo y gráficos</b> de todo lo que entrega tu auto.</li>
-<li><b>IA opcional</b> con tu propia API key para explicar los códigos de tu auto en particular.</li>
-<li><b>Guía del escáner</b> dentro del launcher y sin internet: qué escáner comprar (y cuáles evitar), dónde va el conector, qué significa cada medidor y color, las alertas, los códigos, los gráficos y cómo activar la IA paso a paso (Groq gratis, Claude u OpenAI).</li>
-<li>Auto simulado para probarlo sin escáner.</li>
-<li>Todo el escáner está traducido a los 11 idiomas; si cambias de idioma, las alertas que ya estaban también cambian.</li>
-</ul>
-
-<h2 id="v2.25.2">StradaOS 2.25.2 <span class="muted">· November 19, 2026</span></h2>
-<h3>StradaOS 2.25.2 — Magyar (húngaro)</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Húngaro:</b> StradaOS ya está en magyar (Ajustes → Sistema → Idioma → Magyar), con la fecha en formato húngaro. Gracias a <b>Kazsmerlaca</b>, que lo pidió y nos ayuda a revisarlo. Ya son 11 idiomas.</li>
-</ul>
-
-<h2 id="v2.25.1">StradaOS 2.25.1 <span class="muted">· November 19, 2026</span></h2>
-<h3>StradaOS 2.25.1 — Pantallas FYT</h3>
-<p>Gracias a <b>linorks-maker</b>, que hizo y probó estas funciones en su pantalla EKIY T7 (FYT).</p>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Tu vehículo → Equipo → Marca de la pantalla</b> (Auto, Genérica o FYT). Viene en «Genérica»: si no eliges nada, todo sigue igual.</li>
-<li><b>Pantallas FYT: el modo «Sistema» del tema sigue las luces del carro.</b> En estas pantallas el modo oscuro de Android está bloqueado; ahora el tema cambia al encender o apagar las luces.</li>
-<li><b>Datos del carro en la barra de arriba (FYT):</b> tensión de la batería (no necesita caja CAN) y temperatura exterior (con caja CAN). En todos los temas, también en Faro.</li>
-<li><b>Espera para cambiar de tema</b> (modos Auto y Sistema): de 1 a 5 segundos para cada sentido. Evita que la pantalla pase a claro de golpe al apagar el carro de noche. Viene apagada.</li>
-</ul>
-<h3>Cambiado</h3>
-<ul>
-<li>Pantalla de inicio → Reproductor de música: los botones ahora van «Izquierda / Derecha», en el mismo orden que la pantalla.</li>
-</ul>
-
-<h2 id="v2.25.0">StradaOS 2.25.0 <span class="muted">· November 19, 2026</span></h2>
-<h3>StradaOS 2.25.0 — Reproductor de fábrica, Bluetooth y tema Faro (pronto)</h3>
-<h3>Arreglado</h3>
-<ul>
-<li><b>Pantallas HCN / Hengchen (#5):</b> el reproductor del inicio ahora muestra la canción del reproductor de música de fábrica: título, artista, carátula y tiempo (gracias a zer0bytz por las pruebas).</li>
-<li><b>Música del celular por Bluetooth (Android 5+):</b> StradaOS lee la canción, el artista y el tiempo que manda el Bluetooth del sistema. Antes le llegaban, pero no los podía leer.</li>
-<li>Con una canción de la pantalla sonando, el celular en pausa por Bluetooth ya no la reemplaza en el reproductor.</li>
-</ul>
-<h3>Nuevo</h3>
-<ul>
-<li><b>«Música sonando · Toca para ver la canción»:</b> en Android 5+, si suena Spotify, YouTube Music u otra app y StradaOS no tiene «Acceso a notificaciones», el reproductor lo avisa y lleva al permiso. Si la pantalla no tiene ese ajuste, explica cómo activarlo con ADB.</li>
-<li>El diagnóstico del reproductor (mantener presionada la tarjeta de música) muestra si hay acceso a notificaciones y qué app publica qué canción.</li>
-<li><b>Faro</b>, el próximo tema premium, ya aparece en Personalización como «Disponible pronto con una donación»: fondo con un haz de luz diagonal, un carro visto desde arriba que enciende los faros de noche, el mapa integrado al fondo, clima por horas y tus próximos mantenimientos.</li>
-</ul>
-<h3>Nota</h3>
-<ul>
-<li>Con los carros del tema Faro, la app pesa alrededor de 1 MB.</li>
-</ul>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2 id="v2.24.1">StradaOS 2.24.1 <span class="muted">· November 18, 2026</span></h2>
-<h3>StradaOS 2.24.1 — Arreglos y pedidos de la comunidad</h3>
-<h3>Arreglado</h3>
-<ul>
-<li><b>Línea de tiempo con Android Auto:</b> al adelantar o atrasar la canción desde el celular, la línea de tiempo de StradaOS ahora salta al mismo punto. Antes seguía contando desde donde iba (Andrés, con el celular por USB y Open Headunit).</li>
-<li><b>Sin señal GPS, el mapa ya no se va al medio del mar (#37):</b> algunas pantallas mandan la posición 0,0 cuando no hay señal. StradaOS la ignora y usa la última ubicación buena, que guarda también para cuando la pantalla arranca sin GPS.</li>
-<li><b>Países del Golfo en la lista de mapas (#34):</b> aparecen como «Países del Golfo (Arabia Saudita, Emiratos, Kuwait, Catar, Baréin, Omán)» en el idioma de la app, en vez de «Gcc States». También se arreglaron otros nombres de la lista (Nueva Zelanda 1 y 2, Fiyi, regiones de Estados Unidos…).</li>
-</ul>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Tema oscuro según el brillo de la pantalla (#36):</b> en Apariencia → Modo Auto → Horario, «Brillo de la pantalla». Para las pantallas que bajan el brillo al encender las luces: muestra el brillo actual y deja elegir debajo de qué nivel se pone oscuro. Viene apagado.</li>
-<li><b>Navegación traducida completa:</b> las frases de radares, límite de velocidad e incidentes ahora están en turco (gracias a mryusufcan, PR #38), portugués, italiano, alemán, malayo, árabe, francés y chino.</li>
-<li>El diagnóstico del reproductor (mantener presionada la tarjeta de música) muestra de dónde sale el tiempo de la canción.</li>
-</ul>
-
-<h2 id="v2.24.0">StradaOS 2.24.0 <span class="muted">· November 18, 2026</span></h2>
-<h3>StradaOS 2.24.0 — Personalización: temas para tu inicio</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Personalización</b> (Ajustes → Personalización): elige cómo se arma tu pantalla de inicio con un toque. Trae 4 temas gratis (Clásico, Música a la izquierda, Mapa amplio y Minimalista), con vista previa en oscuro y claro, horizontal y vertical.</li>
-<li><b>2 temas premium, gratis para todos:</b></li>
-<li><b>Aurora:</b> fondo con un arco de luz difuminado y granulado, tarjetas translúcidas, la hora en grande, carátula con la línea de tiempo alrededor, velocímetro mixto y el botón «Solo mapa» para agrandar el mapa.</li>
-<li><b>Cobalto:</b> azul noche en tres columnas. El mapa se difumina hasta el reproductor de carátula redonda, y la tarjeta de tu vehículo muestra el velocímetro, su foto y el próximo mantenimiento. La temperatura va sobre el mapa.</li>
-<li>Los dos siguen el modo claro u oscuro de Apariencia y se adaptan a pantallas horizontales y verticales.</li>
-<li>Es un regalo por las casi 9.000 descargas y las 356 estrellas en GitHub. Los próximos temas premium se desbloquearán con una donación; todas las funciones siguen siendo gratis.</li>
-</ul>
-<p>Quien actualiza no ve ningún cambio: el inicio queda igual hasta que elijas un tema en Personalización. Para volver al diseño de siempre, toca «Quitar el tema premium».</p>
-
-<h2 id="v2.23.0">StradaOS 2.23.0 <span class="muted">· November 16, 2026</span></h2>
-<h3>StradaOS 2.23.0 — Navegación en el mapa de StradaOS</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Navegación integrada (opcional):</b> Ajustes → Mapa y clima → App de navegación preferida → «En el mapa de StradaOS». Aparece el botón «Ir a…» para buscar una dirección o un lugar, elegir entre rutas alternas y seguir la guía giro a giro en el mapa, con voz (baja la música mientras habla), hora de llegada o tiempo restante, recálculo al desviarte, paradas intermedias, Casa, Trabajo, favoritos y recientes.</li>
-<li><b>Sin internet:</b> con el mapa sin conexión descargado (.map), busca y calcula la ruta en la pantalla. Esa ruta sale marcada como «aproximada».</li>
-<li>Opciones: evitar peajes o autopistas, tráfico en vivo con tu propia clave gratis de TomTom y servidor de rutas propio (avanzado). Estas solo aparecen al elegir la navegación de StradaOS.</li>
-<li>Traducida a los 10 idiomas.</li>
-</ul>
-<p>Gracias a nothanks91, que escribió el código base (#31, #35).</p>
-<p>Quien actualiza no ve ningún cambio: la navegación viene apagada y el botón del mapa sigue abriendo Waze, Maps o la app que hayas elegido.</p>
-
-<h2 id="v2.22.0">StradaOS 2.22.0 <span class="muted">· November 16, 2026</span></h2>
-<h3>StradaOS 2.22.0 — Pantalla en reposo, orden de apps, diseño vertical automático y chino</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Pantalla en reposo</b> (#27, #28): Ajustes → Pantalla de inicio → Pantalla en reposo (apagada por defecto). Si no tocas la pantalla un rato (1 a 30 minutos), se pone negra con la hora, la fecha y la velocidad. Elige el velocímetro (digital, analógico, mixto o sin velocidad), el tamaño y el color de la letra. Un toque la quita, y ese toque no abre nada de lo de abajo.</li>
-<li><b>Ordenar las apps</b> (#27): botón «Orden» en el cajón de apps: A-Z (como siempre), Z-A, usadas recientemente, instaladas recientemente o a mano (dejar presionada → Mover).</li>
-<li><b>Tema según el amanecer y el atardecer</b> (#33): en el modo «Auto», el horario oscuro puede seguir la salida y la puesta del sol, calculadas con el GPS y sin internet. Las horas fijas siguen como opción.</li>
-<li><b>Chino</b> (gracias a gugezhushou789-dotcom, #32). StradaOS ya viene en 10 idiomas.</li>
-<li><b>Diseño de la pantalla:</b> en pantallas casi cuadradas o verticales (tipo Tesla con barra de clima) StradaOS arranca solo en vertical, y en Ajustes → Pantalla de inicio → Diseño se puede elegir Automático, Horizontal o Vertical. En pantallas verticales bajas, el mapa tiene más espacio y la barra y las tarjetas son más compactas. Gracias a Jorge Morales por las pruebas.</li>
-</ul>
-<h3>Corregido</h3>
-<ul>
-<li>Al quitar el cable de Android Auto (celular por Bluetooth + Android Auto), la carátula de Android Auto ya no se queda en la canción de Bluetooth.</li>
-<li>Compatibilidad: el aviso «la pantalla dice Android X, pero por dentro es…» ya solo sale cuando la versión de verdad no coincide.</li>
-</ul>
-<p>Quien actualiza ve StradaOS igual que antes: todo lo nuevo viene apagado o como estaba, hasta que lo elijas en Ajustes.</p>
-
-<h2 id="v2.21.2">StradaOS 2.21.2 <span class="muted">· November 15, 2026</span></h2>
-<h3>StradaOS 2.21.2 — Android Auto solo por cable y menos trabajo en radios de otras marcas</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>Canción y carátula con Android Auto sin Bluetooth:</b> si el celular va conectado a Open Headunit solo por cable (sin emparejarlo por Bluetooth), StradaOS ahora toma la canción, el artista, la carátula, el tiempo y si está sonando o en pausa de la notificación de Open Headunit. Antes se quedaba con la última canción que recordaba la app Bluetooth de la pantalla (a veces de otro celular). Con el celular por Bluetooth + Android Auto todo sigue igual.</li>
-<li><b>Radios sin la app Bluetooth de Clinkway:</b> StradaOS ya no intenta abrir ese servicio cada 2 segundos cuando no existe en la pantalla (ahorra CPU y deja limpio el registro). Gracias a diegort55 (#30).</li>
-<li>El diagnóstico del reproductor muestra lo que se leyó de la notificación de Android Auto.</li>
-</ul>
-
-<h2 id="v2.21.1">StradaOS 2.21.1 <span class="muted">· November 14, 2026</span></h2>
-<h3>StradaOS 2.21.1 — Pantalla completa de verdad y corrección del velocímetro</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Ocultar la barra del sistema</b> (Ajustes → Pantalla de inicio → Pantalla completa, Android 4.4 o más nuevo): esconde también la barra de navegación de la pantalla, abajo o al costado (como la de los Ottocast), igual que Waze a pantalla completa. Deslizando desde el borde aparece un momento. Viene apagado. Gracias a wsx79 (#26) y a quien lo pidió en #14.</li>
-<li><b>Corrección del velocímetro</b> (Ajustes → Tu vehículo → Unidades): suma o resta km/h, mph o un porcentaje a la velocidad del GPS para que coincida con el tablero. Solo cambia el número que se ve; el kilometraje y los mantenimientos siguen con la distancia real. Gracias a wsx79 (#26).</li>
-</ul>
-
-<h2 id="v2.21.0">StradaOS 2.21.0 <span class="muted">· November 14, 2026</span></h2>
-<h3>StradaOS 2.21.0 — Diseño vertical, copia de seguridad, ventanas nuevas y francés</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Diseño vertical</b> para pantallas tipo Tesla: el mapa grande arriba, el vehículo y el reproductor debajo y la barra de botones abajo. Se activa solo cuando la pantalla está en vertical; en horizontal todo queda igual. Los Ajustes ponen las categorías en una fila arriba. Gracias a FCraiver (#17).</li>
-<li><b>Copia de seguridad de la configuración</b> (Ajustes → Sistema): guarda en un archivo los ajustes, los mantenimientos, el kilometraje, el aceite y la foto del vehículo, en la memoria de la pantalla o en una USB. Nada se sube a internet. Si restableces la pantalla de fábrica, la restauras en un toque. También hay copia automática opcional. Gracias a ashoksoft por la idea.</li>
-<li><b>Abrir una app al encender</b> (Ajustes → Sistema → Al encender): StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio. Gracias a rvilonen-spec (#15).</li>
-<li><b>Francés</b>: StradaOS ya está en 9 idiomas.</li>
-</ul>
-<h3>Mejorado</h3>
-<ul>
-<li><b>Ventanas nuevas</b>: todas las subventanas (listas, avisos, diagnósticos, fecha y hora) son tarjetas redondeadas con los colores y el acento de StradaOS, iguales en Android 4.1 y en Android 15, con botones grandes para tocar en el carro.</li>
-<li><b>Diagnósticos traducidos</b>: el del reproductor, el del mapa y la compatibilidad ya salen en el idioma elegido. Gracias a KahpotVanilla (#24).</li>
-<li><b>Fecha y hora</b> se eligen con flechas grandes ▲▼ en vez de los selectores del sistema.</li>
-</ul>
-
-<h2 id="v2.20.1">StradaOS 2.20.1 <span class="muted">· November 13, 2026</span></h2>
-<h3>StradaOS 2.20.1 — Mantenimientos por días y semanas, turco</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Mantenimientos por días, semanas o meses</b>: al elegir «Por tiempo» o «Lo que llegue primero» escribes el número y escoges Días, Semanas o Meses. El lavado, por ejemplo, ya viene cada 2 semanas. Lo que tenías configurado por meses sigue igual.</li>
-<li><b>Turco</b>: StradaOS ya está en 8 idiomas. Gracias a mryusufcan (#23).</li>
-</ul>
-<h3>Mejorado</h3>
-<ul>
-<li><b>Velocímetro analógico y mixto</b>: va centrado y más grande en la tarjeta del vehículo, y el mantenimiento pasa a una barrita propia debajo, con el nombre completo (antes se cortaba al lado del velocímetro). La foto del vehículo queda del mismo tamaño.</li>
-<li><b>Árabe</b>: textos de la 2.17 revisados para que usen las mismas palabras que el resto. Gracias a MartinDean07 (#21).</li>
-</ul>
-
-<h2 id="v2.20.0">StradaOS 2.20.0 <span class="muted">· November 13, 2026</span></h2>
-<h3>StradaOS 2.20.0 — Velocímetro y mantenimientos</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Velocímetro analógico o mixto</b> (<i>Ajustes → Pantalla de inicio → Velocímetro</i>): aguja que se mueve suave, sin tirones, y un arco del color de acento que se llena al acelerar y se apaga al frenar. El digital de siempre sigue disponible. Gracias a RGalindo2004.</li>
-<li><b>Velocímetro sobre el mapa</b> cuando ocultas la tarjeta del vehículo: en cualquiera de las cuatro esquinas y en tres tamaños. Gracias a Daniel.</li>
-<li><b>Sección Mantenimientos</b>: el cambio de aceite (con todo lo que ya tenías configurado) y tus propios mantenimientos —filtros, bujías, frenos, refrigerante, correa, llantas, batería, SOAT, revisión técnico-mecánica u otro con el nombre que quieras—, cada uno con su ícono. Avisan por kilómetros, por tiempo o lo que llegue primero, y en el inicio se ve el más próximo. Gracias a Free_Acanthaceae_318 por la idea.</li>
-<li><b>Ajustes reordenados</b>: Tu vehículo, Mantenimientos, Pantalla de inicio, Barra de apps, Apariencia, Conexión, Mapa y clima, Música, Sistema y Acerca de. Cada opción está donde uno la busca y ya no hay opciones repetidas.</li>
-</ul>
-
-<h2 id="v2.19.0">StradaOS 2.19.0 <span class="muted">· November 13, 2026</span></h2>
-<h3>StradaOS 2.19.0 — La barra a tu manera</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>De 4 a 10 botones en la barra</b> (<i>Ajustes → Accesos y apps</i>). «Apps» siempre queda al final; con 7 todo queda como antes. Gracias a Tinoyevski y a MIGSGx.</li>
-<li><b>Tamaño de los íconos</b> de la barra: pequeño, normal o grande.</li>
-<li><b>Íconos de las apps</b>: cada botón puede mostrar el ícono de la app que abre (radio, cámara, archivos…). Gracias a Reinaldo y a Lucas Cacciola.</li>
-<li><b>Packs de íconos</b>: elige un pack instalado (formato de Nova o ADW) para la barra y el cajón de apps. Gracias a Reinaldo y a MIGSGx.</li>
-<li><b>Barra oculta</b>: las tarjetas llegan hasta abajo y el botón Apps pasa arriba, junto al engranaje. Gracias a MIGSGx.</li>
-<li><b>Tamaño de la letra</b> S, M, L o XL, en <i>Apariencia</i> y en el asistente inicial. Gracias a Tinoyevski.</li>
-</ul>
-<h3>Arreglado</h3>
-<ul>
-<li>En Ajustes, los textos ya no quedan pegados a los botones de la derecha.</li>
-</ul>
-
-<h2 id="v2.18.0">StradaOS 2.18.0 <span class="muted">· November 13, 2026</span></h2>
-<h3>StradaOS 2.18.0 — El inicio a tu medida</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Botones de conexión a elegir</b>: Android Auto y CarPlay, solo uno o ninguno (<i>Ajustes → Apariencia</i>). Con uno o ninguno, el <b>clima</b> ocupa el espacio libre del mapa: temperatura, estado, máxima y mínima, y las próximas horas si queda a todo el ancho. Gracias a Reinaldo y a MIGSGx.</li>
-<li><b>Detalle del clima</b>: toca el clima de arriba o el del mapa y ves la sensación térmica, la humedad, el viento, las próximas 12 horas y los próximos días con probabilidad de lluvia.</li>
-<li><b>Velocidad y servicio ocultables</b>, para carros o pantallas sin GPS: la foto del vehículo ocupa ese espacio. Gracias a Hairy_Trainer24.</li>
-<li><b>Ocultar el aceite del inicio</b> (el aviso del cambio sigue saliendo) y <b>ocultar la tarjeta del reproductor</b> para que el mapa gane espacio. Gracias a MIGSGx.</li>
-<li><b>Botón del navegador</b> del mapa: normal, grande, muy grande u oculto, y a la izquierda, a la derecha o del lado del conductor. Gracias a Tinoyevski.</li>
-<li><b>Foto del vehículo tal cual</b>: ya no se quita el fondo automáticamente; la foto se usa completa, con esquinas redondas, y quitar el fondo es opcional. Gracias a Tinoyevski.</li>
-</ul>
-<h3>Arreglado</h3>
-<ul>
-<li>Las fotos tomadas con el celular ya no salen volteadas.</li>
-<li>«Toca para poner la foto de tu vehículo» queda centrado con cualquier tipo de letra.</li>
-</ul>
-
-<h2 id="v2.17.0">StradaOS 2.17.0 <span class="muted">· November 12, 2026</span></h2>
-<h3>StradaOS 2.17.0 — Tema a tu horario, Wi-Fi y Bluetooth a la vista</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Tema por horario</b>: en <i>Ajustes → Apariencia → Tema → Auto</i> eliges a qué hora empieza el modo oscuro y a qué hora vuelve el claro (antes era fijo de 6 p. m. a 6 a. m.). Gracias a Guybrush y a Tinoyevski.</li>
-<li><b>Tema «Sistema»</b>: StradaOS sigue el modo oscuro de la pantalla y cambia al instante (algunas pantallas lo activan al encender las luces).</li>
-<li><b>Íconos de Wi-Fi y Bluetooth arriba</b>, junto al clima: ves si están conectados; un toque los enciende o apaga (pregunta antes si hay conexión) y dejándolos presionados abres sus ajustes. Se pueden ocultar en <i>Apariencia</i>. Gracias a Reinaldo y a Daniel.</li>
-<li><b>Barra de botones</b>: opción para ocultar los nombres de los botones, barra compacta más baja y barra lateral fija a la izquierda o a la derecha, sin depender del reproductor. Gracias a Druids07.</li>
-<li><b>Árabe</b>: StradaOS ya está en 7 idiomas. Gracias a MartinDean07.</li>
-</ul>
-<h3>Arreglado</h3>
-<ul>
-<li>El diagnóstico del mapa sale en el idioma elegido (#11).</li>
-<li>El título y el artista del reproductor ya no se cortan junto al botón ▶ (#18).</li>
-<li>Sin la tarjeta del vehículo y sin señal GPS, arriba aparece «-- km/h» en vez de nada (#18).</li>
-<li>En Ajustes, las opciones de los selectores ya no cortan la última letra en Android 11 y más nuevos.</li>
-</ul>
-
-<h2 id="v2.16.0">StradaOS 2.16.0 <span class="muted">· November 10, 2026</span></h2>
-<h3>StradaOS 2.16.0 — Mapa sin conexión</h3>
-<p>Todo en <i>Ajustes → Mapa y clima → Mapa sin conexión</i>:</p>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Descarga el mapa de tu país desde la app</b>: eliges continente y país (con tamaño y fecha del mapa) y StradaOS lo descarga gratis de OpenStreetMap (mapsforge). Puedes seguir usando la pantalla mientras baja; si se corta la señal o apagas el carro, continúa donde iba. Al terminar se activa solo.</li>
-<li><b>Mapa sin conexión en el inicio</b>: con el mapa descargado (o un archivo <code>.map</code> copiado a una USB o a la memoria), el mapa del inicio se ve completo sin internet, en modo claro y oscuro.</li>
-<li><b>Pausar, continuar o cancelar</b> la descarga, y <b>borrar</b> un mapa descargado para liberar espacio.</li>
-<li><b>Movimiento suave del mapa</b>: la flecha y el mapa avanzan de forma continua entre lecturas del GPS, en vez de a saltos.</li>
-</ul>
-<h3>Mejorado</h3>
-<ul>
-<li>Letreros más claros cuando se pierde el GPS («Sin señal GPS · última posición»).</li>
-<li>Al cambiar un ajuste, la página de Ajustes se queda donde estaba en vez de volver arriba.</li>
-</ul>
-
-<h2 id="v2.15.0">StradaOS 2.15.0 <span class="muted">· November 9, 2026</span></h2>
-<h3>StradaOS 2.15.0 — Diseña tu inicio</h3>
-<p>Todo en <i>Ajustes → Apariencia → Diseño del inicio</i>:</p>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Reproductor a la izquierda o a la derecha</b>: ponlo del lado del conductor para tenerlo a la mano.</li>
-<li><b>Ocultar la tarjeta del vehículo</b>: la velocidad y el aceite pasan a la barra de arriba, y el mapa y el reproductor ganan espacio.</li>
-<li><b>Android Auto y CarPlay plegables</b>: una flechita los esconde para ver todo el mapa; tócala o deslízala hacia arriba para mostrarlos otra vez.</li>
-<li><b>Barra de botones Normal, Compacta o Lateral</b>: la compacta deja más alto para las tarjetas; la lateral pone los botones al costado y agranda todo en pantallas bajas como 1280×480.</li>
-<li><b>Reproductor vertical</b>: con la barra lateral, la carátula y los botones crecen para llenar la tarjeta.</li>
-</ul>
-<h3>Corregido</h3>
-<ul>
-<li>Ajustes y el cajón de apps conservan su tamaño normal con la barra lateral (antes podían quedar cortados).</li>
-</ul>
-
-<h2 id="v2.14.0">StradaOS 2.14.0 <span class="muted">· November 9, 2026</span></h2>
-<h3>StradaOS 2.14.0 — Música más cómoda, mapa sin internet y salidas seguras</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Desliza el reproductor para cambiar de canción</b>: hacia la izquierda pasa a la siguiente y hacia la derecha a la anterior. Los botones de música son más grandes.</li>
-<li><b>▶ abre tu app de música</b> (Android 5 o más nuevo): si no suena nada, le pide reproducir a tu app de música preferida y, si no responde, la abre.</li>
-<li><b>Desinstalar desde el cajón</b>: deja presionada una app y elige «Desinstalar».</li>
-<li><b>Salir de StradaOS</b> (<i>Ajustes → Sistema</i>): «Abrir el launcher de fábrica», «Desactivar StradaOS» (sin ventanas de Android, para pantallas que quedaron atrapadas) y «Desinstalar StradaOS».</li>
-<li><b>Idioma malayo (Bahasa Melayu)</b>, gracias a 9M2PJU.</li>
-</ul>
-<h3>Corregido</h3>
-<ul>
-<li>El reproductor ya no se queda con la canción anterior cuando empieza a sonar otra app (por ejemplo, un video en segundo plano).</li>
-<li><b>Mapa sin internet</b>: ahora muestra lo que ya recorriste aunque abras StradaOS sin conexión (antes podía quedar en blanco).</li>
-<li>La ayuda de «pantalla de inicio» ya no sugiere elegir StradaOS desde el modo fábrica en Android 10 o más nuevo, porque en algunas pantallas eso deja las demás apps sin abrir.</li>
-<li>El archivo de instalación es un poco más liviano.</li>
-</ul>
-
-<h2 id="v2.13.0">StradaOS 2.13.0 <span class="muted">· November 8, 2026</span></h2>
-<h3>StradaOS 2.13.0 — Oculta apps del cajón y corrige el último cambio de aceite</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Oculta apps del cajón.</b> Deja presionada una app en <i>Apps</i> y elige «Ocultar del cajón». Siguen instaladas y funcionando, y las puedes poner en los botones de la barra. Para volver a mostrarlas, toca «Ocultas» arriba del cajón o entra a <i>Ajustes → Accesos y apps → Apps ocultas</i>, que tiene una lista con buscador. Al dejar presionada una app también puedes abrir su información en Android.</li>
-<li><b>Cambio de aceite: «Corregir el último cambio».</b> Cambia el kilometraje del último cambio sin tocar el actual, desde el menú del aceite o en <i>Ajustes → Tu vehículo</i>. El menú ahora también muestra el último cambio.</li>
-</ul>
-<h3>Mejorado</h3>
-<ul>
-<li>Al configurar el recordatorio por primera vez, StradaOS pregunta si tu tablero marca kilómetros o millas (antes lo deducía del idioma de la pantalla, y muchas pantallas vienen en inglés de EE. UU.).</li>
-<li>Si el último cambio queda por encima del kilometraje actual, StradaOS te pide revisarlo antes de guardarlo.</li>
-</ul>
-<h3>Corregido</h3>
-<ul>
-<li>En modo claro, el texto de los campos de las ventanas (kilometraje, nombres, buscador) ya no sale blanco sobre blanco.</li>
-</ul>
-
-<h2 id="v2.12.0">StradaOS 2.12.0 <span class="muted">· November 7, 2026</span></h2>
-<h3>StradaOS 2.12.0 — Recordatorio de cambio de aceite, mapa según tu dirección, italiano y alemán</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Recordatorio de cambio de aceite</b>, al lado de la velocidad. Escribes una vez el kilometraje del tablero y cada cuánto cambias el aceite; StradaOS le suma lo que recorres con el GPS, muestra cuánto falta y te avisa cuando toca, con «Ya lo hice» (vuelve a empezar el conteo) o «Aún no» (te lo recuerda en 100 km). Funciona en km o millas y puedes corregir el kilometraje con el del tablero cuando quieras. Actívalo tocando el recuadro o en <i>Ajustes → Tu vehículo</i>.</li>
-<li><b>El mapa puede girar según tu dirección</b>: <i>Ajustes → Mapa y clima → Orientación del mapa</i>. «Norte arriba» sigue siendo lo predeterminado.</li>
-<li><b>Italiano y alemán</b>: ahora son 5 idiomas, que se eligen de una lista en <i>Ajustes → Apariencia → Idioma</i>.</li>
-</ul>
-<h3>Seguridad</h3>
-<ul>
-<li>Las actualizaciones descargadas desde la app ahora se verifican antes de instalarlas: solo se aceptan del repositorio oficial y con la misma firma de la versión instalada. Además se envían menos datos por conexiones sin cifrar.</li>
-</ul>
-
-<h2 id="v2.11.1">StradaOS 2.11.1 <span class="muted">· November 6, 2026</span></h2>
-<h3>StradaOS 2.11.1 — El mapa vuelve a cargar en pantallas con Android 9</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>El mapa no cargaba en algunas pantallas con Android 9</b> (muchas dicen «Android 10 u 11»): todos los servidores de mapas fallaban con un error de conexión segura aunque el GPS y el internet funcionaran. Ahora StradaOS usa la conexión segura del propio sistema en Android 5 o más nuevo.</li>
-<li>En Android 4 el mapa conecta con más servidores, así que carga más rápido.</li>
-</ul>
-
-<h2 id="v2.11.0">StradaOS 2.11.0 <span class="muted">· November 6, 2026</span></h2>
-<h3>StradaOS 2.11.0 — Pantallas anchas, mapa que explica qué pasa y mph</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Diseño para pantallas anchas</b> (12,3", 1920×720 y similares): el mapa del centro aprovecha todo el ancho, el audio queda a la derecha y los botones de abajo se reparten de lado a lado. Ya no quedan franjas vacías.</li>
-<li><b>El mapa dice por qué no aparece:</b> «Sin permiso de ubicación», «Ubicación apagada» o «Sin señal GPS». Toca el letrero y StradaOS te lleva a arreglarlo. El diagnóstico del mapa (déjalo presionado) muestra el permiso, el GPS y la última señal.</li>
-<li><b>Velocidad en km/h o mph:</b> <i>Ajustes → Apariencia → Unidades</i>. En «Auto» usa mph en EE. UU. y Reino Unido.</li>
-</ul>
-
-<h2 id="v2.10.1">StradaOS 2.10.1 <span class="muted">· November 6, 2026</span></h2>
-<h3>StradaOS 2.10.1 — Fijar StradaOS como inicio con un toque</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Si StradaOS no es tu pantalla de inicio, te avisa y lo arregla con un botón.</b> Toca «Fijar ahora», elige StradaOS y luego «Siempre». En Android 10 o más nuevo aparece la ventana del sistema «¿Usar StradaOS como app de inicio?». También se pregunta al final del asistente. Así deja de salir el menú de fábrica al encender o al tocar Inicio.</li>
-<li><i>Ajustes → Sistema → Pantalla de inicio</i>: muestra si StradaOS es el inicio, y la opción <b>«Abrir StradaOS al encender»</b> para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9).</li>
-<li><i>Ajustes → Mapa y clima → Rendimiento</i>: <b>apagar el mapa en vivo</b> en pantallas lentas (el velocímetro sigue funcionando).</li>
-<li><i>Ajustes → Música</i>: ayuda para cuando la <b>música Bluetooth se corta</b> al salir de su app o no aparece en el inicio.</li>
-</ul>
-
-<h2 id="v2.10.0">StradaOS 2.10.0 <span class="muted">· November 6, 2026</span></h2>
-<h3>StradaOS 2.10.0 — Tu barra, tus apps, tu idioma</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Barra inferior a tu medida.</b> Deja presionado cualquier botón de abajo y elige qué abre: cualquier app de tu pantalla (se ve con su ícono y su nombre) o una función de StradaOS (Radio, Bluetooth, Cámara, Música, Navegación, Android Auto, CarPlay…). También puedes cambiarle el nombre o restablecerlo. Está en <i>Ajustes → Accesos y apps</i>.</li>
-<li><b>Apps preferidas.</b> Elige tu app de música (se abre al tocar el reproductor) y tu app de navegación (Waze, Maps, OsmAnd…), que se abre con el botón nuevo del mapa.</li>
-<li><b>Idiomas: español, inglés y portugués.</b> En <i>Ajustes → Apariencia → Idioma</i> o en el primer paso del asistente. Si ya usabas StradaOS, sigue en español.</li>
-<li>Las listas para elegir apps ahora muestran el ícono de cada app.</li>
-</ul>
-<h3>Corregido</h3>
-<ul>
-<li>En pantallas con Android 10 o más nuevo, el botón «Ajustes» abre los ajustes de la marca (2.9.8).</li>
-</ul>
-<h3>Para quienes ayudan a probar</h3>
-<ul>
-<li>Versión de prueba «StradaOS Prueba» que se instala junto a la normal, y pruebas automáticas en Android 4.1 a 14 (ver <code>docs/PRUEBAS.md</code>).</li>
-</ul>
-
-<h2 id="v2.9.8">StradaOS 2.9.8 <span class="muted">· November 6, 2026</span></h2>
-<h3>StradaOS 2.9.8 — El botón «Ajustes» abre los ajustes de tu pantalla</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>Pantallas con Android 10 o más nuevo:</b> el botón «Ajustes» de la barra de abajo (y <i>Ajustes → Sistema → Ajustes del equipo</i>) ya no abre los Ajustes de Android ocultos, sino la app de ajustes de la marca, la misma que abre el launcher de fábrica. En una pantalla TS10 con Android 14, abrir esos Ajustes ocultos dejaba todas las apps (y la cámara de reversa) en negro hasta reiniciar.</li>
-<li>Si la pantalla no tiene una app de ajustes reconocible, StradaOS te pide elegirla en vez de abrir los ocultos.</li>
-<li>En Android 4 a 9 el botón funciona igual que antes.</li>
-</ul>
-
-<h2 id="v2.9.7">StradaOS 2.9.7 <span class="muted">· November 6, 2026</span></h2>
-<h3>StradaOS 2.9.7 — Registro de fallos y protección en pantallas nuevas</h3>
-<h3>Nuevo</h3>
-<ul>
-<li><b>Registro de fallos</b> en <i>Ajustes → Acerca de</i>: si StradaOS se cierra de forma inesperada o su pantalla deja de responder más de 8 s, queda anotado qué pasó (también en <code>StradaDiag/fallos.txt</code> cuando el equipo lo permite). Sirve para corregir fallos en pantallas que no tenemos para probar.</li>
-</ul>
-<h3>Protección</h3>
-<ul>
-<li>Si la ventana cambia de tamaño una y otra vez (barras del sistema que aparecen y desaparecen al pedir pantalla completa), StradaOS deja de pedir pantalla completa en vez de reconstruirse sin parar.</li>
-</ul>
-<h3>Ayuda</h3>
-<ul>
-<li>Preguntas frecuentes: qué hacer si la pantalla queda en negro (reiniciar y, si se quiere, desinstalar).</li>
-</ul>
-
-<h2 id="v2.9.6">StradaOS 2.9.6 <span class="muted">· November 6, 2026</span></h2>
-<h3>StradaOS 2.9.6 — Al quitar el cable de Android Auto, vuelve el Bluetooth</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>Al desconectar Android Auto, el reproductor ya no se queda en «Android Auto».</b> Open Headunit sigue abierto después de quitar el cable, así que ahora StradaOS mira si el celular sigue conectado por USB en modo Android Auto. Al quitar el cable, la etiqueta pasa a «Bluetooth» y se quita la carátula de Android Auto.</li>
-<li><b>El sonido vuelve solo al Bluetooth.</b> Al desconectar Android Auto, StradaOS abre un instante la app de música Bluetooth de la pantalla y regresa, para que el sonido siga por Bluetooth sin abrirla a mano. Se puede apagar en <i>Ajustes → Música → Volver al Bluetooth al desconectar Android Auto</i>.</li>
-</ul>
-<h3>Diagnóstico</h3>
-<ul>
-<li><i>Diagnóstico del reproductor</i> muestra si el celular está conectado por USB en modo Android Auto y si StradaOS considera conectado Android Auto.</li>
-</ul>
-
-<h2 id="v2.9.5">StradaOS 2.9.5 <span class="muted">· November 5, 2026</span></h2>
-<h3>StradaOS 2.9.5 — Reproductor estable con Android Auto</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>La fuente ya no titila entre «Android Auto» y «Bluetooth».</b> Con Android Auto conectado, el celular manda la misma canción también por Bluetooth cada segundo. Ahora, mientras Android Auto tiene la canción, Bluetooth solo actualiza el tiempo y el estado: la etiqueta, la carátula y los botones ⏮ ⏯ ⏭ se quedan en Android Auto.</li>
-<li>Al cambiar de canción en Android Auto, la etiqueta espera unos segundos a la notificación de Open Headunit en vez de saltar a «Bluetooth».</li>
-<li>Con Android Auto conectado, el audio Bluetooth automático (opción en prueba) ya no intenta pasar el sonido a Bluetooth.</li>
-</ul>
-<h3>Diagnóstico</h3>
-<ul>
-<li><i>Música → Diagnóstico del reproductor</i> muestra si Open Headunit está corriendo.</li>
-</ul>
-
-<h2 id="v2.9.4">StradaOS 2.9.4 <span class="muted">· November 5, 2026</span></h2>
-<h3>StradaOS 2.9.4 — Lista para tiendas F-Droid</h3>
-<h3>Novedades</h3>
-<ul>
-<li><b>Preparada para IzzyOnDroid y F-Droid.</b> Si instalas StradaOS desde una de esas tiendas (F-Droid, Droid-ify, Neo Store…), las actualizaciones llegan por la tienda. Los avisos de versiones en GitHub quedan apagados y son opcionales: antes de activarlos, StradaOS explica de dónde se descargan.</li>
-<li>Si la instalaste desde GitHub o la página, todo sigue igual: te avisa y se actualiza desde la app.</li>
-</ul>
-<h3>Corregido</h3>
-<ul>
-<li>Compatibilidad: decía «Android Android 4.2».</li>
-</ul>
-
-<h2 id="v2.9.3">StradaOS 2.9.3 <span class="muted">· November 5, 2026</span></h2>
-<h3>StradaOS 2.9.3 — El inicio vuelve a ser lo primero que ves</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>«Audio Bluetooth» ya no se abre solo al encender el carro.</b> Desde la 2.9.1, al arrancar con el celular sonando, StradaOS lo tomaba como «empezó a sonar», abría «Audio Bluetooth» y a veces no volvía. Ahora el primer estado que ve no cuenta, y no hace nada durante el primer minuto.</li>
-<li><b>El cambio automático al dar play en el celular queda apagado por defecto</b> y marcado «en prueba». En pantallas como la del Kia Picanto, el sistema no avisa cuándo el celular empieza a sonar si otra fuente (la radio) tiene el sonido. Lo que sí funciona siempre es <b>tocar ▶ en el inicio de StradaOS</b>: pasa el sonido a Bluetooth y pausa la radio.</li>
-</ul>
-<h3>Novedades</h3>
-<ul>
-<li><b>¿Qué app abre cada botón?</b> El asistente inicial ahora muestra qué app abre Radio, Bluetooth, Música Bluetooth, Cámara, Archivos y Android Auto en tu pantalla, y deja cambiar cualquiera con un toque. También está en <b>Ajustes → Accesos y apps → Revisar todos los botones</b>, y cada botón muestra la app que se detectó automáticamente.</li>
-</ul>
-
-<h2 id="v2.9.2">StradaOS 2.9.2 <span class="muted">· November 5, 2026</span></h2>
-<h3>StradaOS 2.9.2 — Avisos de actualización confiables y tabla de compatibilidad</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>Avisos de actualización:</b> en pantallas con Android 4.x, StradaOS a veces decía «Tienes la última versión» aunque hubiera una nueva, porque leía una copia atrasada. Ahora consulta todas las fuentes y se queda con la versión más nueva. «Buscar actualizaciones» muestra qué respondió cada fuente.</li>
-<li><b>Audio Bluetooth desde la radio:</b> si venías de la radio y le dabas play en el celular, el sonido no pasaba a Bluetooth. Ahora sí: se abre «Audio Bluetooth» un instante y vuelve a donde estabas. No lo hace durante una llamada.</li>
-</ul>
-<h3>Novedades</h3>
-<ul>
-<li><b>Compatibilidad</b> (Ajustes → Sistema, o tocando «Android de la pantalla» en Acerca de): una lista de cada función, desde qué versión de Android o marca de pantalla sirve, y cómo está en tu pantalla, con qué falta activar. También muestra el Android real cuando la pantalla dice otro.</li>
-</ul>
-
-<h2 id="v2.9.1">StradaOS 2.9.1 <span class="muted">· November 5, 2026</span></h2>
-<h3>StradaOS 2.9.1 — Arreglo del audio Bluetooth</h3>
-<h3>Corregido</h3>
-<ul>
-<li><b>Play después de pausar:</b> con el audio automático activado, el botón ▶ del inicio no volvía a reproducir después de pausar. Ya funciona igual que antes.</li>
-<li><b>El sonido no pasaba a Bluetooth:</b> la 2.9.0 pedía el cambio al servicio de fábrica, pero en estas pantallas el sistema solo cambia la fuente cuando la pantalla «Audio Bluetooth» pasa al frente. Ahora, cuando el celular empieza a sonar y el sonido no es Bluetooth (por ejemplo, venías de la radio), StradaOS <b>abre «Audio Bluetooth» un instante y vuelve a donde estabas</b> (el inicio, Waze, Maps…). Si el sonido ya es Bluetooth, no abre nada.</li>
-<li>No se activa con la cámara de reversa al frente, ni si cambias de app mientras tanto.</li>
-</ul>
-<h3>Para probar</h3>
-<ul>
-<li>La opción quedó activada de nuevo: <b>Ajustes → Música → Audio Bluetooth → Pasar el sonido a Bluetooth automáticamente</b>. Ahí mismo está <b>«Probar ahora»</b>.</li>
-</ul>
-
-<h2 id="v2.9.0">StradaOS 2.9.0 <span class="muted">· November 5, 2026</span></h2>
-<h3>StradaOS 2.9.0 — Audio Bluetooth sin abrir la app de fábrica 🎵</h3>
-<h3>Novedades</h3>
-<ul>
-<li><b>La música del celular suena apenas le das play.</b> En muchas pantallas el audio Bluetooth solo salía por los parlantes después de abrir la app «Audio Bluetooth» de fábrica. Ahora StradaOS hace el cambio solo cuando el celular empieza a sonar, aunque estés en Waze, Maps u otra app.</li>
-<li>Pantallas Clinkway / Autochips (como la del Kia Picanto): automático, sin abrir nada. Se puede apagar en <b>Ajustes → Música → Audio Bluetooth</b>.</li>
-<li>Otras marcas (en prueba): opción para <b>abrir la app de música Bluetooth un momento al conectar el celular y volver al inicio</b>, con la app y el tiempo configurables.</li>
-<li><b>El botón ▶ del inicio</b> también pasa el audio a Bluetooth cuando la fuente es Bluetooth y está en pausa.</li>
-<li><b>Diagnóstico Bluetooth:</b> el diagnóstico del reproductor muestra los eventos Bluetooth, y <i>Sistema → Exportar diagnóstico</i> guarda <code>bluetooth.txt</code> con los servicios activos. Sirve para dar soporte a más pantallas.</li>
-</ul>
-<p>&gt; Se instala encima de la versión anterior sin perder tu configuración.</p>
-
-<h2 id="v2.8.0">StradaOS 2.8.0 <span class="muted">· November 4, 2026</span></h2>
-<h3>StradaOS 2.8.0 — Primera versión pública 🎉</h3>
-<h3>Novedades</h3>
-<ul>
-<li><b>Proyecto abierto en GitHub</b> (GPL-3.0): gratis y para cualquier pantalla Android de carro.</li>
-<li><b>Avisos de actualización:</b> al abrir StradaOS con internet, te avisa si hay una versión nueva, con sus cambios. Puede descargarla e instalarla, o mostrarte un <b>código QR</b> para bajarla desde el celular (útil en pantallas con Android 4.x).</li>
-<li><b>Ajustes → Acerca de</b> rediseñado: buscar actualizaciones, comprobación automática, dar una estrella en GitHub, donar, reportar un problema y créditos.</li>
-<li>Recuadro «¿Disfrutando StradaOS?» (aparece pocas veces y puedes posponerlo).</li>
-</ul>
-<h3>Incluye todo lo de las versiones anteriores</h3>
-<ul>
-<li>Pantalla de inicio con vehículo, velocímetro, mapa en vivo, clima y reproductor.</li>
-<li>Modo oscuro / claro / automático, colores de acento y ajustes con barra lateral.</li>
-<li>Android Auto (Open Headunit o app de la pantalla) y CarPlay (pantalla o adaptador).</li>
-<li>Pista y carátula por Bluetooth y Android Auto.</li>
-</ul>
-<p>&gt; Si vienes de una versión anterior instalada a mano, esta se instala encima sin perder tu configuración.</p>
-</main>
-
-<div class="foot">
-<p><span data-l="es">StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde esta página o desde <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Hecho en Colombia 🇨🇴.</span><span data-l="en">StradaOS is free, open source (GPL-3.0) and not for sale. Only download it from this site or from <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Made in Colombia 🇨🇴.</span></p>
-<p><span data-l="es">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante. Android Auto es marca de Google LLC y CarPlay, de Apple Inc.</span><span data-l="en">Independent project, not affiliated with Google, Apple or any manufacturer. Android Auto is a trademark of Google LLC and CarPlay of Apple Inc.</span></p>
-</div>
-</div>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde stradaos.org o desde GitHub. Hecho en Colombia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Producto</b><a href="/descargar.html">Descargar</a><a href="/guias/">Guías</a><a href="/guia.html">Guía de instalación</a><a href="/novedades.html">Novedades</a></div><div><b>Proyecto</b><a href="/acerca.html">Acerca de</a><a href="/donar.html">Donar</a><a href="/contacto.html">Contacto</a><a href="/preguntas.html">Preguntas</a></div><div><b>Comunidad</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Reportar un problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos de uso</a></div></div>
+<p class="legal">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante de vehículos o pantallas. Android Auto es marca de Google LLC y CarPlay, de Apple Inc. No manipules la pantalla mientras conduces.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Volver al principio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
 <script>
 (function(){
-  var T={"es": "Novedades de cada versión · StradaOS", "en": "What's new in each version · StradaOS"};
-  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
-  var l=q||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');
-  function set(x){document.documentElement.lang=x;document.title=T[x];
-    var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-set')===x?'on':'';}
-  set(l);
-  var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.getAttribute('data-set'));};
+  var O={"en": "/en/novedades.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='es';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
 })();
 </script>
-<script defer src="ads.js"></script>
+<script defer src="/ads.js"></script>
 </body>
 </html>

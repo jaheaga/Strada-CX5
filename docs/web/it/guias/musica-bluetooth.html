@@ -1,0 +1,51 @@
+<!--title: Musica Bluetooth sull'autoradio: titolo, copertina e pulsanti-->
+<!--desc: Perché la musica Bluetooth si interrompe uscendo dall'app, perché la copertina non arriva, come funzionano i pulsanti del lettore sulle diverse autoradio e come usare la diagnostica del lettore di StradaOS.-->
+<!--date: 2026-12-21-->
+<h1>Musica Bluetooth sull'autoradio: titolo, copertina e pulsanti</h1>
+<p class="muted">Guida · 7 minuti di lettura</p>
+
+<p>Vedere nella schermata iniziale cosa sta suonando e passare al brano successivo senza aprire un'altra app sembra la cosa più semplice del mondo, ma sulle autoradio Android è una delle più complicate. Ogni produttore costruisce il Bluetooth a modo suo. Questa guida spiega cosa succede dentro, così capisci quello che vedi sullo schermo e sai cosa toccare quando qualcosa non va.</p>
+
+<h2>Come arriva la musica all'autoradio</h2>
+<p>Quando colleghi il telefono via Bluetooth per ascoltare musica, si usano due «profili» insieme: <b>A2DP</b> porta il suono e <b>AVRCP</b> porta i dati (titolo, artista, durata) e i comandi (play, pausa, successivo). Nell'autoradio tutto questo lo riceve l'app Bluetooth del produttore, non Android. StradaOS deve chiedere i dati a quell'app o ascoltare gli avvisi che pubblica, e ogni marca li pubblica in modo diverso. Per questo su alcune autoradio tutto funziona subito e su altre serve una regolazione.</p>
+
+<h2>«La musica si interrompe quando esco dall'app Bluetooth»</h2>
+<p>Esci dall'app Bluetooth con il tasto <b>Home</b> (la casetta), non con <b>Indietro</b>. Su molte autoradio Indietro chiude l'app di fabbrica e con essa l'audio. Se sul tuo schermo la musica non suona finché non apri l'app Bluetooth, attiva in StradaOS <b>Impostazioni → Musica → Audio Bluetooth → Apri l'app musica Bluetooth quando il telefono si collega</b>. Sulle autoradio con chip Autochips (app Clinkway) non serve: StradaOS passa l'audio al Bluetooth appena il telefono inizia a suonare.</p>
+
+<h2>«Perché non compare la copertina?»</h2>
+<p>Perché quasi nessun telefono la invia via Bluetooth: sulla maggior parte delle autoradio AVRCP trasporta solo testo. Hai tre modi per vederla:</p>
+<ul>
+<li><b>Android Auto:</b> il brano e la copertina di ciò che suona in Android Auto compaiono nella schermata iniziale.</li>
+<li><b>App musicali installate sullo schermo</b> (Poweramp, Spotify sulle autoradio recenti, ecc.): da Android 5, attiva <b>Impostazioni → Musica → Musica da qualsiasi app</b> e dai a StradaOS l'accesso alle notifiche.</li>
+<li><b>Cercarla su internet:</b> in <b>Impostazioni → Musica</b> puoi attivare la ricerca delle copertine. Se un brano arriva senza immagine, StradaOS invia titolo e artista a MusicBrainz e, se non la trova, a iTunes e Deezer. È disattivata di serie e si usa solo se la attivi.</li>
+</ul>
+
+<!--ad-->
+
+<h2>I pulsanti del lettore</h2>
+<p>Quando tocchi precedente, pausa o successivo in StradaOS, il comando deve arrivare a ciò che sta suonando. StradaOS prova in quest'ordine:</p>
+<ol class="steps">
+<li><b>L'app che suona, se è una sessione multimediale</b> (Android 5 o superiore): Spotify, YouTube Music, Poweramp, Apple Music o l'app di connessione del telefono.</li>
+<li><b>Il servizio Bluetooth del produttore</b>, sulle autoradio che conosciamo: Clinkway (Autochips) e, dalla 2.55.1, le NWD con Allwinner T3 la cui app musica Bluetooth ignora i tasti standard.</li>
+<li><b>Il tasto multimediale standard di Android</b>, che la maggior parte delle autoradio passa alla propria app musicale.</li>
+</ol>
+<p>Se sulla tua autoradio i pulsanti non fanno nulla, quasi sempre è perché il comando passa per la strada 3 e l'app di fabbrica non lo ascolta. Si può correggere, ma dobbiamo vedere cosa succede sul tuo schermo.</p>
+
+<h2>La diagnostica del lettore</h2>
+<p>In <b>Impostazioni → Musica → Diagnostica del lettore</b> StradaOS mostra tutto ciò che riceve: la fonte attuale, le sessioni musicali aperte, gli avvisi Bluetooth dell'autoradio e, dopo aver toccato i pulsanti, la strada presa da ogni comando. Per una segnalazione utile:</p>
+<ol class="steps">
+<li>Fai partire la musica dal telefono.</li>
+<li>In StradaOS tocca una volta precedente, pausa e successivo.</li>
+<li>Apri la diagnostica del lettore e fotografa tutto l'elenco, compresa la parte «Eventi Bluetooth».</li>
+<li>Invia le foto in una segnalazione su GitHub con la marca della tua autoradio (passaggi in <a href="@/contacto.html">Contatti</a>).</li>
+</ol>
+<p>Con queste foto si vede quasi sempre quale app riceve la musica e quale strada usare. La correzione si attiva solo per la famiglia della tua autoradio (leggi <a href="@/guias/tipos-de-pantalla.html">tipi di schermo</a>), per non cambiare nulla sulle altre.</p>
+
+<h2>Altri problemi comuni</h2>
+<ul>
+<li><b>Compare il brano di un'altra app.</b> Succede quando un'app lascia la sua sessione aperta in pausa. Chiudila dalle app recenti; StradaOS mostra sempre quella che suona.</li>
+<li><b>Il telefono si collega ma non si sente nulla.</b> Controlla che sul telefono il dispositivo Bluetooth dell'autoradio abbia attivo «Audio multimediale», non solo «Chiamate».</li>
+<li><b>Android 4.1 e 4.2:</b> non ci sono sessioni multimediali; StradaOS usa il vecchio telecomando di Android e gli avvisi del produttore. Più dettagli in <a href="@/guias/android-4.html">StradaOS su Android 4.x</a>.</li>
+</ul>
+
+<div class="note">Ricorda: il cavo USB del telefono serve solo per Android Auto. Per ascoltare musica via Bluetooth non serve collegarlo.</div>

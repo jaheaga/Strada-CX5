@@ -1,0 +1,46 @@
+<!--title: Frequently asked questions-->
+<!--desc: Answers to the most common questions about StradaOS: compatibility, Android Auto, CarPlay, Bluetooth, maps, themes, privacy and how to uninstall it.-->
+<h1>Frequently asked questions</h1>
+<p class="muted">What people ask us most on GitHub, Reddit and Facebook. If your question isn't here, <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">ask us on GitHub</a>.</p>
+
+<h2>The basics</h2>
+<details><summary>What is StradaOS?</summary><p>A launcher: the home screen of your car's Android head unit, the first thing you see when it turns on. It brings a map, music, speedometer, weather, shortcuts to Android Auto and CarPlay and a home screen you design. It installs like any other app; it doesn't change the system.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. Every feature of the app is free, with no ads inside the app, no accounts and no "pro" version. It's open source under the GPL-3.0 license. A few extra themes are paid, for those who want to support the project, but you don't need them for anything.</p></details>
+<details><summary>Why is it called StradaOS if it isn't an operating system?</summary><p>The "OS" stands for <b>Open Source</b>. "Strada" means "road" in Italian. StradaOS doesn't replace Android: it only changes what you see on the screen.</p></details>
+<details><summary>Where can I download it safely?</summary><p>Only from <b>stradaos.org</b>, <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a> (Android 6 or newer) or <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. There is a site called stradaos.com that isn't ours and charges for a "StradaOS Pro" that doesn't exist. If you were charged for StradaOS, it wasn't us: let us know.</p></details>
+<details><summary>Does it do anything to my screen's system?</summary><p>No. It installs like any app, without flashing or rooting. If you uninstall it, the screen stays exactly as it was.</p></details>
+
+<h2>Compatibility</h2>
+<details><summary>My screen says Android 6 (or 10, or 13). Why won't it install normal apps?</summary><p>Many Chinese head units show a fake version: inside they run Android 4.2 or 4.4, and new apps no longer work there. StradaOS does, because it's made for Android 4.1 and newer. In StradaOS's <i>Settings → About</i> you can see your screen's real API number.</p></details>
+<details><summary>Does it work on my model?</summary><p>If your screen runs Android 4.1 or newer and lets you install APK files, almost certainly yes. We test it on 1024×600 Autochips screens, on Android 10 and 12 tablets and on modern phones. "MP5" screens, which aren't Android, won't work.</p></details>
+<details><summary>Will it bring back the Play Store?</summary><p>No. Google stopped supporting the Play Store on those Android versions and no app can bring it back.</p></details>
+<details><summary>Does it work on portrait or ultra-wide screens?</summary><p>Yes. StradaOS adapts to portrait (Tesla-style) screens and to very wide ones like 1280×480, with a normal, compact or side button bar.</p></details>
+
+<!--ad-->
+
+<h2>Using it</h2>
+<details><summary>The factory menu shows up at startup, not StradaOS</summary><p>Set StradaOS as home: tap Home and choose <b>StradaOS → Always</b>. If your screen always returns to its menu at startup, turn on <b>Settings → System → Open StradaOS at startup</b>.</p></details>
+<details><summary>Bluetooth music cuts out or doesn't play</summary><p>Leave the Bluetooth app with <b>Home</b>, not Back. Check <i>Settings → Music → Bluetooth audio</i>; the help "Does Bluetooth music cut out or not show up?" is there too.</p></details>
+<details><summary>Why is there no cover art with Bluetooth music?</summary><p>Over Bluetooth the phone only sends the title, artist and time, not the picture. Cover art does show with Android Auto, with music apps installed on the screen or, if you turn it on in <i>Settings → Music</i>, by looking it up online.</p></details>
+<details><summary>My phone says "No apps work with this USB accessory"</summary><p>That's normal with wired Android Auto: first open the connection app on the screen (for example, Open Headunit) and then plug in the cable. Use a USB data cable, not a charge-only one.</p></details>
+<details><summary>Can I get CarPlay without an adapter?</summary><p>No. Apple requires an authentication chip inside the screen. If your screen doesn't have it, you need a USB CarPlay adapter.</p></details>
+<details><summary>The map doesn't load or my location doesn't show</summary><p>The live map needs internet, for example your phone's hotspot. To use it without data, download your country's map in <i>Settings → Map &amp; weather → Offline map</i>. If it says "No GPS signal", check that the head unit's GPS antenna is connected. Long-press the map to see its diagnostics.</p></details>
+<details><summary>StradaOS is slow on my screen</summary><p>It's almost always the head unit's processor or low memory. Try the Classic theme, turn off animations and the names of crossing streets, and use the offline map, which uses less than the internet one.</p></details>
+
+<!--ad-->
+
+<h2>Paid themes</h2>
+<details><summary>Which themes are free?</summary><p>Classic (with 10 colors), Aurora, Cobalto and Arco. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal and Halo are paid.</p></details>
+<details><summary>How do I unlock a paid theme?</summary><p>In the GitHub version, in <i>Settings → Personalization</i> tap <b>Unlock</b>: donate 5 USD on Ko-fi for one theme or 8 USD for two, write your screen's ID in the message and we send you a code <code>STRD-XXXX-XXXX</code>, usually the same day. In the Google Play version, each theme is bought with Google Play.</p></details>
+<details><summary>I changed or reset my head unit. Do I lose the theme?</summary><p>No. Write to us with the screen's new ID and we'll send you another code at no cost.</p></details>
+<details><summary>Can I use it without paying anything?</summary><p>Yes, completely. Paid themes are just a way to support the project; every feature (map, navigation, music, OBD-II, Android Auto…) is free for everyone.</p></details>
+
+<h2>Privacy and safety</h2>
+<details><summary>What data does it collect?</summary><p>The app collects none for us: there are no accounts, ads or analytics inside StradaOS. Your location is used on the screen for the map, the speedometer and the weather. This website may show Google ads, which use cookies. Details are in the <a href="@/privacidad.html">privacy policy</a>.</p></details>
+<details><summary>Is it safe to install an APK that doesn't come from the Play Store?</summary><p>StradaOS's code is public on GitHub, and every version is built there automatically and always signed with the same key, so a tampered version won't install over yours. Only download it from stradaos.org or GitHub.</p></details>
+<details><summary>Can I use StradaOS while driving?</summary><p>It's designed so the important things are visible at a glance, with big buttons. Still, set it up while parked and don't handle the screen while driving.</p></details>
+
+<h2>More</h2>
+<details><summary>How do I stop using StradaOS?</summary><p>In <i>Settings → System</i> you can go back to the factory menu or uninstall it. If the screen went black, restart it with the RES button or by turning the car off and on.</p></details>
+<details><summary>How do I report a problem or request a feature?</summary><p>Open a <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">report on GitHub</a> with your screen's model, Android version and, if you can, the folder from <i>Settings → System → Export diagnostics</i>. We also read Reddit and Facebook.</p></details>
+<details><summary>Can I help translate it?</summary><p>Yes. StradaOS is in 13 languages thanks to people from the community. Translations live in the repository and are accepted by pull request.</p></details>

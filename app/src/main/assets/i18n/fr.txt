@@ -2244,6 +2244,20 @@ no disponible	non disponible
 sin permiso	sans autorisation
 TW: botón {} por el servicio del equipo	TW : bouton {} via le service de l'appareil
 NWD: botón {} por el servicio del equipo	NWD : bouton {} via le service de l'appareil
+TW: la tarjeta mostraba {} / {}	TW : au toucher, la carte affichait {} / {}
+TW: botón {} a {} por {}	TW : bouton {} vers {} via {}
+sus controles	ses commandes
+la tecla a su sesión	la touche vers sa session
+la tecla del sistema	la touche du système
+TW: {}, error con el camino {}: {}	TW : {}, erreur sur la voie {} : {}
+TW: {} respondió (camino {})	TW : {} a répondu (voie {})
+TW: {} no respondió en 2 s (camino {})	TW : {} n'a pas répondu en 2 s (voie {})
+TW: {} no respondió por ningún camino	TW : {} n'a répondu par aucune voie
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW : bouton {} : aucune app de l'écran en lecture (source {} / {})
+TW: error {}	TW : erreur {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW : bouton {} : le Bluetooth TW joue (source {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW : bouton {} : voie d'avant (source {} / {})
+botones a una app de la pantalla: {} · {}	boutons vers une app de l'écran : {} · {}
 siguiente	suivant
 anterior	précédent
 play/pausa	lecture/pause
@@ -2448,3 +2462,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	Avec {} le lecteur se trouve sous le compteur
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	La voiture affichée tant que tu n'as pas mis la photo de ton véhicule (bouton « Ta photo » de la carte).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Le remet à sa taille et dans le coin inférieur gauche. Sur la carte, tu peux le déplacer et l'agrandir ou le réduire avec sa poignée
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Raccourci
++  Nuevo acceso	+  Nouveau raccourci
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Nouveau raccourci (Radio, Égaliseur, MacroDroid…)
+Nuevo acceso	Nouveau raccourci
+Acceso	Raccourci
+Accesos propios	Raccourcis personnels
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Un seul écran d'une appli (la radio ou l'égaliseur de votre autoradio) ou un raccourci d'une autre, comme MacroDroid
+Ese acceso ya no existe	Ce raccourci n'existe plus
+Una pantalla de una app	Un écran d'une appli
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radio, Égaliseur, Bluetooth, Réglages de la voiture… directement, sans passer par le menu d'usine
+Un acceso de otra app	Un raccourci d'une autre appli
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	L'appli le crée elle-même : une macro MacroDroid, un contact, un itinéraire…
+¿Qué app crea el acceso?	Quelle appli crée le raccourci ?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Cette appli ne crée des raccourcis que si StradaOS est votre écran d'accueil (Réglages → Système)
+La app no entregó ningún acceso	L'appli n'a fourni aucun raccourci
+¿Agregar este acceso?	Ajouter ce raccourci ?
+Agregar	Ajouter
+No se pudo agregar el acceso	Impossible d'ajouter le raccourci
+Listo: está en el cajón de apps	C'est fait : il est dans le tiroir d'applis
+Guardado	Enregistré
+Acceso creado	Raccourci créé
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	« {} » est dans le tiroir d'applis. Le mettre aussi dans la barre ?
+Elegir botón	Choisir un bouton
+No, gracias	Non, merci
+¿En qué botón?	Sur quel bouton ?
+Buscando pantallas…	Recherche des écrans…
+No encontré apps con pantallas para abrir	Aucune appli avec des écrans à ouvrir
+Todas bloqueadas por el fabricante	Tous bloqués par le fabricant
+1 pantalla	1 écran
+{} pantallas	{} écrans
+¿De qué app?	De quelle appli ?
+Bloqueada por el fabricante	Bloqué par le fabricant
+Pantalla bloqueada	Écran bloqué
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	Le fabricant ne laisse pas les autres applis ouvrir cet écran, donc StradaOS non plus. Essayez-en un autre dans la liste : parfois la même fonction se trouve sur un écran non bloqué.
+Nombre	Nom
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Touchez l'icône pour la changer. « Tester » l'ouvre : revenez avec Retour ou Accueil
+Íconos de StradaOS	Icônes StradaOS
+Una imagen	Une image
+Dejar el de antes	Garder la précédente
+Editar acceso	Modifier le raccourci
+Editar nombre e ícono	Modifier le nom et l'icône
+Poner en la barra	Mettre dans la barre
+Acceso quitado	Raccourci retiré
+Este acceso necesita Android 8 o más nuevo	Ce raccourci nécessite Android 8 ou plus récent
+Por seguridad, StradaOS no abre este acceso	Par sécurité, StradaOS n'ouvre pas ce raccourci
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	Le fabricant ne permet pas d'ouvrir cet écran depuis une autre appli. Essayez un autre écran de la même appli
+Ese acceso ya no existe: la app cambió o se desinstaló	Ce raccourci n'existe plus : l'appli a changé ou a été désinstallée
+No se pudo abrir el acceso	Impossible d'ouvrir le raccourci
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android n'ouvre ce raccourci que si StradaOS est votre écran d'accueil (Réglages → Système)
+Ese acceso ya no existe: créalo otra vez desde su app	Ce raccourci n'existe plus : recréez-le depuis son appli
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	Le câble USB ne répond pas. Avec un hub, branchez le scanner directement ou essayez un hub alimenté
+Se cortó la conexión con el cable USB	La connexion avec le câble USB a été coupée
+El escáner no contesta: revisa que esté encendido y cerca	Le scanner ne répond pas : vérifiez qu'il est allumé et à proximité
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Connexion au scanner impossible : vérifiez que l'autoradio est sur son réseau Wi-Fi
+Se cortó la conexión con el escáner	La connexion avec le scanner a été coupée
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Musique d'usine NWD : {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	événements de temps : {} · boutons envoyés : {} · fichier : {}
+avisos que no se pudieron leer: {}	événements illisibles : {}
+NWD: botón {} a la música de fábrica	NWD : bouton {} vers la musique d'usine
+NWD: error {}	NWD : erreur {}
+con carátula	avec pochette
+sin carátula	sans pochette
+no se pudo leer ({})	lecture impossible ({})
+Recorrido	Distance
+En marcha	Temps de conduite
+Promedio	Moyenne
+Altitud	Altitude
+Tu viaje	Votre trajet
+Tu viaje (GPS)	Votre trajet (GPS)
+Motor (escáner OBD)	Moteur (scanner OBD)
+Poner el viaje en cero	Remettre le trajet à zéro
+Datos del inicio	Données de l’accueil
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatique : celles du moteur quand le scanner OBD est allumé ; sinon, celles de votre trajet
+Ajustes de StradaOS	Réglages de StradaOS
+Ajustes de la pantalla (Android)	Paramètres de l’écran (Android)
+Ajustar	Ajuster
+Según la hora	Selon l’heure
+Día	Jour
+Tarde	Soir
+Noche	Nuit
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Selon l’heure : jour, soir (aussi à l’aube) et nuit. Si vous mettez aussi Apparence → Mode sur Auto, il passe en clair pendant la journée
+Esconder las tarjetas	Masquer les cartes
+Hacia dónde se van	De quel côté elles partent
+Hacia abajo	Vers le bas
+Hacia arriba	Vers le haut
+¿Qué abrimos aquí?	Que voulez-vous ouvrir ici ?
+Mostrar u ocultar	Afficher ou masquer
+Mostrar u ocultar las dos	Afficher ou masquer les deux
+Cambiar de lado	Changer de côté
+Una sobre otra	L’une au-dessus de l’autre
+En esta pantalla no caben dos apps una sobre otra	Deux applis l’une au-dessus de l’autre ne tiennent pas sur cet écran
+Con {} eliges desde la barra qué va en cada tarjeta	Avec {}, vous choisissez depuis la barre ce qui va dans chaque carte
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Ouvrir une autre appli dans une carte nécessite Android 9 ou plus récent. Vous pouvez mettre ici la carte ou les vidéos de StradaOS
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Pour pouvoir la déplacer et la masquer, fermez l’appli dans Récents et rouvrez-la depuis StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Deux applis à la fois, chacune dans sa carte : depuis la barre, vous choisissez laquelle va de chaque côté, vous les affichez, les masquez, les changez de côté ou les mettez l’une au-dessus de l’autre. Une carte peut aussi afficher le plan de StradaOS ou les vidéos de votre mémoire. Sans cartes, il reste un tableau de bord épuré : le compteur en anneau éclairé à votre couleur, l’heure en points, les données de votre trajet ou du moteur, vos entretiens et la musique, sur un dégradé qui change le jour, le soir et la nuit. Les applis dans les cartes nécessitent Android 9 ou plus récent avec les fenêtres libres ; sur les autres écrans, les cartes affichent le plan et les vidéos de StradaOS.
+Video	Vidéo

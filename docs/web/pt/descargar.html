@@ -1,0 +1,47 @@
+<!--title: Baixar o StradaOS-->
+<!--desc: Baixe grátis o StradaOS para a central multimídia Android do seu carro: requisitos, como conferir se o arquivo é o oficial, StradaOS Link para o celular e versões anteriores.-->
+<h1>Baixar o StradaOS</h1>
+<p class="muted">Grátis, sem contas e sem anúncios dentro do app. Funciona a partir do Android 4.1.</p>
+
+<div class="gp-f"><a class="gp" href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener"><img alt="Get StradaOS on Google Play" height="54" src="@img/google-play-en.svg" width="182"/></a><a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" rel="noopener">Baixar a versão mais recente (APK)</a></div>
+<p class="muted">Google Play: Android 6 ou mais novo. APK: a partir do Android 4.1.</p>
+<p class="muted">O arquivo se chama <code>StradaOS-x.y.z.apk</code> e tem cerca de 3,5 MB. Ele sempre vem da seção de versões do repositório oficial no GitHub.</p>
+
+<div class="box">
+<p><b>Só existem três lugares oficiais:</b> este site (stradaos.org), o <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a> e o <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. O StradaOS não é vendido. Se um site cobrar por ele ou oferecer um «StradaOS Pro», não é nosso.</p>
+</div>
+
+<h2>Antes de baixar: funciona na sua tela?</h2>
+<ul>
+<li><b>Android 4.1 ou mais novo.</b> Muitas centrais dizem «Android 10» na caixa e por dentro rodam Android 4.2 ou 4.4. Sem problema: o StradaOS foi feito justamente para elas. Se não sabe qual é a sua, leia <a href="@/guias/pantalla-android-real.html">como saber qual Android a sua tela tem de verdade</a>.</li>
+<li><b>Ela precisa permitir instalar arquivos APK.</b> As telas «MP5» (sem loja nem gerenciador de arquivos) não são Android e não servem.</li>
+<li><b>Um pendrive</b> ou internet na tela, por exemplo o roteador do celular.</li>
+<li>Qualquer tamanho e posição: horizontal, vertical ou muito larga (1280×480).</li>
+</ul>
+
+<h2>Como instalar, em resumo</h2>
+<ol class="steps">
+<li>Baixe o APK no computador ou no celular e copie para um pendrive.</li>
+<li>Na tela do carro, abra o gerenciador de arquivos e copie o APK para a memória interna (muitas centrais não instalam direto do pendrive).</li>
+<li>Toque nele. Se aparecer um aviso, permita <i>Fontes desconhecidas</i> nas configurações de segurança da tela.</li>
+<li>Instale, aperte o botão Início da tela e escolha <b>StradaOS → Sempre</b>.</li>
+</ol>
+<p>Os passos completos, incluindo o que fazer se a tela voltar ao menu de fábrica ao ligar, estão no <a href="@/guia.html">guia de instalação e uso</a>.</p>
+
+<!--ad-->
+
+<h2>Como conferir se o arquivo é o oficial</h2>
+<p>Cada versão é compilada e assinada automaticamente no GitHub com a mesma chave, então uma cópia alterada <b>não consegue ser instalada por cima</b> da sua: o Android recusa. Se quiser conferir à mão, a impressão digital SHA-256 do certificado de assinatura é:</p>
+<p><code style="word-break:break-all">1B:8B:AE:C0:FD:B9:E7:9A:03:FC:0A:E2:C7:7D:B1:C3:C4:B1:EF:AA:F2:69:24:2C:8A:20:4C:B7:FE:60:5D:99</code></p>
+<p>Num computador com as ferramentas do Android, <code>apksigner verify --print-certs StradaOS-x.y.z.apk</code> deve mostrar essa mesma impressão. Todo o código está público no <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">repositório</a>.</p>
+
+<h2>StradaOS Link, para o celular</h2>
+<p>O StradaOS Link é um app grátis para o seu celular Android (5 ou mais novo) que mostra a tela do celular dentro do StradaOS pelo Wi-Fi, sem internet e sem cabos. Com Android 7 ou mais novo, você também controla o celular pela tela do carro.</p>
+<a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk" rel="noopener">Baixar o StradaOS Link</a>
+<p>Como configurar: <a href="@/guias/stradaos-link.html">StradaOS Link passo a passo</a>.</p>
+
+<h2>Google Play</h2>
+<p>O StradaOS já está no <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a>, para telas com Android 6 ou mais novo que tenham Play Store. As versões do Google Play e do GitHub saem do mesmo código; muda como se atualizam e como se compram os temas pagos. As centrais com Android 4 ou 5 podem instalar o StradaOS com o APK. O StradaOS Link chegará em breve ao Google Play; por enquanto, baixe-o nesta página.</p>
+
+<h2>Atualizações e versões anteriores</h2>
+<p>Não precisa voltar aqui para atualizar: quando sai uma versão, o StradaOS avisa na tela com as novidades e um QR code caso a central não consiga baixá-la. Ela é instalada por cima sem perder as configurações. Tudo o que mudou está em <a href="@/novedades.html">Novidades</a>, e cada versão anterior continua disponível no <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a> caso precise voltar.</p>

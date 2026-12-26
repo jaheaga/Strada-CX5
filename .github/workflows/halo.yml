@@ -1,0 +1,92 @@
+name: Halo (fotos y ventanas)
+
+# Tema Halo (2.57) en Android 4.2 a 17: fotos y comprobación de las dos ventanas, en la rama «halo-capturas».
+on:
+  workflow_dispatch:
+    inputs:
+      rapido:
+        description: Solo Android 4.2 y 12, y solo la galería, los fondos y el engranaje (unos 10 minutos)
+        type: boolean
+        default: false
+      estres:
+        description: Solo la prueba de aguante en Android 14 (Halo y Cristal, muchas vueltas)
+        type: boolean
+        default: false
+  push:
+    branches: [ wip-2.57 ]
+    paths: [ '.github/workflows/halo.yml', '.github/scripts/halo.sh' ]
+
+concurrency:
+  group: halo-${{ inputs.estres && 'estres' || 'fotos' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew --no-daemon assembleDebug
+      - run: cp app/build/outputs/apk/debug/*.apk app-prueba.apk
+      - name: Encima (la ventana siempre encima, como en Samsung)
+        run: |
+          mkdir -p enc && javac -source 8 -target 8 -d enc .github/scripts/encima/Encima.java
+          $(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)d8 --min-api 28 --output encima.jar enc/Encima.class
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: |
+            app-prueba.apk
+            encima.jar
+
+  emulador:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        # 17 = la pantalla del Picanto (Android 4.2)
+        include: ${{ fromJSON(inputs.estres && '[{"api":34,"arch":"x86_64","target":"google_apis","n":"-halo1","tema":"halo","gpu":"swiftshader_indirect"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-halo2","tema":"halo","gpu":"swiftshader_indirect"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-halo3","tema":"halo","gpu":"swiftshader_indirect"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-cristal1","tema":"cristal","gpu":"swiftshader_indirect"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-cristal2","tema":"cristal","gpu":"swiftshader_indirect"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-cristal3","tema":"cristal","gpu":"swiftshader_indirect"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-halo-guest","tema":"halo","gpu":"guest"}]' || inputs.rapido && '[{"api":17,"arch":"x86","target":"default"},{"api":31,"arch":"x86_64","target":"google_apis"}]' || '[{"api":17,"arch":"x86","target":"default"},{"api":29,"arch":"x86","target":"google_apis"},{"api":31,"arch":"x86_64","target":"google_apis"},{"api":34,"arch":"x86_64","target":"google_apis"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-b"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-c"},{"api":36,"arch":"x86_64","target":"google_apis"},{"api":"37.0","arch":"x86_64","target":"google_apis","tam":"2316x1080","tamv":"1080x2316","dpi":450,"ancho":2316,"n":"-s23"}]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: ${{ matrix.target }}
+          sdcard-path-or-size: 64M   # Android 4.2 sin tarjeta no tiene memoria externa (el video de prueba)
+          disable-animations: false
+          emulator-options: -no-window -gpu ${{ matrix.gpu || 'swiftshader_indirect' }} -no-snapshot -noaudio -no-boot-anim -skin 1024x600
+          emulator-boot-timeout: 900
+          script: ${{ matrix.tema && format('bash .github/scripts/halo14.sh {0} out/api34{1} 40', matrix.tema, matrix.n) || format('RAPIDO={0} ANCHO={1} TAM={2} TAMV={3} DPI={4} bash .github/scripts/halo.sh {5} out/api{5}{6}', inputs.rapido, matrix.ancho, matrix.tam, matrix.tamv, matrix.dpi, matrix.api, matrix.n) }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'halo-api${{ matrix.api }}${{ matrix.n }}', path: out/ }
+
+  publicar:
+    needs: emulador
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: halo-*, path: out, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && git init -q -b halo-capturas
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -q -m "Halo (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" halo-capturas:${{ inputs.estres && 'halo-capturas-estres' || 'halo-capturas' }}

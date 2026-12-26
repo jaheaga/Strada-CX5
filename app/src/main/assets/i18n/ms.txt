@@ -2244,6 +2244,20 @@ no disponible	tidak tersedia
 sin permiso	tiada kebenaran
 TW: botón {} por el servicio del equipo	TW: butang {} melalui perkhidmatan unit
 NWD: botón {} por el servicio del equipo	NWD: butang {} melalui perkhidmatan unit
+TW: la tarjeta mostraba {} / {}	TW: semasa disentuh, kad menunjukkan {} / {}
+TW: botón {} a {} por {}	TW: butang {} ke {} melalui {}
+sus controles	kawalannya
+la tecla a su sesión	kekunci ke sesinya
+la tecla del sistema	kekunci sistem
+TW: {}, error con el camino {}: {}	TW: {}, ralat pada laluan {}: {}
+TW: {} respondió (camino {})	TW: {} membalas (laluan {})
+TW: {} no respondió en 2 s (camino {})	TW: {} tidak membalas dalam 2 s (laluan {})
+TW: {} no respondió por ningún camino	TW: {} tidak membalas melalui mana-mana laluan
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: butang {}: tiada apl skrin yang dimainkan (sumber {} / {})
+TW: error {}	TW: ralat {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: butang {}: Bluetooth TW sedang dimainkan (sumber {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: butang {}: laluan sebelum ini (sumber {} / {})
+botones a una app de la pantalla: {} · {}	butang ke apl pada skrin: {} · {}
 siguiente	seterusnya
 anterior	sebelumnya
 play/pausa	main/jeda
@@ -2448,3 +2462,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	Dengan {} pemain berada di bawah meter laju
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Kereta yang dipaparkan selagi anda belum meletakkan foto kenderaan anda (butang «Foto anda» pada kad).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Mengembalikan saiz dan sudut kiri bawahnya. Di atas peta ia boleh diseret dan dibesarkan atau dikecilkan dengan pemegangnya
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Pintasan
++  Nuevo acceso	+  Pintasan baharu
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Pintasan baharu (Radio, Penyama, MacroDroid…)
+Nuevo acceso	Pintasan baharu
+Acceso	Pintasan
+Accesos propios	Pintasan sendiri
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Satu skrin daripada aplikasi (radio atau penyama unit anda) atau pintasan aplikasi lain seperti MacroDroid
+Ese acceso ya no existe	Pintasan itu sudah tiada
+Una pantalla de una app	Skrin sebuah aplikasi
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radio, Penyama, Bluetooth, Tetapan kereta… secara berasingan, tanpa melalui menu kilang
+Un acceso de otra app	Pintasan daripada aplikasi lain
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	Aplikasi itu sendiri menciptanya: makro MacroDroid, kenalan, laluan…
+¿Qué app crea el acceso?	Aplikasi mana yang mencipta pintasan?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Aplikasi itu hanya mencipta pintasan jika StradaOS ialah skrin utama anda (Tetapan → Sistem)
+La app no entregó ningún acceso	Aplikasi itu tidak memberikan sebarang pintasan
+¿Agregar este acceso?	Tambah pintasan ini?
+Agregar	Tambah
+No se pudo agregar el acceso	Pintasan tidak dapat ditambah
+Listo: está en el cajón de apps	Siap: ada dalam laci aplikasi
+Guardado	Disimpan
+Acceso creado	Pintasan dicipta
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	«{}» kini ada dalam laci aplikasi. Mahu letakkannya pada bar juga?
+Elegir botón	Pilih butang
+No, gracias	Tidak, terima kasih
+¿En qué botón?	Pada butang mana?
+Buscando pantallas…	Mencari skrin…
+No encontré apps con pantallas para abrir	Tiada aplikasi dengan skrin yang boleh dibuka
+Todas bloqueadas por el fabricante	Semua disekat oleh pengeluar
+1 pantalla	1 skrin
+{} pantallas	{} skrin
+¿De qué app?	Daripada aplikasi mana?
+Bloqueada por el fabricante	Disekat oleh pengeluar
+Pantalla bloqueada	Skrin disekat
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	Pengeluar tidak membenarkan aplikasi lain membuka skrin ini, jadi StradaOS juga tidak boleh. Cuba skrin lain dalam senarai: kadangkala fungsi yang sama ada pada skrin yang tidak disekat.
+Nombre	Nama
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Ketik ikon untuk menukarnya. «Cuba» membukanya: kembali dengan Kembali atau Laman Utama
+Íconos de StradaOS	Ikon StradaOS
+Una imagen	Imej
+Dejar el de antes	Kekalkan yang sebelumnya
+Editar acceso	Edit pintasan
+Editar nombre e ícono	Edit nama dan ikon
+Poner en la barra	Letak pada bar
+Acceso quitado	Pintasan dibuang
+Este acceso necesita Android 8 o más nuevo	Pintasan ini memerlukan Android 8 atau lebih baharu
+Por seguridad, StradaOS no abre este acceso	Atas sebab keselamatan, StradaOS tidak membuka pintasan ini
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	Pengeluar tidak membenarkan skrin ini dibuka daripada aplikasi lain. Cuba skrin lain daripada aplikasi yang sama
+Ese acceso ya no existe: la app cambió o se desinstaló	Pintasan itu sudah tiada: aplikasi berubah atau telah dinyahpasang
+No se pudo abrir el acceso	Pintasan tidak dapat dibuka
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android hanya membenarkan pintasan ini dibuka jika StradaOS ialah skrin utama anda (Tetapan → Sistem)
+Ese acceso ya no existe: créalo otra vez desde su app	Pintasan itu sudah tiada: cipta semula daripada aplikasinya
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	Kabel USB tidak bertindak balas. Jika anda guna hab, sambung pengimbas terus atau cuba hab dengan kuasa sendiri
+Se cortó la conexión con el cable USB	Sambungan dengan kabel USB terputus
+El escáner no contesta: revisa que esté encendido y cerca	Pengimbas tidak menjawab: pastikan ia hidup dan berdekatan
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Tidak dapat menyambung ke pengimbas: pastikan unit berada pada rangkaian Wi-Finya
+Se cortó la conexión con el escáner	Sambungan dengan pengimbas terputus
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Muzik kilang NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	notis masa: {} · butang dihantar: {} · fail: {}
+avisos que no se pudieron leer: {}	notis yang tidak dapat dibaca: {}
+NWD: botón {} a la música de fábrica	NWD: butang {} ke muzik kilang
+NWD: error {}	NWD: ralat {}
+con carátula	dengan kulit album
+sin carátula	tanpa kulit album
+no se pudo leer ({})	tidak dapat dibaca ({})
+Recorrido	Jarak
+En marcha	Masa memandu
+Promedio	Purata
+Altitud	Altitud
+Tu viaje	Perjalanan anda
+Tu viaje (GPS)	Perjalanan anda (GPS)
+Motor (escáner OBD)	Enjin (pengimbas OBD)
+Poner el viaje en cero	Set semula perjalanan
+Datos del inicio	Data skrin utama
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatik: data enjin apabila pengimbas OBD dihidupkan; jika tidak, data perjalanan anda
+Ajustes de StradaOS	Tetapan StradaOS
+Ajustes de la pantalla (Android)	Tetapan skrin kereta (Android)
+Ajustar	Laraskan
+Según la hora	Mengikut waktu
+Día	Siang
+Tarde	Petang
+Noche	Malam
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Mengikut waktu: siang, petang (juga waktu subuh) dan malam. Jika anda juga menetapkan Penampilan → Mod kepada Auto, ia bertukar cerah pada waktu siang
+Esconder las tarjetas	Sembunyikan kad
+Hacia dónde se van	Ke arah mana ia pergi
+Hacia abajo	Ke bawah
+Hacia arriba	Ke atas
+¿Qué abrimos aquí?	Apa yang hendak dibuka di sini?
+Mostrar u ocultar	Tunjuk atau sembunyi
+Mostrar u ocultar las dos	Tunjuk atau sembunyi kedua-duanya
+Cambiar de lado	Tukar sisi
+Una sobre otra	Satu di atas satu lagi
+En esta pantalla no caben dos apps una sobre otra	Dua aplikasi satu di atas satu lagi tidak muat pada skrin ini
+Con {} eliges desde la barra qué va en cada tarjeta	Dengan {} anda memilih dari bar apa yang diletakkan dalam setiap kad
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Membuka aplikasi lain dalam kad memerlukan Android 9 atau lebih baharu. Anda boleh letak peta atau video StradaOS di sini
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Untuk mengalih dan menyembunyikannya, tutup aplikasi dalam Terkini dan buka semula dari StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Dua aplikasi serentak, setiap satu dalam kadnya sendiri: dari bar anda memilih aplikasi bagi setiap sisi, menunjukkannya, menyembunyikannya, menukar sisi atau meletakkan satu di atas satu lagi. Dalam satu kad anda juga boleh meletakkan peta StradaOS atau video dalam storan anda. Tanpa kad, yang tinggal ialah papan pemuka yang kemas: meter kelajuan gelang yang menyala dengan warna anda, jam bertitik, data perjalanan atau enjin, penyelenggaraan anda dan muzik, di atas gradien yang berubah pada waktu siang, petang dan malam. Aplikasi dalam kad memerlukan Android 9 atau lebih baharu dengan tetingkap bebas; pada skrin lain, kad menunjukkan peta dan video StradaOS.
+Video	Video

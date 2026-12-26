@@ -1,0 +1,67 @@
+<!--title: Privacy policy-->
+<!--desc: Privacy policy for StradaOS and StradaOS Link: what data they use, what leaves the device and why.-->
+<h1>Privacy policy for StradaOS and StradaOS Link</h1>
+<p class="muted">Last updated: December 12, 2026</p>
+
+<div class="box">
+<p><b>In short:</b> StradaOS and StradaOS Link have no accounts, ads, trackers or analytics, and they don't send your personal data to servers of our own. The only exception is optional: if you ask to try a theme by watching an ad, our trial service receives the screen's anonymous ID and the theme (explained below). We don't sell data or share it for advertising. What is saved stays on your device.</p>
+</div>
+
+<p>This policy applies to the <b>StradaOS</b> app (launcher for Android car screens, package <code>com.stradaos.launcher</code>) and the <b>StradaOS Link</b> app (shows your phone screen on StradaOS), both the Google Play and the GitHub versions. They are published by <b>StradaOS</b>, an independent project made in Colombia. Contact: <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
+
+<h2>StradaOS</h2>
+<h3>What it uses, why, and whether it leaves the device</h3>
+<table class="tbl">
+<thead><tr><th>Data</th><th>Why</th><th>Does it leave the device?</th></tr></thead>
+<tbody>
+<tr><td>Location (GPS)</td><td>Speedometer, map, navigation, street name, weather and, if you turn it on, the oil change reminder (only the distance driven is kept, not places).</td><td>Yes, only what each feature needs: map servers receive which area to draw (like any web map); Open-Meteo receives the latitude and longitude for the weather; BigDataCloud, the city name if the device doesn't know it; Photon (Komoot), the position for the street name; OpenStreetMap's Overpass servers, which area of streets to download for the speed limit and road alerts; and routing servers (OSRM, routing.openstreetmap.de), the start and destination when you ask for a route. No location history is kept.</td></tr>
+<tr><td>Destinations you search</td><td>Guided navigation (optional).</td><td>Yes: the text you type is sent to Photon (Komoot) and Nominatim (OpenStreetMap) to find the place.</td></tr>
+<tr><td>Song playing</td><td>Show the title, artist and cover in the player.</td><td>No, unless you turn on <i>Settings → Music → Find album art online</i>: then, if a song has no cover, its title and artist are sent to MusicBrainz and, if not found there, to iTunes (Apple) and Deezer.</td></tr>
+<tr><td>Vehicle photo, wallpapers and icons</td><td>Customize the home screen.</td><td>No. Saved on the device.</td></tr>
+<tr><td>List of installed apps</td><td>Shortcuts and app drawer.</td><td>No.</td></tr>
+<tr><td>Engine data (OBD-II), VIN and trouble codes</td><td>“Vehicle” screen and voice alerts, if you connect a scanner.</td><td>No, unless you set up an AI with your own key: when explaining a code, the code, the vehicle you typed and the engine data of that moment are sent to that provider (Anthropic, OpenAI, Google Gemini, Groq, OpenRouter or the address you enter). The VIN only if you turn it on. Never your location.</td></tr>
+<tr><td>TomTom traffic</td><td>Traffic and incidents (optional).</td><td>Only if you enter your own TomTom key: the map area and routes are looked up on TomTom.</td></tr>
+<tr><td>Theme purchases (Google Play version)</td><td>Unlock paid themes.</td><td>Payment is processed by Google Play. StradaOS only receives Google's confirmation of which theme you bought; it never sees your card details. <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a> applies.</td></tr>
+<tr><td>Diagnostics</td><td><i>Settings → System → Export diagnostics</i>, to report problems.</td><td>No. Saved on the device (StradaDiag folder) and only shared by you, if you want.</td></tr>
+<tr><td>Backup</td><td>Save and restore your settings.</td><td>No. It's a file on the device or a USB drive; nothing is uploaded.</td></tr>
+</tbody>
+</table>
+<p><b>Phone screen (StradaOS Link):</b> if you turn it on, StradaOS announces itself on your local network (Wi-Fi) and receives the video from the phone you connect with StradaOS Link. Everything stays inside your network: it doesn't go through the internet or any server, and nothing is saved.</p>
+<p><b>Trying a paid theme by watching an ad (optional):</b> if you tap "Try" on a theme, the screen shows a QR code. Your phone opens stradaos.org/probar, where Google shows a rewarded ad. When it finishes, the page sends our trial service (on Cloudflare) the screen's ID (8 random characters derived on the device, with no name or contact details), the theme and a one-time number; the screen asks that same service for the code. The service keeps that data only to limit trials to 1 per theme per day: it deletes itself after 20 hours (the code, after 30 minutes). The StradaOS app shows no ads and contains no ad code: the ad only appears on your phone and only if you ask for it.</p>
+<p><b>Updates (GitHub version only):</b> it checks GitHub (api.github.com, raw.githubusercontent.com) and jsDelivr for a new version. The Google Play version is updated by Google Play.</p>
+
+<h3>StradaOS permissions</h3>
+<ul>
+<li><b>Location:</b> speedometer, map, navigation and weather.</li>
+<li><b>Nearby devices / Bluetooth:</b> connect the OBD-II scanner and show the Bluetooth status.</li>
+<li><b>Notifications:</b> the OBD-II scanner service notice while it's connected.</li>
+<li><b>Notification access</b> (optional): only to read the song that is playing.</li>
+<li><b>Photos, videos and files:</b> chosen with the Android picker (offline map, videos, vehicle photo, backups). StradaOS only reads what you choose.</li>
+<li><b>Accessibility</b> (optional, GitHub version only): read the cover from Open Headunit notifications.</li>
+</ul>
+
+<h2>StradaOS Link</h2>
+<ul>
+<li><b>Screen capture:</b> when you start casting and accept Android's prompt, the video of your phone screen is sent <b>only over your local Wi-Fi network</b> to the StradaOS screen you chose. It doesn't go through the internet or any server, and it isn't recorded or saved. Sound keeps coming out through the car's Bluetooth, as usual.</li>
+<li><b>Touch control with Accessibility</b> (optional): StradaOS Link uses the Android Accessibility service only to perform on the phone the taps, swipes and Back, Home and Recents buttons you make from the car screen while casting. It doesn't read or save what is on the screen or what you type, and it doesn't collect or share data. You can turn it off at any time in the app or in Accessibility settings.</li>
+<li><b>Display over other apps</b> (optional): only to turn the phone to landscape when you ask from the car screen.</li>
+<li><b>Notifications:</b> the casting notice, with a button to stop it.</li>
+</ul>
+
+<h2>This website (stradaos.org)</h2>
+<p>The site has no accounts or forms. To support the project it may show <b>Google AdSense</b> ads. Google and its partners use cookies or identifiers to show ads, measure them and, if you allow it, personalize them based on your visits to this and other sites. You can turn off personalized ads in <a href="https://adssettings.google.com" rel="noopener">Google's ad settings</a> and see how Google uses data on <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">this page</a>. In countries where the law requires it, the site asks you before using those cookies. The site is served by GitHub Pages, which logs technical visit data (such as the IP address) for security; StradaOS doesn't receive those logs. The download buttons query GitHub's API to find the latest version.</p>
+
+<h2>Children</h2>
+<p>The apps are not directed at children under 13 and don't knowingly collect children's data.</p>
+
+<h2>Retention and deletion</h2>
+<p>Everything the apps save (settings, vehicle photo, mileage, maintenance, covers, diagnostics) stays on your device. To delete it, use <i>Android Settings → Apps → StradaOS (or StradaOS Link) → Storage → Clear data</i>, or uninstall the app. We hold no data of yours on servers to delete; if you have a question, write to <a href="mailto:stradaoslauncher@gmail.com">stradaoslauncher@gmail.com</a>.</p>
+
+<h2>Security</h2>
+<p>Internet connections are encrypted (HTTPS). The Google Play version never uses an unencrypted connection. In the GitHub version, on Android 4.x screens that can't make the secure connection, weather, covers and routes may retry without encryption (with the weather position rounded to about 10 km).</p>
+
+<h2>Third-party services</h2>
+<p>Each service has its own policy: <a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a>, <a href="https://www.bigdatacloud.com/privacy-policy" rel="noopener">BigDataCloud</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OpenStreetMap</a> (maps, Nominatim), <a href="https://www.komoot.com/privacy" rel="noopener">Komoot (Photon)</a>, <a href="https://opentopomap.org/about" rel="noopener">OpenTopoMap</a>, <a href="https://www.esri.com/en-us/privacy/overview" rel="noopener">Esri</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google Play</a> and, only if you turn them on, MusicBrainz, Apple (iTunes), Deezer, TomTom and the AI provider you set up.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version is posted on this same page with its date. StradaOS is open source: <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">github.com/lordnordic-debug/StradaOS</a>.</p>

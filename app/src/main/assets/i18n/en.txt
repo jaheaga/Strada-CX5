@@ -2248,6 +2248,20 @@ no disponible	not available
 sin permiso	no permission
 TW: botón {} por el servicio del equipo	TW: {} button through the unit's service
 NWD: botón {} por el servicio del equipo	NWD: {} button through the unit's service
+TW: la tarjeta mostraba {} / {}	TW: when tapped, the card showed {} / {}
+TW: botón {} a {} por {}	TW: {} button to {} via {}
+sus controles	its controls
+la tecla a su sesión	the key to its session
+la tecla del sistema	the system key
+TW: {}, error con el camino {}: {}	TW: {}, error on path {}: {}
+TW: {} respondió (camino {})	TW: {} responded (path {})
+TW: {} no respondió en 2 s (camino {})	TW: {} didn't respond within 2 s (path {})
+TW: {} no respondió por ningún camino	TW: {} didn't respond on any path
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: {} button: no app playing on the screen (source {} / {})
+TW: error {}	TW: error {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: {} button: the TW Bluetooth is playing (source {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: {} button: previous path (source {} / {})
+botones a una app de la pantalla: {} · {}	buttons to an app on the screen: {} · {}
 siguiente	next
 anterior	previous
 play/pausa	play/pause
@@ -2452,3 +2466,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	With {} the player goes below the speedometer
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	The car shown until you add your vehicle's photo (the «Your photo» button on the card).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Shortcut
++  Nuevo acceso	+  New shortcut
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  New shortcut (Radio, Equalizer, MacroDroid…)
+Nuevo acceso	New shortcut
+Acceso	Shortcut
+Accesos propios	Your own shortcuts
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid
+Ese acceso ya no existe	That shortcut no longer exists
+Una pantalla de una app	A screen of an app
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu
+Un acceso de otra app	A shortcut from another app
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	The app itself creates it: a MacroDroid macro, a contact, a route…
+¿Qué app crea el acceso?	Which app creates the shortcut?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	That app only creates shortcuts if StradaOS is your home screen (Settings → System)
+La app no entregó ningún acceso	The app didn't provide any shortcut
+¿Agregar este acceso?	Add this shortcut?
+Agregar	Add
+No se pudo agregar el acceso	Couldn't add the shortcut
+Listo: está en el cajón de apps	Done: it's in the app drawer
+Guardado	Saved
+Acceso creado	Shortcut created
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	“{}” is now in the app drawer. Do you want to put it on the bar too?
+Elegir botón	Choose a button
+No, gracias	No, thanks
+¿En qué botón?	On which button?
+Buscando pantallas…	Looking for screens…
+No encontré apps con pantallas para abrir	No apps with screens to open were found
+Todas bloqueadas por el fabricante	All blocked by the manufacturer
+1 pantalla	1 screen
+{} pantallas	{} screens
+¿De qué app?	From which app?
+Bloqueada por el fabricante	Blocked by the manufacturer
+Pantalla bloqueada	Blocked screen
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	The manufacturer doesn't let other apps open this screen, so StradaOS can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.
+Nombre	Name
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Tap the icon to change it. “Test” opens it: come back with Back or Home
+Íconos de StradaOS	StradaOS icons
+Una imagen	An image
+Dejar el de antes	Keep the previous one
+Editar acceso	Edit shortcut
+Editar nombre e ícono	Edit name and icon
+Poner en la barra	Put on the bar
+Acceso quitado	Shortcut removed
+Este acceso necesita Android 8 o más nuevo	This shortcut needs Android 8 or newer
+Por seguridad, StradaOS no abre este acceso	For security, StradaOS doesn't open this shortcut
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app
+Ese acceso ya no existe: la app cambió o se desinstaló	That shortcut no longer exists: the app changed or was uninstalled
+No se pudo abrir el acceso	Couldn't open the shortcut
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android only lets this shortcut open if StradaOS is your home screen (Settings → System)
+Ese acceso ya no existe: créalo otra vez desde su app	That shortcut no longer exists: create it again from its app
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub
+Se cortó la conexión con el cable USB	The connection with the USB cable was lost
+El escáner no contesta: revisa que esté encendido y cerca	The scanner isn't answering: check that it's on and nearby
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Couldn't connect to the scanner: check that the unit is on its Wi-Fi network
+Se cortó la conexión con el escáner	The connection with the scanner was lost
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	NWD factory music: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	time events: {} · buttons sent: {} · file: {}
+avisos que no se pudieron leer: {}	events that couldn't be read: {}
+NWD: botón {} a la música de fábrica	NWD: {} button to the factory music app
+NWD: error {}	NWD: error {}
+con carátula	with cover art
+sin carátula	no cover art
+no se pudo leer ({})	couldn't be read ({})
+Recorrido	Distance
+En marcha	Driving time
+Promedio	Average
+Altitud	Altitude
+Tu viaje	Your trip
+Tu viaje (GPS)	Your trip (GPS)
+Motor (escáner OBD)	Engine (OBD scanner)
+Poner el viaje en cero	Reset the trip
+Datos del inicio	Home screen data
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatic: engine data when the OBD scanner is on; otherwise, your trip
+Ajustes de StradaOS	StradaOS settings
+Ajustes de la pantalla (Android)	Head unit settings (Android)
+Ajustar	Adjust
+Según la hora	By time of day
+Día	Day
+Tarde	Evening
+Noche	Night
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day
+Esconder las tarjetas	Hide the cards
+Hacia dónde se van	Which way they go
+Hacia abajo	Downwards
+Hacia arriba	Upwards
+¿Qué abrimos aquí?	What should we open here?
+Mostrar u ocultar	Show or hide
+Mostrar u ocultar las dos	Show or hide both
+Cambiar de lado	Switch sides
+Una sobre otra	One above the other
+En esta pantalla no caben dos apps una sobre otra	Two apps one above the other don’t fit on this screen
+Con {} eliges desde la barra qué va en cada tarjeta	With {} you choose from the bar what goes in each card
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Opening another app in a card requires Android 9 or newer. You can put the StradaOS map or videos here
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	To be able to move and hide it, close the app in Recents and open it again from StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. A card can also hold the StradaOS map or the videos in your storage. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the cards show the StradaOS map and videos.
+Video	Video

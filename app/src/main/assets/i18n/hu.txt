@@ -2229,6 +2229,20 @@ no disponible	nem elérhető
 sin permiso	nincs engedély
 TW: botón {} por el servicio del equipo	TW: {} gomb a készülék szolgáltatásán át
 NWD: botón {} por el servicio del equipo	NWD: {} gomb a készülék szolgáltatásán át
+TW: la tarjeta mostraba {} / {}	TW: érintéskor a kártya ezt mutatta: {} / {}
+TW: botón {} a {} por {}	TW: {} gomb ide: {}, ezen át: {}
+sus controles	a vezérlői
+la tecla a su sesión	a gomb a munkamenetének
+la tecla del sistema	a rendszergomb
+TW: {}, error con el camino {}: {}	TW: {}, hiba a(z) {}. úton: {}
+TW: {} respondió (camino {})	TW: {} válaszolt ({}. út)
+TW: {} no respondió en 2 s (camino {})	TW: {} nem válaszolt 2 mp alatt ({}. út)
+TW: {} no respondió por ningún camino	TW: {} egyik úton sem válaszolt
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: {} gomb: nem szól alkalmazás a kijelzőn (forrás {} / {})
+TW: error {}	TW: hiba {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: {} gomb: a TW Bluetooth szól (forrás {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: {} gomb: a korábbi út (forrás {} / {})
+botones a una app de la pantalla: {} · {}	gombok egy kijelzőn lévő alkalmazásnak: {} · {}
 siguiente	következő
 anterior	előző
 play/pausa	lejátszás/szünet
@@ -2433,3 +2447,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	A(z) {} témában a lejátszó a sebességmérő alatt van
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Az autó, amely addig látszik, amíg nem adod meg a járműved fotóját (a kártya «Saját fotó» gombja).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Visszaállítja a méretét és a bal alsó sarokba teszi. A térképen húzható, és a fogantyújával nagyítható vagy kicsinyíthető
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Parancsikon
++  Nuevo acceso	+  Új parancsikon
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Új parancsikon (Rádió, Hangszínszabályzó, MacroDroid…)
+Nuevo acceso	Új parancsikon
+Acceso	Parancsikon
+Accesos propios	Saját parancsikonok
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Egy alkalmazás egyetlen képernyője (a készülék rádiója vagy hangszínszabályzója) vagy egy másik alkalmazás, pl. a MacroDroid parancsikonja
+Ese acceso ya no existe	Ez a parancsikon már nem létezik
+Una pantalla de una app	Egy alkalmazás képernyője
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Rádió, Hangszínszabályzó, Bluetooth, Autóbeállítások… külön, a gyári menü megkerülésével
+Un acceso de otra app	Egy másik alkalmazás parancsikonja
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	Maga az alkalmazás hozza létre: egy MacroDroid makró, egy névjegy, egy útvonal…
+¿Qué app crea el acceso?	Melyik alkalmazás hozza létre a parancsikont?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Ez az alkalmazás csak akkor hoz létre parancsikont, ha a StradaOS a kezdőképernyőd (Beállítások → Rendszer)
+La app no entregó ningún acceso	Az alkalmazás nem adott parancsikont
+¿Agregar este acceso?	Hozzáadod ezt a parancsikont?
+Agregar	Hozzáadás
+No se pudo agregar el acceso	Nem sikerült hozzáadni a parancsikont
+Listo: está en el cajón de apps	Kész: az alkalmazásfiókban van
+Guardado	Mentve
+Acceso creado	Parancsikon létrehozva
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	A(z) „{}” már az alkalmazásfiókban van. A sávra is kiteszed?
+Elegir botón	Gomb kiválasztása
+No, gracias	Nem, köszönöm
+¿En qué botón?	Melyik gombra?
+Buscando pantallas…	Képernyők keresése…
+No encontré apps con pantallas para abrir	Nem találtam megnyitható képernyővel rendelkező alkalmazást
+Todas bloqueadas por el fabricante	A gyártó mindet letiltotta
+1 pantalla	1 képernyő
+{} pantallas	{} képernyő
+¿De qué app?	Melyik alkalmazásból?
+Bloqueada por el fabricante	A gyártó letiltotta
+Pantalla bloqueada	Letiltott képernyő
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	A gyártó nem engedi, hogy más alkalmazások megnyissák ezt a képernyőt, így a StradaOS sem tudja. Próbálj másikat a listából: néha ugyanaz a funkció egy nem letiltott képernyőn is megvan.
+Nombre	Név
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Koppints az ikonra a cseréhez. A „Kipróbálás” megnyitja: vissza a Vissza vagy a Kezdőlap gombbal
+Íconos de StradaOS	StradaOS ikonok
+Una imagen	Egy kép
+Dejar el de antes	Az előző megtartása
+Editar acceso	Parancsikon szerkesztése
+Editar nombre e ícono	Név és ikon szerkesztése
+Poner en la barra	Kitesz a sávra
+Acceso quitado	Parancsikon eltávolítva
+Este acceso necesita Android 8 o más nuevo	Ehhez a parancsikonhoz Android 8 vagy újabb kell
+Por seguridad, StradaOS no abre este acceso	Biztonsági okból a StradaOS nem nyitja meg ezt a parancsikont
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	A gyártó nem engedi megnyitni ezt a képernyőt másik alkalmazásból. Próbáld ugyanennek az alkalmazásnak egy másik képernyőjét
+Ese acceso ya no existe: la app cambió o se desinstaló	Ez a parancsikon már nem létezik: az alkalmazás megváltozott vagy törölték
+No se pudo abrir el acceso	Nem sikerült megnyitni a parancsikont
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Az Android csak akkor nyitja meg ezt a parancsikont, ha a StradaOS a kezdőképernyőd (Beállítások → Rendszer)
+Ese acceso ya no existe: créalo otra vez desde su app	Ez a parancsikon már nem létezik: hozd létre újra az alkalmazásában
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	Az USB-kábel nem válaszol. Ha elosztót használsz, kösd be közvetlenül a szkennert, vagy próbálj saját tápos elosztót
+Se cortó la conexión con el cable USB	Megszakadt a kapcsolat az USB-kábellel
+El escáner no contesta: revisa que esté encendido y cerca	A szkenner nem válaszol: ellenőrizd, hogy be van-e kapcsolva és a közelben van-e
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Nem sikerült csatlakozni a szkennerhez: ellenőrizd, hogy a készülék a Wi-Fi-hálózatán van-e
+Se cortó la conexión con el escáner	Megszakadt a kapcsolat a szkennerrel
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	NWD gyári zene: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	időértesítések: {} · elküldött gombok: {} · fájl: {}
+avisos que no se pudieron leer: {}	nem olvasható értesítések: {}
+NWD: botón {} a la música de fábrica	NWD: {} gomb a gyári zenének
+NWD: error {}	NWD: hiba {}
+con carátula	borítóval
+sin carátula	borító nélkül
+no se pudo leer ({})	nem olvasható ({})
+Recorrido	Megtett út
+En marcha	Menetidő
+Promedio	Átlag
+Altitud	Magasság
+Tu viaje	Az utad
+Tu viaje (GPS)	Az utad (GPS)
+Motor (escáner OBD)	Motor (OBD-olvasó)
+Poner el viaje en cero	Út nullázása
+Datos del inicio	A kezdőképernyő adatai
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatikus: bekapcsolt OBD-olvasónál a motor adatai, különben az utadé
+Ajustes de StradaOS	StradaOS beállításai
+Ajustes de la pantalla (Android)	A kijelző beállításai (Android)
+Ajustar	Módosítás
+Según la hora	Napszak szerint
+Día	Nappal
+Tarde	Este
+Noche	Éjszaka
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Napszak szerint: nappal, este (hajnalban is) és éjszaka. Ha a Megjelenés → Mód beállítást is Auto értékre teszed, nappal világosra vált
+Esconder las tarjetas	Kártyák elrejtése
+Hacia dónde se van	Merre tűnjenek el
+Hacia abajo	Lefelé
+Hacia arriba	Felfelé
+¿Qué abrimos aquí?	Mit nyissunk meg itt?
+Mostrar u ocultar	Megjelenítés vagy elrejtés
+Mostrar u ocultar las dos	Mindkettő megjelenítése vagy elrejtése
+Cambiar de lado	Oldalcsere
+Una sobre otra	Egymás felett
+En esta pantalla no caben dos apps una sobre otra	Ezen a kijelzőn nem fér el két alkalmazás egymás felett
+Con {} eliges desde la barra qué va en cada tarjeta	A(z) {} témával a sávból választod ki, mi kerüljön az egyes kártyákra
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Másik alkalmazás kártyán való megnyitásához Android 9 vagy újabb kell. Ide a StradaOS térképét vagy videóit teheted
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Hogy mozgatni és elrejteni lehessen, zárd be az alkalmazást a Legutóbbiak között, majd nyisd meg újra a StradaOS-ből
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Két alkalmazás egyszerre, mindegyik a saját kártyáján: a sávból kiválasztod, melyik melyik oldalra kerüljön, megjeleníted, elrejted, felcseréled vagy egymás fölé teszed őket. Egy kártyára a StradaOS térképét vagy a tárhelyeden lévő videókat is teheted. Kártyák nélkül letisztult műszerfal marad: a színeddel megvilágított gyűrűs sebességmérő, a pontokból álló óra, az utad vagy a motor adatai, a karbantartásaid és a zene, nappal, este és éjszaka változó színátmeneten. A kártyákon futó alkalmazásokhoz Android 9 vagy újabb kell szabad ablakokkal; a többi kijelzőn a kártyák a StradaOS térképét és videóit mutatják.
+Video	Videó

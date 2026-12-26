@@ -1,0 +1,86 @@
+name: "Limpiar ramas viejas"
+
+# Un solo uso (se quita después). Borra SOLO las ramas de la lista de abajo (capturas y trabajo ya publicado).
+# NUNCA toca: main, licencias (códigos de los temas), pruebas (docs/PRUEBAS.md), wip-2.55.2 (arreglo de Phil, sin publicar)
+# ni regresion-capturas-wip-2.55.2. Tampoco Releases ni ramas nuevas que no estén en la lista.
+# Cada rama va con el commit que tenía el 22 dic. 2026: si cambió desde entonces, se deja quieta.
+# Una rama wip-* con commits que NO están en main se guarda antes como etiqueta «archivo/<rama>».
+# Modo «ver» (de fábrica): solo muestra la lista. Para borrar de verdad, escribe BORRAR.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: "Escribe BORRAR para borrar (con «ver» solo muestra qué se borraría)"
+        required: true
+        default: ver
+
+permissions:
+  contents: write
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    if: github.repository == 'lordnordic-debug/StradaOS'
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      MODO: ${{ github.event.inputs.confirmar }}
+    steps:
+      - name: Limpiar
+        run: |
+          set -u
+          di() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          cat > lista.txt <<'LISTA'
+          bloque21-capturas 546352f14d0bab6d8b9db1af3262f744f3b8743d
+          bloque52-capturas dad6482448fd555eabf15aab128cf22ae6446dfb
+          capturas-cristal-253 292531ceba9354e0b0d76182889297770f53b529
+          cristal-capturas ebed3fa3723f9e2bc01a818a755147f19051213d
+          esconder-capturas 90adb5a7bf0cdbdab3bb7c7a9ed43e9396a44b12
+          regresion-capturas-wip-2.51 d74b72986a7bb5cc8218221360de5029c4b35e97
+          regresion-capturas-wip-2.52 3bb550598095c86c60d1360f0d890d920052b7ff
+          regresion-capturas-wip-2.54 dc2a3989095d135082998c0b517284f6e98d3545
+          regresion-capturas-wip-2.54.1 9f37c423d11f18753ba186f222657b8278c834fa
+          regresion-capturas-wip-2.55 99c6a4fcd4fe1128ff8ee422fe21167dda94f0f4
+          regresion-capturas-wip-2.55.1 d3e7cec6398e754cf2611a91ee6f8d0f5b801010
+          regresion-capturas-wip-cristal 614d6e5d4236bef25b32b1ed013128422cdb149e
+          soporte-capturas 5e3435bb2b64459c56fc6a70c2bc5132bb2ba327
+          titila-capturas ef43bba7e562ce2812193d15740c5fa52da4d9aa
+          ventana-capturas 1ac46fb64056c187410b16a74740becf4a07da55
+          vista-previa 0067bff179b26a120f02cbbfb60e148c7f58fcc5
+          wip-2.51 24c7948f552d6d5ba5e4e19bde8776fea6d7d454
+          wip-2.52 4221947af69b468fa7dc0c2deee70c6becefb7c4
+          wip-2.54 a34e960732874dea149ab69fa6ff04911f0cceff
+          wip-2.54.1 79ebc1bb7af58d48404ddf4428efc608530c88fb
+          wip-2.55 02b32eed2295b7e6c9bb03a87020f87420ba919c
+          wip-2.55.1 da5a18aa58c457836ea178aff6afa5ff58e126c2
+          wip-cristal 3ba32a9228f623a3ad5479ae3644bd00b57056a0
+          wip-web e7791091ad2f3fee52bcbeee8291d2e64a8fa4cb
+          LISTA
+          PROTEGIDAS=" main licencias pruebas wip-2.55.2 regresion-capturas-wip-2.55.2 "
+          di "## Limpiar ramas viejas (modo: $MODO)"
+          borradas=0; archivadas=0; quietas=0; fallos=0
+          while read -r b sha; do
+            [ -n "$b" ] || continue
+            case "$PROTEGIDAS" in *" $b "*) di "- protegida, no se toca: \`$b\`"; continue;; esac
+            ahora=$(gh api "repos/$R/git/ref/heads/$b" --jq '.object.sha' 2>/dev/null) || { di "- ya no existe: \`$b\`"; continue; }
+            if [ "$ahora" != "$sha" ]; then quietas=$((quietas+1)); di "- cambió desde la lista, se deja quieta: \`$b\`"; continue; fi
+            ahead=0
+            case "$b" in wip-*) ahead=$(gh api "repos/$R/compare/main...$sha" --jq '.ahead_by' 2>/dev/null) || ahead=1;; esac
+            if [ "$MODO" != "BORRAR" ]; then
+              if [ "$ahead" != "0" ]; then di "- se guardaría como \`archivo/$b\` ($ahead commits fuera de main) y se borraría: \`$b\`"
+              else di "- se borraría: \`$b\`"; fi
+              continue
+            fi
+            if [ "$ahead" != "0" ]; then
+              gh api -X POST "repos/$R/git/refs" -f ref="refs/tags/archivo/$b" -f sha="$sha" >/dev/null 2>&1 || true
+              if [ "$(gh api "repos/$R/git/ref/tags/archivo/$b" --jq '.object.sha' 2>/dev/null)" = "$sha" ]; then
+                archivadas=$((archivadas+1)); di "- guardada como etiqueta \`archivo/$b\`"
+              else fallos=$((fallos+1)); di "- NO se pudo guardar \`$b\`: se deja sin borrar"; continue; fi
+            fi
+            if gh api -X DELETE "repos/$R/git/refs/heads/$b" >/dev/null 2>&1; then borradas=$((borradas+1)); di "- borrada: \`$b\`"
+            else fallos=$((fallos+1)); di "- NO se pudo borrar: \`$b\`"; fi
+          done < lista.txt
+          di ""
+          di "**Borradas: $borradas · guardadas como archivo: $archivadas · quietas porque cambiaron: $quietas · fallos: $fallos**"
+          di "Ramas que quedan: $(gh api "repos/$R/branches?per_page=100" --paginate --jq '.[].name' | tr '\n' ' ')"
+          [ "$fallos" = "0" ]

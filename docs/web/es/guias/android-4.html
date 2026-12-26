@@ -1,0 +1,53 @@
+<!--title: StradaOS en pantallas con Android 4.1, 4.2 y 4.4-->
+<!--desc: Qué funciona y qué no en una radio de carro con Android 4.x, por qué fallan el mapa o el clima en algunas, cómo hacerla más rápida y cómo instalar y actualizar sin Play Store.-->
+<!--date: 2026-12-21-->
+<h1>StradaOS en pantallas con Android 4.1, 4.2 y 4.4</h1>
+<p class="muted">Guía · 7 minutos de lectura</p>
+
+<p>StradaOS nació en una radio con Android 4.2 (API 17) y chip Autochips AC8227, la misma que traen miles de carros con pantallas genéricas. Por eso cada versión se prueba primero en Android 4.1 y 4.2. Pero estas versiones tienen límites que ninguna app puede saltarse, y conviene conocerlos para no perder tiempo. Si todavía no sabes qué versión tiene tu radio, empieza por <a href="@/guias/pantalla-android-real.html">cómo saber qué Android tiene de verdad tu pantalla</a>.</p>
+
+<h2>Lo que sí funciona</h2>
+<ul>
+<li>Todo StradaOS: inicio, temas, mapa en vivo y sin conexión, navegación por voz, velocímetro, clima, reproductor, escáner OBD-II, mantenimientos y copias de seguridad.</li>
+<li>La música de las apps de fábrica (radio, Bluetooth, USB) en el reproductor del inicio, con sus botones.</li>
+<li>Android Auto por cable con Open Headunit, si el procesador de la radio aguanta el video.</li>
+<li>StradaOS Link para ver la pantalla del celular.</li>
+</ul>
+
+<h2>Lo que no tiene arreglo</h2>
+<ul>
+<li><b>La Play Store.</b> Google dejó de darle soporte a Android 4.x y la tienda ya no descarga apps. Ninguna app, tampoco StradaOS, puede devolverla.</li>
+<li><b>Apps modernas.</b> Waze, Google Maps, Spotify o YouTube nuevos exigen Android 5, 6 o más. Las versiones viejas que circulan por internet suelen dejar de funcionar porque sus servicios cambiaron. La forma práctica de usarlas es desde el celular: con Android Auto o con StradaOS Link.</li>
+<li><b>CarPlay sin hardware.</b> Requiere un chip de Apple en la radio o un adaptador USB, en cualquier versión de Android.</li>
+</ul>
+
+<h2>Por qué el mapa o el clima pueden fallar (y qué hace StradaOS)</h2>
+<p>Casi todos los servicios de internet exigen hoy conexiones cifradas modernas (TLS 1.2 con certificados recientes). Android 4.1 a 4.4 trae esa tecnología apagada o con certificados vencidos, así que muchas apps viejas simplemente no cargan nada. StradaOS lo resuelve por su cuenta: activa TLS 1.2, lleva sus propios certificados raíz y, si un servidor de mapas rechaza la conexión, prueba otro de forma automática. Aun así, revisa dos cosas:</p>
+<ul>
+<li><b>La fecha y la hora de la radio.</b> Si la pantalla arranca con una fecha vieja, las conexiones seguras fallan porque los certificados parecen «del futuro». Activa la hora automática de la red o del GPS en los ajustes de la pantalla.</li>
+<li><b>Internet de verdad.</b> El punto de acceso del celular funciona bien. Mantén presionado el mapa de StradaOS para ver su diagnóstico: dice qué servidor respondió y cuál no.</li>
+</ul>
+<p>Si tu radio casi nunca tiene internet, <a href="@/guias/mapa-sin-conexion.html">descarga el mapa sin conexión</a>: no depende de ningún servidor y además gasta menos procesador.</p>
+
+<!--ad-->
+
+<h2>La música en Android 4.x</h2>
+<p>Desde Android 5 las apps avisan qué están reproduciendo con un sistema estándar (las «sesiones multimedia»). En Android 4.1 y 4.2 ese sistema no existe, así que StradaOS usa otros caminos: el control remoto antiguo de Android, que todavía usan muchas apps de fábrica, y los avisos propios de los fabricantes de radios (por ejemplo, Clinkway en las pantallas con chip Autochips). Por eso en estas radios el título y los botones funcionan con la radio, el Bluetooth y la USB de fábrica. Lo que suena en Android Auto aparece si activas la opción de la carátula en Ajustes → Música. Más detalles en <a href="@/guias/musica-bluetooth.html">música por Bluetooth y botones del reproductor</a>.</p>
+
+<h2>Cómo hacer que vaya más rápido</h2>
+<p>Las radios con Android 4.x suelen tener 1 GB de RAM y un procesador de cuatro núcleos sencillos. StradaOS pesa alrededor de 3,5 MB y está escrito en Java puro, sin librerías pesadas, pero el mapa en vivo es lo que más trabajo le da a la radio. Si notas lentitud:</p>
+<ol class="steps">
+<li>Usa el tema <b>Clásico</b>, que es el más liviano.</li>
+<li>En Ajustes → Mapa y clima, apaga el mapa en vivo en <b>Rendimiento</b>: el inicio se vuelve mucho más ligero y el velocímetro sigue funcionando.</li>
+<li>Si quieres mapa, usa el <b>mapa sin conexión</b> en vez del de internet.</li>
+<li>Apaga las animaciones y los nombres de las calles que cruzas.</li>
+<li>Cierra la app de «espejo» del celular de fábrica si no la usas: en muchas radios se queda abierta ocupando memoria.</li>
+</ol>
+
+<h2>Instalar y actualizar sin Play Store</h2>
+<p>Se instala con una memoria USB (los pasos están en la <a href="@/guia.html">guía de instalación</a>). Dos detalles propios de estas radios: copia el APK a la memoria interna antes de tocarlo, porque muchas no instalan desde la USB, y activa <i>Orígenes desconocidos</i> en Seguridad. Para actualizar no hace falta repetir nada: StradaOS revisa si hay versión nueva y, si el navegador de la radio no puede descargarla, muestra un código QR para bajarla con el celular y pasarla por USB. Se instala encima sin perder la configuración.</p>
+
+<h2>Si al encender vuelve el menú de fábrica</h2>
+<p>Muchas radios con Android 4.x abren su propio menú al arrancar aunque hayas elegido otro inicio. Activa <b>Ajustes → Sistema → Abrir StradaOS al encender</b> y StradaOS se pondrá al frente en cuanto la radio termine de arrancar.</p>
+
+<div class="note">En resumen: en Android 4.x StradaOS te da un inicio moderno y todas sus funciones, pero las apps nuevas tienen que venir del celular. Cuida la fecha de la radio y usa el mapa sin conexión si quieres velocidad.</div>

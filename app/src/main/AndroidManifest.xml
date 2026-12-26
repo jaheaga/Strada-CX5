@@ -67,6 +67,15 @@
         <!-- 2.53: marca para saber el número de la ventana de Waze o Maps (MapWin.mark); no se ve nunca -->
         <activity android:name="com.stradaos.launcher.MapMark" android:exported="false" android:excludeFromRecents="true"
             android:theme="@android:style/Theme.NoDisplay"/>
+        <!-- 2.56 (#155), Android 8+: «Agregar a la pantalla de inicio» de otras apps. En su propia tarea: Android borra la tarea
+             donde se abra esta pantalla y no debe ser la del inicio -->
+        <activity android:name="com.stradaos.launcher.PinActivity" android:exported="true" android:excludeFromRecents="true"
+            android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
         <activity android:name="com.stradaos.launcher.ObdActivity" android:label="@string/obd_label"
             android:excludeFromRecents="true" android:screenOrientation="unspecified"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>

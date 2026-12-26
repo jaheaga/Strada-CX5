@@ -1,0 +1,59 @@
+<!--title: Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada-->
+<!--desc: Como usar os lembretes de manutenção do StradaOS: quilometragem estimada pelo GPS ou lida pelo scanner OBD-II, avisos por quilômetros ou por tempo, intervalos de referência e dicas.-->
+<!--date: 2026-12-21-->
+<h1>Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada</h1>
+<p class="muted">Guia · 6 minutos de leitura</p>
+
+<p>A troca de óleo quase nunca é esquecida por descuido: a etiqueta do para-brisa apaga ou ninguém olha a quilometragem. O StradaOS coloca as manutenções na tela que você olha todo dia: a tela inicial mostra a próxima e avisa quando chega a hora. Funciona sem internet e sem contas, e tudo fica salvo na central.</p>
+
+<h2>O problema da quilometragem (e como o StradaOS resolve)</h2>
+<p>Um app da central não consegue ler o hodômetro do painel: essa informação não chega ao Android. Por isso o StradaOS a <b>estima</b>:</p>
+<ol class="steps">
+<li>Na primeira vez você digita a quilometragem que o painel mostra.</li>
+<li>O StradaOS soma o que você roda, medido pelo GPS da central. Ele guarda a distância, não os lugares por onde você passa.</li>
+<li>De vez em quando, por exemplo ao abastecer, você corrige o valor com o do painel para não desalinhar.</li>
+</ol>
+<p>Se você tem um <a href="@/guias/escaner-obd2.html">scanner OBD-II</a> e seu carro informa o hodômetro por esse conector (muitos modelos recentes informam), o StradaOS usa o valor real e não precisa estimar. Também dá para escolher a unidade do painel, quilômetros ou milhas, útil em carros importados.</p>
+
+<h2>Como adicionar uma manutenção</h2>
+<ol class="steps">
+<li>Vá em <b>Configurações → Manutenções</b>. A troca de óleo tem sua própria seção: quilometragem atual, de quanto em quanto é feita (de fábrica, a cada 5.000 km) e quando foi a última.</li>
+<li>Toque em <b>Adicionar manutenção</b> e escolha uma da lista ou crie uma com seu próprio nome e ícone.</li>
+<li>Decida como ela avisa: <b>por quilômetros, por tempo ou o que vier primeiro</b>. O tempo pode ser em meses, semanas ou dias.</li>
+<li>Informe quando foi feita pela última vez. O StradaOS começa a contar dali.</li>
+</ol>
+<p>Quando fizer, toque em <b>Já fiz</b>: a contagem recomeça e, se for por quilômetros, você pode corrigir a quilometragem com a do painel ao mesmo tempo.</p>
+
+<!--ad-->
+
+<h2>Intervalos de referência</h2>
+<p>O StradaOS traz estes modelos com valores típicos para você não começar do zero. <b>São só uma referência:</b> o manual do seu carro e o seu mecânico têm a última palavra, e o uso muda muito as coisas (trânsito na cidade, poeira, estrada, carga).</p>
+<table class="tbl">
+<thead><tr><th>Manutenção</th><th>Por quilômetros</th><th>Por tempo</th></tr></thead>
+<tbody>
+<tr><td>Troca de óleo</td><td>5.000 km (ajustável)</td><td>—</td></tr>
+<tr><td>Filtro de ar</td><td>15.000 km</td><td>12 meses</td></tr>
+<tr><td>Rodízio de pneus</td><td>10.000 km</td><td>—</td></tr>
+<tr><td>Alinhamento e balanceamento</td><td>10.000 km</td><td>6 meses</td></tr>
+<tr><td>Pastilhas de freio</td><td>25.000 km</td><td>—</td></tr>
+<tr><td>Fluido de freio</td><td>—</td><td>24 meses</td></tr>
+<tr><td>Velas</td><td>30.000 km</td><td>—</td></tr>
+<tr><td>Filtro de combustível</td><td>40.000 km</td><td>—</td></tr>
+<tr><td>Líquido de arrefecimento</td><td>40.000 km</td><td>24 meses</td></tr>
+<tr><td>Correia dentada</td><td>60.000 km</td><td>60 meses</td></tr>
+<tr><td>Revisão da bateria · Ar-condicionado</td><td>—</td><td>12 meses</td></tr>
+<tr><td>Seguro obrigatório · Vistoria</td><td>—</td><td>12 meses</td></tr>
+<tr><td>Lavagem</td><td>—</td><td>2 semanas</td></tr>
+</tbody>
+</table>
+<p>A correia dentada merece atenção especial: em muitos motores, se ela arrebenta, danifica as válvulas e o conserto sai muito caro. Confira no manual se o seu motor usa correia ou corrente e de quanto em quanto ela é trocada.</p>
+
+<h2>Onde você vê</h2>
+<ul>
+<li><b>Na tela inicial:</b> quase todos os temas mostram a próxima manutenção ou as mais próximas, sempre da mais urgente para a mais distante.</li>
+<li><b>Quando chega a hora:</b> o StradaOS avisa, e você pode adiar o aviso ou marcar como feita.</li>
+<li><b>Em Configurações → Manutenções:</b> a lista completa com o que falta para cada uma.</li>
+</ul>
+
+<h2>Não perca seus dados</h2>
+<p>As manutenções, a quilometragem e a foto do veículo entram no backup: <b>Configurações → Sistema → Backup</b> salva tudo num arquivo na tela ou num pendrive. Nada vai para a internet. Se trocar de central, restaure o arquivo e continue de onde parou. Você também pode ativar o backup automático, que se atualiza toda vez que você muda algo.</p>

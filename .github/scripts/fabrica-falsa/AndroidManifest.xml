@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.falso.fabrica" android:versionCode="1" android:versionName="1">
+<uses-sdk android:minSdkVersion="16" android:targetSdkVersion="28"/>
+<permission android:name="com.falso.fabrica.SOLO_FABRICA" android:protectionLevel="signature"/>
+<application android:label="Car Media">
+<activity android:name="com.falso.fabrica.F" android:label="Car Media" android:exported="true">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity>
+<activity android:name="com.falso.fabrica.RadioActivity" android:exported="true"/>
+<activity android:name="com.falso.fabrica.BluetoothMusicActivity" android:exported="true"/>
+<activity android:name="com.falso.fabrica.EqSettingsActivity" android:label="Equalizer" android:exported="true"/>
+<activity android:name="com.falso.fabrica.InternaActivity" android:exported="false"/>
+<activity android:name="com.falso.fabrica.ConPermisoActivity" android:exported="true" android:permission="com.falso.fabrica.SOLO_FABRICA"/>
+<activity android:name="com.falso.fabrica.CrearActivity" android:label="Macro" android:exported="true">
+<intent-filter><action android:name="android.intent.action.CREATE_SHORTCUT"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+</activity>
+<activity android:name="com.falso.fabrica.MacroActivity" android:exported="true" android:taskAffinity="com.falso.macro"/>
+<activity android:name="com.falso.fabrica.FijarActivity" android:exported="true" android:taskAffinity="com.falso.fijar"/>
+</application></manifest>

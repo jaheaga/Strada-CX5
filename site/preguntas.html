@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
 <title>Preguntas frecuentes · StradaOS</title>
 <meta content="Respuestas a lo que más preguntan sobre StradaOS: compatibilidad, Android Auto, CarPlay, Bluetooth, mapas, temas, privacidad y cómo desinstalarlo." name="description"/>
 <meta content="#0A0B0E" name="theme-color"/>
@@ -11,33 +12,41 @@
 <meta content="Respuestas a lo que más preguntan sobre StradaOS: compatibilidad, Android Auto, CarPlay, Bluetooth, mapas, temas, privacidad y cómo desinstalarlo." property="og:description"/>
 <meta content="https://stradaos.org/img/og.png" property="og:image"/>
 <meta content="https://stradaos.org/preguntas.html" property="og:url"/>
-<link href="img/favicon.png" rel="icon"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
 <link href="https://stradaos.org/preguntas.html" rel="canonical"/>
-<link href="doc.css" rel="stylesheet"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/preguntas.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/preguntas.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/preguntas.html"/>
+<link href="/web.css" rel="stylesheet"/>
+
+<link href="/doc.css" rel="stylesheet"/>
 <meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
 </head>
 <body>
-<div class="wrap">
-<div class="top">
-<a class="home" href="./"><img alt="" src="img/logo-192.png"/><b>StradaOS</b></a>
-<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button></div>
-</div>
-<nav class="nav"><a href="./"><span data-l="es">Inicio</span><span data-l="en">Home</span></a><a href="guia.html"><span data-l="es">Guía</span><span data-l="en">Guide</span></a><a href="preguntas.html" class="on"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a><a href="novedades.html"><span data-l="es">Novedades</span><span data-l="en">What's new</span></a><a href="acerca.html"><span data-l="es">Acerca de</span><span data-l="en">About</span></a><a href="privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a></nav>
-
-<!-- ───────────────────────── ESPAÑOL ───────────────────────── -->
-<main data-l="es">
-<h1>Preguntas frecuentes</h1>
-<p class="muted">Lo que más nos preguntan en GitHub, Reddit y Facebook. Si tu duda no está, <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">pregúntanos en GitHub</a>.</p>
-
-<h2>Lo básico</h2>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/preguntas.html" class="on" aria-current="page">Preguntas</a></li><li><a href="/novedades.html">Novedades</a></li><li><a href="/acerca.html">Acerca de</a></li><li><a href="/donar.html">Donar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>ES</button><div class="lang-menu"><a href="/preguntas.html" hreflang="es" lang="es" class="on"><b>ES</b>Español</a><a href="/en/preguntas.html" hreflang="en" lang="en"><b>EN</b>English</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Cambiar entre modo claro y oscuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/descargar.html" aria-label="Descargar"><i data-ico="download" data-s="20"></i><span>Descargar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menú"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><h1>Preguntas frecuentes</h1><p class="muted">Lo que más nos preguntan en GitHub, Reddit y Facebook. Si tu duda no está, <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">pregúntanos en GitHub</a>.</p></div></div><div class="wrap cuerpo"><aside class="toc"><b>En esta página</b><ol><li><a href="#s1">Lo básico</a></li><li><a href="#s2">Compatibilidad</a></li><li><a href="#s3">Al usarlo</a></li><li><a href="#s4">Temas de pago</a></li><li><a href="#s5">Privacidad y seguridad</a></li><li><a href="#s6">Más</a></li></ol></aside><article class="doc"><h2 id="s1">Lo básico</h2>
 <details><summary>¿Qué es StradaOS?</summary><p>Un launcher, es decir, la pantalla de inicio de la radio Android de tu carro: lo primero que ves al encenderla. Trae mapa, música, velocímetro, clima, accesos a Android Auto y CarPlay y un inicio que tú diseñas. Se instala como una app más; no cambia el sistema.</p></details>
 <details><summary>¿Es gratis de verdad?</summary><p>Sí. Todas las funciones de la app son gratis, sin anuncios dentro de la app, sin cuentas y sin versión «pro». Es código abierto con licencia GPL-3.0. Algunos temas extra son de pago para quien quiera apoyar el proyecto, pero no hacen falta para nada.</p></details>
 <details><summary>¿Por qué se llama StradaOS si no es un sistema operativo?</summary><p>El «OS» es de <b>Open Source</b>, código abierto. «Strada» significa «camino» en italiano. StradaOS no reemplaza Android: solo cambia lo que ves en la pantalla.</p></details>
 <details><summary>¿Dónde lo descargo sin riesgo?</summary><p>Solo en <b>stradaos.org</b> o en <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. Hay una página llamada stradaos.com que no es nuestra y cobra por un «StradaOS Pro» que no existe. Si te cobraron por StradaOS, no fuimos nosotros: avísanos.</p></details>
 <details><summary>¿Le hace algo al sistema de mi pantalla?</summary><p>No. Se instala como cualquier app, sin flashear ni rootear. Si lo desinstalas, la pantalla queda exactamente como estaba.</p></details>
 
-<h2>Compatibilidad</h2>
+<h2 id="s2">Compatibilidad</h2>
 <details><summary>Mi pantalla dice Android 6 (o 10, o 13). ¿Por qué no instala las apps de siempre?</summary><p>Muchas radios chinas muestran una versión falsa: por dentro corren Android 4.2 o 4.4 y las apps nuevas ya no funcionan ahí. StradaOS sí, porque está hecho para Android 4.1 en adelante. En <i>Ajustes → Acerca de</i> de StradaOS ves el número de API real de tu pantalla.</p></details>
 <details><summary>¿Funciona en mi modelo?</summary><p>Si tu pantalla es Android 4.1 o más nuevo y deja instalar archivos APK, casi seguro que sí. Lo probamos en pantallas con chip Autochips de 1024×600, en tablets con Android 10 y 12 y en celulares modernos. Las pantallas «MP5», que no son Android, no sirven.</p></details>
 <details><summary>¿Hace que vuelva a funcionar la Play Store?</summary><p>No. Google dejó de dar soporte a Play Store en esas versiones de Android y ninguna app puede devolverlo.</p></details>
@@ -45,7 +54,7 @@
 
 <div class="ad-slot" aria-hidden="true"></div>
 
-<h2>Al usarlo</h2>
+<h2 id="s3">Al usarlo</h2>
 <details><summary>Al encender sale el menú de fábrica, no StradaOS</summary><p>Fija StradaOS como inicio: toca Inicio y elige <b>StradaOS → Siempre</b>. Si tu pantalla siempre vuelve a su menú al encender, activa <b>Ajustes → Sistema → Abrir StradaOS al encender</b>.</p></details>
 <details><summary>La música Bluetooth se corta o no suena</summary><p>Sal de la app Bluetooth con <b>Inicio</b>, no con Atrás. Revisa <i>Ajustes → Música → Audio Bluetooth</i>; ahí también está la ayuda «¿La música Bluetooth se corta o no aparece?».</p></details>
 <details><summary>¿Por qué no sale la carátula con música por Bluetooth?</summary><p>Por Bluetooth el celular solo envía el título, el artista y el tiempo, no la imagen. La carátula sí sale con Android Auto, con apps de música instaladas en la pantalla o, si lo activas en <i>Ajustes → Música</i>, buscándola en internet.</p></details>
@@ -56,89 +65,40 @@
 
 <div class="ad-slot" aria-hidden="true"></div>
 
-<h2>Temas de pago</h2>
-<details><summary>¿Qué temas son gratis?</summary><p>Clásico (con 10 colores), Aurora y Cobalto. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass y Cristal son de pago.</p></details>
+<h2 id="s4">Temas de pago</h2>
+<details><summary>¿Qué temas son gratis?</summary><p>Clásico (con 10 colores), Aurora, Cobalto y Arco. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass y Cristal son de pago.</p></details>
 <details><summary>¿Cómo desbloqueo un tema de pago?</summary><p>En la versión de GitHub, en <i>Ajustes → Personalización</i> toca <b>Desbloquear</b>: donas en Ko-fi 5 USD por un tema u 8 USD por dos, escribes en el mensaje el ID de tu pantalla y te enviamos un código <code>STRD-XXXX-XXXX</code>, casi siempre el mismo día. En la versión de Google Play, cada tema se compra con Google Play.</p></details>
-<details><summary>Compré un tema en Ko-fi y quiero pasarme a la versión de Google Play: ¿lo pierdo?</summary><p>No. Hay dos formas de pasarte sin perder tus temas ni tus ajustes:</p><p><b>1. Sin desinstalar (la más fácil):</b> cuando Google Play tenga una versión de StradaOS más nueva que la tuya, búscalo en Google Play en la pantalla y toca <b>Actualizar</b>. Se instala encima de la que tienes y todo sigue igual.</p><p><b>2. Si prefieres desinstalar:</b></p><ol><li>En la versión que tienes ahora, ve a <i>Ajustes → Sistema → Copia de seguridad</i> y toca <b>Guardar una copia</b> (en la pantalla o en una USB).</li><li>Desinstala StradaOS.</li><li>Instálalo desde Google Play en la misma pantalla.</li><li>Ve a <i>Ajustes → Sistema → Copia de seguridad</i>, toca <b>Restaurar una copia</b> y elige el archivo. Tus temas vuelven solos.</li></ol><p><b>¿Ya desinstalaste sin copia o cambiaste de pantalla?</b> Escríbenos con el nombre o el correo de tu donación en Ko-fi y te enviamos gratis un código de Google Play para tu tema. Canjéalo en Google Play (tu foto → <i>Pagos y suscripciones</i> → <i>Canjear código</i>) y luego, en StradaOS, toca <b>Restaurar compras de Google Play</b> en <i>Ajustes → Personalización</i>.</p></details>
 <details><summary>Cambié de radio o la restablecí. ¿Pierdo el tema?</summary><p>No. Escríbenos con el ID nuevo de la pantalla y te enviamos otro código sin costo.</p></details>
 <details><summary>¿Se puede usar sin pagar nada?</summary><p>Sí, del todo. Los temas de pago son solo una forma de apoyar el proyecto; todas las funciones (mapa, navegación, música, OBD-II, Android Auto…) son gratis para todos.</p></details>
 
-<h2>Privacidad y seguridad</h2>
-<details><summary>¿Qué datos recoge?</summary><p>La app, ninguno para nosotros: no hay cuentas, anuncios ni analíticas dentro de StradaOS. Tu ubicación se usa en la pantalla para el mapa, el velocímetro y el clima. Esta página web puede mostrar anuncios de Google, que usan cookies. Los detalles están en la <a href="privacidad.html">política de privacidad</a>.</p></details>
+<h2 id="s5">Privacidad y seguridad</h2>
+<details><summary>¿Qué datos recoge?</summary><p>La app, ninguno para nosotros: no hay cuentas, anuncios ni analíticas dentro de StradaOS. Tu ubicación se usa en la pantalla para el mapa, el velocímetro y el clima. Esta página web puede mostrar anuncios de Google, que usan cookies. Los detalles están en la <a href="/privacidad.html">política de privacidad</a>.</p></details>
 <details><summary>¿Es seguro instalar un APK que no viene de Play Store?</summary><p>El código de StradaOS es público en GitHub y cada versión se compila allí de forma automática y se firma siempre con la misma llave, así que una versión alterada no se instala encima de la tuya. Descárgalo solo de stradaos.org o de GitHub.</p></details>
 <details><summary>¿Puedo usar StradaOS mientras manejo?</summary><p>Está pensado para que lo importante se vea de un vistazo, con botones grandes. Aun así, configúralo con el carro detenido y no manipules la pantalla mientras conduces.</p></details>
 
-<h2>Más</h2>
+<h2 id="s6">Más</h2>
 <details><summary>¿Cómo dejo de usar StradaOS?</summary><p>En <i>Ajustes → Sistema</i> puedes volver al menú de fábrica o desinstalarlo. Si la pantalla quedara en negro, reiníciala con el botón RES o apagando y encendiendo el carro.</p></details>
 <details><summary>¿Cómo reporto un problema o pido una función?</summary><p>Abre un <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">reporte en GitHub</a> con el modelo de tu pantalla, la versión de Android y, si puedes, la carpeta de <i>Ajustes → Sistema → Exportar diagnóstico</i>. También leemos Reddit y Facebook.</p></details>
-<details><summary>¿Puedo ayudar a traducirlo?</summary><p>Sí. StradaOS está en 13 idiomas gracias a personas de la comunidad. Las traducciones están en el repositorio y se aceptan por pull request.</p></details>
+<details><summary>¿Puedo ayudar a traducirlo?</summary><p>Sí. StradaOS está en 13 idiomas gracias a personas de la comunidad. Las traducciones están en el repositorio y se aceptan por pull request.</p></details></article></div><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Pruébala en tu pantalla</h2><p>Gratis, sin cuentas y desde Android 4.1. Si no te convence, la quitas y todo queda como estaba.</p></div><div class="fila"><a class="btn btn-a" href="/descargar.html"><i data-ico="download" data-s="22"></i>Descargar</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
 </main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde stradaos.org o desde GitHub. Hecho en Colombia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Producto</b><a href="/descargar.html">Descargar</a><a href="/guias/">Guías</a><a href="/guia.html">Guía de instalación</a><a href="/novedades.html">Novedades</a></div><div><b>Proyecto</b><a href="/acerca.html">Acerca de</a><a href="/donar.html">Donar</a><a href="/contacto.html">Contacto</a><a href="/preguntas.html">Preguntas</a></div><div><b>Comunidad</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Reportar un problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos de uso</a></div></div>
+<p class="legal">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante de vehículos o pantallas. Android Auto es marca de Google LLC y CarPlay, de Apple Inc. No manipules la pantalla mientras conduces.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Volver al principio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
 
-<!-- ───────────────────────── ENGLISH ───────────────────────── -->
-<main data-l="en">
-<h1>Frequently asked questions</h1>
-<p class="muted">What people ask us most on GitHub, Reddit and Facebook. If your question isn't here, <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">ask us on GitHub</a>.</p>
+<script src="/web.js"></script>
 
-<h2>The basics</h2>
-<details><summary>What is StradaOS?</summary><p>A launcher: the home screen of your car's Android head unit, the first thing you see when it turns on. It brings a map, music, speedometer, weather, shortcuts to Android Auto and CarPlay and a home screen you design. It installs like any other app; it doesn't change the system.</p></details>
-<details><summary>Is it really free?</summary><p>Yes. Every feature of the app is free, with no ads inside the app, no accounts and no "pro" version. It's open source under the GPL-3.0 license. A few extra themes are paid, for those who want to support the project, but you don't need them for anything.</p></details>
-<details><summary>Why is it called StradaOS if it isn't an operating system?</summary><p>The "OS" stands for <b>Open Source</b>. "Strada" means "road" in Italian. StradaOS doesn't replace Android: it only changes what you see on the screen.</p></details>
-<details><summary>Where can I download it safely?</summary><p>Only from <b>stradaos.org</b> or <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. There is a site called stradaos.com that isn't ours and charges for a "StradaOS Pro" that doesn't exist. If you were charged for StradaOS, it wasn't us: let us know.</p></details>
-<details><summary>Does it do anything to my screen's system?</summary><p>No. It installs like any app, without flashing or rooting. If you uninstall it, the screen stays exactly as it was.</p></details>
-
-<h2>Compatibility</h2>
-<details><summary>My screen says Android 6 (or 10, or 13). Why won't it install normal apps?</summary><p>Many Chinese head units show a fake version: inside they run Android 4.2 or 4.4, and new apps no longer work there. StradaOS does, because it's made for Android 4.1 and newer. In StradaOS's <i>Settings → About</i> you can see your screen's real API number.</p></details>
-<details><summary>Does it work on my model?</summary><p>If your screen runs Android 4.1 or newer and lets you install APK files, almost certainly yes. We test it on 1024×600 Autochips screens, on Android 10 and 12 tablets and on modern phones. "MP5" screens, which aren't Android, won't work.</p></details>
-<details><summary>Will it bring back the Play Store?</summary><p>No. Google stopped supporting the Play Store on those Android versions and no app can bring it back.</p></details>
-<details><summary>Does it work on portrait or ultra-wide screens?</summary><p>Yes. StradaOS adapts to portrait (Tesla-style) screens and to very wide ones like 1280×480, with a normal, compact or side button bar.</p></details>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2>Using it</h2>
-<details><summary>The factory menu shows up at startup, not StradaOS</summary><p>Set StradaOS as home: tap Home and choose <b>StradaOS → Always</b>. If your screen always returns to its menu at startup, turn on <b>Settings → System → Open StradaOS at startup</b>.</p></details>
-<details><summary>Bluetooth music cuts out or doesn't play</summary><p>Leave the Bluetooth app with <b>Home</b>, not Back. Check <i>Settings → Music → Bluetooth audio</i>; the help "Does Bluetooth music cut out or not show up?" is there too.</p></details>
-<details><summary>Why is there no cover art with Bluetooth music?</summary><p>Over Bluetooth the phone only sends the title, artist and time, not the picture. Cover art does show with Android Auto, with music apps installed on the screen or, if you turn it on in <i>Settings → Music</i>, by looking it up online.</p></details>
-<details><summary>My phone says "No apps work with this USB accessory"</summary><p>That's normal with wired Android Auto: first open the connection app on the screen (for example, Open Headunit) and then plug in the cable. Use a USB data cable, not a charge-only one.</p></details>
-<details><summary>Can I get CarPlay without an adapter?</summary><p>No. Apple requires an authentication chip inside the screen. If your screen doesn't have it, you need a USB CarPlay adapter.</p></details>
-<details><summary>The map doesn't load or my location doesn't show</summary><p>The live map needs internet, for example your phone's hotspot. To use it without data, download your country's map in <i>Settings → Map &amp; weather → Offline map</i>. If it says "No GPS signal", check that the head unit's GPS antenna is connected. Long-press the map to see its diagnostics.</p></details>
-<details><summary>StradaOS is slow on my screen</summary><p>It's almost always the head unit's processor or low memory. Try the Classic theme, turn off animations and the names of crossing streets, and use the offline map, which uses less than the internet one.</p></details>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2>Paid themes</h2>
-<details><summary>Which themes are free?</summary><p>Classic (with 10 colors), Aurora and Cobalto. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass and Cristal are paid.</p></details>
-<details><summary>How do I unlock a paid theme?</summary><p>In the GitHub version, in <i>Settings → Personalization</i> tap <b>Unlock</b>: donate 5 USD on Ko-fi for one theme or 8 USD for two, write your screen's ID in the message and we send you a code <code>STRD-XXXX-XXXX</code>, usually the same day. In the Google Play version, each theme is bought with Google Play.</p></details>
-<details><summary>I bought a theme on Ko-fi and want to switch to the Google Play version: do I lose it?</summary><p>No. There are two ways to switch without losing your themes or your settings:</p><p><b>1. Without uninstalling (the easiest):</b> when Google Play has a newer version of StradaOS than yours, find it in Google Play on the screen and tap <b>Update</b>. It installs over the one you have and everything stays the same.</p><p><b>2. If you'd rather uninstall:</b></p><ol><li>In the version you have now, go to <i>Settings → System → Backup</i> and tap <b>Save a backup</b> (on the screen or on a USB drive).</li><li>Uninstall StradaOS.</li><li>Install it from Google Play on the same screen.</li><li>Go to <i>Settings → System → Backup</i>, tap <b>Restore a backup</b> and pick the file. Your themes come back by themselves.</li></ol><p><b>Already uninstalled without a backup, or changed screens?</b> Write to us with the name or email of your Ko-fi donation and we'll send you a free Google Play code for your theme. Redeem it in Google Play (your photo → <i>Payments &amp; subscriptions</i> → <i>Redeem code</i>) and then, in StradaOS, tap <b>Restore Google Play purchases</b> in <i>Settings → Personalization</i>.</p></details>
-<details><summary>I changed or reset my head unit. Do I lose the theme?</summary><p>No. Write to us with the screen's new ID and we'll send you another code at no cost.</p></details>
-<details><summary>Can I use it without paying anything?</summary><p>Yes, completely. Paid themes are just a way to support the project; every feature (map, navigation, music, OBD-II, Android Auto…) is free for everyone.</p></details>
-
-<h2>Privacy and safety</h2>
-<details><summary>What data does it collect?</summary><p>The app collects none for us: there are no accounts, ads or analytics inside StradaOS. Your location is used on the screen for the map, the speedometer and the weather. This website may show Google ads, which use cookies. Details are in the <a href="privacidad.html?lang=en">privacy policy</a>.</p></details>
-<details><summary>Is it safe to install an APK that doesn't come from the Play Store?</summary><p>StradaOS's code is public on GitHub, and every version is built there automatically and always signed with the same key, so a tampered version won't install over yours. Only download it from stradaos.org or GitHub.</p></details>
-<details><summary>Can I use StradaOS while driving?</summary><p>It's designed so the important things are visible at a glance, with big buttons. Still, set it up while parked and don't handle the screen while driving.</p></details>
-
-<h2>More</h2>
-<details><summary>How do I stop using StradaOS?</summary><p>In <i>Settings → System</i> you can go back to the factory menu or uninstall it. If the screen went black, restart it with the RES button or by turning the car off and on.</p></details>
-<details><summary>How do I report a problem or request a feature?</summary><p>Open a <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">report on GitHub</a> with your screen's model, Android version and, if you can, the folder from <i>Settings → System → Export diagnostics</i>. We also read Reddit and Facebook.</p></details>
-<details><summary>Can I help translate it?</summary><p>Yes. StradaOS is in 13 languages thanks to people from the community. Translations live in the repository and are accepted by pull request.</p></details>
-</main>
-
-<div class="foot">
-<p><span data-l="es">StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde esta página o desde <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Hecho en Colombia 🇨🇴.</span><span data-l="en">StradaOS is free, open source (GPL-3.0) and not for sale. Only download it from this site or from <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Made in Colombia 🇨🇴.</span></p>
-<p><span data-l="es">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante. Android Auto es marca de Google LLC y CarPlay, de Apple Inc.</span><span data-l="en">Independent project, not affiliated with Google, Apple or any manufacturer. Android Auto is a trademark of Google LLC and CarPlay of Apple Inc.</span></p>
-</div>
-</div>
 <script>
 (function(){
-  var T={"es": "Preguntas frecuentes · StradaOS", "en": "Frequently asked questions · StradaOS"};
-  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
-  var l=q||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');
-  function set(x){document.documentElement.lang=x;document.title=T[x];
-    var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-set')===x?'on':'';}
-  set(l);
-  var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.getAttribute('data-set'));};
+  var O={"en": "/en/preguntas.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='es';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
 })();
 </script>
-<script defer src="ads.js"></script>
+<script defer src="/ads.js"></script>
 </body>
 </html>

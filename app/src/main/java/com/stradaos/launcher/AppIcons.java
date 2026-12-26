@@ -60,6 +60,28 @@ public class AppIcons {
         return names;
     }
 
+    // ── 2.56: ícono de fábrica de un acceso propio (Accesos): va en la misma carpeta y en la copia de seguridad ──
+
+    private static String baseFile(String key) { return key.replace('/', '@') + ".base.png"; }
+
+    static synchronized Bitmap base(Context c, String key) {
+        String f = baseFile(key);
+        if (!names(c).contains(f)) return null;
+        if (cache.containsKey(f)) return cache.get(f);
+        Bitmap b = null;
+        try { b = BitmapFactory.decodeFile(new File(dir(c), f).getAbsolutePath()); }
+        catch (Throwable e) { Guard.log("Ícono del acceso " + f + ": " + e); }
+        cache.put(f, b);
+        return b;
+    }
+
+    static synchronized void saveBase(Context c, String key, Bitmap b) throws Exception {
+        try {
+            if (b != null) write(dir(c), baseFile(key), b);
+            else new File(dir(c), baseFile(key)).delete();
+        } finally { reload(); }
+    }
+
     /** Después de guardar o de restaurar una copia: se vuelve a leer la carpeta. */
     static synchronized void reload() { names = null; cache.clear(); version++; }
 

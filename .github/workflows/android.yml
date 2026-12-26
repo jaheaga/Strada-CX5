@@ -9,6 +9,10 @@ on:
     paths-ignore: [ '**.md', 'docs/**', 'fastlane/**', 'changelogs/**', 'update.json', '.github/ISSUE_TEMPLATE/**', '.github/FUNDING.yml', 'site/**' ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Release donde se publica (de fábrica, prueba)
+        default: prueba
 
 permissions:
   contents: write
@@ -47,16 +51,19 @@ jobs:
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
+          REL: ${{ inputs.release || 'prueba' }}
         run: |
-          cp app/build/outputs/apk/debug/*.apk StradaOS-prueba.apk
+          # wip-2.57 (Halo) nunca pisa «prueba»: ese enlace fijo lo tienen usuarios probando la 2.56.1
+          [ "$GITHUB_REF_NAME" = wip-2.57 ] && REL=prueba-halo
+          cp app/build/outputs/apk/debug/*.apk "StradaOS-$REL.apk"
           SHORT=$(git rev-parse --short HEAD)
           MSG=$(git log -1 --pretty=%s)
-          NOTES=$(printf 'Versión de prueba de StradaOS (se instala junto a la normal como «StradaOS Prueba»).\n\nCompilada del commit %s: %s\n\nNo avisa actualizaciones: vuelve a esta página o usa el enlace fijo:\nhttps://github.com/%s/releases/download/prueba/StradaOS-prueba.apk' "$SHORT" "$MSG" "$GITHUB_REPOSITORY")
-          git tag -f prueba
-          git push -f origin refs/tags/prueba
-          if gh release view prueba >/dev/null 2>&1; then
-            gh release upload prueba StradaOS-prueba.apk --clobber
-            gh release edit prueba --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
+          NOTES=$(printf 'Versión de prueba de StradaOS (se instala junto a la normal como «StradaOS Prueba»).\n\nCompilada del commit %s: %s\n\nNo avisa actualizaciones: vuelve a esta página o usa el enlace fijo:\nhttps://github.com/%s/releases/download/%s/StradaOS-%s.apk' "$SHORT" "$MSG" "$GITHUB_REPOSITORY" "$REL" "$REL")
+          git tag -f "$REL"
+          git push -f origin "refs/tags/$REL"
+          if gh release view "$REL" >/dev/null 2>&1; then
+            gh release upload "$REL" "StradaOS-$REL.apk" --clobber
+            gh release edit "$REL" --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
           else
-            gh release create prueba StradaOS-prueba.apk --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
+            gh release create "$REL" "StradaOS-$REL.apk" --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
           fi

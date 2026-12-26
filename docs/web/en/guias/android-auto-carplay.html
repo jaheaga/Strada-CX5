@@ -1,0 +1,55 @@
+<!--title: Android Auto and CarPlay on Chinese Android head units: what's possible and what isn't-->
+<!--desc: How to get Android Auto on an Android car head unit (with the factory app or wired Open Headunit), why CarPlay needs a chip or an adapter and how to fix “No installed apps work with this USB accessory”.-->
+<!--date: 2026-12-21-->
+<h1>Android Auto and CarPlay on Chinese Android head units: what's possible and what isn't</h1>
+<p class="muted">Guide · 7-minute read</p>
+
+<p>For most people, the car head unit is mainly for using Waze, Google Maps and their phone's music on the big screen. On cheap Android head units that's exactly what's most confusing: apps that promise CarPlay “with nothing else”, cables that won't connect and strange warnings on the phone. This guide separates the possible from the impossible and shows you how to set it up with StradaOS.</p>
+
+<h2>First: StradaOS doesn't replace Android Auto</h2>
+<p>StradaOS is the head unit's home screen. Android Auto and CarPlay are separate systems that project your phone. What StradaOS does is give you a button for each that opens <b>the app you choose</b> in Settings → Connection, without forcing any. So you can use your unit's app, a free one or an adapter, and change whenever you want.</p>
+
+<h2>Android Auto: three ways</h2>
+<h3>1. Your head unit already has it</h3>
+<p>Many modern units (especially Android 10 or newer) include a maker's connection app: Z-Link, TLink, CarLink, AutoKit, EasyConnection, Carbit… They usually work wired and some wirelessly. Choose that app in Settings → Connection and StradaOS's Android Auto button will open it directly. If the unit allows it, the song and album art playing in Android Auto also show on the home screen.</p>
+
+<h3>2. It doesn't: wired Open Headunit</h3>
+<p>Open Headunit is a free app that turns the head unit into an Android Auto receiver over a USB cable, without buying anything. It works even on units with Android 4.2. The steps:</p>
+<ol class="steps">
+<li>Install Open Headunit on the head unit and choose it in StradaOS → Settings → Connection.</li>
+<li>Use a <b>USB data cable</b> (many cheap cables only charge) and plug it into the unit's USB port.</li>
+<li>Tap Android Auto in StradaOS and accept the permissions on your phone the first time.</li>
+<li>If the video is slow, lower Open Headunit's quality to 480p, 30 FPS and H.264: the limit is the unit's processor.</li>
+</ol>
+
+<h3>3. An adapter</h3>
+<p>There are USB adapters that give wireless Android Auto to Android head units. They usually come with their own app; choose it in Settings → Connection.</p>
+
+<!--ad-->
+
+<h2>“No installed apps work with this USB accessory”</h2>
+<p>That warning on the phone appears when the factory “mirroring” app (almost always EasyConnection or CarbitLink) grabs the USB port before Open Headunit. To fix it:</p>
+<ol class="steps">
+<li>In the head unit's settings, go to Apps → EasyConnection (or its mirroring app) → <b>Clear data</b>.</li>
+<li>Turn the car off and on.</li>
+<li>Connect the phone and, when the unit asks which app to use, choose <b>Open Headunit → Always</b>.</li>
+</ol>
+<p>StradaOS helps: if you chose an app other than the factory mirroring one, it keeps that app from grabbing the USB. If you chose the factory one, it leaves it alone.</p>
+
+<h2>CarPlay: what nobody can do in software</h2>
+<p>Apple requires an <b>authentication chip</b> inside the head unit for an iPhone to accept CarPlay. If your unit doesn't have it, no app can enable it, however much some ads promise it. There are two real options:</p>
+<ul>
+<li>Head units that already include CarPlay in their connection app (Z-Link and similar). StradaOS's CarPlay button opens it.</li>
+<li>A <b>USB CarPlay adapter</b> for Android head units. It has the chip inside and an app for the unit; choose it in StradaOS.</li>
+</ul>
+
+<h2>What if I don't want Android Auto?</h2>
+<p>There's another way to see your phone on the head unit: <a href="@/guias/stradaos-link.html">StradaOS Link</a>, our free app, shows your phone's screen in a StradaOS panel over Wi-Fi, no cables. On phones with Android 7 or newer you can also touch it. And if you only need a map, StradaOS has its own, with <a href="@/guias/mapa-sin-conexion.html">offline voice navigation</a>.</p>
+
+<h2>Tips so it doesn't fail</h2>
+<ul>
+<li>Change the cable before blaming the app: it's the number one cause of disconnections.</li>
+<li>Use the unit's main USB port; some ports only charge.</li>
+<li>If the unit has little memory, close apps you don't use before opening Android Auto.</li>
+<li>Set everything up with the car stopped.</li>
+</ul>

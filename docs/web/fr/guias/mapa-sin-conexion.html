@@ -1,0 +1,55 @@
+<!--title: Carte hors ligne et navigation vocale sur l'autoradio-->
+<!--desc: Comment télécharger la carte de votre pays pour utiliser StradaOS sans internet, comment fonctionne la navigation pas à pas, ce qu'elle fait sans signal et comment elle cohabite avec Waze et Google Maps.-->
+<!--date: 2026-12-21-->
+<h1>Carte hors ligne et navigation vocale sur l'autoradio</h1>
+<p class="muted">Guide · 6 minutes de lecture</p>
+
+<p>La plupart des autoradios Android n'ont pas de puce de données : la carte de l'accueil dépend donc du partage de connexion du téléphone. StradaOS règle cela avec une <b>carte hors ligne</b> : vous téléchargez une fois la carte de votre pays et les rues s'affichent partout, avec ou sans signal. En plus, l'autoradio travaille moins, car il n'a pas à télécharger des images en permanence.</p>
+
+<h2>D'où vient la carte</h2>
+<p>Les cartes viennent d'<b>OpenStreetMap</b>, la carte libre construite par des millions de bénévoles, au format <b>mapsforge</b> (fichiers <code>.map</code>). Elles sont gratuites et souvent mises à jour. Un fichier contient les rues, les noms, les rivières et les lieux d'un pays ou d'une région entière, et StradaOS le dessine avec son propre style de jour et de nuit.</p>
+
+<h2>Comment la télécharger</h2>
+<h3>Depuis l'application (le plus simple)</h3>
+<ol class="steps">
+<li>Connectez l'autoradio à internet (par exemple le partage de connexion du téléphone) et, si possible, en Wi-Fi : les fichiers pèsent plusieurs centaines de Mo pour les grands pays.</li>
+<li>Allez dans <b>Paramètres → Carte et météo → Carte hors ligne</b>.</li>
+<li>Choisissez votre pays ou votre région et attendez la fin. Vous verrez alors « Carte hors ligne prête ».</li>
+</ol>
+<h3>Avec une clé USB</h3>
+<p>Si l'autoradio a une mauvaise connexion, téléchargez-la sur un ordinateur depuis <code>download.mapsforge.org/maps/v5</code> (par exemple <code>europe/france.map</code>), copiez-la sur une clé USB ou dans le dossier Download de l'écran puis, dans <b>Paramètres → Carte et météo → Carte hors ligne</b>, touchez <b>Fichier de carte</b> et choisissez-la.</p>
+<p>Quand un fichier est présent, StradaOS l'utilise toujours sur l'accueil, même avec internet. Pour le mettre à jour, téléchargez-en un nouveau et remplacez l'ancien.</p>
+
+<!--ad-->
+
+<h2>La navigation pas à pas</h2>
+<p>Avec la carte téléchargée, vous pouvez toucher <b>Aller à…</b>, chercher un lieu et laisser StradaOS vous guider à la voix. Elle est désactivée par défaut : activez-la dans Paramètres → Carte et météo. Elle comprend :</p>
+<ul>
+<li>Plusieurs itinéraires au choix, des étapes et des options pour éviter péages ou autoroutes.</li>
+<li>Domicile, travail et favoris enregistrés.</li>
+<li>Des instructions vocales qui baissent le volume de la musique et l'heure d'arrivée toujours visible.</li>
+<li>Un nouveau calcul si vous quittez l'itinéraire et une vue 3D qui suit votre direction.</li>
+<li>La prochaine manœuvre aussi sur l'accueil, même quand vous regardez la musique.</li>
+</ul>
+
+<h2>Que se passe-t-il sans signal ?</h2>
+<p>Les rues s'affichent toujours, car elles viennent du fichier. L'itinéraire se calcule mieux avec internet, grâce au service libre OSRM ; sans signal, StradaOS calcule un itinéraire approximatif avec la carte téléchargée pour que vous ne restiez jamais sans guidage. Dès que la connexion revient, l'itinéraire s'affine tout seul.</p>
+
+<h2>Et Waze ou Google Maps ?</h2>
+<p>Ils ne sont pas en concurrence : c'est vous qui choisissez. Tant que vous n'activez pas la navigation de StradaOS, le bouton de la carte continue d'ouvrir Waze, Google Maps ou l'application que vous avez. Beaucoup utilisent la carte de StradaOS comme vue calme sur l'accueil et Waze pour les trajets avec trafic. Si votre autoradio est récent (Android 9 ou plus), le thème Cristal peut afficher Waze ou Maps dans une fenêtre de l'accueil, et avec <a href="@/guias/stradaos-link.html">StradaOS Link</a> vous voyez le Waze du téléphone sur l'écran de la voiture.</p>
+
+<h2>Autres réglages de la carte</h2>
+<ul>
+<li><b>Style de jour et de nuit</b>, pensé pour rester lisible même sur des écrans bon marché peu contrastés.</li>
+<li><b>Position de la voiture</b> en bas ou au centre de la carte.</li>
+<li><b>Alerte de vitesse</b> et limitation de la route, quand la carte la connaît.</li>
+<li><b>Nom de la rue où vous êtes</b> et de celles que vous croisez, comme dans Waze.</li>
+</ul>
+
+<h2>Si quelque chose ne s'affiche pas bien</h2>
+<ul>
+<li><b>« Pas de signal GPS » :</b> vérifiez que l'antenne GPS de l'autoradio est branchée et dégagée ; dans un garage, il n'y a pas de signal.</li>
+<li><b>La carte est grise ou sans rues :</b> sur les écrans peu contrastés, essayez un autre style de carte ou le mode sombre.</li>
+<li><b>C'est lent :</b> désactivez les noms des rues croisées ; sur les autoradios sous Android 4.x, lisez <a href="@/guias/android-4.html">ce guide</a>.</li>
+<li><b>Diagnostic :</b> appuyez longuement sur la carte pour voir quel fichier et quels serveurs elle utilise.</li>
+</ul>

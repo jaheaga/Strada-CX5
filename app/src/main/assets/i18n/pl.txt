@@ -2223,6 +2223,20 @@ no disponible	niedostępne
 sin permiso	brak uprawnień
 TW: botón {} por el servicio del equipo	TW: przycisk {} przez usługę urządzenia
 NWD: botón {} por el servicio del equipo	NWD: przycisk {} przez usługę urządzenia
+TW: la tarjeta mostraba {} / {}	TW: przy dotknięciu karta pokazywała {} / {}
+TW: botón {} a {} por {}	TW: przycisk {} do {} przez {}
+sus controles	jej sterowanie
+la tecla a su sesión	klawisz do jej sesji
+la tecla del sistema	klawisz systemowy
+TW: {}, error con el camino {}: {}	TW: {}, błąd na ścieżce {}: {}
+TW: {} respondió (camino {})	TW: {} odpowiedziała (ścieżka {})
+TW: {} no respondió en 2 s (camino {})	TW: {} nie odpowiedziała w 2 s (ścieżka {})
+TW: {} no respondió por ningún camino	TW: {} nie odpowiedziała na żadnej ścieżce
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: przycisk {}: żadna aplikacja na ekranie nie gra (źródło {} / {})
+TW: error {}	TW: błąd {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: przycisk {}: gra Bluetooth TW (źródło {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: przycisk {}: poprzednia ścieżka (źródło {} / {})
+botones a una app de la pantalla: {} · {}	przyciski do aplikacji na ekranie: {} · {}
 siguiente	następny
 anterior	poprzedni
 play/pausa	odtwórz/pauza
@@ -2427,3 +2441,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	W motywie {} odtwarzacz jest pod prędkościomierzem
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Samochód widoczny, dopóki nie dodasz zdjęcia swojego pojazdu (przycisk „Twoje zdjęcie” na karcie).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Przywraca jego rozmiar i lewy dolny róg. Na mapie można go przeciągać oraz powiększać lub zmniejszać uchwytem
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Skrót
++  Nuevo acceso	+  Nowy skrót
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Nowy skrót (Radio, Korektor, MacroDroid…)
+Nuevo acceso	Nowy skrót
+Acceso	Skrót
+Accesos propios	Własne skróty
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Pojedynczy ekran aplikacji (radio lub korektor Twojego urządzenia) albo skrót z innej, np. MacroDroid
+Ese acceso ya no existe	Ten skrót już nie istnieje
+Una pantalla de una app	Ekran aplikacji
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radio, Korektor, Bluetooth, Ustawienia auta… osobno, bez przechodzenia przez menu fabryczne
+Un acceso de otra app	Skrót z innej aplikacji
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	Tworzy go sama aplikacja: makro MacroDroid, kontakt, trasa…
+¿Qué app crea el acceso?	Która aplikacja tworzy skrót?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Ta aplikacja tworzy skróty tylko wtedy, gdy StradaOS jest ekranem głównym (Ustawienia → System)
+La app no entregó ningún acceso	Aplikacja nie przekazała żadnego skrótu
+¿Agregar este acceso?	Dodać ten skrót?
+Agregar	Dodaj
+No se pudo agregar el acceso	Nie udało się dodać skrótu
+Listo: está en el cajón de apps	Gotowe: jest w szufladzie aplikacji
+Guardado	Zapisano
+Acceso creado	Utworzono skrót
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	„{}” jest już w szufladzie aplikacji. Umieścić go też na pasku?
+Elegir botón	Wybierz przycisk
+No, gracias	Nie, dziękuję
+¿En qué botón?	Na którym przycisku?
+Buscando pantallas…	Szukanie ekranów…
+No encontré apps con pantallas para abrir	Nie znaleziono aplikacji z ekranami do otwarcia
+Todas bloqueadas por el fabricante	Wszystkie zablokowane przez producenta
+1 pantalla	1 ekran
+{} pantallas	Ekrany: {}
+¿De qué app?	Z której aplikacji?
+Bloqueada por el fabricante	Zablokowany przez producenta
+Pantalla bloqueada	Zablokowany ekran
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	Producent nie pozwala innym aplikacjom otwierać tego ekranu, więc StradaOS też nie może. Wypróbuj inny z listy: czasem ta sama funkcja jest na ekranie, który nie jest zablokowany.
+Nombre	Nazwa
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Dotknij ikony, aby ją zmienić. „Test” otwiera skrót: wróć przyciskiem Wstecz lub Home
+Íconos de StradaOS	Ikony StradaOS
+Una imagen	Obraz
+Dejar el de antes	Zostaw poprzednią
+Editar acceso	Edytuj skrót
+Editar nombre e ícono	Edytuj nazwę i ikonę
+Poner en la barra	Umieść na pasku
+Acceso quitado	Usunięto skrót
+Este acceso necesita Android 8 o más nuevo	Ten skrót wymaga Androida 8 lub nowszego
+Por seguridad, StradaOS no abre este acceso	Ze względów bezpieczeństwa StradaOS nie otwiera tego skrótu
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	Producent nie pozwala otwierać tego ekranu z innej aplikacji. Wypróbuj inny ekran tej samej aplikacji
+Ese acceso ya no existe: la app cambió o se desinstaló	Ten skrót już nie istnieje: aplikacja się zmieniła lub została odinstalowana
+No se pudo abrir el acceso	Nie udało się otworzyć skrótu
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android otwiera ten skrót tylko wtedy, gdy StradaOS jest ekranem głównym (Ustawienia → System)
+Ese acceso ya no existe: créalo otra vez desde su app	Ten skrót już nie istnieje: utwórz go ponownie w jego aplikacji
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	Kabel USB nie odpowiada. Jeśli używasz huba, podłącz skaner bezpośrednio lub wypróbuj hub z własnym zasilaniem
+Se cortó la conexión con el cable USB	Połączenie z kablem USB zostało przerwane
+El escáner no contesta: revisa que esté encendido y cerca	Skaner nie odpowiada: sprawdź, czy jest włączony i w pobliżu
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Nie można połączyć ze skanerem: sprawdź, czy urządzenie jest w jego sieci Wi-Fi
+Se cortó la conexión con el escáner	Połączenie ze skanerem zostało przerwane
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Muzyka fabryczna NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	powiadomienia o czasie: {} · wysłane przyciski: {} · plik: {}
+avisos que no se pudieron leer: {}	powiadomienia, których nie udało się odczytać: {}
+NWD: botón {} a la música de fábrica	NWD: przycisk {} do muzyki fabrycznej
+NWD: error {}	NWD: błąd {}
+con carátula	z okładką
+sin carátula	bez okładki
+no se pudo leer ({})	nie udało się odczytać ({})
+Recorrido	Dystans
+En marcha	Czas jazdy
+Promedio	Średnia
+Altitud	Wysokość
+Tu viaje	Twoja podróż
+Tu viaje (GPS)	Twoja podróż (GPS)
+Motor (escáner OBD)	Silnik (skaner OBD)
+Poner el viaje en cero	Wyzeruj podróż
+Datos del inicio	Dane na ekranie głównym
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatycznie: dane silnika przy włączonym skanerze OBD; w przeciwnym razie dane podróży
+Ajustes de StradaOS	Ustawienia StradaOS
+Ajustes de la pantalla (Android)	Ustawienia ekranu (Android)
+Ajustar	Dostosuj
+Según la hora	Według pory dnia
+Día	Dzień
+Tarde	Wieczór
+Noche	Noc
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Według pory dnia: dzień, wieczór (także o świcie) i noc. Jeśli ustawisz też Wygląd → Tryb na Auto, w dzień przełączy się na jasny
+Esconder las tarjetas	Ukrywanie kart
+Hacia dónde se van	W którą stronę znikają
+Hacia abajo	W dół
+Hacia arriba	W górę
+¿Qué abrimos aquí?	Co tu otworzyć?
+Mostrar u ocultar	Pokaż lub ukryj
+Mostrar u ocultar las dos	Pokaż lub ukryj obie
+Cambiar de lado	Zamień strony
+Una sobre otra	Jedna nad drugą
+En esta pantalla no caben dos apps una sobre otra	Na tym ekranie nie zmieszczą się dwie aplikacje jedna nad drugą
+Con {} eliges desde la barra qué va en cada tarjeta	Z motywem {} wybierasz na pasku, co trafi na każdą kartę
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Otwarcie innej aplikacji na karcie wymaga Androida 9 lub nowszego. Tutaj możesz umieścić mapę lub filmy StradaOS
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Aby można było ją przesuwać i ukrywać, zamknij aplikację w Ostatnich i otwórz ją ponownie ze StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Dwie aplikacje naraz, każda na swojej karcie: na pasku wybierasz, która trafi na którą stronę, pokazujesz je, ukrywasz, zamieniasz stronami albo ustawiasz jedną nad drugą. Na karcie możesz też umieścić mapę StradaOS lub filmy z pamięci. Bez kart zostaje czysty pulpit: prędkościomierz w kształcie pierścienia podświetlony twoim kolorem, godzina z punktów, dane podróży lub silnika, przeglądy i muzyka, na gradiencie zmieniającym się w dzień, wieczorem i w nocy. Aplikacje na kartach wymagają Androida 9 lub nowszego z oknami swobodnymi; na innych ekranach karty pokazują mapę i filmy StradaOS.
+Video	Wideo

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ['site/**', 'docs/web/**', 'changelogs/**', '.github/scripts/paginas.py', '.github/workflows/pages.yml']
+  schedule:
+    - cron: '23 10 * * *'   # una vez al día: refresca estrellas y descargas (datos.json)
   workflow_dispatch:
 
 permissions:

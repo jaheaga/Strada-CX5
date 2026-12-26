@@ -1,0 +1,47 @@
+<!--title: Download StradaOS-->
+<!--desc: Download StradaOS for free for your car's Android screen: requirements, how to check the file is the official one, StradaOS Link for your phone and older versions.-->
+<h1>Download StradaOS</h1>
+<p class="muted">Free, no accounts and no ads inside the app. Works from Android 4.1.</p>
+
+<div class="gp-f"><a class="gp" href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener"><img alt="Get StradaOS on Google Play" height="54" src="@img/google-play-en.svg" width="182"/></a><a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" rel="noopener">Download the latest version (APK)</a></div>
+<p class="muted">Google Play: Android 6 or newer. APK: from Android 4.1.</p>
+<p class="muted">The file is called <code>StradaOS-x.y.z.apk</code> and is about 3.5 MB. It always comes from the releases section of the official GitHub repository.</p>
+
+<div class="box">
+<p><b>There are only three official places:</b> this site (stradaos.org), <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a> and <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. StradaOS is not for sale. If a site charges you for it or offers a “StradaOS Pro”, it isn't ours.</p>
+</div>
+
+<h2>Before you download: will it work on your screen?</h2>
+<ul>
+<li><b>Android 4.1 or newer.</b> Many head units say “Android 10” on the box and run Android 4.2 or 4.4 inside. That's fine: StradaOS is made for exactly those. If you don't know what yours has, read <a href="@/guias/pantalla-android-real.html">how to tell which Android your screen really runs</a>.</li>
+<li><b>It must let you install APK files.</b> “MP5” screens (no app store, no file manager) aren't Android and won't work.</li>
+<li><b>A USB drive</b> or internet on the screen, for example your phone's hotspot.</li>
+<li>Any size and orientation: landscape, portrait or extra wide (1280×480).</li>
+</ul>
+
+<h2>How to install it, in short</h2>
+<ol class="steps">
+<li>Download the APK on your computer or phone and copy it to a USB drive.</li>
+<li>On the car screen, open its file manager and copy the APK to internal storage (many head units won't install straight from USB).</li>
+<li>Tap it. If a warning appears, allow <i>Unknown sources</i> in the screen's security settings.</li>
+<li>Install, press the screen's Home button and choose <b>StradaOS → Always</b>.</li>
+</ol>
+<p>The full steps, including what to do if the screen goes back to the factory menu at startup, are in the <a href="@/guia.html">install and user guide</a>.</p>
+
+<!--ad-->
+
+<h2>How to check the file is the official one</h2>
+<p>Every version is built and signed automatically on GitHub with the same key, so a tampered copy <b>can't be installed over</b> yours: Android rejects it. If you want to check by hand, the SHA-256 fingerprint of the signing certificate is:</p>
+<p><code style="word-break:break-all">1B:8B:AE:C0:FD:B9:E7:9A:03:FC:0A:E2:C7:7D:B1:C3:C4:B1:EF:AA:F2:69:24:2C:8A:20:4C:B7:FE:60:5D:99</code></p>
+<p>On a computer with the Android tools, <code>apksigner verify --print-certs StradaOS-x.y.z.apk</code> must show that same fingerprint. All the code is public in the <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">repository</a>.</p>
+
+<h2>StradaOS Link, for your phone</h2>
+<p>StradaOS Link is a free app for your Android phone (5 or newer) that shows the phone's screen inside StradaOS over Wi-Fi, with no internet and no cables. With Android 7 or newer you can also control the phone from the car screen.</p>
+<a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk" rel="noopener">Download StradaOS Link</a>
+<p>How to set it up: <a href="@/guias/stradaos-link.html">StradaOS Link step by step</a>.</p>
+
+<h2>Google Play</h2>
+<p>StradaOS is now on <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a>, for screens with Android 6 or newer that have the Play Store. The Google Play and GitHub versions come from the same code; what changes is how they update and how paid themes are bought. Head units with Android 4 or 5 can install StradaOS with the APK. StradaOS Link is coming to Google Play soon; for now, download it from this page.</p>
+
+<h2>Updates and older versions</h2>
+<p>You don't need to come back here to update: when a version comes out, StradaOS tells you on the screen with its changes and a QR code in case the head unit can't download it. It installs over the old one without losing your settings. Everything that changed is in <a href="@/novedades.html">What's new</a>, and every older version is still on <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a> in case you need to go back.</p>

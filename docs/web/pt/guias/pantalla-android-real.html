@@ -1,0 +1,54 @@
+<!--title: Sua central multimídia é Android de verdade? Como saber qual versão ela tem-->
+<!--desc: Muitas centrais chinesas dizem «Android 10» na caixa e por dentro rodam Android 4.2. Como descobrir a versão real da sua tela, o que significa o nível de API e como reconhecer uma tela MP5.-->
+<!--date: 2026-12-21-->
+<h1>Sua central multimídia é Android de verdade? Como saber qual versão ela tem</h1>
+<p class="muted">Guia · 6 minutos de leitura</p>
+
+<p>É a dúvida que mais chega ao StradaOS: «minha central diz Android 10, mas quase não instala nada». A explicação quase sempre é a mesma. Muitas telas baratas para carro <b>mostram uma versão do Android que não é a que elas têm por dentro</b>. O fabricante muda o texto de «Sobre o dispositivo» para a central parecer mais nova, mas o sistema continua sendo Android 4.2 ou 4.4. Veja como descobrir a verdade em cinco minutos e o que esperar da sua tela.</p>
+
+<h2>Os sinais de uma versão falsa</h2>
+<ul>
+<li><b>A Play Store não abre</b> ou mostra «Erro no servidor». O Google deixou de dar suporte à loja no Android 4.x há anos.</li>
+<li><b>Ao instalar um APK aparece «Erro de análise»</b> (<i>Parse error</i>). Quase sempre significa que o app pede um Android mais novo do que a tela tem de verdade.</li>
+<li><b>O menu parece de 2012</b>: ícones brilhantes, letras pequenas e transições lentas.</li>
+<li><b>Ela diz ter 4 GB de RAM ou mais, mas tudo fica lento.</b> Algumas centrais também inflam a memória que mostram.</li>
+</ul>
+<p>Se você reconhece dois ou mais desses sinais, é muito provável que sua central tenha Android 4.x por dentro.</p>
+
+<h2>O dado que não mente: o nível de API</h2>
+<p>Cada versão do Android tem um número interno chamado <b>nível de API</b>. Os apps leem esse número direto do sistema para saber o que podem usar, por isso ele é muito mais difícil de falsificar do que o texto das configurações. Esta tabela mostra a que versão corresponde cada número:</p>
+<table class="tbl">
+<thead><tr><th>API</th><th>Versão real</th><th>Comum em centrais</th></tr></thead>
+<tbody>
+<tr><td>16 · 17 · 18</td><td>Android 4.1 · 4.2 · 4.3</td><td>Modelos baratos com chip Autochips (AC8227) ou MediaTek antigo. Muito comuns.</td></tr>
+<tr><td>19</td><td>Android 4.4</td><td>Modelos de alguns anos atrás com Allwinner T3 ou RK3188.</td></tr>
+<tr><td>21 · 22 · 23</td><td>Android 5.0 · 5.1 · 6.0</td><td>Poucas centrais; mais comum em tablets usados no carro.</td></tr>
+<tr><td>25 · 27 · 28</td><td>Android 7.1 · 8.1 · 9</td><td>Intermediárias de alguns anos atrás (PX5, PX6, MTK).</td></tr>
+<tr><td>29 · 30 · 31 · 33 · 34</td><td>Android 10 · 11 · 12 · 13 · 14</td><td>Modelos atuais com chips Unisoc (UIS7862, UIS8581) ou Qualcomm.</td></tr>
+</tbody>
+</table>
+
+<h2>Como ver o nível de API da sua tela</h2>
+<ol class="steps">
+<li>Instale o StradaOS (ele funciona a partir do Android 4.1, então instala mesmo que a versão mostrada seja falsa). Os passos estão no <a href="@/guia.html">guia de instalação</a>.</li>
+<li>Abra <b>StradaOS → Configurações → Sobre</b>.</li>
+<li>Procure o número da API. Por exemplo, «API 17» quer dizer Android 4.2, diga o que disser a caixa.</li>
+</ol>
+<p>Se preferir não instalar nada, em alguns modelos dá para tocar várias vezes em «Número da versão» nas configurações da tela para ativar as opções do desenvolvedor, que às vezes mostram dados reais. Não é confiável em todas as marcas: algumas centrais também mudam esse texto.</p>
+
+<!--ad-->
+
+<h2>E se não instala nenhum APK? As telas MP5</h2>
+<p>Algumas centrais parecem telas Android, mas <b>não têm Android</b>. São conhecidas como «MP5» ou «Linux». Elas têm um menu próprio com rádio, Bluetooth, vídeo e às vezes «espelhamento» do celular, mas não têm gerenciador de arquivos nem loja, e tocar num APK não faz nada. Nem o StradaOS nem nenhum app Android funciona nelas. Na dúvida, procure na caixa ou no manual a palavra «Android» ao lado de uma quantidade de RAM (1 GB, 2 GB…). Se não estiver lá, provavelmente é MP5.</p>
+
+<h2>O que a versão real significa para você</h2>
+<ul>
+<li><b>Android 4.1 a 4.4:</b> a maioria dos apps novos já não instala, mas o StradaOS sim, e foi feito justamente para esse caso. Para Waze, Google Maps ou Spotify o caminho é o Android Auto com o celular (leia <a href="@/guias/android-auto-carplay.html">Android Auto e CarPlay em centrais Android</a>) ou o StradaOS Link. O que não tem solução é a Play Store: nenhum app consegue trazê-la de volta. Mais detalhes em <a href="@/guias/android-4.html">StradaOS no Android 4.x</a>.</li>
+<li><b>Android 5 a 9:</b> muitos apps instalam e o StradaOS funciona com todas as funções, incluindo a música de qualquer app.</li>
+<li><b>Android 10 ou mais novo de verdade:</b> você tem uma central moderna. Com o StradaOS também dá para abrir Waze ou Google Maps numa janela dentro do tema Cristal, nas telas que aceitam janelas livres.</li>
+</ul>
+
+<h2>Outros dados que vale anotar</h2>
+<p>Se um dia precisar de ajuda, junto com o número da API anote a marca da central, a resolução (por exemplo 1024×600 ou 1280×720) e, se aparecer nas configurações da tela, o chip (AC8227, T3, UIS7862…). Com isso sabemos de que família é a sua central e quais ajustes servem para ela. O guia de <a href="@/guias/tipos-de-pantalla.html">tipos de tela</a> explica as famílias mais comuns.</p>
+
+<div class="note">Resumindo: a caixa e as configurações podem mentir, o número da API não. Com ele você sabe quais apps vai poder usar e quais ajustes do StradaOS combinam com você.</div>

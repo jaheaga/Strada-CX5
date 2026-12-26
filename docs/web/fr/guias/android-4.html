@@ -1,0 +1,53 @@
+<!--title: StradaOS sur les autoradios sous Android 4.1, 4.2 et 4.4-->
+<!--desc: Ce qui fonctionne et ce qui ne fonctionne pas sur un autoradio sous Android 4.x, pourquoi la carte ou la météo échouent sur certains, comment l'accélérer et comment installer et mettre à jour sans Play Store.-->
+<!--date: 2026-12-21-->
+<h1>StradaOS sur les autoradios sous Android 4.1, 4.2 et 4.4</h1>
+<p class="muted">Guide · 7 minutes de lecture</p>
+
+<p>StradaOS est né sur un autoradio sous Android 4.2 (API 17) avec une puce Autochips AC8227, celle que l'on trouve dans des milliers de voitures équipées d'écrans génériques. C'est pourquoi chaque version est d'abord testée sous Android 4.1 et 4.2. Mais ces versions ont des limites qu'aucune application ne peut contourner, et il vaut mieux les connaître pour ne pas perdre de temps. Si vous ne connaissez pas encore la version de votre autoradio, commencez par <a href="@/guias/pantalla-android-real.html">comment connaître la vraie version d'Android de votre écran</a>.</p>
+
+<h2>Ce qui fonctionne</h2>
+<ul>
+<li>Tout StradaOS : accueil, thèmes, carte en ligne et hors ligne, navigation vocale, compteur de vitesse, météo, lecteur, scanner OBD-II, entretiens et sauvegardes.</li>
+<li>La musique des applications d'usine (radio, Bluetooth, USB) dans le lecteur de l'accueil, avec ses boutons.</li>
+<li>Android Auto filaire avec Open Headunit, si le processeur de l'autoradio supporte la vidéo.</li>
+<li>StradaOS Link pour voir l'écran du téléphone.</li>
+</ul>
+
+<h2>Ce qui n'a pas de solution</h2>
+<ul>
+<li><b>Le Play Store.</b> Google a arrêté la prise en charge d'Android 4.x et la boutique ne télécharge plus d'applications. Aucune application, StradaOS compris, ne peut la ramener.</li>
+<li><b>Les applications récentes.</b> Les versions actuelles de Waze, Google Maps, Spotify ou YouTube exigent Android 5, 6 ou plus. Les anciennes versions qui circulent cessent souvent de fonctionner parce que leurs services ont changé. La solution pratique est de les utiliser depuis le téléphone : avec Android Auto ou StradaOS Link.</li>
+<li><b>CarPlay sans matériel.</b> Il faut une puce Apple dans l'autoradio ou un adaptateur USB, quelle que soit la version d'Android.</li>
+</ul>
+
+<h2>Pourquoi la carte ou la météo peuvent échouer (et ce que fait StradaOS)</h2>
+<p>Presque tous les services internet exigent aujourd'hui des connexions chiffrées modernes (TLS 1.2 avec des certificats récents). Android 4.1 à 4.4 a cette technologie désactivée ou des certificats expirés, si bien que beaucoup d'anciennes applications ne chargent rien. StradaOS règle le problème lui-même : il active TLS 1.2, embarque ses propres certificats racine et, si un serveur de cartes refuse la connexion, en essaie automatiquement un autre. Vérifiez tout de même deux choses :</p>
+<ul>
+<li><b>La date et l'heure de l'autoradio.</b> Si l'écran démarre avec une date ancienne, les connexions sécurisées échouent car les certificats semblent « venir du futur ». Activez l'heure automatique du réseau ou du GPS dans les paramètres de l'écran.</li>
+<li><b>Une vraie connexion internet.</b> Le partage de connexion du téléphone fonctionne bien. Appuyez longuement sur la carte de StradaOS pour voir son diagnostic : il indique quel serveur a répondu et lequel non.</li>
+</ul>
+<p>Si votre autoradio a rarement internet, <a href="@/guias/mapa-sin-conexion.html">téléchargez la carte hors ligne</a> : elle ne dépend d'aucun serveur et sollicite moins le processeur.</p>
+
+<!--ad-->
+
+<h2>La musique sous Android 4.x</h2>
+<p>Depuis Android 5, les applications signalent ce qu'elles jouent via un système standard (les « sessions multimédia »). Sous Android 4.1 et 4.2, ce système n'existe pas, donc StradaOS utilise d'autres chemins : l'ancienne télécommande d'Android, encore utilisée par beaucoup d'applications d'usine, et les annonces propres aux fabricants d'autoradios (par exemple Clinkway sur les écrans à puce Autochips). C'est pourquoi, sur ces appareils, le titre et les boutons fonctionnent avec la radio, le Bluetooth et l'USB d'usine. Ce qui joue dans Android Auto apparaît si vous activez l'option de pochette dans Paramètres → Musique. Plus de détails dans <a href="@/guias/musica-bluetooth.html">musique Bluetooth et boutons du lecteur</a>.</p>
+
+<h2>Comment l'accélérer</h2>
+<p>Les autoradios sous Android 4.x ont souvent 1 Go de RAM et un processeur quatre cœurs modeste. StradaOS pèse environ 3,5 Mo et est écrit en Java pur, sans bibliothèques lourdes, mais c'est la carte en ligne qui sollicite le plus l'appareil. S'il vous paraît lent :</p>
+<ol class="steps">
+<li>Utilisez le thème <b>Classique</b>, le plus léger.</li>
+<li>Dans Paramètres → Carte et météo, désactivez la carte en ligne dans <b>Performances</b> : l'accueil devient beaucoup plus léger et le compteur de vitesse continue de fonctionner.</li>
+<li>Si vous voulez une carte, utilisez la <b>carte hors ligne</b> plutôt que celle d'internet.</li>
+<li>Désactivez les animations et les noms des rues que vous croisez.</li>
+<li>Fermez l'application « miroir » d'usine si vous ne l'utilisez pas : sur beaucoup d'appareils, elle reste ouverte et occupe de la mémoire.</li>
+</ol>
+
+<h2>Installer et mettre à jour sans Play Store</h2>
+<p>L'installation se fait avec une clé USB (les étapes sont dans le <a href="@/guia.html">guide d'installation</a>). Deux détails propres à ces appareils : copiez l'APK dans la mémoire interne avant de le toucher, car beaucoup n'installent pas depuis la clé, et activez les <i>Sources inconnues</i> dans Sécurité. Pour mettre à jour, rien à refaire : StradaOS vérifie s'il existe une nouvelle version et, si le navigateur de l'autoradio ne peut pas la télécharger, affiche un code QR pour la récupérer avec le téléphone et la copier par USB. Elle s'installe par-dessus sans perdre vos réglages.</p>
+
+<h2>Si le menu d'usine revient au démarrage</h2>
+<p>Beaucoup d'autoradios sous Android 4.x ouvrent leur propre menu au démarrage même si vous avez choisi un autre écran d'accueil. Activez <b>Paramètres → Système → Ouvrir StradaOS au démarrage</b> et StradaOS passera au premier plan dès que l'appareil aura fini de démarrer.</p>
+
+<div class="note">En résumé : sous Android 4.x, StradaOS vous donne un accueil moderne et toutes ses fonctions, mais les applications récentes doivent venir du téléphone. Gardez la date de l'autoradio à jour et utilisez la carte hors ligne pour plus de rapidité.</div>

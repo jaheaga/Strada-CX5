@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Quel scanner OBD-II acheter et comment le connecter à l&#x27;autoradio · StradaOS</title>
+<meta content="Bluetooth classique, BLE, Wi-Fi ou USB : quel scanner ELM327 fonctionne avec un autoradio Android, comment l&#x27;appairer, quelles données et alertes affiche StradaOS et comment lire les codes défaut sans internet." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Quel scanner OBD-II acheter et comment le connecter à l&#x27;autoradio · StradaOS" property="og:title"/>
+<meta content="Bluetooth classique, BLE, Wi-Fi ou USB : quel scanner ELM327 fonctionne avec un autoradio Android, comment l&#x27;appairer, quelles données et alertes affiche StradaOS et comment lire les codes défaut sans internet." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/fr/guias/escaner-obd2.html" property="og:url"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/fr/guias/escaner-obd2.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/escaner-obd2.html"/>
+<link href="/web.css" rel="stylesheet"/>
+
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Quel scanner OBD-II acheter et comment le connecter à l'autoradio", "description": "Bluetooth classique, BLE, Wi-Fi ou USB : quel scanner ELM327 fonctionne avec un autoradio Android, comment l'appairer, quelles données et alertes affiche StradaOS et comment lire les codes défaut sans internet.", "inLanguage": "fr", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/fr/guias/escaner-obd2.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=fr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=fr">Accueil</a></li><li><a href="/fr/guias/" class="on" aria-current="page">Guides</a></li><li><a href="/en/preguntas.html">FAQ</a></li><li><a href="/en/novedades.html">Nouveautés</a></li><li><a href="/fr/acerca.html">À propos</a></li><li><a href="/fr/donar.html">Faire un don</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Langues"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>FR</button><div class="lang-menu"><a href="/guias/escaner-obd2.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guias/escaner-obd2.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/fr/guias/escaner-obd2.html" hreflang="fr" lang="fr" class="on"><b>FR</b>Français</a><a href="/it/guias/escaner-obd2.html" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="/pt/guias/escaner-obd2.html" hreflang="pt" lang="pt-BR"><b>PT</b>Português</a><a href="/ar/guias/escaner-obd2.html" hreflang="ar" lang="ar"><b>AR</b>العربية</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Basculer entre mode clair et sombre"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/fr/descargar.html" aria-label="Télécharger"><i data-ico="download" data-s="20"></i><span>Télécharger</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menu"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/fr/guias/">Guides</a><h1>Quel scanner <span class="nb">OBD-II</span> acheter et comment le connecter à l'autoradio</h1><p class="muted">Guide · 8 minutes de lecture</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><img src="/img/obd-panel-en.webp" alt="" width="1536" height="900"/></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>Sur cette page</b><ol><li><a href="#s1">D'abord : le type de connexion</a></li><li><a href="#s2">Le connecter pas à pas</a></li><li><a href="#s3">Ce que StradaOS vous montre</a></li><li><a href="#s4">Les codes défaut, sans internet</a></li><li><a href="#s5">S'il se déconnecte ou ne se connecte pas</a></li></ol></aside><article class="doc"><p>Presque toutes les voitures fabriquées depuis le milieu des années 2000 ont une prise de diagnostic appelée <b>OBD-II</b>, généralement sous le volant. Avec un petit scanner de quelques euros, l'autoradio peut lire la température du moteur, la tension de la batterie, le régime et les codes défaut, et vous prévenir à voix haute si quelque chose ne va pas. Ce guide vous aide à en choisir un qui fonctionne vraiment avec un autoradio Android, là où la plupart des gens se trompent.</p>
+
+<h2 id="s1">D'abord : le type de connexion</h2>
+<table class="tbl">
+<thead><tr><th>Type</th><th>Compatible ?</th><th>Détails</th></tr></thead>
+<tbody>
+<tr><td>Bluetooth classique (SPP, « 2.0 », « 3.0 »)</td><td>Oui, le plus recommandé</td><td>S'appaire comme un casque, avec le code 1234 ou 0000. Fonctionne dès Android 4.1.</td></tr>
+<tr><td>Wi-Fi</td><td>Oui</td><td>L'autoradio se connecte au réseau du scanner (presque toujours 192.168.0.10, port 35000). Pendant ce temps, l'autoradio n'a pas internet en Wi-Fi.</td></tr>
+<tr><td>Câble USB</td><td>Oui</td><td>Idéal si le Bluetooth de l'autoradio ne voit pas le scanner (fréquent sur les FYT). Choisissez-en un avec puce CH340, FTDI, PL2303 ou CP2102.</td></tr>
+<tr><td>Bluetooth 4.0 / BLE uniquement, ou « iPhone uniquement »</td><td>Non</td><td>Ils ne fonctionnent qu'avec leur propre application de téléphone.</td></tr>
+</tbody>
+</table>
+<p>Modèles que la communauté utilise avec succès : Vgate iCar Pro Bluetooth 3.0, Veepeak Mini Bluetooth et OBDLink LX ou MX+. Les clones très bon marché marqués « ELM327 v2.1 » fonctionnent parfois, parfois non : certains ne comprennent pas toutes les commandes ou se déconnectent seuls. Si vous en achetez un, mieux vaut mettre un peu plus.</p>
+
+<h2 id="s2">Le connecter pas à pas</h2>
+<ol class="steps">
+<li>Branchez le scanner sur la prise OBD-II (sous le volant, parfois derrière un cache) et mettez le contact ou démarrez le moteur.</li>
+<li><b>Bluetooth :</b> appairez-le depuis les paramètres Bluetooth de l'écran avec le code 1234 ou 0000. <b>Wi-Fi :</b> connectez l'écran au réseau du scanner. <b>USB :</b> branchez-le et acceptez l'autorisation.</li>
+<li>Dans StradaOS, allez dans <b>Paramètres → Votre véhicule → Scanner OBD-II</b>, activez la surveillance du moteur et choisissez votre scanner.</li>
+<li>Ouvrez le panneau du véhicule avec l'onglet au bord de l'écran. Les trois grandes jauges (liquide de refroidissement, batterie et régime) doivent bouger en quelques secondes.</li>
+</ol>
+<p>Pas encore de scanner ? La même section propose une <b>voiture simulée</b> pour tout essayer avant d'acheter.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s3">Ce que StradaOS vous montre</h2>
+<ul>
+<li><b>Un panneau par-dessus n'importe quel thème</b> avec liquide de refroidissement, batterie et régime en vert, orange ou rouge, plus d'autres données que donne votre voiture : vitesse, charge moteur, consommation, carburant, air d'admission ou huile.</li>
+<li><b>Des données dans la barre du haut</b>, si vous l'activez, pour garder celles de votre choix sous les yeux sans ouvrir le panneau.</li>
+<li><b>Des graphiques</b> jusqu'à trois données à la fois, de 1 à 30 minutes.</li>
+<li><b>Des alertes sonores et vocales</b> même dans Waze ou en musique : moteur chaud (dès 100 °C), batterie qui ne charge pas (12,6 V ou moins moteur tournant), régime très élevé ou nouveau code défaut. Une alerte ne se déclenche que si la valeur reste hors limites un moment, pour qu'un pic d'une seconde ne vous inquiète pas. Chaque alerte et chaque seuil sont modifiables.</li>
+</ul>
+
+<h2 id="s4">Les codes défaut, sans internet</h2>
+<p>Quand le voyant moteur s'allume, le calculateur enregistre un code comme <code>P0420</code>. StradaOS les lit (confirmés et en attente) et explique chacun sans connexion : environ 80 codes courants avec leur gravité et quoi faire en espagnol, et plus de 2 000 codes génériques avec leur description en anglais. Pour une explication adaptée à votre modèle, vous pouvez configurer une intelligence artificielle avec votre propre clé (Groq propose une option gratuite ; Claude ou OpenAI aussi). La réponse est enregistrée sur l'écran pour la prochaine fois.</p>
+<p>Vous pouvez effacer les codes depuis StradaOS, mais seulement moteur coupé et après confirmation. Effacer un code ne règle pas la cause : si le problème persiste, le voyant se rallumera.</p>
+
+<h2 id="s5">S'il se déconnecte ou ne se connecte pas</h2>
+<ul>
+<li><b>Il n'apparaît pas dans la liste :</b> sur beaucoup d'autoradios, le Bluetooth ne cherche que des téléphones. Essayez de l'appairer depuis l'application Bluetooth d'usine ou utilisez un scanner USB.</li>
+<li><b>Il se connecte mais sans données :</b> le moteur ou le contact doivent être allumés. Dans Paramètres → Scanner OBD-II → Avancé, vous pouvez choisir le protocole à la main si la détection automatique échoue.</li>
+<li><b>La connexion se perd avec le temps :</b> depuis la version 2.54, StradaOS se reconnecte seul quand l'écran s'allume, quand le Bluetooth revient ou après 45 secondes sans données.</li>
+<li><b>La batterie de la voiture :</b> certains scanners consomment même voiture éteinte. Si la voiture reste immobile plusieurs jours, débranchez-le.</li>
+</ul>
+
+<div class="note">Le scanner vous informe, il ne répare pas la voiture. En cas d'alerte grave (moteur très chaud ou batterie qui ne charge pas), arrêtez-vous dans un endroit sûr et consultez un mécanicien.</div></article></div><nav class="wrap more"><h2>Plus de guides</h2><div class="carril"><a class="gcard" href="/fr/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Votre autoradio est-il vraiment sous Android ? Comment connaître sa version</b></a><a class="gcard" href="/fr/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS sur les autoradios sous Android 4.1, 4.2 et 4.4</b></a><a class="gcard" href="/fr/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Autoradios Android : les familles les plus courantes et ce qu&#x27;on peut en attendre</b></a><a class="gcard" href="/fr/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>La musique Bluetooth sur l&#x27;autoradio : titre, pochette et boutons</b></a><a class="gcard" href="/fr/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android Auto et CarPlay sur les autoradios Android chinois : ce qui est possible et ce qui ne l&#x27;est pas</b></a><a class="gcard" href="/fr/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Carte hors ligne et navigation vocale sur l&#x27;autoradio</b></a><a class="gcard" href="/fr/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link : l&#x27;écran de votre téléphone sur l&#x27;autoradio, sans câble</b></a><a class="gcard" href="/fr/guias/temas.html"><i class="mn"><img src="/img/guias/temas-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Les thèmes de StradaOS : gratuits, payants et comment les essayer avant d&#x27;acheter</b></a><a class="gcard" href="/fr/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>L&#x27;entretien de la voiture à l&#x27;écran : vidange, freins, assurance et plus, sans rien oublier</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Essayez-le sur votre écran</h2><p>Gratuit, sans compte, dès Android 4.1. S'il ne vous convient pas, désinstallez-le et tout reste comme avant.</p></div><div class="fila"><a class="btn btn-a" href="/fr/descargar.html"><i data-ico="download" data-s="22"></i>Télécharger</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=fr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS est gratuit, open source (GPL-3.0) et n&#x27;est pas à vendre. Téléchargez-le uniquement sur stradaos.org ou GitHub. Fait en Colombie 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Produit</b><a href="/fr/descargar.html">Télécharger</a><a href="/fr/guias/">Guides</a><a href="/en/guia.html">Guide d&#x27;installation</a><a href="/en/novedades.html">Nouveautés</a></div><div><b>Projet</b><a href="/fr/acerca.html">À propos</a><a href="/fr/donar.html">Faire un don</a><a href="/fr/contacto.html">Contact</a><a href="/en/preguntas.html">FAQ</a></div><div><b>Communauté</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Signaler un problème</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Mentions légales</b><a href="/en/privacidad.html">Confidentialité</a><a href="/fr/terminos.html">Conditions d&#x27;utilisation</a></div></div>
+<p class="legal">Projet indépendant, non affilié à Google, Apple ni à aucun fabricant de véhicules ou d&#x27;écrans. Android Auto est une marque de Google LLC et CarPlay, d&#x27;Apple Inc. Ne manipulez pas l&#x27;écran en conduisant.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+
+<script src="/web.js"></script>
+
+<script>
+(function(){
+  var O={"es": "/guias/escaner-obd2.html", "en": "/en/guias/escaner-obd2.html", "it": "/it/guias/escaner-obd2.html", "pt": "/pt/guias/escaner-obd2.html", "ar": "/ar/guias/escaner-obd2.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='fr';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

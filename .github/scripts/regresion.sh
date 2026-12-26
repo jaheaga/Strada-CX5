@@ -212,7 +212,7 @@ if part 1; then
   step premium-arco-vel0 arco-vel:0 3
   step premium-arco-cabina arco:0 3
   # ── 2.42: Ajustes según el tema (opciones atenuadas) y Personalización con pestañas ──
-  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal; do
+  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal halo; do
     step "tema-$t" "tema-premium:$t" 6
     step "ajustes-inicio-$t" ajustes:3 4
     scroll; scroll; shot "$(printf %03d $N)-ajustes-inicio-$t-medio"
@@ -293,7 +293,7 @@ if part 1; then
   # ── 2.47.2 (#124, #104): «Abajo» también sin ruta (3D, flecha acostada) ──
   step mapa-3d-abajo-sin-ruta calle-demo:Avenida_Carrera_68 4
   step mapa-3d-centro carro:centro 2
-  for t in faro carbono cards cockpit arco mirage cristal aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  for t in faro carbono cards cockpit arco mirage cristal halo aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
   step mapa-3d-arco-mapa tema-premium:arco 6; step mapa-3d-arco-abierto arco:1 4; step mapa-3d-arco-cierra arco:0 3
   step mapa-3d-cockpit-mapa cabina:1 4
   step mapa-3d-cockpit-cabina cabina:0 3
@@ -325,7 +325,7 @@ if part 1; then
   step cruces-centro carro:centro 2
   step cruces-2d mapa-3d:0 3
   step cruces-norte rumbo:0 3
-  for t in faro carbono cards cockpit arco mirage cristal; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
+  for t in faro carbono cards cockpit arco mirage cristal halo; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
   step cruces-sin-premium tema-premium: 6
   step cruces-demo-fin cruces-demo:0 2
   step cruces-calle-fin calle-demo: 2
@@ -415,7 +415,7 @@ if part 1; then
   adb shell input swipe 330 200 700 200 250; sleep 3
   shot "$(printf %03d $N)-deslizar-mapa"
   # el carrusel en cada tema (página del video y del mapa)
-  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:arco tema-premium:mirage tema-premium:cristal tema-premium: ; do
+  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:arco tema-premium:mirage tema-premium:cristal tema-premium:halo tema-premium: ; do
     n=${t#tema-premium:}; [ -z "$n" ] && n=clasico
     step "centro-$n" "$t" 6
     step "centro-$n-video" centro:video 6
@@ -604,6 +604,75 @@ if part 2; then
     adb uninstall com.nwd.bt.music >/dev/null 2>&1; adb uninstall com.bt.bc03 >/dev/null 2>&1; sleep 2
     adb logcat -d -s NWDFALSO:I >> $NT 2>&1
     step nwd-fin inicio 3
+    # ── 2.56.1 (Jeffer, NWD K2401): música USB de la app de fábrica com.nwd.android.music.ui (app falsa, mismos avisos).
+    # SOPORTE A UNA PANTALLA: (0) la misma clase de avisos en una pantalla SIN esa app: igual que siempre (Android 6 los
+    # pierde; Android 13+ sí los abre); (1) «ANTES» (nwd-musica:0): se pierden; (2) ARREGLO: canción, botones 0 1 2, el
+    # Bluetooth no la tapa mientras suena, al pausar pasa al Bluetooth que acaba de avisar, y en pausa no se lo quita ──
+    MN=$OUT/nwd-musica.txt
+    { bash .github/scripts/nwd-musica-falsa/build.sh /tmp/nwdm-otra.apk com.falso.nwdotra && adb install -r /tmp/nwdm-otra.apk \
+      && bash .github/scripts/nwd-musica-falsa/build.sh /tmp/nwdm.apk; adb push .github/scripts/nwd-musica-falsa/prueba.mp3 /sdcard/Download/nwd-prueba.mp3; } > $MN 2>&1
+    nm_avisa() { local q=$1; shift; adb shell am broadcast -f 32 -n $q/com.visualframe.nwdmusic.Mando "$@" >/dev/null 2>&1; sleep 2; }
+    nm_tiempo() { adb shell am broadcast -a com.nwd.ACTION_REFRESH_WIDGETPLAYTIME --el extra_widgetcurtime $1 --el extra_widgettotaltime 200000 >/dev/null 2>&1; }
+    nm_suena() { rm -f /tmp/nm-para; ( s=30000; while [ ! -f /tmp/nm-para ]; do nm_tiempo $s; s=$((s+1000)); sleep 0.7; done ) & NML=$!; sleep 2; }
+    nm_calla() { touch /tmp/nm-para; wait $NML 2>/dev/null; }
+    # ¿la tarjeta muestra $1? $2 = si | no (lo que debe pasar; «dato» = solo anotar), $3 = descripción. Se le pregunta a la
+    # propia StradaOS (gancho pista-visible): «uiautomator» no puede leer la pantalla mientras el tiempo avanza cada segundo
+    nm_ve() {
+      local r=no v=BIEN l
+      NMK=$((${NMK:-0}+1)); adb shell log -p i -t StradaPista "== mira $NMK =="
+      adb shell am start -n $ACT --es prueba pista-visible >/dev/null 2>&1; sleep 2
+      l=$(adb logcat -d -s StradaPista:I | tr -d '\r' | awk -v m="== mira $NMK ==" 'index($0,m){f=1;next} f' | head -1 | sed 's/^.*StradaPista[^:]*: //')
+      [ -z "$l" ] && r=sin-lectura
+      echo "$l" | grep -q "$1" && r=si
+      if [ "$2" = dato ]; then v=DATO; elif [ "$r" != "$2" ]; then v=FALLA; fi
+      echo "$v | $3: «$1»: $r (debe ser: $2) | tarjeta: $l" >> $MN
+    }
+    LAZY=no; [ "$API" -ge 33 ] && LAZY=si
+    step nwdm-otra-inicio musica-reiniciar 4
+    nm_avisa com.falso.nwdotra --es titulo Cancion_OTRA --es artista Artista_OTRA --ei suena 1
+    step nwdm-otra inicio 3; nm_ve Cancion_OTRA $LAZY "(0) pantalla sin la app, igual que en la 2.56.0"
+    adb uninstall com.falso.nwdotra >/dev/null 2>&1
+    adb install -r /tmp/nwdm.apk >> $MN 2>&1
+    step nwdm-antes nwd-musica:0 4
+    nm_avisa com.nwd.android.music.ui --es titulo Cancion_ANTES --es artista Artista_ANTES --ei suena 1
+    step nwdm-antes-inicio inicio 3; nm_ve Cancion_ANTES dato "(1) ANTES (2.56.0)"
+    step nwdm-arreglo nwd-musica:1 4
+    # el primer aviso de la app al arrancar (sin nada sonando) y luego la canción de verdad
+    nm_avisa com.nwd.android.music.ui --es titulo "1.Vieja.mp3" --ei suena 0 --ei vacio 1
+    nm_avisa com.nwd.android.music.ui --es titulo Cancion_USB.mp3 --es artista Artista_USB --ei suena 1
+    nm_suena
+    step nwdm-suena inicio 3; nm_ve Cancion_USB si "(2) ARREGLO, canción"; nm_ve Artista_USB si "(2) ARREGLO, artista"
+    nm_ve "Cancion_USB.mp3" no "(2) sin la extensión del archivo"
+    adb shell log -p i -t NWDMFALSO "== nwdm botones =="
+    step nwdm-siguiente boton-musica:1 3
+    step nwdm-anterior boton-musica:-1 3
+    step nwdm-play boton-musica:0 3
+    L=$(adb logcat -d -s NWDMFALSO:I | tr -d '\r' | awk -v m="== nwdm botones ==" 'index($0,m){f=1;next} f' | grep -oE "boton -?[0-9]+" | sed 's/boton //' | tr '\n' ' ' | sed 's/ $//')
+    v=FALLA; [ "$L" = "0 1 2" ] && v=BIEN
+    echo "$v | (2) ARREGLO, botones: ${L:-nada} (debe ser 0 1 2)" >> $MN
+    nwd_id3; step nwdm-bt-no-tapa inicio 3; nm_ve Cancion_USB si "(2) suena la USB: el Bluetooth no la tapa"
+    step nwdm-diag diag-reproductor 5 1
+    # etiquetas y carátula del archivo
+    nm_avisa com.nwd.android.music.ui --es titulo "01_archivo.mp3" --es ruta /sdcard/Download/nwd-prueba.mp3 --ei suena 1
+    step nwdm-etiquetas inicio 3; nm_ve "Titulo Etiqueta" si "(2) título de las etiquetas del archivo"
+    nm_ve "Artista Etiqueta" si "(2) artista de las etiquetas del archivo"
+    step nwdm-etiquetas-diag diag-reproductor 5 1
+    # el Bluetooth avisa y la USB se pausa: el usuario se está pasando al Bluetooth
+    nwd_id3; nm_calla
+    nm_avisa com.nwd.android.music.ui --es titulo Cancion_USB.mp3 --es artista Artista_USB --ei suena 0
+    step nwdm-pasa-bt inicio 3; nm_ve Cancion_NWD si "(2) al pausar la USB pasa al Bluetooth que acaba de avisar"
+    nm_avisa com.nwd.android.music.ui --es titulo Cancion_USB.mp3 --es artista Artista_USB --ei suena 0
+    step nwdm-pausa-no-quita inicio 3; nm_ve Cancion_NWD si "(2) la USB en pausa no le quita la tarjeta al Bluetooth"
+    adb shell am broadcast -a com.bt.ACTION_AVRCP_RELEASE >/dev/null 2>&1; sleep 1
+    # sin avisos de tiempo durante 4 s: se marca en pausa; y al cerrarse la app se borra
+    nm_avisa com.nwd.android.music.ui --es titulo Cancion_FIN --es artista Artista_FIN --ei suena 1
+    nm_tiempo 5000; sleep 6
+    step nwdm-sin-tiempo inicio 3; nm_ve Cancion_FIN si "(2) sin avisos de tiempo queda la canción, en pausa"
+    adb shell am broadcast -a com.nwd.action.MEDIA_SERVICE_DIED >/dev/null 2>&1; sleep 1
+    step nwdm-cerrada inicio 3; nm_ve Cancion_FIN no "(2) la app de fábrica se cerró"
+    adb uninstall com.nwd.android.music.ui >/dev/null 2>&1; adb shell rm -f /sdcard/Download/nwd-prueba.mp3; sleep 1
+    step nwdm-fin musica-reiniciar 4
+    adb logcat -d -s NWDMFALSO:I >> $MN 2>&1
   fi
   # ── 2.54 r2: Z-Link con la sesión multimedia VACÍA (app falsa com.falso.zlink, como la de Javier): el reproductor dice
   # «CarPlay · Z-Link» / «Música del celular» mientras suene; los botones siguen yendo por la tecla multimedia ──
@@ -668,6 +737,100 @@ if part 2; then
     step musica254-fin musica-254:0 3
     for P in vieja musica; do adb shell am start -n com.falso.$P/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; done; sleep 3
     adb uninstall com.falso.vieja >/dev/null 2>&1; adb uninstall com.falso.musica >/dev/null 2>&1
+    # ── 2.55.2 (Phil Gable): pantalla TW (com.tw.bt + servicio de comandos com.tw.service.xt, apps falsas) con una app de
+    # música instalada EN LA PANTALLA que suena (com.falso.pantalla, como su Apple Music). SOPORTE A UNA PANTALLA:
+    # (1) ARREGLO: con la canción del Bluetooth TW quieta (no suena) y la tarjeta en «Bluetooth» (como en sus fotos),
+    #     siguiente/anterior/pausa/play deben llegarle a la app de la pantalla y NADA al servicio TW;
+    # (2) con el Bluetooth TW sonando (su tiempo avanza), siguiente sigue yendo al servicio TW (25), como antes;
+    # (3) «ANTES» (tw-app:0, como la 2.55.1): siguiente se va al servicio TW (25), que es el fallo de Phil.
+    # Las pantallas sin com.tw.bt no pasan por aquí: las pruebas de arriba (musica254, zlink, nwd) siguen igual.
+    TT=$OUT/tw-app.txt
+    { bash .github/scripts/tw-falso/build.sh /tmp/tw-xt.apk && adb install -r /tmp/tw-xt.apk \
+      && bash .github/scripts/tw-falso/build.sh /tmp/tw-bt.apk com.tw.bt && adb install -r /tmp/tw-bt.apk \
+      && bash .github/scripts/zlink-falso/build.sh /tmp/pantalla.apk com.falso.pantalla && adb install -r /tmp/pantalla.apk; } > $TT 2>&1
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado sonando >/dev/null 2>&1; sleep 5
+    step tw-app-reiniciar musica-reiniciar 6
+    tw_id3() { adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --es musicTitle Cancion_TW --es musicArtist Celular_TW --ei musicProgress $1 --ei musicDuration 200000 >/dev/null 2>&1; }
+    tw_llego() {   # botones que les llegaron desde la marca $1: «tw:25» (servicio TW) o «app:siguiente» (app de la pantalla)
+      adb logcat -d -s TWFALSO:I ZLINKFALSO:I | tr -d '\r' | awk -v m="$1" 'index($0,m){f=1;next} f' \
+        | sed -nE 's/.*com\.tw\.service\.xt: boton ([0-9]+).*/tw:\1/p; s/.*com\.falso\.pantalla: control ([a-z]+).*/app:\1/p; s/.*com\.falso\.pantalla: ignora ([a-z]+).*/ignora:\1/p; s/.*com\.falso\.pantalla: tecla ([0-9]+).*/tecla:\1/p' | tr '\n' ' ' | sed 's/ $//'
+    }
+    # ── 2.56.1 (#162, jaheaga): com.tw.bt repite cada 90 s la última canción del celular y tapaba la de la app que suena.
+    # ANTES (tw-tapa:0): se ve la vieja; ARREGLO: sigue la de la app; con el Bluetooth TW sonando de verdad, entra como siempre
+    # (volver al frente refresca la tarjeta con la app que suena: por eso se mira sin «inicio», como si el usuario no tocara nada)
+    step tw-tapa-antes tw-tapa:0 4
+    tw_id3 5000; sleep 1; tw_id3 5000; sleep 1; shot "$(printf %03d $N)-tw-tapa-antes-quieto"
+    nm_ve Cancion_TW dato "#162 ANTES (2.56.0)"
+    step tw-tapa-arreglo tw-tapa:1 4
+    tw_id3 5000; sleep 1; tw_id3 5000; sleep 1; shot "$(printf %03d $N)-tw-tapa-arreglo-quieto"
+    nm_ve "Cancion de la pantalla" si "#162 ARREGLO: sigue la canción de la app que suena"
+    step tw-tapa-diag diag-reproductor 5 1
+    ( for s in 40000 41000 42000 43000 44000 45000 46000 47000 48000 49000 50000 51000 52000 53000 54000; do tw_id3 $s; sleep 1; done ) &
+    TWL=$!; sleep 4; shot "$(printf %03d $N)-tw-tapa-suena-bt"; nm_ve Cancion_TW si "#162 el Bluetooth TW suena de verdad: entra como siempre"
+    wait $TWL 2>/dev/null; sleep 4
+    step tw-tapa-vuelve musica-reiniciar 6
+    # (1) arreglo: el Bluetooth TW manda su canción sin avanzar (como los avisos de la TW de Phil) → tarjeta «Bluetooth»
+    tw_id3 5000; sleep 4
+    step tw-app-inicio inicio 3
+    adb shell log -p i -t TWFALSO "== tw arreglo =="
+    step tw-app-siguiente boton-musica:1 3
+    step tw-app-anterior boton-musica:-1 3
+    step tw-app-pausa boton-musica:0 3
+    step tw-app-play boton-musica:0 3
+    step tw-app-diag diag-reproductor 5 1
+    L=$(tw_llego "== tw arreglo =="); v=FALLA; [ "$L" = "app:siguiente app:anterior app:pausa app:play" ] && v=BIEN
+    echo "$v | ARREGLO (2.55.2, pantalla TW con app de la pantalla): ${L:-nada} (debe ser app:siguiente app:anterior app:pausa app:play)" >> $TT
+    # (2) el Bluetooth TW suena (su tiempo avanza cada segundo): siguiente va al servicio TW, como antes
+    ( for s in 20000 21000 22000 23000 24000 25000 26000 27000 28000 29000; do tw_id3 $s; sleep 1; done ) &
+    TWL=$!; sleep 4
+    adb shell log -p i -t TWFALSO "== tw bluetooth =="
+    step tw-bt-siguiente boton-musica:1 2
+    wait $TWL 2>/dev/null; sleep 4
+    L=$(tw_llego "== tw bluetooth =="); v=FALLA; [ "$L" = "tw:25" ] && v=BIEN
+    echo "$v | BLUETOOTH TW SONANDO: ${L:-nada} (debe ser tw:25, como antes)" >> $TT
+    # (2b) r2: la app de la pantalla IGNORA los controles de otras apps (lo que podría hacer Apple Music en la TW de Phil):
+    # tras 2 s sin cambios se prueba la tecla multimedia a su sesión, que sí atiende → «ignora:siguiente tecla:87»
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado sonando --es ignora 1 >/dev/null 2>&1; sleep 3
+    adb shell log -p i -t TWFALSO "== tw ignora =="
+    step tw-ignora-siguiente boton-musica:1 6
+    step tw-ignora-diag diag-reproductor 5 1
+    L=$(tw_llego "== tw ignora =="); v=FALLA; [ "$L" = "ignora:siguiente tecla:87" ] && v=BIEN
+    echo "$v | r2, APP QUE IGNORA LOS CONTROLES: ${L:-nada} (debe ser ignora:siguiente tecla:87)" >> $TT
+    # r3: ya aprendió que a esta app le sirve la tecla: el siguiente va directo (sin «ignora»); y la pausa manda la tecla
+    # exacta PAUSE (127), no la que alterna, y deja la app en pausa
+    adb shell log -p i -t TWFALSO "== tw recuerda =="
+    step tw-recuerda-siguiente boton-musica:1 3
+    step tw-recuerda-pausa boton-musica:0 6
+    L=$(tw_llego "== tw recuerda =="); v=FALLA; [ "$L" = "tecla:87 ignora:pausa tecla:127" ] && v=BIEN
+    echo "$v | r3, RECUERDA EL CAMINO Y PAUSA EXACTA: ${L:-nada} (debe ser tecla:87 ignora:pausa tecla:127)" >> $TT
+    # Android 6: «state=2»; Android 14: «{state=PAUSED(2)»
+    S=$(adb shell dumpsys media_session 2>/dev/null | tr -d '\r' | grep -A40 "com.falso.pantalla" | grep -oE "state=([A-Z_]+\()?[0-9]+" | head -1)
+    v=FALLA; case "$S" in state=2|state=PAUSED\(2) v=BIEN;; esac
+    echo "$v | r3, LA APP QUEDÓ EN PAUSA: ${S:-?} (debe ser state=2)" >> $TT
+    # r4: sin nada aprendido, «siguiente» aprende el camino 2 y la pausa (que no ha aprendido nada) lo usa directo
+    step tw-olvidar tw-olvidar 2
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado sonando >/dev/null 2>&1; sleep 3
+    adb shell log -p i -t TWFALSO "== tw comparte =="
+    step tw-comparte-siguiente boton-musica:1 6
+    step tw-comparte-pausa boton-musica:0 3
+    L=$(tw_llego "== tw comparte =="); v=FALLA; [ "$L" = "ignora:siguiente tecla:87 tecla:127" ] && v=BIEN
+    echo "$v | r4, PAUSA USA EL CAMINO QUE APRENDIÓ SIGUIENTE: ${L:-nada} (debe ser ignora:siguiente tecla:87 tecla:127)" >> $TT
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es ignora 0 >/dev/null 2>&1; sleep 2
+    step tw-recuerda-play boton-musica:0 3
+    # (3) como la 2.55.1: el fallo de Phil
+    step tw-antes-tapa tw-tapa:0 2
+    step tw-antes tw-app:0 3
+    tw_id3 5000; sleep 2
+    adb shell log -p i -t TWFALSO "== tw antes =="
+    step tw-antes-siguiente boton-musica:1 3
+    L=$(tw_llego "== tw antes =="); echo "ANTES (2.55.1): ${L:-nada} (sin el arreglo se va al servicio TW: tw:25)" >> $TT
+    step tw-antes-fin tw-app:1 3
+    step tw-antes-tapa-fin tw-tapa:1 2
+    adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --ei musicProgress 0 >/dev/null 2>&1
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; sleep 3
+    for P in com.falso.pantalla com.tw.bt com.tw.service.xt; do adb uninstall $P >/dev/null 2>&1; done; sleep 2
+    step tw-app-fin musica-reiniciar 5
+    adb logcat -d -s TWFALSO:I >> $TT 2>&1
     adb logcat -d -s ZLINKFALSO:I >> $ZT 2>&1
     if [ "$API" -ge 27 ]; then adb shell cmd notification disallow_listener $LC
     elif [ -z "$ZOLD" ] || [ "$ZOLD" = "null" ]; then adb shell settings delete secure enabled_notification_listeners
@@ -757,7 +920,7 @@ if part 3; then
   step obd-vel-off obd-vel-demo:0 3
   # ── 2.52 (#105, #115): datos del motor en la barra de arriba de cada tema, su página, el botón y las unidades ──
   step obd-barra obd-barra:1 4
-  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal; do step "obd-barra-$t" "tema-premium:$t" 7; done
+  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal halo; do step "obd-barra-$t" "tema-premium:$t" 7; done
   step obd-barra-sin-premium tema-premium: 6
   step obd-barra-clasico tema-gratis:1 6
   step obd-barra-ajustes obd-ajustes:obd_bar 5; scroll; scroll
@@ -952,6 +1115,56 @@ if part 3; then
   step ventana-ajustes-clasico tema-premium: 6
   step ventana-ajustes-mapa ajustes:7 4
   step ventana-inicio inicio 3
+  # ── 2.57: Halo (sin tarjetas, con el mapa en una, la lista de apps, los fondos por hora en oscuro y claro, vertical y el
+  # engranaje, que abre los ajustes de StradaOS). Las dos ventanas de verdad se prueban en halo.yml ──
+  step premium-halo tema-premium:halo 8
+  step premium-halo-pista pista-demo:Night_Drive 3
+  step premium-halo-rueda halo:rueda 3
+  step premium-halo-rueda-tarjeta halo:rueda-menu 3 1
+  step premium-halo-mapa halo:a=map 6
+  # el video de prueba también en esta parte (los de arriba solo se copian en la parte 1)
+  adb shell mkdir -p /sdcard/Movies >/dev/null 2>&1; adb push "$(dirname "$0")/prueba-video.mp4" /sdcard/Movies/prueba-stradaos.mp4 >/dev/null 2>&1
+  step premium-halo-video-quieto video-vel:0 2
+  step premium-halo-video halo:b=video 10
+  step premium-halo-video-controles video-controles 2
+  step premium-halo-video-solo video-modo:1 5
+  step premium-halo-video-completo video-modo:2 5
+  step premium-halo-video-vuelve video-modo:0 4
+  step premium-halo-video-andando video-vel:40 4
+  step premium-halo-video-esconder halo:ver=1 5
+  step premium-halo-esconder halo:ver=0 5
+  step premium-halo-dos halo:dos 5
+  step premium-halo-lado halo:lado 5
+  step premium-halo-lado-vuelve halo:lado 5
+  step premium-halo-elegir halo:elegir=1 5
+  step premium-halo-cerrar halo:cerrar 3
+  step premium-halo-limpio halo:dos 5
+  for b in dia tarde noche auto; do step "premium-halo-fondo-$b" "pref:hl_bg=$b" 5; done
+  step premium-halo-claro tema:claro 6
+  for b in dia tarde noche auto; do step "premium-halo-claro-$b" "pref:hl_bg=$b" 5; done
+  step premium-halo-oscuro tema:oscuro 6
+  step premium-halo-sin-barra pref:dock_mode=s:none 5
+  step premium-halo-con-barra pref:dock_mode= 5
+  step premium-halo-diez pref:dock_count=10 5
+  step premium-halo-siete pref:dock_count= 5
+  step premium-halo-sin-rep pref:show_player=false 5
+  step premium-halo-con-rep pref:show_player=true 5
+  step premium-halo-sin-vel pref:car_speed=false 5
+  step premium-halo-con-vel pref:car_speed=true 5
+  step premium-halo-motor pref:hl_data=motor 5
+  step premium-halo-viaje pref:hl_data= 5
+  step premium-halo-letra pref:font_size=3 5
+  step premium-halo-letra-normal pref:font_size= 5
+  step premium-halo-ancha sim:5 6
+  step premium-halo-vertical sim:6 7
+  step premium-halo-vertical-mapa halo:ver=0 5
+  step premium-halo-vertical-limpio halo:ver=0 5
+  step premium-halo-horizontal sim:0 7
+  step premium-halo-ajustes ajustes:11 4
+  step premium-halo-galeria pestana-temas:1:halo 4
+  scroll; scroll; scroll; scroll; scroll; shot "$(printf %03d $N)-premium-halo-galeria-abajo"
+  step premium-halo-fin tema-premium: 6
+  step premium-halo-inicio inicio 3
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3
   step desbloquear desbloquear:faro 5 1
@@ -1054,6 +1267,91 @@ if part 3; then
     adb shell ls -l /sdcard/Download/StradaDiag/ > $OUT/saf-diag.txt 2>&1
     adb shell input keyevent 4; sleep 2
   fi
+fi
+# ════ 2.56: accesos propios (#141, #155), errores del escáner USB (#158) y la hora que se cortaba ════
+if part 3; then
+  AT=$OUT/accesos.txt; FB=com.falso.fabrica
+  { bash .github/scripts/fabrica-falsa/build.sh /tmp/fabrica.apk && adb install -r /tmp/fabrica.apk; } > $AT 2>&1
+  fab_marca() { adb shell log -p i -t FABRICA "== $1 =="; }
+  # lo que anotó la app falsa desde la marca $1 (en una línea)
+  fab_desde() { adb logcat -d -s FABRICA:I StradaAccesos:I | tr -d '\r' | awk -v m="== $1 ==" 'index($0,m){f=1;next} f' | sed -E 's/^.*(FABRICA|StradaAccesos)[^:]*: //' | tr '\n' ';'; }
+  fab_debe() {   # nombre, lo que se vio, expresión que debe estar, expresión que no debe estar
+    local v=BIEN; echo "$2" | grep -qE "$3" || v=FALLA; [ -n "$4" ] && echo "$2" | grep -qE "$4" && v=FALLA
+    echo "$v | $1: $2" >> $AT; [ $v = FALLA ] && echo "FALLO accesos ($1): $2" | tee -a $OUT/CIERRES.txt
+  }
+  step acceso-apps acceso-apps 9 1
+  step acceso-nuevo acceso-nuevo 9 1
+  step acceso-pantallas acceso-pantallas:$FB 5 1
+  step acceso-pantallas-ajustes acceso-pantallas:com.android.settings 7 1
+  adb shell am start -n $FB/$FB.F >/dev/null 2>&1; sleep 3     # la app de fábrica ya abierta, como en el carro
+  step acceso-crear-radio acceso-crear:Radio:$FB/$FB.RadioActivity 4
+  step acceso-crear-bt acceso-crear:Bluetooth:$FB/$FB.BluetoothMusicActivity 4
+  step acceso-crear-eq acceso-crear:Ecualizador:$FB/$FB.EqSettingsActivity 4
+  step acceso-crear-interna acceso-crear:Interna:$FB/$FB.InternaActivity 4
+  step acceso-crear-permiso acceso-crear:Permiso:$FB/$FB.ConPermisoActivity 4
+  # la trampa: todas viven en la misma tarea; el acceso debe mostrar SU pantalla y no la que quedó abierta, sin crear otra igual
+  fab_marca bt1; step acceso-abrir-bt acceso-abrir:Bluetooth 5; fab_debe "abre Bluetooth" "$(fab_desde bt1)" "frente BluetoothMusicActivity;"
+  fab_marca radio; step acceso-abrir-radio acceso-abrir:Radio 5; fab_debe "abre Radio con Bluetooth abierto" "$(fab_desde radio)" "frente RadioActivity;"
+  fab_marca bt2; step acceso-abrir-bt-2 acceso-abrir:Bluetooth 5; fab_debe "vuelve a Bluetooth sin crearlo otra vez" "$(fab_desde bt2)" "frente BluetoothMusicActivity;" "crea Bluetooth"
+  fab_marca interna; step acceso-abrir-interna acceso-abrir:Interna 4; fab_debe "pantalla no exportada: avisa" "$(fab_desde interna)" "Interna \(pantalla\): El fabricante" "frente Interna"
+  fab_marca permiso; step acceso-abrir-permiso acceso-abrir:Permiso 4; fab_debe "pantalla con permiso: avisa" "$(fab_desde permiso)" "Permiso \(pantalla\): El fabricante" "frente ConPermiso"
+  # como MacroDroid: la otra app crea el acceso y su dato llega completo
+  step acceso-otra acceso-otra:$FB/$FB.CrearActivity 6
+  adb shell input keyevent 4; sleep 2
+  fab_marca luces; step acceso-abrir-luces acceso-abrir:Luces 5; fab_debe "acceso creado por otra app" "$(fab_desde luces)" "frente MacroActivity macro=Luces;"
+  step acceso-ajustes acceso-ajustes 4 1
+  step acceso-menu acceso-menu:Radio 4 1
+  step acceso-editar acceso-editar:Radio 4 1
+  step acceso-barra-0 acceso-barra:0:Radio 5
+  step acceso-barra-1 acceso-barra:1:Bluetooth 5
+  step acceso-barra-2 acceso-barra:2:Ecualizador 5
+  step acceso-barra-3 acceso-barra:3:Luces 5
+  step acceso-elegir-boton elegir:4 5 1
+  step acceso-cajon cajon 5 1
+  step acceso-cajon-claro-tema tema:claro 5
+  step acceso-cajon-claro cajon 5 1
+  step acceso-editar-claro acceso-editar:Radio 4 1
+  step acceso-oscuro tema:oscuro 5
+  for t in cards cristal faro mirage arco; do step "acceso-tema-$t" "tema-premium:$t" 7; step "acceso-barra-$t" inicio 4; done
+  step acceso-cristal-apps tema-premium:cristal 7; step acceso-cristal-apps-ver cristal:apps+ 4
+  step acceso-sin-premium tema-premium: 6; step acceso-sin-premium-inicio inicio 3
+  step acceso-ajustes-barra ajustes:4 4
+  scroll; scroll; scroll; scroll; scroll; scroll; shot "$(printf %03d $N)-acceso-ajustes-barra-abajo"
+  step acceso-vertical sim:6 7
+  step acceso-cajon-vertical cajon 5 1
+  step acceso-editar-vertical acceso-editar:Radio 4 1
+  step acceso-horizontal sim:0 7
+  if [ "$API" -ge 26 ]; then
+    # Android 8+: «Agregar a la pantalla de inicio» con StradaOS como pantalla de inicio (y después sin serlo)
+    HOLD=$(adb shell cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN | tr -d '\r' | tail -1)
+    adb shell cmd package set-home-activity $ACT >> $AT 2>&1; sleep 3
+    fab_marca fijar; adb shell am start -n $FB/$FB.FijarActivity >/dev/null 2>&1; sleep 6
+    N=$((N+1)); shot "$(printf %03d $N)-acceso-fijar-pregunta"
+    ui_tap "Agregar"; sleep 5; shot "$(printf %03d $N)-acceso-fijar-listo"
+    adb shell input keyevent 4; sleep 2
+    fab_debe "pedido de fijar" "$(fab_desde fijar)" "se puede fijar: true;pedido: true"
+    fab_marca garaje; step acceso-abrir-garaje acceso-abrir:Garaje 5; fab_debe "acceso fijado" "$(fab_desde garaje)" "frente MacroActivity macro=Garaje;"
+    case "$HOLD" in */*) adb shell cmd package set-home-activity $HOLD >> $AT 2>&1;; esac; sleep 3
+    fab_marca nohome; step acceso-abrir-garaje-no acceso-abrir:Garaje 5; fab_debe "fijado sin ser el inicio: avisa" "$(fab_desde nohome)" "Garaje \(fijo\): Android solo deja" "frente Macro"
+  fi
+  # la app se desinstala: el acceso avisa y no cierra StradaOS; y quitarlos deja la barra como siempre
+  adb uninstall $FB >/dev/null 2>&1; sleep 4
+  fab_marca sinapp; step acceso-abrir-sin-app acceso-abrir:Radio 4; fab_debe "app desinstalada: avisa" "$(fab_desde sinapp)" "Radio \(pantalla\): Ese acceso ya no existe"
+  step acceso-borrar acceso-borrar 6
+  step acceso-borrar-cajon cajon 4 1
+  # escáner por cable: los errores en palabras
+  step obd-errores obd-errores 4 1
+  step obd-errores-en idioma:en 6; step obd-errores-en-ver obd-errores 4 1; step obd-errores-es idioma:es 6
+  # la hora que se cortaba: 12 horas con dos dígitos, en los temas que la dibujan grande
+  step hora-12 pref:clock=s:12 4
+  for t in cards mirage arco cockpit; do
+    step "hora-$t" "tema-premium:$t" 7; step "hora-$t-10" hora-demo:22:00 3
+    step "hora-$t-vertical" sim:6 7; step "hora-$t-vertical-10" hora-demo:22:00 3
+    [ $t = cards ] && { step hora-cards-en idioma:en 6; step hora-cards-en-10 hora-demo:22:00 3; step hora-cards-en-9 hora-demo:9:41 3; step hora-cards-es idioma:es 6; }
+    step "hora-$t-horizontal" sim:0 7
+  done
+  step hora-fin hora-demo: 2; step hora-normal pref:clock= 4; step hora-sin-premium tema-premium: 6
+  cat $AT
 fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
 if part 2; then step asistente asistente 5; fi

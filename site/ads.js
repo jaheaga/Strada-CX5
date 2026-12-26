@@ -10,7 +10,7 @@
   var slots = document.querySelectorAll('.ad-slot');
   if (!CLIENT || !SLOT || !slots.length) return;
   var lang = (document.documentElement.lang || 'es').slice(0, 2);
-  var label = {es: 'Publicidad', en: 'Advertisement', pt: 'Publicidade', fr: 'Publicité', tr: 'Reklam', ms: 'Iklan'}[lang] || 'Advertisement';
+  var label = {es: 'Publicidad', en: 'Advertisement', pt: 'Publicidade', fr: 'Publicité', it: 'Pubblicità', ar: 'إعلان', tr: 'Reklam', ms: 'Iklan'}[lang] || 'Advertisement';
   // el script de AdSense ya va en el <head> de cada página (verificación del sitio); solo se agrega si falta
   if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
     var s = document.createElement('script');

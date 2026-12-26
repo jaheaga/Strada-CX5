@@ -1,0 +1,53 @@
+<!--title: Autoradios Android : les familles les plus courantes et ce qu'on peut en attendre-->
+<!--desc: Autochips/Clinkway, TW et TS10, FYT, NWD avec Allwinner T3, tablettes et écrans larges : comment reconnaître votre autoradio, ce qui le distingue et quels réglages de StradaOS lui conviennent. Avec des photos d'utilisateurs.-->
+<!--date: 2026-12-21-->
+<h1>Autoradios Android : les familles les plus courantes et ce qu'on peut en attendre</h1>
+<p class="muted">Guide · 8 minutes de lecture</p>
+
+<p>Deux autoradios peuvent se ressembler de l'extérieur et être très différents à l'intérieur. Ce qui change, ce n'est pas tant la marque sur la boîte (il y en a des centaines) que la <b>puce</b> et le <b>logiciel du fabricant</b> : c'est d'eux que dépendent le comportement du Bluetooth, l'application qui gère Android Auto ou CarPlay et les boutons physiques qui fonctionnent. Ce guide résume ce que nous avons appris en accompagnant des utilisateurs de nombreux pays.</p>
+
+<h2>StradaOS dans de vraies voitures</h2>
+<p>Photos partagées publiquement par la communauté sur Reddit. Nous avons flouté les prénoms des salutations et les plaques.</p>
+<div class="gal">
+<figure><img src="@img/comunidad/carro-tata-nexon.webp" alt="StradaOS avec le thème Cobalto sur l'autoradio d'un Tata Nexon, avec CarPlay via Z-Link" loading="lazy" width="1000" height="750"/><figcaption>Tata Nexon · thème Cobalto avec CarPlay via Z-Link</figcaption></figure>
+<figure><img src="@img/comunidad/carro-winca.webp" alt="StradaOS avec le thème Cobalto sur un autoradio WINCA, avec Poweramp et la tension de la batterie" loading="lazy" width="750" height="1000"/><figcaption>Autoradio WINCA · thème Cobalto avec Poweramp et la tension OBD-II</figcaption></figure>
+<figure><img src="@img/comunidad/carro-buick.webp" alt="StradaOS sur l'écran large d'origine d'une Buick, en miles et degrés Fahrenheit" loading="lazy" width="1000" height="750"/><figcaption>Écran large d'une Buick · miles et °F</figcaption></figure>
+<figure><img src="@img/comunidad/carro-polonia.webp" alt="StradaOS en polonais avec la carte en ligne et une barre d'applications" loading="lazy" width="1000" height="562"/><figcaption>StradaOS en polonais · carte en ligne (floutée)</figcaption></figure>
+<figure><img src="@img/comunidad/carro-toyota-camry.webp" alt="StradaOS en mode clair sur un grand écran installé dans une Toyota Camry" loading="lazy" width="1000" height="750"/><figcaption>Toyota Camry · thème Classique en mode clair</figcaption></figure>
+<figure><img src="@img/comunidad/carro-lada-granta.webp" alt="StradaOS avec le thème Classique sur l'écran d'une Lada Granta" loading="lazy" width="750" height="1000"/><figcaption>Lada Granta · thème Classique</figcaption></figure>
+</div>
+
+<h2>1. Autochips AC8227 (applications « Clinkway »)</h2>
+<p><b>Comment le reconnaître :</b> Android 4.2 à l'intérieur même s'il affiche 6 ou plus, 1 Go de RAM, résolution 1024×600 et applications d'usine dont le paquet commence par <code>com.clw</code>. C'est l'un des modèles les moins chers et les plus courants, et c'est celui de la Kia Picanto sur laquelle StradaOS est testé.</p>
+<p><b>Particularité :</b> la musique Bluetooth ne joue pas tant que l'application Bluetooth d'usine n'est pas ouverte. StradaOS dialogue directement avec le service Bluetooth de Clinkway : il bascule l'audio sur le Bluetooth dès que le téléphone commence à jouer, et ses boutons fonctionnent sans rien ouvrir. Il a un bouton RES pour redémarrer s'il reste noir.</p>
+<p><b>Réglages conseillés :</b> thème Classique ou Aurora, carte hors ligne et « Ouvrir StradaOS au démarrage ».</p>
+
+<h2>2. Autoradios « TW » et TS10 (puces Unisoc UIS7862 et similaires)</h2>
+<p><b>Comment le reconnaître :</b> vrai Android 10 à 14, 2 à 8 Go de RAM, applications d'usine aux paquets comme <code>com.tw</code> et une application de connexion du téléphone comme Z-Link, TLink ou CarLink. Beaucoup sont vendus sous le nom « TS10 », « TS18 » ou sous des marques comme Topway.</p>
+<p><b>Particularité :</b> CarPlay et Android Auto sans fil sont dans l'application de connexion (StradaOS l'ouvre avec son bouton). La musique arrive de plusieurs sources à la fois : l'application Bluetooth d'usine, l'application de connexion et les applications installées sur l'écran. StradaOS affiche celle qui joue et lui envoie les commandes. Si vous voyez « Z-Link · Musique du téléphone », c'est ce qui passe par l'application de connexion.</p>
+<p><b>Réglages conseillés :</b> dans Paramètres → Connexion, choisissez votre application de connexion ; dans Paramètres → Musique, activez « Musique de n'importe quelle application » et accordez l'accès aux notifications. Sous Android 9 ou plus récent, le thème Cristal peut ouvrir Waze ou Google Maps dans une fenêtre.</p>
+
+<!--ad-->
+
+<h2>3. FYT (également avec UIS7862)</h2>
+<p><b>Comment le reconnaître :</b> firmware FYT, avec son propre menu et ses applications radio. Très courant en milieu de gamme.</p>
+<p><b>Particularité :</b> le Bluetooth de l'autoradio est souvent réservé au téléphone et ne voit pas toujours d'autres appareils, comme les scanners OBD-II Bluetooth. Sur ces écrans, un scanner à <b>câble USB</b> fonctionne mieux (puce CH340, FTDI, PL2303 ou CP2102). Nous l'expliquons dans <a href="@/guias/escaner-obd2.html">quel scanner OBD-II acheter</a>.</p>
+
+<h2>4. NWD avec Allwinner T3 (cartes K2001)</h2>
+<p><b>Comment le reconnaître :</b> Allwinner T3 quatre cœurs, Android 10 sur certaines versions, applications Bluetooth NWD (<code>com.nwd</code>) et un service Bluetooth propre.</p>
+<p><b>Particularité :</b> sur certains modèles, l'application « Musique BT » ne répond pas aux touches multimédia standard d'Android, si bien que les boutons de n'importe quel launcher ne faisaient rien. Depuis la version 2.55.1, StradaOS détecte ces autoradios et envoie précédent, pause et suivant directement au service Bluetooth de l'appareil. Cela n'agit que sur ces écrans ; ailleurs, rien ne change.</p>
+
+<h2>5. Autres autoradios Allwinner T3 ou RK3188 sous Android 4.4</h2>
+<p>Il existe des modèles d'il y a quelques années sous Android 4.4 avec des modules Bluetooth de marques comme Goodocom. Ils fonctionnent avec StradaOS, mais chaque module reçoit les commandes à sa manière. Si chez vous le bouton Lecture du lecteur ne lance pas la musique Bluetooth, envoyez-nous le diagnostic du lecteur (étapes dans <a href="@/contacto.html">Contact</a>) : c'est ainsi qu'a été ajoutée la prise en charge de chacune des familles ci-dessus.</p>
+
+<h2>6. Tablettes, écrans verticaux et écrans très larges</h2>
+<p>Beaucoup de gens utilisent une tablette Android fixée au tableau de bord ou un écran vertical façon Tesla. StradaOS s'adapte seul : en portrait, il réorganise l'accueil en colonnes et, sur les écrans très larges (comme 1280×480 ou les écrans d'origine de certaines voitures), il utilise une barre d'applications compacte ou latérale. Sur une tablette, le GPS est celui de la tablette et le son sort par son Bluetooth.</p>
+
+<h2>Comment savoir à quelle famille appartient le vôtre</h2>
+<ol class="steps">
+<li>Regardez le numéro d'API dans StradaOS → Paramètres → À propos (il donne le vrai Android ; lisez <a href="@/guias/pantalla-android-real.html">ce guide</a>).</li>
+<li>Dans les paramètres de l'écran, cherchez « Informations » ou « À propos » et notez la puce ou le « MCU ».</li>
+<li>Exportez le diagnostic (Paramètres → Système → Exporter le diagnostic) : le dossier <code>StradaDiag</code> contient la liste des applications d'usine, qui trahit la famille.</li>
+</ol>
+
+<div class="note">Règle du projet : la prise en charge d'un autoradio précis ne s'active que sur cet autoradio. Ainsi, une correction pour une marque ne change jamais le fonctionnement de StradaOS chez vous.</div>

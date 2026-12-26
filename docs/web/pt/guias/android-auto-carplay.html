@@ -1,0 +1,55 @@
+<!--title: Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá-->
+<!--desc: Como ter Android Auto numa central Android (com o app de fábrica ou com o Open Headunit por cabo), por que o CarPlay precisa de um chip ou adaptador e como resolver «Nenhum app instalado funciona com este acessório USB».-->
+<!--date: 2026-12-21-->
+<h1>Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá</h1>
+<p class="muted">Guia · 7 minutos de leitura</p>
+
+<p>Para a maioria das pessoas, a central do carro serve principalmente para usar Waze, Google Maps e a música do celular na tela grande. Nas centrais Android baratas é justamente isso que mais confunde: apps que prometem CarPlay «sem nada», cabos que não conectam e avisos estranhos no celular. Este guia separa o possível do impossível e mostra como configurar com o StradaOS.</p>
+
+<h2>Primeiro: o StradaOS não substitui o Android Auto</h2>
+<p>O StradaOS é a tela inicial da central. Android Auto e CarPlay são sistemas separados que projetam o celular. O que o StradaOS faz é dar um botão para cada um que abre <b>o app que você escolher</b> em Configurações → Conexão, sem impor nenhum. Assim você pode usar o app da sua central, um gratuito ou um adaptador, e trocar quando quiser.</p>
+
+<h2>Android Auto: três caminhos</h2>
+<h3>1. Sua central já tem</h3>
+<p>Muitas centrais modernas (principalmente com Android 10 ou mais) trazem um app de conexão do fabricante: Z-Link, TLink, CarLink, AutoKit, EasyConnection, Carbit… Costumam funcionar com cabo e algumas sem fio. Escolha esse app em Configurações → Conexão e o botão Android Auto do StradaOS vai abri-lo direto. Se a central permitir, a música e a capa que tocam no Android Auto também aparecem na tela inicial.</p>
+
+<h3>2. Não tem: Open Headunit com cabo</h3>
+<p>O Open Headunit é um app grátis que transforma a central num receptor de Android Auto com um cabo USB, sem comprar nada. Funciona até em centrais com Android 4.2. Os passos:</p>
+<ol class="steps">
+<li>Instale o Open Headunit na central e escolha-o em StradaOS → Configurações → Conexão.</li>
+<li>Use um <b>cabo USB de dados</b> (muitos cabos baratos só carregam) e conecte na porta USB da central.</li>
+<li>Toque em Android Auto no StradaOS e aceite as permissões no celular na primeira vez.</li>
+<li>Se o vídeo estiver lento, baixe a qualidade do Open Headunit para 480p, 30 FPS e H.264: o limite é o processador da central.</li>
+</ol>
+
+<h3>3. Um adaptador</h3>
+<p>Existem adaptadores USB que dão Android Auto sem fio às centrais Android. Normalmente vêm com um app próprio; escolha-o em Configurações → Conexão.</p>
+
+<!--ad-->
+
+<h2>«Nenhum app instalado funciona com este acessório USB»</h2>
+<p>Esse aviso aparece no celular quando o app de «espelhamento» de fábrica (quase sempre EasyConnection ou CarbitLink) pega a porta USB antes do Open Headunit. Para resolver:</p>
+<ol class="steps">
+<li>Nas configurações da central, vá em Apps → EasyConnection (ou o app de espelhamento dela) → <b>Limpar dados</b>.</li>
+<li>Desligue e ligue o carro.</li>
+<li>Conecte o celular e, quando a central perguntar qual app usar, escolha <b>Open Headunit → Sempre</b>.</li>
+</ol>
+<p>O StradaOS ajuda: se você escolheu um app diferente do espelhamento de fábrica, ele impede que esse app fique com o USB. Se escolheu o de fábrica, ele não mexe.</p>
+
+<h2>CarPlay: o que ninguém consegue fazer por software</h2>
+<p>A Apple exige um <b>chip de autenticação</b> dentro da central para o iPhone aceitar o CarPlay. Se sua central não tem, nenhum app consegue ativá-lo, por mais que alguns anúncios prometam. Há duas opções reais:</p>
+<ul>
+<li>Centrais que já trazem CarPlay no app de conexão (Z-Link e similares). O botão CarPlay do StradaOS abre esse app.</li>
+<li>Um <b>adaptador CarPlay USB</b> para centrais Android. Ele traz o chip e um app para a central; escolha-o no StradaOS.</li>
+</ul>
+
+<h2>E se eu não quiser Android Auto?</h2>
+<p>Há outro jeito de ver o celular na central: o <a href="@/guias/stradaos-link.html">StradaOS Link</a>, nosso app grátis, mostra a tela do celular num painel do StradaOS pelo Wi-Fi, sem cabos. Em celulares com Android 7 ou mais novo também dá para tocar nela. E se você só precisa de mapa, o StradaOS tem o seu, com <a href="@/guias/mapa-sin-conexion.html">navegação por voz sem internet</a>.</p>
+
+<h2>Dicas para não falhar</h2>
+<ul>
+<li>Troque o cabo antes de culpar o app: é a causa número um de desconexões.</li>
+<li>Use a porta USB principal da central; algumas portas só carregam.</li>
+<li>Se a central tiver pouca memória, feche os apps que não usa antes de abrir o Android Auto.</li>
+<li>Configure tudo com o carro parado.</li>
+</ul>

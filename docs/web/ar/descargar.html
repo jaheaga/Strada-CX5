@@ -1,0 +1,47 @@
+<!--title: تنزيل StradaOS-->
+<!--desc: نزّل StradaOS مجاناً لشاشة أندرويد في سيارتك: المتطلبات، وكيف تتأكد من أن الملف رسمي، وتطبيق StradaOS Link للهاتف، والإصدارات السابقة.-->
+<h1>تنزيل StradaOS</h1>
+<p class="muted">مجاني، بلا حسابات وبلا إعلانات داخل التطبيق. يعمل بدءاً من أندرويد 4.1.</p>
+
+<div class="gp-f"><a class="gp" href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener"><img alt="Get StradaOS on Google Play" height="54" src="@img/google-play-en.svg" width="182"/></a><a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" rel="noopener">تنزيل أحدث إصدار (APK)</a></div>
+<p class="muted">Google Play: أندرويد 6 أو أحدث. ملف APK: بدءاً من أندرويد 4.1.</p>
+<p class="muted">اسم الملف <code>StradaOS-x.y.z.apk</code> وحجمه نحو 3.5 ميغابايت. يأتي دائماً من قسم الإصدارات في المستودع الرسمي على GitHub.</p>
+
+<div class="box">
+<p><b>هناك ثلاثة مصادر رسمية فقط:</b> هذا الموقع (stradaos.org) و<a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a> و<a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a>. StradaOS لا يُباع. إذا طلب منك موقع مالاً مقابله أو عرض عليك «StradaOS Pro» فهو ليس موقعنا.</p>
+</div>
+
+<h2>قبل التنزيل: هل يعمل على شاشتك؟</h2>
+<ul>
+<li><b>أندرويد 4.1 أو أحدث.</b> كثير من شاشات السيارات مكتوب على علبتها «أندرويد 10» بينما يعمل بداخلها أندرويد 4.2 أو 4.4. لا مشكلة: StradaOS صُمّم لهذه الشاشات بالذات. إن لم تكن تعرف ما في شاشتك فاقرأ <a href="@/guias/pantalla-android-real.html">كيف تعرف إصدار أندرويد الحقيقي في شاشتك</a>.</li>
+<li><b>يجب أن تسمح بتثبيت ملفات APK.</b> شاشات «MP5» (بلا متجر ولا مدير ملفات) ليست أندرويد ولا تصلح.</li>
+<li><b>ذاكرة USB</b> أو اتصال بالإنترنت على الشاشة، مثل نقطة الاتصال في هاتفك.</li>
+<li>أي حجم وأي اتجاه: أفقي أو عمودي أو عريض جداً (1280×480).</li>
+</ul>
+
+<h2>التثبيت باختصار</h2>
+<ol class="steps">
+<li>نزّل ملف APK على الحاسوب أو الهاتف وانسخه إلى ذاكرة USB.</li>
+<li>على شاشة السيارة افتح مدير الملفات وانسخ الملف إلى الذاكرة الداخلية (كثير من الشاشات لا تثبّت مباشرة من الذاكرة الخارجية).</li>
+<li>المسه. إذا ظهر تحذير فاسمح بـ<i>المصادر غير المعروفة</i> في إعدادات الأمان بالشاشة.</li>
+<li>ثبّته، ثم اضغط زر الشاشة الرئيسية واختر <b>StradaOS ← دائماً</b>.</li>
+</ol>
+<p>الخطوات الكاملة، ومنها ما تفعله إذا عادت الشاشة إلى قائمة المصنع عند التشغيل، موجودة في <a href="@/guia.html">دليل التثبيت والاستخدام</a>.</p>
+
+<!--ad-->
+
+<h2>كيف تتأكد من أن الملف رسمي</h2>
+<p>كل إصدار يُبنى ويُوقَّع تلقائياً على GitHub بالمفتاح نفسه دائماً، لذلك <b>لا يمكن تثبيت</b> نسخة معدّلة فوق نسختك: أندرويد يرفضها. إن أردت التحقق يدوياً، فبصمة SHA-256 لشهادة التوقيع هي:</p>
+<p dir="ltr"><code style="word-break:break-all">1B:8B:AE:C0:FD:B9:E7:9A:03:FC:0A:E2:C7:7D:B1:C3:C4:B1:EF:AA:F2:69:24:2C:8A:20:4C:B7:FE:60:5D:99</code></p>
+<p>على حاسوب فيه أدوات أندرويد، يجب أن يُظهر الأمر <code dir="ltr">apksigner verify --print-certs StradaOS-x.y.z.apk</code> البصمة نفسها. كل الشيفرة متاحة للجميع في <a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">المستودع</a>.</p>
+
+<h2>StradaOS Link للهاتف</h2>
+<p>StradaOS Link تطبيق مجاني لهاتفك الأندرويد (5 أو أحدث) يعرض شاشة الهاتف داخل StradaOS عبر Wi-Fi، بلا إنترنت وبلا كابلات. ومع أندرويد 7 أو أحدث يمكنك أيضاً التحكم في الهاتف من شاشة السيارة.</p>
+<a class="btn" href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk" rel="noopener">تنزيل StradaOS Link</a>
+<p>طريقة الإعداد: <a href="@/guias/stradaos-link.html">StradaOS Link خطوة بخطوة</a>.</p>
+
+<h2>Google Play</h2>
+<p>أصبح StradaOS متاحاً على <a href="https://play.google.com/store/apps/details?id=com.stradaos.launcher" rel="noopener">Google Play</a> للشاشات التي تعمل بأندرويد 6 أو أحدث وفيها متجر Play. نسختا Google Play وGitHub مبنيتان من الشيفرة نفسها؛ يختلف فقط أسلوب التحديث وطريقة شراء السمات المدفوعة. الشاشات التي تعمل بأندرويد 4 أو 5 يمكنها تثبيت StradaOS بملف APK. سيصل StradaOS Link إلى Google Play قريباً؛ حالياً نزّله من هذه الصفحة.</p>
+
+<h2>التحديثات والإصدارات السابقة</h2>
+<p>لا تحتاج إلى العودة إلى هنا للتحديث: عند صدور إصدار جديد يخبرك StradaOS على الشاشة بما تغيّر ويعرض رمز QR تحسّباً لعدم قدرة الشاشة على تنزيله. يُثبَّت فوق النسخة القديمة دون أن تفقد إعداداتك. كل التغييرات موجودة في <a href="@/novedades.html">الجديد</a>، وكل إصدار سابق ما زال متاحاً على <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener">GitHub</a> إن احتجت إلى الرجوع إليه.</p>

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /probar/
+
+User-agent: Mediapartners-Google
+Allow: /
 
 Sitemap: https://stradaos.org/sitemap.xml

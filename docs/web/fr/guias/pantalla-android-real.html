@@ -1,0 +1,54 @@
+<!--title: Votre autoradio est-il vraiment sous Android ? Comment connaître sa version-->
+<!--desc: Beaucoup d'autoradios chinois affichent « Android 10 » sur la boîte et tournent sous Android 4.2. Comment trouver la vraie version de votre écran, ce que signifie le niveau d'API et comment reconnaître un écran MP5.-->
+<!--date: 2026-12-21-->
+<h1>Votre autoradio est-il vraiment sous Android ? Comment connaître sa version</h1>
+<p class="muted">Guide · 6 minutes de lecture</p>
+
+<p>C'est la question qu'on reçoit le plus : « mon autoradio dit Android 10, mais il n'installe presque rien ». L'explication est presque toujours la même. Beaucoup d'écrans bon marché <b>affichent une version d'Android qui n'est pas celle qu'ils exécutent</b>. Le fabricant modifie le texte de « À propos de l'appareil » pour que l'appareil paraisse plus récent, mais le système reste Android 4.2 ou 4.4. Voici comment connaître la vérité en cinq minutes et ce que vous pouvez attendre de votre écran.</p>
+
+<h2>Les signes d'une fausse version</h2>
+<ul>
+<li><b>Le Play Store ne s'ouvre pas</b> ou affiche « Erreur du serveur ». Google a arrêté la boutique sur Android 4.x il y a des années.</li>
+<li><b>L'installation d'un APK donne « Erreur d'analyse »</b> (<i>Parse error</i>). Cela signifie presque toujours que l'application demande un Android plus récent que celui de l'écran.</li>
+<li><b>Le menu semble dater de 2012</b> : icônes brillantes, petits textes et transitions lentes.</li>
+<li><b>Il annonce 4 Go de RAM ou plus, mais tout est lent.</b> Certains autoradios gonflent aussi la mémoire affichée.</li>
+</ul>
+<p>Si vous reconnaissez deux de ces signes ou plus, votre autoradio tourne très probablement sous Android 4.x.</p>
+
+<h2>Le chiffre qui ne ment pas : le niveau d'API</h2>
+<p>Chaque version d'Android a un numéro interne appelé <b>niveau d'API</b>. Les applications le lisent directement dans le système pour savoir ce qu'elles peuvent utiliser, il est donc bien plus difficile à falsifier que le texte des paramètres. Ce tableau indique à quelle version correspond chaque numéro :</p>
+<table class="tbl">
+<thead><tr><th>API</th><th>Vraie version</th><th>Typique dans les autoradios</th></tr></thead>
+<tbody>
+<tr><td>16 · 17 · 18</td><td>Android 4.1 · 4.2 · 4.3</td><td>Modèles économiques avec puce Autochips (AC8227) ou MediaTek ancienne. Très courants.</td></tr>
+<tr><td>19</td><td>Android 4.4</td><td>Modèles d'il y a quelques années avec Allwinner T3 ou RK3188.</td></tr>
+<tr><td>21 · 22 · 23</td><td>Android 5.0 · 5.1 · 6.0</td><td>Peu d'autoradios ; plus fréquent sur les tablettes utilisées en voiture.</td></tr>
+<tr><td>25 · 27 · 28</td><td>Android 7.1 · 8.1 · 9</td><td>Milieu de gamme d'il y a quelques années (PX5, PX6, MTK).</td></tr>
+<tr><td>29 · 30 · 31 · 33 · 34</td><td>Android 10 · 11 · 12 · 13 · 14</td><td>Modèles récents avec puces Unisoc (UIS7862, UIS8581) ou Qualcomm.</td></tr>
+</tbody>
+</table>
+
+<h2>Comment voir le niveau d'API de votre écran</h2>
+<ol class="steps">
+<li>Installez StradaOS (il fonctionne dès Android 4.1, donc il s'installe même si la version affichée est fausse). Les étapes sont dans le <a href="@/guia.html">guide d'installation</a>.</li>
+<li>Ouvrez <b>StradaOS → Paramètres → À propos</b>.</li>
+<li>Cherchez le numéro d'API. Par exemple, « API 17 » signifie Android 4.2, quoi que dise la boîte.</li>
+</ol>
+<p>Si vous préférez ne rien installer, sur certains modèles vous pouvez toucher plusieurs fois « Numéro de build » dans les paramètres de l'écran pour activer les options pour les développeurs, qui montrent parfois les vraies données. Ce n'est pas fiable sur toutes les marques : certains autoradios modifient aussi ce texte.</p>
+
+<!--ad-->
+
+<h2>Et s'il n'installe aucun APK ? Les écrans MP5</h2>
+<p>Certains autoradios ressemblent à un écran Android mais <b>ne tournent pas sous Android</b>. On les appelle « MP5 » ou « Linux ». Ils ont leur propre menu avec radio, Bluetooth, vidéo et parfois « miroir » du téléphone, mais pas de gestionnaire de fichiers ni de boutique, et toucher un APK ne fait rien. Ni StradaOS ni aucune application Android ne peut y fonctionner. En cas de doute, cherchez sur la boîte ou dans le manuel le mot « Android » à côté d'une quantité de RAM (1 Go, 2 Go…). S'il n'y est pas, c'est probablement un MP5.</p>
+
+<h2>Ce que la vraie version signifie pour vous</h2>
+<ul>
+<li><b>Android 4.1 à 4.4 :</b> la plupart des applications récentes ne s'installent plus, mais StradaOS oui, et il a été conçu pour ce cas précis. Pour Waze, Google Maps ou Spotify, la voie est Android Auto avec le téléphone (lisez <a href="@/guias/android-auto-carplay.html">Android Auto et CarPlay sur autoradio Android</a>) ou StradaOS Link. Ce qui n'a pas de solution, c'est le Play Store : aucune application ne peut le ramener. Plus de détails dans <a href="@/guias/android-4.html">StradaOS sous Android 4.x</a>.</li>
+<li><b>Android 5 à 9 :</b> beaucoup d'applications s'installent et StradaOS fonctionne avec toutes ses fonctions, y compris la musique de n'importe quelle application.</li>
+<li><b>Vrai Android 10 ou plus récent :</b> vous avez un autoradio moderne. Avec StradaOS, vous pouvez aussi ouvrir Waze ou Google Maps dans une fenêtre du thème Cristal, sur les écrans qui gèrent les fenêtres libres.</li>
+</ul>
+
+<h2>Autres informations à noter</h2>
+<p>Si vous avez un jour besoin d'aide, notez avec le numéro d'API la marque de l'autoradio, la résolution (par exemple 1024×600 ou 1280×720) et, si elle apparaît dans les paramètres de l'écran, la puce (AC8227, T3, UIS7862…). Cela nous permet de savoir à quelle famille appartient votre appareil et quels réglages lui conviennent. Le guide des <a href="@/guias/tipos-de-pantalla.html">types d'écran</a> explique les familles les plus courantes.</p>
+
+<div class="note">En résumé : la boîte et les paramètres peuvent mentir, le numéro d'API non. Avec ce numéro, vous savez quelles applications vous pourrez utiliser et quels réglages de StradaOS vous conviennent.</div>

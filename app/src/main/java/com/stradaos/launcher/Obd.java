@@ -569,6 +569,28 @@ public class Obd {
     /** Ya se avisó «Escáner conectado» (queda fuera del ciclo: un reinicio por conexión colgada no repite el aviso). */
     private static volatile boolean wasLive;
 
+    /**
+     * 2.56 (#158): el motivo del corte en palabras. Los mensajes nuestros ya vienen en español (se traducen al mostrarlos);
+     * los de Android y Java vienen en inglés y largos («Attempt to invoke virtual method…», «read failed, socket might
+     * closed…») y salían cortados en la pantalla. El original queda en el registro del escáner.
+     */
+    static String friendly(Throwable t, String addr) {
+        String m = t.getMessage();
+        boolean io = t instanceof java.io.IOException;
+        if (io && m != null && ours(m)) return m;
+        if (addr != null && addr.startsWith("usb:")) return "Se cortó la conexión con el cable USB";
+        if (addr != null && addr.startsWith("bt:")) return "El escáner no contesta: revisa que esté encendido y cerca";
+        if (addr != null && addr.startsWith("tcp:")) return "No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi";
+        return "Se cortó la conexión con el escáner";
+    }
+
+    /** ¿Es un mensaje de StradaOS? (los del sistema no llevan estas palabras en español) */
+    private static boolean ours(String m) {
+        for (String k : new String[]{"escáner", "cable USB", "Bluetooth está", "Este equipo", "Sin conexión", "No se pudo", "Dirección no válida", "Interrumpido"})
+            if (m.contains(k)) return true;
+        return false;
+    }
+
     private static void loop(int g) {
         String addr = prefs(app).getString("obd_addr", "demo");
         int fails = 0, resetFails = 0, quickDrops = 0;
@@ -634,7 +656,7 @@ public class Obd {
                 }
                 liveAt = 0;
                 status = wasLive ? ERROR : fails > 1 ? ERROR : CONNECTING;
-                statusMsg = t.getMessage() != null ? t.getMessage() : t.toString();
+                statusMsg = friendly(t, addr);
                 if (wasLive) {
                     say("lost", WARN, I18n.t("Se perdió la conexión con el escáner."));
                     wasLive = false;

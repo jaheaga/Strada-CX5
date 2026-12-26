@@ -1,0 +1,51 @@
+<!--title: Música por Bluetooth en la radio del carro: título, carátula y botones-->
+<!--desc: Por qué la música Bluetooth se corta al salir de la app, por qué no llega la carátula, cómo funcionan los botones del reproductor en radios distintas y cómo usar el diagnóstico del reproductor de StradaOS.-->
+<!--date: 2026-12-21-->
+<h1>Música por Bluetooth en la radio del carro: título, carátula y botones</h1>
+<p class="muted">Guía · 7 minutos de lectura</p>
+
+<p>Ver en el inicio lo que suena y poder pasar de canción sin abrir otra app parece lo más sencillo del mundo, pero en las radios Android de carro es de lo más complicado. Cada fabricante arma el Bluetooth a su manera. Esta guía explica qué pasa por dentro, para que entiendas lo que ves en tu pantalla y sepas qué tocar cuando algo falla.</p>
+
+<h2>Cómo llega la música a la radio</h2>
+<p>Cuando conectas el celular por Bluetooth para escuchar música, se usan dos «perfiles» a la vez: <b>A2DP</b> lleva el sonido y <b>AVRCP</b> lleva los datos (título, artista, duración) y las órdenes (play, pausa, siguiente). En la radio, todo eso lo recibe la app Bluetooth del fabricante, no Android. StradaOS tiene que pedirle esos datos a esa app o escuchar los avisos que publica, y cada marca los publica distinto. Por eso hay radios donde todo funciona a la primera y otras que necesitan un ajuste.</p>
+
+<h2>«La música se corta cuando salgo de la app Bluetooth»</h2>
+<p>Sal de la app Bluetooth con el botón <b>Inicio</b> (la casita), no con <b>Atrás</b>. En muchas radios, «Atrás» cierra la app de fábrica y con ella el audio. Si en tu pantalla la música no suena hasta abrir la app Bluetooth, activa en StradaOS <b>Ajustes → Música → Audio Bluetooth → Abrir la app de música Bluetooth cuando el celular se conecta</b>. En las radios con chip Autochips (apps Clinkway) no hace falta: StradaOS cambia el audio al Bluetooth solo en cuanto el celular empieza a sonar.</p>
+
+<h2>«¿Por qué no sale la carátula?»</h2>
+<p>Porque casi ningún celular la envía por Bluetooth: AVRCP en la mayoría de radios solo transporta texto. Tienes tres formas de verla:</p>
+<ul>
+<li><b>Android Auto:</b> la canción y la carátula de lo que suena en Android Auto aparecen en el inicio.</li>
+<li><b>Apps de música instaladas en la pantalla</b> (Poweramp, Spotify en radios modernas, etc.): en Android 5 o más nuevo, activa <b>Ajustes → Música → Música de cualquier app</b> y dale a StradaOS el acceso a las notificaciones.</li>
+<li><b>Buscarla en internet:</b> en <b>Ajustes → Música</b> puedes activar la búsqueda de carátulas. Si una canción llega sin imagen, StradaOS envía su título y artista a MusicBrainz y, si no la encuentra, a iTunes y Deezer. Viene apagada y solo se usa si la activas.</li>
+</ul>
+
+<!--ad-->
+
+<h2>Los botones del reproductor</h2>
+<p>Cuando tocas anterior, pausa o siguiente en StradaOS, la orden tiene que llegar a quien está sonando. StradaOS lo intenta en este orden:</p>
+<ol class="steps">
+<li><b>La app que suena, si es una sesión multimedia</b> (Android 5 o más nuevo): Spotify, YouTube Music, Poweramp, Apple Music o la app de conexión del celular.</li>
+<li><b>El servicio Bluetooth del fabricante</b>, en las radios donde lo conocemos: Clinkway (Autochips) y, desde la 2.55.1, las NWD con Allwinner T3 cuya app de música Bluetooth no responde a las teclas estándar.</li>
+<li><b>La tecla multimedia estándar de Android</b>, que la mayoría de radios entrega a su app de música.</li>
+</ol>
+<p>Si en tu radio los botones no hacen nada, casi siempre es porque la orden se va por el camino 3 y la app de fábrica no la escucha. Eso tiene arreglo, pero necesitamos ver qué pasa en tu pantalla.</p>
+
+<h2>El diagnóstico del reproductor</h2>
+<p>En <b>Ajustes → Música → Diagnóstico del reproductor</b> StradaOS muestra todo lo que recibe: la fuente actual, las sesiones de música abiertas, los avisos del Bluetooth de la radio y, después de tocar los botones, por dónde envió cada orden. Para un reporte útil:</p>
+<ol class="steps">
+<li>Pon a sonar música desde el celular.</li>
+<li>En StradaOS toca una vez anterior, pausa y siguiente.</li>
+<li>Abre el diagnóstico del reproductor y toma fotos de toda la lista, incluida la parte de «Eventos del Bluetooth».</li>
+<li>Envíalas en un reporte de GitHub con la marca de tu radio (pasos en <a href="@/contacto.html">Contacto</a>).</li>
+</ol>
+<p>Con esas fotos casi siempre se ve qué app recibe la música y qué camino hay que usar. El arreglo se activa solo para tu familia de radio (lee <a href="@/guias/tipos-de-pantalla.html">tipos de pantalla</a>), para no cambiar nada en las demás.</p>
+
+<h2>Otros problemas comunes</h2>
+<ul>
+<li><b>Sale la canción de otra app, no la que suena.</b> Pasa cuando una app deja su sesión abierta en pausa. Ciérrala desde las apps recientes; StradaOS muestra siempre la que está sonando.</li>
+<li><b>El celular se conecta pero no suena nada.</b> Revisa que en el celular el dispositivo Bluetooth de la radio tenga activado «Audio multimedia», no solo «Llamadas».</li>
+<li><b>Android 4.1 y 4.2:</b> no hay sesiones multimedia; StradaOS usa el control remoto antiguo de Android y los avisos del fabricante. Más en <a href="@/guias/android-4.html">StradaOS en Android 4.x</a>.</li>
+</ul>
+
+<div class="note">Recuerda: el cable USB del celular es solo para Android Auto. Para escuchar música por Bluetooth no hace falta conectarlo.</div>

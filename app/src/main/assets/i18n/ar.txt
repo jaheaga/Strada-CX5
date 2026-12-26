@@ -2244,6 +2244,20 @@ no disponible	غير متاح
 sin permiso	بدون إذن
 TW: botón {} por el servicio del equipo	TW: زر {} عبر خدمة الجهاز
 NWD: botón {} por el servicio del equipo	NWD: زر {} عبر خدمة الجهاز
+TW: la tarjeta mostraba {} / {}	TW: عند اللمس كانت البطاقة تعرض {} / {}
+TW: botón {} a {} por {}	TW: زر {} إلى {} عبر {}
+sus controles	عناصر التحكم الخاصة به
+la tecla a su sesión	المفتاح إلى جلسته
+la tecla del sistema	مفتاح النظام
+TW: {}, error con el camino {}: {}	TW: {}، خطأ في المسار {}: {}
+TW: {} respondió (camino {})	TW: استجاب {} (المسار {})
+TW: {} no respondió en 2 s (camino {})	TW: لم يستجب {} خلال ثانيتين (المسار {})
+TW: {} no respondió por ningún camino	TW: لم يستجب {} عبر أي مسار
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: زر {}: لا يوجد تطبيق يعمل على الشاشة (المصدر {} / {})
+TW: error {}	TW: خطأ {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: زر {}: بلوتوث TW يعمل (المصدر {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: زر {}: المسار السابق (المصدر {} / {})
+botones a una app de la pantalla: {} · {}	الأزرار إلى تطبيق على الشاشة: {} · {}
 siguiente	التالي
 anterior	السابق
 play/pausa	تشغيل/إيقاف مؤقت
@@ -2448,3 +2462,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	مع {} يكون المشغّل أسفل عداد السرعة
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	السيارة التي تظهر ما دمت لم تضع صورة مركبتك (زر «صورتك» في البطاقة).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	يعيده إلى حجمه وإلى الزاوية السفلية اليسرى. فوق الخريطة يمكن سحبه وتكبيره أو تصغيره بمقبضه
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ اختصار
++  Nuevo acceso	+  اختصار جديد
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  اختصار جديد (الراديو، المعادل، MacroDroid…)
+Nuevo acceso	اختصار جديد
+Acceso	اختصار
+Accesos propios	اختصاراتك الخاصة
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	شاشة واحدة من تطبيق (راديو جهازك أو المعادل) أو اختصار من تطبيق آخر مثل MacroDroid
+Ese acceso ya no existe	هذا الاختصار لم يعد موجوداً
+Una pantalla de una app	شاشة من تطبيق
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	الراديو والمعادل والبلوتوث وإعدادات السيارة… كلٌّ على حدة دون المرور بقائمة المصنع
+Un acceso de otra app	اختصار من تطبيق آخر
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	ينشئه التطبيق نفسه: ماكرو من MacroDroid أو جهة اتصال أو مسار…
+¿Qué app crea el acceso?	أي تطبيق ينشئ الاختصار؟
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	هذا التطبيق لا ينشئ اختصارات إلا إذا كان StradaOS شاشتك الرئيسية (الإعدادات ← النظام)
+La app no entregó ningún acceso	لم يقدّم التطبيق أي اختصار
+¿Agregar este acceso?	هل تريد إضافة هذا الاختصار؟
+Agregar	إضافة
+No se pudo agregar el acceso	تعذّرت إضافة الاختصار
+Listo: está en el cajón de apps	تم: إنه في درج التطبيقات
+Guardado	تم الحفظ
+Acceso creado	تم إنشاء الاختصار
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	«{}» موجود الآن في درج التطبيقات. هل تريد وضعه في الشريط أيضاً؟
+Elegir botón	اختيار زر
+No, gracias	لا، شكراً
+¿En qué botón?	على أي زر؟
+Buscando pantallas…	جارٍ البحث عن الشاشات…
+No encontré apps con pantallas para abrir	لم أجد تطبيقات بها شاشات يمكن فتحها
+Todas bloqueadas por el fabricante	كلها محظورة من الشركة المصنّعة
+1 pantalla	شاشة واحدة
+{} pantallas	{} شاشات
+¿De qué app?	من أي تطبيق؟
+Bloqueada por el fabricante	محظورة من الشركة المصنّعة
+Pantalla bloqueada	شاشة محظورة
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	لا تسمح الشركة المصنّعة للتطبيقات الأخرى بفتح هذه الشاشة، لذلك لا يستطيع StradaOS أيضاً. جرّب شاشة أخرى من القائمة: أحياناً توجد الوظيفة نفسها في شاشة غير محظورة.
+Nombre	الاسم
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	المس الأيقونة لتغييرها. «تجربة» تفتحه: عُد بزر الرجوع أو الرئيسية
+Íconos de StradaOS	أيقونات StradaOS
+Una imagen	صورة
+Dejar el de antes	إبقاء السابقة
+Editar acceso	تعديل الاختصار
+Editar nombre e ícono	تعديل الاسم والأيقونة
+Poner en la barra	وضع في الشريط
+Acceso quitado	تمت إزالة الاختصار
+Este acceso necesita Android 8 o más nuevo	يحتاج هذا الاختصار إلى Android 8 أو أحدث
+Por seguridad, StradaOS no abre este acceso	لأسباب أمنية، لا يفتح StradaOS هذا الاختصار
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	لا تسمح الشركة المصنّعة بفتح هذه الشاشة من تطبيق آخر. جرّب شاشة أخرى من التطبيق نفسه
+Ese acceso ya no existe: la app cambió o se desinstaló	هذا الاختصار لم يعد موجوداً: تغيّر التطبيق أو أُزيل
+No se pudo abrir el acceso	تعذّر فتح الاختصار
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	لا يسمح Android بفتح هذا الاختصار إلا إذا كان StradaOS شاشتك الرئيسية (الإعدادات ← النظام)
+Ese acceso ya no existe: créalo otra vez desde su app	هذا الاختصار لم يعد موجوداً: أنشئه مجدداً من تطبيقه
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	كابل USB لا يستجيب. إذا كنت تستخدم موزّع USB، فوصّل الماسح مباشرة أو جرّب موزّعاً له تغذية خاصة
+Se cortó la conexión con el cable USB	انقطع الاتصال بكابل USB
+El escáner no contesta: revisa que esté encendido y cerca	الماسح لا يرد: تأكد من أنه يعمل وقريب
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	تعذّر الاتصال بالماسح: تأكد من أن الشاشة متصلة بشبكة Wi-Fi الخاصة به
+Se cortó la conexión con el escáner	انقطع الاتصال بالماسح
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	موسيقى المصنع NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	إشعارات الوقت: {} · الأزرار المرسلة: {} · الملف: {}
+avisos que no se pudieron leer: {}	إشعارات تعذرت قراءتها: {}
+NWD: botón {} a la música de fábrica	NWD: زر {} إلى موسيقى المصنع
+NWD: error {}	NWD: خطأ {}
+con carátula	مع غلاف
+sin carátula	بدون غلاف
+no se pudo leer ({})	تعذرت القراءة ({})
+Recorrido	المسافة
+En marcha	مدة القيادة
+Promedio	المتوسط
+Altitud	الارتفاع
+Tu viaje	رحلتك
+Tu viaje (GPS)	رحلتك (GPS)
+Motor (escáner OBD)	المحرك (ماسح OBD)
+Poner el viaje en cero	تصفير الرحلة
+Datos del inicio	بيانات الشاشة الرئيسية
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	تلقائي: بيانات المحرك عند تشغيل ماسح OBD، وإلا فبيانات رحلتك
+Ajustes de StradaOS	إعدادات StradaOS
+Ajustes de la pantalla (Android)	إعدادات الشاشة (Android)
+Ajustar	تعديل
+Según la hora	حسب الوقت
+Día	نهار
+Tarde	مساء
+Noche	ليل
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	حسب الوقت: نهار ومساء (وعند الفجر أيضًا) وليل. وإذا ضبطت أيضًا المظهر ← الوضع على تلقائي، يتحول إلى الفاتح نهارًا
+Esconder las tarjetas	إخفاء البطاقات
+Hacia dónde se van	إلى أين تتجه
+Hacia abajo	إلى الأسفل
+Hacia arriba	إلى الأعلى
+¿Qué abrimos aquí?	ماذا نفتح هنا؟
+Mostrar u ocultar	إظهار أو إخفاء
+Mostrar u ocultar las dos	إظهار أو إخفاء الاثنتين
+Cambiar de lado	تبديل الجانبين
+Una sobre otra	واحدة فوق الأخرى
+En esta pantalla no caben dos apps una sobre otra	لا تتسع هذه الشاشة لتطبيقين أحدهما فوق الآخر
+Con {} eliges desde la barra qué va en cada tarjeta	مع {} تختار من الشريط ما يظهر في كل بطاقة
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	يتطلب فتح تطبيق آخر في بطاقة Android 9 أو أحدث. يمكنك هنا وضع خريطة StradaOS أو مقاطع الفيديو
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	لتتمكن من تحريكه وإخفائه، أغلق التطبيق من التطبيقات الأخيرة وافتحه مجددًا من StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	تطبيقان في الوقت نفسه، كل منهما في بطاقته: من الشريط تختار التطبيق لكل جانب، وتظهرهما أو تخفيهما أو تبدل جانبيهما أو تضع أحدهما فوق الآخر. ويمكنك أيضًا أن تضع في البطاقة خريطة StradaOS أو مقاطع الفيديو من ذاكرتك. ومن دون بطاقات تبقى لوحة قيادة أنيقة: عداد سرعة دائري مضاء بلونك، والساعة بالنقاط، وبيانات رحلتك أو المحرك، والصيانة والموسيقى، فوق تدرج لوني يتغير نهارًا ومساءً وليلًا. تتطلب التطبيقات في البطاقات Android 9 أو أحدث مع النوافذ الحرة؛ وفي الشاشات الأخرى تعرض البطاقات خريطة StradaOS ومقاطع الفيديو.
+Video	فيديو

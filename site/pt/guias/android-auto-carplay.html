@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá · StradaOS</title>
+<meta content="Como ter Android Auto numa central Android (com o app de fábrica ou com o Open Headunit por cabo), por que o CarPlay precisa de um chip ou adaptador e como resolver «Nenhum app instalado funciona com este acessório USB»." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá · StradaOS" property="og:title"/>
+<meta content="Como ter Android Auto numa central Android (com o app de fábrica ou com o Open Headunit por cabo), por que o CarPlay precisa de um chip ou adaptador e como resolver «Nenhum app instalado funciona com este acessório USB»." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/pt/guias/android-auto-carplay.html" property="og:url"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/pt/guias/android-auto-carplay.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/android-auto-carplay.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/android-auto-carplay.html"/>
+<link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/android-auto-carplay.html"/>
+<link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/android-auto-carplay.html"/>
+<link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/android-auto-carplay.html"/>
+<link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/android-auto-carplay.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/android-auto-carplay.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá", "description": "Como ter Android Auto numa central Android (com o app de fábrica ou com o Open Headunit por cabo), por que o CarPlay precisa de um chip ou adaptador e como resolver «Nenhum app instalado funciona com este acessório USB».", "inLanguage": "pt-BR", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/pt/guias/android-auto-carplay.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=pt"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=pt">Início</a></li><li><a href="/pt/guias/" class="on" aria-current="page">Guias</a></li><li><a href="/en/preguntas.html">Perguntas</a></li><li><a href="/en/novedades.html">Novidades</a></li><li><a href="/pt/acerca.html">Sobre</a></li><li><a href="/pt/donar.html">Doar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>PT</button><div class="lang-menu"><a href="/guias/android-auto-carplay.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guias/android-auto-carplay.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/fr/guias/android-auto-carplay.html" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="/it/guias/android-auto-carplay.html" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="/pt/guias/android-auto-carplay.html" hreflang="pt" lang="pt-BR" class="on"><b>PT</b>Português</a><a href="/ar/guias/android-auto-carplay.html" hreflang="ar" lang="ar"><b>AR</b>العربية</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Alternar entre modo claro e escuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/pt/descargar.html" aria-label="Baixar"><i data-ico="download" data-s="20"></i><span>Baixar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menu"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/pt/guias/">Guias</a><h1>Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá</h1><p class="muted">Guia · 7 minutos de leitura</p></div><div class="wrap dh-v"><div class="enlace grande" aria-hidden="true"><i class="fon" data-ico="smartphone"></i><div class="hilo"><i></i><i></i><i></i></div><div class="pan1"><div data-vivo="arco" data-escena="inicio"></div></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>Nesta página</b><ol><li><a href="#s1">Primeiro: o StradaOS não substitui o Android Auto</a></li><li><a href="#s2">Android Auto: três caminhos</a></li><li><a href="#s3">«Nenhum app instalado funciona com este acessório USB»</a></li><li><a href="#s4">CarPlay: o que ninguém consegue fazer por software</a></li><li><a href="#s5">E se eu não quiser Android Auto?</a></li><li><a href="#s6">Dicas para não falhar</a></li></ol></aside><article class="doc"><p>Para a maioria das pessoas, a central do carro serve principalmente para usar Waze, Google Maps e a música do celular na tela grande. Nas centrais Android baratas é justamente isso que mais confunde: apps que prometem CarPlay «sem nada», cabos que não conectam e avisos estranhos no celular. Este guia separa o possível do impossível e mostra como configurar com o StradaOS.</p>
+
+<h2 id="s1">Primeiro: o StradaOS não substitui o Android Auto</h2>
+<p>O StradaOS é a tela inicial da central. Android Auto e CarPlay são sistemas separados que projetam o celular. O que o StradaOS faz é dar um botão para cada um que abre <b>o app que você escolher</b> em Configurações → Conexão, sem impor nenhum. Assim você pode usar o app da sua central, um gratuito ou um adaptador, e trocar quando quiser.</p>
+
+<h2 id="s2">Android Auto: três caminhos</h2>
+<h3>1. Sua central já tem</h3>
+<p>Muitas centrais modernas (principalmente com Android 10 ou mais) trazem um app de conexão do fabricante: Z-Link, TLink, CarLink, AutoKit, EasyConnection, Carbit… Costumam funcionar com cabo e algumas sem fio. Escolha esse app em Configurações → Conexão e o botão Android Auto do StradaOS vai abri-lo direto. Se a central permitir, a música e a capa que tocam no Android Auto também aparecem na tela inicial.</p>
+
+<h3>2. Não tem: Open Headunit com cabo</h3>
+<p>O Open Headunit é um app grátis que transforma a central num receptor de Android Auto com um cabo USB, sem comprar nada. Funciona até em centrais com Android 4.2. Os passos:</p>
+<ol class="steps">
+<li>Instale o Open Headunit na central e escolha-o em StradaOS → Configurações → Conexão.</li>
+<li>Use um <b>cabo USB de dados</b> (muitos cabos baratos só carregam) e conecte na porta USB da central.</li>
+<li>Toque em Android Auto no StradaOS e aceite as permissões no celular na primeira vez.</li>
+<li>Se o vídeo estiver lento, baixe a qualidade do Open Headunit para 480p, 30 FPS e H.264: o limite é o processador da central.</li>
+</ol>
+
+<h3>3. Um adaptador</h3>
+<p>Existem adaptadores USB que dão Android Auto sem fio às centrais Android. Normalmente vêm com um app próprio; escolha-o em Configurações → Conexão.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s3">«Nenhum app instalado funciona com este acessório USB»</h2>
+<p>Esse aviso aparece no celular quando o app de «espelhamento» de fábrica (quase sempre EasyConnection ou CarbitLink) pega a porta USB antes do Open Headunit. Para resolver:</p>
+<ol class="steps">
+<li>Nas configurações da central, vá em Apps → EasyConnection (ou o app de espelhamento dela) → <b>Limpar dados</b>.</li>
+<li>Desligue e ligue o carro.</li>
+<li>Conecte o celular e, quando a central perguntar qual app usar, escolha <b>Open Headunit → Sempre</b>.</li>
+</ol>
+<p>O StradaOS ajuda: se você escolheu um app diferente do espelhamento de fábrica, ele impede que esse app fique com o USB. Se escolheu o de fábrica, ele não mexe.</p>
+
+<h2 id="s4">CarPlay: o que ninguém consegue fazer por software</h2>
+<p>A Apple exige um <b>chip de autenticação</b> dentro da central para o iPhone aceitar o CarPlay. Se sua central não tem, nenhum app consegue ativá-lo, por mais que alguns anúncios prometam. Há duas opções reais:</p>
+<ul>
+<li>Centrais que já trazem CarPlay no app de conexão (Z-Link e similares). O botão CarPlay do StradaOS abre esse app.</li>
+<li>Um <b>adaptador CarPlay USB</b> para centrais Android. Ele traz o chip e um app para a central; escolha-o no StradaOS.</li>
+</ul>
+
+<h2 id="s5">E se eu não quiser Android Auto?</h2>
+<p>Há outro jeito de ver o celular na central: o <a href="/pt/guias/stradaos-link.html">StradaOS Link</a>, nosso app grátis, mostra a tela do celular num painel do StradaOS pelo Wi-Fi, sem cabos. Em celulares com Android 7 ou mais novo também dá para tocar nela. E se você só precisa de mapa, o StradaOS tem o seu, com <a href="/pt/guias/mapa-sin-conexion.html">navegação por voz sem internet</a>.</p>
+
+<h2 id="s6">Dicas para não falhar</h2>
+<ul>
+<li>Troque o cabo antes de culpar o app: é a causa número um de desconexões.</li>
+<li>Use a porta USB principal da central; algumas portas só carregam.</li>
+<li>Se a central tiver pouca memória, feche os apps que não usa antes de abrir o Android Auto.</li>
+<li>Configure tudo com o carro parado.</li>
+</ul></article></div><nav class="wrap more"><h2>Mais guias</h2><div class="carril"><a class="gcard" href="/pt/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Sua central multimídia é Android de verdade? Como saber qual versão ela tem</b></a><a class="gcard" href="/pt/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS em centrais com Android 4.1, 4.2 e 4.4</b></a><a class="gcard" href="/pt/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Centrais multimídia Android: as famílias mais comuns e o que esperar de cada uma</b></a><a class="gcard" href="/pt/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Música por Bluetooth na central do carro: título, capa e botões</b></a><a class="gcard" href="/pt/guias/escaner-obd2.html"><i class="mn"><img src="/img/guias/escaner-obd2-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Qual scanner OBD-II comprar e como conectá-lo à central do carro</b></a><a class="gcard" href="/pt/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Mapa offline e navegação por voz na central do carro</b></a><a class="gcard" href="/pt/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link: a tela do celular na central do carro, sem cabos</b></a><a class="gcard" href="/pt/guias/temas.html"><i class="mn"><img src="/img/guias/temas-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Temas do StradaOS: grátis, pagos e como testar antes de comprar</b></a><a class="gcard" href="/pt/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Experimente na sua tela</h2><p>Grátis, sem contas e a partir do Android 4.1. Se não gostar, é só remover e tudo fica como estava.</p></div><div class="fila"><a class="btn btn-a" href="/pt/descargar.html"><i data-ico="download" data-s="22"></i>Baixar</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=pt"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>O StradaOS é gratuito, de código aberto (GPL-3.0) e não é vendido. Baixe-o só em stradaos.org ou no GitHub. Feito na Colômbia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Produto</b><a href="/pt/descargar.html">Baixar</a><a href="/pt/guias/">Guias</a><a href="/en/guia.html">Guia de instalação</a><a href="/en/novedades.html">Novidades</a></div><div><b>Projeto</b><a href="/pt/acerca.html">Sobre</a><a href="/pt/donar.html">Doar</a><a href="/pt/contacto.html">Contato</a><a href="/en/preguntas.html">Perguntas</a></div><div><b>Comunidade</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Relatar um problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/en/privacidad.html">Privacidade</a><a href="/pt/terminos.html">Termos de uso</a></div></div>
+<p class="legal">Projeto independente, sem vínculo com Google, Apple ou qualquer fabricante de veículos ou de telas. Android Auto é marca da Google LLC e CarPlay, da Apple Inc. Não mexa na tela enquanto dirige.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Voltar ao início"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
+<script>
+(function(){
+  var O={"es": "/guias/android-auto-carplay.html", "en": "/en/guias/android-auto-carplay.html", "fr": "/fr/guias/android-auto-carplay.html", "it": "/it/guias/android-auto-carplay.html", "ar": "/ar/guias/android-auto-carplay.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='pt';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

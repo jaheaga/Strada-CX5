@@ -2244,6 +2244,20 @@ no disponible	不可用
 sin permiso	无权限
 TW: botón {} por el servicio del equipo	TW：通过主机服务按下 {}
 NWD: botón {} por el servicio del equipo	NWD：通过主机服务按下 {}
+TW: la tarjeta mostraba {} / {}	TW：按下时卡片显示 {} / {}
+TW: botón {} a {} por {}	TW：{} 按键发送到 {}，通过 {}
+sus controles	它的控制
+la tecla a su sesión	发送到其会话的按键
+la tecla del sistema	系统按键
+TW: {}, error con el camino {}: {}	TW：{}，路径 {} 出错：{}
+TW: {} respondió (camino {})	TW：{} 已响应（路径 {}）
+TW: {} no respondió en 2 s (camino {})	TW：{} 2 秒内未响应（路径 {}）
+TW: {} no respondió por ningún camino	TW：{} 所有路径均未响应
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW：{} 按键：屏幕上没有正在播放的应用（来源 {} / {}）
+TW: error {}	TW：错误 {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW：{} 按键：TW 蓝牙正在播放（来源 {} / {}）
+TW: botón {}: camino de antes (fuente {} / {})	TW：{} 按键：之前的路径（来源 {} / {}）
+botones a una app de la pantalla: {} · {}	按键发送到屏幕上的应用：{} · {}
 siguiente	下一首
 anterior	上一首
 play/pausa	播放/暂停
@@ -2448,3 +2462,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	使用 {} 时，播放器位于速度表下方
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	在你放上车辆照片之前显示的汽车（卡片上的「你的照片」按钮）。
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	恢复它的大小并放回左下角。在地图上可以拖动它，并用把手放大或缩小
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ 快捷方式
++  Nuevo acceso	+  新建快捷方式
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  新建快捷方式（收音机、均衡器、MacroDroid…）
+Nuevo acceso	新建快捷方式
+Acceso	快捷方式
+Accesos propios	自定义快捷方式
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	应用的单个界面（车机的收音机或均衡器），或其他应用（如 MacroDroid）创建的快捷方式
+Ese acceso ya no existe	该快捷方式已不存在
+Una pantalla de una app	应用的某个界面
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	收音机、均衡器、蓝牙、车辆设置…直接打开，无需经过原厂菜单
+Un acceso de otra app	其他应用的快捷方式
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	由应用自己创建：MacroDroid 宏、联系人、路线…
+¿Qué app crea el acceso?	由哪个应用创建快捷方式？
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	只有当 StradaOS 是你的主屏幕时，该应用才能创建快捷方式（设置 → 系统）
+La app no entregó ningún acceso	该应用没有提供快捷方式
+¿Agregar este acceso?	添加此快捷方式？
+Agregar	添加
+No se pudo agregar el acceso	无法添加快捷方式
+Listo: está en el cajón de apps	完成：已放入应用抽屉
+Guardado	已保存
+Acceso creado	快捷方式已创建
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	“{}”已在应用抽屉中。要同时放到应用栏吗？
+Elegir botón	选择按钮
+No, gracias	不用了
+¿En qué botón?	放在哪个按钮？
+Buscando pantallas…	正在查找界面…
+No encontré apps con pantallas para abrir	未找到可打开界面的应用
+Todas bloqueadas por el fabricante	全部被厂商限制
+1 pantalla	1 个界面
+{} pantallas	{} 个界面
+¿De qué app?	来自哪个应用？
+Bloqueada por el fabricante	被厂商限制
+Pantalla bloqueada	受限界面
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	厂商不允许其他应用打开此界面，因此 StradaOS 也无法打开。请试试列表中的其他界面：有时同样的功能在未受限的界面中。
+Nombre	名称
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	点按图标可更换。“测试”会打开它：按返回或主页键回来
+Íconos de StradaOS	StradaOS 图标
+Una imagen	图片
+Dejar el de antes	保留之前的
+Editar acceso	编辑快捷方式
+Editar nombre e ícono	编辑名称和图标
+Poner en la barra	放到应用栏
+Acceso quitado	快捷方式已移除
+Este acceso necesita Android 8 o más nuevo	此快捷方式需要 Android 8 或更高版本
+Por seguridad, StradaOS no abre este acceso	出于安全考虑，StradaOS 不会打开此快捷方式
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	厂商不允许从其他应用打开此界面。请试试该应用的其他界面
+Ese acceso ya no existe: la app cambió o se desinstaló	该快捷方式已不存在：应用已更改或已卸载
+No se pudo abrir el acceso	无法打开快捷方式
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	只有当 StradaOS 是你的主屏幕时，Android 才允许打开此快捷方式（设置 → 系统）
+Ese acceso ya no existe: créalo otra vez desde su app	该快捷方式已不存在：请在其应用中重新创建
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	USB 线无响应。如果使用集线器，请直接连接诊断仪，或换用独立供电的集线器
+Se cortó la conexión con el cable USB	与 USB 线的连接已中断
+El escáner no contesta: revisa que esté encendido y cerca	诊断仪没有应答：请检查它是否已开机并在附近
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	无法连接诊断仪：请检查车机是否已连接到它的 Wi-Fi
+Se cortó la conexión con el escáner	与诊断仪的连接已中断
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	NWD 原厂音乐：{}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	时间通知：{} · 已发送按键：{} · 文件：{}
+avisos que no se pudieron leer: {}	无法读取的通知：{}
+NWD: botón {} a la música de fábrica	NWD：向原厂音乐发送 {}
+NWD: error {}	NWD：错误 {}
+con carátula	有封面
+sin carátula	无封面
+no se pudo leer ({})	无法读取（{}）
+Recorrido	行程
+En marcha	行驶时间
+Promedio	平均
+Altitud	海拔
+Tu viaje	您的行程
+Tu viaje (GPS)	您的行程（GPS）
+Motor (escáner OBD)	发动机（OBD 扫描仪）
+Poner el viaje en cero	行程清零
+Datos del inicio	主屏幕数据
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	自动：OBD 扫描仪开启时显示发动机数据，否则显示您的行程
+Ajustes de StradaOS	StradaOS 设置
+Ajustes de la pantalla (Android)	车机设置（Android）
+Ajustar	调整
+Según la hora	按时间
+Día	白天
+Tarde	傍晚
+Noche	夜晚
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	按时间：白天、傍晚（以及清晨）和夜晚。如果同时将“外观 → 模式”设为自动，白天会切换为浅色
+Esconder las tarjetas	隐藏卡片
+Hacia dónde se van	隐藏方向
+Hacia abajo	向下
+Hacia arriba	向上
+¿Qué abrimos aquí?	在这里打开什么？
+Mostrar u ocultar	显示或隐藏
+Mostrar u ocultar las dos	显示或隐藏两张卡片
+Cambiar de lado	左右互换
+Una sobre otra	上下排列
+En esta pantalla no caben dos apps una sobre otra	此屏幕放不下上下排列的两个应用
+Con {} eliges desde la barra qué va en cada tarjeta	使用 {} 时，可在应用栏中选择每张卡片显示的内容
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	在卡片中打开其他应用需要 Android 9 或更高版本。您可以在这里放置 StradaOS 地图或视频
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	若要移动和隐藏它，请在最近任务中关闭该应用，然后从 StradaOS 重新打开
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	同时显示两个应用，各占一张卡片：在应用栏中选择每一侧的应用，可显示、隐藏、左右互换或上下排列。卡片中还可以放置 StradaOS 地图或存储中的视频。不显示卡片时是简洁的仪表盘：以您的颜色点亮的环形车速表、点阵时钟、行程或发动机数据、保养和音乐，背景渐变会随白天、傍晚和夜晚变化。在卡片中显示应用需要支持自由窗口的 Android 9 或更高版本；在其他车机上，卡片显示 StradaOS 的地图和视频。
+Video	视频

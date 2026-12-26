@@ -36,7 +36,7 @@ Funciona en radios y pantallas Android de carro con Android 6 o más nuevo, y ta
 • 13 idiomas, modo oscuro, claro o automático y 10 colores de acento.
 
 ★ TEMAS
-Clásico, Aurora y Cobalto son gratis. Faro, Carbono, Premium Cards, Sport Cockpit y Mirage Glass son temas de pago: cada uno se compra una sola vez dentro de la app.
+Clásico, Aurora, Cobalto y Arco son gratis. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal y Halo son temas de pago: cada uno se compra una sola vez dentro de la app.
 
 ★ PRIVACIDAD
 Sin cuentas, sin anuncios, sin rastreadores. Tus datos se quedan en tu equipo.
@@ -73,7 +73,7 @@ It works on Android car radios and head units with Android 6 or newer, and on ta
 • 13 languages, dark, light or automatic mode and 10 accent colors.
 
 ★ THEMES
-Classic, Aurora and Cobalto are free. Faro, Carbono, Premium Cards, Sport Cockpit and Mirage Glass are paid themes: each one is a one-time in-app purchase.
+Classic, Aurora, Cobalto and Arco are free. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal and Halo are paid themes: each one is a one-time in-app purchase.
 
 ★ PRIVACY
 No accounts, no ads, no trackers. Your data stays on your device.
@@ -151,7 +151,7 @@ While driving, use the phone screen only for maps, music and calls. Don't watch 
 
 You need a car screen with StradaOS (free on Google Play and at github.com/lordnordic-debug/StradaOS). Sound keeps coming out through the car's Bluetooth.
 
-**Gráficos:** ícono `link/icon-512.png` · gráfico `link/feature-es.png` / `feature-en.png` · capturas `link/es/1-3.jpg` (del S23 de Andrés, en español) / `link/en/1-3.jpg`.
+**Gráficos:** ícono `link/icon-512.png` · gráfico `link/feature-es.png` / `feature-en.png` · capturas `link/es/1-5.jpg` (del S23 de Andrés, en español) / `link/en/1-5.jpg`.
 
 ---
 
@@ -227,6 +227,7 @@ Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play 
 | tema_cockpit | Tema Sport Cockpit | Tema premium tipo cabina deportiva, con tablero en píldora y reproductor a la izquierda. |
 | tema_mirage | Tema Mirage Glass | Tema premium de vidrio translúcido con la ventana del celular y fondos elegibles. |
 | tema_cristal | Tema Cristal | Tema Cristal para StradaOS: mapa a pantalla completa, paneles de vidrio, reproductor grande y velocímetro de rayas. En Android 9+, tu app de mapas va en una ventana junto al panel. Claro y oscuro. (creado y activo el 16 dic.; texto cambiado en la 2.54 por la TS10: hay que pegarlo en Play Console) |
+| tema_halo | Tema Halo | ¡Llega la multitarea a StradaOS! Mapa y videos a la vez en cualquier Android. En Android 9+, dos apps a la vez aunque tu pantalla no traiga pantalla dividida (requiere permitir ventanas libres). (nuevo en la 2.57) |
 
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
 
@@ -244,3 +245,56 @@ Se hace primero con **StradaOS** y después se repite con **StradaOS Link** (sin
 6. **Declaraciones de permisos** (aparecen al revisar la versión): servicio en primer plano y Accesibilidad (sección 4, con los videos).
 7. **Prueba cerrada** (Pruebas → Prueba cerrada): lista de testers = el Grupo de Google; 12 o más testers durante 14 días seguidos.
 8. **Solicitar acceso a producción** (Panel), con el cuestionario de la prueba cerrada.
+
+---
+
+## 7. Solicitud de acceso a producción — StradaOS (borrador del 22 dic. 2026, máx. 300 caracteres por respuesta)
+
+Andrés confirma antes de enviar: sin servicio pagado de testers y que los testers usaron esas funciones.
+
+**¿Cómo reclutaste a los verificadores?**
+Invité a la comunidad de StradaOS en Facebook, Reddit y TikTok a un Grupo de Google y les compartí el enlace de la prueba. Son personas con una pantalla Android en el carro o que querían probar StradaOS en su celular o tablet. No usé servicios pagados de verificadores.
+
+**Participación de los verificadores**
+Usaron la app como la usará cualquier persona: como pantalla de inicio, con el mapa, la música, el velocímetro y el escáner OBD-II. Los reportes que recibí fueron sobre esas funciones. En producción espero el mismo uso, con más marcas de pantallas y versiones de Android.
+
+**Comentarios recibidos y cómo los recopilaste**
+Los reuní por GitHub, Facebook y Reddit, incluidos los de usuarios de la misma versión publicada en GitHub. Reportaron escáneres OBD-II Wi-Fi que se desconectaban y botones de música que no respondían en algunas radios. También pidieron límites de velocidad y estilos de mapa.
+
+**Público objetivo**
+Conductores mayores de 18 años que tienen en su carro una radio o pantalla con Android 6 o más nuevo, sobre todo equipos genéricos con un menú de fábrica confuso. También personas que usan una tablet o un celular como tablero del carro.
+
+**Cómo aporta valor**
+Reemplaza el menú genérico de la pantalla del carro por un inicio claro, con mapa, música, velocímetro, clima, mantenimientos y datos del motor en un solo lugar. Es gratis, sin cuentas ni anuncios en la app, y muchas funciones sirven sin internet. Solo algunos temas son de pago.
+
+**Cambios hechos según la prueba**
+Publiqué mejoras desde la 2.47.1 hasta la 2.55.1. El escáner OBD-II ahora se reconecta solo, corregí los botones de música en varias radios, el mapa ya no parpadea si falla su archivo y agregué límites de velocidad, alertas de vía y estilos de mapa que pidieron los usuarios.
+
+**Cómo decidiste que está lista**
+Cada versión pasa una revisión automática de todas sus pantallas en varias versiones de Android. Después la pruebo en la pantalla de mi carro, un celular y una tablet. Probé además la compra de un tema en Google Play. Si alguien reporta una falla, le envío una versión de prueba antes de publicarla.
+
+## 8. Solicitud de acceso a producción — StradaOS Link (22 dic. 2026)
+
+Según Andrés: la probaron algunos testers de StradaOS y dijeron que funcionaba bien. Confirmar el medio por el que le escribieron.
+
+**Cómo reclutaste a los verificadores**
+Invité al mismo Grupo de Google donde se prueba StradaOS, mi launcher para pantallas de carro, con personas de Facebook, Reddit y TikTok. Les compartí el enlace para unirse a la prueba de StradaOS Link, porque las dos apps se usan juntas. No usé servicios pagados de verificadores.
+
+**Participación de los verificadores**
+Algunos verificadores que ya probaban StradaOS la usaron como la usará una persona real: abrirla en el celular, tocar Comenzar y ver su pantalla en la del carro. Es una app sencilla, con pocas funciones. En producción espero el mismo uso, con más marcas de celulares y redes Wi-Fi.
+
+**Comentarios y método**
+Los comentarios me llegaron por mensajes directos y en las comunidades de StradaOS. Quienes la probaron dijeron que funcionaba bien y no reportaron fallas en la app del celular. También hice mis propias pruebas con mi celular, la pantalla de mi carro y una tablet.
+
+**Público objetivo**
+Conductores mayores de 18 años que usan StradaOS en la pantalla Android de su carro o en una tablet y quieren ver ahí la pantalla de su celular Android, por ejemplo para seguir una ruta en su app de mapas.
+
+**Valor**
+Muestra la pantalla del celular en la del carro por la red Wi-Fi local, sin cables ni cuentas. La imagen no pasa por internet ni se guarda. El control táctil desde la pantalla del carro es opcional y se activa con un aviso claro. Es gratis, sin anuncios ni compras.
+
+**Cambios según la prueba**
+Los verificadores no reportaron fallas, así que la app del celular no necesitó cambios. En mis pruebas vi que al ampliar la imagen a veces se quedaba en «Conectando…». El problema estaba en StradaOS, la app que la recibe en el carro, y lo corregí en su versión 2.53.
+
+**Cómo decidiste que está lista**
+La probé con mi celular, la pantalla de mi carro y una tablet: conectar, girar, ampliar, usar el control táctil y detener. Además, una prueba automática revisa la recepción de la imagen y los toques en varias versiones de Android. Los verificadores confirmaron que funciona bien.
+

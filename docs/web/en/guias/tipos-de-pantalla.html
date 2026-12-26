@@ -1,0 +1,53 @@
+<!--title: Android car head units: the most common families and what to expect from each-->
+<!--desc: Autochips/Clinkway, TW and TS10, FYT, NWD with Allwinner T3, tablets and wide screens: how to recognize your head unit, what makes it different and which StradaOS settings suit it. With photos from real users.-->
+<!--date: 2026-12-21-->
+<h1>Android car head units: the most common families and what to expect from each</h1>
+<p class="muted">Guide · 8-minute read</p>
+
+<p>Two head units can look the same on the outside and be very different inside. What changes isn't so much the brand on the box (there are hundreds) as the <b>chip</b> and the <b>maker's software</b>: that decides how Bluetooth behaves, which app does Android Auto or CarPlay and which physical buttons work. This guide sums up what we've learned supporting screens from users in many countries.</p>
+
+<h2>StradaOS in real cars</h2>
+<p>Photos the community shared publicly on Reddit. We blurred the names in the greetings and the license plates.</p>
+<div class="gal">
+<figure><img src="@img/comunidad/carro-tata-nexon.webp" alt="StradaOS with the Cobalto theme on a Tata Nexon head unit, with CarPlay through Z-Link" loading="lazy" width="1000" height="750"/><figcaption>Tata Nexon · Cobalto theme with CarPlay through Z-Link</figcaption></figure>
+<figure><img src="@img/comunidad/carro-winca.webp" alt="StradaOS with the Cobalto theme on a WINCA head unit, showing Poweramp music and battery voltage" loading="lazy" width="750" height="1000"/><figcaption>WINCA head unit · Cobalto theme with Poweramp and OBD-II voltage</figcaption></figure>
+<figure><img src="@img/comunidad/carro-buick.webp" alt="StradaOS on the wide factory screen of a Buick, in miles and Fahrenheit" loading="lazy" width="1000" height="750"/><figcaption>Wide screen in a Buick · miles and °F</figcaption></figure>
+<figure><img src="@img/comunidad/carro-polonia.webp" alt="StradaOS in Polish with the live map and an app bar" loading="lazy" width="1000" height="562"/><figcaption>StradaOS in Polish · live map (blurred)</figcaption></figure>
+<figure><img src="@img/comunidad/carro-toyota-camry.webp" alt="StradaOS in light mode on a large screen mounted in a Toyota Camry" loading="lazy" width="1000" height="750"/><figcaption>Toyota Camry · Classic theme in light mode</figcaption></figure>
+<figure><img src="@img/comunidad/carro-lada-granta.webp" alt="StradaOS with the Classic theme on a Lada Granta screen" loading="lazy" width="750" height="1000"/><figcaption>Lada Granta · Classic theme</figcaption></figure>
+</div>
+
+<h2>1. Autochips AC8227 (“Clinkway” apps)</h2>
+<p><b>How to recognize it:</b> Android 4.2 inside even if it says 6 or more, 1 GB of RAM, 1024×600 resolution and factory apps whose package starts with <code>com.clw</code>. It's one of the cheapest and most common units, and it's the one in the Kia Picanto where StradaOS is tested.</p>
+<p><b>What's special:</b> Bluetooth music doesn't play until the factory Bluetooth app is opened. StradaOS talks directly to Clinkway's Bluetooth service, so it switches the audio to Bluetooth by itself as soon as the phone starts playing, and its buttons work without opening anything. It has a RES button to restart it if it ever goes black.</p>
+<p><b>Useful settings:</b> Classic or Aurora theme, the offline map and “Open StradaOS at startup”.</p>
+
+<h2>2. “TW” and TS10 head units (Unisoc UIS7862 and similar chips)</h2>
+<p><b>How to recognize it:</b> genuine Android 10 to 14, 2 to 8 GB of RAM, factory apps with packages like <code>com.tw</code> and a phone connection app such as Z-Link, TLink or CarLink. Many are sold as “TS10”, “TS18” or under brands like Topway.</p>
+<p><b>What's special:</b> wireless CarPlay and Android Auto come in the connection app (StradaOS opens it with its button). Music arrives from several sources at once: the factory Bluetooth app, the connection app and the apps installed on the screen. StradaOS shows the one that's playing and sends the buttons to it. If you see “Z-Link · Phone music”, that's what's playing through the connection app.</p>
+<p><b>Useful settings:</b> in Settings → Connection choose your connection app; in Settings → Music turn on “Music from any app” and grant notification access. On Android 9 or newer, the Cristal theme can open Waze or Google Maps in a window.</p>
+
+<!--ad-->
+
+<h2>3. FYT (also with UIS7862)</h2>
+<p><b>How to recognize it:</b> FYT firmware, with its own menu and radio apps. Very common in mid-range units.</p>
+<p><b>What's special:</b> the unit's Bluetooth is often reserved for the phone and sometimes can't see other devices, like Bluetooth OBD-II scanners. On those screens a <b>USB cable</b> scanner works better (with a CH340, FTDI, PL2303 or CP2102 chip). We explain it in <a href="@/guias/escaner-obd2.html">which OBD-II scanner to buy</a>.</p>
+
+<h2>4. NWD with Allwinner T3 (K2001 boards)</h2>
+<p><b>How to recognize it:</b> quad-core Allwinner T3, Android 10 on some versions, NWD Bluetooth apps (<code>com.nwd</code>) and its own Bluetooth service.</p>
+<p><b>What's special:</b> on some models, the “BT Music” app doesn't respond to Android's standard media keys, so any launcher's buttons did nothing. Since version 2.55.1, StradaOS detects those units and sends previous, pause and next straight to the unit's Bluetooth service. It only acts on those screens; on the rest, everything stays the same.</p>
+
+<h2>5. Other Allwinner T3 or RK3188 units with Android 4.4</h2>
+<p>There are head units from a few years ago with Android 4.4 and Bluetooth modules from brands like Goodocom. They work with StradaOS, but each Bluetooth module has its own way of receiving buttons. If on yours the player's Play button doesn't start Bluetooth music, send us the player diagnostics (steps in <a href="@/contacto.html">Contact</a>): that's how support for each of the families above was added.</p>
+
+<h2>6. Tablets, portrait screens and very wide screens</h2>
+<p>Many people use an Android tablet fixed to the dashboard or a Tesla-style portrait screen. StradaOS adapts by itself: in portrait it rearranges the home screen into columns, and on very wide screens (like 1280×480 or some cars' factory screens) it uses a compact or side app bar. On a tablet, the GPS is the tablet's and audio goes out over its Bluetooth.</p>
+
+<h2>How to tell which family yours belongs to</h2>
+<ol class="steps">
+<li>Check the API number in StradaOS → Settings → About (it tells you the real Android; read <a href="@/guias/pantalla-android-real.html">this guide</a>).</li>
+<li>In the screen's settings, look for “Information” or “About” and write down the chip or the “MCU”.</li>
+<li>Export the diagnostics (Settings → System → Export diagnostics): the <code>StradaDiag</code> folder includes the list of factory apps, which gives the family away.</li>
+</ol>
+
+<div class="note">Project rule: support for a specific head unit only turns on in that head unit. That way a fix for one brand never changes how StradaOS works on yours.</div>

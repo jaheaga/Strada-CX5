@@ -2247,6 +2247,20 @@ no disponible	não disponível
 sin permiso	sem permissão
 TW: botón {} por el servicio del equipo	TW: botão {} pelo serviço do aparelho
 NWD: botón {} por el servicio del equipo	NWD: botão {} pelo serviço do aparelho
+TW: la tarjeta mostraba {} / {}	TW: ao tocar, o cartão mostrava {} / {}
+TW: botón {} a {} por {}	TW: botão {} para {} por {}
+sus controles	seus controles
+la tecla a su sesión	a tecla para a sessão dele
+la tecla del sistema	a tecla do sistema
+TW: {}, error con el camino {}: {}	TW: {}, erro no caminho {}: {}
+TW: {} respondió (camino {})	TW: {} respondeu (caminho {})
+TW: {} no respondió en 2 s (camino {})	TW: {} não respondeu em 2 s (caminho {})
+TW: {} no respondió por ningún camino	TW: {} não respondeu por nenhum caminho
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: botão {}: nenhum app da tela tocando (fonte {} / {})
+TW: error {}	TW: erro {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: botão {}: o Bluetooth da TW está tocando (fonte {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: botão {}: caminho de antes (fonte {} / {})
+botones a una app de la pantalla: {} · {}	botões para um app da tela: {} · {}
 siguiente	próxima
 anterior	anterior
 play/pausa	play/pausa
@@ -2451,3 +2465,101 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	Com {} o player fica abaixo do velocímetro
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	O carro que aparece enquanto você não coloca a foto do seu veículo (botão «Sua foto» do cartão).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Volta ao tamanho original e ao canto inferior esquerdo. Sobre o mapa ele pode ser arrastado e aumentado ou diminuído pela alça
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Atalho
++  Nuevo acceso	+  Novo atalho
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Novo atalho (Rádio, Equalizador, MacroDroid…)
+Nuevo acceso	Novo atalho
+Acceso	Atalho
+Accesos propios	Seus atalhos
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Uma tela avulsa de um app (o rádio ou o equalizador da sua central) ou um atalho de outro, como o MacroDroid
+Ese acceso ya no existe	Esse atalho não existe mais
+Una pantalla de una app	Uma tela de um app
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Rádio, Equalizador, Bluetooth, Ajustes do carro… avulsos, sem passar pelo menu de fábrica
+Un acceso de otra app	Um atalho de outro app
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	O próprio app cria: uma macro do MacroDroid, um contato, uma rota…
+¿Qué app crea el acceso?	Qual app cria o atalho?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Esse app só cria atalhos se o StradaOS for sua tela inicial (Ajustes → Sistema)
+La app no entregó ningún acceso	O app não entregou nenhum atalho
+¿Agregar este acceso?	Adicionar este atalho?
+Agregar	Adicionar
+No se pudo agregar el acceso	Não foi possível adicionar o atalho
+Listo: está en el cajón de apps	Pronto: está na gaveta de apps
+Guardado	Salvo
+Acceso creado	Atalho criado
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	«{}» já está na gaveta de apps. Quer colocá-lo também na barra?
+Elegir botón	Escolher botão
+No, gracias	Não, obrigado
+¿En qué botón?	Em qual botão?
+Buscando pantallas…	Procurando telas…
+No encontré apps con pantallas para abrir	Não encontrei apps com telas para abrir
+Todas bloqueadas por el fabricante	Todas bloqueadas pelo fabricante
+1 pantalla	1 tela
+{} pantallas	{} telas
+¿De qué app?	De qual app?
+Bloqueada por el fabricante	Bloqueada pelo fabricante
+Pantalla bloqueada	Tela bloqueada
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	O fabricante não deixa outros apps abrirem esta tela, então o StradaOS também não consegue. Tente outra da lista: às vezes a mesma função está em uma tela liberada.
+Nombre	Nome
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Toque no ícone para mudá-lo. «Testar» abre: volte com Voltar ou Início
+Íconos de StradaOS	Ícones do StradaOS
+Una imagen	Uma imagem
+Dejar el de antes	Manter o anterior
+Editar acceso	Editar atalho
+Editar nombre e ícono	Editar nome e ícone
+Poner en la barra	Colocar na barra
+Acceso quitado	Atalho removido
+Este acceso necesita Android 8 o más nuevo	Este atalho precisa do Android 8 ou mais novo
+Por seguridad, StradaOS no abre este acceso	Por segurança, o StradaOS não abre este atalho
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	O fabricante não deixa abrir esta tela a partir de outro app. Tente outra tela do mesmo app
+Ese acceso ya no existe: la app cambió o se desinstaló	Esse atalho não existe mais: o app mudou ou foi desinstalado
+No se pudo abrir el acceso	Não foi possível abrir o atalho
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	O Android só deixa abrir este atalho se o StradaOS for sua tela inicial (Ajustes → Sistema)
+Ese acceso ya no existe: créalo otra vez desde su app	Esse atalho não existe mais: crie-o de novo no app dele
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	O cabo USB não responde. Se você usa um hub, ligue o scanner direto ou teste um hub com alimentação própria
+Se cortó la conexión con el cable USB	A conexão com o cabo USB caiu
+El escáner no contesta: revisa que esté encendido y cerca	O scanner não responde: verifique se está ligado e por perto
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Não foi possível conectar ao scanner: verifique se a central está na rede Wi-Fi dele
+Se cortó la conexión con el escáner	A conexão com o scanner caiu
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Música de fábrica NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	avisos de tempo: {} · botões enviados: {} · arquivo: {}
+avisos que no se pudieron leer: {}	avisos que não puderam ser lidos: {}
+NWD: botón {} a la música de fábrica	NWD: botão {} para a música de fábrica
+NWD: error {}	NWD: erro {}
+con carátula	com capa
+sin carátula	sem capa
+no se pudo leer ({})	não foi possível ler ({})
+Recorrido	Percurso
+En marcha	Em movimento
+Promedio	Média
+Altitud	Altitude
+Tu viaje	Sua viagem
+Tu viaje (GPS)	Sua viagem (GPS)
+Motor (escáner OBD)	Motor (scanner OBD)
+Poner el viaje en cero	Zerar a viagem
+Datos del inicio	Dados da tela inicial
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automático: os do motor com o scanner OBD ligado; se não, os da sua viagem
+Ajustes de StradaOS	Ajustes do StradaOS
+Ajustes de la pantalla (Android)	Configurações da central (Android)
+Ajustar	Ajustar
+Según la hora	Conforme a hora
+Día	Dia
+Tarde	Entardecer
+Noche	Noite
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Conforme a hora: de dia, ao entardecer (também ao amanhecer) e à noite. Se você também puser Aparência → Modo em Auto, de dia passa para o claro
+Esconder las tarjetas	Esconder os cartões
+Hacia dónde se van	Para onde eles vão
+Hacia abajo	Para baixo
+Hacia arriba	Para cima
+¿Qué abrimos aquí?	O que abrimos aqui?
+Mostrar u ocultar	Mostrar ou ocultar
+Mostrar u ocultar las dos	Mostrar ou ocultar os dois
+Cambiar de lado	Trocar de lado
+Una sobre otra	Um sobre o outro
+En esta pantalla no caben dos apps una sobre otra	Nesta tela não cabem dois apps um sobre o outro
+Con {} eliges desde la barra qué va en cada tarjeta	Com {} você escolhe na barra o que vai em cada cartão
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Abrir outro app em um cartão precisa de Android 9 ou mais novo. Aqui você pode pôr o mapa ou os vídeos do StradaOS
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Para poder movê-lo e escondê-lo, feche o app em Recentes e abra-o de novo pelo StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Dois apps ao mesmo tempo, cada um no seu cartão: na barra você escolhe qual vai em cada lado, mostra, esconde, troca de lado ou põe um sobre o outro. Em um cartão você também pode pôr o mapa do StradaOS ou os vídeos da sua memória. Sem cartões fica um painel limpo: o velocímetro de anel iluminado com a sua cor, a hora em pontos, os dados da sua viagem ou do motor, suas manutenções e a música, sobre um degradê que muda de dia, ao entardecer e à noite. Os apps em cartões precisam de Android 9 ou mais novo com janelas livres; nas outras centrais, os cartões mostram o mapa e os vídeos do StradaOS.
+Video	Vídeo

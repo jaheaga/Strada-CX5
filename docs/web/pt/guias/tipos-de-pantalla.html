@@ -1,0 +1,53 @@
+<!--title: Centrais multimídia Android: as famílias mais comuns e o que esperar de cada uma-->
+<!--desc: Autochips/Clinkway, TW e TS10, FYT, NWD com Allwinner T3, tablets e telas largas: como reconhecer sua central, o que a torna diferente e quais ajustes do StradaOS servem para ela. Com fotos de usuários reais.-->
+<!--date: 2026-12-21-->
+<h1>Centrais multimídia Android: as famílias mais comuns e o que esperar de cada uma</h1>
+<p class="muted">Guia · 8 minutos de leitura</p>
+
+<p>Duas centrais podem parecer iguais por fora e ser muito diferentes por dentro. O que muda não é tanto a marca da caixa (existem centenas), mas o <b>chip</b> e o <b>software do fabricante</b>: disso depende como o Bluetooth se comporta, qual app faz o Android Auto ou o CarPlay e quais botões físicos funcionam. Este guia resume o que aprendemos dando suporte a usuários de muitos países.</p>
+
+<h2>StradaOS em carros reais</h2>
+<p>Fotos que a comunidade compartilhou publicamente no Reddit. Desfocamos os nomes nas saudações e as placas.</p>
+<div class="gal">
+<figure><img src="@img/comunidad/carro-tata-nexon.webp" alt="StradaOS com o tema Cobalto na central de um Tata Nexon, com CarPlay pelo Z-Link" loading="lazy" width="1000" height="750"/><figcaption>Tata Nexon · tema Cobalto com CarPlay pelo Z-Link</figcaption></figure>
+<figure><img src="@img/comunidad/carro-winca.webp" alt="StradaOS com o tema Cobalto numa central WINCA, com Poweramp e a tensão da bateria" loading="lazy" width="750" height="1000"/><figcaption>Central WINCA · tema Cobalto com Poweramp e a tensão do OBD-II</figcaption></figure>
+<figure><img src="@img/comunidad/carro-buick.webp" alt="StradaOS na tela larga original de um Buick, em milhas e graus Fahrenheit" loading="lazy" width="1000" height="750"/><figcaption>Tela larga de um Buick · milhas e °F</figcaption></figure>
+<figure><img src="@img/comunidad/carro-polonia.webp" alt="StradaOS em polonês com o mapa ao vivo e uma barra de apps" loading="lazy" width="1000" height="562"/><figcaption>StradaOS em polonês · mapa ao vivo (desfocado)</figcaption></figure>
+<figure><img src="@img/comunidad/carro-toyota-camry.webp" alt="StradaOS no modo claro numa tela grande instalada num Toyota Camry" loading="lazy" width="1000" height="750"/><figcaption>Toyota Camry · tema Clássico no modo claro</figcaption></figure>
+<figure><img src="@img/comunidad/carro-lada-granta.webp" alt="StradaOS com o tema Clássico na tela de um Lada Granta" loading="lazy" width="750" height="1000"/><figcaption>Lada Granta · tema Clássico</figcaption></figure>
+</div>
+
+<h2>1. Autochips AC8227 (apps «Clinkway»)</h2>
+<p><b>Como reconhecer:</b> Android 4.2 por dentro mesmo que diga 6 ou mais, 1 GB de RAM, resolução 1024×600 e apps de fábrica cujo pacote começa com <code>com.clw</code>. É uma das centrais mais baratas e comuns, e é a do Kia Picanto onde o StradaOS é testado.</p>
+<p><b>O que tem de especial:</b> a música Bluetooth não toca até abrir o app Bluetooth de fábrica. O StradaOS fala direto com o serviço Bluetooth da Clinkway, então troca o áudio para o Bluetooth sozinho assim que o celular começa a tocar, e os botões funcionam sem abrir nada. Tem botão RES para reiniciar se a tela ficar preta.</p>
+<p><b>Ajustes recomendados:</b> tema Clássico ou Aurora, mapa offline e «Abrir StradaOS ao ligar».</p>
+
+<h2>2. Centrais «TW» e TS10 (chips Unisoc UIS7862 e similares)</h2>
+<p><b>Como reconhecer:</b> Android 10 a 14 de verdade, 2 a 8 GB de RAM, apps de fábrica com pacotes como <code>com.tw</code> e um app de conexão do celular como Z-Link, TLink ou CarLink. Muitas são vendidas como «TS10», «TS18» ou com marcas como Topway.</p>
+<p><b>O que tem de especial:</b> CarPlay e Android Auto sem fio vêm no app de conexão (o StradaOS abre com o botão dele). A música chega de várias fontes ao mesmo tempo: o app Bluetooth de fábrica, o app de conexão e os apps instalados na tela. O StradaOS mostra a que está tocando e manda os botões para ela. Se aparecer «Z-Link · Música do celular», é o que toca pelo app de conexão.</p>
+<p><b>Ajustes recomendados:</b> em Configurações → Conexão escolha seu app de conexão; em Configurações → Música ative «Música de qualquer app» e dê o acesso às notificações. No Android 9 ou mais novo, o tema Cristal pode abrir Waze ou Google Maps numa janela.</p>
+
+<!--ad-->
+
+<h2>3. FYT (também com UIS7862)</h2>
+<p><b>Como reconhecer:</b> firmware FYT, com menu e apps de rádio próprios. Muito comum nas intermediárias.</p>
+<p><b>O que tem de especial:</b> o Bluetooth da central costuma ser reservado para o celular e às vezes não enxerga outros aparelhos, como os scanners OBD-II Bluetooth. Nessas telas funciona melhor um scanner com <b>cabo USB</b> (chip CH340, FTDI, PL2303 ou CP2102). Explicamos em <a href="@/guias/escaner-obd2.html">qual scanner OBD-II comprar</a>.</p>
+
+<h2>4. NWD com Allwinner T3 (placas K2001)</h2>
+<p><b>Como reconhecer:</b> Allwinner T3 quad-core, Android 10 em algumas versões, apps de Bluetooth da NWD (<code>com.nwd</code>) e um serviço Bluetooth próprio.</p>
+<p><b>O que tem de especial:</b> em alguns modelos, o app «Música BT» não responde às teclas de mídia padrão do Android, então os botões de qualquer launcher não faziam nada. Desde a versão 2.55.1, o StradaOS detecta essas centrais e manda anterior, pausa e próxima direto ao serviço Bluetooth do aparelho. Só age nessas telas; nas demais tudo continua igual.</p>
+
+<h2>5. Outras centrais Allwinner T3 ou RK3188 com Android 4.4</h2>
+<p>Há centrais de alguns anos atrás com Android 4.4 e módulos Bluetooth de marcas como Goodocom. Elas funcionam com o StradaOS, mas cada módulo Bluetooth recebe os botões do seu jeito. Se na sua o Play do player não inicia a música Bluetooth, envie o diagnóstico do player (passos em <a href="@/contacto.html">Contato</a>): foi assim que entrou o suporte de cada uma das famílias acima.</p>
+
+<h2>6. Tablets, telas verticais e telas muito largas</h2>
+<p>Muita gente usa um tablet Android fixo no painel ou uma tela vertical estilo Tesla. O StradaOS se adapta sozinho: na vertical reorganiza a tela inicial em colunas e nas muito largas (como 1280×480 ou as originais de alguns carros) usa uma barra de apps compacta ou lateral. No tablet, o GPS é o do tablet e o áudio sai pelo Bluetooth dele.</p>
+
+<h2>Como saber de que família é a sua</h2>
+<ol class="steps">
+<li>Veja o número da API em StradaOS → Configurações → Sobre (ele mostra o Android real; leia <a href="@/guias/pantalla-android-real.html">este guia</a>).</li>
+<li>Nas configurações da tela procure «Informações» ou «Sobre» e anote o chip ou o «MCU».</li>
+<li>Exporte o diagnóstico (Configurações → Sistema → Exportar diagnóstico): a pasta <code>StradaDiag</code> traz a lista de apps de fábrica, que entrega a família.</li>
+</ol>
+
+<div class="note">Regra do projeto: o suporte para uma central específica só é ativado nessa central. Assim, uma correção para uma marca nunca muda como o StradaOS funciona na sua.</div>

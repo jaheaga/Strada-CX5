@@ -39,6 +39,8 @@
             <action android:name="android.intent.action.MAIN"/>
             <category android:name="android.intent.category.HOME"/>
         </intent>
+        <!-- 2.56 (#155): apps que crean accesos (MacroDroid…) -->
+        <intent><action android:name="android.intent.action.CREATE_SHORTCUT"/></intent>
         <!-- paquetes de íconos -->
         <intent><action android:name="org.adw.launcher.THEMES"/></intent>
         <intent><action android:name="com.gau.go.launcherex.theme"/></intent>
