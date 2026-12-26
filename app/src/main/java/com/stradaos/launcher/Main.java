@@ -312,6 +312,8 @@ public class Main extends Activity {
         Cx5Car.start(this);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(Main.this, prefs, currentKmh()); aaCx5Paint(); } };
         Cx5Car.onDoors = cx5Doors;
+        twReverse = new Runnable() { public void run() { winSoon(TwSource.reverse() ? 0 : 400); } };
+        TwSource.onReverse = twReverse;
         bt = new BtBridge(this, new BtBridge.Listener() {
             public void onBtState(NowPlaying.Track t) { showTrack(t); }
         });
@@ -501,6 +503,7 @@ public class Main extends Activity {
     @Override
     protected void onDestroy() {
         if (winSeen != null) winSeen.stop();
+        if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
         if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
@@ -7490,7 +7493,7 @@ public class Main extends Activity {
         }
         if (premium && Prem.aauto()) aaWinLook(on);
         winBtnLook(ready, on);
-        if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical) WinCorners.show(this, winSent, 18 * s, premBg, Aauto.base(LIGHT));
+        if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical && !TwSource.reverse()) WinCorners.show(this, winSent, 18 * s, premBg, Aauto.base(LIGHT));
         else WinCorners.hide();
     }
 
@@ -7502,6 +7505,7 @@ public class Main extends Activity {
         if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
     }
     private View aaWinBack, aaWxBtn;
+    private Runnable twReverse;
     private ImageView aaWx2Ic;
     private TextView aaWx2Tv;
 
@@ -19341,6 +19345,8 @@ public class Main extends Activity {
         cx5DoorsTv = lastValue(a);
         row(a, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { Cx5Car.ask(); cx5Later(2700); } });
 
+        row(a, "Presión de llantas", "Prueba: le pregunta al carro con el escáner. Solo lee", null, new Runnable() { public void run() { cx5Tires(); } });
+
         LinearLayout b = section(body, "Sonido Bose");
         row(b, "CenterPoint", "Sonido envolvente", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
         row(b, "AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
@@ -19389,6 +19395,22 @@ public class Main extends Activity {
             rebuild();
             if (settingsView != null) showSettings(settingsCat);
         }});
+    }
+
+    private void cx5Tires() {
+        if (!Obd.running() || !Obd.SPEED.has()) { toast("Hace falta el escáner conectado y el motor encendido"); return; }
+        if (!cx5Stopped()) { toast("Con el carro detenido"); return; }
+        Cx5Tires.request();
+        toast("Preguntando al carro…");
+        final long t0 = SystemClock.elapsedRealtime();
+        h.postDelayed(new Runnable() { public void run() {
+            String r = Cx5Tires.result;
+            if (r == null && SystemClock.elapsedRealtime() - t0 < 45000) { h.postDelayed(this, 700); return; }
+            Cx5Tires.requested = false;
+            if (isFinishing() || settingsView == null || settingsCat != C_CX5) return;
+            new TB(Main.this, dlg()).setTitle("Presión de llantas").setMessage(r != null ? r : I18n.t("El escáner no respondió. Inténtalo otra vez."))
+                .setPositiveButton("OK", null).show();
+        } }, 1500);
     }
 
     /** Estado que se actualiza solo mientras se ve Mi CX-5 (antes quedaba como estaba al abrir la página). */

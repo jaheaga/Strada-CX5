@@ -81,7 +81,7 @@ public class MediaWatcher {
      * tarjeta alternaba entre la emisora y la canción del celular (visto en el carro el 25 dic. 2026). La radio solo cuenta
      * si la unidad informa que la fuente activa es la radio, o si no ha informado ninguna.
      */
-    private static boolean radioSilent(MediaController m) { return isRadio(m) && TwSource.notRadio(); }
+    private static boolean radioSilent(MediaController m) { return isRadio(m) && TwSource.notRadio() && !TwSource.radioHeld(); }
 
     private static boolean isRadio(MediaController m) {
         try { return m != null && "com.navimods.radio".equals(m.getPackageName()); }
@@ -89,7 +89,7 @@ public class MediaWatcher {
     }
 
     private static boolean playing(MediaController m) {
-        if (radioSilent(m)) return false;
+        if (isRadio(m) && TwSource.notRadio()) return false;
         try {
             PlaybackState st = m.getPlaybackState();
             return st != null && (st.getState() == PlaybackState.STATE_PLAYING || st.getState() == PlaybackState.STATE_BUFFERING);
@@ -345,7 +345,8 @@ public class MediaWatcher {
             }
             PlaybackState st = current.getPlaybackState();
             if (st != null) {
-                t.playing = st.getState() == PlaybackState.STATE_PLAYING || st.getState() == PlaybackState.STATE_BUFFERING;
+                t.playing = (st.getState() == PlaybackState.STATE_PLAYING || st.getState() == PlaybackState.STATE_BUFFERING)
+                    && !(isRadio(current) && TwSource.notRadio());
                 long pos = st.getPosition();
                 if (pos >= 0) {
                     if (t.playing && st.getLastPositionUpdateTime() > 0)
@@ -533,6 +534,7 @@ public class MediaWatcher {
     public boolean command(int which) {
         MediaController c = current;
         if (c == null) return false;
+        if (which == 0 && isRadio(c) && TwSource.radioToggle()) return true;   // fork
         if (zlShown || zlEmpty(c)) return false;   // 2.54 r2: Z-Link vacía: la tecla multimedia, como antes
         MediaController.TransportControls tc = c.getTransportControls();
         if (which == 1) tc.skipToNext();

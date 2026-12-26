@@ -101,6 +101,7 @@ public class NowPlaying {
         // 2.47: pantallas TW / Topway (com.tw.bt): la canción solo llega si se le pide (ver Tw)
         f.addAction(Tw.SEND_ID3);
         boolean tw = Tw.check(ctx);
+        if (tw) TwSource.start();   // fork: reversa y fuente de sonido
         if (tw) f.addAction(Tw.BT_CONNECTED);
         // 2.56.1 (Jeffer, NWD K2401): música USB de la app de fábrica com.nwd.android.music.ui (solo si está; ver NwdMusic)
         boolean nwdMusic = NwdMusic.check(ctx);

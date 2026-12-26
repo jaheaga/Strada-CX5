@@ -22,6 +22,10 @@ import android.util.Log;
 final class TwSource {
     private static final String TAG = "TwSource", NAME = "stradacx5src";
     private static final int MSG_SOURCE = 0x0301, MSG_REQUEST = 0x9E11, ASK = 0xFF, MAIN = 0xC0, RADIO = 1, BT = 8;
+    /** Reversa: los dos mensajes que mira el servicio de comandos de la unidad (com.tw.service.xt); arg1 distinto de 0 = puesta. */
+    private static final int MSG_REVERSE = 0x020B, MSG_REVERSE2 = 0x9F1C;
+    /** «Actividad» de quien tiene el sonido; con 0x80, que lo suelta (como la radio de fábrica al abrirse y al cerrarse). */
+    private static final int MSG_ACTIVITY = 0x9E00, RELEASE = 0x80;
 
     private TwSource() { }
 
@@ -34,9 +38,19 @@ final class TwSource {
 
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
+            if ((m.what & 0xFFFF) == MSG_REVERSE || (m.what & 0xFFFF) == MSG_REVERSE2) {
+                boolean r = m.arg1 != 0;
+                if (r == reverse) return;
+                reverse = r;
+                Log.i(TAG, "reversa " + r + " (0x" + Integer.toHexString(m.what & 0xFFFF) + ", " + m.arg1 + ")");
+                if (r) WinCorners.hide();
+                if (onReverse != null) onReverse.run();
+                return;
+            }
             if (m.what != MSG_SOURCE) return;
             int v = m.arg1 & 0xFF;
             boolean changed = v != source;
+            if (v != 0) radioHeld = false;
             if (changed) Log.i(TAG, "fuente " + source + " -> " + v);
             source = v;
             if (changed && android.os.Build.VERSION.SDK_INT >= 21) MediaWatcher.kick(null);   // que la tarjeta elija otra vez qué mostrar
@@ -51,7 +65,7 @@ final class TwSource {
         try {
             Class<?> k = Class.forName("android.tw.john.TWUtil");
             Object t = k.getConstructor().newInstance();
-            Object r = k.getMethod("open", short[].class).invoke(t, new Object[]{new short[]{(short) MSG_SOURCE}});
+            Object r = k.getMethod("open", short[].class).invoke(t, new Object[]{new short[]{(short) MSG_SOURCE, (short) MSG_REVERSE, (short) MSG_REVERSE2}});
             if (r instanceof Integer && (Integer) r != 0) { failed = true; Log.w(TAG, "no se pudo abrir: " + r); return false; }
             k.getMethod("addHandler", String.class, Handler.class).invoke(t, NAME, handler);
             k.getMethod("start").invoke(t);
@@ -62,6 +76,39 @@ final class TwSource {
             Log.w(TAG, "no disponible: " + (e.getCause() != null ? e.getCause() : e));
             return false;
         }
+    }
+
+    private static volatile boolean reverse;
+    /** Se llama en el hilo principal cuando entra o sale la reversa. */
+    static Runnable onReverse;
+    static boolean reverse() { return reverse; }
+
+    /** Al arrancar: escucha la reversa y pregunta qué fuente está activa. */
+    static void start() { if (open()) { askedAt = SystemClock.elapsedRealtime(); write(MSG_SOURCE, ASK); } }
+
+    /** La radio se pausó desde la tarjeta: se sigue mostrando, en pausa, hasta que suene otra fuente. */
+    private static boolean radioHeld;
+    static boolean radioHeld() { return radioHeld; }
+
+    /**
+     * Pausa o reanuda la radio desde la tarjeta. NavRadio+ no atiende la pausa de su sesión (visto en el carro el 25 dic.
+     * 2026), así que se suelta o se pide su fuente de sonido, como hace la radio de fábrica. Idea y órdenes de LiteDash
+     * (https://github.com/IrvingGuerra/litedash, GPL-3.0, TopWayRadio.kt). false = no se sabe la fuente: que siga como antes.
+     */
+    static boolean radioToggle() {
+        if (source < 0 || !open()) return false;
+        if (source == RADIO) {
+            radioHeld = true;
+            write(MSG_ACTIVITY, RADIO | RELEASE);
+            write(MSG_REQUEST, MAIN, RADIO | RELEASE);
+        } else {
+            write(MSG_ACTIVITY, RADIO);
+            write(MSG_SOURCE, MAIN, RADIO);
+            write(MSG_REQUEST, MAIN, RADIO);
+        }
+        Log.i(TAG, "radio: " + (radioHeld ? "pausa" : "suena") + " (estaba en " + source + ")");
+        handler.postDelayed(new Runnable() { public void run() { write(MSG_SOURCE, ASK); } }, 500);
+        return true;
     }
 
     /** La persona tocó reproducir en la tarjeta con el Bluetooth: vale por 10 s. */
@@ -83,6 +130,7 @@ final class TwSource {
         if (now - askedAt > (source == BT ? 15000 : 5000)) { askedAt = now; write(MSG_SOURCE, ASK); return; }
         boolean want = wantedAt > 0 && now - wantedAt < 10000;
         if (source == BT) return;
+        if (radioHeld && !want) return;   // pausó la radio: quiere silencio
         if (!want) {
             boolean busy;
             try {
