@@ -7132,8 +7132,8 @@ public class Main extends Activity {
         final int before = same && winMark > 0 ? winMark : winSure && MapWin.known(this, p) ? 0 : MapWin.mark(this);
         winMark = before;
         // fork: desde cero al despertar la unidad o al cambiar de app, que es cuando Waze se quedaba sin dibujar
-        boolean fresh = winFresh || screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L;
-        winFresh = false;
+        boolean fresh = winFreshAt > 0 && SystemClock.elapsedRealtime() - winFreshAt < 60000L || screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L;
+        winFreshAt = 0;
         if (fresh) android.util.Log.i("StradaVentana", "desde cero: " + p);
         String e = MapWin.open(this, p, r, winForm(), fresh);
         android.util.Log.i("StradaVentana", "abrir " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
@@ -7773,7 +7773,7 @@ public class Main extends Activity {
     }
 
     /** Fork: la próxima vez, la app del mapa se abre desde cero (ver MapWin.open). */
-    private boolean winFresh;
+    private long winFreshAt;   // cuándo se pidió; vale 1 minuto, para no reiniciar la app mucho después
     /** La app del mapa vuelve a su sitio al regresar de los ajustes de Android. */
     private boolean winBack;
 
@@ -7788,7 +7788,7 @@ public class Main extends Activity {
                 if (winWant) { winWant = false; winBack = true; }
                 try {
                     startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + old)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                } catch (Throwable e) { openSystemSettings(); }
+                } catch (Throwable e) { if (winBack) { winBack = false; winWant = true; } openSystemSettings(); }
             }})
             .setNegativeButton("Dejarla", null).show();
     }
@@ -7799,7 +7799,7 @@ public class Main extends Activity {
             try { ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(old); } catch (Throwable ignored) { }
             if (cx5Stopped()) winOld(old);   // andando no se distrae con una pregunta
         }
-        if (pkg.length() > 0 && !pkg.equals(old)) winFresh = true;
+        if (pkg.length() > 0 && !pkg.equals(old)) winFreshAt = SystemClock.elapsedRealtime();
         if (winShown) winCover();
         winWant = false;
         prefs.edit().putString("map_home", pkg).apply();
@@ -21659,7 +21659,7 @@ public class Main extends Activity {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
             obdEnsure("se encendió la pantalla", true);
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) {
-                if (!winShown) winFresh = true;   // si onStart ya la abrió, fue desde cero: no repetirlo al cerrar Ajustes o un diálogo
+                if (!winShown) winFreshAt = SystemClock.elapsedRealtime();   // si onStart ya la abrió, fue desde cero: no repetirlo al cerrar Ajustes o un diálogo
                 winBoot(1500);
             }
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
