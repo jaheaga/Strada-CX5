@@ -1042,7 +1042,7 @@ public class Obd {
             // «0,0 V» y avisaba cada 20 s). Con el motor apagado, solo si de verdad está baja, y una vez cada 30 min
             if (s == VOLT && s.value < 6f) raw = OK;
             if (s == VOLT && !engineOn && s.value > 11.3f) raw = OK;
-            if (s == VOLT && !engineOn && raw != OK && s.badSince != 0 && now - s.badSince >= s.holdS * 1000L) {
+            if (s == VOLT && s.enabled && !engineOn && raw != OK && s.badSince != 0 && now - s.badSince >= s.holdS * 1000L) {
                 if (now - voltOffSaid < 30 * 60000L && now >= voltOffSaid) { s.level = WARN; continue; }
                 voltOffSaid = now;
                 s.level = WARN;
