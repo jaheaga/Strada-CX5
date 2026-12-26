@@ -1748,7 +1748,8 @@ public class Main extends Activity {
     /**
      * Fork: en la TS10S los botones de Android quedan encima de la hora y el clima cuando la app del mapa se abre estando cerrada
      * del todo (26 dic. 2026): Android le quita a StradaOS el control de la barra y pedir la pantalla completa no hace nada.
-     * Esconder la ventana y volver a mostrarla lo devuelve. Hasta 2 veces cada 5 minutos.
+     * Esconder la ventana y volver a mostrarla lo devuelve. Si con 2 veces no se va, no se insiste más
+     * (en otra pantalla puede estar siempre a la vista). Con el teclado abierto se espera.
      */
     private int barSeen, barTries;
     private long barAt;
@@ -1758,18 +1759,24 @@ public class Main extends Activity {
         boolean shown = false;
         try { shown = winShown && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
         barSeen = shown ? barSeen + 1 : 0;
+        if (!shown && winShown && SystemClock.elapsedRealtime() - barAt > 10000L) barTries = 0;   // sirvió: queda lista para otra vez
         h.postDelayed(this, barSeen == 1 ? 1500 : 4000);
-        if (barSeen < 2 || winBusy()) return;
-        long now = SystemClock.elapsedRealtime();
-        if (barAt > 0 && now - barAt > 5 * 60000L) barTries = 0;
-        if (barTries >= 2) return;
+        if (barSeen < 2 || barTries >= 2 || winBusy() || keyboardOpen()) return;
         barSeen = 0;
         barTries++;
-        barAt = now;
+        barAt = SystemClock.elapsedRealtime();
         android.util.Log.i("StradaVentana", "barra de Android a la vista: se vuelve a mostrar la ventana (" + barTries + ")");
         winCover();
         winSoon(1300);   // después de winCheckHidden
     } };
+
+    /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
+    private boolean keyboardOpen() {
+        try {
+            Object im = getSystemService(INPUT_METHOD_SERVICE);
+            return ((Integer) im.getClass().getMethod("getInputMethodWindowVisibleHeight").invoke(im)) > 0;
+        } catch (Throwable e) { return false; }
+    }
 
     private void immersive() {
         if (noImmersive) return;
