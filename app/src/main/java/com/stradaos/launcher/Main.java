@@ -643,8 +643,8 @@ public class Main extends Activity {
         public boolean mapKeysOk() { return resumed && winShown && !winBusy() && !backing(); }
     };
 
-    /** En reversa. Si la pantalla no avisó que se quitó, andando a más de 20 km/h ya no se cree. */
-    private boolean backing() { return TwSource.reverse() && currentKmh() < 20; }
+    /** En reversa. Si la pantalla no avisó que se quitó, andando a más de 20 km/h ya no se cree. Sin dato de velocidad (NaN), sí. */
+    private boolean backing() { return TwSource.reverse() && !(currentKmh() >= 20); }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
@@ -13723,7 +13723,7 @@ public class Main extends Activity {
 
             if (playIc != null && playIc.getTag() != null && "pause".equals(playIc.getTag())) {
                 // fork: andando se queda quieta, para no llamar la atención
-                if (currentKmh() < 5) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
+                if (!(currentKmh() >= 5)) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
             }
         }
     };
@@ -13987,7 +13987,7 @@ public class Main extends Activity {
 
             if (playIc != null && playIc.getTag() != null && "pause".equals(playIc.getTag())) {
                 // fork: andando se queda quieta, para no llamar la atención
-                if (currentKmh() < 5) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
+                if (!(currentKmh() >= 5)) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
             }
         }
     };
