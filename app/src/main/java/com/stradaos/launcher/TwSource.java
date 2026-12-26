@@ -88,6 +88,7 @@ final class TwSource {
 
     /** La radio se pausó desde la tarjeta: se sigue mostrando, en pausa, hasta que suene otra fuente. */
     private static boolean radioHeld;
+    private static long heldAt;
     static boolean radioHeld() { return radioHeld; }
 
     /**
@@ -99,6 +100,7 @@ final class TwSource {
         if (source < 0 || !open()) return false;
         if (source == RADIO) {
             radioHeld = true;
+            heldAt = SystemClock.elapsedRealtime();
             write(MSG_ACTIVITY, RADIO | RELEASE);
             write(MSG_REQUEST, MAIN, RADIO | RELEASE);
         } else {
@@ -106,7 +108,7 @@ final class TwSource {
             write(MSG_SOURCE, MAIN, RADIO);
             write(MSG_REQUEST, MAIN, RADIO);
         }
-        Log.i(TAG, "radio: " + (radioHeld ? "pausa" : "suena") + " (estaba en " + source + ")");
+        Log.i(TAG, "radio: " + (source == RADIO ? "pausa" : "suena") + " (estaba en " + source + ")");
         handler.postDelayed(new Runnable() { public void run() { write(MSG_SOURCE, ASK); } }, 500);
         return true;
     }
@@ -130,7 +132,9 @@ final class TwSource {
         if (now - askedAt > (source == BT ? 15000 : 5000)) { askedAt = now; write(MSG_SOURCE, ASK); return; }
         boolean want = wantedAt > 0 && now - wantedAt < 10000;
         if (source == BT) return;
-        if (radioHeld && !want) return;   // pausó la radio: quiere silencio
+        // pausó la radio: quiere silencio, salvo que después haya puesto música en el celular
+        if (radioHeld && sinceAt > heldAt) radioHeld = false;
+        if (radioHeld && !want) return;
         if (!want) {
             boolean busy;
             try {

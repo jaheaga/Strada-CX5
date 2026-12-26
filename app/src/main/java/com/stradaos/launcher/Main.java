@@ -19397,9 +19397,13 @@ public class Main extends Activity {
         }});
     }
 
+    private boolean cx5TiresAsking;
+
     private void cx5Tires() {
         if (!Obd.running() || !Obd.SPEED.has()) { toast("Hace falta el escáner conectado y el motor encendido"); return; }
         if (!cx5Stopped()) { toast("Con el carro detenido"); return; }
+        if (cx5TiresAsking) return;
+        cx5TiresAsking = true;
         Cx5Tires.request();
         toast("Preguntando al carro…");
         final long t0 = SystemClock.elapsedRealtime();
@@ -19407,6 +19411,7 @@ public class Main extends Activity {
             String r = Cx5Tires.result;
             if (r == null && SystemClock.elapsedRealtime() - t0 < 45000) { h.postDelayed(this, 700); return; }
             Cx5Tires.requested = false;
+            cx5TiresAsking = false;
             if (isFinishing() || settingsView == null || settingsCat != C_CX5) return;
             new TB(Main.this, dlg()).setTitle("Presión de llantas").setMessage(r != null ? r : I18n.t("El escáner no respondió. Inténtalo otra vez."))
                 .setPositiveButton("OK", null).show();

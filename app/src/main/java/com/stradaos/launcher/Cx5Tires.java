@@ -40,10 +40,14 @@ final class Cx5Tires {
                     .append(b > 0 && b < 0xFE ? " · " + (b - 50) + " °C" : "").append('\n');
             }
         } finally {
-            // el motor otra vez, conteste o no; si esto falla, se reconecta desde cero
-            elm.cmd("ATSH7DF", 1500);
-            elm.cmd("ATCRA", 1500);
-            elm.cmd("ATAR", 1500);
+            // El motor otra vez, y comprobado: si el escáner no lo confirma, se reconecta desde cero. Si no, seguiría
+            // hablándole al otro módulo y las alertas del motor quedarían calladas. (Algunos no aceptan ATCRA solo, pero sí ATAR.)
+            boolean head = elm.cmd("ATSH7DF", 1500).contains("OK");
+            boolean filter = elm.cmd("ATCRA", 1500).contains("OK") | elm.cmd("ATAR", 1500).contains("OK");
+            if (!head || !filter) {
+                if (result == null) result = I18n.t("El escáner no volvió a leer el motor y se está reconectando. Inténtalo otra vez en un minuto.");
+                throw new IOException("El escáner no volvió a leer el motor");
+            }
         }
         android.util.Log.i("Cx5Car", "llantas: " + raw);
         result = values > 0 ? out.toString().trim()
