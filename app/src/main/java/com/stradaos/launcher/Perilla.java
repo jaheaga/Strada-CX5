@@ -31,6 +31,10 @@ final class Perilla {
 
     private final View root;
     private View cur;
+    /** En qué orden se recorren; null: como están puestas en la pantalla. */
+    java.util.Comparator<View> order;
+    /** El lugar del mapa: el borde va más afuera, porque la ventana de la otra app tapa lo de adentro. */
+    View wide;
     private Drawable ring;
     private boolean shown;
     private final Rect tmp = new Rect(), last = new Rect();
@@ -105,7 +109,7 @@ final class Perilla {
             int[] a = new int[2], b = new int[2];
             cur.getLocationInWindow(a);
             root.getLocationInWindow(b);
-            int m = px(3);
+            int m = px(cur == wide ? 6 : 3);
             tmp.set(a[0] - b[0] - m, a[1] - b[1] - m, a[0] - b[0] + cur.getWidth() + m, a[1] - b[1] + cur.getHeight() + m);
             if (!tmp.intersect(0, 0, root.getWidth(), root.getHeight())) tmp.setEmpty();
         }
@@ -164,6 +168,7 @@ final class Perilla {
         List<View> all = new ArrayList<View>(), out = new ArrayList<View>();
         collect(root, all);
         for (View v : all) if (reachable(v)) out.add(v);
+        if (order != null) try { java.util.Collections.sort(out, order); } catch (RuntimeException ignored) { }
         return out;
     }
 

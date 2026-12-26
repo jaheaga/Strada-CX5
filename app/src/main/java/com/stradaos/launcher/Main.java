@@ -619,6 +619,28 @@ public class Main extends Activity {
     /** Fork: perilla central del carro (ver Perilla). */
     private Perilla perilla;
 
+    /** Fork, Aauto: la perilla recorre la barra de arriba abajo, el mapa y después las tarjetas. */
+    private final java.util.Comparator<View> aaOrder = new java.util.Comparator<View>() {
+        private long at(View v) {
+            int[] p = new int[2], b = new int[2];
+            v.getLocationInWindow(p);
+            board.getLocationInWindow(b);
+            float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
+            int col = v == aaWinBack ? 1 : !noDock && x >= aaRailX && x <= aaRailX + aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
+            return col * 100000000L + (long) Math.max(0, y / 16) * 10000 + (long) Math.max(0, x);
+        }
+        public int compare(View a, View b) { long d = at(a) - at(b); return d < 0 ? -1 : d > 0 ? 1 : 0; }
+    };
+
+    /** Fork: las teclas de la perilla mientras otra app ocupa el lugar del mapa (ver MapKeys). */
+    private final MapKeys.Host mapKeys = new MapKeys.Host() {
+        public boolean mapKey(KeyEvent e) {
+            int c = e.getKeyCode();
+            return (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER) && dispatchKeyEvent(e);
+        }
+        public boolean keyboardOpen() { return Main.this.keyboardOpen(); }
+    };
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int c = e.getKeyCode();
@@ -628,6 +650,9 @@ public class Main extends Activity {
         }
         if (root != null) {
             if (perilla == null) perilla = new Perilla(getWindow().getDecorView());
+            boolean aa = premium && Prem.aauto() && !winBusy();
+            perilla.order = aa ? aaOrder : null;
+            perilla.wide = aa ? aaWinBack : null;
             if (perilla.key(e)) { idleReset(); return true; }
         }
         return super.dispatchKeyEvent(e);
@@ -636,6 +661,7 @@ public class Main extends Activity {
     @Override
     public boolean dispatchTouchEvent(MotionEvent e) {
         if (perilla != null && e.getAction() == MotionEvent.ACTION_DOWN) perilla.hide();
+        if (e.getAction() == MotionEvent.ACTION_DOWN) MapKeys.again(80);
         if (idleView != null || idleSwallow) {
             // el toque que despierta la pantalla no hace nada más
             if (e.getAction() == MotionEvent.ACTION_DOWN) { hideIdle(); idleSwallow = true; }
@@ -2363,6 +2389,7 @@ public class Main extends Activity {
         FrameLayout f = new FrameLayout(this);
         ImageView iv = icon(name, 20);
         iv.setTag(name);
+        f.setContentDescription("wifi".equals(name) ? "Wi-Fi" : "bluetooth".equals(name) ? "Bluetooth" : name);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (20 * s), (int) (20 * s));
         lp.gravity = Gravity.CENTER;
         f.addView(iv, lp);
@@ -7148,6 +7175,7 @@ public class Main extends Activity {
     private void winFocus(boolean ours) {
         if (ours) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
         else getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        if (ours || !winShown) MapKeys.hide(); else MapKeys.show(this, mapKeys);
     }
 
     private void winOpen(final android.graphics.Rect r) {
@@ -7385,6 +7413,7 @@ public class Main extends Activity {
         winStarted = false;
         h.removeCallbacks(barWatch);
         WinCorners.hide();
+        MapKeys.hide();
         if (hlWin != null) hlWin.onStop();
         winSure = false;   // por fuera de StradaOS la pueden cerrar (Recientes) o abrir otra vez
         if (winHeld) { winHeld = false; pauseAll(); }
@@ -7666,6 +7695,7 @@ public class Main extends Activity {
                 return true;
             }
         });
+        f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { winToggle(); } });   // fork: para la perilla
         return f;
     }
 
@@ -13235,6 +13265,9 @@ public class Main extends Activity {
         aaWinBack = new FrameLayout(this);
         placeWrap((FrameLayout) aaWinBack, wb, 24, 8);
         place(board, aaWinBack, mapX, mapY, mapW, mapH);
+        // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
+        aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null) perilla.hide(); MapKeys.give(30000); } });
+        aaWinBack.setContentDescription(I18n.t("Mapa"));
         aaWinLook(winShown);
         if (!noDock) buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
@@ -13246,6 +13279,17 @@ public class Main extends Activity {
             else buildAautoCar(aaSpX, aaSpY, aaSpW, aaSpH);
         }
         updateOilBadge();
+    }
+
+    /** Fork: un botón de la barra con toda su franja como zona de toque, no solo el círculo. */
+    private FrameLayout aaHit(View inner, float size, String name, float x, float y, float w, float hh) {
+        FrameLayout f = new FrameLayout(this);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (size * s), (int) (size * s));
+        lp.gravity = Gravity.CENTER;
+        f.addView(inner, lp);
+        f.setContentDescription(I18n.t(name));
+        place(board, f, x, y, w, hh);
+        return f;
     }
 
     /** Tarjeta de Aauto: redondeado translúcido con un borde fino y sombra suave como la de Faro (en claro y oscuro). */
@@ -13312,7 +13356,7 @@ public class Main extends Activity {
     clock.setSingleLine(true);
     place(board, clock, x, y + 8, rw, 28);
 
-    dateTv = tv("", 11, MUTED, true);
+    dateTv = tv("", 11.5f, SOFT, true);
     dateTv.setSingleLine(false);
     dateTv.setMaxLines(2);
     dateTv.setEllipsize(null);
@@ -13403,14 +13447,13 @@ public class Main extends Activity {
     GradientDrawable gd = round(Aauto.tile(LIGHT), btnSz / 2f);
     gd.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
     gear.setBackground(gd);
-    place(board, gear, x + (rw - btnSz) / 2f, bottomBound + 4, btnSz, btnSz);
-    gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
+    FrameLayout gearHit = aaHit(gear, btnSz, "Ajustes", x, bottomBound + 4 - gap / 2, rw, btnSz + gap);
+    gearHit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
     // sostenido: los ajustes de Android, que antes abría el engranaje repetido de la barra
-    gear.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(4); return true; } });
+    gearHit.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(4); return true; } });
 
     FrameLayout apps = circleIcon("apps", btnSz, btnSz * 0.82f, RED);
-    place(board, apps, x + (rw - btnSz) / 2f, bottomBound + 4 + btnSz + gap, btnSz, btnSz);
-    apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
+    aaHit(apps, btnSz, "Apps", x, bottomBound + 4 + btnSz + gap / 2, rw, btnSz + gap).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
 
     // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
     if (n <= 0) return;
@@ -13456,6 +13499,7 @@ public class Main extends Activity {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (tsz * s), (int) (tsz * s));
         lp.gravity = Gravity.CENTER;
         b.addView(inner, lp);
+        b.setContentDescription(t.startsWith("app:") ? labelOf(t.substring(4)) : I18n.t(dockFn(t.substring(3))[1]));
         list.addView(b, new LinearLayout.LayoutParams((int) (rw * s), (int) (item * s)));
         b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runDock(idx); } });
         b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { dockMenu(idx, null); return true; } });
@@ -13544,7 +13588,7 @@ public class Main extends Activity {
     View scrim = new View(this);
     GradientDrawable scrimBg = new GradientDrawable(
         GradientDrawable.Orientation.TOP_BOTTOM,
-        new int[]{0x00000000, 0x40000000, 0x66000000}
+        new int[]{0x00000000, 0xB3000000, 0xD9000000}   // fork: se lee también sobre carátulas claras
     );
     float rPx = 18 * s;
     scrimBg.setCornerRadii(new float[]{0, 0, 0, 0, rPx, rPx, rPx, rPx});
@@ -13603,7 +13647,7 @@ public class Main extends Activity {
 
     // ── Medidas y posiciones verticales desde abajo ──
     float ps = 76;            // Diámetro total del botón Play central (incluyendo aro)
-    float bsW = 54, bsH = 48; // Botones cuadrados redondeados Prev/Next
+    float bsW = 66, bsH = 60; // Botones cuadrados redondeados Prev/Next
     float by = hh - 16 - ps;
     float seekY = by - 36;
     float artistY = seekY - 22;
@@ -13616,7 +13660,7 @@ public class Main extends Activity {
     trackTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
     place(card, trackTv, p, trackY, w - 2 * p, 22);
 
-    artistTv = tv("Radio, Bluetooth o USB", 12, 0xFFB0B5BC, false);
+    artistTv = tv("Radio, Bluetooth o USB", 13, 0xFFE6E8EC, false);
     artistTv.setShadowLayer(3 * s, 0, 1 * s, 0xCC000000);
     artistTv.setSingleLine(true);
     artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -13625,7 +13669,7 @@ public class Main extends Activity {
     sourceTv = tv("", 10, MUTED, true);
 
     // ── Barra de progreso ondulada con el color de acento (RED) ──
-    final float[] progressRef = new float[]{0.45f};
+    final float[] progressRef = new float[]{0f};
     final View squigglyBar = new View(this) {
         private final android.graphics.Paint pActive = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Paint pTrack = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
@@ -13672,21 +13716,21 @@ public class Main extends Activity {
             canvas.drawCircle(splitX, cy, 4.8f * s, pThumb);
 
             if (playIc != null && playIc.getTag() != null && "pause".equals(playIc.getTag())) {
-                phase -= 0.12f;
-                postInvalidateDelayed(40);
+                // fork: andando se queda quieta, para no llamar la atención
+                if (currentKmh() < 5) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
             }
         }
     };
     place(card, squigglyBar, p - 4, seekY, w - 2 * (p - 4), 16);
 
     // Tiempo transcurrido y duración debajo de la barra
-    timePosTv = tv("0:00", 10, 0xFFC9CDD4, false);
+    timePosTv = tv("", 12, 0xFFC9CDD4, false);
     timePosTv.setGravity(Gravity.START);
-    place(card, timePosTv, p, seekY + 15, w - 2 * p, 15);
+    place(card, timePosTv, p, seekY + 14, w - 2 * p, 18);
 
-    final TextView timeDurTv = tv("", 10, 0xFFC9CDD4, false);
+    final TextView timeDurTv = tv("", 12, 0xFFC9CDD4, false);
     timeDurTv.setGravity(Gravity.END);
-    place(card, timeDurTv, p, seekY + 15, w - 2 * p, 15);
+    place(card, timeDurTv, p, seekY + 14, w - 2 * p, 18);
 
     timePosTv.addTextChangedListener(new android.text.TextWatcher() {
         private boolean self = false;
@@ -13695,7 +13739,10 @@ public class Main extends Activity {
         @Override public void afterTextChanged(android.text.Editable e) {
             if (self) return;
             String txt = e.toString().trim();
-            if (txt.contains("/")) {
+            boolean known = txt.contains("/");
+            squigglyBar.setVisibility(known ? View.VISIBLE : View.INVISIBLE);   // fork: sin tiempo (la radio) no se dibuja un avance inventado
+            if (!known) timeDurTv.setText("");
+            if (known) {
                 String[] parts = txt.split("/");
                 String curStr = parts[0].trim();
                 String durStr = parts[1].trim();
@@ -13727,9 +13774,9 @@ public class Main extends Activity {
     GradientDrawable prevBg = round(0x52767e8f, 14);
     prevBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
     prev.setBackground(prevBg);
-    ImageView prevIv = icon("skip_previous", 24);
+    ImageView prevIv = icon("skip_previous", 30);
     prevIv.setColorFilter(0xFFE0E2E6);
-    FrameLayout.LayoutParams prevLp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
+    FrameLayout.LayoutParams prevLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
     prevLp.gravity = Gravity.CENTER;
     prev.addView(prevIv, prevLp);
     place(card, prev, x0, by + (ps - bsH) / 2f, bsW, bsH);
@@ -13770,9 +13817,9 @@ public class Main extends Activity {
     GradientDrawable nextBg = round(0x52767e8f, 14);
     nextBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
     next.setBackground(nextBg);
-    ImageView nextIv = icon("skip_next", 24);
+    ImageView nextIv = icon("skip_next", 30);
     nextIv.setColorFilter(0xFFE0E2E6);
-    FrameLayout.LayoutParams nextLp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
+    FrameLayout.LayoutParams nextLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
     nextLp.gravity = Gravity.CENTER;
     next.addView(nextIv, nextLp);
     place(card, next, x0 + bsW + gap + ps + gap, by + (ps - bsH) / 2f, bsW, bsH);
@@ -13780,6 +13827,9 @@ public class Main extends Activity {
     // ── Eventos de clic y gestos ──
     final View.OnClickListener goPrev = mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
     final View.OnClickListener goNext = mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT);
+    prev.setContentDescription(I18n.t("Anterior"));
+    play.setContentDescription(I18n.t("Reproducir o pausar"));
+    next.setContentDescription(I18n.t("Siguiente"));
     prev.setOnClickListener(goPrev);
     play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
     next.setOnClickListener(goNext);
@@ -13806,7 +13856,7 @@ public class Main extends Activity {
     // textos, barra ondulada y botones, en las mismas posiciones que el estilo actual ──
     // ── Medidas y posiciones verticales desde abajo (idénticas al estilo actual) ──
     float ps = 76;            // Diámetro total del botón Play central (incluyendo aro)
-    float bsW = 54, bsH = 48; // Botones cuadrados redondeados Prev/Next
+    float bsW = 66, bsH = 60; // Botones cuadrados redondeados Prev/Next
     float by = hh - 16 - ps;
     float seekY = by - 36;
     float artistY = seekY - 22;
@@ -13883,7 +13933,7 @@ public class Main extends Activity {
     sourceTv = tv("", 10, MUTED, true);
 
     // ── Barra de progreso ondulada con el color de acento (RED) ──
-    final float[] progressRef = new float[]{0.45f};
+    final float[] progressRef = new float[]{0f};
     final View squigglyBar = new View(this) {
         private final android.graphics.Paint pActive = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Paint pTrack = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
@@ -13930,8 +13980,8 @@ public class Main extends Activity {
             canvas.drawCircle(splitX, cy, 4.8f * s, pThumb);
 
             if (playIc != null && playIc.getTag() != null && "pause".equals(playIc.getTag())) {
-                phase -= 0.12f;
-                postInvalidateDelayed(40);
+                // fork: andando se queda quieta, para no llamar la atención
+                if (currentKmh() < 5) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
             }
         }
     };
@@ -13940,13 +13990,13 @@ public class Main extends Activity {
 
     // Tiempo transcurrido y duración debajo de la barra (colores del tema en modo claro: se leen
     // sobre el cristal, no sobre la carátula)
-    timePosTv = tv("0:00", 10, LIGHT ? MUTED : 0xFFC9CDD4, false);
+    timePosTv = tv("", 12, LIGHT ? MUTED : 0xFFC9CDD4, false);
     timePosTv.setGravity(Gravity.START);
-    place(card, timePosTv, p, seekY + 15, w - 2 * p, 15);
+    place(card, timePosTv, p, seekY + 14, w - 2 * p, 18);
 
-    final TextView timeDurTv = tv("", 10, LIGHT ? MUTED : 0xFFC9CDD4, false);
+    final TextView timeDurTv = tv("", 12, LIGHT ? MUTED : 0xFFC9CDD4, false);
     timeDurTv.setGravity(Gravity.END);
-    place(card, timeDurTv, p, seekY + 15, w - 2 * p, 15);
+    place(card, timeDurTv, p, seekY + 14, w - 2 * p, 18);
 
     timePosTv.addTextChangedListener(new android.text.TextWatcher() {
         private boolean self = false;
@@ -13955,7 +14005,10 @@ public class Main extends Activity {
         @Override public void afterTextChanged(android.text.Editable e) {
             if (self) return;
             String txt = e.toString().trim();
-            if (txt.contains("/")) {
+            boolean known = txt.contains("/");
+            squigglyBar.setVisibility(known ? View.VISIBLE : View.INVISIBLE);   // fork: sin tiempo (la radio) no se dibuja un avance inventado
+            if (!known) timeDurTv.setText("");
+            if (known) {
                 String[] parts = txt.split("/");
                 String curStr = parts[0].trim();
                 String durStr = parts[1].trim();
@@ -13988,9 +14041,9 @@ public class Main extends Activity {
     GradientDrawable prevBg = round(0x52767e8f, 14);
     prevBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
     prev.setBackground(prevBg);
-    ImageView prevIv = icon("skip_previous", 24);
+    ImageView prevIv = icon("skip_previous", 30);
     prevIv.setColorFilter(LIGHT ? ICON : 0xFFE0E2E6);
-    FrameLayout.LayoutParams prevLp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
+    FrameLayout.LayoutParams prevLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
     prevLp.gravity = Gravity.CENTER;
     prev.addView(prevIv, prevLp);
     place(card, prev, x0, by + (ps - bsH) / 2f, bsW, bsH);
@@ -14031,9 +14084,9 @@ public class Main extends Activity {
     GradientDrawable nextBg = round(0x52767e8f, 14);
     nextBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
     next.setBackground(nextBg);
-    ImageView nextIv = icon("skip_next", 24);
+    ImageView nextIv = icon("skip_next", 30);
     nextIv.setColorFilter(LIGHT ? ICON : 0xFFE0E2E6);
-    FrameLayout.LayoutParams nextLp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
+    FrameLayout.LayoutParams nextLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
     nextLp.gravity = Gravity.CENTER;
     next.addView(nextIv, nextLp);
     place(card, next, x0 + bsW + gap + ps + gap, by + (ps - bsH) / 2f, bsW, bsH);
@@ -14041,6 +14094,9 @@ public class Main extends Activity {
     // ── Eventos de clic y gestos ──
     final View.OnClickListener goPrev = mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
     final View.OnClickListener goNext = mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT);
+    prev.setContentDescription(I18n.t("Anterior"));
+    play.setContentDescription(I18n.t("Reproducir o pausar"));
+    next.setContentDescription(I18n.t("Siguiente"));
     prev.setOnClickListener(goPrev);
     play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
     next.setOnClickListener(goNext);
@@ -14075,8 +14131,11 @@ public class Main extends Activity {
     FrameLayout.LayoutParams aaStyleLp = new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s));
     aaStyleLp.gravity = Gravity.CENTER;
     aaStyleBtn.addView(aaStyleIv, aaStyleLp);
-    place(card, aaStyleBtn, w - p - 36, 8, 36, 32);
-    aaStyleBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+    FrameLayout aaStyleHit = new FrameLayout(this);
+    place(card, aaStyleHit, w - 60, 0, 60, 56);
+    place(aaStyleHit, aaStyleBtn, 60 - p - 36, 8, 36, 32);
+    aaStyleHit.setContentDescription(I18n.t("Estilo de la tarjeta"));
+    aaStyleHit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
         prefs.edit().putInt("aa_media_style", prefs.getInt("aa_media_style", 0) == 0 ? 1 : 0).apply();
         rebuild();
     }});
@@ -14099,7 +14158,7 @@ public class Main extends Activity {
         speedTv = null; gpsDot = null; gpsTv = null; carGauge = null;
         carTv = tv("Mi CX-5", 14, TEXT, true);
         place(card, carTv, p, p - 3, w * 0.4f, headH);
-        aaDoorsTv = tv("", 12, MUTED, true);
+        aaDoorsTv = tv("", 13, SOFT, true);
         aaDoorsTv.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         aaDoorsTv.setSingleLine(true);
         place(card, aaDoorsTv, w * 0.4f, p - 3, w * 0.6f - p, headH);
@@ -14113,10 +14172,10 @@ public class Main extends Activity {
             t.setGravity(Gravity.CENTER_VERTICAL);
             t.setPadding((int) (10 * s), 0, (int) (6 * s), 0);
             t.setBackground(round(Aauto.soft(LIGHT), 12));
-            vals[i] = tv(i == 0 ? "0" : "—", i == 0 ? (small ? 20 : 26) : small ? 14 : 17, TEXT, true);
+            vals[i] = tv(i == 0 ? "0" : "—", i == 0 ? (small ? 20 : 28) : small ? 14 : 19, TEXT, true);
             vals[i].setSingleLine(true);
             t.addView(vals[i], new LinearLayout.LayoutParams(-1, -2));
-            TextView l = tv(labels[i], 10.5f, MUTED, false);
+            TextView l = tv(labels[i], 12.5f, SOFT, false);
             l.setSingleLine(true);
             t.addView(l, new LinearLayout.LayoutParams(-1, -2));
             labs[i] = l;
@@ -17741,7 +17800,7 @@ public class Main extends Activity {
             boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
                     && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
             trackTv.setText(curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : ""));
-            artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : ""));
+            artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null && !"-".equals(curArtist.trim()) ? curArtist : ""));
             sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
             playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
             updateProgress();
@@ -17811,7 +17870,22 @@ public class Main extends Activity {
         }}).start();
     }
 
+    // fork: cuando se cae el control del Bluetooth (AVRCP), com.tw.bt cambia el título y repite el tiempo de la canción anterior
+    private String timeTitle;
+    private long timeDur, timeBase;
+    private boolean timeStale;
+
+    private void timeCheck() {
+        if (curTitle == null ? timeTitle != null : !curTitle.equals(timeTitle)) {
+            timeStale = timeTitle != null && curTitle != null && durMs > 0 && posKnown && posBaseMs > 0 && durMs == timeDur && posBaseMs == timeBase;
+            timeTitle = curTitle;
+        } else if (durMs != timeDur || posBaseMs != timeBase) timeStale = false;
+        timeDur = durMs;
+        timeBase = posBaseMs;
+    }
+
     private void updateProgress() {
+        timeCheck();
         updateCardsVol();
         if (cdPosTv != null) {
             boolean has = playerArt != null && (curTitle != null || curArtist != null) && durMs > 0;
@@ -17819,7 +17893,11 @@ public class Main extends Activity {
             cdDurTv.setText(has ? fmt(durMs) : "");
         }
         if (playerArt == null || (curTitle == null && curArtist == null)) return;
-        if (durMs > 0 && posKnown) {
+        if (timeStale) {
+            playerArt.setProgress(-1);
+            timePosTv.setText("");
+            if (faroBar != null) faroBar.set(-1);
+        } else if (durMs > 0 && posKnown) {
             long p = currentPos();
             playerArt.setProgress(p / (float) durMs);
             timePosTv.setText(fmt(p) + "  /  " + fmt(durMs));
