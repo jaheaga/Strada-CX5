@@ -280,7 +280,7 @@ class Dlg extends AlertDialog {
                         FrameLayout dot = new FrameLayout(c);
                         GradientDrawable ring = new GradientDrawable();
                         ring.setShape(GradientDrawable.OVAL);
-                        if (sel) ring.setColor(Main.RED);
+                        if (sel) ring.setColor(Main.accentFill());
                         else { ring.setColor(Color.TRANSPARENT); ring.setStroke(Math.max(2, px(2)), Main.MUTED); }
                         dot.setBackground(ring);
                         if (sel) {

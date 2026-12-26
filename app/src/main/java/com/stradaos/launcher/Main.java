@@ -635,6 +635,7 @@ public class Main extends Activity {
     /** Fork: las teclas de la perilla mientras otra app ocupa el lugar del mapa (ver MapKeys). */
     private final MapKeys.Host mapKeys = new MapKeys.Host() {
         public boolean mapKey(KeyEvent e) {
+            if (TwSource.reverse()) return true;   // con la cámara puesta no se toca nada de lo que tapa
             int c = e.getKeyCode();
             return (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER) && dispatchKeyEvent(e);
         }
@@ -17879,8 +17880,9 @@ public class Main extends Activity {
 
     private void timeCheck() {
         if (curTitle == null ? timeTitle != null : !curTitle.equals(timeTitle)) {
-            timeStale = timeTitle != null && curTitle != null && durMs > 0 && posKnown && posBaseMs > 0 && durMs == timeDur && posBaseMs == timeBase
-                && !sameTitle(timeTitle, curTitle);
+            // el mismo título escrito de otra forma (o la emisora con su texto) no cambia lo que ya se sabía
+            if (!sameTitle(timeTitle, curTitle) || durMs != timeDur || posBaseMs != timeBase)
+                timeStale = timeTitle != null && curTitle != null && durMs > 0 && posKnown && posBaseMs > 0 && durMs == timeDur && posBaseMs == timeBase;
             timeTitle = curTitle;
         } else if (durMs != timeDur || posBaseMs != timeBase) timeStale = false;
         timeDur = durMs;
@@ -19516,8 +19518,8 @@ public class Main extends Activity {
             o.setGravity(Gravity.CENTER);
             o.setText(o.getText() + " ");
             o.setEllipsize(null);
-            o.setPadding((int) (16 * s), (int) (7 * s), (int) (13 * s), (int) (7 * s));
-            if (on) o.setBackground(round(RED, 15));
+            o.setPadding((int) (16 * s), (int) (13 * s), (int) (13 * s), (int) (13 * s));
+            if (on) o.setBackground(round(accentFill(), 15));
             o.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cb.on(idx); } });
             g.addView(o);
         }
