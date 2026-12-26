@@ -26,6 +26,8 @@ final class MapKeys {
     interface Host {
         boolean mapKey(KeyEvent e);
         boolean keyboardOpen();
+        /** StradaOS está a la vista y nada más lo tapa (ni otra ventana ni la cámara de reversa). */
+        boolean mapKeysOk();
     }
 
     private static final long AFTER_TOUCH_MS = 10000;
@@ -37,7 +39,7 @@ final class MapKeys {
 
     private static final Runnable take = new Runnable() { public void run() {
         if (view == null || host == null) return;
-        if (host.keyboardOpen()) { h.postDelayed(this, 3000); return; }
+        if (host.keyboardOpen() || !host.mapKeysOk()) { h.postDelayed(this, 3000); return; }
         focus(true);
     }};
 

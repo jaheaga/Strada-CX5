@@ -273,7 +273,7 @@ class Dlg extends AlertDialog {
                     row.setMinimumHeight(px(54));
                     row.setBackground(rowBg());   // antes del margen: en Android 4.x el fondo reemplaza el margen interno
                     row.setPadding(px(28), px(9), px(24), px(9));
-                    TextView t = text(it[pos], 17, sel ? Main.RED : Main.TEXT, sel);
+                    TextView t = text(it[pos], 17, sel ? Main.accentText() : Main.TEXT, sel);
                     row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                     if (p.single) {
                         // elegido: círculo con el acento y un punto; los demás, un aro tenue
@@ -335,7 +335,7 @@ class Dlg extends AlertDialog {
             b.setGravity(Gravity.CENTER);
             b.setSingleLine(true);
             b.setEllipsize(TextUtils.TruncateAt.END);
-            b.setBackground(button(main ? Main.RED : Main.BTN, 25));
+            b.setBackground(button(main ? Main.accentFill() : Main.BTN, 25));
             b.setPadding(px(12), 0, px(12), 0);
             b.setClickable(true);
             b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {

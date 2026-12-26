@@ -639,6 +639,7 @@ public class Main extends Activity {
             return (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER) && dispatchKeyEvent(e);
         }
         public boolean keyboardOpen() { return Main.this.keyboardOpen(); }
+        public boolean mapKeysOk() { return resumed && winShown && !winBusy() && !TwSource.reverse(); }
     };
 
     @Override
@@ -2450,6 +2451,7 @@ public class Main extends Activity {
             }
             android.bluetooth.BluetoothAdapter ad = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
             if (ad == null) return -1;
+            if (Boolean.TRUE.equals(playingState) && "Bluetooth".equals(curSource)) return 2;   // fork: en Topway Android no ve el Bluetooth por el que llega la música
             if (!ad.isEnabled()) return 0;
             for (int p : new int[]{2 /* A2DP */, 1 /* HEADSET */, 11 /* A2DP_SINK */, 16 /* HEADSET_CLIENT */}) {
                 try { if (ad.getProfileConnectionState(p) == android.bluetooth.BluetoothProfile.STATE_CONNECTED) return 2; }
@@ -7175,7 +7177,7 @@ public class Main extends Activity {
     private void winFocus(boolean ours) {
         if (ours) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
         else getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
-        if (ours || !winShown) MapKeys.hide(); else MapKeys.show(this, mapKeys);
+        if (ours || !winShown || !(premium && Prem.aauto())) MapKeys.hide(); else MapKeys.show(this, mapKeys);
     }
 
     private void winOpen(final android.graphics.Rect r) {
@@ -13266,7 +13268,7 @@ public class Main extends Activity {
         placeWrap((FrameLayout) aaWinBack, wb, 24, 8);
         place(board, aaWinBack, mapX, mapY, mapW, mapH);
         // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
-        aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null) perilla.hide(); MapKeys.give(30000); } });
+        aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null && perilla.active()) { perilla.hide(); MapKeys.give(30000); } } });
         aaWinBack.setContentDescription(I18n.t("Mapa"));
         aaWinLook(winShown);
         if (!noDock) buildAautoDock();
@@ -13625,7 +13627,7 @@ public class Main extends Activity {
         LinearLayout.LayoutParams wxtLp = new LinearLayout.LayoutParams(-2, -2);
         wxtLp.leftMargin = (int) (8 * s);
         wxc.addView(aaWxTemp, wxtLp);
-        aaWxDesc = tv(I18n.t("Clima"), 10, RED, false);   // estado con el color de acento
+        aaWxDesc = tv(I18n.t("Clima"), 12, 0xFFE6E8EC, false);
         aaWxDesc.setSingleLine(true);
         aaWxDesc.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams wxdLp = new LinearLayout.LayoutParams(-2, -2);
@@ -13806,7 +13808,7 @@ public class Main extends Activity {
     play.addView(innerCircle, innerLp);
 
     playIc = icon("play_arrow", 32);
-    playIc.setColorFilter(0xFFD4D7DC);
+    playIc.setColorFilter(0xFFFFFFFF);
     FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (32 * s), (int) (32 * s));
     playIvLp.gravity = Gravity.CENTER;
     innerCircle.addView(playIc, playIvLp);
@@ -13896,7 +13898,7 @@ public class Main extends Activity {
         LinearLayout.LayoutParams wxtLp = new LinearLayout.LayoutParams(-2, -2);
         wxtLp.leftMargin = (int) (8 * s);
         wxc.addView(aaWxTemp, wxtLp);
-        aaWxDesc = tv(I18n.t("Clima"), 10, RED, false);   // estado con el color de acento
+        aaWxDesc = tv(I18n.t("Clima"), 12, 0xFFE6E8EC, false);
         aaWxDesc.setSingleLine(true);
         aaWxDesc.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams wxdLp = new LinearLayout.LayoutParams(-2, -2);
@@ -14073,7 +14075,7 @@ public class Main extends Activity {
     play.addView(innerCircle, innerLp);
 
     playIc = icon("play_arrow", 32);
-    playIc.setColorFilter(LIGHT ? ICON : 0xFFD4D7DC);
+    playIc.setColorFilter(LIGHT ? ICON : 0xFFFFFFFF);
     FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (32 * s), (int) (32 * s));
     playIvLp.gravity = Gravity.CENTER;
     innerCircle.addView(playIc, playIvLp);
@@ -14196,7 +14198,7 @@ public class Main extends Activity {
         int d = Cx5Car.doors;
         boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
         aaDoorsTv.setText(d < 0 ? "" : I18n.t(open ? Cx5Car.doorsText() : "Puertas cerradas"));
-        aaDoorsTv.setTextColor(open ? (LIGHT ? 0xFFB45309 : 0xFFFFB74D) : (LIGHT ? 0xFF1E7B45 : 0xFF7CE0A3));
+        aaDoorsTv.setTextColor(open ? (LIGHT ? 0xFF9A4508 : 0xFFFFB74D) : (LIGHT ? 0xFF1E7B45 : 0xFF7CE0A3));
     }
 
     /** Un dato para los recuadros de la tarjeta. level: 0 normal, 1 ámbar, 2 rojo. */
@@ -14317,7 +14319,7 @@ public class Main extends Activity {
 
     private void aaTile(TextView v, TextView l, AaItem i, boolean fresh) {
         v.setText(I18n.t(i.value));
-        v.setTextColor(i.level > 1 ? RED : i.level > 0 ? (LIGHT ? 0xFFB45309 : 0xFFFFB74D) : TEXT);
+        v.setTextColor(i.level > 1 ? readable(0xFFFF3B30, LIGHT ? 0xFFF0F0F0 : 0xFF292F36) : i.level > 0 ? (LIGHT ? 0xFF9A4508 : 0xFFFFB74D) : TEXT);
         l.setText(I18n.t(i.label));
         if (!fresh) return;
         v.setAlpha(0f); v.animate().alpha(1f).setDuration(350);
@@ -17877,7 +17879,8 @@ public class Main extends Activity {
 
     private void timeCheck() {
         if (curTitle == null ? timeTitle != null : !curTitle.equals(timeTitle)) {
-            timeStale = timeTitle != null && curTitle != null && durMs > 0 && posKnown && posBaseMs > 0 && durMs == timeDur && posBaseMs == timeBase;
+            timeStale = timeTitle != null && curTitle != null && durMs > 0 && posKnown && posBaseMs > 0 && durMs == timeDur && posBaseMs == timeBase
+                && !sameTitle(timeTitle, curTitle);
             timeTitle = curTitle;
         } else if (durMs != timeDur || posBaseMs != timeBase) timeStale = false;
         timeDur = durMs;
@@ -18568,6 +18571,33 @@ public class Main extends Activity {
 
     // ───────────────────────── tema (oscuro / claro / automático) ─────────────────────────
 
+    /** Fork: luminancia y contraste según WCAG. */
+    private static double lum(int c) {
+        double r = 0;
+        for (int i = 0; i < 3; i++) {
+            double v = (c >> (16 - 8 * i) & 0xFF) / 255.0;
+            r += (i == 0 ? 0.2126 : i == 1 ? 0.7152 : 0.0722) * (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+        }
+        return r;
+    }
+    static double contrast(int a, int b) { double x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+    /** Fork: el mismo color, llevado hacia el blanco o el negro lo justo para que se distinga de «on» (4,5). */
+    static int readable(int c, int on) {
+        int to = lum(on) < 0.18 ? 255 : 0;
+        for (int k = 0; k <= 20; k++) {
+            float f = k / 20f;
+            int o = 0xFF000000;
+            for (int sh = 0; sh <= 16; sh += 8) o |= Math.round((c >> sh & 0xFF) * (1 - f) + to * f) << sh;
+            if (contrast(o, on) >= 4.5) return o;
+        }
+        return to == 255 ? 0xFFFFFFFF : 0xFF000000;
+    }
+
+    /** Fork: el acento como fondo de un texto blanco, y como texto sobre una tarjeta. */
+    static int accentFill() { return readable(RED, 0xFFFFFFFF); }
+    static int accentText() { return readable(RED, CARD); }
+
     static int dlg() { return LIGHT ? AlertDialog.THEME_DEVICE_DEFAULT_LIGHT : AlertDialog.THEME_DEVICE_DEFAULT_DARK; }
 
     private void applyTheme() {
@@ -18577,7 +18607,7 @@ public class Main extends Activity {
         MAP_STYLE = MAP_LIGHT ? MapStyle.day(prefs) : MapStyle.night(prefs);
         if (LIGHT) {
             BG = 0xFFE9ECF1; CARD = 0xFFFFFFFF; INNER = 0xFFF1F3F7; BTN = 0xFFE2E6EC; DOCK = 0xFFDDE1E8;
-            TEXT = 0xFF14161B; MUTED = 0xFF6B7280; SOFT = 0xFF3A404C; CIRCLE = 0xFFFFFFFF; ICON = 0xFF2B303A;
+            TEXT = 0xFF14161B; MUTED = 0xFF5B626F; SOFT = 0xFF3A404C; CIRCLE = 0xFFFFFFFF; ICON = 0xFF2B303A;
         } else {
             BG = 0xFF15171C; CARD = 0xFF1E2128; INNER = 0xFF262A33; BTN = 0xFF2A2E37; DOCK = 0xFF0D0E11;
             TEXT = 0xFFF2F3F5; MUTED = 0xFF8B9099; SOFT = 0xFFC5C8CE; CIRCLE = 0xFF23262E; ICON = 0xFFFFFFFF;
@@ -19777,7 +19807,7 @@ public class Main extends Activity {
     }
 
     private LinearLayout section(LinearLayout body, String name) {
-        TextView h2 = tv(I18n.t(name).toUpperCase(I18n.loc), 11, MUTED, true);
+        TextView h2 = tv(I18n.t(name), 14, SOFT, true);
         h2.setPadding((int) (6 * s), (int) (10 * s), 0, (int) (8 * s));
         body.addView(h2);
         LinearLayout card = new LinearLayout(this);
@@ -19807,7 +19837,7 @@ public class Main extends Activity {
         t.setSingleLine(false);
         col.addView(t);
         if (sub != null && sub.length() > 0) {
-            TextView st = tv(sub, 12, MUTED, false);
+            TextView st = tv(sub, 13, MUTED, false);
             st.setSingleLine(false);
             st.setPadding(0, (int) (3 * s), 0, 0);
             col.addView(st);
@@ -19861,8 +19891,8 @@ public class Main extends Activity {
             // en Android 11+ la «o» final salía cortada («Clarc»): un espacio al final le da aire a la última letra
             o.setText(o.getText() + " ");
             o.setEllipsize(null);
-            o.setPadding((int) (15 * s), (int) (7 * s), (int) (12 * s), (int) (7 * s));
-            if (i == sel) o.setBackground(round(RED, 15));
+            o.setPadding((int) (15 * s), (int) (13 * s), (int) (12 * s), (int) (13 * s));   // fork: más alto, para el dedo
+            if (i == sel) o.setBackground(round(accentFill(), 15));
             o.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cb.on(idx); } });
             g.addView(o);
         }
@@ -19872,7 +19902,8 @@ public class Main extends Activity {
     private void toggle(LinearLayout card, String title, String sub, final boolean on, final IntCb cb) {
         LinearLayout r = rowBase(card, title, sub);
         FrameLayout sw = new FrameLayout(this);
-        sw.setBackground(round(on ? RED : BTN, 14));
+        sw.setBackground(round(on ? accentFill() : LIGHT ? 0xFF8A93A1 : 0xFF6A7180, 14));   // fork: apagado también se ve
+        r.setContentDescription(I18n.t(title) + ": " + I18n.t(on ? "encendido" : "apagado"));
         View knob = new View(this);
         GradientDrawable k = new GradientDrawable();
         k.setShape(GradientDrawable.OVAL);
@@ -23177,7 +23208,7 @@ public class Main extends Activity {
         drawer.setBackgroundColor((BG & 0x00FFFFFF) | 0xF5000000);
         drawer.setClickable(true);
 
-        TextView title = tv("Aplicaciones  ·  Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")", 18, TEXT, true);
+        TextView title = tv("Aplicaciones", 20, TEXT, true);
         title.setSingleLine(false);
         title.setMaxLines(2);
         final FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(-2, -2);

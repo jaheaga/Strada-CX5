@@ -41,6 +41,9 @@ final class Perilla {
 
     Perilla(View root) { this.root = root; }
 
+    /** El borde está a la vista: se está usando la perilla. */
+    boolean active() { return shown; }
+
     /** true si la tecla era de la perilla y ya se atendió. */
     boolean key(KeyEvent e) {
         int c = e.getKeyCode();
