@@ -39,20 +39,25 @@ final class Cx5Tires {
                 out.append(I18n.t(WHEELS[i])).append(": ").append(ok ? String.format(Locale.getDefault(), "%.0f psi", a / 5f) : "—")
                     .append(b > 0 && b < 0xFE ? " · " + (b - 50) + " °C" : "").append('\n');
             }
+            // el resultado queda listo antes de volver al motor: si eso falla, no se pierde
+            android.util.Log.i("Cx5Car", "llantas: " + raw);
+            result = values > 0 ? out.toString().trim()
+                : answers > 0 ? I18n.t("El módulo contesta, pero no tiene presiones. Prueba después de andar unos minutos.")
+                : I18n.t("El carro no contestó. Puede que no tenga sensores o que use otros códigos.");
         } finally {
             // El motor otra vez, y comprobado: si el escáner no lo confirma, se reconecta desde cero. Si no, seguiría
-            // hablándole al otro módulo y las alertas del motor quedarían calladas. (Algunos no aceptan ATCRA solo, pero sí ATAR.)
-            boolean head = elm.cmd("ATSH7DF", 1500).contains("OK");
-            boolean filter = elm.cmd("ATCRA", 1500).contains("OK") | elm.cmd("ATAR", 1500).contains("OK");
-            if (!head || !filter) {
+            // hablándole al otro módulo y las alertas del motor quedarían calladas.
+            if (!engine(elm) && !engine(elm)) {
                 if (result == null) result = I18n.t("El escáner no volvió a leer el motor y se está reconectando. Inténtalo otra vez en un minuto.");
                 throw new IOException("El escáner no volvió a leer el motor");
             }
         }
-        android.util.Log.i("Cx5Car", "llantas: " + raw);
-        result = values > 0 ? out.toString().trim()
-            : answers > 0 ? I18n.t("El módulo contesta, pero no tiene presiones. Prueba después de andar unos minutos.")
-            : I18n.t("El carro no contestó. Puede que no tenga sensores o que use otros códigos.");
+    }
+
+    /** Dirección y filtro de fábrica. Algunos escáneres no aceptan ATCRA solo, pero sí ATAR. */
+    private static boolean engine(Elm elm) throws IOException {
+        boolean head = elm.cmd("ATSH7DF", 1500).contains("OK");
+        return (elm.cmd("ATCRA", 1500).contains("OK") | elm.cmd("ATAR", 1500).contains("OK")) && head;
     }
 
     /** El byte que sigue a «62 D9 2x»; -1 = no contestó eso. */
