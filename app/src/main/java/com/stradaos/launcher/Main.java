@@ -7336,6 +7336,7 @@ public class Main extends Activity {
     @Override protected void onStart() {
         super.onStart();
         winStarted = true;
+        if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         if (hlWin != null) { hlWin.onStart(); hlSoon(350, false); }
     }
@@ -7773,6 +7774,8 @@ public class Main extends Activity {
 
     /** Fork: la próxima vez, la app del mapa se abre desde cero (ver MapWin.open). */
     private boolean winFresh;
+    /** La app del mapa vuelve a su sitio al regresar de los ajustes de Android. */
+    private boolean winBack;
 
     /** Fork: Android no deja cerrar otra app; la anterior puede seguir hablando por detrás. Se ofrece ir a cerrarla. */
     private void winOld(final String old) {
@@ -7781,6 +7784,8 @@ public class Main extends Activity {
         new TB(this, dlg()).setTitle(I18n.t("¿Cerrar {}?").replace("{}", n))
             .setMessage(I18n.t("Sigue abierta por detrás y puede dar avisos de voz. Para cerrarla, toca «Forzar detención» en la pantalla que se abre."))
             .setPositiveButton("Ir a cerrarla", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                // la app nueva espera a que vuelva: si no, se abriría encima de los ajustes de Android
+                if (winWant) { winWant = false; winBack = true; }
                 try {
                     startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + old)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 } catch (Throwable e) { openSystemSettings(); }
@@ -21653,7 +21658,10 @@ public class Main extends Activity {
         public void onReceive(Context c, Intent i) {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
             obdEnsure("se encendió la pantalla", true);
-            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) { winFresh = true; winBoot(1500); }
+            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) {
+                if (!winShown) winFresh = true;   // si onStart ya la abrió, fue desde cero: no repetirlo al cerrar Ajustes o un diálogo
+                winBoot(1500);
+            }
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
                 runBootApp(1500);
