@@ -1748,6 +1748,39 @@ public class Main extends Activity {
     private int stormCount;
     private boolean noImmersive;
 
+    /**
+     * Fork: en la TS10S los botones de Android quedan encima de la hora y el clima cuando la app del mapa se abre estando cerrada
+     * del todo (26 dic. 2026): Android le quita a StradaOS el control de la barra y pedir la pantalla completa no hace nada.
+     * Esconder la ventana y volver a mostrarla lo devuelve. Si con 2 veces no se va, no se insiste más
+     * (en otra pantalla puede estar siempre a la vista). Con el teclado abierto se espera.
+     */
+    private int barSeen, barTries;
+    private long barAt;
+    private final Runnable barWatch = new Runnable() { public void run() {
+        h.removeCallbacks(this);
+        if (!winStarted || isFinishing() || SDK < 30) return;
+        boolean shown = false;
+        try { shown = winShown && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
+        barSeen = shown ? barSeen + 1 : 0;
+        if (!shown && winShown && SystemClock.elapsedRealtime() - barAt > 10000L) barTries = 0;   // sirvió: queda lista para otra vez
+        h.postDelayed(this, barSeen == 1 ? 1500 : 4000);
+        if (barSeen < 2 || barTries >= 2 || winBusy() || keyboardOpen()) return;
+        barSeen = 0;
+        barTries++;
+        barAt = SystemClock.elapsedRealtime();
+        android.util.Log.i("StradaVentana", "barra de Android a la vista: se vuelve a mostrar la ventana (" + barTries + ")");
+        winCover();
+        winSoon(1300);   // después de winCheckHidden
+    } };
+
+    /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
+    private boolean keyboardOpen() {
+        try {
+            Object im = getSystemService(INPUT_METHOD_SERVICE);
+            return ((Integer) im.getClass().getMethod("getInputMethodWindowVisibleHeight").invoke(im)) > 0;
+        } catch (Throwable e) { return false; }
+    }
+
     private void immersive() {
         if (noImmersive) return;
         // 2.21.1 (PR #26 de wsx79): «Ocultar la barra del sistema» esconde también la barra de navegación (abajo o
@@ -5249,7 +5282,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7134,7 +7167,11 @@ public class Main extends Activity {
         // (y si se pide dos veces seguidas, p. ej. abrirla y tocar Inicio, vale la marca de la primera: con una nueva se perdía)
         final int before = same && winMark > 0 ? winMark : winSure && MapWin.known(this, p) ? 0 : MapWin.mark(this);
         winMark = before;
-        String e = MapWin.open(this, p, r, winForm());
+        // fork: desde cero al despertar la unidad o al cambiar de app, que es cuando Waze se quedaba sin dibujar
+        boolean fresh = winFreshAt > 0 && SystemClock.elapsedRealtime() - winFreshAt < 60000L || screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L;
+        winFreshAt = 0;
+        if (fresh) android.util.Log.i("StradaVentana", "desde cero: " + p);
+        String e = MapWin.open(this, p, r, winForm(), fresh);
         android.util.Log.i("StradaVentana", "abrir " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { winShown = false; winWant = false; winFocus(true); winLook(); toast("No se pudo abrir la app"); return; }
         h.postDelayed(new Runnable() { public void run() {
@@ -7335,6 +7372,10 @@ public class Main extends Activity {
     @Override protected void onStart() {
         super.onStart();
         winStarted = true;
+        barSeen = 0;
+        h.removeCallbacks(barWatch);
+        h.postDelayed(barWatch, 4000);
+        if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         if (hlWin != null) { hlWin.onStart(); hlSoon(350, false); }
     }
@@ -7342,6 +7383,7 @@ public class Main extends Activity {
     @Override protected void onStop() {
         super.onStop();
         winStarted = false;
+        h.removeCallbacks(barWatch);
         WinCorners.hide();
         if (hlWin != null) hlWin.onStop();
         winSure = false;   // por fuera de StradaOS la pueden cerrar (Recientes) o abrir otra vez
@@ -7771,7 +7813,34 @@ public class Main extends Activity {
             .setNegativeButton(I18n.t("Cancelar"), null).show();
     }
 
+    /** Fork: la próxima vez, la app del mapa se abre desde cero (ver MapWin.open). */
+    private long winFreshAt;   // cuándo se pidió; vale 1 minuto, para no reiniciar la app mucho después
+    /** La app del mapa vuelve a su sitio al regresar de los ajustes de Android. */
+    private boolean winBack;
+
+    /** Fork: Android no deja cerrar otra app; la anterior puede seguir hablando por detrás. Se ofrece ir a cerrarla. */
+    private void winOld(final String old) {
+        String n;
+        try { n = getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(old, 0)).toString(); } catch (Throwable e) { return; }
+        new TB(this, dlg()).setTitle(I18n.t("¿Cerrar {}?").replace("{}", n))
+            .setMessage(I18n.t("Sigue abierta por detrás y puede dar avisos de voz. Para cerrarla, toca «Forzar detención» en la pantalla que se abre."))
+            .setPositiveButton("Ir a cerrarla", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                // la app nueva espera a que vuelva: si no, se abriría encima de los ajustes de Android
+                if (winWant) { winWant = false; winBack = true; }
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + old)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Throwable e) { if (winBack) { winBack = false; winWant = true; } openSystemSettings(); }
+            }})
+            .setNegativeButton("Dejarla", null).show();
+    }
+
     private void winSet(String pkg) {
+        String old = winPkg();
+        if (old != null && !old.equals(pkg)) {
+            try { ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(old); } catch (Throwable ignored) { }
+            if (cx5Stopped()) winOld(old);   // andando no se distrae con una pregunta
+        }
+        if (pkg.length() > 0 && !pkg.equals(old)) winFreshAt = SystemClock.elapsedRealtime();
         if (winShown) winCover();
         winWant = false;
         prefs.edit().putString("map_home", pkg).apply();
@@ -14021,7 +14090,7 @@ public class Main extends Activity {
      * con el velocímetro que se elige en Ajustes → Tarjetas (digital, analógico o mixto).
      */
     // ── fork: tarjeta «Mi CX-5» de Aauto (puertas, velocidad, temperatura del motor y consumo) ──
-    private TextView aaDoorsTv, aaFuelTv, aaTempTv, aaRailClock;
+    private TextView aaDoorsTv, aaFuelTv, aaTempTv, aaFuelLb, aaTempLb, aaRailClock;
     private long aaCx5Asked;
 
     private void buildAautoCx5(float x, float y, float w, float hh) {
@@ -14036,8 +14105,8 @@ public class Main extends Activity {
         place(card, aaDoorsTv, w * 0.4f, p - 3, w * 0.6f - p, headH);
         float ty = p + headH, th = hh - ty - p, tw = (w - 2 * p - 2 * gap) / 3f;
         boolean small = th < 56;
-        TextView[] vals = new TextView[3];
-        String[] labels = {useMph() ? "mph" : "km/h", "Motor", prefs.contains("cx5_trip_cal") ? "Este viaje" : "Este viaje, aprox."};
+        TextView[] vals = new TextView[3], labs = new TextView[3];
+        String[] labels = {useMph() ? "mph" : "km/h", "Motor", prefs.contains("cx5_trip_cal") ? "Este viaje" : "Promedio"};
         for (int i = 0; i < 3; i++) {
             LinearLayout t = new LinearLayout(this);
             t.setOrientation(LinearLayout.VERTICAL);
@@ -14050,10 +14119,11 @@ public class Main extends Activity {
             TextView l = tv(labels[i], 10.5f, MUTED, false);
             l.setSingleLine(true);
             t.addView(l, new LinearLayout.LayoutParams(-1, -2));
+            labs[i] = l;
             place(card, t, p + i * (tw + gap), ty, tw, th);
         }
         gpsDot = new View(this); gpsTv = tv("GPS", 10, MUTED, false);   // no se ven, pero showSpeed los usa junto con speedTv
-        speedTv = vals[0]; aaTempTv = vals[1]; aaFuelTv = vals[2];   // la velocidad la pone showSpeed, como en los demás temas
+        speedTv = vals[0]; aaTempTv = vals[1]; aaFuelTv = vals[2]; aaTempLb = labs[1]; aaFuelLb = labs[2];   // la velocidad la pone showSpeed, como en los demás temas
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_CX5); } });
         h.removeCallbacks(aaCx5Tick);
         if (resumed) h.post(aaCx5Tick);   // en pausa lo arranca onResume
@@ -14063,25 +14133,146 @@ public class Main extends Activity {
     private void aaCx5Paint() {
         cx5LivePaint();
         if (aaFuelTv == null) return;
-        String f = tripFuelText(), c = Cx5Car.coolantText();
-        aaFuelTv.setText(f.startsWith("Sin") ? "—" : f);
-        aaTempTv.setText(c.startsWith("Sin") ? "—" : c);
-        // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
-        aaTempTv.setTextColor(!Float.isNaN(Cx5Car.coolant) && Cx5Car.coolant >= 105 ? (LIGHT ? 0xFFB45309 : 0xFFFFB74D) : TEXT);
+        aaTilesPaint();
         int d = Cx5Car.doors;
         boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
         aaDoorsTv.setText(d < 0 ? "" : I18n.t(open ? Cx5Car.doorsText() : "Puertas cerradas"));
         aaDoorsTv.setTextColor(open ? (LIGHT ? 0xFFB45309 : 0xFFFFB74D) : (LIGHT ? 0xFF1E7B45 : 0xFF7CE0A3));
     }
 
-    /** Refresca la tarjeta cada 5 s mientras se ve, y le vuelve a preguntar al carro cada minuto (solo lectura). */
+    /** Un dato para los recuadros de la tarjeta. level: 0 normal, 1 ámbar, 2 rojo. */
+    private static class AaItem {
+        final String key, label, value;
+        final int level;
+        AaItem(String key, String label, String value, int level) { this.key = key; this.label = label; this.value = value; this.level = level; }
+    }
+
+    private String aaMidKey = "motor", aaEndKey = "consumo";   // qué dato muestra cada recuadro
+    private boolean aaMidTurn = true, aaAlerting;
+    private long aaTurnAt;
+
+    /** El dato del escáner es de ahora (los lentos se leen de vez en cuando). */
+    private static boolean aaFresh(Obd.Sensor o) { return Obd.running() && o.has() && SystemClock.elapsedRealtime() - o.at < 120000; }
+
+    /** Lo que vale la pena tener presente, en el orden en que rota. Solo entra lo que el carro sí informa. */
+    private List<AaItem> aaItems() {
+        List<AaItem> l = new ArrayList<AaItem>();
+        // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
+        boolean hot = !Float.isNaN(Cx5Car.coolant) && Cx5Car.coolant >= 105;
+        int ml = aaFresh(Obd.COOLANT) && Obd.COOLANT.level == Obd.CRIT ? 2 : hot ? 1 : 0;
+        String c = Cx5Car.coolantText();
+        l.add(new AaItem("motor", "Motor", c.startsWith("Sin") ? "—" : c, ml));
+        // el del viaje, solo después de compararlo con el tablero; mientras tanto, el acumulado que informa el carro
+        String trip = prefs.contains("cx5_trip_cal") ? tripFuelText() : "Sin", avg = Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0));
+        if (!trip.startsWith("Sin")) l.add(new AaItem("viaje", "Este viaje", trip, 0));
+        l.add(new AaItem("consumo", "Promedio", avg.startsWith("Sin") ? "—" : avg, 0));
+        if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) l.add(new AaItem("volt", "Batería", Obd.VOLT.full(), Obd.VOLT.level));
+        if (aaFresh(Obd.FUEL)) l.add(new AaItem("fuel", "Combustible", Obd.FUEL.full(), Obd.FUEL.level));
+        if (aaFresh(Obd.OILT)) l.add(new AaItem("oilt", "Aceite del motor", Obd.OILT.full(), Obd.OILT.level));
+        if (Obd.running() && Obd.tripFresh() && Obd.tripKm() >= 0.5) l.add(new AaItem("km", "Recorrido", fmtDist((float) Obd.tripKm()), 0));
+        try {
+            int n = nearestMaint();
+            if (n >= 0) {
+                org.json.JSONObject o = maint().get(n);
+                boolean due = taskFrac(o) <= 0;
+                l.add(new AaItem("maint", taskName(o), due ? "¡Ya toca!" : taskLeftText(o), 0));
+            }
+        } catch (Throwable ignored) { }
+        return l;
+    }
+
+    /** Lo que está mal ahora, lo más grave primero. */
+    private List<AaItem> aaAlerts(List<AaItem> items) {
+        List<AaItem> red = new ArrayList<AaItem>(), amber = new ArrayList<AaItem>();
+        for (AaItem i : items) if (i.level > 0) (i.level > 1 ? red : amber).add(i);
+        if (Obd.running()) {
+            List<String> codes = Obd.dtcs;
+            if (Obd.mil || !codes.isEmpty()) amber.add(new AaItem("dtc", "Falla del motor", codes.isEmpty() ? "Revisar" : codes.get(0), 1));
+            for (Obd.Sensor o : Obd.ALL) {
+                if (o.level <= 0 || o == Obd.COOLANT || o == Obd.VOLT || o == Obd.FUEL || o == Obd.OILT || !aaFresh(o)) continue;
+                (o.level > 1 ? red : amber).add(new AaItem(o.key, o.label, o.full(), o.level));
+            }
+        }
+        red.addAll(amber);
+        return red;
+    }
+
+    private static AaItem aaFind(List<AaItem> l, String key) {
+        for (AaItem i : l) if (i.key.equals(key)) return i;
+        return null;
+    }
+
+    /** El que sigue de «from», sin repetir el del otro recuadro. */
+    private static AaItem aaNext(List<AaItem> l, String from, String other) {
+        int at = -1;
+        for (int i = 0; i < l.size(); i++) if (l.get(i).key.equals(from)) at = i;
+        for (int k = 1; k <= l.size(); k++) {
+            AaItem i = l.get((at + k + l.size()) % l.size());
+            if (!i.key.equals(other)) return i;
+        }
+        return l.get(0);
+    }
+
+    /**
+     * Fork: la velocidad queda fija y los otros dos recuadros rotan, uno cada 8 s por turnos. Si algo está mal, el del centro
+     * lo muestra en ámbar o rojo hasta que pase (si son varios, se turnan) y el otro sigue rotando.
+     */
+    private void aaTilesPaint() {
+        List<AaItem> all = aaItems();
+        long now = SystemClock.elapsedRealtime();
+        boolean turn = now - aaTurnAt >= 7500, rotate = prefs.getBoolean("cx5_rotate", true);
+        List<AaItem> bad = rotate ? aaAlerts(all) : new ArrayList<AaItem>();
+        List<AaItem> calm = new ArrayList<AaItem>();
+        for (AaItem i : all) if (aaFind(bad, i.key) == null) calm.add(i);
+        AaItem mid, end;
+        if (!rotate) {
+            mid = aaFind(all, "motor");
+            end = aaFind(all, "viaje");
+            if (end == null) end = aaFind(all, "consumo");
+            aaAlerting = false;
+        } else {
+            if (turn) { aaTurnAt = now; aaMidTurn = !aaMidTurn; }
+            boolean midTurn = turn && aaMidTurn, endTurn = turn && !aaMidTurn;
+            end = aaFind(calm, aaEndKey);
+            if (!bad.isEmpty()) {
+                mid = aaFind(bad, aaMidKey);
+                if (mid == null || !aaAlerting) mid = bad.get(0);
+                else if (midTurn) mid = aaNext(bad, aaMidKey, "");
+            } else {
+                mid = aaFind(calm, aaMidKey);
+                if (mid == null || midTurn) mid = aaNext(calm, aaLastKey, aaEndKey);
+            }
+            if (end == null || endTurn || end.key.equals(mid.key)) end = aaNext(calm, bad.isEmpty() ? aaLastKey : aaEndKey, mid.key);
+            aaAlerting = !bad.isEmpty();
+        }
+        aaTile(aaTempTv, aaTempLb, mid, !mid.key.equals(aaMidKey));
+        aaTile(aaFuelTv, aaFuelLb, end, !end.key.equals(aaEndKey));
+        if (!mid.key.equals(aaMidKey)) aaLastKey = mid.key;
+        if (!end.key.equals(aaEndKey)) aaLastKey = end.key;
+        aaMidKey = mid.key;
+        aaEndKey = end.key;
+    }
+
+    /** El último dato que entró a la tarjeta: de ahí sigue la rotación. */
+    private String aaLastKey = "consumo";
+
+    private void aaTile(TextView v, TextView l, AaItem i, boolean fresh) {
+        v.setText(I18n.t(i.value));
+        v.setTextColor(i.level > 1 ? RED : i.level > 0 ? (LIGHT ? 0xFFB45309 : 0xFFFFB74D) : TEXT);
+        l.setText(I18n.t(i.label));
+        if (!fresh) return;
+        v.setAlpha(0f); v.animate().alpha(1f).setDuration(350);
+        l.setAlpha(0f); l.animate().alpha(1f).setDuration(350);
+    }
+
+    /** Refresca la tarjeta cada 4 s mientras se ve, y le vuelve a preguntar al carro cada minuto (solo lectura). */
     private final Runnable aaCx5Tick = new Runnable() { public void run() {
         h.removeCallbacks(this);
         if (aaFuelTv == null || !resumed || isFinishing() || !(premium && Prem.aauto())) return;
         long now = SystemClock.elapsedRealtime();
         if (now - aaCx5Asked > 60000) { aaCx5Asked = now; Cx5Car.ask(); }
         aaCx5Paint();
-        h.postDelayed(this, 5000);
+        h.postDelayed(this, 4000);
     }};
 
     private void buildAautoCar(float x, float y, float w, float hh) {
@@ -19334,11 +19525,13 @@ public class Main extends Activity {
         row(a, "Consumo promedio", "El del tablero: acumulado, no es de cada viaje", Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), null);
         cx5FuelTv = lastValue(a);
         row(a, "Consumo de este viaje", "Desde que se enciende el carro, con el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca",
-            tripFuelText(), new Runnable() { public void run() { cx5TripCal(); } });
+            cx5TripRow(), new Runnable() { public void run() { cx5TripCal(); } });
         cx5TripTv = valueOf(a);
         segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
             prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
         }});
+        toggle(a, "Rotar los datos de la tarjeta", "En el inicio, junto a la velocidad: motor, consumo, batería, combustible y lo demás que informe el carro. Si algo está mal, se queda a la vista",
+            prefs.getBoolean("cx5_rotate", true), new IntCb() { public void on(int i) { prefs.edit().putBoolean("cx5_rotate", i == 1).apply(); }});
         row(a, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
         cx5TempTv = lastValue(a);
         row(a, "Puertas y baúl", null, Cx5Car.doorsText(), null);
@@ -19379,6 +19572,8 @@ public class Main extends Activity {
         float v = Obd.running() && Obd.AVG.has() && Obd.tripFresh() ? Obd.AVG.value * prefs.getFloat("cx5_trip_cal", 1f) : Float.NaN;
         return Cx5Car.fuelText(v, prefs.getInt("cx5_fuel", 0));
     }
+
+    private String cx5TripRow() { return tripFuelText() + (prefs.contains("cx5_trip_cal") || !Obd.AVG.has() ? "" : " · sin ajustar"); }
 
     private void cx5TripCal() {
         if (!Obd.running() || !Obd.AVG.has() || Obd.tripKm() < 10) { toast("Hace falta un viaje de al menos 10 km con el escáner conectado"); return; }
@@ -19425,7 +19620,7 @@ public class Main extends Activity {
         if (settingsView == null || settingsCat != C_CX5) return;
         if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0))));
         if (cx5TempTv != null) cx5TempTv.setText(I18n.t(Cx5Car.coolantText()));
-        if (cx5TripTv != null) cx5TripTv.setText(I18n.t(tripFuelText()));
+        if (cx5TripTv != null) cx5TripTv.setText(I18n.t(cx5TripRow()));
         if (cx5DoorsTv != null) cx5DoorsTv.setText(I18n.t(Cx5Car.doorsText()));
     }
 
@@ -21650,7 +21845,10 @@ public class Main extends Activity {
         public void onReceive(Context c, Intent i) {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
             obdEnsure("se encendió la pantalla", true);
-            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) winBoot(1500);
+            if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) {
+                if (!winShown) winFreshAt = SystemClock.elapsedRealtime();   // si onStart ya la abrió, fue desde cero: no repetirlo al cerrar Ajustes o un diálogo
+                winBoot(1500);
+            }
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
                 runBootApp(1500);

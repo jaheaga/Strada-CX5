@@ -202,12 +202,19 @@ final class MapWin {
     }
 
     /** Abre la app en ese hueco de la pantalla, o la acomoda ahí si ya estaba abierta. Devuelve null o el error. */
-    static String open(Context c, String pkg, Rect r, int form) {
+    static String open(Context c, String pkg, Rect r, int form) { return open(c, pkg, r, form, false); }
+
+    /**
+     * fresh (fork): empieza la pantalla de la app desde cero en vez de retomar la que estaba. En la TS10S, Waze a veces vuelve
+     * de estar detenido sin dibujar nada (DRAW_PENDING, 25 y 26 dic. 2026) y queda un hueco negro hasta cerrarlo.
+     */
+    static String open(Context c, String pkg, Rect r, int form, boolean fresh) {
         try {
             PackageManager pm = c.getPackageManager();
             Intent i = pm.getLaunchIntentForPackage(pkg);
             if (i == null) return "no instalada";
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            if (fresh) i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             c.startActivity(i, options(form, r));
             // Si ya estaba abierta (quizá a pantalla completa), startActivity no la pasa a ventana: se hace con su número
             return known(c, pkg) ? place(c, pkg, r, form) : null;
