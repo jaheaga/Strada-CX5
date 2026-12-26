@@ -14033,7 +14033,7 @@ public class Main extends Activity {
         float ty = p + headH, th = hh - ty - p, tw = (w - 2 * p - 2 * gap) / 3f;
         boolean small = th < 56;
         TextView[] vals = new TextView[3];
-        String[] labels = {useMph() ? "mph" : "km/h", "Motor", prefs.contains("cx5_trip_cal") ? "Este viaje" : "Este viaje, aprox."};
+        String[] labels = {useMph() ? "mph" : "km/h", "Motor", prefs.contains("cx5_trip_cal") ? "Este viaje" : "Promedio"};
         for (int i = 0; i < 3; i++) {
             LinearLayout t = new LinearLayout(this);
             t.setOrientation(LinearLayout.VERTICAL);
@@ -14059,7 +14059,8 @@ public class Main extends Activity {
     private void aaCx5Paint() {
         cx5LivePaint();
         if (aaFuelTv == null) return;
-        String f = tripFuelText(), c = Cx5Car.coolantText();
+        // el del viaje, solo después de compararlo con el tablero; mientras tanto, el acumulado que informa el carro
+        String f = prefs.contains("cx5_trip_cal") ? tripFuelText() : Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), c = Cx5Car.coolantText();
         aaFuelTv.setText(f.startsWith("Sin") ? "—" : f);
         aaTempTv.setText(c.startsWith("Sin") ? "—" : c);
         // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
@@ -19330,7 +19331,7 @@ public class Main extends Activity {
         row(a, "Consumo promedio", "El del tablero: acumulado, no es de cada viaje", Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), null);
         cx5FuelTv = lastValue(a);
         row(a, "Consumo de este viaje", "Desde que se enciende el carro, con el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca",
-            tripFuelText(), new Runnable() { public void run() { cx5TripCal(); } });
+            cx5TripRow(), new Runnable() { public void run() { cx5TripCal(); } });
         cx5TripTv = valueOf(a);
         segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
             prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
@@ -19374,6 +19375,8 @@ public class Main extends Activity {
         return Cx5Car.fuelText(v, prefs.getInt("cx5_fuel", 0));
     }
 
+    private String cx5TripRow() { return tripFuelText() + (prefs.contains("cx5_trip_cal") || !Obd.AVG.has() ? "" : " · sin ajustar"); }
+
     private void cx5TripCal() {
         if (!Obd.running() || !Obd.AVG.has() || Obd.tripKm() < 10) { toast("Hace falta un viaje de al menos 10 km con el escáner conectado"); return; }
         if (!cx5Stopped()) { toast("Con el carro detenido"); return; }
@@ -19398,7 +19401,7 @@ public class Main extends Activity {
         if (settingsView == null || settingsCat != C_CX5) return;
         if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0))));
         if (cx5TempTv != null) cx5TempTv.setText(I18n.t(Cx5Car.coolantText()));
-        if (cx5TripTv != null) cx5TripTv.setText(I18n.t(tripFuelText()));
+        if (cx5TripTv != null) cx5TripTv.setText(I18n.t(cx5TripRow()));
         if (cx5DoorsTv != null) cx5DoorsTv.setText(I18n.t(Cx5Car.doorsText()));
     }
 
