@@ -635,13 +635,16 @@ public class Main extends Activity {
     /** Fork: las teclas de la perilla mientras otra app ocupa el lugar del mapa (ver MapKeys). */
     private final MapKeys.Host mapKeys = new MapKeys.Host() {
         public boolean mapKey(KeyEvent e) {
-            if (TwSource.reverse()) return true;   // con la cámara puesta no se toca nada de lo que tapa
             int c = e.getKeyCode();
-            return (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER) && dispatchKeyEvent(e);
+            if (!(c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER)) return false;
+            return backing() || dispatchKeyEvent(e);   // con la cámara puesta no se toca nada de lo que tapa
         }
         public boolean keyboardOpen() { return Main.this.keyboardOpen(); }
-        public boolean mapKeysOk() { return resumed && winShown && !winBusy() && !TwSource.reverse(); }
+        public boolean mapKeysOk() { return resumed && winShown && !winBusy() && !backing(); }
     };
+
+    /** En reversa. Si la pantalla no avisó que se quitó, andando a más de 20 km/h ya no se cree. */
+    private boolean backing() { return TwSource.reverse() && currentKmh() < 20; }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
