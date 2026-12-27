@@ -106,8 +106,15 @@ final class TwRadio {
     /** Botones de la tarjeta: 1 siguiente, -1 anterior, 0 pausa o reproducir. false = no es de la radio. */
     static boolean command(int which) {
         if (!owns()) return false;
-        if (which == 0) return TwSource.radioToggle();
-        if (!open()) return false;
+        return which == 0 ? TwSource.radioToggle() : seek(which);
+    }
+
+    /** El dial, para completar lo que dice NavRadio+; null = no se sabe. */
+    static String dial() { return dial(band, freq); }
+
+    /** Busca la emisora siguiente (1) o anterior (-1), directo en el sintonizador. También con NavRadio+ abierta. */
+    static boolean seek(int which) {
+        if (!TwSource.isRadio() || !open()) return false;
         TwSource.keepRadio();
         write(MSG_RADIO, 1, which > 0 ? 0 : 1);
         return true;
