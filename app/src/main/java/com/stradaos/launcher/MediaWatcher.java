@@ -81,21 +81,15 @@ public class MediaWatcher {
      * tarjeta alternaba entre la emisora y la canción del celular (visto en el carro el 25 dic. 2026). La radio solo cuenta
      * si la unidad informa que la fuente activa es la radio, o si no ha informado ninguna.
      */
-    private static boolean radioSilent(MediaController m) {
-        return isRadio(m) && TwSource.notRadio() && !TwSource.radioHeld() || phoneSilent(m);
+    private static boolean silent(MediaController m) {
+        if (isRadio(m)) return TwRadio.owns() || TwSource.notRadio() && !TwSource.radioOn();   // con TwRadio, la emisora la pone ella
+        return TwSource.radioOn() && isTwBt(m);   // al revés: con la radio puesta, la canción del celular avanza sin oírse
     }
 
-    /** Y al revés: con la radio puesta, la canción del celular avanza sin oírse (la tarjeta iba y venía, 27 dic. 2026). */
-    private static boolean phoneSilent(MediaController m) {
-        try { return m != null && (TwSource.isRadio() || TwSource.radioHeld()) && Tw.PKG.equals(m.getPackageName()); }
+    /** La sesión del Bluetooth de fábrica de Topway. */
+    private static boolean isTwBt(MediaController m) {
+        try { return Tw.present && m != null && Tw.PKG.equals(m.getPackageName()); }
         catch (Throwable e) { return false; }
-    }
-
-    /** NavRadio+ está abierta: ella informa la emisora. */
-    static boolean radioApp() {
-        MediaWatcher w = instance;
-        if (w != null) for (MediaController m : w.all) if (isRadio(m)) return true;
-        return false;
     }
 
     private static boolean isRadio(MediaController m) {
@@ -104,7 +98,7 @@ public class MediaWatcher {
     }
 
     private static boolean playing(MediaController m) {
-        if (isRadio(m) && TwSource.notRadio() || phoneSilent(m)) return false;
+        if (silent(m) || isRadio(m) && TwSource.notRadio()) return false;
         try {
             PlaybackState st = m.getPlaybackState();
             return st != null && (st.getState() == PlaybackState.STATE_PLAYING || st.getState() == PlaybackState.STATE_BUFFERING);
@@ -158,7 +152,7 @@ public class MediaWatcher {
                 public void onPlaybackStateChanged(PlaybackState st) {
                     if (Tw.present) noteScreenApp(m);   // 2.55.2: solo pantallas TW (solo anota)
                     // otra app empezó a sonar y la que se muestra no: pasar a la que suena
-                    if (st != null && st.getState() == PlaybackState.STATE_PLAYING && !radioSilent(m)
+                    if (st != null && st.getState() == PlaybackState.STATE_PLAYING && !silent(m)
                             && (current == null || (!current.getSessionToken().equals(m.getSessionToken()) && !playing(current)))) {
                         switchTo(m);
                     } else if (skipEmpty(current) && !same(current, m) && useful(m)) switchTo(m);
@@ -192,10 +186,10 @@ public class MediaWatcher {
             for (MediaController m : list) if (playing(m)) { best = m; break; }
             // nada suena: se mantiene la que se mostraba si sigue activa; si no, la primera de la lista
             if (best == null && current != null)
-                for (MediaController m : list) if (same(m, current) && !radioSilent(m)) { best = m; break; }
+                for (MediaController m : list) if (same(m, current) && !silent(m)) { best = m; break; }
             // solo en la regresión (como la 2.54.0): la que se mostraba está vacía → la primera que tenga algo
             if (skipEmpty(best)) for (MediaController m : list) if (useful(m)) { best = m; break; }
-            if (best == null) for (MediaController m : list) if (!radioSilent(m)) { best = m; break; }
+            if (best == null) for (MediaController m : list) if (!silent(m)) { best = m; break; }
         }
         switchTo(best);
     }
@@ -314,9 +308,7 @@ public class MediaWatcher {
     }
 
     private void emit() {
-        if (radioSilent(current)) return;
-        // fork: con la radio puesta, la canción del celular avanza sin oírse: la tarjeta es de la emisora
-        try { if (current != null && Tw.PKG.equals(current.getPackageName()) && TwRadio.owns()) return; } catch (Throwable ignored) { }
+        if (silent(current)) return;
         final NowPlaying.Track t = new NowPlaying.Track();
         t.origin = "ms";
         boolean noSong = false;
@@ -360,9 +352,6 @@ public class MediaWatcher {
                 t.artist = m.getString(MediaMetadata.METADATA_KEY_ARTIST);
                 if (t.artist == null) t.artist = m.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
                 t.album = m.getString(MediaMetadata.METADATA_KEY_ALBUM);
-                // fork: NavRadio+ manda «-» de artista: ahí va el dial
-                if (isRadio(current) && (t.artist == null || t.artist.trim().length() == 0 || "-".equals(t.artist.trim())) && TwRadio.dial() != null)
-                    t.artist = TwRadio.dial();
                 // 2.58 (#110): el Bluetooth de Android pone «Not Provided» cuando el celular no dice qué suena; no es una canción
                 if (blank(t.title) && (t.artist == null || t.artist.trim().length() == 0 || blank(t.artist))) {
                     t.title = t.artist = t.album = null;
@@ -373,7 +362,6 @@ public class MediaWatcher {
                 Bitmap art = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
-                if (art == null && isRadio(current)) art = TwRadio.logo();
                 t.art = art;
                 t.artSet = true;
             }
@@ -435,10 +423,10 @@ public class MediaWatcher {
         for (MediaController m : all) if (playing(m) && screenApp(m)) return m;
         // fork: con la radio sonando (o en la tarjeta) el botón es para ella, no para la app que quedó en pausa
         for (MediaController m : all) if (isRadio(m) && playing(m)) return null;
-        if (isRadio(current) && !radioSilent(current)) return null;
+        if (isRadio(current) && !silent(current)) return null;
         if (twAppToken == null || twAppAt <= btMovedAt || SystemClock.elapsedRealtime() - twAppAt > 10 * 60 * 1000L) return null;
         for (MediaController m : all) {
-            try { if (twAppToken.equals(m.getSessionToken()) && screenApp(m) && !radioSilent(m)) return m; } catch (Throwable ignored) { }
+            try { if (twAppToken.equals(m.getSessionToken()) && screenApp(m) && !silent(m)) return m; } catch (Throwable ignored) { }
         }
         return null;
     }
@@ -570,16 +558,13 @@ public class MediaWatcher {
      * Fork: la sesión que se muestra es la del Bluetooth de Topway. Solo atiende teclas, no las órdenes de TransportControls:
      * se perdían sin error y ni pausa ni siguiente hacían nada (27 dic. 2026). Sus botones van por Tw.command.
      */
-    boolean twBt() {
-        try { return Tw.present && current != null && Tw.PKG.equals(current.getPackageName()); } catch (Throwable e) { return false; }
-    }
+    boolean twBt() { return isTwBt(current); }
 
     /** Controles: 1 siguiente, -1 anterior, 0 play/pausa. Devuelve false si no hay sesión. */
     public boolean command(int which) {
         MediaController c = current;
         if (c == null) return false;
         if (which == 0 && isRadio(c) && TwSource.radioToggle()) return true;   // fork
-        if (which != 0 && isRadio(c) && TwRadio.seek(which)) return true;   // fork: NavRadio+ no atiende siguiente ni anterior (27 dic. 2026)
         if (zlShown || zlEmpty(c)) return false;   // 2.54 r2: Z-Link vacía: la tecla multimedia, como antes
         MediaController.TransportControls tc = c.getTransportControls();
         if (which == 1) tc.skipToNext();

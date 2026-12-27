@@ -31,7 +31,7 @@ final class TwSource {
 
     /** Fuente activa que informa la unidad; -1 = no ha contestado. */
     private static int source = -1;
-    private static Object tw;
+    private static TwLink link;
     private static boolean failed;
     private static long askedAt, answeredAt, claimedAt, sinceAt, lastAt, busyAt, wantedAt;
     private static int claims;
@@ -43,14 +43,14 @@ final class TwSource {
     static boolean known() { return Tw.present && source >= 0; }
     static boolean isBt() { return source == BT; }
     static boolean isRadio() { return source == RADIO; }
-    /** Está puesta la radio: lo del celular no se oye aunque avance. */
-    static boolean btMuted() { return known() && source == RADIO; }
+    /** La radio manda en la tarjeta: está sonando (lo del celular no se oye aunque avance) o se pausó desde ahí. */
+    static boolean radioOn() { return source == RADIO || heldAt > 0; }
 
     /** La persona eligió el celular: se pide ya, esté sonando o en pausa; si queda en pausa, claim la reanuda. */
     static boolean takeBt(Context c) {
         if (!known() || !open()) return false;
         if (source == BT) return true;
-        if (radioHeld) { radioHeld = false; TwRadio.source(); }
+        unhold();
         claims = 0;
         wantedAt = SystemClock.elapsedRealtime();
         return claim(c);
@@ -61,13 +61,23 @@ final class TwSource {
         if (!known() || !open()) return false;
         if (source == RADIO) return true;
         wantedAt = 0;
-        write(MSG_ACTIVITY, RADIO);
-        write(MSG_SOURCE, MAIN, RADIO);
-        write(MSG_REQUEST, MAIN, RADIO);
         Log.i(TAG, "se pide la radio (estaba en " + source + ")");
-        handler.postDelayed(new Runnable() { public void run() { write(MSG_SOURCE, ASK); } }, 500);
+        request(RADIO);
         return true;
     }
+
+    /**
+     * Pide la fuente con las tres órdenes de la app de fábrica (y de LiteDash). Con menos, la unidad seguía creyendo que la
+     * «actividad» era la radio y los botones no llegaban al celular (27 dic. 2026). Al rato se pregunta cuál quedó.
+     */
+    private static void request(int src) {
+        link.write(MSG_ACTIVITY, src);
+        link.write(MSG_SOURCE, MAIN, src);
+        link.write(MSG_REQUEST, MAIN, src);
+        handler.postDelayed(askSource, 500);
+    }
+
+    private static final Runnable askSource = new Runnable() { public void run() { link.write(MSG_SOURCE, ASK); } };
 
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
@@ -83,7 +93,7 @@ final class TwSource {
             if (m.what != MSG_SOURCE) return;
             int v = m.arg1 & 0xFF;
             boolean changed = v != source;
-            if (v != 0) radioHeld = false;
+            if (v != 0) heldAt = 0;
             if (changed) Log.i(TAG, "fuente " + source + " -> " + v);
             source = v;
             if (changed) TwRadio.source();   // antes de que la tarjeta elija otra vez
@@ -95,22 +105,8 @@ final class TwSource {
     };
 
     private static boolean open() {
-        if (tw != null) return true;
-        if (failed || !Tw.present) return false;
-        try {
-            Class<?> k = Class.forName("android.tw.john.TWUtil");
-            Object t = k.getConstructor().newInstance();
-            Object r = k.getMethod("open", short[].class).invoke(t, new Object[]{new short[]{(short) MSG_SOURCE, (short) MSG_REVERSE, (short) MSG_REVERSE2}});
-            if (r instanceof Integer && (Integer) r != 0) { failed = true; Log.w(TAG, "no se pudo abrir: " + r); return false; }
-            k.getMethod("addHandler", String.class, Handler.class).invoke(t, NAME, handler);
-            k.getMethod("start").invoke(t);
-            tw = t;
-            return true;
-        } catch (Throwable e) {
-            failed = true;
-            Log.w(TAG, "no disponible: " + (e.getCause() != null ? e.getCause() : e));
-            return false;
-        }
+        if (link == null && !failed && Tw.present) failed = (link = TwLink.open(TAG, NAME, handler, MSG_SOURCE, MSG_REVERSE, MSG_REVERSE2)) == null;
+        return link != null;
     }
 
     private static volatile boolean reverse;
@@ -119,12 +115,12 @@ final class TwSource {
     static boolean reverse() { return reverse; }
 
     /** Al arrancar: escucha la reversa y pregunta qué fuente está activa. */
-    static void start() { if (open()) { askedAt = SystemClock.elapsedRealtime(); write(MSG_SOURCE, ASK); } }
+    static void start() { if (open()) { askedAt = SystemClock.elapsedRealtime(); askSource.run(); } }
 
-    /** La radio se pausó desde la tarjeta: se sigue mostrando, en pausa, hasta que suene otra fuente. */
-    private static boolean radioHeld;
+    /** Cuándo se pausó la radio desde la tarjeta (0 = no): se sigue mostrando, en pausa, hasta que suene otra fuente. */
     private static long heldAt;
-    static boolean radioHeld() { return radioHeld; }
+
+    private static void unhold() { if (heldAt > 0) { heldAt = 0; TwRadio.source(); } }
 
     /**
      * Pausa o reanuda la radio desde la tarjeta. NavRadio+ no atiende la pausa de su sesión (visto en el carro el 25 dic.
@@ -133,18 +129,12 @@ final class TwSource {
      */
     static boolean radioToggle() {
         if (source < 0 || !open()) return false;
-        if (source == RADIO) {
-            radioHeld = true;
-            heldAt = SystemClock.elapsedRealtime();
-            write(MSG_ACTIVITY, RADIO | RELEASE);
-            write(MSG_REQUEST, MAIN, RADIO | RELEASE);
-        } else {
-            write(MSG_ACTIVITY, RADIO);
-            write(MSG_SOURCE, MAIN, RADIO);
-            write(MSG_REQUEST, MAIN, RADIO);
-        }
-        Log.i(TAG, "radio: " + (source == RADIO ? "pausa" : "suena") + " (estaba en " + source + ")");
-        handler.postDelayed(new Runnable() { public void run() { write(MSG_SOURCE, ASK); } }, 500);
+        if (source != RADIO) return takeRadio();
+        Log.i(TAG, "radio: pausa");
+        heldAt = SystemClock.elapsedRealtime();
+        link.write(MSG_ACTIVITY, RADIO | RELEASE);
+        link.write(MSG_REQUEST, MAIN, RADIO | RELEASE);
+        handler.postDelayed(askSource, 500);
         return true;
     }
 
@@ -164,15 +154,16 @@ final class TwSource {
         lastAt = now;
         if (!open()) return;
         // se pregunta siempre, también con el Bluetooth activo: por si se perdió el aviso de un cambio
-        if (now - askedAt > (source == BT ? 15000 : 5000)) { askedAt = now; write(MSG_SOURCE, ASK); return; }
+        if (now - askedAt > (source == BT ? 15000 : 5000)) { askedAt = now; askSource.run(); return; }
         boolean want = wantedAt > 0 && now - wantedAt < 10000;
         if (source == BT) return;
         // pausó la radio: quiere silencio, salvo que después haya puesto música en el celular
-        if (radioHeld && sinceAt > heldAt) { radioHeld = false; TwRadio.source(); }
-        if (radioHeld && !want) return;
+        if (sinceAt > heldAt) unhold();
+        if (heldAt > 0 && !want) return;
         // La unidad manda (decisión del dueño, 27 dic. 2026): si está puesta la radio, sigue la radio aunque se ponga música en el
         // celular, también al prender el carro. Se cambia en la pantalla: el selector de la tarjeta o su botón de reproducir.
         if (!want) {
+            if (source != 0) return;   // antes de mirar qué suena: con la radio puesta esto pasa cada segundo
             boolean busy;
             try {
                 busy = ((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).isMusicActive()
@@ -180,7 +171,7 @@ final class TwSource {
             } catch (Throwable e) { busy = true; }
             if (busy) busyAt = now;
             // sola: la unidad contestó a la última pregunta que no hay fuente, y todo lleva 2,5 s callado
-            if (source != 0 || answeredAt < askedAt || now - sinceAt < 2500 || busyAt > 0 && now - busyAt < 2500) return;
+            if (answeredAt < askedAt || now - sinceAt < 2500 || busyAt > 0 && now - busyAt < 2500) return;
         }
         if (claims >= 3 || claimedAt > 0 && now - claimedAt < 4000) return;
         claim(c);
@@ -195,14 +186,9 @@ final class TwSource {
         claims++;
         Log.i(TAG, "se pide la fuente Bluetooth (estaba en " + source + ", intento " + claims + ")");
         BtBridge.log("TW: se pide el sonido para el Bluetooth (fuente " + source + ")");
-        // las tres órdenes, como la app de fábrica y LiteDash (takeBluetooth): si antes se eligió la radio, la unidad seguía
-        // creyendo que la «actividad» era la radio y los botones de pausa y siguiente no llegaban al celular (27 dic. 2026)
-        write(MSG_ACTIVITY, BT);
-        write(MSG_SOURCE, MAIN, BT);
-        write(MSG_REQUEST, MAIN, BT);
+        request(BT);
         final Context app = c.getApplicationContext();
         final long mine = claimedAt;
-        handler.postDelayed(new Runnable() { public void run() { write(MSG_SOURCE, ASK); } }, 500);
         handler.postDelayed(new Runnable() { public void run() { resume(app, mine); } }, 4500);
         return true;
     }
@@ -215,13 +201,5 @@ final class TwSource {
         if (claimedAt != mine || source != BT || SystemClock.elapsedRealtime() - lastAt < 3000) return;
         Log.i(TAG, "la canción quedó en pausa al cambiar de fuente: se reanuda");
         Tw.command(c, 0);
-    }
-
-    private static void write(int what, int... a) {
-        try {
-            Class<?> k = tw.getClass();
-            if (a.length == 1) k.getMethod("write", int.class, int.class).invoke(tw, what, a[0]);
-            else k.getMethod("write", int.class, int.class, int.class).invoke(tw, what, a[0], a[1]);
-        } catch (Throwable e) { Log.w(TAG, "enviar: " + (e.getCause() != null ? e.getCause() : e)); }
     }
 }

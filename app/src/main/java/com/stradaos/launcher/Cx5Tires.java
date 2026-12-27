@@ -43,7 +43,6 @@ final class Cx5Tires {
             }
             // Segundo grupo de códigos de la CX-5 en OBDb, en otro módulo. En esta CX-5 2019 el primero contestó «7F 22 31»: no
             // tiene ese dato (27 dic. 2026).
-            boolean refused = raw.indexOf("7F22") >= 0;
             if (values == 0) {
                 elm.cmd("ATSH720", 1500);
                 elm.cmd("ATCRA728", 1500);
@@ -64,14 +63,13 @@ final class Cx5Tires {
                     if (ok) values++;
                     o2.append(I18n.t(WHEELS[i])).append(": ").append(ok ? String.format(Locale.getDefault(), "%.0f psi", psi) : "—").append('\n');
                 }
-                refused |= raw.indexOf("7F22") >= 0;
                 if (values > 0) out = o2;
             }
             // el resultado queda listo antes de volver al motor: si eso falla, no se pierde
             android.util.Log.i("Cx5Car", "llantas: " + raw);
             result = values > 0 ? out.toString().trim()
-                : answers > 0 ? I18n.t("El módulo contesta, pero no tiene presiones. Prueba después de andar unos minutos.")
-                : refused ? I18n.t("El carro contestó que no tiene ese dato. Lo más probable es que no traiga sensores de presión.")
+                : answers > 0 ? I18n.t("El módulo contesta, pero no tiene presiones. Si ya anduviste varios minutos, lo más probable es que no traiga sensores.")
+                : raw.indexOf("7F22") >= 0 ? I18n.t("El carro contestó que no tiene ese dato. Lo más probable es que no traiga sensores de presión.")
                 : I18n.t("El carro no contestó. Puede que no tenga sensores o que use otros códigos.");
         } finally {
             // El motor otra vez, y comprobado: si el escáner no lo confirma, se reconecta desde cero. Si no, seguiría

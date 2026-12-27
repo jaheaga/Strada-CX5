@@ -660,8 +660,6 @@ public class Main extends Activity {
     };
 
     /** En reversa. Si la pantalla no avisó que se quitó, andando a más de 20 km/h ya no se cree. Sin dato de velocidad (NaN), sí. */
-    private Runnable twSrc;   // cambió la fuente de sonido
-
     private boolean backing() { return TwSource.reverse() && !(currentKmh() >= 20); }
 
     @Override
@@ -1815,23 +1813,16 @@ public class Main extends Activity {
      * TS10S, 27 dic. 2026). Ahora no se toca la ventana: mientras la barra está a la vista, la hora y el clima propios, que
      * quedaban debajo de sus botones, no se muestran (la barra trae su hora).
      */
-    private boolean barOver;
     private final Runnable barWatch = new Runnable() { public void run() {
         h.removeCallbacks(this);
-        if (!winStarted || isFinishing() || SDK < 30) return;
-        h.postDelayed(this, 1500);
-        barLook();
-    } };
-
-    private void barLook() {
-        boolean over = false;
-        try { over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
-        if (over != barOver) android.util.Log.i("StradaVentana", over ? "barra de Android a la vista" : "barra de Android escondida");
-        barOver = over;
+        boolean over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive;
+        // solo se sigue mirando con la app del mapa a la vista; al volver a mostrarla, winLook lo arranca otra vez
+        if (over && winStarted && !isFinishing() && SDK >= 30) h.postDelayed(this, 1500);
+        try { over &= Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
         if (aaWxStrip != null && aaWxStrip.getVisibility() != v) aaWxStrip.setVisibility(v);
-    }
+    } };
 
     /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
     private boolean keyboardOpen() {
@@ -7451,8 +7442,7 @@ public class Main extends Activity {
     @Override protected void onStart() {
         super.onStart();
         winStarted = true;
-        h.removeCallbacks(barWatch);
-        h.postDelayed(barWatch, 1500);
+        barWatch.run();
         if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         if (hlWin != null) { hlWin.onStart(); hlSoon(350, false); }
@@ -7613,7 +7603,7 @@ public class Main extends Activity {
             if (crSearch != null) { crSearch.setAlpha(on ? 0 : 1); crSearch.setEnabled(!on); }
         }
         if (premium && Prem.aauto()) aaWinLook(on);
-        barLook();
+        barWatch.run();
         winBtnLook(ready, on);
         if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical && !TwSource.reverse()) WinCorners.show(this, winSent, 18 * s, premBg, Aauto.base(LIGHT));
         else WinCorners.hide();
@@ -7628,7 +7618,7 @@ public class Main extends Activity {
         aaSrcLook();
     }
     private View aaWinBack, aaWxBtn;
-    private Runnable twReverse;
+    private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
     private ImageView aaWx2Ic;
     private TextView aaWx2Tv;
 
@@ -17375,11 +17365,12 @@ public class Main extends Activity {
             return true;
         }
         // 2.47: pantallas TW / Topway (com.tw.bt): por el servicio de comandos del equipo
-        if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS
-            && playingState != null && !playingState) TwSource.wanted();   // fork: solo al reproducir, no al pausar
-        // fork: con la radio puesta, com.tw.bt no atiende la pausa y el celular no se oye: el toque pide el cambio
-        if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS && TwSource.btMuted() && TwSource.takeBt(this)) return true;
-        if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS && Boolean.TRUE.equals(playingState)) TwSource.paused();
+        if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS) {   // fork
+            if (Boolean.FALSE.equals(playingState)) TwSource.wanted();   // solo al reproducir, no al pausar
+            // con la radio puesta, com.tw.bt no atiende la pausa y el celular no se oye: el toque pide el cambio
+            if (TwSource.isRadio() && TwSource.takeBt(this)) return true;
+            if (Boolean.TRUE.equals(playingState)) TwSource.paused();
+        }
         // 2.55.2: en el registro, qué mostraba la tarjeta al tocar (para el diagnóstico de esa pantalla)
         if (Tw.present) BtBridge.log("TW: la tarjeta mostraba " + curOrigin + " / " + curSource);
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
@@ -17422,12 +17413,11 @@ public class Main extends Activity {
     }
 
     /** Fork: la canción es del celular, pero la unidad tiene puesta otra fuente: el botón ofrece reproducir, no pausar. */
-    private boolean btSilent() { return "Bluetooth".equals(curSource) && TwSource.btMuted(); }
+    private boolean btSilent() { return "Bluetooth".equals(curSource) && TwSource.isRadio(); }
 
     // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
     private LinearLayout aaSrc;
     private FrameLayout aaSrcBt, aaSrcRadio;
-    private float aaSrcWx;   // cuánto baja cuando arriba está el clima
 
     private void aaSrcBuild(FrameLayout card, float x) {
         aaSrc = null;
@@ -17442,13 +17432,13 @@ public class Main extends Activity {
         aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeRadio(); } });
         aaSrcRadio.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(0); return true; } });
         placeWrap(card, aaSrc, x, 8);
-        aaSrcWx = 56 * s;
         aaSrcLook();
     }
 
     private FrameLayout aaSrcChip(String ic, String name) {
         FrameLayout f = new FrameLayout(this);
         ImageView iv = icon(ic, 24);
+        iv.setColorFilter(0xFFE6E8EC);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
         lp.gravity = Gravity.CENTER;
         f.addView(iv, lp);
@@ -17461,14 +17451,16 @@ public class Main extends Activity {
     private void aaSrcLook() {
         if (aaSrc == null) return;
         aaSrc.setVisibility(TwSource.known() ? View.VISIBLE : View.GONE);
-        aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? aaSrcWx : 0);
-        for (int i = 0; i < 2; i++) {
-            FrameLayout f = i == 0 ? aaSrcBt : aaSrcRadio;
-            boolean on = i == 0 ? TwSource.isBt() : TwSource.isRadio();
-            f.setBackground(on ? round(0xFFFFFFFF, 23) : null);
-            ((ImageView) f.getChildAt(0)).setColorFilter(on ? 0xFF14161B : 0xFFE6E8EC);
-            f.setSelected(on);
-        }
+        aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? 56 * s : 0);   // debajo del clima
+        aaSrcMark(aaSrcBt, TwSource.isBt());
+        aaSrcMark(aaSrcRadio, TwSource.isRadio());
+    }
+
+    private void aaSrcMark(FrameLayout f, boolean on) {
+        if (f.isSelected() == on) return;
+        f.setSelected(on);
+        f.setBackground(on ? round(0xFFFFFFFF, 23) : null);
+        ((ImageView) f.getChildAt(0)).setColorFilter(on ? 0xFF14161B : 0xFFE6E8EC);
     }
 
     private void updatePlayIcon() {
@@ -17520,9 +17512,9 @@ public class Main extends Activity {
     private void showTrack(NowPlaying.Track t) {
         long now = SystemClock.elapsedRealtime();
         // fork: con la radio puesta (o en pausa), ni el celular ni una app en pausa le quitan la tarjeta a la emisora
-        if ("bt".equals(t.origin) && (TwSource.isRadio() || TwSource.radioHeld())) return;   // también con NavRadio+: la tarjeta iba y venía
-        if (!TwRadio.ORIGIN.equals(t.origin) && TwRadio.owns()
-            && (!Boolean.TRUE.equals(t.playing) && (curOrigin == null || TwRadio.ORIGIN.equals(curOrigin)))) return;
+        if (TwSource.radioOn() && "bt".equals(t.origin)) return;
+        if (TwRadio.owns() && !TwRadio.ORIGIN.equals(t.origin) && !Boolean.TRUE.equals(t.playing)
+            && (curOrigin == null || TwRadio.ORIGIN.equals(curOrigin))) return;
         // 2.58: el celular en pausa no le quita la tarjeta a lo que está sonando en la pantalla (solo Bluetooth de fábrica)
         if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)) return;
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }
@@ -21766,7 +21758,7 @@ public class Main extends Activity {
                 catch (Throwable e) { notifAccessAdb(); }
             }});
         final boolean online = prefs.getBoolean("cover_online", false);
-        toggle(c, "Buscar carátulas en internet", "Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista. En las pantallas Topway busca también el logo de la emisora de radio en Radio Browser, con su nombre y el país",
+        toggle(c, "Buscar carátulas en internet", "Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista. En las pantallas Topway busca también el logo de la emisora de radio en Radio Browser, con su nombre y el país, y lo baja de la dirección que da ese directorio",
             online, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("cover_online", i == 1).apply();
                 coverAsked = coverKey = null;

@@ -71,7 +71,7 @@ final class MapKeys {
             lp.setTitle("StradaPerilla");
             wm.addView(v, lp);
             view = v;
-            // con el foco desde antes de que la otra app aparezca: si cambia después, Android saca su barra (ver Main.barLook)
+            // con el foco desde antes de que la otra app aparezca: si cambia después, Android saca su barra (ver Main.barWatch)
             android.util.Log.i("StradaVentana", "perilla: StradaOS, desde el comienzo");
         } catch (Throwable e) {
             android.util.Log.w("StradaVentana", "perilla: " + e);
