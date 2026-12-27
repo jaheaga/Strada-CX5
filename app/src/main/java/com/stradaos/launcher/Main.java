@@ -314,6 +314,8 @@ public class Main extends Activity {
         Cx5Car.onDoors = cx5Doors;
         twReverse = new Runnable() { public void run() { winSoon(TwSource.reverse() ? 0 : 400); } };
         TwSource.onReverse = twReverse;
+        twSrc = new Runnable() { public void run() { if (isFinishing()) return; aaSrcLook(); updatePlayIcon(); } };
+        TwSource.onSource = twSrc;
         bt = new BtBridge(this, new BtBridge.Listener() {
             public void onBtState(NowPlaying.Track t) { showTrack(t); }
         });
@@ -510,6 +512,7 @@ public class Main extends Activity {
     protected void onDestroy() {
         if (winSeen != null) winSeen.stop();
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
+        if (TwSource.onSource == twSrc) TwSource.onSource = null;
         if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
@@ -652,6 +655,8 @@ public class Main extends Activity {
     };
 
     /** En reversa. Si la pantalla no avisó que se quitó, andando a más de 20 km/h ya no se cree. Sin dato de velocidad (NaN), sí. */
+    private Runnable twSrc;   // cambió la fuente de sonido
+
     private boolean backing() { return TwSource.reverse() && !(currentKmh() >= 20); }
 
     @Override
@@ -5350,7 +5355,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaWxStrip = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaWxStrip = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7615,6 +7620,7 @@ public class Main extends Activity {
         aaWinBack.setVisibility(on ? View.VISIBLE : View.GONE);
         if (aaWxBtn != null) aaWxBtn.setVisibility(on ? View.GONE : View.VISIBLE);
         if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
+        aaSrcLook();
     }
     private View aaWinBack, aaWxBtn;
     private Runnable twReverse;
@@ -14216,6 +14222,7 @@ public class Main extends Activity {
     card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
     }
 
+    aaSrcBuild(card, p);
     renderTrack();
 }
 
@@ -17352,6 +17359,8 @@ public class Main extends Activity {
         // 2.47: pantallas TW / Topway (com.tw.bt): por el servicio de comandos del equipo
         if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS
             && playingState != null && !playingState) TwSource.wanted();   // fork: solo al reproducir, no al pausar
+        // fork: con la radio puesta, com.tw.bt no atiende la pausa y el celular no se oye: el toque pide el cambio
+        if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS && TwSource.btMuted() && TwSource.takeBt(this)) return true;
         // 2.55.2: en el registro, qué mostraba la tarjeta al tocar (para el diagnóstico de esa pantalla)
         if (Tw.present) BtBridge.log("TW: la tarjeta mostraba " + curOrigin + " / " + curSource);
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
@@ -17393,10 +17402,60 @@ public class Main extends Activity {
         sendOrderedBroadcast(i2, null);
     }
 
+    /** Fork: la canción es del celular, pero la unidad tiene puesta otra fuente: el botón ofrece reproducir, no pausar. */
+    private boolean btSilent() { return "Bluetooth".equals(curSource) && TwSource.btMuted(); }
+
+    // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
+    private LinearLayout aaSrc;
+    private FrameLayout aaSrcBt, aaSrcRadio;
+    private float aaSrcWx;   // cuánto baja cuando arriba está el clima
+
+    private void aaSrcBuild(FrameLayout card, float x) {
+        aaSrc = null;
+        if (!Tw.present) return;
+        aaSrc = new LinearLayout(this);
+        GradientDrawable g = round(0x99181A1E, 23);
+        g.setStroke(Math.max(1, (int) s), 0x33FFFFFF);
+        aaSrc.setBackground(g);
+        aaSrcBt = aaSrcChip("bluetooth", "Bluetooth");
+        aaSrcRadio = aaSrcChip("radio", "Radio");
+        aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeBt(Main.this); } });
+        aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeRadio(); } });
+        aaSrcRadio.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(0); return true; } });
+        placeWrap(card, aaSrc, x, 8);
+        aaSrcWx = 56 * s;
+        aaSrcLook();
+    }
+
+    private FrameLayout aaSrcChip(String ic, String name) {
+        FrameLayout f = new FrameLayout(this);
+        ImageView iv = icon(ic, 24);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
+        lp.gravity = Gravity.CENTER;
+        f.addView(iv, lp);
+        f.setContentDescription(I18n.t(name));
+        aaSrc.addView(f, new LinearLayout.LayoutParams((int) (62 * s), (int) (46 * s)));
+        return f;
+    }
+
+    /** Marca la fuente que la unidad dice que está activa. Mientras no conteste, no se muestra. */
+    private void aaSrcLook() {
+        if (aaSrc == null) return;
+        aaSrc.setVisibility(TwSource.known() ? View.VISIBLE : View.GONE);
+        aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? aaSrcWx : 0);
+        for (int i = 0; i < 2; i++) {
+            FrameLayout f = i == 0 ? aaSrcBt : aaSrcRadio;
+            boolean on = i == 0 ? TwSource.isBt() : TwSource.isRadio();
+            f.setBackground(on ? round(0xFFFFFFFF, 23) : null);
+            ((ImageView) f.getChildAt(0)).setColorFilter(on ? 0xFF14161B : 0xFFE6E8EC);
+            f.setSelected(on);
+        }
+    }
+
     private void updatePlayIcon() {
         if (playIc == null) return;
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-        boolean on = playingState != null ? playingState : am.isMusicActive();
+        boolean on = (playingState != null ? playingState : am.isMusicActive()) && !btSilent();
         playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
         if (premium && Prem.aauto()) playIc.setTag(on ? "pause" : "play");   // Aauto: la ola de la línea de tiempo se mueve solo si suena
         if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
@@ -17976,14 +18035,14 @@ public class Main extends Activity {
             boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
                     && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
             trackTv.setText(curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : ""));
-            artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null && !"-".equals(curArtist.trim()) ? curArtist : ""));
+            artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null && !"-".equals(curArtist.trim()) && !"Unavailable".equalsIgnoreCase(curArtist.trim()) ? curArtist : ""));
             sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
             playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
             updateProgress();
         }
         if (playIc != null) {
-            boolean on = playingState != null ? playingState
-                    : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive();
+            boolean on = (playingState != null ? playingState
+                    : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive()) && !btSilent();
             playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
             if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
             crPlaying();

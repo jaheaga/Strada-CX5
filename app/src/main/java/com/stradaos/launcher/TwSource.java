@@ -35,6 +35,38 @@ final class TwSource {
     private static boolean failed;
     private static long askedAt, answeredAt, claimedAt, sinceAt, lastAt, busyAt, wantedAt;
     private static int claims;
+    private static long radioAt;
+
+    /** Se llama en el hilo principal cuando cambia la fuente de sonido. */
+    static Runnable onSource;
+    static boolean known() { return Tw.present && source >= 0; }
+    static boolean isBt() { return source == BT; }
+    static boolean isRadio() { return source == RADIO; }
+    /** Suena (o sonaría) otra cosa: lo del celular no se oye aunque avance. */
+    static boolean btMuted() { return known() && source != BT; }
+
+    /** La persona eligió el celular: se pide ya, esté sonando o en pausa; si queda en pausa, claim la reanuda. */
+    static boolean takeBt(Context c) {
+        if (!known() || !open()) return false;
+        if (source == BT) return true;
+        radioHeld = false;
+        claims = 0;
+        wantedAt = SystemClock.elapsedRealtime();
+        return claim(c);
+    }
+
+    /** La persona eligió la radio. */
+    static boolean takeRadio() {
+        if (!known() || !open()) return false;
+        if (source == RADIO) return true;
+        wantedAt = 0;
+        write(MSG_ACTIVITY, RADIO);
+        write(MSG_SOURCE, MAIN, RADIO);
+        write(MSG_REQUEST, MAIN, RADIO);
+        Log.i(TAG, "se pide la radio (estaba en " + source + ")");
+        handler.postDelayed(new Runnable() { public void run() { write(MSG_SOURCE, ASK); } }, 500);
+        return true;
+    }
 
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
@@ -52,7 +84,10 @@ final class TwSource {
             boolean changed = v != source;
             if (v != 0) radioHeld = false;
             if (changed) Log.i(TAG, "fuente " + source + " -> " + v);
+            // desde cuándo está la radio; 0 = ya estaba al abrir StradaOS (la unidad arranca con la última fuente)
+            if (changed && v == RADIO) radioAt = source < 0 ? 0 : SystemClock.elapsedRealtime();
             source = v;
+            if (changed && onSource != null) onSource.run();
             if (changed && android.os.Build.VERSION.SDK_INT >= 21) MediaWatcher.kick(null);   // que la tarjeta elija otra vez qué mostrar
             answeredAt = SystemClock.elapsedRealtime();
             if (v == BT) wantedAt = 0;   // «claims» no se borra: si la unidad la suelta sola, no se insiste sin fin
@@ -135,6 +170,9 @@ final class TwSource {
         // pausó la radio: quiere silencio, salvo que después haya puesto música en el celular
         if (radioHeld && sinceAt > heldAt) radioHeld = false;
         if (radioHeld && !want) return;
+        // gana lo último que se hizo: la música del celular empezó cuando ya estaba la radio (27 dic. 2026: la unidad arrancó en
+        // radio, el dueño puso una canción y siguió sonando la radio). Si después elige la radio, radioAt queda más nuevo.
+        if (source == RADIO && sinceAt > radioAt && now - sinceAt >= 2000 && now - sinceAt < 30000) want = true;
         if (!want) {
             boolean busy;
             try {
@@ -146,17 +184,24 @@ final class TwSource {
             if (source != 0 || answeredAt < askedAt || now - sinceAt < 2500 || busyAt > 0 && now - busyAt < 2500) return;
         }
         if (claims >= 3 || claimedAt > 0 && now - claimedAt < 4000) return;
+        claim(c);
+    }
+
+    /** Pide la fuente Bluetooth, salvo en una llamada. */
+    private static boolean claim(Context c) {
         try {
-            if (((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).getMode() != AudioManager.MODE_NORMAL) return;   // llamada
-        } catch (Throwable e) { return; }
-        claimedAt = now;
+            if (((AudioManager) c.getSystemService(Context.AUDIO_SERVICE)).getMode() != AudioManager.MODE_NORMAL) return false;   // llamada
+        } catch (Throwable e) { return false; }
+        claimedAt = SystemClock.elapsedRealtime();
         claims++;
         Log.i(TAG, "se pide la fuente Bluetooth (estaba en " + source + ", intento " + claims + ")");
         BtBridge.log("TW: se pide el sonido para el Bluetooth (fuente " + source + ")");
         write(MSG_REQUEST, MAIN, BT);
         final Context app = c.getApplicationContext();
-        final long mine = now;
+        final long mine = claimedAt;
+        handler.postDelayed(new Runnable() { public void run() { write(MSG_SOURCE, ASK); } }, 500);
         handler.postDelayed(new Runnable() { public void run() { resume(app, mine); } }, 4500);
+        return true;
     }
 
     /**
