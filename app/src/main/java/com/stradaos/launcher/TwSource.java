@@ -181,7 +181,10 @@ final class TwSource {
         if (radioHeld && !want) return;
         // la unidad arrancó en radio, el dueño puso una canción y siguió sonando la radio (27 dic. 2026). Solo con la radio del
         // viaje anterior: si la persona la eligió, se queda, aunque el celular siga o vuelva a sonar.
-        if (radioOld && source == RADIO && now - sinceAt >= 2000) { radioOld = false; want = true; }
+        if (radioOld && source == RADIO && now - sinceAt >= 2000) {
+            if (claims >= 3) radioOld = false;   // la unidad no hizo caso: no se insiste. Si hace caso, se apaga al cambiar la fuente
+            else want = true;
+        }
         if (!want) {
             boolean busy;
             try {
