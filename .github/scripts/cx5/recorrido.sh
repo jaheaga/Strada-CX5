@@ -63,7 +63,7 @@ for MODO in oscuro claro; do
   toca 1712 468 7; ve "FM.*twr / Radio" "$MODO: siguiente con NavRadio+"
   adb shell am force-stop com.navimods.radio
   toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
-  sim puertas 1; foto $MODO-puerta; sim puertas 0
+  sim puertas 128; foto $MODO-puerta; sim puertas 0
   for i in 1 2 3 4 5; do toca 36 610 2; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
