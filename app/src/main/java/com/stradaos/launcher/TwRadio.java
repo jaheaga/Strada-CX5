@@ -46,7 +46,12 @@ final class TwRadio {
     }
 
     static int freq() { return freq; }
-    static String name() { return name; }
+    /** El que manda la emisora o, si se sabe cuál es por el dial, el completo. */
+    static String name() {
+        RadioBogota.Station s = station();
+        return s != null ? s.name : name;
+    }
+    private static RadioBogota.Station station() { return ctx == null ? null : RadioBogota.at(ctx, freq, name); }
     static boolean am() { return freq > 0 && freq < 2000; }
 
     /** El dial al que se va; 0 = ninguno. */
@@ -205,9 +210,9 @@ final class TwRadio {
         t.origin = ORIGIN;
         t.source = "Radio";
         t.title = freq > 0 ? dial : name.length() > 0 ? name : "Radio";   // nunca vacío: los botones siguen siendo de la radio
-        t.artist = freq > 0 ? name : "";
+        t.artist = freq > 0 ? name() : "";
         t.playing = TwSource.isRadio();
-        t.art = freq > 0 ? RadioLogo.get(ctx, name, dial, show) : null;
+        t.art = freq > 0 ? RadioLogo.get(ctx, name, dial, station(), show) : null;
         t.artSet = true;   // sin la carátula de la canción anterior
         String k = t.title + "|" + t.artist + "|" + t.playing + "|" + (t.art != null);
         if (k.equals(sent)) return;
@@ -231,7 +236,7 @@ final class TwRadio {
                 if (n.length() > 0) piece(n);
             } else if (m.what == MSG_RDS && m.obj instanceof String) piece(((String) m.obj).trim());
             else return;
-            if (name.length() > 0) RadioFavs.learn(ctx, freq, name);
+            if (name().length() > 0) RadioFavs.learn(ctx, freq, name());
             show();
         }
     };

@@ -62,7 +62,7 @@ for MODO in oscuro claro; do
   [ $MODO = oscuro ] && toca 1831 467 1
   for i in 1 2 3 4 5; do
     toca 1712 468 8; [ $MODO = oscuro ] && [ $i -lt 5 ] && toca 1831 467 1; foto $MODO-emisora-$i 0
-    pista | grep -q '102.9 FM' && ve 'TROPICANA' "$MODO: el nombre partido de Tropicana se junta"
+    pista | grep -q '102.9 FM' && ve 'Tropicana' "$MODO: Tropicana con su nombre completo"
   done
   toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
   toca 1418 467 4; ve '810 AM' "$MODO: cambia a AM"; foto $MODO-am 0
@@ -75,6 +75,7 @@ for MODO in oscuro claro; do
   adb shell am force-stop com.navimods.radio
   # una emisora que no manda su nombre: el logo sale por el dial y el lugar (Blu Radio Bogotá)
   sim dial 8990 16; foto $MODO-sin-nombre 0; ve '89.9 FM.*carátula sí' "$MODO: logo sin nombre, por dial y ubicación"
+  sim dial 10390 6; foto $MODO-la-x 0; ve '103.9 FM.*La X.*carátula sí' "$MODO: nombre y logo de Bogotá solo con el dial"
   # la tercera fuente: una app de la pantalla
   adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 4; foto $MODO-app 0; ve 'Vale la Pena.*suena' "$MODO: la app de la pantalla en la tarjeta"
   adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
