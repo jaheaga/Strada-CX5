@@ -1817,8 +1817,9 @@ public class Main extends Activity {
         h.removeCallbacks(this);
         boolean over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive;
         // solo se sigue mirando con la app del mapa a la vista; al volver a mostrarla, winLook lo arranca otra vez
-        if (over && winStarted && !isFinishing() && SDK >= 30) h.postDelayed(this, 1500);
-        try { over &= Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
+        over &= SDK >= 30;
+        if (over && winStarted && !isFinishing()) h.postDelayed(this, 1500);
+        try { over = over && Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
         if (aaWxStrip != null && aaWxStrip.getVisibility() != v) aaWxStrip.setVisibility(v);

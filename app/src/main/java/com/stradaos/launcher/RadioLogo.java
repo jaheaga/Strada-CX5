@@ -78,7 +78,7 @@ final class RadioLogo {
                 if (!station.equals(dial)) return;
                 Bitmap b = null;
                 boolean net = false;
-                try { b = load(c, n, cut, station); } catch (Exception e) { net = true; Log.w(TAG, n + " " + station + ": " + e); }
+                try { b = load(c, n, cut, station); } catch (Throwable e) { net = true; Log.w(TAG, n + " " + station + ": " + e); }
                 final Bitmap got = b;
                 final boolean again = net;
                 ui.post(new Runnable() { public void run() {

@@ -81,7 +81,7 @@ final class TwRadio {
 
     private static final Runnable ask = new Runnable() { public void run() {
         link.write(MSG_RADIO, ASK);
-        link.write(MSG_RDS, ASK);
+        link.write(MSG_RDS, ASK, 0);
     } };
 
     private static final Runnable show = new Runnable() { public void run() { show(); } };
