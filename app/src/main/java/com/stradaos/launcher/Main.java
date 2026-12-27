@@ -1816,6 +1816,8 @@ public class Main extends Activity {
     private final Runnable barWatch = new Runnable() { public void run() {
         h.removeCallbacks(this);
         boolean over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive;
+        // cambió el modo claro u oscuro
+        if (((getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) immersive();
         // solo se sigue mirando con la app del mapa a la vista; al volver a mostrarla, winLook lo arranca otra vez
         over &= SDK >= 30;
         if (over && winStarted && !isFinishing()) h.postDelayed(this, 1500);
@@ -1832,6 +1834,11 @@ public class Main extends Activity {
         } catch (Throwable e) { return false; }
     }
 
+    private static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
+
+    /** Fork: en Aauto la barra de Android queda sobre nuestro fondo: en modo claro, la hora y los íconos blancos no se leían. */
+    private boolean barDarkIcons() { return LIGHT && SDK >= 23 && premium && Prem.aauto(); }
+
     private void immersive() {
         if (noImmersive) return;
         // 2.21.1 (PR #26 de wsx79): «Ocultar la barra del sistema» esconde también la barra de navegación (abajo o
@@ -1844,8 +1851,13 @@ public class Main extends Activity {
         } catch (Throwable ignored) { }
         int nav = SDK >= 19 && prefs != null && prefs.getBoolean("hide_navbar", false)
                 ? View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION : 0;
+        boolean darkIcons = barDarkIcons();
+        if (darkIcons) try {   // sin esta bandera Android no hace caso del color de los íconos
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            getWindow().setStatusBarColor(0);
+        } catch (Throwable ignored) { }
         try {
-            getWindow().getDecorView().setSystemUiVisibility(
+            getWindow().getDecorView().setSystemUiVisibility((darkIcons ? LIGHT_BAR : 0) |
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 | (hlOpen ? 0 : View.SYSTEM_UI_FLAG_FULLSCREEN) | nav | 0x00001000 /* IMMERSIVE_STICKY, API 19 */);
         } catch (Exception ignored) { }
