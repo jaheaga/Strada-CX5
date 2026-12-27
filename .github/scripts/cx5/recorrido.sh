@@ -58,8 +58,16 @@ for MODO in oscuro claro; do
   toca 1608 468; ve "pausa" "$MODO: pausa del celular"; toca 1608 468; ve "suena" "$MODO: reanuda el celular"
   toca 1712 468; toca 1712 468; foto $MODO-titulo-largo; toca 1712 468
   toca 1433 94 6; foto $MODO-radio; ve "FM.*twr / Radio.*suena" "$MODO: la tarjeta es de la radio"
-  for i in 1 2 3 4 5; do toca 1712 468 8; foto $MODO-emisora-$i 0; done
-  sleep 5; foto $MODO-emisora-5-despues 0
+  # favoritas: en oscuro se guardan las cinco; en claro ya están
+  [ $MODO = oscuro ] && toca 1831 467 1
+  for i in 1 2 3 4 5; do
+    toca 1712 468 8; [ $MODO = oscuro ] && [ $i -lt 5 ] && toca 1831 467 1; foto $MODO-emisora-$i 0
+    pista | grep -q '102.9 FM' && ve 'TROPICANA' "$MODO: el nombre partido de Tropicana se junta"
+  done
+  toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
+  toca 1418 467 4; ve '810 AM' "$MODO: cambia a AM"; foto $MODO-am 0
+  toca 1375 303 5; ve '100.9 FM' "$MODO: de AM a una favorita de FM"
+  [ $MODO = claro ] && { toca 1831 467 2; foto $MODO-quitada 0; toca 1831 467 1; }
   toca 1608 468; ve "twr / Radio · pausa" "$MODO: radio en pausa"; toca 1608 468; ve "twr / Radio · suena" "$MODO: radio reanudada"
   adb shell am start -n com.navimods.radio/falso.A >/dev/null; sleep 3; adb shell input keyevent HOME; sleep 6
   foto $MODO-con-navradio; ve "FM.*twr / Radio" "$MODO: con NavRadio+ sigue siendo la emisora"

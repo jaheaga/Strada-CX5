@@ -5363,7 +5363,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRadio = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -13874,6 +13874,8 @@ public class Main extends Activity {
     };
     place(card, squigglyBar, p - 4, seekY, w - 2 * (p - 4), 16);
 
+    if (prefs.getInt("aa_media_style", 0) == 0) aaRadioBuild(card, w, hh, p, by, ps, bsW * 2 + ps + 32);   // fork: encima de la carátula y debajo de los botones
+
     // Tiempo transcurrido y duración debajo de la barra
     timePosTv = tv("", 12, 0xFFC9CDD4, false);
     timePosTv.setGravity(Gravity.START);
@@ -17456,6 +17458,148 @@ public class Main extends Activity {
     /** Fork: la canción es del celular, pero la unidad tiene puesta otra fuente: el botón ofrece reproducir, no pausar. */
     private boolean btSilent() { return "Bluetooth".equals(curSource) && TwSource.isRadio(); }
 
+    // ── fork: la tarjeta cuando suena la radio: el dial en grande, las favoritas como las memorias de un radio de carro, y a los
+    // lados de los botones la banda y guardar. Nada depende de dejar presionado: para quitar una favorita se toca otra vez «Guardada» ──
+    private FrameLayout aaRadio;
+    private ImageView aaRadioLogo, aaRadioStar;
+    private TextView aaRadioDial, aaRadioUnit, aaRadioName, aaRadioHint, aaRadioSave;
+    private LinearLayout aaRadioFavs, aaRadioBand, aaRadioKeep;
+    private TextView aaRadioFm, aaRadioAm;
+    private String aaRadioKey;
+
+    private void aaRadioBuild(FrameLayout card, float w, float hh, float p, float by, float ps, float mid) {
+        aaRadio = null;
+        if (!Tw.present) return;
+        aaRadio = new FrameLayout(this);
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF343A43, 0xFF121418});
+        bg.setCornerRadius(18 * s);
+        aaRadio.setBackground(bg);
+        place(card, aaRadio, 0, 0, w, hh);
+        float lg = 88, ly = 66, tx = p + lg + 18;
+        aaRadioLogo = new ImageView(this);
+        aaRadioLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        place(aaRadio, aaRadioLogo, p, ly, lg, lg);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.BOTTOM);
+        aaRadioDial = tv("", 42, 0xFFFFFFFF, true);
+        aaRadioDial.setIncludeFontPadding(false);
+        row.addView(aaRadioDial);
+        aaRadioUnit = tv("", 17, 0xFFB4BAC4, true);
+        aaRadioUnit.setPadding((int) (8 * s), 0, 0, (int) (6 * s));
+        row.addView(aaRadioUnit);
+        LinearLayout text = new LinearLayout(this);
+        text.setOrientation(LinearLayout.VERTICAL);
+        text.setGravity(Gravity.CENTER_VERTICAL);
+        text.addView(row);
+        aaRadioName = tv("", 18, 0xFFE2E5EA, false);
+        aaRadioName.setSingleLine(true);
+        aaRadioName.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        text.addView(aaRadioName);
+        place(aaRadio, text, tx, ly, w - tx - p, lg);
+        // favoritas
+        float fy = ly + lg + 20, fh = 60;
+        android.widget.HorizontalScrollView sc = new android.widget.HorizontalScrollView(this);
+        sc.setHorizontalScrollBarEnabled(false);
+        sc.setHorizontalFadingEdgeEnabled(true);
+        sc.setFadingEdgeLength((int) (20 * s));
+        aaRadioFavs = new LinearLayout(this);
+        sc.addView(aaRadioFavs, new FrameLayout.LayoutParams(-2, -1));
+        place(aaRadio, sc, p, fy, w - 2 * p, fh);
+        aaRadioHint = tv(I18n.t("Toca Guardar y esta emisora queda aquí"), 14, 0xFFB4BAC4, false);
+        aaRadioHint.setGravity(Gravity.CENTER_VERTICAL);
+        place(aaRadio, aaRadioHint, p, fy, w - 2 * p, fh);
+        // a los lados de los botones
+        float sw = (w - mid) / 2f - p - 12, sh = 46, sy = by + (ps - sh) / 2f;
+        aaRadioBand = new LinearLayout(this);
+        aaRadioBand.setBackground(round(0x24FFFFFF, sh / 2f));
+        aaRadioFm = aaRadioBandBtn("FM", false, sw / 2f);
+        aaRadioAm = aaRadioBandBtn("AM", true, sw / 2f);
+        place(aaRadio, aaRadioBand, p, sy, sw, sh);
+        aaRadioKeep = new LinearLayout(this);
+        aaRadioKeep.setGravity(Gravity.CENTER);
+        aaRadioKeep.setBackground(round(0x24FFFFFF, sh / 2f));
+        aaRadioStar = icon("star", 20);
+        aaRadioKeep.addView(aaRadioStar, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
+        aaRadioSave = tv("", 14, 0xFFFFFFFF, true);
+        aaRadioSave.setSingleLine(true);
+        aaRadioSave.setPadding((int) (5 * s), 0, 0, 0);
+        aaRadioKeep.addView(aaRadioSave);
+        aaRadioKeep.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            RadioFavs.toggle(Main.this, TwRadio.freq(), TwRadio.name());
+            aaRadioLook();
+        } });
+        place(aaRadio, aaRadioKeep, w - p - sw, sy, sw, sh);
+        aaRadioKey = null;
+    }
+
+    private TextView aaRadioBandBtn(String name, final boolean am, float bw) {
+        TextView t = tv(name, 14, 0xFFFFFFFF, true);
+        t.setGravity(Gravity.CENTER);
+        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwRadio.band(am); } });
+        aaRadioBand.addView(t, new LinearLayout.LayoutParams((int) (bw * s), -1));
+        return t;
+    }
+
+    /** Lo activo va en blanco, como en el selector de arriba. */
+    private void aaRadioOn(TextView t, boolean on, float r) {
+        t.setBackground(on ? round(0xFFFFFFFF, r) : null);
+        t.setTextColor(on ? 0xFF14161B : 0xFFFFFFFF);
+    }
+
+    private void aaRadioLook() {
+        if (aaRadio == null) return;
+        boolean on = TwRadio.ORIGIN.equals(curOrigin);
+        int v = on ? View.VISIBLE : View.GONE, other = on ? View.INVISIBLE : View.VISIBLE;
+        if (aaRadio.getVisibility() != v) aaRadio.setVisibility(v);
+        if (trackTv.getVisibility() != other) { trackTv.setVisibility(other); artistTv.setVisibility(other); }
+        if (!on) return;
+        int f = TwRadio.freq();
+        String dial = TwRadio.dial(f), name = TwRadio.name();
+        int sp = dial.indexOf(' ');
+        aaRadioDial.setText(sp > 0 ? dial.substring(0, sp) : I18n.t("Radio"));
+        aaRadioUnit.setText(sp > 0 ? dial.substring(sp + 1) : "");
+        aaRadioName.setText(name);
+        aaRadioName.setVisibility(name.length() > 0 ? View.VISIBLE : View.GONE);
+        List<RadioFavs.Fav> favs = RadioFavs.all(this);
+        StringBuilder k = new StringBuilder().append(RadioFavs.has(this, f) ? f : 0).append(TwRadio.am()).append(curArt == null ? 0 : curArt.hashCode());
+        for (RadioFavs.Fav x : favs) k.append('|').append(x.freq).append(x.name);
+        if (k.toString().equals(aaRadioKey)) return;   // al buscar emisora cambia el dial 10 veces por segundo: lo demás no se rehace
+        aaRadioKey = k.toString();
+        aaRadioLogo.setImageBitmap(curArt != null ? curArt : asset("ic/radio.png"));
+        aaRadioLogo.setBackground(round(curArt != null ? 0xFFFFFFFF : 0x24FFFFFF, 16));
+        int in = (int) ((curArt != null ? 7 : 20) * s);
+        aaRadioLogo.setPadding(in, in, in, in);
+        aaRadioOn(aaRadioFm, !TwRadio.am(), 23);
+        aaRadioOn(aaRadioAm, TwRadio.am(), 23);
+        boolean kept = RadioFavs.has(this, f);
+        aaRadioStar.setColorFilter(kept ? 0xFFFFC44D : 0xFFB4BAC4);
+        aaRadioSave.setText(I18n.t(kept ? "Guardada" : "Guardar"));
+        aaRadioKeep.setContentDescription(I18n.t(kept ? "Quitar de favoritas" : "Guardar en favoritas"));
+        aaRadioHint.setVisibility(favs.isEmpty() ? View.VISIBLE : View.GONE);
+        aaRadioFavs.removeAllViews();
+        for (final RadioFavs.Fav x : favs) {
+            boolean now = x.freq == f;
+            LinearLayout b = new LinearLayout(this);
+            b.setOrientation(LinearLayout.VERTICAL);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(round(now ? 0xFFFFFFFF : 0x24FFFFFF, 14));
+            String d = TwRadio.dial(x.freq);
+            for (int i = 0; i < (x.name.length() > 0 ? 2 : 1); i++) {
+                TextView t = tv(i == 0 ? (x.freq < 2000 ? d : d.substring(0, d.indexOf(' '))) : x.name, i == 0 ? 19 : 12, now ? (i == 0 ? 0xFF14161B : 0xFF4A505A) : i == 0 ? 0xFFFFFFFF : 0xFFB4BAC4, i == 0);
+                t.setGravity(Gravity.CENTER);
+                t.setSingleLine(true);
+                t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                b.addView(t, new LinearLayout.LayoutParams(-1, -2));
+            }
+            b.setPadding((int) (6 * s), 0, (int) (6 * s), 0);
+            b.setContentDescription(d + " " + x.name);
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View q) { TwRadio.tune(x.freq); } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (89 * s), -1);
+            lp.rightMargin = (int) (8 * s);
+            aaRadioFavs.addView(b, lp);
+        }
+    }
+
     // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
     private LinearLayout aaSrc;
     private FrameLayout aaSrcBt, aaSrcRadio;
@@ -18105,6 +18249,7 @@ public class Main extends Activity {
             if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
             crPlaying();
         }
+        aaRadioLook();
     }
 
     /**

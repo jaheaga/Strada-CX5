@@ -3,11 +3,6 @@ package com.stradaos.launcher;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -102,7 +97,7 @@ final class RadioLogo {
         if (l != null) for (File f : l) f.delete();
     }
 
-    private static File dir(Context c) { return new File(c.getCacheDir(), "radio"); }
+    private static File dir(Context c) { return new File(c.getCacheDir(), "radio2"); }   // «radio»: la 165 anotó ahí emisoras sin logo que sí tienen (Tropicana)
 
     /** null = no hay logo (se recuerda una semana). Lanza un error si no se pudo preguntar. */
     private static Bitmap load(Context c, String n, boolean cut, String station) throws Exception {
@@ -110,7 +105,7 @@ final class RadioLogo {
         dir.mkdirs();
         String id = (n + "_" + station).replaceAll("[^\\p{L}\\p{N}.]+", "_");
         File f = new File(dir, id + ".img"), none = new File(dir, id + ".no");
-        if (f.exists()) return card(f);
+        if (f.exists()) return image(f);
         if (none.exists() && System.currentTimeMillis() - none.lastModified() < WEEK) return null;
         JSONArray list = null;
         Exception err = null;
@@ -136,7 +131,7 @@ final class RadioLogo {
                 File part = new File(dir, "nuevo");
                 FileOutputStream out = new FileOutputStream(part);
                 try { out.write(http(url.replaceFirst("^http:", "https:"))); } finally { out.close(); }
-                Bitmap b = card(part);
+                Bitmap b = image(part);
                 if (b == null || !part.renameTo(f)) continue;
                 Log.i(TAG, n + " " + station + ": " + raw.trim());
                 return b;
@@ -161,30 +156,16 @@ final class RadioLogo {
         return r.length() == 2 ? r : Locale.getDefault().getCountry();
     }
 
-    /** Los logos son cuadrados y chicos: se ponen sobre una placa blanca en un fondo oscuro con la forma de la tarjeta, sin recortarlos. null = no es una imagen útil. */
-    private static Bitmap card(File f) {
+    /** null = no es una imagen útil. */
+    private static Bitmap image(File f) {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(f.getPath(), o);
         if (o.outWidth < 48 || o.outHeight < 48) return null;
         o.inSampleSize = 1;
-        while (Math.max(o.outWidth, o.outHeight) / o.inSampleSize > 800) o.inSampleSize *= 2;
+        while (Math.max(o.outWidth, o.outHeight) / o.inSampleSize > 400) o.inSampleSize *= 2;
         o.inJustDecodeBounds = false;
-        Bitmap logo = BitmapFactory.decodeFile(f.getPath(), o);
-        if (logo == null) return null;
-        int w = 640, h = 496;
-        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(out);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-        p.setShader(new LinearGradient(0, 0, 0, h, 0xFF3A3F47, 0xFF15171B, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, w, h, p);
-        p.setShader(null);
-        float max = 176, k = Math.min(max / logo.getWidth(), max / logo.getHeight());
-        float lw = logo.getWidth() * k, lh = logo.getHeight() * k, cx = w / 2f, cy = 176, pad = 14;
-        p.setColor(0xFFFFFFFF);
-        c.drawRoundRect(new RectF(cx - lw / 2 - pad, cy - lh / 2 - pad, cx + lw / 2 + pad, cy + lh / 2 + pad), 26, 26, p);
-        c.drawBitmap(logo, null, new RectF(cx - lw / 2, cy - lh / 2, cx + lw / 2, cy + lh / 2), p);
-        return out;
+        return BitmapFactory.decodeFile(f.getPath(), o);
     }
 
     /** Con tope de tamaño: la dirección de la imagen la pone cualquiera en el directorio. */

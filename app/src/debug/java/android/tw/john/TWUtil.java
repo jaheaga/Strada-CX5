@@ -20,7 +20,7 @@ import java.util.Map;
  * 2026. En la pantalla de verdad gana la clase del firmware. Desde afuera: am broadcast -a cx5.sim --ei fuente 1 | puertas 1 | reversa 1
  */
 public class TWUtil {
-    private static final int SOURCE = 0x0301, REQUEST = 0x9E11, RADIO = 0x0401, RDS = 0x0404, CAN = 0x0501, REVERSE = 0x020B;
+    private static final int SOURCE = 0x0301, REQUEST = 0x9E11, RADIO = 0x0401, TUNE = 0x0402, RDS = 0x0404, CAN = 0x0501, REVERSE = 0x020B;
     private static final int[] DIAL = {10040, 10090, 10190, 10290, 10440};
     private static final String[] NAME = {"Los 40", "CARACOL", "Candela", "TROPICAN", "ALERTA"};
 
@@ -65,6 +65,8 @@ public class TWUtil {
         else if (what == REQUEST && a == 0xC0) source((b & 0x80) != 0 ? 0 : b);
         else if (what == RADIO && a == 0xFF) dial();
         else if (what == RADIO && a == 1) search(b == 0 ? 1 : -1);
+        else if (what == RADIO && a == 5) go(b == 2 ? 810 : DIAL[1]);
+        else if (what == TUNE && a == 0xFF) go(b);
         else if (what == RDS && a == 0xFF) send(RDS, 0, 0, name);
         else if (what == CAN && a == 0x83 && o instanceof byte[]) can(((byte[]) o)[0] & 0xFF);
         return 1;
@@ -102,11 +104,22 @@ public class TWUtil {
         } });
     }
 
+    /** Directo a un dial, sin pasar por los demás. */
+    private static void go(int f) {
+        final int mine = ++seek;
+        freq = f;
+        name = "";
+        for (int i = 0; i < DIAL.length; i++) if (DIAL[i] == f) station = i;
+        dial();
+        ui.postDelayed(new Runnable() { public void run() { if (mine == seek && DIAL[station] == freq) rds(NAME[station]); } }, 1000);
+    }
+
     private static void rds(String n) { name = n; send(RDS, 0, 0, n); }
 
-    /** Alerta 104.4 alterna su nombre con el dial cada 3 segundos. */
+    /** Alerta 104.4 alterna su nombre con el dial cada 3 segundos; Tropicana, de 9 letras, lo manda en dos pedazos. */
     private static final Runnable alternate = new Runnable() { public void run() {
         if (freq == 10440 && name.length() > 0) rds("ALERTA".equals(name) ? "104.4" : "ALERTA");
+        if (freq == 10290 && name.length() > 0) rds("TROPICAN".equals(name) ? "A" : "TROPICAN");
         ui.postDelayed(this, 3000);
     } };
 

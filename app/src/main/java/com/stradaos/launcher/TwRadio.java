@@ -15,11 +15,12 @@ import java.util.Locale;
  *
  * Mensajes (idea y órdenes de LiteDash, https://github.com/IrvingGuerra/litedash, GPL-3.0; formato visto en la TS10S el 27 dic.
  * 2026): 0x0401 trae bytes, «10F8 276A 00 CARACOL » = banderas, 0x276A = 10090 (100,9 MHz) y el nombre RDS; 0x0404 trae el
- * nombre como texto cuando cambia; escribir 0x0401 (1, 0) busca la emisora siguiente y (1, 1) la anterior.
+ * nombre como texto cuando cambia; escribir 0x0401 (1, 0) busca la emisora siguiente y (1, 1) la anterior. De la radio de fábrica:
+ * 0x0402 (255, frecuencia) va a un dial exacto y 0x0401 (5, banda) cambia de banda (0 = FM, 2 = AM).
  */
 final class TwRadio {
     static final String ORIGIN = "twr";
-    private static final int MSG_RADIO = 0x0401, MSG_RDS = 0x0404, ASK = 0xFF;
+    private static final int MSG_RADIO = 0x0401, MSG_TUNE = 0x0402, MSG_RDS = 0x0404, ASK = 0xFF;
 
     private TwRadio() { }
 
@@ -33,12 +34,52 @@ final class TwRadio {
     /** FM en centésimas de MHz, AM en kHz; 0 = la unidad no la ha dicho. */
     private static int freq;
     private static String name = "";
+    /** El último pedazo de nombre que llegó: Tropicana, de 9 letras, manda «TROPICAN» y «A» por turnos. */
+    private static String piece = "";
     /** Lo último que se mostró; null = la tarjeta no es de la radio. */
     private static String sent;
 
     /** «96.3 FM»; «» si no se sabe. */
     static String dial(int f) {
         return f <= 0 ? "" : f < 2000 ? f + " AM" : String.format(Locale.US, f % 10 == 0 ? "%.1f FM" : "%.2f FM", f / 100f);
+    }
+
+    static int freq() { return freq; }
+    static String name() { return name; }
+    static boolean am() { return freq > 0 && freq < 2000; }
+
+    /** Va a ese dial. Si es de la otra banda, primero cambia de banda. */
+    static void tune(final int f) {
+        if (!owns() || f <= 0) return;
+        boolean other = f < 2000 != am();
+        if (other) link.write(MSG_RADIO, 5, f < 2000 ? 2 : 0);
+        handler.postDelayed(new Runnable() { public void run() { if (owns()) link.write(MSG_TUNE, ASK, f); } }, other ? 500 : 0);
+    }
+
+    static void band(boolean am) { if (owns() && am != am()) link.write(MSG_RADIO, 5, am ? 2 : 0); }
+
+    /**
+     * Un pedazo de nombre. El primero que sirve se muestra ya; si otro se queda quieto 5 segundos, es el nombre de verdad (las que
+     * alternan textos cambian cada 3). El que sigue a uno de 8 letras, el máximo del RDS, es su continuación.
+     */
+    private static void piece(final String p) {
+        if (p.equals(piece)) return;
+        String before = piece;
+        piece = p;
+        handler.removeCallbacks(settle);
+        if (before.length() == 8 && p.length() > 0 && p.length() <= 4 && (before + p).length() > name.length()) name = before + p;
+        else if (letters(p) >= 3 && !name.startsWith(p)) {
+            if (name.length() == 0) name = p;
+            else handler.postDelayed(settle, 5000);
+        }
+    }
+
+    private static final Runnable settle = new Runnable() { public void run() { name = piece; show(); } };
+
+    private static int letters(String s) {
+        int n = 0;
+        for (int i = 0; i < s.length(); i++) if (Character.isLetter(s.charAt(i))) n++;
+        return n;
     }
 
     /** La frecuencia dentro de los bytes de 0x0401; 0 = no se entiende. */
@@ -112,11 +153,15 @@ final class TwRadio {
                 if (f == 0) return;
                 String n = "";
                 try { if (b.length > 5) n = new String(b, 5, b.length - 5, "ISO-8859-1").trim(); } catch (Exception ignored) { }
-                if (f != freq) name = "";   // el nombre era de la otra emisora
+                if (f != freq) {   // el nombre era de la otra emisora
+                    name = piece = "";
+                    removeCallbacks(settle);
+                }
                 freq = f;
-                if (n.length() > 0) name = n;
-            } else if (m.what == MSG_RDS) name = m.obj instanceof String ? ((String) m.obj).trim() : "";
+                if (n.length() > 0) piece(n);
+            } else if (m.what == MSG_RDS && m.obj instanceof String) piece(((String) m.obj).trim());
             else return;
+            if (name.length() > 0) RadioFavs.learn(ctx, freq, name);
             show();
         }
     };
