@@ -50,18 +50,14 @@ final class TwRadio {
         return d != null ? d : name.length() > 0 ? name : "Radio";
     }
 
-    /** El único número de dos bytes que puede ser una frecuencia de FM (87,5 a 108 MHz en centésimas); 0 = ninguno o más de uno. */
+    /**
+     * Frecuencia de los bytes de 0x0401: «10F8 276A 00 CARACOL » = banderas, 0x276A = 10090 (100,9 MHz) y el nombre (visto en el
+     * carro el 27 dic. 2026). FM en centésimas de MHz, AM en kHz; 0 = no se entiende.
+     */
     static int packed(byte[] b) {
-        int found = 0;
-        for (int i = 0; i + 1 < b.length; i++) {
-            int x = b[i] & 0xFF, y = b[i + 1] & 0xFF;
-            for (int v : new int[]{x << 8 | y, y << 8 | x}) {
-                if (v < 8750 || v > 10800 || v % 5 != 0) continue;
-                if (found != 0 && found != v) return 0;
-                found = v;
-            }
-        }
-        return found;
+        if (b.length < 4) return 0;
+        int v = (b[2] & 0xFF) << 8 | b[3] & 0xFF;
+        return v >= 7600 && v <= 10800 || v >= 500 && v <= 1800 ? v : 0;
     }
 
     private static String hex(byte[] b) {
@@ -114,7 +110,7 @@ final class TwRadio {
 
     /** Busca la emisora siguiente (1) o anterior (-1), directo en el sintonizador. También con NavRadio+ abierta. */
     static boolean seek(int which) {
-        if (!TwSource.isRadio() || !open()) return false;
+        if (!TwSource.isRadio() && !TwSource.radioHeld() || !open()) return false;
         TwSource.keepRadio();
         write(MSG_RADIO, 1, which > 0 ? 0 : 1);
         return true;
@@ -144,13 +140,15 @@ final class TwRadio {
                 // en la TS10S la frecuencia viene dentro de los bytes, con arg1 y arg2 en 0 (visto en el carro el 27 dic. 2026)
                 int f = packed((byte[]) m.obj);
                 if (f == 0 || f == freq) return;
-                band = 0;
+                band = f < 2000 ? BAND_AM : 0;
                 freq = f;
                 name = "";   // el nombre era de la otra emisora
                 removeCallbacks(ask);
                 postDelayed(ask, 1500);   // por si el nombre nuevo llegó antes que el dial
                 Log.i(TAG, "emisora " + freq + " = " + dial(band, freq));
                 emit(false);
+                // con NavRadio+ la tarjeta la llena MediaWatcher: que ponga el dial nuevo
+                if (android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.radioApp()) MediaWatcher.kick(null);
                 return;
             }
             if (m.what == MSG_RADIO && m.arg1 == 1) band = m.arg2;
