@@ -1800,29 +1800,28 @@ public class Main extends Activity {
     private boolean noImmersive;
 
     /**
-     * Fork: en la TS10S los botones de Android quedan encima de la hora y el clima cuando la app del mapa se abre estando cerrada
-     * del todo (26 dic. 2026): Android le quita a StradaOS el control de la barra y pedir la pantalla completa no hace nada.
-     * Esconder la ventana y volver a mostrarla lo devuelve. Si con 2 veces no se va, no se insiste más
-     * (en otra pantalla puede estar siempre a la vista). Con el teclado abierto se espera.
+     * Fork: con otra app en ventana, Android 12 fuerza su barra cada vez que cambia el foco, y StradaOS no la puede esconder.
+     * Esconder y volver a mostrar la ventana la quitaba, pero hecho dos veces seguidas dejó a Waze sin dibujar (hueco negro,
+     * TS10S, 27 dic. 2026). Ahora no se toca la ventana: mientras la barra está a la vista, la hora y el clima propios, que
+     * quedaban debajo de sus botones, no se muestran (la barra trae su hora).
      */
-    private int barSeen, barTries;
-    private long barAt;
+    private boolean barOver;
     private final Runnable barWatch = new Runnable() { public void run() {
         h.removeCallbacks(this);
         if (!winStarted || isFinishing() || SDK < 30) return;
-        boolean shown = false;
-        try { shown = winShown && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
-        barSeen = shown ? barSeen + 1 : 0;
-        if (!shown && winShown && SystemClock.elapsedRealtime() - barAt > 10000L) barTries = 0;   // sirvió: queda lista para otra vez
-        h.postDelayed(this, barSeen == 1 ? 1500 : 4000);
-        if (barSeen < 2 || barTries >= 2 || winBusy() || keyboardOpen()) return;
-        barSeen = 0;
-        barTries++;
-        barAt = SystemClock.elapsedRealtime();
-        android.util.Log.i("StradaVentana", "barra de Android a la vista: se vuelve a mostrar la ventana (" + barTries + ")");
-        winCover();
-        winSoon(1300);   // después de winCheckHidden
+        h.postDelayed(this, 1500);
+        barLook();
     } };
+
+    private void barLook() {
+        boolean over = false;
+        try { over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
+        if (over != barOver) android.util.Log.i("StradaVentana", over ? "barra de Android a la vista" : "barra de Android escondida");
+        barOver = over;
+        int v = over ? View.INVISIBLE : View.VISIBLE;
+        if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
+        if (aaWxStrip != null && aaWxStrip.getVisibility() != v) aaWxStrip.setVisibility(v);
+    }
 
     /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
     private boolean keyboardOpen() {
@@ -5351,7 +5350,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaWxStrip = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7442,9 +7441,8 @@ public class Main extends Activity {
     @Override protected void onStart() {
         super.onStart();
         winStarted = true;
-        barSeen = 0;
         h.removeCallbacks(barWatch);
-        h.postDelayed(barWatch, 4000);
+        h.postDelayed(barWatch, 1500);
         if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         if (hlWin != null) { hlWin.onStart(); hlSoon(350, false); }
@@ -7605,6 +7603,7 @@ public class Main extends Activity {
             if (crSearch != null) { crSearch.setAlpha(on ? 0 : 1); crSearch.setEnabled(!on); }
         }
         if (premium && Prem.aauto()) aaWinLook(on);
+        barLook();
         winBtnLook(ready, on);
         if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical && !TwSource.reverse()) WinCorners.show(this, winSent, 18 * s, premBg, Aauto.base(LIGHT));
         else WinCorners.hide();
@@ -13310,6 +13309,7 @@ public class Main extends Activity {
         wb.addView(aaWx2Tv);
         aaWinBack = new FrameLayout(this);
         placeWrap((FrameLayout) aaWinBack, wb, 24, 8);
+        aaWxStrip = wb;
         place(board, aaWinBack, mapX, mapY, mapW, mapH);
         // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
         aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null && perilla.active()) { perilla.hide(); MapKeys.give(30000); } } });
@@ -13331,6 +13331,7 @@ public class Main extends Activity {
     private ImageView aaMapIv;
     private FrameLayout aaMapHit;
     private LinearLayout aaRailList;
+    private View aaWxStrip;   // el clima en la franja sobre la ventana del mapa
 
     private FrameLayout aaMapBtn(float size) {
         FrameLayout f = aaMapHit = new FrameLayout(this), tile = new FrameLayout(this);

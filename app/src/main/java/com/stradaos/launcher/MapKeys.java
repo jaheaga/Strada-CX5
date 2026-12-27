@@ -63,7 +63,7 @@ final class MapKeys {
             };
             // NOT_TOUCH_MODAL: los toques siguen llegando a lo que hay debajo
             lp = new WindowManager.LayoutParams(1, 1, 0, 0, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
                     | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
                     | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
             lp.gravity = Gravity.TOP | Gravity.LEFT;
@@ -71,7 +71,8 @@ final class MapKeys {
             lp.setTitle("StradaPerilla");
             wm.addView(v, lp);
             view = v;
-            again(1500);   // la otra app primero termina de abrirse
+            // con el foco desde antes de que la otra app aparezca: si cambia después, Android saca su barra (ver Main.barLook)
+            android.util.Log.i("StradaVentana", "perilla: StradaOS, desde el comienzo");
         } catch (Throwable e) {
             android.util.Log.w("StradaVentana", "perilla: " + e);
             hide();
