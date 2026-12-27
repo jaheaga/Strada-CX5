@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.falso.cx5" android:versionCode="1" android:versionName="1">
+<uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<application android:label="ETIQUETA">
+<activity android:name="falso.A" android:exported="true" android:resizeableActivity="true" android:launchMode="singleTask" android:theme="@android:style/Theme.Material.Light.NoActionBar"
+ android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<service android:name="falso.S" android:exported="true"/>
+<service android:name="com.tw.service.xt.CommandService" android:exported="true">
+<intent-filter><action android:name="com.tw.service.xt.CommandService.Bind"/></intent-filter></service>
+</application></manifest>

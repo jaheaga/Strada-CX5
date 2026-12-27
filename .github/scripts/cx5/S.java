@@ -1,0 +1,72 @@
+package falso;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.Service;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Handler;
+import android.os.IBinder;
+import android.util.Log;
+
+/**
+ * Las sesiones de música como se vieron en el carro: com.tw.bt avanza cada segundo, avisa por SEND_ID3_INFO y no atiende controles;
+ * NavRadio+ dice «sonando» siempre y tampoco los atiende; YouTube Music tiene una canción vieja en pausa.
+ */
+public class S extends Service {
+    private static final String[][] SONGS = {{"Te Voy hacer Falta", "Rikarena"}, {"Crossing Field", "LiSA"},
+        {"Una canción con un título larguísimo para ver cómo se corta en la tarjeta", "Un artista con un nombre también muy largo y compañía"}};
+    private MediaSession session;
+    private final Handler h = new Handler();
+    private int song, pos = 30000;
+    private boolean bt, playing;
+
+    @Override public IBinder onBind(Intent i) { return null; }
+
+    @Override public int onStartCommand(Intent i, int f, int id) {
+        ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(new NotificationChannel("f", "f", NotificationManager.IMPORTANCE_LOW));
+        startForeground(1, new Notification.Builder(this, "f").setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("simulada").build());
+        if (session != null) return START_NOT_STICKY;
+        bt = "com.tw.bt".equals(getPackageName());
+        boolean radio = "com.navimods.radio".equals(getPackageName());
+        playing = bt || radio;
+        session = new MediaSession(this, "simulada");
+        session.setCallback(new MediaSession.Callback() { });
+        if (bt) meta(SONGS[0][0], SONGS[0][1]); else if (radio) meta("CARACOL", "-"); else meta("Vale la Pena", "Juan Luis Guerra 4.40");
+        state();
+        session.setActive(true);
+        if (bt) {
+            registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) {
+                int w = x.getIntExtra("tecla", 0);
+                Log.i("TWSIM", "llega al celular: " + w);
+                if (w == 23) playing = !playing;
+                else { song = (song + (w == 25 ? 1 : SONGS.length - 1)) % SONGS.length; pos = 0; meta(SONGS[song][0], SONGS[song][1]); }
+                state();
+            } }, new IntentFilter("falso.tecla"));
+            h.post(new Runnable() { public void run() {
+                if (playing) { pos += 1000; state(); id3(); }
+                h.postDelayed(this, 1000);
+            } });
+        }
+        return START_NOT_STICKY;
+    }
+
+    private void meta(String t, String a) {
+        session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, t).putString(MediaMetadata.METADATA_KEY_ARTIST, a).build());
+    }
+
+    private void state() {
+        session.setPlaybackState(new PlaybackState.Builder().setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, bt ? pos : 0, 1f).build());
+    }
+
+    private void id3() {
+        sendBroadcast(new Intent("com.unisound.intent.action.SEND_ID3_INFO").putExtra("musicTitle", SONGS[song][0]).putExtra("musicArtist", SONGS[song][1])
+            .putExtra("musicProgress", pos).putExtra("musicDuration", 264000));
+    }
+}

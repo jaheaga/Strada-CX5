@@ -1,0 +1,64 @@
+#!/bin/bash
+# Recorre Strada CX-5 en un emulador puesto como la TS10S (1920x720, 240 ppp, Android 12) y guarda capturas y comprobaciones.
+# Uso: recorrido.sh APK CARPETA_DE_APPS SALIDA
+APK=$1; APPS=$2; OUT=$3; mkdir -p "$OUT"; R=$OUT/resumen.txt; : > "$R"
+P=com.stradacx5.launcher.debug; A=$P/com.stradaos.launcher.Main; N=0
+espera() { adb wait-for-device; for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 8; }
+foto() { sleep "${2:-1}"; N=$((N+1)); adb exec-out screencap -p > "$OUT/$(printf %02d $N)-$1.png"; echo "== $1"; }
+hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-3}"; }
+toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
+sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
+pista() { adb logcat -c; adb shell am start -n $A --es prueba pista-visible >/dev/null 2>&1; sleep 2; adb logcat -d -s StradaPista:I | tr -d '\r' | grep -o '«.*' | tail -1; }
+ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 | $p"; else echo "FALLA | $2 | $p (se esperaba $1)"; fi | tee -a "$R"; }
+vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
+
+espera; adb root; sleep 4; adb wait-for-device
+adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
+adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell setprop persist.sys.locale es-CO; adb shell setprop persist.sys.timezone America/Bogota
+adb shell setprop qemu.hw.mainkeys 1; adb shell setprop persist.sys.language es
+adb shell stop; sleep 2; adb shell setprop sys.boot_completed 0; adb shell start; espera
+adb shell setprop qemu.hw.mainkeys 1
+# la barra de estado de la TS10S mide 39 dp
+adb shell cmd overlay fabricate --target android --name barra android:dimen/status_bar_height 0x05 0x2701 && adb shell cmd overlay enable --user 0 com.android.shell:barra
+adb shell wm size 1920x720; adb shell wm density 240; sleep 4
+for f in "$APPS"/*.apk; do echo "$(basename $f): $(adb install -r -g $f | tail -1)"; done
+adb install -r -g "$APK" | tail -1
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb shell cmd notification allow_listener $P/com.stradaos.launcher.MediaListener
+adb shell settings put system MCUID 558
+adb shell cmd package set-home-activity $A >/dev/null
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="setup_done" value="true"/><boolean name="cover_online" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><int name="cx5_fuel" value="1"/></map>\n' > /tmp/launcher.xml
+adb push /tmp/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
+adb shell run-as $P sh -c "'mkdir -p shared_prefs; cp /data/local/tmp/launcher.xml shared_prefs/launcher.xml'"
+( while true; do adb emu geo fix -74.08 4.65 >/dev/null 2>&1; sleep 3; done ) & GEO=$!
+adb logcat -v time -s StradaVentana:I StradaMusica:I TwSource:V TwRadio:V RadioLogo:V Cx5Car:V TWSIM:I AndroidRuntime:E > "$OUT/registro.txt" & LOG=$!
+
+adb shell am start -n com.google.android.apps.youtube.music/falso.A >/dev/null; sleep 2
+adb shell am start -n com.tw.bt/falso.A >/dev/null; sleep 2
+adb shell am start -n $A >/dev/null; sleep 14
+sim fuente 8 2
+for MODO in oscuro claro; do
+  hook tema:$MODO 7
+  foto $MODO-inicio; ve "Rikarena|LiSA|larguísimo.* suena" "$MODO: canción del celular"
+  toca 1608 468; ve "pausa" "$MODO: pausa del celular"; toca 1608 468; ve "suena" "$MODO: reanuda el celular"
+  toca 1712 468; toca 1712 468; foto $MODO-titulo-largo; toca 1712 468
+  toca 1433 94 6; foto $MODO-radio; ve "FM.*twr / Radio.*suena" "$MODO: la tarjeta es de la radio"
+  for i in 1 2 3 4 5; do toca 1712 468 8; foto $MODO-emisora-$i 0; done
+  sleep 5; foto $MODO-emisora-5-despues 0
+  toca 1608 468; ve "twr / Radio · pausa" "$MODO: radio en pausa"; toca 1608 468; ve "twr / Radio · suena" "$MODO: radio reanudada"
+  adb shell am start -n com.navimods.radio/falso.A >/dev/null; sleep 3; adb shell input keyevent HOME; sleep 6
+  foto $MODO-con-navradio; ve "FM.*twr / Radio" "$MODO: con NavRadio+ sigue siendo la emisora"
+  toca 1712 468 7; ve "FM.*twr / Radio" "$MODO: siguiente con NavRadio+"
+  adb shell am force-stop com.navimods.radio
+  toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
+  sim puertas 1; foto $MODO-puerta; sim puertas 0
+  for i in 1 2 3 4 5; do toca 36 610 2; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
+  for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
+  adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
+  hook ventana:cambiar 6; foto $MODO-mapa-propio; hook ventana:cambiar 6
+  vivo "$MODO: final"
+done
+adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
+kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
+echo; cat "$R"; exit 0

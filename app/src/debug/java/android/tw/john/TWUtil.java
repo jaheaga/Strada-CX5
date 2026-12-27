@@ -1,0 +1,123 @@
+package android.tw.john;
+
+import android.app.Application;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * SOLO en la versión de prueba (src/debug): una TS10S de mentira para el emulador, con los mensajes grabados en la CX-5 el 27 dic.
+ * 2026. En la pantalla de verdad gana la clase del firmware. Desde afuera: am broadcast -a cx5.sim --ei fuente 1 | puertas 1 | reversa 1
+ */
+public class TWUtil {
+    private static final int SOURCE = 0x0301, REQUEST = 0x9E11, RADIO = 0x0401, RDS = 0x0404, CAN = 0x0501, REVERSE = 0x020B;
+    private static final int[] DIAL = {10040, 10090, 10190, 10290, 10440};
+    private static final String[] NAME = {"Los 40", "CARACOL", "Candela", "TROPICAN", "ALERTA"};
+
+    private static final Handler ui = new Handler(Looper.getMainLooper());
+    private static final List<TWUtil> all = new ArrayList<>();
+    private static int source, station = 1, freq = DIAL[1], doors, seek;
+    private static String name = NAME[1];
+    private static boolean listening;
+
+    private final Map<String, Handler> handlers = new HashMap<>();
+    private short[] codes = {};
+
+    public TWUtil() { }
+
+    public int open(short[] c) {
+        codes = c;
+        if (!listening) try {
+            Context app = (Application) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
+            app.registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context x, Intent i) {
+                if (i.hasExtra("fuente")) source(i.getIntExtra("fuente", 0));
+                if (i.hasExtra("puertas")) { doors = i.getIntExtra("puertas", 0); can(0x02); }
+                if (i.hasExtra("reversa")) send(REVERSE, i.getIntExtra("reversa", 0), 0, null);
+            } }, new IntentFilter("cx5.sim"));
+            listening = true;
+            ui.postDelayed(alternate, 3000);
+        } catch (Throwable e) { Log.w("TWSIM", "sin control: " + e); }
+        return 0;
+    }
+
+    public void start() { if (!all.contains(this)) all.add(this); }
+    public void stop() { all.remove(this); }
+    public void close() { all.remove(this); }
+    public void addHandler(String n, Handler h) { handlers.put(n, h); }
+    public void removeHandler(String n) { handlers.remove(n); }
+
+    public int write(int what, int a) { return write(what, a, 0, null); }
+    public int write(int what, int a, int b) { return write(what, a, b, null); }
+
+    public int write(int what, int a, int b, Object o) {
+        if (what != SOURCE && what != CAN) Log.i("TWSIM", "orden 0x" + Integer.toHexString(what) + " " + a + " " + b);
+        if (what == SOURCE && a == 0xFF) send(SOURCE, source, 0, null);
+        else if (what == REQUEST && a == 0xC0) source((b & 0x80) != 0 ? 0 : b);
+        else if (what == RADIO && a == 0xFF) dial();
+        else if (what == RADIO && a == 1) search(b == 0 ? 1 : -1);
+        else if (what == RDS && a == 0xFF) send(RDS, 0, 0, name);
+        else if (what == CAN && a == 0x83 && o instanceof byte[]) can(((byte[]) o)[0] & 0xFF);
+        return 1;
+    }
+
+    private static void source(int s) {
+        if (s != source) Log.i("TWSIM", "fuente " + source + " -> " + s);
+        source = s;
+        send(SOURCE, s, 0, null);
+    }
+
+    /** 13 bytes, como en el carro: banderas, frecuencia, 0 y el nombre rellenado a 8. */
+    private static void dial() {
+        byte[] d = new byte[13];
+        d[0] = 0x10; d[1] = (byte) 0xF8; d[2] = (byte) (freq >> 8); d[3] = (byte) freq;
+        for (int i = 0; i < 8; i++) d[5 + i] = (byte) (i < name.length() ? name.charAt(i) : ' ');
+        send(RADIO, 0, 0, d);
+    }
+
+    /** Pasa por todos los diales, unos 10 por segundo, y el nombre llega un segundo después de quedarse. */
+    private static void search(final int dir) {
+        final int mine = ++seek, to = (station + dir + DIAL.length) % DIAL.length;
+        ui.post(new Runnable() { public void run() {
+            if (mine != seek) return;
+            name = "";
+            if (freq == DIAL[to]) {
+                station = to;
+                send(RDS, 0, 0, null);
+                ui.postDelayed(new Runnable() { public void run() { if (mine == seek) rds(NAME[station]); } }, 1000);
+                return;
+            }
+            freq += freq < DIAL[to] ? 10 : -10;
+            dial();
+            ui.postDelayed(this, 100);
+        } });
+    }
+
+    private static void rds(String n) { name = n; send(RDS, 0, 0, n); }
+
+    /** Alerta 104.4 alterna su nombre con el dial cada 3 segundos. */
+    private static final Runnable alternate = new Runnable() { public void run() {
+        if (freq == 10440 && name.length() > 0) rds("ALERTA".equals(name) ? "104.4" : "ALERTA");
+        ui.postDelayed(this, 3000);
+    } };
+
+    private static void can(int code) {
+        byte[] d = code == 0x02 ? new byte[]{(byte) doors, 0} : code == 0x0B ? new byte[]{0, 95} : code == 0x11 ? new byte[]{(byte) 128}
+            : code == 0x10 ? new byte[]{1, 0, 0x0A, 0x2A} : code == 0x0D ? new byte[]{0, 0, 3} : null;
+        if (d != null) send(CAN, code, d.length, d);
+    }
+
+    private static void send(int what, int a, int b, Object o) {
+        for (TWUtil t : new ArrayList<>(all)) for (short c : t.codes) if ((c & 0xFFFF) == what)
+            for (Handler h : new ArrayList<>(t.handlers.values())) Message.obtain(h, what, a, b, o).sendToTarget();
+    }
+}
