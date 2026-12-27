@@ -32,6 +32,7 @@ final class TwRadio {
     private static boolean failed;
     private static int band, freq;
     private static String name = "", sent;
+    private static final java.util.HashSet<String> seen = new java.util.HashSet<>();   // para el registro: cada mensaje una vez
 
     /** «96.3 FM»; null = la unidad no la ha dicho. */
     static String dial(int band, int f) {
@@ -43,16 +44,32 @@ final class TwRadio {
         return String.format(Locale.US, Math.round(mhz * 100) % 10 == 0 ? "%.1f FM" : "%.2f FM", mhz);
     }
 
+    /** El dial; si la unidad solo dio el nombre RDS, el nombre. null = nada todavía. */
+    private static String title() {
+        String d = dial(band, freq);
+        return d != null ? d : name.length() > 0 ? name : null;
+    }
+
+    private static final Runnable ask = new Runnable() { public void run() {
+        if (!TwSource.isRadio() || !open()) return;
+        write1(MSG_RADIO, ASK);   // así la pide la app de fábrica
+        write(MSG_RDS, ASK, 0);
+    } };
+
     /** La tarjeta es de la radio: está puesta (o en pausa desde la tarjeta), se sabe la emisora y no la informa NavRadio+. */
     static boolean owns() {
-        return Tw.present && (TwSource.isRadio() || TwSource.radioHeld()) && dial(band, freq) != null
+        return Tw.present && (TwSource.isRadio() || TwSource.radioHeld()) && title() != null
             && !(android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.radioApp());
     }
 
     /** Cambió la fuente de sonido de la unidad. Hilo principal. */
     static void source() {
         if (TwSource.isRadio()) {
-            if (open()) { write(MSG_RADIO, ASK, 0); write(MSG_RDS, ASK, 0); }
+            // el sintonizador puede tardar en contestar recién encendido
+            handler.removeCallbacks(ask);
+            ask.run();
+            handler.postDelayed(ask, 700);
+            handler.postDelayed(ask, 2500);
             emit(true);
         } else if (TwSource.radioHeld()) emit(true);
         else if (sent != null) {
@@ -81,8 +98,8 @@ final class TwRadio {
         NowPlaying.Track t = new NowPlaying.Track();
         t.origin = ORIGIN;
         t.source = "Radio";
-        t.title = dial(band, freq);
-        t.artist = name.length() > 0 ? name : "Radio";
+        t.title = title();
+        t.artist = name.length() > 0 && !name.equals(t.title) ? name : "Radio";
         t.playing = TwSource.isRadio();
         t.artSet = true;   // sin la carátula de la canción anterior
         String k = t.title + "|" + t.artist + "|" + t.playing;
@@ -93,6 +110,8 @@ final class TwRadio {
 
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
+            if (seen.size() < 60 && seen.add(m.what + " " + m.arg1 + " " + m.arg2))
+                Log.i(TAG, "mensaje 0x" + Integer.toHexString(m.what) + " " + m.arg1 + " " + m.arg2 + " " + m.obj);
             if (m.what == MSG_RADIO && m.arg1 == 1) band = m.arg2;
             else if (m.what == MSG_RADIO && m.arg1 == 2) {
                 if (m.arg2 == freq) return;
@@ -128,6 +147,11 @@ final class TwRadio {
             Log.w(TAG, "no disponible: " + (e.getCause() != null ? e.getCause() : e));
             return false;
         }
+    }
+
+    private static void write1(int what, int a) {
+        try { tw.getClass().getMethod("write", int.class, int.class).invoke(tw, what, a); }
+        catch (Throwable e) { write(what, a, 0); }
     }
 
     private static void write(int what, int a, int b) {
