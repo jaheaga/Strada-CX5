@@ -17361,6 +17361,7 @@ public class Main extends Activity {
             && playingState != null && !playingState) TwSource.wanted();   // fork: solo al reproducir, no al pausar
         // fork: con la radio puesta, com.tw.bt no atiende la pausa y el celular no se oye: el toque pide el cambio
         if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS && TwSource.btMuted() && TwSource.takeBt(this)) return true;
+        if (code != KeyEvent.KEYCODE_MEDIA_NEXT && code != KeyEvent.KEYCODE_MEDIA_PREVIOUS && Boolean.TRUE.equals(playingState)) TwSource.paused();
         // 2.55.2: en el registro, qué mostraba la tarjeta al tocar (para el diagnóstico de esa pantalla)
         if (Tw.present) BtBridge.log("TW: la tarjeta mostraba " + curOrigin + " / " + curSource);
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
@@ -22217,6 +22218,7 @@ public class Main extends Activity {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
             obdEnsure("se encendió la pantalla", true);
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) {
+                TwSource.wake();
                 if (!winShown) winFreshAt = SystemClock.elapsedRealtime();   // si onStart ya la abrió, fue desde cero: no repetirlo al cerrar Ajustes o un diálogo
                 winBoot(1500);
             }

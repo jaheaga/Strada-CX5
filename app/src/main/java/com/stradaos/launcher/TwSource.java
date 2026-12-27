@@ -35,15 +35,22 @@ final class TwSource {
     private static boolean failed;
     private static long askedAt, answeredAt, claimedAt, sinceAt, lastAt, busyAt, wantedAt;
     private static int claims;
-    private static long radioAt;
+    /** La radio viene del viaje anterior: lo primero que suene en el celular la reemplaza, una sola vez. */
+    private static boolean radioOld;
+
+    /** La unidad despertó después de un buen rato (el carro estuvo apagado). */
+    static void wake() { if (source == RADIO) radioOld = true; }
+
+    /** Se pausó desde la tarjeta: que no se reanude por un cambio de fuente de hace un momento. */
+    static void paused() { claimedAt = 0; wantedAt = 0; }
 
     /** Se llama en el hilo principal cuando cambia la fuente de sonido. */
     static Runnable onSource;
     static boolean known() { return Tw.present && source >= 0; }
     static boolean isBt() { return source == BT; }
     static boolean isRadio() { return source == RADIO; }
-    /** Suena (o sonaría) otra cosa: lo del celular no se oye aunque avance. */
-    static boolean btMuted() { return known() && source != BT; }
+    /** Está puesta la radio: lo del celular no se oye aunque avance. */
+    static boolean btMuted() { return known() && source == RADIO; }
 
     /** La persona eligió el celular: se pide ya, esté sonando o en pausa; si queda en pausa, claim la reanuda. */
     static boolean takeBt(Context c) {
@@ -58,6 +65,7 @@ final class TwSource {
     /** La persona eligió la radio. */
     static boolean takeRadio() {
         if (!known() || !open()) return false;
+        radioOld = false;
         if (source == RADIO) return true;
         wantedAt = 0;
         write(MSG_ACTIVITY, RADIO);
@@ -84,8 +92,8 @@ final class TwSource {
             boolean changed = v != source;
             if (v != 0) radioHeld = false;
             if (changed) Log.i(TAG, "fuente " + source + " -> " + v);
-            // desde cuándo está la radio; 0 = ya estaba al abrir StradaOS (la unidad arranca con la última fuente)
-            if (changed && v == RADIO) radioAt = source < 0 ? 0 : SystemClock.elapsedRealtime();
+            // la unidad arranca con la última fuente: esa radio nadie la eligió ahora. Si cambia a radio estando abierta, sí
+            if (changed) radioOld = v == RADIO && source < 0;
             source = v;
             if (changed && onSource != null) onSource.run();
             if (changed && android.os.Build.VERSION.SDK_INT >= 21) MediaWatcher.kick(null);   // que la tarjeta elija otra vez qué mostrar
@@ -133,6 +141,7 @@ final class TwSource {
      */
     static boolean radioToggle() {
         if (source < 0 || !open()) return false;
+        radioOld = false;
         if (source == RADIO) {
             radioHeld = true;
             heldAt = SystemClock.elapsedRealtime();
@@ -170,9 +179,9 @@ final class TwSource {
         // pausó la radio: quiere silencio, salvo que después haya puesto música en el celular
         if (radioHeld && sinceAt > heldAt) radioHeld = false;
         if (radioHeld && !want) return;
-        // gana lo último que se hizo: la música del celular empezó cuando ya estaba la radio (27 dic. 2026: la unidad arrancó en
-        // radio, el dueño puso una canción y siguió sonando la radio). Si después elige la radio, radioAt queda más nuevo.
-        if (source == RADIO && sinceAt > radioAt && now - sinceAt >= 2000 && now - sinceAt < 30000) want = true;
+        // la unidad arrancó en radio, el dueño puso una canción y siguió sonando la radio (27 dic. 2026). Solo con la radio del
+        // viaje anterior: si la persona la eligió, se queda, aunque el celular siga o vuelva a sonar.
+        if (radioOld && source == RADIO && now - sinceAt >= 2000) { radioOld = false; want = true; }
         if (!want) {
             boolean busy;
             try {
