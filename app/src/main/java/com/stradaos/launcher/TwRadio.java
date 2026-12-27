@@ -44,10 +44,30 @@ final class TwRadio {
         return String.format(Locale.US, Math.round(mhz * 100) % 10 == 0 ? "%.1f FM" : "%.2f FM", mhz);
     }
 
-    /** El dial; si la unidad solo dio el nombre RDS, el nombre. null = nada todavía. */
+    /** El dial; si la unidad solo dio el nombre RDS, el nombre; y si no dijo nada, «Radio», para que los botones sigan siendo suyos. */
     private static String title() {
         String d = dial(band, freq);
-        return d != null ? d : name.length() > 0 ? name : null;
+        return d != null ? d : name.length() > 0 ? name : "Radio";
+    }
+
+    /** El único número de dos bytes que puede ser una frecuencia de FM (87,5 a 108 MHz en centésimas); 0 = ninguno o más de uno. */
+    static int packed(byte[] b) {
+        int found = 0;
+        for (int i = 0; i + 1 < b.length; i++) {
+            int x = b[i] & 0xFF, y = b[i + 1] & 0xFF;
+            for (int v : new int[]{x << 8 | y, y << 8 | x}) {
+                if (v < 8750 || v > 10800 || v % 5 != 0) continue;
+                if (found != 0 && found != v) return 0;
+                found = v;
+            }
+        }
+        return found;
+    }
+
+    private static String hex(byte[] b) {
+        StringBuilder o = new StringBuilder();
+        for (int i = 0; i < b.length && i < 48; i++) o.append(String.format(Locale.US, "%02X", b[i]));
+        return b.length + ":" + o;
     }
 
     private static final Runnable ask = new Runnable() { public void run() {
@@ -58,7 +78,7 @@ final class TwRadio {
 
     /** La tarjeta es de la radio: está puesta (o en pausa desde la tarjeta), se sabe la emisora y no la informa NavRadio+. */
     static boolean owns() {
-        return Tw.present && (TwSource.isRadio() || TwSource.radioHeld()) && title() != null
+        return Tw.present && (TwSource.isRadio() || TwSource.radioHeld())
             && !(android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.radioApp());
     }
 
@@ -99,7 +119,7 @@ final class TwRadio {
         t.origin = ORIGIN;
         t.source = "Radio";
         t.title = title();
-        t.artist = name.length() > 0 && !name.equals(t.title) ? name : "Radio";
+        t.artist = name.length() > 0 && !name.equals(t.title) ? name : "";
         t.playing = TwSource.isRadio();
         t.artSet = true;   // sin la carátula de la canción anterior
         String k = t.title + "|" + t.artist + "|" + t.playing;
@@ -110,8 +130,19 @@ final class TwRadio {
 
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
-            if (seen.size() < 60 && seen.add(m.what + " " + m.arg1 + " " + m.arg2))
-                Log.i(TAG, "mensaje 0x" + Integer.toHexString(m.what) + " " + m.arg1 + " " + m.arg2 + " " + m.obj);
+            String hex = m.obj instanceof byte[] ? hex((byte[]) m.obj) : String.valueOf(m.obj);
+            if (seen.size() < 200 && seen.add(m.what + " " + m.arg1 + " " + m.arg2 + " " + hex))
+                Log.i(TAG, "mensaje 0x" + Integer.toHexString(m.what) + " " + m.arg1 + " " + m.arg2 + " " + hex);
+            if (m.what == MSG_RADIO && m.obj instanceof byte[]) {
+                // en la TS10S la frecuencia viene dentro de los bytes, con arg1 y arg2 en 0 (visto en el carro el 27 dic. 2026)
+                int f = packed((byte[]) m.obj);
+                if (f == 0 || f == freq) return;
+                band = 0;
+                freq = f;
+                Log.i(TAG, "emisora " + freq + " = " + dial(band, freq));
+                emit(false);
+                return;
+            }
             if (m.what == MSG_RADIO && m.arg1 == 1) band = m.arg2;
             else if (m.what == MSG_RADIO && m.arg1 == 2) {
                 if (m.arg2 == freq) return;
