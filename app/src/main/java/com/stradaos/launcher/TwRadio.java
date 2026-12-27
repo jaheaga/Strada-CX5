@@ -111,7 +111,6 @@ final class TwRadio {
     /** Busca la emisora siguiente (1) o anterior (-1), directo en el sintonizador. También con NavRadio+ abierta. */
     static boolean seek(int which) {
         if (!TwSource.isRadio() && !TwSource.radioHeld() || !open()) return false;
-        TwSource.keepRadio();
         write(MSG_RADIO, 1, which > 0 ? 0 : 1);
         return true;
     }

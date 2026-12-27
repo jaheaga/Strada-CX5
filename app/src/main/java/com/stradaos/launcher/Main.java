@@ -22240,7 +22240,6 @@ public class Main extends Activity {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
             obdEnsure("se encendió la pantalla", true);
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) {
-                TwSource.wake();
                 if (!winShown) winFreshAt = SystemClock.elapsedRealtime();   // si onStart ya la abrió, fue desde cero: no repetirlo al cerrar Ajustes o un diálogo
                 winBoot(1500);
             }

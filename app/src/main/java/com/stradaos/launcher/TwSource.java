@@ -35,12 +35,6 @@ final class TwSource {
     private static boolean failed;
     private static long askedAt, answeredAt, claimedAt, sinceAt, lastAt, busyAt, wantedAt;
     private static int claims;
-    /** La radio viene del viaje anterior: lo primero que suene en el celular la reemplaza, una sola vez. */
-    private static boolean radioOld;
-
-    /** La unidad despertó después de un buen rato (el carro estuvo apagado). */
-    static void wake() { if (source == RADIO) radioOld = true; }
-
     /** Se pausó desde la tarjeta: que no se reanude por un cambio de fuente de hace un momento. */
     static void paused() { claimedAt = 0; wantedAt = 0; }
 
@@ -62,13 +56,9 @@ final class TwSource {
         return claim(c);
     }
 
-    /** La persona cambió de emisora: la radio ya no es la del viaje anterior. */
-    static void keepRadio() { radioOld = false; }
-
     /** La persona eligió la radio. */
     static boolean takeRadio() {
         if (!known() || !open()) return false;
-        radioOld = false;
         if (source == RADIO) return true;
         wantedAt = 0;
         write(MSG_ACTIVITY, RADIO);
@@ -95,8 +85,6 @@ final class TwSource {
             boolean changed = v != source;
             if (v != 0) radioHeld = false;
             if (changed) Log.i(TAG, "fuente " + source + " -> " + v);
-            // la unidad arranca con la última fuente: esa radio nadie la eligió ahora. Si cambia a radio estando abierta, sí
-            if (changed) radioOld = v == RADIO && source < 0;
             source = v;
             if (changed) TwRadio.source();   // antes de que la tarjeta elija otra vez
             if (changed && onSource != null) onSource.run();
@@ -145,7 +133,6 @@ final class TwSource {
      */
     static boolean radioToggle() {
         if (source < 0 || !open()) return false;
-        radioOld = false;
         if (source == RADIO) {
             radioHeld = true;
             heldAt = SystemClock.elapsedRealtime();
@@ -183,12 +170,8 @@ final class TwSource {
         // pausó la radio: quiere silencio, salvo que después haya puesto música en el celular
         if (radioHeld && sinceAt > heldAt) { radioHeld = false; TwRadio.source(); }
         if (radioHeld && !want) return;
-        // la unidad arrancó en radio, el dueño puso una canción y siguió sonando la radio (27 dic. 2026). Solo con la radio del
-        // viaje anterior: si la persona la eligió, se queda, aunque el celular siga o vuelva a sonar.
-        if (radioOld && source == RADIO && now - sinceAt >= 2000) {
-            if (claims >= 3) radioOld = false;   // la unidad no hizo caso: no se insiste. Si hace caso, se apaga al cambiar la fuente
-            else want = true;
-        }
+        // La unidad manda (decisión del dueño, 27 dic. 2026): si está puesta la radio, sigue la radio aunque se ponga música en el
+        // celular, también al prender el carro. Se cambia en la pantalla: el selector de la tarjeta o su botón de reproducir.
         if (!want) {
             boolean busy;
             try {
