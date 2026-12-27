@@ -82,6 +82,14 @@ final class TwRadio {
 
     private static final Runnable settle = new Runnable() { public void run() { name = piece; show(); } };
 
+    /** Para mostrarlo: unas emisoras mandan «TROPICANA» y otras «Candela». Las siglas (RCN, LA FM) se dejan. */
+    static String pretty(String n) {
+        if (!n.equals(n.toUpperCase(Locale.ROOT))) return n;
+        StringBuilder o = new StringBuilder();
+        for (String w : n.split(" ")) o.append(o.length() > 0 ? " " : "").append(w.length() < 4 ? w : w.charAt(0) + w.substring(1).toLowerCase(Locale.ROOT));
+        return o.toString();
+    }
+
     private static int letters(String s) {
         int n = 0;
         for (int i = 0; i < s.length(); i++) if (Character.isLetter(s.charAt(i))) n++;

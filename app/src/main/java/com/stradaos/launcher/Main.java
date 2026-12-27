@@ -17508,7 +17508,7 @@ public class Main extends Activity {
         text.addView(aaRadioName);
         place(aaRadio, text, tx, ly, w - tx - p, lg);
         // favoritas
-        float fy = ly + lg + 20, fh = 60;
+        float fy = ly + lg + 22, fh = 74;   // altos: se tocan andando
         android.widget.HorizontalScrollView sc = new android.widget.HorizontalScrollView(this);
         sc.setHorizontalScrollBarEnabled(false);
         sc.setHorizontalFadingEdgeEnabled(true);
@@ -17573,7 +17573,7 @@ public class Main extends Activity {
         int sp = dial.indexOf(' ');
         aaRadioDial.setText(sp > 0 ? dial.substring(0, sp) : I18n.t("Radio"));
         aaRadioUnit.setText(sp > 0 ? dial.substring(sp + 1) : "");
-        aaRadioName.setText(name);
+        aaRadioName.setText(TwRadio.pretty(name));
         aaRadioName.setVisibility(name.length() > 0 ? View.VISIBLE : View.GONE);
         List<RadioFavs.Fav> favs = RadioFavs.all(this);
         StringBuilder k = new StringBuilder().append(RadioFavs.has(this, f) ? f : 0).append(TwRadio.am()).append(curArt == null ? 0 : curArt.hashCode());
@@ -17596,7 +17596,7 @@ public class Main extends Activity {
         for (int i = 0; same && i < favs.size(); i++) same = Integer.valueOf(favs.get(i).freq).equals(aaRadioFavs.getChildAt(i).getTag());
         if (!same) {
             aaRadioFavs.removeAllViews();
-            for (RadioFavs.Fav x : favs) aaRadioFavBtn(x.freq);
+            for (RadioFavs.Fav x : favs) aaRadioFavBtn(x.freq, favs.size() > 5 ? 80 : 89);   // con más de 5, la sexta se asoma: se nota que hay más
         }
         for (int i = 0; i < favs.size(); i++) {
             RadioFavs.Fav x = favs.get(i);
@@ -17607,12 +17607,12 @@ public class Main extends Activity {
             TextView num = (TextView) b.getChildAt(0), nm = (TextView) b.getChildAt(1);
             num.setTextColor(now ? 0xFF14161B : 0xFFFFFFFF);
             nm.setTextColor(now ? 0xFF4A505A : 0xFFB4BAC4);
-            nm.setText(x.name);
+            nm.setText(TwRadio.pretty(x.name));
             nm.setVisibility(x.name.length() > 0 ? View.VISIBLE : View.GONE);
         }
     }
 
-    private void aaRadioFavBtn(final int freq) {
+    private void aaRadioFavBtn(final int freq, float wide) {
         LinearLayout b = new LinearLayout(this);
         b.setOrientation(LinearLayout.VERTICAL);
         b.setGravity(Gravity.CENTER);
@@ -17620,14 +17620,14 @@ public class Main extends Activity {
         b.setTag(freq);
         String d = TwRadio.dial(freq);
         for (int i = 0; i < 2; i++) {
-            TextView t = tv(i > 0 ? "" : freq < 2000 ? d : d.substring(0, d.indexOf(' ')), i == 0 ? 19 : 12, 0xFFFFFFFF, i == 0);
+            TextView t = tv(i > 0 ? "" : freq < 2000 ? d : d.substring(0, d.indexOf(' ')), i == 0 ? 21 : 13, 0xFFFFFFFF, i == 0);
             t.setGravity(Gravity.CENTER);
             t.setSingleLine(true);
             t.setEllipsize(android.text.TextUtils.TruncateAt.END);
             b.addView(t, new LinearLayout.LayoutParams(-1, -2));
         }
         b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwRadio.tune(freq); } });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (89 * s), -1);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (wide * s), -1);
         lp.rightMargin = (int) (8 * s);
         aaRadioFavs.addView(b, lp);
     }
@@ -19657,14 +19657,14 @@ public class Main extends Activity {
         if (!prefs.getBoolean("weather_on", true) || Double.isNaN(wLat)) { showWeather(); return; }
         if (!weatherDue()) return;
         // mientras no haya ningún dato, si la respuesta no llega en 2 min se puede volver a pedir
-        weatherAt = SystemClock.elapsedRealtime() - (weatherNow == null ? 28 * 60 * 1000L : 0);
+        weatherAt = SystemClock.elapsedRealtime() - (weatherNow == null ? 13 * 60 * 1000L : 0);
         Weather.fetch(this, wLat, wLon, new Weather.Listener() {
             public void onWeather(final Weather.Now n, String err) {
                 h.post(new Runnable() { public void run() {
                     if (n != null) weatherNow = n;
                     // con el pronóstico guardado (#46): reintenta en 5 min para traer el de internet; sin ningún dato, en 1 min
                     // (2.58, #160: antes, sin internet, se volvía a pedir cada vez que se regresaba al inicio)
-                    long ago = n != null && n.cachedAt <= 0 ? 0 : weatherNow != null ? 25 : 29;
+                    long ago = n != null && n.cachedAt <= 0 ? 0 : weatherNow != null ? 10 : 14;
                     weatherAt = SystemClock.elapsedRealtime() - ago * 60 * 1000L;
                     showWeather();
                 }});
@@ -19674,7 +19674,7 @@ public class Main extends Activity {
 
     /** ¿Toca pedir el clima? 0 = nunca se ha pedido o se cambió la ciudad o la unidad: enseguida, aunque la pantalla acabe de encender. */
     private boolean weatherDue() {
-        return weatherAt == 0 || SystemClock.elapsedRealtime() - weatherAt >= 30 * 60 * 1000L;
+        return weatherAt == 0 || SystemClock.elapsedRealtime() - weatherAt >= 15 * 60 * 1000L;   // fork: la fuente cambia cada 15 minutos
     }
 
     private void refreshWeatherNow() { weatherAt = 0; weatherNow = null; maybeWeather(); }
