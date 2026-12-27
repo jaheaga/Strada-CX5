@@ -17282,7 +17282,7 @@ public class Main extends Activity {
                 }
                 // 2.56.1 (Jeffer): SOPORTE SOLO PARA NWD: música USB de com.nwd.android.music.ui, por su receptor de botones
                 if (!done && NwdMusic.present && NwdMusic.ORIGIN.equals(curOrigin)) done = NwdMusic.command(Main.this, which);
-                if (!done && mediaWatcher != null && "ms".equals(curOrigin)) {
+                if (!done && mediaWatcher != null && "ms".equals(curOrigin) && !mediaWatcher.twBt()) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
                 // 2.49 r3 (#127): música USB de las FYT (com.syu.music): sus propios comandos
@@ -17520,7 +17520,7 @@ public class Main extends Activity {
         long now = SystemClock.elapsedRealtime();
         // fork: con la radio puesta (o en pausa), ni el celular ni una app en pausa le quitan la tarjeta a la emisora
         if (!TwRadio.ORIGIN.equals(t.origin) && TwRadio.owns()
-            && ("bt".equals(t.origin) || !Boolean.TRUE.equals(t.playing))) return;
+            && ("bt".equals(t.origin) || !Boolean.TRUE.equals(t.playing) && (curOrigin == null || TwRadio.ORIGIN.equals(curOrigin)))) return;
         // 2.58: el celular en pausa no le quita la tarjeta a lo que está sonando en la pantalla (solo Bluetooth de fábrica)
         if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)) return;
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }

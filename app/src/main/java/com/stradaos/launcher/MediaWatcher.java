@@ -554,6 +554,14 @@ public class MediaWatcher {
         ui.postDelayed(twCheck, 2000);
     }
 
+    /**
+     * Fork: la sesión que se muestra es la del Bluetooth de Topway. Solo atiende teclas, no las órdenes de TransportControls:
+     * se perdían sin error y ni pausa ni siguiente hacían nada (27 dic. 2026). Sus botones van por Tw.command.
+     */
+    boolean twBt() {
+        try { return Tw.present && current != null && Tw.PKG.equals(current.getPackageName()); } catch (Throwable e) { return false; }
+    }
+
     /** Controles: 1 siguiente, -1 anterior, 0 play/pausa. Devuelve false si no hay sesión. */
     public boolean command(int which) {
         MediaController c = current;

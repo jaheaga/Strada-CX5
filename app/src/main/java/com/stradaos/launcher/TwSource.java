@@ -56,7 +56,7 @@ final class TwSource {
     static boolean takeBt(Context c) {
         if (!known() || !open()) return false;
         if (source == BT) return true;
-        radioHeld = false;
+        if (radioHeld) { radioHeld = false; TwRadio.source(); }
         claims = 0;
         wantedAt = SystemClock.elapsedRealtime();
         return claim(c);
@@ -181,7 +181,7 @@ final class TwSource {
         boolean want = wantedAt > 0 && now - wantedAt < 10000;
         if (source == BT) return;
         // pausó la radio: quiere silencio, salvo que después haya puesto música en el celular
-        if (radioHeld && sinceAt > heldAt) radioHeld = false;
+        if (radioHeld && sinceAt > heldAt) { radioHeld = false; TwRadio.source(); }
         if (radioHeld && !want) return;
         // la unidad arrancó en radio, el dueño puso una canción y siguió sonando la radio (27 dic. 2026). Solo con la radio del
         // viaje anterior: si la persona la eligió, se queda, aunque el celular siga o vuelva a sonar.
@@ -212,6 +212,10 @@ final class TwSource {
         claims++;
         Log.i(TAG, "se pide la fuente Bluetooth (estaba en " + source + ", intento " + claims + ")");
         BtBridge.log("TW: se pide el sonido para el Bluetooth (fuente " + source + ")");
+        // las tres órdenes, como la app de fábrica y LiteDash (takeBluetooth): si antes se eligió la radio, la unidad seguía
+        // creyendo que la «actividad» era la radio y los botones de pausa y siguiente no llegaban al celular (27 dic. 2026)
+        write(MSG_ACTIVITY, BT);
+        write(MSG_SOURCE, MAIN, BT);
         write(MSG_REQUEST, MAIN, BT);
         final Context app = c.getApplicationContext();
         final long mine = claimedAt;
