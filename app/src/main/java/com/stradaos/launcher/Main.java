@@ -642,6 +642,7 @@ public class Main extends Activity {
             float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
             int col = v == aaWinBack ? 1 : !noDock && x >= aaRailX && x <= aaRailX + aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
             if (aaRailList != null && v.getParent() == aaRailList) return 10000000L + v.getTop();
+            if (aaRadio != null && v.getParent() == aaRadioFavs) return 200000000L + (long) Math.max(0, y / 16) * 10000 + v.getLeft() / 10;   // también las que quedaron fuera de la fila
             if (col == 0 && y > aaRailY + aaRailH / 2) return 20000000L + (long) y;
             return col * 100000000L + (long) Math.max(0, y / 16) * 10000 + (long) Math.max(0, x);
         }
@@ -2139,6 +2140,7 @@ public class Main extends Activity {
         arClear();
         hlClear();
         if (liveMap != null) { liveMap.clearHoleFocus(); liveMap.clearBottomBlock(); }
+        aaRadio = null;
         if (premium) buildPremium();
         else {
             buildTop();
@@ -5363,7 +5365,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRadio = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7621,11 +7623,19 @@ public class Main extends Activity {
         else WinCorners.hide();
     }
 
+    /** El clima de la tarjeta de música: con la app del mapa va arriba de ella, y con la radio no cabe. */
+    private void aaWxLook() {
+        if (aaWxBtn == null) return;
+        boolean hide = aaWinBack != null && aaWinBack.getVisibility() == View.VISIBLE || aaRadio != null && aaRadio.getVisibility() == View.VISIBLE;
+        aaWxBtn.setVisibility(hide ? View.GONE : View.VISIBLE);
+        aaSrcLook();
+    }
+
     /** Fork, Aauto: con Waze o Maps en el lugar del mapa, detrás va una tarjeta lisa (si no, el otro mapa y sus botones se asoman por los bordes). */
     private void aaWinLook(boolean on) {
         if (aaWinBack == null) return;
         aaWinBack.setVisibility(on ? View.VISIBLE : View.GONE);
-        if (aaWxBtn != null) aaWxBtn.setVisibility(on ? View.GONE : View.VISIBLE);
+        aaWxLook();
         if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
         aaSrcLook();
     }
@@ -17469,7 +17479,8 @@ public class Main extends Activity {
 
     private void aaRadioBuild(FrameLayout card, float w, float hh, float p, float by, float ps, float mid) {
         aaRadio = null;
-        if (!Tw.present) return;
+        float sw = (w - mid) / 2f - p - 12;
+        if (!Tw.present || sw < 90 || by < 250) return;   // en una tarjeta angosta o baja no cabe: queda la de siempre
         aaRadio = new FrameLayout(this);
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF343A43, 0xFF121418});
         bg.setCornerRadius(18 * s);
@@ -17509,7 +17520,7 @@ public class Main extends Activity {
         aaRadioHint.setGravity(Gravity.CENTER_VERTICAL);
         place(aaRadio, aaRadioHint, p, fy, w - 2 * p, fh);
         // a los lados de los botones
-        float sw = (w - mid) / 2f - p - 12, sh = 46, sy = by + (ps - sh) / 2f;
+        float sh = 46, sy = by + (ps - sh) / 2f;
         aaRadioBand = new LinearLayout(this);
         aaRadioBand.setBackground(round(0x24FFFFFF, sh / 2f));
         aaRadioFm = aaRadioBandBtn("FM", false, sw / 2f);
@@ -17525,7 +17536,7 @@ public class Main extends Activity {
         aaRadioSave.setPadding((int) (5 * s), 0, 0, 0);
         aaRadioKeep.addView(aaRadioSave);
         aaRadioKeep.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            RadioFavs.toggle(Main.this, TwRadio.freq(), TwRadio.name());
+            if (!RadioFavs.toggle(Main.this, TwRadio.freq(), TwRadio.name())) toast("Ya tienes " + RadioFavs.MAX + " favoritas: quita una primero");
             aaRadioLook();
         } });
         place(aaRadio, aaRadioKeep, w - p - sw, sy, sw, sh);
@@ -17551,7 +17562,11 @@ public class Main extends Activity {
         boolean on = TwRadio.ORIGIN.equals(curOrigin);
         int v = on ? View.VISIBLE : View.GONE, other = on ? View.INVISIBLE : View.VISIBLE;
         if (aaRadio.getVisibility() != v) aaRadio.setVisibility(v);
-        if (trackTv.getVisibility() != other) { trackTv.setVisibility(other); artistTv.setVisibility(other); }
+        if (trackTv.getVisibility() != other) {
+            trackTv.setVisibility(other);
+            artistTv.setVisibility(other);
+            aaWxLook();
+        }
         if (!on) return;
         int f = TwRadio.freq();
         String dial = TwRadio.dial(f), name = TwRadio.name();
@@ -17576,28 +17591,45 @@ public class Main extends Activity {
         aaRadioSave.setText(I18n.t(kept ? "Guardada" : "Guardar"));
         aaRadioKeep.setContentDescription(I18n.t(kept ? "Quitar de favoritas" : "Guardar en favoritas"));
         aaRadioHint.setVisibility(favs.isEmpty() ? View.VISIBLE : View.GONE);
-        aaRadioFavs.removeAllViews();
-        for (final RadioFavs.Fav x : favs) {
-            boolean now = x.freq == f;
-            LinearLayout b = new LinearLayout(this);
-            b.setOrientation(LinearLayout.VERTICAL);
-            b.setGravity(Gravity.CENTER);
-            b.setBackground(round(now ? 0xFFFFFFFF : 0x24FFFFFF, 14));
-            String d = TwRadio.dial(x.freq);
-            for (int i = 0; i < (x.name.length() > 0 ? 2 : 1); i++) {
-                TextView t = tv(i == 0 ? (x.freq < 2000 ? d : d.substring(0, d.indexOf(' '))) : x.name, i == 0 ? 19 : 12, now ? (i == 0 ? 0xFF14161B : 0xFF4A505A) : i == 0 ? 0xFFFFFFFF : 0xFFB4BAC4, i == 0);
-                t.setGravity(Gravity.CENTER);
-                t.setSingleLine(true);
-                t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                b.addView(t, new LinearLayout.LayoutParams(-1, -2));
-            }
-            b.setPadding((int) (6 * s), 0, (int) (6 * s), 0);
-            b.setContentDescription(d + " " + x.name);
-            b.setOnClickListener(new View.OnClickListener() { public void onClick(View q) { TwRadio.tune(x.freq); } });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (89 * s), -1);
-            lp.rightMargin = (int) (8 * s);
-            aaRadioFavs.addView(b, lp);
+        // mismos diales: se repintan los botones que ya están, para que la perilla no pierda su lugar
+        boolean same = aaRadioFavs.getChildCount() == favs.size();
+        for (int i = 0; same && i < favs.size(); i++) same = Integer.valueOf(favs.get(i).freq).equals(aaRadioFavs.getChildAt(i).getTag());
+        if (!same) {
+            aaRadioFavs.removeAllViews();
+            for (RadioFavs.Fav x : favs) aaRadioFavBtn(x.freq);
         }
+        for (int i = 0; i < favs.size(); i++) {
+            RadioFavs.Fav x = favs.get(i);
+            LinearLayout b = (LinearLayout) aaRadioFavs.getChildAt(i);
+            boolean now = x.freq == f;
+            b.setBackground(round(now ? 0xFFFFFFFF : 0x24FFFFFF, 14));
+            b.setContentDescription(TwRadio.dial(x.freq) + " " + x.name);
+            TextView num = (TextView) b.getChildAt(0), nm = (TextView) b.getChildAt(1);
+            num.setTextColor(now ? 0xFF14161B : 0xFFFFFFFF);
+            nm.setTextColor(now ? 0xFF4A505A : 0xFFB4BAC4);
+            nm.setText(x.name);
+            nm.setVisibility(x.name.length() > 0 ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void aaRadioFavBtn(final int freq) {
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding((int) (6 * s), 0, (int) (6 * s), 0);
+        b.setTag(freq);
+        String d = TwRadio.dial(freq);
+        for (int i = 0; i < 2; i++) {
+            TextView t = tv(i > 0 ? "" : freq < 2000 ? d : d.substring(0, d.indexOf(' ')), i == 0 ? 19 : 12, 0xFFFFFFFF, i == 0);
+            t.setGravity(Gravity.CENTER);
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            b.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        }
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwRadio.tune(freq); } });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (89 * s), -1);
+        lp.rightMargin = (int) (8 * s);
+        aaRadioFavs.addView(b, lp);
     }
 
     // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
@@ -22314,6 +22346,7 @@ public class Main extends Activity {
 
     /** Después de restaurar: idioma, tema, color, odómetro y pantalla se vuelven a armar con lo restaurado. */
     private void reloadAll() {
+        RadioFavs.reset();
         I18n.init(this, prefs);
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;

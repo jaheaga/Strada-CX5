@@ -51,12 +51,17 @@ final class TwRadio {
     /** Va a ese dial. Si es de la otra banda, primero cambia de banda. */
     static void tune(final int f) {
         if (!owns() || f <= 0) return;
+        if (!TwSource.isRadio()) TwSource.takeRadio();   // estaba en pausa: que se oiga
         boolean other = f < 2000 != am();
         if (other) link.write(MSG_RADIO, 5, f < 2000 ? 2 : 0);
         handler.postDelayed(new Runnable() { public void run() { if (owns()) link.write(MSG_TUNE, ASK, f); } }, other ? 500 : 0);
     }
 
-    static void band(boolean am) { if (owns() && am != am()) link.write(MSG_RADIO, 5, am ? 2 : 0); }
+    static void band(boolean am) {
+        if (!owns() || am == am()) return;
+        if (!TwSource.isRadio()) TwSource.takeRadio();
+        link.write(MSG_RADIO, 5, am ? 2 : 0);
+    }
 
     /**
      * Un pedazo de nombre. El primero que sirve se muestra ya; si otro se queda quieto 5 segundos, es el nombre de verdad (las que
@@ -67,7 +72,8 @@ final class TwRadio {
         String before = piece;
         piece = p;
         handler.removeCallbacks(settle);
-        if (before.length() == 8 && p.length() > 0 && p.length() <= 4 && (before + p).length() > name.length()) name = before + p;
+        boolean tail = before.length() == 8 && p.length() > 0 && p.length() <= 4 && letters(p) == p.length() && !p.equalsIgnoreCase("FM") && !p.equalsIgnoreCase("AM");
+        if (tail && (before + p).length() > name.length()) name = before + p;
         else if (letters(p) >= 3 && !name.startsWith(p)) {
             if (name.length() == 0) name = p;
             else handler.postDelayed(settle, 5000);

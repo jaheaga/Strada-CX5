@@ -20,7 +20,7 @@ final class RadioFavs {
     }
 
     private static final String KEY = "cx5_radio_favs";
-    private static final int MAX = 20;
+    static final int MAX = 20;
     private static List<Fav> list;
 
     static List<Fav> all(Context c) {
@@ -35,18 +35,23 @@ final class RadioFavs {
 
     static boolean has(Context c, int freq) { return find(c, freq) != null; }
 
-    /** Guarda la emisora o, si ya estaba, la quita. */
-    static void toggle(Context c, int freq, String name) {
+    /** Los ajustes cambiaron por fuera (se restauró una copia). */
+    static void reset() { list = null; }
+
+    /** Guarda la emisora o, si ya estaba, la quita. false = no caben más. */
+    static boolean toggle(Context c, int freq, String name) {
         Fav f = find(c, freq);
         if (f != null) list.remove(f);
-        else if (freq > 0 && list.size() < MAX) list.add(new Fav(freq, name));
+        else if (list.size() >= MAX) return false;
+        else if (freq > 0) list.add(new Fav(freq, name));
         save(c);
+        return true;
     }
 
     /** El nombre completo puede llegar después de guardarla. */
     static void learn(Context c, int freq, String name) {
         Fav f = find(c, freq);
-        if (f == null || name.length() <= f.name.length()) return;
+        if (f == null || name.length() <= f.name.length() || !name.startsWith(f.name)) return;
         f.name = name;
         save(c);
     }
