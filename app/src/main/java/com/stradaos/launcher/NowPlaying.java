@@ -381,6 +381,8 @@ public class NowPlaying {
         t.source = "Bluetooth";
         t.title = str(x, "musicTitle");
         t.artist = str(x, "musicArtist");
+        // fork: así manda com.tw.bt la canción al volver de la radio, hasta que empieza la siguiente
+        if ("Desconocido".equalsIgnoreCase(t.title) && "Desconocido".equalsIgnoreCase(t.artist)) { t.title = I18n.t("Música del celular"); t.artist = ""; }
         long pos = num(x, "musicProgress"), dur = num(x, "musicDuration");
         boolean secs = dur > 0 && dur < 36000;            // en ms; si viniera en segundos
         if (dur > 0) t.durationMs = secs ? dur * 1000 : dur;

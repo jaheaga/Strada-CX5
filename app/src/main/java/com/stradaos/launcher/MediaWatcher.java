@@ -83,6 +83,13 @@ public class MediaWatcher {
      */
     private static boolean radioSilent(MediaController m) { return isRadio(m) && TwSource.notRadio() && !TwSource.radioHeld(); }
 
+    /** NavRadio+ está abierta: ella informa la emisora. */
+    static boolean radioApp() {
+        MediaWatcher w = instance;
+        if (w != null) for (MediaController m : w.all) if (isRadio(m)) return true;
+        return false;
+    }
+
     private static boolean isRadio(MediaController m) {
         try { return m != null && "com.navimods.radio".equals(m.getPackageName()); }
         catch (Throwable e) { return false; }
@@ -294,12 +301,14 @@ public class MediaWatcher {
     private static boolean blank(String v) {
         if (v == null) return false;
         v = v.trim();
-        // fork: com.tw.bt (TS10S) manda además «Unavailable» como artista
-        return "Not Provided".equalsIgnoreCase(v) || "Unavailable".equalsIgnoreCase(v) || "Unknown".equalsIgnoreCase(v);
+        // fork: com.tw.bt (TS10S) manda además «Unavailable» como artista y «Desconocido» en los dos al volver de la radio
+        return "Not Provided".equalsIgnoreCase(v) || "Unavailable".equalsIgnoreCase(v) || "Unknown".equalsIgnoreCase(v) || "Desconocido".equalsIgnoreCase(v);
     }
 
     private void emit() {
         if (radioSilent(current)) return;
+        // fork: con la radio puesta, la canción del celular avanza sin oírse: la tarjeta es de la emisora
+        try { if (current != null && Tw.PKG.equals(current.getPackageName()) && TwRadio.owns()) return; } catch (Throwable ignored) { }
         final NowPlaying.Track t = new NowPlaying.Track();
         t.origin = "ms";
         boolean noSong = false;

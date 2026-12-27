@@ -316,6 +316,9 @@ public class Main extends Activity {
         TwSource.onReverse = twReverse;
         twSrc = new Runnable() { public void run() { if (isFinishing()) return; aaSrcLook(); updatePlayIcon(); } };
         TwSource.onSource = twSrc;
+        twRadio = new NowPlaying.Listener() { public void onTrack(NowPlaying.Track t) { if (!isFinishing()) showTrack(t); } };
+        TwRadio.listener = twRadio;
+        h.post(new Runnable() { public void run() { if (!isFinishing()) TwRadio.source(); } });   // si la pantalla se rehízo con la radio puesta
         bt = new BtBridge(this, new BtBridge.Listener() {
             public void onBtState(NowPlaying.Track t) { showTrack(t); }
         });
@@ -513,6 +516,7 @@ public class Main extends Activity {
         if (winSeen != null) winSeen.stop();
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
         if (TwSource.onSource == twSrc) TwSource.onSource = null;
+        if (TwRadio.listener == twRadio) TwRadio.listener = null;
         if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
@@ -16029,6 +16033,7 @@ public class Main extends Activity {
         if (NwdMusic.present && NwdMusic.ORIGIN.equals(curOrigin) && launchPkg(NwdMusic.PKG)) return;   // 2.56.1: solo NWD
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
         if (SDK >= 21 && MediaWatcher.ZLINK_SRC.equals(curSource)) { String z = MediaWatcher.zlPkg(); if (z != null && launchPkg(z)) return; }
+        if (TwRadio.ORIGIN.equals(curOrigin)) { openSlot(0); return; }   // fork
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
         String p = firstInstalled(MUSIC_PKGS);
         if (p != null && launchPkg(p)) return;
@@ -17247,6 +17252,7 @@ public class Main extends Activity {
             public void onClick(View v) {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
+                if (TwRadio.ORIGIN.equals(curOrigin) && TwRadio.command(which)) return;   // fork: la emisora de la unidad
 
                 // 2.55.2 (Phil Gable): SOPORTE SOLO PARA PANTALLAS TW (com.tw.bt). Con una app de música de la pantalla
                 // (Apple Music…) los botones se iban al Bluetooth de la TW. Si el Bluetooth de la TW no suena y una app de
@@ -17411,6 +17417,7 @@ public class Main extends Activity {
     // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
     private LinearLayout aaSrc;
     private FrameLayout aaSrcBt, aaSrcRadio;
+    private View aaTopShade;
     private float aaSrcWx;   // cuánto baja cuando arriba está el clima
 
     private void aaSrcBuild(FrameLayout card, float x) {
@@ -17425,6 +17432,13 @@ public class Main extends Activity {
         aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeBt(Main.this); } });
         aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeRadio(); } });
         aaSrcRadio.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(0); return true; } });
+        // sombra para que la hora y los iconos de Android se lean sobre una carátula clara
+        aaTopShade = new View(this);
+        GradientDrawable sh = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xB3000000, 0x00000000});
+        float cr = 18 * s;
+        sh.setCornerRadii(new float[]{cr, cr, cr, cr, 0, 0, 0, 0});
+        aaTopShade.setBackground(sh);
+        card.addView(aaTopShade, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (int) (72 * s)));
         placeWrap(card, aaSrc, x, 8);
         aaSrcWx = 56 * s;
         aaSrcLook();
@@ -17445,6 +17459,7 @@ public class Main extends Activity {
     private void aaSrcLook() {
         if (aaSrc == null) return;
         aaSrc.setVisibility(TwSource.known() ? View.VISIBLE : View.GONE);
+        aaTopShade.setVisibility(barOver ? View.VISIBLE : View.GONE);
         // con la barra de Android encima, los toques en esa franja se los queda ella: el selector baja
         aaSrc.setTranslationY(barOver || aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? aaSrcWx : 0);
         for (int i = 0; i < 2; i++) {
@@ -17500,8 +17515,13 @@ public class Main extends Activity {
         return "ms".equals(t.origin) && (!Boolean.TRUE.equals(t.playing) || MediaWatcher.ZLINK_SRC.equals(t.source));
     }
 
+    private NowPlaying.Listener twRadio;   // fork: la emisora que informa la unidad
+
     private void showTrack(NowPlaying.Track t) {
         long now = SystemClock.elapsedRealtime();
+        // fork: con la radio puesta (o en pausa), ni el celular ni una app en pausa le quitan la tarjeta a la emisora
+        if (!TwRadio.ORIGIN.equals(t.origin) && TwRadio.owns()
+            && ("bt".equals(t.origin) || !Boolean.TRUE.equals(t.playing))) return;
         // 2.58: el celular en pausa no le quita la tarjeta a lo que está sonando en la pantalla (solo Bluetooth de fábrica)
         if (t.factory && !t.clear && !Boolean.TRUE.equals(t.playing) && curOrigin != null && !"bt".equals(curOrigin)) return;
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }

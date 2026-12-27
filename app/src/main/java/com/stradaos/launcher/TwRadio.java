@@ -1,0 +1,137 @@
+package com.stradaos.launcher;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+
+import java.lang.reflect.Method;
+import java.util.Locale;
+
+/**
+ * Fork: la emisora de la radio en las pantallas Topway, preguntada a la unidad.
+ *
+ * El selector de la tarjeta enciende la radio sin abrir ninguna app, y entonces nadie decía qué emisora suena: la tarjeta
+ * se quedaba con la canción del celular (lo vio el dueño el 27 dic. 2026). Con NavRadio+ abierta manda su sesión, como antes.
+ *
+ * Mensajes tomados de LiteDash (https://github.com/IrvingGuerra/litedash, GPL-3.0, TopWayRadio.kt): 0x0401 con arg1 = 1
+ * banda y arg1 = 2 frecuencia; 0x0404 nombre RDS; escribir 0x0401 (1, 0) busca la siguiente y (1, 1) la anterior.
+ */
+final class TwRadio {
+    static final String ORIGIN = "twr";
+    private static final String TAG = "TwRadio";
+    private static final int MSG_RADIO = 0x0401, MSG_RDS = 0x0404, ASK = 0xFF, BAND_AM = 2;
+
+    private TwRadio() { }
+
+    /** Recibe la emisora, en el hilo principal. */
+    static NowPlaying.Listener listener;
+
+    private static Object tw;
+    private static Method write;
+    private static boolean failed;
+    private static int band, freq;
+    private static String name = "", sent;
+
+    /** «96.3 FM»; null = la unidad no la ha dicho. */
+    static String dial(int band, int f) {
+        if (f <= 0) return null;
+        if (band == BAND_AM) return f + " AM";
+        // en centésimas de MHz (9630); por si otra unidad la da en décimas o en kHz
+        float mhz = f >= 50000 ? f / 1000f : f >= 5000 ? f / 100f : f / 10f;
+        if (mhz < 60 || mhz > 120) return null;
+        return String.format(Locale.US, Math.round(mhz * 100) % 10 == 0 ? "%.1f FM" : "%.2f FM", mhz);
+    }
+
+    /** La tarjeta es de la radio: está puesta (o en pausa desde la tarjeta), se sabe la emisora y no la informa NavRadio+. */
+    static boolean owns() {
+        return Tw.present && (TwSource.isRadio() || TwSource.radioHeld()) && dial(band, freq) != null
+            && !(android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.radioApp());
+    }
+
+    /** Cambió la fuente de sonido de la unidad. Hilo principal. */
+    static void source() {
+        if (TwSource.isRadio()) {
+            if (open()) { write(MSG_RADIO, ASK, 0); write(MSG_RDS, ASK, 0); }
+            emit(true);
+        } else if (TwSource.radioHeld()) emit(true);
+        else if (sent != null) {
+            sent = null;
+            if (listener == null) return;
+            NowPlaying.Track t = new NowPlaying.Track();
+            t.origin = ORIGIN;
+            t.clear = true;
+            t.artSet = true;
+            listener.onTrack(t);
+        }
+    }
+
+    /** Botones de la tarjeta: 1 siguiente, -1 anterior, 0 pausa o reproducir. false = no es de la radio. */
+    static boolean command(int which) {
+        if (!owns()) return false;
+        if (which == 0) return TwSource.radioToggle();
+        if (!open()) return false;
+        TwSource.keepRadio();
+        write(MSG_RADIO, 1, which > 0 ? 0 : 1);
+        return true;
+    }
+
+    private static void emit(boolean force) {
+        if (listener == null || !owns()) return;
+        NowPlaying.Track t = new NowPlaying.Track();
+        t.origin = ORIGIN;
+        t.source = "Radio";
+        t.title = dial(band, freq);
+        t.artist = name.length() > 0 ? name : "Radio";
+        t.playing = TwSource.isRadio();
+        t.artSet = true;   // sin la carátula de la canción anterior
+        String k = t.title + "|" + t.artist + "|" + t.playing;
+        if (!force && k.equals(sent)) return;
+        sent = k;
+        listener.onTrack(t);
+    }
+
+    private static final Handler handler = new Handler(Looper.getMainLooper()) {
+        @Override public void handleMessage(Message m) {
+            if (m.what == MSG_RADIO && m.arg1 == 1) band = m.arg2;
+            else if (m.what == MSG_RADIO && m.arg1 == 2) {
+                if (m.arg2 == freq) return;
+                freq = m.arg2;
+                name = "";   // el nombre era de la otra emisora
+                Log.i(TAG, "emisora " + freq + " (banda " + band + ") = " + dial(band, freq));
+            } else if (m.what == MSG_RDS) {
+                String n = m.obj instanceof String ? ((String) m.obj).trim() : "";
+                if (n.equals(name)) return;
+                name = n;
+                Log.i(TAG, "nombre «" + name + "»");
+            } else return;
+            emit(false);
+        }
+    };
+
+    /** Conexión propia, aparte de la de TwSource: si esta falla, el sonido y la reversa siguen igual. */
+    private static boolean open() {
+        if (tw != null) return true;
+        if (failed || !Tw.present) return false;
+        try {
+            Class<?> k = Class.forName("android.tw.john.TWUtil");
+            Object t = k.getConstructor().newInstance();
+            Object r = k.getMethod("open", short[].class).invoke(t, new Object[]{new short[]{(short) MSG_RADIO, (short) MSG_RDS}});
+            if (r instanceof Integer && (Integer) r != 0) { failed = true; Log.w(TAG, "no se pudo abrir: " + r); return false; }
+            k.getMethod("addHandler", String.class, Handler.class).invoke(t, "radio", handler);
+            k.getMethod("start").invoke(t);
+            write = k.getMethod("write", int.class, int.class, int.class);
+            tw = t;
+            return true;
+        } catch (Throwable e) {
+            failed = true;
+            Log.w(TAG, "no disponible: " + (e.getCause() != null ? e.getCause() : e));
+            return false;
+        }
+    }
+
+    private static void write(int what, int a, int b) {
+        try { write.invoke(tw, what, a, b); }
+        catch (Throwable e) { Log.w(TAG, "enviar: " + (e.getCause() != null ? e.getCause() : e)); }
+    }
+}

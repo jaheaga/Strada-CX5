@@ -62,6 +62,9 @@ final class TwSource {
         return claim(c);
     }
 
+    /** La persona cambió de emisora: la radio ya no es la del viaje anterior. */
+    static void keepRadio() { radioOld = false; }
+
     /** La persona eligió la radio. */
     static boolean takeRadio() {
         if (!known() || !open()) return false;
@@ -95,6 +98,7 @@ final class TwSource {
             // la unidad arranca con la última fuente: esa radio nadie la eligió ahora. Si cambia a radio estando abierta, sí
             if (changed) radioOld = v == RADIO && source < 0;
             source = v;
+            if (changed) TwRadio.source();   // antes de que la tarjeta elija otra vez
             if (changed && onSource != null) onSource.run();
             if (changed && android.os.Build.VERSION.SDK_INT >= 21) MediaWatcher.kick(null);   // que la tarjeta elija otra vez qué mostrar
             answeredAt = SystemClock.elapsedRealtime();
