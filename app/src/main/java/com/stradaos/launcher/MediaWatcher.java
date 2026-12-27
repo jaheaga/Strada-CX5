@@ -81,7 +81,15 @@ public class MediaWatcher {
      * tarjeta alternaba entre la emisora y la canción del celular (visto en el carro el 25 dic. 2026). La radio solo cuenta
      * si la unidad informa que la fuente activa es la radio, o si no ha informado ninguna.
      */
-    private static boolean radioSilent(MediaController m) { return isRadio(m) && TwSource.notRadio() && !TwSource.radioHeld(); }
+    private static boolean radioSilent(MediaController m) {
+        return isRadio(m) && TwSource.notRadio() && !TwSource.radioHeld() || phoneSilent(m);
+    }
+
+    /** Y al revés: con la radio puesta, la canción del celular avanza sin oírse (la tarjeta iba y venía, 27 dic. 2026). */
+    private static boolean phoneSilent(MediaController m) {
+        try { return m != null && (TwSource.isRadio() || TwSource.radioHeld()) && Tw.PKG.equals(m.getPackageName()); }
+        catch (Throwable e) { return false; }
+    }
 
     /** NavRadio+ está abierta: ella informa la emisora. */
     static boolean radioApp() {
@@ -96,7 +104,7 @@ public class MediaWatcher {
     }
 
     private static boolean playing(MediaController m) {
-        if (isRadio(m) && TwSource.notRadio()) return false;
+        if (isRadio(m) && TwSource.notRadio() || phoneSilent(m)) return false;
         try {
             PlaybackState st = m.getPlaybackState();
             return st != null && (st.getState() == PlaybackState.STATE_PLAYING || st.getState() == PlaybackState.STATE_BUFFERING);
@@ -365,6 +373,7 @@ public class MediaWatcher {
                 Bitmap art = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
+                if (art == null && isRadio(current)) art = TwRadio.logo();
                 t.art = art;
                 t.artSet = true;
             }

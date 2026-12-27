@@ -115,6 +115,18 @@ final class TwRadio {
         return true;
     }
 
+    static android.content.Context ctx;
+
+    /** El logo de la emisora, si se tiene; si no, se busca y la tarjeta se vuelve a pintar cuando llegue. */
+    static android.graphics.Bitmap logo() {
+        if (name.length() == 0) return null;
+        return RadioLogo.get(ctx, name, dial(), new Runnable() { public void run() {
+            if (!TwSource.isRadio() && !TwSource.radioHeld()) return;
+            if (android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.radioApp()) MediaWatcher.kick(null);
+            else emit(true);
+        } });
+    }
+
     private static void emit(boolean force) {
         if (listener == null || !owns()) return;
         NowPlaying.Track t = new NowPlaying.Track();
@@ -123,8 +135,9 @@ final class TwRadio {
         t.title = title();
         t.artist = name.length() > 0 && !name.equals(t.title) ? name : "";
         t.playing = TwSource.isRadio();
+        t.art = logo();
         t.artSet = true;   // sin la carátula de la canción anterior
-        String k = t.title + "|" + t.artist + "|" + t.playing;
+        String k = t.title + "|" + t.artist + "|" + t.playing + "|" + (t.art != null);
         if (!force && k.equals(sent)) return;
         sent = k;
         listener.onTrack(t);
