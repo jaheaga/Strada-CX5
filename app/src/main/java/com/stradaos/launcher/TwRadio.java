@@ -51,7 +51,9 @@ final class TwRadio {
 
     /** El dial al que se va; 0 = ninguno. */
     private static int goal;
-    private static int steps, way, from;
+    private static int steps, way, from, rounds;
+    /** Este sintonizador no atiende el dial exacto (el TS10S del CX-5): se va directo a los pasos. */
+    private static boolean deaf;
 
     /** Va a ese dial. Si es de la otra banda, primero cambia de banda. */
     static void tune(int f) {
@@ -61,28 +63,39 @@ final class TwRadio {
         if (other) link.write(MSG_RADIO, 5, f < 2000 ? 2 : 0);
         stop();   // la favorita anterior, si todavía iba en camino
         goal = f;
-        steps = way = 0;
+        steps = rounds = 0;
+        from = 0;
         handler.postDelayed(go, other ? 500 : 0);
     }
 
     private static final Runnable go = new Runnable() { public void run() {
         if (goal == 0 || !owns()) return;
-        Log.i("TwRadio", "ir a " + goal + " desde " + freq + ": " + link.write(MSG_TUNE, ASK, goal));
+        if (!deaf) {
+            Log.i("TwRadio", "ir a " + goal + " desde " + freq);
+            link.write(MSG_TUNE, ASK, goal);
+        }
         handler.postDelayed(ask, 300);
-        handler.postDelayed(walk, 900);
+        handler.postDelayed(walk, deaf ? 600 : 1200);
     } };
 
-    /** Si el sintonizador no hizo caso, se camina hasta allá paso a paso. */
+    /** Si no atendió el dial exacto: se cuentan los pasos, se mandan todos y al final se comprueba (avisa tarde). */
     private static final Runnable walk = new Runnable() { public void run() {
-        if (goal == 0 || !owns() || freq == goal || goal < 2000 != am()) { goal = 0; return; }
-        if (steps == 0) Log.i("TwRadio", "no llegó (" + freq + "): paso a paso");
-        else if (Math.abs(goal - freq) > Math.abs(goal - from)) way = 1 - way;   // iba para el otro lado
-        else if (freq == from && steps > 6) { Log.w("TwRadio", "tampoco se mueve"); goal = 0; return; }
-        if (steps == 0) way = goal > freq ? 0 : 1;
-        if (++steps > 230) { goal = 0; return; }
+        if (goal == 0 || !owns() || goal < 2000 != am()) { goal = 0; return; }
+        if (steps > 0) {
+            steps--;
+            link.write(MSG_RADIO, 2, way);
+            if (steps == 0) handler.postDelayed(ask, 900);
+            handler.postDelayed(this, steps > 0 ? 90 : 1300);
+            return;
+        }
+        if (freq == goal) { goal = 0; return; }
+        if (rounds == 0) deaf = true;
+        if (++rounds > 3 || freq == from) { Log.w("TwRadio", "se quedó en " + freq + ", iba a " + goal); goal = 0; return; }
         from = freq;
-        link.write(MSG_RADIO, 2, way);
-        handler.postDelayed(this, 90);
+        way = goal > freq ? 0 : 1;
+        steps = Math.min(250, Math.abs(goal - freq) / 10);   // un paso: 0,1 MHz en FM, 10 kHz en AM
+        Log.i("TwRadio", steps + " pasos de " + freq + " a " + goal);
+        if (steps > 0) handler.post(this); else goal = 0;
     } };
 
     /** Lo que estuviera en camino ya no va. */
