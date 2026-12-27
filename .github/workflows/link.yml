@@ -1,0 +1,39 @@
+name: Poner StradaOS Link al día en el último Release
+
+# Solo a mano. Cambia StradaOS-Link.apk del último Release por link/StradaOS-Link.apk (la página y los README bajan de ahí).
+# Sirve cuando sale un StradaOS Link nuevo sin una versión nueva de StradaOS. No toca el APK de StradaOS ni las notas.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar la firma y la versión
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs link/StradaOS-Link.apk | tee firma.txt
+          grep -qi "1b8baec0fdb9e79a03fc0ae2c77db1c3c4b1efaaf269242c8a204cb7fe605d99" firma.txt || { echo "::error::StradaOS Link no tiene la firma de StradaOS"; exit 1; }
+          $BT/aapt2 dump badging link/StradaOS-Link.apk | head -1 | tee badging.txt
+          grep -q "name='com.stradaos.link'" badging.txt
+      - name: Cambiar el APK en el último Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          R="repos/$GITHUB_REPOSITORY"
+          TAG=$(gh api "$R/releases/latest" --jq .tag_name)
+          OLD=$(gh api "$R/releases/latest" --jq '.assets[]|select(.name=="StradaOS-Link.apk")|.id')
+          [ -z "$OLD" ] || gh api "$R/releases/assets/$OLD" --jq '"Anterior: \(.size) bytes, \(.download_count) descargas"'
+          # primero sube el nuevo con otro nombre y lo comprueba; solo entonces quita el viejo
+          cp link/StradaOS-Link.apk StradaOS-Link-nuevo.apk
+          gh release upload "$TAG" StradaOS-Link-nuevo.apk --clobber
+          NEW=$(gh api "$R/releases/latest" --jq '.assets[]|select(.name=="StradaOS-Link-nuevo.apk")|.id')
+          gh api -H "Accept: application/octet-stream" "$R/releases/assets/$NEW" > bajado.apk
+          cmp bajado.apk link/StradaOS-Link.apk
+          [ -z "$OLD" ] || gh api -X DELETE "$R/releases/assets/$OLD"
+          gh api -X PATCH "$R/releases/assets/$NEW" -f name=StradaOS-Link.apk --jq '"\(.name) \(.size)"'

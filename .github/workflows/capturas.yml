@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "redes, proyecto, promo / promo-v (2.21) o promo-224 / promo-224-v (temas Aurora y Cobalto, navegación) o web (página 2.26: temas, navegación y OBD-II en es/en/pt) o sorteo (Faro y Carbono rojo, es/en) o web-cards (solo Premium Cards para la página, es/en/pt) o web-cockpit (solo Sport Cockpit para la página, es/en/pt) o web-mirage (solo Mirage Glass para la página, es/en/pt) o promo-239 (bienvenida, navegación, video, OBD y temas de pago, es/en) o promo-239b (solo video en Faro/Carbono y OBD) o cristal-253 (tema Cristal para la página y redes, con una app en ventana) o link (ficha de StradaOS Link: un Link simulado transmite una navegación neutra) o link-app (la app StradaOS Link en tamaño de celular, es/en) o halo-257 (tema Halo, es/en, horizontal y vertical)"
+        description: "redes, proyecto, promo / promo-v (2.21) o promo-224 / promo-224-v (temas Aurora y Cobalto, navegación) o web (página 2.26: temas, navegación y OBD-II en es/en/pt) o sorteo (Faro y Carbono rojo, es/en) o web-cards (solo Premium Cards para la página, es/en/pt) o web-cockpit (solo Sport Cockpit para la página, es/en/pt) o web-mirage (solo Mirage Glass para la página, es/en/pt) o promo-239 (bienvenida, navegación, video, OBD y temas de pago, es/en) o promo-239b (solo video en Faro/Carbono y OBD) o cristal-253 (tema Cristal para la página y redes, con una app en ventana) o link (ficha de StradaOS Link: un Link simulado transmite una navegación neutra) o link-app (la app StradaOS Link en tamaño de celular, es/en) o halo-257 (tema Halo, es/en, horizontal y vertical) o halo-promo (anuncio de Halo con dos apps inventadas, es/en)"
         default: redes
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descargar StradaOS Prueba
-        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/${{ inputs.modo == 'halo-257' && 'prueba-halo/StradaOS-prueba-halo' || 'prueba/StradaOS-prueba' }}.apk"
+        run: curl -fsSL --retry 5 -o prueba.apk "https://github.com/${GITHUB_REPOSITORY}/releases/download/${{ startsWith(inputs.modo, 'halo-') && 'prueba-halo/StradaOS-prueba-halo' || 'prueba/StradaOS-prueba' }}.apk"
       - name: Mapa de Colombia (con caché)
         if: inputs.modo != 'redes'
         uses: actions/cache@v4
