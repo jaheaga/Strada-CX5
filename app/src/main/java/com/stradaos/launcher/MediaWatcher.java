@@ -352,6 +352,9 @@ public class MediaWatcher {
                 t.artist = m.getString(MediaMetadata.METADATA_KEY_ARTIST);
                 if (t.artist == null) t.artist = m.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
                 t.album = m.getString(MediaMetadata.METADATA_KEY_ALBUM);
+                // fork: NavRadio+ manda «-» de artista: ahí va el dial
+                if (isRadio(current) && (t.artist == null || t.artist.trim().length() == 0 || "-".equals(t.artist.trim())) && TwRadio.dial() != null)
+                    t.artist = TwRadio.dial();
                 // 2.58 (#110): el Bluetooth de Android pone «Not Provided» cuando el celular no dice qué suena; no es una canción
                 if (blank(t.title) && (t.artist == null || t.artist.trim().length() == 0 || blank(t.artist))) {
                     t.title = t.artist = t.album = null;
@@ -567,6 +570,7 @@ public class MediaWatcher {
         MediaController c = current;
         if (c == null) return false;
         if (which == 0 && isRadio(c) && TwSource.radioToggle()) return true;   // fork
+        if (which != 0 && isRadio(c) && TwRadio.seek(which)) return true;   // fork: NavRadio+ no atiende siguiente ni anterior (27 dic. 2026)
         if (zlShown || zlEmpty(c)) return false;   // 2.54 r2: Z-Link vacía: la tecla multimedia, como antes
         MediaController.TransportControls tc = c.getTransportControls();
         if (which == 1) tc.skipToNext();

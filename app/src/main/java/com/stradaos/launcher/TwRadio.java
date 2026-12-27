@@ -147,6 +147,8 @@ final class TwRadio {
                 band = 0;
                 freq = f;
                 name = "";   // el nombre era de la otra emisora
+                removeCallbacks(ask);
+                postDelayed(ask, 1500);   // por si el nombre nuevo llegó antes que el dial
                 Log.i(TAG, "emisora " + freq + " = " + dial(band, freq));
                 emit(false);
                 return;
