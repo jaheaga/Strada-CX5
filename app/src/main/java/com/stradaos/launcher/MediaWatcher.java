@@ -291,7 +291,12 @@ public class MediaWatcher {
         return zlSince != 0;
     }
 
-    private static boolean blank(String v) { return v != null && "Not Provided".equalsIgnoreCase(v.trim()); }
+    private static boolean blank(String v) {
+        if (v == null) return false;
+        v = v.trim();
+        // fork: com.tw.bt (TS10S) manda además «Unavailable» como artista
+        return "Not Provided".equalsIgnoreCase(v) || "Unavailable".equalsIgnoreCase(v) || "Unknown".equalsIgnoreCase(v);
+    }
 
     private void emit() {
         if (radioSilent(current)) return;

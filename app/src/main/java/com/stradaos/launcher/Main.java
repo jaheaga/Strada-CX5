@@ -13314,6 +13314,7 @@ public class Main extends Activity {
         // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
         aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null && perilla.active()) { perilla.hide(); MapKeys.give(30000); } } });
         aaWinBack.setContentDescription(I18n.t("Mapa"));
+        aaWinBack.setFocusable(false);   // la perilla no usa el foco de Android, que le pintaba un recuadro gris
         aaWinLook(winShown);
         if (!noDock) buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
