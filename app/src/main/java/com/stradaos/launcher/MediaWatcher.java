@@ -92,6 +92,40 @@ public class MediaWatcher {
         catch (Throwable e) { return false; }
     }
 
+    // ── fork: la música de una app de la pantalla (YouTube Music…) como tercera fuente del selector ──
+    /** Su paquete, o null si ninguna tiene música; y si suena. */
+    static String appPkg;
+    static boolean appOn;
+    /** Cambió una de las dos. Hilo principal. */
+    static Runnable onApp;
+    private MediaController app;
+
+    private void appLook() {
+        MediaController best = null;
+        boolean on = false;
+        for (MediaController m : all) {
+            if (!screenApp(m) || isRadio(m)) continue;
+            PlaybackState st = m.getPlaybackState();
+            int s = st == null ? PlaybackState.STATE_NONE : st.getState();
+            if (s != PlaybackState.STATE_PLAYING && s != PlaybackState.STATE_BUFFERING && s != PlaybackState.STATE_PAUSED) continue;
+            boolean now = s != PlaybackState.STATE_PAUSED;
+            if (best == null || now && !on) { best = m; on = now; }
+        }
+        app = best;
+        String p = best == null ? null : best.getPackageName();
+        if (on == appOn && (p == null ? appPkg == null : p.equals(appPkg))) return;
+        appPkg = p;
+        appOn = on;
+        if (onApp != null) onApp.run();
+    }
+
+    /** Reproduce o pausa esa app. Al sonar, la unidad suelta sola la radio o el Bluetooth (visto en el carro el 27 dic. 2026). */
+    static void appPlay(boolean play) {
+        MediaWatcher w = instance;
+        if (w == null || w.app == null || play == appOn) return;
+        try { if (play) w.app.getTransportControls().play(); else w.app.getTransportControls().pause(); } catch (Throwable ignored) { }
+    }
+
     private static boolean isRadio(MediaController m) {
         try { return m != null && "com.navimods.radio".equals(m.getPackageName()); }
         catch (Throwable e) { return false; }
@@ -151,6 +185,7 @@ public class MediaWatcher {
             MediaController.Callback c = new MediaController.Callback() {
                 public void onPlaybackStateChanged(PlaybackState st) {
                     if (Tw.present) noteScreenApp(m);   // 2.55.2: solo pantallas TW (solo anota)
+                    if (Tw.present && screenApp(m)) appLook();   // fork
                     // otra app empezó a sonar y la que se muestra no: pasar a la que suena
                     if (st != null && st.getState() == PlaybackState.STATE_PLAYING && !silent(m)
                             && (current == null || (!current.getSessionToken().equals(m.getSessionToken()) && !playing(current)))) {
@@ -181,6 +216,7 @@ public class MediaWatcher {
 
     private void pick(List<MediaController> list) {
         watchAll(list);
+        if (Tw.present) appLook();   // fork
         MediaController best = null;
         if (list != null) {
             for (MediaController m : list) if (playing(m)) { best = m; break; }

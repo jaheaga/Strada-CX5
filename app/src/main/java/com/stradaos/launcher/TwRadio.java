@@ -82,12 +82,17 @@ final class TwRadio {
 
     private static final Runnable settle = new Runnable() { public void run() { name = piece; show(); } };
 
-    /** Para mostrarlo: unas emisoras mandan «TROPICANA» y otras «Candela». Las siglas (RCN, LA FM) se dejan. */
+    /** Para mostrarlo: unas emisoras mandan «TROPICANA» y otras «Candela». Las siglas (RCN, HJCK, FM) se dejan. */
     static String pretty(String n) {
         if (!n.equals(n.toUpperCase(Locale.ROOT))) return n;
         StringBuilder o = new StringBuilder();
-        for (String w : n.split(" ")) o.append(o.length() > 0 ? " " : "").append(w.length() < 4 ? w : w.charAt(0) + w.substring(1).toLowerCase(Locale.ROOT));
+        for (String w : n.split(" ")) o.append(o.length() > 0 ? " " : "").append(sigla(w) ? w : w.charAt(0) + w.substring(1).toLowerCase(Locale.ROOT));
         return o.toString();
+    }
+
+    /** Sin vocales, o de 2 o 3 letras que no son un artículo. */
+    private static boolean sigla(String w) {
+        return w.length() < 2 || !w.matches(".*[AEIOUÁÉÍÓÚ].*") || w.length() < 4 && !" LA EL LOS LAS DE DEL SOL MAR ".contains(" " + w + " ");
     }
 
     private static int letters(String s) {

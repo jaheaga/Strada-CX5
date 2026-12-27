@@ -25,7 +25,7 @@ public class S extends Service {
     private MediaSession session;
     private final Handler h = new Handler();
     private int song, pos = 30000;
-    private boolean bt, playing;
+    private boolean bt, playing, used;
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -37,7 +37,12 @@ public class S extends Service {
         boolean radio = "com.navimods.radio".equals(getPackageName());
         playing = bt || radio;
         session = new MediaSession(this, "simulada");
-        session.setCallback(new MediaSession.Callback() { });
+        final boolean app = !bt && !radio;
+        session.setCallback(app ? new MediaSession.Callback() {   // YouTube Music sí atiende los controles
+            @Override public void onPlay() { app(true); }
+            @Override public void onPause() { app(false); }
+        } : new MediaSession.Callback() { });
+        if (app) registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) { app(x.getIntExtra("suena", 0) == 1); } }, new IntentFilter("falso.app"));
         if (bt) meta(SONGS[0][0], SONGS[0][1]); else if (radio) meta("CARACOL", "-"); else meta("Vale la Pena", "Juan Luis Guerra 4.40");
         state();
         session.setActive(true);
@@ -57,12 +62,21 @@ public class S extends Service {
         return START_NOT_STICKY;
     }
 
+    /** Al sonar una app, la unidad suelta la radio o el Bluetooth. */
+    private void app(boolean on) {
+        Log.i("TWSIM", "app de música: " + (on ? "suena" : "pausa"));
+        playing = used = true;
+        playing = on;
+        state();
+        if (on) sendBroadcast(new Intent("cx5.sim").putExtra("fuente", 0));
+    }
+
     private void meta(String t, String a) {
         session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, t).putString(MediaMetadata.METADATA_KEY_ARTIST, a).build());
     }
 
     private void state() {
-        session.setPlaybackState(new PlaybackState.Builder().setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED, bt ? pos : 0, 1f).build());
+        session.setPlaybackState(new PlaybackState.Builder().setState(playing ? PlaybackState.STATE_PLAYING : bt || used ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_NONE, bt ? pos : 0, 1f).build());
     }
 
     private void id3() {

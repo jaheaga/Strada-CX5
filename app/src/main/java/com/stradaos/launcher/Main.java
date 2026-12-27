@@ -316,6 +316,7 @@ public class Main extends Activity {
         TwSource.onReverse = twReverse;
         twSrc = new Runnable() { public void run() { if (isFinishing()) return; aaSrcLook(); updatePlayIcon(); } };
         TwSource.onSource = twSrc;
+        if (SDK >= 21) MediaWatcher.onApp = twSrc;
         twRadio = new NowPlaying.Listener() { public void onTrack(NowPlaying.Track t) { if (!isFinishing()) showTrack(t); } };
         TwRadio.ctx = getApplicationContext();
         TwRadio.listener = twRadio;
@@ -517,6 +518,7 @@ public class Main extends Activity {
         if (winSeen != null) winSeen.stop();
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
         if (TwSource.onSource == twSrc) TwSource.onSource = null;
+        if (SDK >= 21 && MediaWatcher.onApp == twSrc) MediaWatcher.onApp = null;
         if (TwRadio.listener == twRadio) TwRadio.listener = null;
         if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
@@ -17634,7 +17636,8 @@ public class Main extends Activity {
 
     // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
     private LinearLayout aaSrc;
-    private FrameLayout aaSrcBt, aaSrcRadio;
+    private FrameLayout aaSrcBt, aaSrcRadio, aaSrcApp;
+    private String aaSrcAppPkg;
 
     private void aaSrcBuild(FrameLayout card, float x) {
         aaSrc = null;
@@ -17648,6 +17651,10 @@ public class Main extends Activity {
         aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeBt(Main.this); } });
         aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeRadio(); } });
         aaSrcRadio.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(0); return true; } });
+        aaSrcApp = aaSrcChip("music_note", "Música");
+        aaSrcApp.setVisibility(View.GONE);
+        aaSrcAppPkg = null;
+        aaSrcApp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (SDK >= 21) MediaWatcher.appPlay(true); } });
         placeWrap(card, aaSrc, x, 8);
         aaSrcLook();
     }
@@ -17671,6 +17678,22 @@ public class Main extends Activity {
         aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? 56 * s : 0);   // debajo del clima
         aaSrcMark(aaSrcBt, TwSource.isBt());
         aaSrcMark(aaSrcRadio, TwSource.isRadio());
+        // la música de una app de la pantalla: solo si hay, con el ícono de esa app
+        String pkg = SDK >= 21 ? MediaWatcher.appPkg : null;
+        aaSrcApp.setVisibility(pkg != null ? View.VISIBLE : View.GONE);
+        if (pkg == null) return;
+        if (!pkg.equals(aaSrcAppPkg)) {
+            aaSrcAppPkg = pkg;
+            try {
+                PackageManager pm = getPackageManager();
+                ImageView iv = (ImageView) aaSrcApp.getChildAt(0);
+                iv.setImageDrawable(pm.getApplicationIcon(pkg));
+                iv.clearColorFilter();
+                aaSrcApp.setContentDescription(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)));
+            } catch (Throwable ignored) { }
+        }
+        boolean on = MediaWatcher.appOn && !TwSource.isBt() && !TwSource.isRadio();
+        if (aaSrcApp.isSelected() != on) { aaSrcApp.setSelected(on); aaSrcApp.setBackground(on ? round(0xFFFFFFFF, 23) : null); }
     }
 
     private void aaSrcMark(FrameLayout f, boolean on) {

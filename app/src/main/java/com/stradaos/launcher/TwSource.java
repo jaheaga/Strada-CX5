@@ -51,16 +51,21 @@ final class TwSource {
         if (!known() || !open()) return false;
         if (source == BT) return true;
         unhold();
+        appPause();
         claims = 0;
         wantedAt = SystemClock.elapsedRealtime();
         return claim(c);
     }
+
+    /** La app de la pantalla que suena: se pausa, para que no siga gastando datos en silencio. */
+    private static void appPause() { if (android.os.Build.VERSION.SDK_INT >= 21) MediaWatcher.appPlay(false); }
 
     /** La persona eligió la radio. */
     static boolean takeRadio() {
         if (!known() || !open()) return false;
         if (source == RADIO) return true;
         wantedAt = 0;
+        appPause();
         Log.i(TAG, "se pide la radio (estaba en " + source + ")");
         request(RADIO);
         return true;

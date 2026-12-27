@@ -42,6 +42,7 @@ public class TWUtil {
             app.registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context x, Intent i) {
                 if (i.hasExtra("fuente")) source(i.getIntExtra("fuente", 0));
                 if (i.hasExtra("puertas")) { doors = i.getIntExtra("puertas", 0); can(0x02); }
+                if (i.hasExtra("dial")) go(i.getIntExtra("dial", 0));
                 if (i.hasExtra("reversa")) send(REVERSE, i.getIntExtra("reversa", 0), 0, null);
             } }, new IntentFilter("cx5.sim"));
             listening = true;

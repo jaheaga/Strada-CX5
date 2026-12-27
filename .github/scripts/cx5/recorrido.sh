@@ -73,6 +73,13 @@ for MODO in oscuro claro; do
   foto $MODO-con-navradio; ve "FM.*twr / Radio" "$MODO: con NavRadio+ sigue siendo la emisora"
   toca 1712 468 7; ve "FM.*twr / Radio" "$MODO: siguiente con NavRadio+"
   adb shell am force-stop com.navimods.radio
+  # una emisora que no manda su nombre: el logo sale por el dial y el lugar (Blu Radio Bogotá)
+  sim dial 8990 16; foto $MODO-sin-nombre 0; ve '89.9 FM.*carátula sí' "$MODO: logo sin nombre, por dial y ubicación"
+  # la tercera fuente: una app de la pantalla
+  adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 4; foto $MODO-app 0; ve 'Vale la Pena.*suena' "$MODO: la app de la pantalla en la tarjeta"
+  adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
+  ve 'twr / Radio.*suena' "$MODO: de la app a la radio"
+  toca 1507 94 4; ve 'Vale la Pena.*suena' "$MODO: de la radio a la app con el selector"; foto $MODO-app-otra-vez 0
   toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
   sim puertas 128; foto $MODO-puerta; sim puertas 0
   toca $STRADA 3; foto $MODO-boton-strada 0
