@@ -1821,11 +1821,13 @@ public class Main extends Activity {
     private void barLook() {
         boolean over = false;
         try { over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
-        if (over != barOver) android.util.Log.i("StradaVentana", over ? "barra de Android a la vista" : "barra de Android escondida");
+        boolean changed = over != barOver;
+        if (changed) android.util.Log.i("StradaVentana", over ? "barra de Android a la vista" : "barra de Android escondida");
         barOver = over;
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
         if (aaWxStrip != null && aaWxStrip.getVisibility() != v) aaWxStrip.setVisibility(v);
+        if (changed) aaSrcLook();
     }
 
     /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
@@ -17443,7 +17445,8 @@ public class Main extends Activity {
     private void aaSrcLook() {
         if (aaSrc == null) return;
         aaSrc.setVisibility(TwSource.known() ? View.VISIBLE : View.GONE);
-        aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? aaSrcWx : 0);
+        // con la barra de Android encima, los toques en esa franja se los queda ella: el selector baja
+        aaSrc.setTranslationY(barOver || aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? aaSrcWx : 0);
         for (int i = 0; i < 2; i++) {
             FrameLayout f = i == 0 ? aaSrcBt : aaSrcRadio;
             boolean on = i == 0 ? TwSource.isBt() : TwSource.isRadio();
