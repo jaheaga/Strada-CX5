@@ -139,6 +139,7 @@ final class TwRadio {
                 if (f == 0 || f == freq) return;
                 band = 0;
                 freq = f;
+                name = "";   // el nombre era de la otra emisora
                 Log.i(TAG, "emisora " + freq + " = " + dial(band, freq));
                 emit(false);
                 return;
