@@ -15,20 +15,22 @@ vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$
 espera; adb root; sleep 4; adb wait-for-device
 adb shell setprop persist.sys.locale es-CO; adb shell setprop persist.sys.timezone America/Bogota
 adb shell setprop qemu.hw.mainkeys 1; adb shell setprop persist.sys.language es
-# la barra de estado de la TS10S mide 39 dp. Android lee estas medidas al arrancar: van antes de reiniciarlo
-for m in status_bar_height status_bar_height_portrait status_bar_height_landscape; do
-  adb shell cmd overlay fabricate --target android --name $m android:dimen/$m 0x05 0x2701 && adb shell cmd overlay enable --user 0 com.android.shell:$m
-done
-adb shell wm size 1920x720; adb shell wm density 240; sleep 6; adb shell sync
+# la densidad de fábrica: con «wm density» sola, Android sigue calculando la altura de su barra con la de antes
+adb shell setprop qemu.sf.lcd_density 240
 adb shell stop; sleep 2; adb shell setprop sys.boot_completed 0; adb shell start; espera
 adb shell setprop qemu.hw.mainkeys 1
 adb shell wm size 1920x720; adb shell wm density 240; sleep 2
 # después de reiniciar Android: lo que se cambia justo antes se pierde
+# la barra de estado de la TS10S mide 39 dp (59 px)
+for m in status_bar_height status_bar_height_portrait status_bar_height_landscape; do
+  adb shell cmd overlay fabricate --target android --name $m android:dimen/$m 0x05 0x2701 && adb shell cmd overlay enable --user 0 com.android.shell:$m
+done
 adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell pkill -f com.android.systemui; sleep 10   # que la barra tome su altura
 echo "pantalla: $(adb shell dumpsys window displays | tr -d '\r' | grep -oE 'cur=[0-9x]+ app=[0-9x]+' | head -1) · barra: $(adb shell cmd overlay lookup android android:dimen/status_bar_height | tail -1) · franja: $(adb shell dumpsys window | tr -d '\r' | grep -m1 -oE 'type=ITYPE_STATUS_BAR frame=[^ ]+') · ventanas libres: $(adb shell settings get global enable_freeform_support)" | tee -a "$R"
 adb shell dumpsys window displays | grep -q 'cur=1920x720' || { echo "FALLA | la pantalla no quedó en 1920x720" | tee -a "$R"; exit 1; }
+adb shell dumpsys window | grep -q 'ITYPE_STATUS_BAR frame=\[0,0\]\[1920,59\]' && echo 'BIEN  | la barra mide 59 px, como en el carro' >> "$R" || echo 'FALLA | la barra no mide 59 px: el clima y el mapa no se pueden juzgar' >> "$R"
 for f in "$APPS"/*.apk; do echo "$(basename $f): $(adb install -r -g $f | tail -1)"; done
 adb install -r -g "$APK" | tail -1
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow

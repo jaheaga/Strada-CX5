@@ -13340,8 +13340,8 @@ public class Main extends Activity {
         placeWrap((FrameLayout) aaWinBack, wb, 0, 0);
         // en el renglón de la hora de Android y pegado al borde derecho de la ventana del mapa: a la izquierda van sus botones.
         // Es solo para mirarlo (la barra se queda con los toques de esa franja), por eso no parece un botón
-        FrameLayout.LayoutParams wl = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, (int) Math.max(36 * s, statusBarPx() - mapY * s), Gravity.RIGHT | Gravity.TOP);
-        wl.rightMargin = (int) (12 * s);
+        FrameLayout.LayoutParams wl = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, (int) Math.max(36 * s, statusBarPx() - mapY * s), (playerLeft ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP);
+        wl.leftMargin = wl.rightMargin = (int) (12 * s);   // con la música a la izquierda, el borde derecho es el de la hora de Android
         wb.setLayoutParams(wl);
         place(board, aaWinBack, mapX, mapY, mapW, mapH);
         // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
