@@ -1810,8 +1810,8 @@ public class Main extends Activity {
     /**
      * Fork: con otra app en ventana, Android 12 fuerza su barra cada vez que cambia el foco, y StradaOS no la puede esconder.
      * Esconder y volver a mostrar la ventana la quitaba, pero hecho dos veces seguidas dejó a Waze sin dibujar (hueco negro,
-     * TS10S, 27 dic. 2026). Ahora no se toca la ventana: mientras la barra está a la vista, la hora y el clima propios, que
-     * quedaban debajo de sus botones, no se muestran (la barra trae su hora).
+     * TS10S, 27 dic. 2026). Ahora no se toca la ventana: mientras la barra está a la vista, la hora propia, que quedaba debajo de
+     * sus botones, no se muestra (la barra trae la suya).
      */
     private final Runnable barWatch = new Runnable() { public void run() {
         h.removeCallbacks(this);
@@ -1822,7 +1822,6 @@ public class Main extends Activity {
         try { over = over && Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
-        if (aaWxStrip != null && aaWxStrip.getVisibility() != v) aaWxStrip.setVisibility(v);
     } };
 
     /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
@@ -5352,7 +5351,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaWxStrip = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -11459,7 +11458,12 @@ public class Main extends Activity {
         if (aaWx2Tv != null) {
             aaWx2Ic.setVisibility(n != null ? View.VISIBLE : View.GONE);
             if (n != null) aaWx2Ic.setImageBitmap(asset("ic/" + Weather.icon(n.code, n.day) + ".png"));
-            aaWx2Tv.setText(n != null ? deg(n.temp) + "  " + I18n.t(Weather.describe(n.code)) : "");
+            // la temperatura es lo que se busca de reojo: con el color y el peso del texto principal
+            String deg = n != null ? deg(n.temp) : "";
+            android.text.SpannableString wx = new android.text.SpannableString(n != null ? deg + "  " + I18n.t(Weather.describe(n.code)) : "");
+            wx.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, deg.length(), 0);
+            wx.setSpan(new android.text.style.ForegroundColorSpan(TEXT), 0, deg.length(), 0);
+            aaWx2Tv.setText(wx);
         }
         if (aaWxIc == null) return;
         aaWxIc.setImageBitmap(n != null ? asset("ic/" + Weather.icon(n.code, n.day) + ".png") : asset("ic/cloud.png"));
@@ -13316,13 +13320,17 @@ public class Main extends Activity {
         wb.setGravity(Gravity.CENTER_VERTICAL);
         aaWx2Ic = icon("cloud", 22);
         wb.addView(aaWx2Ic, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
-        aaWx2Tv = tv("", 15, SOFT, true);
+        aaWx2Tv = tv("", 16, SOFT, false);
         aaWx2Tv.setSingleLine(true);
         aaWx2Tv.setPadding((int) (8 * s), 0, 0, 0);
         wb.addView(aaWx2Tv);
         aaWinBack = new FrameLayout(this);
-        placeWrap((FrameLayout) aaWinBack, wb, 24, 8);
-        aaWxStrip = wb;
+        placeWrap((FrameLayout) aaWinBack, wb, 0, 0);
+        // en el renglón de la hora de Android y pegado al borde derecho de la ventana del mapa: a la izquierda van sus botones.
+        // Es solo para mirarlo (la barra se queda con los toques de esa franja), por eso no parece un botón
+        FrameLayout.LayoutParams wl = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, (int) Math.max(36 * s, statusBarPx() - mapY * s), Gravity.RIGHT | Gravity.TOP);
+        wl.rightMargin = (int) (12 * s);
+        wb.setLayoutParams(wl);
         place(board, aaWinBack, mapX, mapY, mapW, mapH);
         // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
         aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null && perilla.active()) { perilla.hide(); MapKeys.give(30000); } } });
@@ -13345,7 +13353,6 @@ public class Main extends Activity {
     private ImageView aaMapIv;
     private FrameLayout aaMapHit;
     private LinearLayout aaRailList;
-    private View aaWxStrip;   // el clima en la franja sobre la ventana del mapa
 
     private FrameLayout aaMapBtn(float size) {
         FrameLayout f = aaMapHit = new FrameLayout(this), tile = new FrameLayout(this);
@@ -13692,7 +13699,7 @@ public class Main extends Activity {
     if (prefs.getInt("aa_media_style", 0) == 0) {
     // ── Estilo actual: carátula a todo lo ancho de la tarjeta ──
     playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
-    playerArt.setFill(LIGHT ? 0x1A000000 : 0x26FFFFFF, 18 * s);
+    playerArt.setFill(LIGHT ? 0xFF3A3F47 : 0x26FFFFFF, 18 * s);   // en claro iba de gris claro a negro de golpe
     place(card, playerArt, 0, 0, w, hh);
 
     // Degradado inferior sobre el cover con esquinas inferiores redondeadas (18 * s)

@@ -129,7 +129,8 @@ final class RadioLogo {
             String raw = o.optString("name"), title = CoverFetch.norm(raw) + " ", url = o.optString("favicon").trim();
             boolean same = pass == 0 ? hasDial(raw, station) && (" " + title).contains(" " + word)
                 : title.startsWith(word) || title.replaceFirst("^(radio|emisora) ", "").startsWith(word);
-            if (!same || !url.startsWith("http") || !tried.add(url)) continue;
+            // ui-avatars.com inventa una imagen con las iniciales: no es un logo (Alerta 104.4 salía con «AP»)
+            if (!same || !url.startsWith("http") || url.contains("ui-avatars.com") || !tried.add(url)) continue;
             try {
                 // con otro nombre hasta que esté completo: el carro se puede apagar a medias
                 File part = new File(dir, "nuevo");

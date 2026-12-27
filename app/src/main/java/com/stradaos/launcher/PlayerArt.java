@@ -82,7 +82,6 @@ public class PlayerArt extends View {
                 RectF d = new RectF(w / 2f - sz / 2, h / 2f - sz / 2, w / 2f + sz / 2, h / 2f + sz / 2);
                 Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
                 p.setAlpha(150);
-                if (Main.LIGHT) p.setColorFilter(new android.graphics.PorterDuffColorFilter(Main.MUTED, android.graphics.PorterDuff.Mode.SRC_IN));
                 c.drawBitmap(placeholder, null, d, p);
             }
         }
