@@ -4,6 +4,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
+import android.util.Log;
 
 import java.util.Locale;
 
@@ -48,17 +49,52 @@ final class TwRadio {
     static String name() { return name; }
     static boolean am() { return freq > 0 && freq < 2000; }
 
+    /** El dial al que se va; 0 = ninguno. */
+    private static int goal;
+    private static int steps, way, from;
+
     /** Va a ese dial. Si es de la otra banda, primero cambia de banda. */
-    static void tune(final int f) {
+    static void tune(int f) {
         if (!owns() || f <= 0) return;
         if (!TwSource.isRadio()) TwSource.takeRadio();   // estaba en pausa: que se oiga
         boolean other = f < 2000 != am();
         if (other) link.write(MSG_RADIO, 5, f < 2000 ? 2 : 0);
-        handler.postDelayed(new Runnable() { public void run() { if (owns()) link.write(MSG_TUNE, ASK, f); } }, other ? 500 : 0);
+        goal = f;
+        steps = way = 0;
+        handler.removeCallbacks(go);
+        handler.postDelayed(go, other ? 500 : 0);
+    }
+
+    private static final Runnable go = new Runnable() { public void run() {
+        if (goal == 0 || !owns()) return;
+        Log.i("TwRadio", "ir a " + goal + " desde " + freq + ": " + link.write(MSG_TUNE, ASK, goal));
+        handler.postDelayed(ask, 300);
+        handler.postDelayed(walk, 900);
+    } };
+
+    /** Si el sintonizador no hizo caso, se camina hasta allá paso a paso. */
+    private static final Runnable walk = new Runnable() { public void run() {
+        if (goal == 0 || !owns() || freq == goal || goal < 2000 != am()) { goal = 0; return; }
+        if (steps == 0) Log.i("TwRadio", "no llegó (" + freq + "): paso a paso");
+        else if (Math.abs(goal - freq) > Math.abs(goal - from)) way = 1 - way;   // iba para el otro lado
+        else if (freq == from && steps > 6) { Log.w("TwRadio", "tampoco se mueve"); goal = 0; return; }
+        if (steps == 0) way = goal > freq ? 0 : 1;
+        if (++steps > 230) { goal = 0; return; }
+        from = freq;
+        link.write(MSG_RADIO, 2, way);
+        handler.postDelayed(this, 90);
+    } };
+
+    /** Lo que estuviera en camino ya no va. */
+    private static void stop() {
+        goal = 0;
+        handler.removeCallbacks(go);
+        handler.removeCallbacks(walk);
     }
 
     static void band(boolean am) {
         if (!owns() || am == am()) return;
+        stop();
         if (!TwSource.isRadio()) TwSource.takeRadio();
         link.write(MSG_RADIO, 5, am ? 2 : 0);
     }
@@ -114,6 +150,7 @@ final class TwRadio {
     /** Cambió la fuente de sonido de la unidad. Hilo principal. */
     static void source() {
         handler.removeCallbacks(ask);
+        if (!TwSource.radioOn()) stop();
         if (TwSource.isRadio() && open()) {
             ask.run();
             handler.postDelayed(ask, 2000);   // recién encendido puede tardar en contestar
@@ -134,6 +171,7 @@ final class TwRadio {
     /** Botones de la tarjeta: 1 siguiente, -1 anterior, 0 pausa o reproducir. false = no es de la radio. */
     static boolean command(int which) {
         if (!owns()) return false;
+        stop();
         if (which == 0) return TwSource.radioToggle();
         link.write(MSG_RADIO, 1, which > 0 ? 0 : 1);
         return true;
@@ -187,7 +225,7 @@ final class TwRadio {
 
     /** Conexión aparte de la de TwSource: si esta falla, el sonido y la reversa siguen igual. */
     private static boolean open() {
-        if (link == null && !failed && Tw.present) failed = (link = TwLink.open("TwRadio", "radio", handler, MSG_RADIO, MSG_RDS)) == null;
+        if (link == null && !failed && Tw.present) failed = (link = TwLink.open("TwRadio", "radio", handler, MSG_RADIO, MSG_TUNE, MSG_RDS)) == null;
         return link != null;
     }
 }

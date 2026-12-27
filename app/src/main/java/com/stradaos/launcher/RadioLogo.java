@@ -50,9 +50,10 @@ final class RadioLogo {
 
     /** El logo si ya se tiene; si no, null y se busca: «ready» avisa en el hilo principal. Llamar en el hilo principal. */
     static Bitmap get(Context c, String name, String station, Runnable ready) {
+        String n = CoverFetch.norm(name);
+        if (n.replaceAll("[^a-z]", "").length() < 3 || "radio".equals(n)) n = "";   // sin nombre: por el dial y el lugar
         // llegó el nombre mientras se esperaba para buscar sin él
-        if (station.equals(dial) && job != null && blind && name.length() > 0) { ui.removeCallbacks(job); job = null; }
-        blind = name.length() == 0;
+        if (station.equals(dial) && job != null && blind && n.length() > 0) { ui.removeCallbacks(job); job = null; }
         if (!station.equals(dial)) {
             dial = station;
             logo = null;
@@ -63,9 +64,8 @@ final class RadioLogo {
         }
         if (logo != null || job != null || asked.size() >= NAMES || SystemClock.elapsedRealtime() < retryAt
             || !c.getSharedPreferences("launcher", Context.MODE_PRIVATE).getBoolean("cover_online", false)) return logo;
-        String n = CoverFetch.norm(name);
-        if (n.replaceAll("[^a-z]", "").length() < 3 || "radio".equals(n)) n = "";   // sin nombre: por el dial y el lugar
         if (!asked.add(n)) return null;
+        blind = n.length() == 0;
         // al buscar emisora pasan muchas: solo se pregunta por la que se queda; y sin nombre, se le da tiempo de llegar
         ui.postDelayed(job = search(c, n, name.length() >= 8, station, ready), n.length() == 0 ? NAMELESS : WAIT);
         return null;
@@ -74,6 +74,7 @@ final class RadioLogo {
     private static Runnable search(final Context c, final String n, final boolean cut, final String station, final Runnable ready) {
         return new Runnable() { public void run() {
             final Runnable me = this;
+            blind = false;   // ya va en camino: no se cancela
             work.execute(new Runnable() { public void run() {
                 if (!station.equals(dial)) return;
                 Bitmap b = null;
@@ -109,7 +110,7 @@ final class RadioLogo {
         File dir = dir(c);
         dir.mkdirs();
         double[] at = n.length() == 0 ? where(c) : null;
-        if (n.length() == 0 && at == null) return null;
+        if (n.length() == 0 && at == null) throw new java.io.IOException("todavía sin ubicación");   // se reintenta al minuto
         String id = (n + "_" + station + (at == null ? "" : "_" + Math.round(at[0]) + "_" + Math.round(at[1]))).replaceAll("[^\\p{L}\\p{N}.]+", "_");
         File f = new File(dir, id + ".img"), none = new File(dir, id + ".no");
         if (f.exists()) return image(f);

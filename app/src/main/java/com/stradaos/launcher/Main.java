@@ -17533,7 +17533,7 @@ public class Main extends Activity {
         aaRadioKeep.setBackground(round(0x24FFFFFF, sh / 2f));
         aaRadioStar = icon("star", 20);
         aaRadioKeep.addView(aaRadioStar, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
-        aaRadioSave = tv("", 14, 0xFFFFFFFF, true);
+        aaRadioSave = tv("", 12.5f, 0xFFFFFFFF, true);
         aaRadioSave.setSingleLine(true);
         aaRadioSave.setPadding((int) (5 * s), 0, 0, 0);
         aaRadioKeep.addView(aaRadioSave);
@@ -17654,7 +17654,11 @@ public class Main extends Activity {
         aaSrcApp = aaSrcChip("music_note", "Música");
         aaSrcApp.setVisibility(View.GONE);
         aaSrcAppPkg = null;
-        aaSrcApp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (SDK >= 21) MediaWatcher.appPlay(true); } });
+        aaSrcApp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if (SDK < 21) return;
+            if (nowPlaying != null && nowPlaying.twPlaying()) Tw.command(Main.this, 0);   // el celular se pausa: si no, seguiría en silencio
+            MediaWatcher.appPlay(true);
+        } });
         placeWrap(card, aaSrc, x, 8);
         aaSrcLook();
     }

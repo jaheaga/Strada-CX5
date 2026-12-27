@@ -38,10 +38,11 @@ final class TwLink {
     }
 
     void write(int what, int a) { send(write2, what, a); }
-    void write(int what, int a, int b) { send(write3, what, a, b); }
+    /** Lo que contesta el firmware; null = no devolvió nada o falló. */
+    Object write(int what, int a, int b) { return send(write3, what, a, b); }
 
-    private void send(Method m, Object... args) {
-        try { m.invoke(util, args); }
-        catch (Throwable e) { Log.w(tag, "enviar: " + (e.getCause() != null ? e.getCause() : e)); }
+    private Object send(Method m, Object... args) {
+        try { return m.invoke(util, args); }
+        catch (Throwable e) { Log.w(tag, "enviar: " + (e.getCause() != null ? e.getCause() : e)); return null; }
     }
 }
