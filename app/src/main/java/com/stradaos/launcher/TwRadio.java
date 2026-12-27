@@ -59,9 +59,9 @@ final class TwRadio {
         if (!TwSource.isRadio()) TwSource.takeRadio();   // estaba en pausa: que se oiga
         boolean other = f < 2000 != am();
         if (other) link.write(MSG_RADIO, 5, f < 2000 ? 2 : 0);
+        stop();   // la favorita anterior, si todavía iba en camino
         goal = f;
         steps = way = 0;
-        handler.removeCallbacks(go);
         handler.postDelayed(go, other ? 500 : 0);
     }
 
