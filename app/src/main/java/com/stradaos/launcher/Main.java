@@ -13450,10 +13450,25 @@ public class Main extends Activity {
         @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
     }
 
+    /** Un botón de ajustes con su nombre debajo; se toca en todo el espacio. */
+    private View aaSetBtn(View icon, float size, String name, String desc, float x, float y, float w, float hh) {
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setGravity(Gravity.CENTER);
+        b.addView(icon, new LinearLayout.LayoutParams((int) (size * s), (int) (size * s)));
+        TextView t = tv(name, 11.5f, SOFT, true);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        b.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        b.setContentDescription(I18n.t(desc));
+        place(board, b, x, y, w, hh);
+        return b;
+    }
+
     /**
      * Barra de apps de Aauto: rail lateral (izquierda por defecto; Ajustes → Barra de apps → «Lado de la barra
      * lateral» la mueve). Arriba, como Android Auto: la fecha (día en letras y debajo día / mes) y, en una línea,
-     * Wi-Fi y Bluetooth. Abajo: Ajustes y, debajo, el cajón de apps. Entre medias, los botones de la barra de
+     * Wi-Fi y Bluetooth. Abajo: los ajustes de Strada, los de Android y el cajón de apps. Entre medias, los botones de la barra de
      * siempre (dock_count, dock_icon_size, dock_style).
      */
     private void buildAautoDock() {
@@ -13545,7 +13560,8 @@ public class Main extends Activity {
     final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
 
     float baseBtnSz = Math.min(38 * ik, rw - 10);
-    float bottomH = (baseBtnSz * 2) + 24;
+    final float cap = 15;   // el nombre bajo los dos botones de ajustes
+    float bottomH = (baseBtnSz * 3) + cap * 2 + 34;
     float bottomBound = y + rh - bottomH;
     float availH = Math.max(0, bottomBound - topBound);
 
@@ -13554,28 +13570,33 @@ public class Main extends Activity {
     float tsz = Math.min(rw - 12, item - 10) * ik;
     tsz = Math.min(tsz, rw - 6);
 
-    // ── 2. ABAJO: Ajustes y cajón de apps respetando el tamaño (tsz / ik) ──
+    // ── 2. ABAJO: ajustes de Strada, ajustes de Android y cajón de apps respetando el tamaño (tsz / ik) ──
+    // fork: antes un solo engranaje abría unos con un toque y los otros sostenido, y eso no se adivina (27 dic. 2026). Se distinguen
+    // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. Los demás no llevan nombre.
     float btnSz = tsz;
     float gap = 10;
-    bottomH = (btnSz * 2) + gap + 12;
+    bottomH = (btnSz * 3) + cap * 2 + gap * 2 + 12;
     bottomBound = y + rh - bottomH;
     availH = Math.max(0, bottomBound - topBound);
     item = Math.max(50, Math.min(item, availH / Math.max(1, n)));   // lo que de verdad quedó libre
 
+    float setH = btnSz + cap + gap, setY = bottomBound + 4 - gap / 2;
+    ImageView strada = new ImageView(this);
+    strada.setImageBitmap(asset("logo.png"));
+    int air = (int) (btnSz * 0.06f * s);   // el cuadrado pesa más que el círculo: un poco más chico se ven iguales
+    strada.setPadding(air, air, air, air);
+    aaSetBtn(strada, btnSz, "Strada", "Ajustes de Strada", x, setY, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
     FrameLayout gear = circleIcon("settings", btnSz, btnSz * 0.72f, 0);
     GradientDrawable gd = round(Aauto.tile(LIGHT), btnSz / 2f);
     gd.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
     gear.setBackground(gd);
-    FrameLayout gearHit = aaHit(gear, btnSz, "Ajustes", x, bottomBound + 4 - gap / 2, rw, btnSz + gap);
-    gearHit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
-    // sostenido: los ajustes de Android, que antes abría el engranaje repetido de la barra
-    gearHit.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(4); return true; } });
+    aaSetBtn(gear, btnSz, "Android", "Ajustes de Android", x, setY + setH, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSlot(4); } });
 
     FrameLayout apps = circleIcon("apps", btnSz, btnSz * 0.82f, 0);
     GradientDrawable ad = round(Aauto.tile(LIGHT), btnSz / 2f);
     ad.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
     apps.setBackground(ad);
-    aaHit(apps, btnSz, "Apps", x, bottomBound + 4 + btnSz + gap / 2, rw, btnSz + gap).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
+    aaHit(apps, btnSz, "Apps", x, setY + setH * 2, rw, btnSz + gap).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
 
     // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
     if (n <= 0) return;

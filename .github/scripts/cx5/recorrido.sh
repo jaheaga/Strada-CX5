@@ -8,6 +8,14 @@ foto() { sleep "${2:-1}"; N=$((N+1)); adb exec-out screencap -p > "$OUT/$(printf
 hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-3}"; }
 toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
 sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
+# toca un botón por su nombre, para no depender de dónde quedó
+boton() {
+  adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1
+  local b=$(adb shell cat /data/local/tmp/ui.xml | tr '>' '\n' | grep "content-desc=\"$1\"" | grep -oE 'bounds="[^"]+"' | grep -oE '[0-9]+' | tr '\n' ' ')
+  set -- $b "$1"; [ $# -lt 5 ] && { echo "FALLA | no se encontró el botón $1" | tee -a "$R"; return 1; }
+  adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)); sleep 3
+}
+arriba() { adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus; }
 pista() { adb logcat -c; adb shell am start -n $A --es prueba pista-visible >/dev/null 2>&1; sleep 2; adb logcat -d -s StradaPista:I | tr -d '\r' | grep -o '«.*' | tail -1; }
 ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 | $p"; else echo "FALLA | $2 | $p (se esperaba $1)"; fi | tee -a "$R"; }
 vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
@@ -64,7 +72,13 @@ for MODO in oscuro claro; do
   adb shell am force-stop com.navimods.radio
   toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
   sim puertas 128; foto $MODO-puerta; sim puertas 0
-  for i in 1 2 3 4 5; do toca 36 610 2; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
+  boton "Ajustes de Strada"; foto $MODO-boton-strada 0
+  adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb shell cat /data/local/tmp/ui.xml | grep -q 'Volver al inicio' && echo "BIEN  | $MODO: el botón Strada abre los ajustes de Strada" >> "$R" || echo "FALLA | $MODO: el botón Strada no abrió sus ajustes" >> "$R"
+  adb shell input keyevent BACK; sleep 3
+  boton "Ajustes de Android"; sleep 2; foto $MODO-boton-android 0
+  arriba | grep -q settings && echo "BIEN  | $MODO: el botón Android abre los ajustes de Android" >> "$R" || echo "FALLA | $MODO: el botón Android abrió $(arriba)" >> "$R"
+  adb shell input keyevent HOME; sleep 6
+  for i in 1 2 3 4 5; do boton "Ajustes de Strada"; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
   hook ventana:cambiar 6; foto $MODO-mapa-propio; hook ventana:cambiar 6
