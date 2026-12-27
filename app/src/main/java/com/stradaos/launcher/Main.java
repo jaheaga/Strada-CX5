@@ -1825,13 +1825,11 @@ public class Main extends Activity {
     private void barLook() {
         boolean over = false;
         try { over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive && Bars.statusShown(getWindow()); } catch (Throwable ignored) { }
-        boolean changed = over != barOver;
-        if (changed) android.util.Log.i("StradaVentana", over ? "barra de Android a la vista" : "barra de Android escondida");
+        if (over != barOver) android.util.Log.i("StradaVentana", over ? "barra de Android a la vista" : "barra de Android escondida");
         barOver = over;
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
         if (aaWxStrip != null && aaWxStrip.getVisibility() != v) aaWxStrip.setVisibility(v);
-        if (changed) aaSrcLook();
     }
 
     /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
@@ -13225,6 +13223,14 @@ public class Main extends Activity {
     private float aaRailX, aaRailY, aaRailW, aaRailH;
     private float aaTopX, aaTopY, aaTopW, aaPlX, aaPlY, aaPlW, aaPlH, aaSpX, aaSpY, aaSpW, aaSpH;
 
+    /** Alto de la barra de estado de Android, en píxeles; 0 = no se sabe. */
+    private int statusBarPx() {
+        try {
+            int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
+            return id != 0 ? getResources().getDimensionPixelSize(id) : 0;
+        } catch (Throwable e) { return 0; }
+    }
+
     /** Aauto: margen de 10, barra lateral al costado (izquierda por defecto) y el resto para el mapa y la columna. */
     private void aautoMetrics() {
         float W0 = premW(), H = boardH, m = 4, gap = 4;
@@ -13276,6 +13282,9 @@ public class Main extends Activity {
             aaTopX = rcX; aaTopY = m; aaTopW = rcW;
             float carH = showCar ? (rcH - gap) / 4f : 0;
             float mediaY = topRow ? m + cbTopH + gap : m;
+            // fork (idea del dueño): con Waze o Maps en el inicio, la música empieza a la misma altura que esa ventana y la
+            // franja de arriba queda para la hora y los avisos de Android, que si no caen encima de la carátula
+            if (!topRow && winPkg() != null && MapWin.possible()) mediaY = Math.max(m, statusBarPx() / s);
             aaSpX = rcX; aaSpY = H - m - carH; aaSpW = rcW; aaSpH = carH;
             aaPlX = rcX; aaPlY = mediaY; aaPlW = rcW;
             aaPlH = rcH - (mediaY - m) - (showCar ? gap + carH : 0);
@@ -17417,7 +17426,6 @@ public class Main extends Activity {
     // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
     private LinearLayout aaSrc;
     private FrameLayout aaSrcBt, aaSrcRadio;
-    private View aaTopShade;
     private float aaSrcWx;   // cuánto baja cuando arriba está el clima
 
     private void aaSrcBuild(FrameLayout card, float x) {
@@ -17432,13 +17440,6 @@ public class Main extends Activity {
         aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeBt(Main.this); } });
         aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeRadio(); } });
         aaSrcRadio.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(0); return true; } });
-        // sombra para que la hora y los iconos de Android se lean sobre una carátula clara
-        aaTopShade = new View(this);
-        GradientDrawable sh = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xB3000000, 0x00000000});
-        float cr = 18 * s;
-        sh.setCornerRadii(new float[]{cr, cr, cr, cr, 0, 0, 0, 0});
-        aaTopShade.setBackground(sh);
-        card.addView(aaTopShade, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (int) (72 * s)));
         placeWrap(card, aaSrc, x, 8);
         aaSrcWx = 56 * s;
         aaSrcLook();
@@ -17459,9 +17460,7 @@ public class Main extends Activity {
     private void aaSrcLook() {
         if (aaSrc == null) return;
         aaSrc.setVisibility(TwSource.known() ? View.VISIBLE : View.GONE);
-        aaTopShade.setVisibility(barOver ? View.VISIBLE : View.GONE);
-        // con la barra de Android encima, los toques en esa franja se los queda ella: el selector baja
-        aaSrc.setTranslationY(barOver || aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? aaSrcWx : 0);
+        aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? aaSrcWx : 0);
         for (int i = 0; i < 2; i++) {
             FrameLayout f = i == 0 ? aaSrcBt : aaSrcRadio;
             boolean on = i == 0 ? TwSource.isBt() : TwSource.isRadio();
