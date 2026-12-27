@@ -13,15 +13,17 @@ ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 
 vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
 
 espera; adb root; sleep 4; adb wait-for-device
-adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
-adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell setprop persist.sys.locale es-CO; adb shell setprop persist.sys.timezone America/Bogota
 adb shell setprop qemu.hw.mainkeys 1; adb shell setprop persist.sys.language es
 adb shell stop; sleep 2; adb shell setprop sys.boot_completed 0; adb shell start; espera
 adb shell setprop qemu.hw.mainkeys 1
 # la barra de estado de la TS10S mide 39 dp
 adb shell cmd overlay fabricate --target android --name barra android:dimen/status_bar_height 0x05 0x2701 && adb shell cmd overlay enable --user 0 com.android.shell:barra
-adb shell wm size 1920x720; adb shell wm density 240; sleep 4
+adb shell wm size 1920x720; adb shell wm density 240; sleep 2
+# después de reiniciar Android: lo que se cambia justo antes se pierde
+adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
+adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell pkill -f com.android.systemui; sleep 10   # que la barra tome su altura
 echo "pantalla: $(adb shell dumpsys window displays | tr -d '\r' | grep -oE 'cur=[0-9x]+ app=[0-9x]+' | head -1) · barra: $(adb shell cmd overlay lookup android android:dimen/status_bar_height | tail -1) · ventanas libres: $(adb shell settings get global enable_freeform_support)" | tee -a "$R"
 adb shell dumpsys window displays | grep -q 'cur=1920x720' || { echo "FALLA | la pantalla no quedó en 1920x720" | tee -a "$R"; exit 1; }
 for f in "$APPS"/*.apk; do echo "$(basename $f): $(adb install -r -g $f | tail -1)"; done
