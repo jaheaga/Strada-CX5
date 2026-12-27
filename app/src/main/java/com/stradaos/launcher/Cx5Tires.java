@@ -94,7 +94,7 @@ final class Cx5Tires {
 
     /** El byte número «n» (desde 0) después del código. */
     static int value(String reply, int did, int n) {
-        String k = String.format(Locale.US, "62%04X", did), s = reply.replaceAll("[^0-9A-F]", "");
+        String k = String.format(Locale.US, "62%04X", did), s = reply.replaceAll("[0-9A-F]:", "").replaceAll("[^0-9A-F]", "");   // sin el número de trama «1:»
         int i = s.indexOf(k);
         int at = i + 6 + 2 * n;
         if (i < 0 || at + 2 > s.length()) return -1;
