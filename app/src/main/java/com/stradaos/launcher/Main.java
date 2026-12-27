@@ -7338,7 +7338,7 @@ public class Main extends Activity {
         if ((f || g) && winLast != null) {
             if (f) winLearn();
             if (how == 0 && winCorner && MapWin.known(this, winLast)) how = 2;
-            e = how == 2 ? MapWin.corner(this, winLast, winForm()) : MapWin.full(this, winLast, how == 1);
+            e = how == 2 ? MapWin.corner(this, winLast, winForm(), winSent) : MapWin.full(this, winLast, how == 1);
             MapWin.cover(this);
         }
         winHow = e == null ? how : 0;
@@ -7492,7 +7492,7 @@ public class Main extends Activity {
             if (!winLast.equals(q)) {
                 winShown = false;
                 winFocus(true);
-                if (winCorner) MapWin.corner(this, winLast, winForm()); else MapWin.full(this, winLast, false);
+                if (winCorner) MapWin.corner(this, winLast, winForm(), winSent); else MapWin.full(this, winLast, false);
                 android.util.Log.i("StradaVentana", "detrás: se abre otra app");
             }
         }

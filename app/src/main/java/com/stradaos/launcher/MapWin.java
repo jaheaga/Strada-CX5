@@ -164,11 +164,18 @@ final class MapWin {
      * Último recurso para esconderla donde flota siempre encima y no acepta pasar a pantalla completa: se saca por la esquina de
      * abajo a la derecha. Mover la ventana con su número sí funciona en Samsung. Android deja a la vista una puntica (48 x 32 dp).
      */
-    static String corner(Activity a, String pkg, int form) {
+    static String corner(Activity a, String pkg, int form) { return corner(a, pkg, form, null); }
+
+    /**
+     * was (fork): donde estaba. Sale con el mismo tamaño: encogerla y agrandarla hacía que Waze a veces no volviera a dibujar
+     * (hueco negro; TS10S, 27 dic. 2026: dos idas y vueltas a Ajustes seguidas bastaban).
+     */
+    static String corner(Activity a, String pkg, int form, Rect was) {
         if (!known(a, pkg)) return "sin número";
         android.graphics.Point z = new android.graphics.Point();
         a.getWindowManager().getDefaultDisplay().getRealSize(z);
-        return place(a, pkg, new Rect(z.x - 1, z.y - 1, z.x - 1 + z.x / 2, z.y - 1 + z.y / 2), form);
+        int w = was != null && was.width() > 0 ? was.width() : z.x / 2, h = was != null && was.height() > 0 ? was.height() : z.y / 2;
+        return place(a, pkg, new Rect(z.x - 1, z.y - 1, z.x - 1 + w, z.y - 1 + h), form);
     }
 
     private static String place(Context c, String pkg, Rect r, int form) {
