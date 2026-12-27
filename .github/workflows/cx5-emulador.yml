@@ -36,7 +36,7 @@ jobs:
           arch: x86_64
           target: default
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096 -skin 1920x720
           emulator-boot-timeout: 600
           script: bash .github/scripts/cx5/recorrido.sh "$(ls app/build/outputs/apk/debug/*.apk | head -1)" /tmp/apps capturas
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -22,6 +22,8 @@ adb shell setprop qemu.hw.mainkeys 1
 # la barra de estado de la TS10S mide 39 dp
 adb shell cmd overlay fabricate --target android --name barra android:dimen/status_bar_height 0x05 0x2701 && adb shell cmd overlay enable --user 0 com.android.shell:barra
 adb shell wm size 1920x720; adb shell wm density 240; sleep 4
+echo "pantalla: $(adb shell dumpsys window displays | tr -d '\r' | grep -oE 'cur=[0-9x]+ app=[0-9x]+' | head -1) · barra: $(adb shell cmd overlay lookup android android:dimen/status_bar_height | tail -1) · ventanas libres: $(adb shell settings get global enable_freeform_support)" | tee -a "$R"
+adb shell dumpsys window displays | grep -q 'cur=1920x720' || { echo "FALLA | la pantalla no quedó en 1920x720" | tee -a "$R"; exit 1; }
 for f in "$APPS"/*.apk; do echo "$(basename $f): $(adb install -r -g $f | tail -1)"; done
 adb install -r -g "$APK" | tail -1
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow
@@ -38,6 +40,8 @@ adb shell am start -n com.google.android.apps.youtube.music/falso.A >/dev/null; 
 adb shell am start -n com.tw.bt/falso.A >/dev/null; sleep 2
 adb shell am start -n $A >/dev/null; sleep 14
 sim fuente 8 2
+hook ventana:info 3
+adb logcat -d -s StradaVentana:I | grep -q 'estado .*abierta=true' && echo 'BIEN  | el mapa simulado abrió en su ventana' >> "$R" || echo 'FALLA | el mapa simulado no abrió en su ventana' >> "$R"
 for MODO in oscuro claro; do
   hook tema:$MODO 7
   foto $MODO-inicio; ve "Rikarena|LiSA|larguísimo.* suena" "$MODO: canción del celular"
