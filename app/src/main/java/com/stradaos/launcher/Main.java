@@ -14474,7 +14474,7 @@ public class Main extends Activity {
             double km = o.optDouble("km", 0);
             boolean near = taskDays(o) > 0 && taskDaysLeft(o) <= Math.min(30, taskDays(o) * 0.1) || km > 0 && prefs.contains("odo_base_km") && taskKmLeft(o) < 500;
             String t = o.optString("t", ""), name = o.optString("n", "").length() > 0 ? taskName(o)
-                : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Técnico-mecánica") : taskName(o);
+                : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Revisión técnica") : taskName(o);
             m.add(new Object[]{taskFrac(o), "m" + n++, name, taskLeftText(o), near});
         }
         java.util.Collections.sort(m, new java.util.Comparator<Object[]>() { public int compare(Object[] a, Object[] b) { return Double.compare((Double) a[0], (Double) b[0]); } });

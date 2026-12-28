@@ -34,6 +34,8 @@ final class CarCard {
     private final int text, soft;
     final TextView speed;
     private final TextView state, trip;
+    private final float tileU;   // ancho de un cuadro, en unidades y en píxeles
+    private final int tileW;
     private final LinearLayout[] box = new LinearLayout[TILES];
     private final TextView[] label = new TextView[TILES], value = new TextView[TILES];
     private final String[] shown = new String[TILES];
@@ -71,6 +73,8 @@ final class CarCard {
         place(card, sp, p, top, sw, th);
 
         float x0 = p + sw + gap, tw = (w - p - x0 - gap) / 2, bh = (th - gap) / 2;
+        tileU = tw;
+        tileW = px(tw);
         for (int i = 0; i < TILES; i++) {
             LinearLayout b = box[i] = new LinearLayout(c);
             b.setGravity(Gravity.CENTER_VERTICAL);
@@ -103,10 +107,20 @@ final class CarCard {
         if (it == null) return;
         set(label[i], it.label);
         set(value[i], it.value);
+        fit(i);
         value[i].setTextColor(it.level > 0 ? color(it.level) : text);
         if (!other) return;
         label[i].setAlpha(0f); label[i].animate().alpha(1f).setDuration(350);
         value[i].setAlpha(0f); value[i].animate().alpha(1f).setDuration(350);
+    }
+
+    /** Una palabra que no cabe a lo ancho se partiría por la mitad: antes se achica un poco la letra del nombre. */
+    private void fit(int i) {
+        TextView l = label[i];
+        float full = 12.5f * s * font, room = tileW - px(26) - Math.min(px(tileU * 0.62f), value[i].getPaint().measureText(value[i].getText().toString())) - 2, wide = 0;
+        l.setTextSize(TypedValue.COMPLEX_UNIT_PX, full);
+        for (String w : l.getText().toString().split(" ")) wide = Math.max(wide, l.getPaint().measureText(w));
+        if (wide > room && room > 0) l.setTextSize(TypedValue.COMPLEX_UNIT_PX, full * Math.max(0.8f, room / wide));
     }
 
     /**
