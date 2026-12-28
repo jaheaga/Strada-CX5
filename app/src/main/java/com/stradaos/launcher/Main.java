@@ -14396,7 +14396,7 @@ public class Main extends Activity {
         boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
         int dl = !open ? 0 : currentKmh() > 5 ? 2 : 1;
         if (open && (worst == null || worst.level <= dl)) { st = ((d & Cx5Car.DRIVER) != 0 && (Cx5Car.flags & Cx5Car.LIGHTS) != 0 && dl == 1 ? I18n.t("Luces encendidas") + " · " : "") + aaDoorsText(d); level = dl; }
-        else if (worst != null) { st = worst.label + ": " + worst.value; level = worst.level; used = worst; }
+        else if (worst != null) { st = worst.head != null ? worst.head : worst.label + ": " + worst.value; level = worst.level; used = worst; }
         else if (!soon.isEmpty() && turn % (soon.size() + 1) > 0) {
             CarCard.Item o = soon.get(turn % (soon.size() + 1) - 1);
             st = o.label + (o.level > 0 ? ": " : " " + I18n.t("en") + " ") + o.value;
@@ -14449,14 +14449,32 @@ public class Main extends Activity {
         if (!Float.isNaN(box)) aaAdd(l, "box", "Caja automática", Math.round(box) + " °C", 0);
         if (Cx5Car.flags >= 0) aaAdd(l, "lights", "Luces", (Cx5Car.flags & Cx5Car.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
         if (aaFresh(Obd.INTAKE)) aaAdd(l, Obd.INTAKE.key, Obd.INTAKE.label, Obd.INTAKE.full(), Obd.INTAKE.level);
+        for (CarCard.Item i : l) if (i.level > 0 && "volt".equals(i.key)) i.head = I18n.t(Obd.VOLT.value < 13 ? "Batería baja" : "La batería carga de más") + ": " + i.value;
         if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
         if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
         if (!Obd.running()) return l;
         List<String> codes = Obd.dtcs;
-        if (Obd.mil || !codes.isEmpty()) aaAdd(l, "dtc", "Falla del motor", codes.isEmpty() ? "Revisar" : codes.get(0), 1);
+        if (Obd.mil || !codes.isEmpty()) {
+            aaAdd(l, "dtc", "Falla del motor", codes.isEmpty() ? "Revisar" : codes.get(0), 1);
+            // qué es, no solo el código
+            String es = codes.isEmpty() ? null : DtcInfo.get(this, codes.get(0)).es;
+            if (es != null) l.get(l.size() - 1).head = codes.get(0) + ": " + I18n.t(es);
+        }
         for (Obd.Sensor o : Obd.ALL)
-            if (o.level > 0 && o != Obd.COOLANT && o != Obd.VOLT && o != Obd.FUEL && o != Obd.INTAKE && aaFresh(o)) aaAdd(l, o.key, o.label, o.full(), o.level);
+            if (o.level > 0 && o != Obd.COOLANT && o != Obd.VOLT && o != Obd.FUEL && o != Obd.INTAKE && aaFresh(o)) {
+                aaAdd(l, o.key, o.label, o.full(), o.level);
+                String say = aaPlain(o);
+                if (say != null) l.get(l.size() - 1).head = I18n.t(say);
+            }
         return l;
+    }
+
+    /** Los datos de mecánico, dichos para quien maneja. */
+    private static String aaPlain(Obd.Sensor o) {
+        if (o == Obd.STFT || o == Obd.LTFT) return o.value > 0 ? "Mezcla pobre: le falta gasolina o le entra aire de más" : "Mezcla rica: está gastando gasolina de más";
+        if (o == Obd.LOAD) return "El motor va muy exigido";
+        if (o == Obd.RPM) return "Revoluciones muy altas";
+        return null;
     }
 
     private int aaRangeShown;

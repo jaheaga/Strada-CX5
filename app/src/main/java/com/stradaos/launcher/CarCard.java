@@ -23,6 +23,7 @@ final class CarCard {
     static final class Item {
         final String key, label, value;
         final int level;
+        String head;   // lo mismo dicho en una frase, para el renglón de arriba; null: «nombre: dato»
         Item(String key, String label, String value, int level) { this.key = key; this.label = label; this.value = value; this.level = level; }
     }
 
