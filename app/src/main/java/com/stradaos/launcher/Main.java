@@ -13358,8 +13358,10 @@ public class Main extends Activity {
                 // fork (idea del dueño): la barra es otra tarjeta, a la altura del mapa; la hora queda afuera, en la franja de los
                 // íconos de Android. Un poco más ancha, con parte del aire que se le deja a la ventana del mapa
                 aaRailTop = mapY; aaRailEnd = mapY + mapH;
-                aaRailW = aaDockW + 6;
-                aaRailX = aaRailLeft ? 3 : W0 - 3 - aaRailW;
+                if (aaMapPad(aaRailLeft) > 5) {   // con las otras tarjetas al lado no hay de dónde
+                    aaRailW = aaDockW + 6;
+                    aaRailX = aaRailLeft ? 3 : W0 - 3 - aaRailW;
+                }
             }
         }
         cardH = mapH; rowY = mapY; insL = insR = 0;
@@ -13433,7 +13435,7 @@ public class Main extends Activity {
 
     private FrameLayout aaMapBtn(float size) {
         FrameLayout f = aaMapHit = new FrameLayout(this), tile = new FrameLayout(this);
-        GradientDrawable d = round(Aauto.tile(LIGHT), size / 2f);
+        GradientDrawable d = round(Aauto.soft(LIGHT), size / 2f);
         d.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
         tile.setBackground(d);
         aaMapIv = new ImageView(this);
@@ -13544,7 +13546,7 @@ public class Main extends Activity {
     clock.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
     clock.setGravity(Gravity.CENTER);
     clock.setSingleLine(true);
-    place(board, clock, x, y + 8, rw, 28);
+    place(board, clock, x, aaMapCard ? Math.min(y + 8, Math.max(0, aaRailTop - 28)) : y + 8, rw, 28);   // con la tarjeta a la altura del mapa, encima de ella
 
     dateTv = tv("", 11.5f, SOFT, true);
     dateTv.setSingleLine(false);
@@ -13644,13 +13646,13 @@ public class Main extends Activity {
     strada.setPadding(edge, edge, edge, edge);
     aaSetBtn(strada, btnSz, "Strada", "Ajustes de Strada", x, setY, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
     FrameLayout gear = circleIcon("settings", btnSz, btnSz * 0.72f, 0);
-    GradientDrawable gd = round(Aauto.tile(LIGHT), btnSz / 2f);
+    GradientDrawable gd = round(Aauto.soft(LIGHT), btnSz / 2f);
     gd.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
     gear.setBackground(gd);
     aaSetBtn(gear, btnSz, "Android", "Ajustes de Android", x, setY + setH, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSlot(4); } });
 
     FrameLayout apps = circleIcon("apps", btnSz, btnSz * 0.82f, 0);
-    GradientDrawable ad = round(Aauto.tile(LIGHT), btnSz / 2f);
+    GradientDrawable ad = round(Aauto.soft(LIGHT), btnSz / 2f);
     ad.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
     apps.setBackground(ad);
     aaSetBtn(apps, btnSz, "Apps", "Apps", x, setY + setH * 2, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
@@ -13679,7 +13681,7 @@ public class Main extends Activity {
             String id = t.substring(t.indexOf(':') + 1);
             FrameLayout tile = new FrameLayout(this);
             // fork: el mismo círculo y el mismo tamaño de ícono que el engranaje de abajo
-            GradientDrawable td = round(Aauto.tile(LIGHT), tsz / 2f);
+            GradientDrawable td = round(Aauto.soft(LIGHT), tsz / 2f);
             td.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
             tile.setBackground(td);
             View g;
