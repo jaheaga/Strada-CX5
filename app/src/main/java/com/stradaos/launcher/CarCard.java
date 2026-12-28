@@ -35,8 +35,7 @@ final class CarCard {
     private final int text, soft;
     final TextView speed;
     private final TextView state, trip;
-    private final float tileU;   // ancho de un cuadro, en unidades y en píxeles
-    private final int tileW;
+    private final int tileW;   // ancho de un cuadro, en píxeles
     private final LinearLayout[] box = new LinearLayout[TILES];
     private final TextView[] label = new TextView[TILES], value = new TextView[TILES];
     private final String[] shown = new String[TILES];
@@ -74,7 +73,6 @@ final class CarCard {
         place(card, sp, p, top, sw, th);
 
         float x0 = p + sw + gap, tw = (w - p - x0 - gap) / 2, bh = (th - gap) / 2;
-        tileU = tw;
         tileW = px(tw);
         for (int i = 0; i < TILES; i++) {
             LinearLayout b = box[i] = new LinearLayout(c);
@@ -116,16 +114,27 @@ final class CarCard {
         value[i].setAlpha(0f); value[i].animate().alpha(1f).setDuration(350);
     }
 
-    /** Una palabra que no cabe a lo ancho se partiría por la mitad: antes se achica un poco la letra del nombre. */
+    /**
+     * Con la letra grande de Ajustes, «39,0 km/gal» y «Consumo promedio» no caben juntos: se achican los dos lo justo, primero el dato
+     * hasta dejarle al nombre la palabra más larga entera. Medido en la TS10S del CX-5, que salía «Con / sumo…» y «39.0 km/…».
+     */
     private void fit(int i) {
-        TextView l = label[i];
-        float full = 12.5f * s * font, room = tileW - px(26) - Math.min(px(tileU * 0.62f), value[i].getPaint().measureText(value[i].getText().toString())) - 2, wide = 0;
+        TextView l = label[i], v = value[i];
+        float lf = 12.5f * s * font, vf = 17 * s * font, room = tileW - px(28) - 4;
         android.text.TextPaint p = new android.text.TextPaint(l.getPaint());
-        p.setTextSize(full);
-        for (String w : l.getText().toString().split(" ")) wide = Math.max(wide, p.measureText(w));
-        float z = wide > room && room > 0 ? full * Math.max(0.8f, room / wide) : full;
-        if (Math.abs(z - l.getTextSize()) > 0.1f) l.setTextSize(TypedValue.COMPLEX_UNIT_PX, z);
+        p.setTextSize(lf);
+        float word = 0;
+        for (String w : l.getText().toString().split(" ")) word = Math.max(word, p.measureText(w));
+        p = new android.text.TextPaint(v.getPaint());
+        p.setTextSize(vf);
+        float data = p.measureText(v.getText().toString());
+        float k = word + data > room ? Math.max(0.62f, room / (word + data)) : 1;
+        v.setMaxWidth(tileW);
+        size(l, lf * k);
+        size(v, vf * k);
     }
+
+    private static void size(TextView t, float z) { if (Math.abs(z - t.getTextSize()) > 0.1f) t.setTextSize(TypedValue.COMPLEX_UNIT_PX, z); }
 
     /** Un vencimiento, vaya cerca o no: se turna con lo demás, nunca se queda fijo. */
     static boolean due(Item i) { return i.key.startsWith("maint"); }
