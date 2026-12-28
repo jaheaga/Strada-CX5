@@ -46,6 +46,11 @@ final class TwSource {
     /** La radio manda en la tarjeta: está sonando (lo del celular no se oye aunque avance) o se pausó desde ahí. */
     static boolean radioOn() { return source == RADIO || heldAt > 0; }
 
+    /** La canción del celular avanza sin oírse: está puesta la radio, o suena una app de la pantalla. */
+    static boolean btMuted() {
+        return radioOn() || known() && source != BT && android.os.Build.VERSION.SDK_INT >= 21 && MediaWatcher.appOn;
+    }
+
     /** La persona eligió el celular: se pide ya, esté sonando o en pausa; si queda en pausa, claim la reanuda. */
     static boolean takeBt(Context c) {
         if (!known() || !open()) return false;

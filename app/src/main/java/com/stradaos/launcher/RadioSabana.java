@@ -53,7 +53,7 @@ final class RadioSabana {
         {"9630", "La Más Buena", "buena", "masbuena.jpg", "5.02", "-74.00", "35"},
         {"10740", "Catedral Stereo", "cated", "catedral.jpg", "5.02", "-74.00", "15"},
         {"10340", "La Joya", "joya", "lajoya.jpg", "4.92", "-74.03", "35"},
-        {"10640", "Luna Estéreo", "luna", "luna.png", "4.86", "-74.06", "15"},
+        {"10640", "Luna Estéreo", "luna", "luna.png", "4.86", "-74.06", "22"},
         {"9950", "El Dorado Radio", "dorado", "eldorado.png", "4.99", "-73.87", "45"},
         {"9560", "Sopó FM", "sopo", "", "4.91", "-73.94", "35"},
         {"8830", "La Voz del Agua", "agua", "", "5.06", "-73.98", "15"},
@@ -86,7 +86,7 @@ final class RadioSabana {
     private static final long EVERY = 60000;
     private static long checkedAt;      // 0 = nunca
     private static int sureFreq;        // dial en el que el RDS ya confirmó cuál es
-    private static Station sure;
+    private static String[] sure;
     private static double[] here;
 
     /** La de ese dial que transmite más cerca; null = no se sabe, estamos lejos o el RDS dice que es otra. Hilo principal. */
@@ -99,15 +99,19 @@ final class RadioSabana {
             if (Integer.parseInt(s[0]) != freq) continue;
             if (r == null) r = CoverFetch.norm(rds).replaceAll("[^a-z0-9]", "");
             if (r.length() >= 3 && !r.contains(s[2])) continue;
-            double[] at = where(c);
-            if (at == null) return null;
-            float km = RadioLogo.km(at, Double.parseDouble(s[4]), Double.parseDouble(s[5]));
+            float km = km(c, s);
             if (km <= Integer.parseInt(s[6]) && (best == null || km < near)) { best = s; near = km; }
         }
-        if (best == null) return sure;   // ya se supo cuál es: lo que manda ahora es un lema o una canción
-        Station found = new Station(best[1], best[3]);
-        if (r.length() >= 3) { sureFreq = freq; sure = found; }
-        return found;
+        if (best == null) {   // ya se supo cuál es: lo que manda ahora es un lema o una canción. Salvo que el carro ya esté lejos
+            if (sure == null || km(c, sure) > Integer.parseInt(sure[6])) return null;
+            best = sure;
+        } else if (r.length() >= 3) { sureFreq = freq; sure = best; }
+        return new Station(best[1], best[3]);
+    }
+
+    private static float km(Context c, String[] s) {
+        double[] at = where(c);
+        return at == null ? Float.MAX_VALUE : RadioLogo.km(at, Double.parseDouble(s[4]), Double.parseDouble(s[5]));
     }
 
     /** Recién encendido no hay ubicación: vale la última, guardada en la unidad con 1 km de precisión. */

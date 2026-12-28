@@ -17777,7 +17777,7 @@ public class Main extends Activity {
     private void showTrack(NowPlaying.Track t) {
         long now = SystemClock.elapsedRealtime();
         // fork: con la radio puesta (o en pausa), ni el celular ni una app en pausa le quitan la tarjeta a la emisora
-        if (TwSource.radioOn() && "bt".equals(t.origin)) return;
+        if (TwSource.btMuted() && "bt".equals(t.origin)) return;
         if (TwRadio.owns() && !TwRadio.ORIGIN.equals(t.origin) && !Boolean.TRUE.equals(t.playing)
             && (curOrigin == null || TwRadio.ORIGIN.equals(curOrigin))) return;
         // 2.58: el celular en pausa no le quita la tarjeta a lo que está sonando en la pantalla (solo Bluetooth de fábrica)
