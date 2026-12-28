@@ -20284,7 +20284,7 @@ public class Main extends Activity {
         if (carFaultsAsking) return;
         carFaultsAsking = true;
         CarFaults.request();
-        toast("Preguntando a los computadores del carro. Tarda hasta un minuto…");
+        toast("Preguntando a los computadores del carro. La primera vez tarda hasta dos minutos…");
         final long t0 = SystemClock.elapsedRealtime();
         h.postDelayed(new Runnable() { public void run() {
             String r = CarFaults.result;
