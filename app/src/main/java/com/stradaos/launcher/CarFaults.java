@@ -29,9 +29,6 @@ final class CarFaults {
         {"C2005", "▸ motor del freno de parqueo, trasero derecho"}, {"C2006", "▸ motor del freno de parqueo, trasero izquierdo"},
         {"U2000", "▸ motor del freno de parqueo recalentado"}, {"U0417", "el freno de parqueo manda una señal errada"},
         {"C1020", "▸ el freno de parqueo recibe una señal errada del computador de los frenos"},
-        {"U3000", "▸ módulo del freno de parqueo, o quedó en modo de mantenimiento"}, {"U3001", "▸ módulo del freno de parqueo"},
-        {"U3003", "▸ voltaje fuera de lo normal en el freno de parqueo: revisar batería y conexiones"},
-        {"U3006", "▸ poco voltaje en el freno de parqueo: revisar batería y conexiones"}, {"U3007", "▸ poco voltaje en el freno de parqueo: revisar batería y conexiones"},
         {"C0030", "▸ sensor de velocidad, rueda delantera izquierda"}, {"C0031", "▸ sensor de velocidad, rueda delantera izquierda"},
         {"C0033", "▸ sensor de velocidad, rueda delantera derecha"}, {"C0034", "▸ sensor de velocidad, rueda delantera derecha"},
         {"C0036", "▸ sensor de velocidad, rueda trasera izquierda"}, {"C0037", "▸ sensor de velocidad, rueda trasera izquierda"},
@@ -119,6 +116,8 @@ final class CarFaults {
         DtcInfo.Entry e = DtcInfo.get(c, code);
         if (e.es != null) return ": " + I18n.t(e.es);
         if (e.en != null) return ": " + e.en;
+        // estos los usa cada computador para lo suyo: no se le puede achacar al freno de parqueo lo que diga el radio
+        if (code.startsWith("U300")) return ": " + I18n.t("falla interna o de voltaje de ese mismo computador");
         return code.startsWith("U0") || code.startsWith("U1") ? ": " + I18n.t("comunicación entre computadores") : "";
     }
 }
