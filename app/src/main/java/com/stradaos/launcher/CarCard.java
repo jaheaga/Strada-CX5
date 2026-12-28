@@ -85,6 +85,7 @@ final class CarCard {
             b.addView(label[i], new LinearLayout.LayoutParams(0, -2, 1f));
             value[i] = tv(17, text, true, 1);
             value[i].setGravity(Gravity.RIGHT);
+            value[i].setPadding(0, 0, px(1), 0);   // si no, la última letra sale recortada
             value[i].setMaxWidth(px(tw * 0.62f));   // con letra grande, que al nombre le quede sitio
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(-2, -2);
             vl.leftMargin = px(6);
