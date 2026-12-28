@@ -1,0 +1,45 @@
+package com.stradaos.launcher;
+
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+
+/**
+ * Fork: los kilómetros y el tiempo del viaje de ahora, para la tarjeta del carro. Suma lo mismo que el kilometraje (escáner o GPS),
+ * así que también cuenta con otra app encima. Más de media hora sin moverse es otro viaje, aunque la pantalla solo haya dormido.
+ */
+final class CarTrip {
+    private CarTrip() { }
+
+    private static final long NEW = 30 * 60000L, STOP = 3 * 60000L;   // una parada más larga que STOP no suma tiempo
+    private static double m;
+    private static long ms, movedAt, savedAt;   // movedAt: del reloj que no se puede cambiar; 0 = no se ha movido
+    private static boolean loaded;
+
+    static void add(SharedPreferences p, float meters) {
+        load(p);
+        long now = SystemClock.elapsedRealtime();
+        if (!fresh()) { m = 0; ms = 0; movedAt = 0; }
+        if (movedAt > 0 && now - movedAt <= STOP) ms += now - movedAt;
+        movedAt = now;
+        m += meters;
+        if (now - savedAt < 20000) return;
+        savedAt = now;
+        p.edit().putFloat("car_trip_m", (float) m).putLong("car_trip_ms", ms).putLong("car_trip_at", System.currentTimeMillis()).apply();
+    }
+
+    /** Si Android cerró la app a mitad de viaje, sigue desde donde iba. */
+    static void load(SharedPreferences p) {
+        if (loaded) return;
+        loaded = true;
+        long ago = System.currentTimeMillis() - p.getLong("car_trip_at", 0);
+        if (ago >= NEW) return;
+        m = p.getFloat("car_trip_m", 0);
+        ms = p.getLong("car_trip_ms", 0);
+        movedAt = Math.max(1, SystemClock.elapsedRealtime() - Math.max(0, ago));   // negativo: la fecha de la pantalla aún no se corrige
+    }
+
+    static boolean fresh() { return movedAt > 0 && SystemClock.elapsedRealtime() - movedAt < NEW; }
+
+    static float km() { return fresh() ? (float) (m / 1000) : 0; }
+    static int minutes() { return (int) (ms / 60000); }
+}

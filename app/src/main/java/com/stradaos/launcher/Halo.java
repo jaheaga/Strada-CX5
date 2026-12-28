@@ -711,9 +711,6 @@ final class Halo {
             long at = p.getLong("hl_trip_at", 0);
             if (wall - at >= 0 && wall - at < GAP) { m = p.getFloat("hl_trip_m", 0); ms = p.getLong("hl_trip_ms", 0); }
         }
-        /** Fork: para la tarjeta del carro. Los minutos son en marcha. */
-        static float km() { return (float) (m / 1000); }
-        static int minutes() { return (int) (ms / 60000); }
         static void reset(SharedPreferences p) { m = 0; ms = 0; loaded = true; p.edit().remove("hl_trip_m").remove("hl_trip_ms").remove("hl_trip_at").apply(); }
 
         static String[] value(int i, boolean mph, java.util.Locale lc) {

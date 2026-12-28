@@ -57,7 +57,7 @@ from xml.sax.saxutils import escape
 now=int(time.time()*1000); d=86400000
 m=[{"t":"insurance","km":0,"mo":12,"ld":now-20*d},{"t":"inspection","km":0,"mo":12,"ld":now-295*d},{"t":"x","n":"Seguro todo riesgo del carro","km":0,"mo":12,"ld":now-340*d}]
 x='<string name="maint">'+escape(json.dumps(m))+'</string><boolean name="oil_on" value="true"/><float name="odo_base_km" value="50000"/><float name="oil_last_km" value="43500"/><float name="oil_interval_km" value="10000"/>'
-x+='<float name="hl_trip_m" value="12400"/><long name="hl_trip_ms" value="1500000"/><long name="hl_trip_at" value="%d"/>'%now
+x+='<float name="car_trip_m" value="12400"/><long name="car_trip_ms" value="1500000"/><long name="car_trip_at" value="%d"/>'%now
 s=open('/tmp/launcher.xml').read(); open('/tmp/launcher.xml','w').write(s.replace('</map>',x+'</map>'))
 PY
 adb push /tmp/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml

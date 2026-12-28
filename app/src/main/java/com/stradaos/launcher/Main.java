@@ -2757,6 +2757,7 @@ public class Main extends Activity {
 
     /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
     private void odoAdd(float d) {
+        CarTrip.add(prefs, d);
         odoPending += d;
         long now = SystemClock.elapsedRealtime();
         if (odoPending >= 200 || now - odoSavedAt > 60000) {
@@ -14343,7 +14344,7 @@ public class Main extends Activity {
     private TextView aaRailClock;
     private CarCard aaCarCard;
     private long aaCx5Asked, aaTurnAt;
-    private int aaTurn;
+    private String aaTurnKey;   // qué dato tiene el cuadro que rota
 
     private void buildAautoCx5(float x, float y, float w, float hh) {
         FrameLayout card = aautoCard(x, y, w, hh);
@@ -14353,7 +14354,7 @@ public class Main extends Activity {
         gpsDot = new View(this); gpsTv = tv("GPS", 10, MUTED, false);   // no se ven, pero showSpeed los usa junto con speedTv
         speedTv = aaCarCard.speed;   // la velocidad la pone showSpeed, como en los demás temas
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_CX5); } });
-        Halo.Trip.load(prefs, System.currentTimeMillis());
+        CarTrip.load(prefs);
         aaCx5Paint();
         h.removeCallbacks(aaCx5Tick);
         if (resumed) h.post(aaCx5Tick);   // en pausa lo arranca onResume
@@ -14364,9 +14365,11 @@ public class Main extends Activity {
         if (aaCarCard == null) return;
         boolean rotate = prefs.getBoolean("cx5_rotate", true);
         long now = SystemClock.elapsedRealtime();
-        if (rotate && now - aaTurnAt >= 7500) { aaTurnAt = now; aaTurn++; }
+        boolean turn = rotate && now - aaTurnAt >= 7500;
+        if (turn) aaTurnAt = now;
         List<CarCard.Item> all = aaItems();
-        CarCard.Item[] four = CarCard.choose(all, rotate ? aaTurn : 0);
+        CarCard.Item[] four = CarCard.choose(all, aaTurnKey, turn);
+        aaTurnKey = four[3] == null ? null : four[3].key;
         for (int i = 0; i < four.length; i++) aaCarCard.put(i, four[i]);
         aaHead(all);
     }
@@ -14374,18 +14377,20 @@ public class Main extends Activity {
     /** El renglón de arriba: lo que está mal, lo que está por vencer o que todo está en orden; a la derecha, el viaje. */
     private void aaHead(List<CarCard.Item> all) {
         int d = Cx5Car.doors, level = 0;
-        String st = I18n.t(Cx5Car.count > 0 ? "Todo en orden" : "Esperando los datos del carro");
+        String st = I18n.t(d >= 0 && !Float.isNaN(Cx5Car.coolant) ? "Todo en orden" : "Esperando los datos del carro");
         CarCard.Item worst = null, soon = null;
         for (CarCard.Item i : all) {
             if (i.level > (worst == null ? 0 : worst.level)) worst = i;
             if (soon == null && i.key.startsWith("maint!")) soon = i;
         }
-        if (d >= 0 && (d & Cx5Car.ANY) != 0) { st = I18n.t(Cx5Car.doorsText()); level = currentKmh() > 5 ? 2 : 1; }
+        boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
+        int dl = !open ? 0 : currentKmh() > 5 ? 2 : 1;
+        if (open && (worst == null || worst.level <= dl)) { st = I18n.t(Cx5Car.doorsText()); level = dl; }
         else if (worst != null) { st = worst.label + ": " + worst.value; level = worst.level; }
         else if (soon != null) st = soon.label + ": " + soon.value;
         String tr = "";
-        float km = Halo.Trip.km();
-        int min = Halo.Trip.minutes();
+        float km = CarTrip.km();
+        int min = CarTrip.minutes();
         if (km >= 0.5f) tr = fmtTrip(km) + " · " + (min >= 60 ? min / 60 + " h " + min % 60 + " min" : min + " min");
         aaCarCard.head(st, level, tr);
     }
@@ -14414,7 +14419,7 @@ public class Main extends Activity {
         else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
         boolean fuel = aaFresh(Obd.FUEL);
         // aproximada, con el consumo acumulado: se redondea a 10 para no prometer más de lo que se sabe
-        if (fuel && Cx5Car.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + fmtDist(Math.round(Obd.FUEL.value / 100 * TANK_L * 100 / Cx5Car.avgFuel / 10) * 10), 0);
+        if (fuel && Cx5Car.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(), 0);
         try { aaMaint(l); } catch (Throwable ignored) { }
         if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
         if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
@@ -14427,13 +14432,21 @@ public class Main extends Activity {
         return l;
     }
 
+    private int aaRangeShown;
+    /** Aproximada: se redondea a 10 y no cambia por el vaivén de la gasolina en el tanque. */
+    private String aaRange() {
+        float v = toUnit(Obd.FUEL.value * TANK_L / Cx5Car.avgFuel);
+        if (Math.abs(v - aaRangeShown) > 12) aaRangeShown = Math.round(v / 10) * 10;
+        return I18n.integer(aaRangeShown) + " " + unit();
+    }
+
     private static void aaAdd(List<CarCard.Item> l, String key, String label, String value, int level) {
         l.add(new CarCard.Item(key, I18n.t(label), I18n.t(value), level));
     }
 
     /**
      * Los vencimientos, el más cercano primero, con el aceite entre ellos. Con «maint!» en la clave, ya casi toca: 30 días o
-     * 500 km (sacar una cita y renovar un papel toma tiempo).
+     * 500 km; si se hace seguido, el último 10 % (sacar una cita y renovar un papel toma tiempo).
      */
     private void aaMaint(List<CarCard.Item> l) {
         final List<Object[]> m = new ArrayList<Object[]>();   // {qué tan cerca, clave, nombre, lo que falta, ya casi}
@@ -14445,7 +14458,7 @@ public class Main extends Activity {
         int n = 0;
         for (org.json.JSONObject o : maint()) {
             double km = o.optDouble("km", 0);
-            boolean near = taskDays(o) > 0 && taskDaysLeft(o) <= 30 || km > 0 && prefs.contains("odo_base_km") && taskKmLeft(o) < 500;
+            boolean near = taskDays(o) > 0 && taskDaysLeft(o) <= Math.min(30, taskDays(o) * 0.1) || km > 0 && prefs.contains("odo_base_km") && taskKmLeft(o) < 500;
             String t = o.optString("t", ""), name = o.optString("n", "").length() > 0 ? taskName(o)
                 : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Tecnomecánica") : taskName(o);
             m.add(new Object[]{taskFrac(o), "m" + n++, name, taskLeftText(o), near});
@@ -16959,7 +16972,7 @@ public class Main extends Activity {
             feedMap(l);
             sunSpot(l.getLatitude(), l.getLongitude());
             saveLoc(l);
-            if (premium && (Prem.halo() || Prem.aauto())) Halo.Trip.fix(prefs, l.hasSpeed() ? l.getSpeed() * 3.6f : 0, l.hasAltitude() ? l.getAltitude() : Double.NaN);
+            if (premium && Prem.halo()) Halo.Trip.fix(prefs, l.hasSpeed() ? l.getSpeed() * 3.6f : 0, l.hasAltitude() ? l.getAltitude() : Double.NaN);
         }
         public void onStatusChanged(String p, int st, Bundle e) { }
         public void onProviderEnabled(String p) { }

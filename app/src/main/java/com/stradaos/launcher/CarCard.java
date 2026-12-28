@@ -80,6 +80,7 @@ final class CarCard {
             b.addView(label[i], new LinearLayout.LayoutParams(0, -2, 1f));
             value[i] = tv(17, text, true, 1);
             value[i].setGravity(Gravity.RIGHT);
+            value[i].setMaxWidth(px(tw * 0.62f));   // con letra grande, que al nombre le quede sitio
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(-2, -2);
             vl.leftMargin = px(6);
             b.addView(value[i], vl);
@@ -110,15 +111,16 @@ final class CarCard {
 
     /**
      * Qué va en cada cuadro: primero lo que está mal (rojo y luego ámbar), después lo fijo, y el último cuadro rota entre lo que
-     * no cupo. turn sube de a uno cada vez que toca rotar.
+     * no cupo: el que sigue de «last», el que estaba; con turn en false se queda ese mientras siga en la lista.
      */
-    static Item[] choose(List<Item> all, int turn) {
+    static Item[] choose(List<Item> all, String last, boolean turn) {
         List<Item> l = new ArrayList<Item>();
         for (int k = 2; k >= 0; k--) for (Item i : all) if (i.level == k) l.add(i);
         Item[] r = new Item[TILES];
         for (int i = 0; i < TILES - 1 && i < l.size(); i++) r[i] = l.get(i);
-        int rest = l.size() - (TILES - 1);
-        if (rest > 0) r[TILES - 1] = l.get(TILES - 1 + turn % rest);
+        int first = TILES - 1, rest = l.size() - first, at = -1;
+        for (int i = first; i < l.size(); i++) if (l.get(i).key.equals(last)) at = i - first;
+        if (rest > 0) r[first] = l.get(first + (at < 0 ? 0 : turn ? (at + 1) % rest : at));
         return r;
     }
 
