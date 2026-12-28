@@ -14347,7 +14347,7 @@ public class Main extends Activity {
     private TextView aaRailClock;
     private CarCard aaCarCard;
     private long aaCx5Asked, aaTurnAt;
-    private String aaTurnKey;   // qué dato tiene el cuadro que rota
+    private int aaTurn;
 
     private void buildAautoCx5(float x, float y, float w, float hh) {
         FrameLayout card = aautoCard(x, y, w, hh);
@@ -14370,28 +14370,33 @@ public class Main extends Activity {
         long now = SystemClock.elapsedRealtime();
         boolean turn = rotate && now - aaTurnAt >= 7500;
         if (turn) aaTurnAt = now;
+        if (turn) aaTurn++;
         List<CarCard.Item> all = aaItems();
-        CarCard.Item top = aaHead(all);
+        CarCard.Item top = aaHead(all, rotate ? aaTurn : 1);
         if (top != null) all.remove(top);   // ya se lee arriba
-        CarCard.Item[] four = CarCard.choose(all, aaTurnKey, turn);
-        aaTurnKey = four[3] == null ? null : four[3].key;
-        for (int i = 0; i < four.length; i++) aaCarCard.put(i, four[i]);
+        for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).key.startsWith("maint!")) all.remove(i);   // estos avisan arriba
+        aaCarCard.show(all, turn);
     }
 
-    /** El renglón de arriba: lo que está mal, lo que está por vencer o que todo está en orden; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
-    private CarCard.Item aaHead(List<CarCard.Item> all) {
+    /** El renglón de arriba: lo que está mal se queda hasta que se resuelva; si no, se turnan «Todo en orden» y lo que está por vencer; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
+    private CarCard.Item aaHead(List<CarCard.Item> all, int turn) {
         int d = Cx5Car.doors, level = 0;
         String st = I18n.t(d >= 0 && !Float.isNaN(Cx5Car.coolant) ? "Todo en orden" : "Esperando los datos del carro");
-        CarCard.Item worst = null, soon = null, used = null;
+        CarCard.Item worst = null, used = null;
+        List<CarCard.Item> soon = new ArrayList<CarCard.Item>();
         for (CarCard.Item i : all) {
-            if (i.level > (worst == null ? 0 : worst.level)) worst = i;
-            if (soon == null && i.key.startsWith("maint!")) soon = i;
+            if (i.key.startsWith("maint!")) soon.add(i);
+            else if (i.level > (worst == null ? 0 : worst.level)) worst = i;
         }
         boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
         int dl = !open ? 0 : currentKmh() > 5 ? 2 : 1;
         if (open && (worst == null || worst.level <= dl)) { st = aaDoorsText(d); level = dl; }
         else if (worst != null) { st = worst.label + ": " + worst.value; level = worst.level; used = worst; }
-        else if (soon != null) { st = soon.label + " " + I18n.t("en") + " " + soon.value; used = soon; }
+        else if (!soon.isEmpty() && turn % (soon.size() + 1) > 0) {
+            CarCard.Item o = soon.get(turn % (soon.size() + 1) - 1);
+            st = o.label + (o.level > 0 ? ": " : " " + I18n.t("en") + " ") + o.value;
+            level = o.level;
+        }
         String tr = "";
         float km = CarTrip.km();
         int min = CarTrip.minutes();

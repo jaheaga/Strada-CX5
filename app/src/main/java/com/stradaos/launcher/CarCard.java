@@ -99,7 +99,7 @@ final class CarCard {
     }
 
     /** Pone un dato en su cuadro; si cambió cuál es, entra suave. null: el cuadro queda vacío. */
-    void put(int i, Item it) {
+    private void put(int i, Item it) {
         box[i].setVisibility(it == null ? FrameLayout.INVISIBLE : FrameLayout.VISIBLE);
         String key = it == null ? null : it.key;
         boolean other = shown[i] != null && key != null && !key.equals(shown[i]);
@@ -123,19 +123,53 @@ final class CarCard {
         if (wide > room && room > 0) l.setTextSize(TypedValue.COMPLEX_UNIT_PX, full * Math.max(0.8f, room / wide));
     }
 
+    /** Un vencimiento, vaya cerca o no: se turna con lo demás, nunca se queda fijo. */
+    static boolean due(Item i) { return i.key.startsWith("maint"); }
+
+    private static boolean fixed(Item i) {
+        return i.level > 0 && !due(i) || "motor".equals(i.key) || "consumo".equals(i.key) || "viaje".equals(i.key) || "auto".equals(i.key);
+    }
+
+    private int next = TILES;   // a qué cuadro le toca cambiar
+
     /**
-     * Qué va en cada cuadro: primero lo que está mal (rojo y luego ámbar), después lo fijo, y el último cuadro rota entre lo que
-     * no cupo: el que sigue de «last», el que estaba; con turn en false se queda ese mientras siga en la lista.
+     * Reparte los datos: fijos, primero lo que está mal (rojo y luego ámbar) y después motor, consumo y autonomía, hasta tres;
+     * los cuadros que queden se turnan los demás, de a uno. turn: toca cambiar. Sin repetir ninguno.
      */
-    static Item[] choose(List<Item> all, String last, boolean turn) {
-        List<Item> l = new ArrayList<Item>();
-        for (int k = 2; k >= 0; k--) for (Item i : all) if (i.level == k) l.add(i);
+    void show(List<Item> all, boolean turn) {
+        List<Item> fix = new ArrayList<Item>(), rest = new ArrayList<Item>();
+        for (int k = 2; k >= 0; k--) for (Item i : all) if (i.level == k && fixed(i)) fix.add(i);
+        for (Item i : all) if (!fixed(i)) rest.add(i);
+        int n = Math.min(rest.isEmpty() ? TILES : TILES - 1, fix.size());
+        rest.addAll(0, fix.subList(n, fix.size()));
         Item[] r = new Item[TILES];
-        for (int i = 0; i < TILES - 1 && i < l.size(); i++) r[i] = l.get(i);
-        int first = TILES - 1, rest = l.size() - first, at = -1;
-        for (int i = first; i < l.size(); i++) if (l.get(i).key.equals(last)) at = i - first;
-        if (rest > 0) r[first] = l.get(first + (at < 0 ? 0 : turn ? (at + 1) % rest : at));
-        return r;
+        for (int i = 0; i < n; i++) r[i] = fix.get(i);
+        for (int i = n; i < TILES; i++) r[i] = find(rest, shown[i], r);
+        int free = TILES - n;
+        if (turn && rest.size() > free && free > 0) {
+            next = next + 1 >= TILES || next + 1 < n ? n : next + 1;
+            r[next] = after(rest, shown[next], r);
+        }
+        for (int i = n; i < TILES; i++) if (r[i] == null) r[i] = after(rest, shown[i], r);
+        for (int i = 0; i < TILES; i++) put(i, r[i]);
+    }
+
+    private static boolean has(Item[] r, Item x) { for (Item i : r) if (i == x) return true; return false; }
+
+    private static Item find(List<Item> l, String key, Item[] r) {
+        for (Item i : l) if (i.key.equals(key) && !has(r, i)) return i;
+        return null;
+    }
+
+    /** El que sigue de «key» y no está en otro cuadro; null si ya están todos. */
+    private static Item after(List<Item> l, String key, Item[] r) {
+        int at = -1;
+        for (int i = 0; i < l.size(); i++) if (l.get(i).key.equals(key)) at = i;
+        for (int k = 1; k <= l.size(); k++) {
+            Item i = l.get((at + k) % l.size());
+            if (!has(r, i)) return i;
+        }
+        return null;
     }
 
     private int color(int level) { return level > 1 ? (light ? 0xFFC62828 : 0xFFFF8A80) : light ? 0xFF9A4508 : 0xFFFFB74D; }
