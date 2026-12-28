@@ -14423,7 +14423,7 @@ public class Main extends Activity {
 
     private String fmtTrip(float km) {
         float v = toUnit(km);
-        return (v < 100 ? String.format(java.util.Locale.getDefault(), "%.1f", v) : String.valueOf(Math.round(v))) + " " + unit();
+        return (v < 100 ? String.format(I18n.loc, "%.1f", v) : String.valueOf(Math.round(v))) + " " + unit();
     }
 
     /** El dato del escáner es de ahora (los lentos se leen de vez en cuando). */
