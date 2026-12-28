@@ -202,7 +202,7 @@ final class TwRadio {
      * pasaba nada (la radio de fábrica, que los atendía, está deshabilitada). Pasa entre las favoritas; con menos de dos, busca emisora.
      */
     private static void wheel(int step) {
-        if (!owns()) return;   // con el celular o una app, lo atiende quien lo atendía
+        if (!owns() || !TwSource.isRadio()) return;   // con el celular, una app o la radio en pausa, lo atiende quien lo atendía
         java.util.List<RadioFavs.Fav> l = ctx == null ? null : RadioFavs.all(ctx);
         if (l == null || l.size() < 2) { command(step); return; }
         int now = goal != 0 ? goal : freq, at = -1;   // varios toques seguidos: desde donde va, no desde donde salió
@@ -250,9 +250,8 @@ final class TwRadio {
                 freq = f;
                 if (n.length() > 0) piece(n);
             } else if (m.what == MSG_KEY) {
-                int k = m.arg2 == KEY_NEXT || m.arg2 == KEY_PREV ? m.arg2 : m.arg1;
                 Log.i("TwRadio", "tecla " + m.arg1 + " " + m.arg2);
-                if (k == KEY_NEXT || k == KEY_PREV) wheel(k == KEY_NEXT ? 1 : -1);
+                if (m.arg2 == KEY_NEXT || m.arg2 == KEY_PREV) wheel(m.arg2 == KEY_NEXT ? 1 : -1);   // el código va en arg2, como lo lee com.tw.bt
                 return;
             } else if (m.what == MSG_RDS && m.obj instanceof String) piece(((String) m.obj).trim());
             else return;
