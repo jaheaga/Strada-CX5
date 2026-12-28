@@ -83,7 +83,8 @@ public class MediaWatcher {
      */
     private static boolean silent(MediaController m) {
         if (isRadio(m)) return TwRadio.owns() || TwSource.notRadio() && !TwSource.radioOn();   // con TwRadio, la emisora la pone ella
-        return TwSource.radioOn() && isTwBt(m);   // al revés: con la radio puesta, la canción del celular avanza sin oírse
+        // al revés: con la radio puesta o una app de la pantalla sonando, la canción del celular avanza sin oírse
+        return isTwBt(m) && (TwSource.radioOn() || appOn && TwSource.known() && !TwSource.isBt());
     }
 
     /** La sesión del Bluetooth de fábrica de Topway. */
