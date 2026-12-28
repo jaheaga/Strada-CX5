@@ -118,9 +118,11 @@ final class CarCard {
     private void fit(int i) {
         TextView l = label[i];
         float full = 12.5f * s * font, room = tileW - px(26) - Math.min(px(tileU * 0.62f), value[i].getPaint().measureText(value[i].getText().toString())) - 2, wide = 0;
-        l.setTextSize(TypedValue.COMPLEX_UNIT_PX, full);
-        for (String w : l.getText().toString().split(" ")) wide = Math.max(wide, l.getPaint().measureText(w));
-        if (wide > room && room > 0) l.setTextSize(TypedValue.COMPLEX_UNIT_PX, full * Math.max(0.8f, room / wide));
+        android.text.TextPaint p = new android.text.TextPaint(l.getPaint());
+        p.setTextSize(full);
+        for (String w : l.getText().toString().split(" ")) wide = Math.max(wide, p.measureText(w));
+        float z = wide > room && room > 0 ? full * Math.max(0.8f, room / wide) : full;
+        if (Math.abs(z - l.getTextSize()) > 0.1f) l.setTextSize(TypedValue.COMPLEX_UNIT_PX, z);
     }
 
     /** Un vencimiento, vaya cerca o no: se turna con lo demás, nunca se queda fijo. */

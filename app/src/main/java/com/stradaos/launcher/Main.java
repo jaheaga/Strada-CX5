@@ -2756,7 +2756,7 @@ public class Main extends Activity {
     }
 
     /** Fork: también se cuenta para el viaje de la tarjeta del carro, aunque no haya mantenimientos por kilómetros. */
-    private boolean odoOrTrip() { return odoNeeded() || premium && Prem.aauto() && Cx5Car.present(this); }
+    private boolean odoOrTrip() { return odoNeeded() || premium && Prem.aauto() && aaCarCard != null; }
 
     /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
     private void odoAdd(float d) {
@@ -2800,6 +2800,7 @@ public class Main extends Activity {
         double m = Obd.takeDistance();
         if (!obdOn() || obdDemoAddr()) return;
         if (odoFromCar()) {
+            if (m > 0) CarTrip.add(prefs, (float) m);
             float km = Obd.ODO.value;
             if (Math.abs(km - prefs.getFloat("odo_base_km", -1)) >= 0.1f || prefs.getFloat("odo_gps_m", 0) != 0 || odoPending != 0) {
                 odoPending = 0;
@@ -14348,6 +14349,7 @@ public class Main extends Activity {
     private CarCard aaCarCard;
     private long aaCx5Asked, aaTurnAt;
     private int aaTurn;
+    private boolean aaHeadBusy;   // el renglón de arriba lo ocupa algo que está mal
 
     private void buildAautoCx5(float x, float y, float w, float hh) {
         FrameLayout card = aautoCard(x, y, w, hh);
@@ -14358,6 +14360,7 @@ public class Main extends Activity {
         speedTv = aaCarCard.speed;   // la velocidad la pone showSpeed, como en los demás temas
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_CX5); } });
         CarTrip.load(prefs);
+        startOdo();   // el viaje también lo necesita
         aaCx5Paint();
         h.removeCallbacks(aaCx5Tick);
         if (resumed) h.post(aaCx5Tick);   // en pausa lo arranca onResume
@@ -14368,14 +14371,14 @@ public class Main extends Activity {
         if (aaCarCard == null) return;
         boolean rotate = prefs.getBoolean("cx5_rotate", true);
         long now = SystemClock.elapsedRealtime();
-        boolean turn = rotate && now - aaTurnAt >= 7500;
-        if (turn) aaTurnAt = now;
-        if (turn) aaTurn++;
+        boolean turn = now - aaTurnAt >= 7500;
+        if (turn) { aaTurnAt = now; aaTurn++; }
         List<CarCard.Item> all = aaItems();
-        CarCard.Item top = aaHead(all, rotate ? aaTurn : 1);
+        CarCard.Item top = aaHead(all, aaTurn);
         if (top != null) all.remove(top);   // ya se lee arriba
-        for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).key.startsWith("maint!")) all.remove(i);   // estos avisan arriba
-        aaCarCard.show(all, turn);
+        // los que ya casi vencen avisan arriba; si ahí hay algo mal, se turnan en los cuadros
+        if (!aaHeadBusy) for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).key.startsWith("maint!")) all.remove(i);
+        aaCarCard.show(all, turn && rotate);
     }
 
     /** El renglón de arriba: lo que está mal se queda hasta que se resuelva; si no, se turnan «Todo en orden» y lo que está por vencer; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
@@ -14397,6 +14400,7 @@ public class Main extends Activity {
             st = o.label + (o.level > 0 ? ": " : " " + I18n.t("en") + " ") + o.value;
             level = o.level;
         }
+        aaHeadBusy = open || worst != null;
         String tr = "";
         float km = CarTrip.km();
         int min = CarTrip.minutes();
