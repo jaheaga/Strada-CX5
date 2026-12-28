@@ -5367,7 +5367,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapTv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -13375,6 +13375,7 @@ public class Main extends Activity {
 
     /** Fork: el botón del mapa, en la barra: va y vuelve entre nuestro mapa y Waze o Maps; sostenido, se elige cuál. */
     private ImageView aaMapIv;
+    private TextView aaMapTv;
     private FrameLayout aaMapHit;
     private LinearLayout aaRailList;
 
@@ -13388,9 +13389,8 @@ public class Main extends Activity {
         FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams((int) (size * 0.72f * s), (int) (size * 0.72f * s));
         ip.gravity = Gravity.CENTER;
         tile.addView(aaMapIv, ip);
-        FrameLayout.LayoutParams tp = new FrameLayout.LayoutParams((int) (size * s), (int) (size * s));
-        tp.gravity = Gravity.CENTER;
-        f.addView(tile, tp);
+        aaMapTv = dockLabels ? tv("", RailNames.SIZE, SOFT, true) : null;
+        RailNames.put(f, tile, (int) (size * s), aaMapTv);
         f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (winReady()) winToggle(); else winPick(); } });
         f.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { winPick(); return true; } });
         aaMapLook(winReady() && winWant);
@@ -13404,18 +13404,10 @@ public class Main extends Activity {
         if (app != null) { aaMapIv.clearColorFilter(); aaMapIv.setImageDrawable(app); }
         else { aaMapIv.setImageBitmap(asset("ic/map.png")); aaMapIv.setColorFilter(Faro.pillIcon(LIGHT)); }
         aaMapHit.setContentDescription(app != null ? winLabel() : I18n.t("Mapa de StradaOS"));
+        if (aaMapTv != null) aaRailName(aaMapTv, app != null ? RailNames.app(winLabel()) : I18n.t("Mapa"));
     }
 
-    /** Fork: un botón de la barra con toda su franja como zona de toque, no solo el círculo. */
-    private FrameLayout aaHit(View inner, float size, String name, float x, float y, float w, float hh) {
-        FrameLayout f = new FrameLayout(this);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (size * s), (int) (size * s));
-        lp.gravity = Gravity.CENTER;
-        f.addView(inner, lp);
-        f.setContentDescription(I18n.t(name));
-        place(board, f, x, y, w, hh);
-        return f;
-    }
+    private void aaRailName(TextView t, String name) { RailNames.fit(t, name, RailNames.SIZE * s * FONT, (aaRailW - 2) * s); }
 
     /** Tarjeta de Aauto: redondeado translúcido con un borde fino y sombra suave como la de Faro (en claro y oscuro). */
     private FrameLayout aautoCard(float x, float y, float w, float hh) {
@@ -13462,15 +13454,16 @@ public class Main extends Activity {
         @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
     }
 
-    /** Un botón de ajustes con su nombre debajo; se toca en todo el espacio. */
+    /** Un botón fijo de abajo con su nombre; se toca en todo el espacio. */
     private View aaSetBtn(View icon, float size, String name, String desc, float x, float y, float w, float hh) {
         LinearLayout b = new LinearLayout(this);
         b.setOrientation(LinearLayout.VERTICAL);
         b.setGravity(Gravity.CENTER);
         b.addView(icon, new LinearLayout.LayoutParams((int) (size * s), (int) (size * s)));
-        TextView t = tv(name, 11.5f, SOFT, true);
+        TextView t = tv(name, RailNames.SIZE, SOFT, true);
         t.setGravity(Gravity.CENTER);
         t.setSingleLine(true);
+        aaRailName(t, I18n.t(name));
         b.addView(t, new LinearLayout.LayoutParams(-1, -2));
         b.setContentDescription(I18n.t(desc));
         place(board, b, x, y, w, hh);
@@ -13485,6 +13478,7 @@ public class Main extends Activity {
      */
     private void buildAautoDock() {
     aaMapIv = null;
+    aaMapTv = null;
     aaRailList = null;
     float rw = aaRailW;
     float x = aaRailX;
@@ -13572,25 +13566,29 @@ public class Main extends Activity {
     final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
 
     float baseBtnSz = Math.min(38 * ik, rw - 10);
-    final float cap = 15;   // el nombre bajo los dos botones de ajustes
-    float bottomH = (baseBtnSz * 3) + cap * 2 + 34;
+    final float cap = RailNames.CAP;       // el nombre bajo los tres botones fijos
+    final float nameH = dockLabels ? cap : 0;   // y bajo los demás, si están puestos en Ajustes
+    float bottomH = (baseBtnSz * 3) + cap * 3 + 34;
     float bottomBound = y + rh - bottomH;
     float availH = Math.max(0, bottomBound - topBound);
 
     // nunca más bajos que esto: con muchos, la barra se desliza en vez de encogerlos
-    float item = Math.max(50, Math.min(66, availH / Math.max(1, n)));
-    float tsz = Math.min(rw - 12, item - 10) * ik;
+    final float minItem = dockLabels ? 54 : 50;
+    float item = Math.max(minItem, Math.min(dockLabels ? Math.min((rw - 12) * ik, rw - 6) + nameH + 10 : 66, availH / Math.max(1, n)));
+    float tsz = Math.min(rw - 12, item - (dockLabels ? nameH + 1 : 10)) * ik;
     tsz = Math.min(tsz, rw - 6);
+    if (dockLabels) tsz = Math.min(tsz, item - nameH - 1);   // el ícono grande no le quita el renglón al nombre
 
     // ── 2. ABAJO: ajustes de Strada, ajustes de Android y cajón de apps respetando el tamaño (tsz / ik) ──
     // fork: antes un solo engranaje abría unos con un toque y los otros sostenido, y eso no se adivina (27 dic. 2026). Se distinguen
-    // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. Los demás no llevan nombre.
+    // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. El nombre de estos tres va siempre.
     float btnSz = tsz;
     float gap = 10;
-    bottomH = (btnSz * 3) + cap * 2 + gap * 2 + 12;
+    bottomH = (btnSz * 3) + cap * 3 + gap * 2 + 12;
     bottomBound = y + rh - bottomH;
     availH = Math.max(0, bottomBound - topBound);
-    item = Math.max(50, Math.min(item, availH / Math.max(1, n)));   // lo que de verdad quedó libre
+    item = Math.max(minItem, Math.min(item, availH / Math.max(1, n)));   // lo que de verdad quedó libre
+    if (dockLabels) tsz = Math.min(tsz, item - nameH - 1);
 
     float setH = btnSz + cap + gap, setY = bottomBound + 4 - gap / 2;
     ImageView strada = new ImageView(this);
@@ -13608,7 +13606,7 @@ public class Main extends Activity {
     GradientDrawable ad = round(Aauto.tile(LIGHT), btnSz / 2f);
     ad.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
     apps.setBackground(ad);
-    aaHit(apps, btnSz, "Apps", x, setY + setH * 2, rw, btnSz + gap).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
+    aaSetBtn(apps, btnSz, "Apps", "Apps", x, setY + setH * 2, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
 
     // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
     if (n <= 0) return;
@@ -13653,9 +13651,9 @@ public class Main extends Activity {
             tile.addView(g, glp);
             inner = tile;
         }
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (tsz * s), (int) (tsz * s));
-        lp.gravity = Gravity.CENTER;
-        b.addView(inner, lp);
+        TextView nm = dockLabels ? tv("", RailNames.SIZE, SOFT, true) : null;
+        if (nm != null) aaRailName(nm, RailNames.of(slot[0], slot[1], aaDockName(slot)));
+        RailNames.put(b, inner, (int) (tsz * s), nm);
         b.setContentDescription(aaDockName(slot));
         list.addView(b, new LinearLayout.LayoutParams((int) (rw * s), (int) (item * s)));
         b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runTarget(slot[0], aaDockName(slot)); } });
@@ -20501,7 +20499,7 @@ public class Main extends Activity {
         else if ("speedo".equals(opt)) r = cb || cd || ck ? "{} tiene su propio velocímetro" : null;
         else if ("map_gauge".equals(opt)) r = "{} tiene su propio velocímetro";
         else if ("nav_btn".equals(opt)) r = fa || cb || cd || ck || aa ? "Con {} se navega con «Ir a…» del mapa" : null;
-        else if ("dock_labels".equals(opt)) r = au || cob || fa || cb || aa ? "La barra de {} no tiene espacio para los nombres" : null;
+        else if ("dock_labels".equals(opt)) r = au || cob || fa || cb ? "La barra de {} no tiene espacio para los nombres" : null;
         else if ("oil_home".equals(opt)) r = fa || cb || cd || ck ? "{} tiene su propia tarjeta de mantenimientos" : null;
         return r == null ? null : r.replace("{}", Prem.name(id));
     }
