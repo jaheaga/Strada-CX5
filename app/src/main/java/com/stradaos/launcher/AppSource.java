@@ -80,14 +80,16 @@ final class AppSource {
         opened = true;
         final long t0 = SystemClock.elapsedRealtime();
         ui.postDelayed(new Runnable() {
-            long asked;
+            long asked, sounded;
             public void run() {
                 if (t != turn || a.isFinishing()) return;
                 long now = SystemClock.elapsedRealtime();
                 if (on(pkg)) {
                     if (TwSource.reverse()) { ui.postDelayed(this, 500); return; }   // al salir de reversa
+                    if (sounded == 0) { sounded = now; host.playing(); }
+                    // puede sonar antes de que la app termine de taparla; si la persona ya se devolvió, shown() anuló todo esto
+                    if (host.visible() && now - sounded < 6000) { ui.postDelayed(this, 300); return; }
                     opened = false;
-                    host.playing();
                     if (!host.visible()) back(a);
                     return;
                 }
