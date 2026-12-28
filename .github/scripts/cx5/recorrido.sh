@@ -50,6 +50,16 @@ adb shell cmd notification allow_listener $P/com.stradaos.launcher.MediaListener
 adb shell settings put system MCUID 558
 adb shell cmd package set-home-activity $A >/dev/null
 printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="setup_done" value="true"/><boolean name="cover_online" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><int name="cx5_fuel" value="1"/></map>\n' > /tmp/launcher.xml
+# vencimientos y un viaje a medias, para la tarjeta del carro (nombres largos y uno por vencer, inventados)
+python3 - <<'PY'
+import time,json
+from xml.sax.saxutils import escape
+now=int(time.time()*1000); d=86400000
+m=[{"t":"insurance","km":0,"mo":12,"ld":now-20*d},{"t":"inspection","km":0,"mo":12,"ld":now-295*d},{"t":"x","n":"Seguro todo riesgo del carro","km":0,"mo":12,"ld":now-340*d}]
+x='<string name="maint">'+escape(json.dumps(m))+'</string><boolean name="oil_on" value="true"/><float name="odo_base_km" value="50000"/><float name="oil_last_km" value="43500"/><float name="oil_interval_km" value="10000"/>'
+x+='<float name="hl_trip_m" value="12400"/><long name="hl_trip_ms" value="1500000"/><long name="hl_trip_at" value="%d"/>'%now
+s=open('/tmp/launcher.xml').read(); open('/tmp/launcher.xml','w').write(s.replace('</map>',x+'</map>'))
+PY
 adb push /tmp/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
 adb shell run-as $P sh -c "'mkdir -p shared_prefs; cp /data/local/tmp/launcher.xml shared_prefs/launcher.xml'"
 echo "-74.08 4.65" > /tmp/lugar

@@ -5374,7 +5374,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapTv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaCarCard = null; aaMapIv = null; aaMapTv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -14339,186 +14339,125 @@ public class Main extends Activity {
      * ícono del carro si no hay foto, toca para ponerla, presión larga para el menú) y la velocidad a la derecha,
      * con el velocímetro que se elige en Ajustes → Tarjetas (digital, analógico o mixto).
      */
-    // ── fork: tarjeta «Mi CX-5» de Aauto (puertas, velocidad, temperatura del motor y consumo) ──
-    private TextView aaDoorsTv, aaFuelTv, aaTempTv, aaFuelLb, aaTempLb, aaRailClock;
-    private long aaCx5Asked;
+    // ── fork: la tarjeta del carro de Aauto (el dibujo está en CarCard) ──
+    private TextView aaRailClock;
+    private CarCard aaCarCard;
+    private long aaCx5Asked, aaTurnAt;
+    private int aaTurn;
 
     private void buildAautoCx5(float x, float y, float w, float hh) {
         FrameLayout card = aautoCard(x, y, w, hh);
-        float p = 12, gap = 8, headH = 24;
-        speedTv = null; gpsDot = null; gpsTv = null; carGauge = null;
-        carTv = tv("Mi CX-5", 14, TEXT, true);
-        place(card, carTv, p, p - 3, w * 0.4f, headH);
-        aaDoorsTv = tv("", 13, SOFT, true);
-        aaDoorsTv.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        aaDoorsTv.setSingleLine(true);
-        place(card, aaDoorsTv, w * 0.4f, p - 3, w * 0.6f - p, headH);
-        float ty = p + headH, th = hh - ty - p, tw = (w - 2 * p - 2 * gap) / 3f;
-        boolean small = th < 56;
-        TextView[] vals = new TextView[3], labs = new TextView[3];
-        String[] labels = {useMph() ? "mph" : "km/h", "Motor", prefs.contains("cx5_trip_cal") ? "Este viaje" : "Promedio"};
-        for (int i = 0; i < 3; i++) {
-            LinearLayout t = new LinearLayout(this);
-            t.setOrientation(LinearLayout.VERTICAL);
-            t.setGravity(Gravity.CENTER_VERTICAL);
-            t.setPadding((int) (10 * s), 0, (int) (6 * s), 0);
-            t.setBackground(round(Aauto.soft(LIGHT), 12));
-            vals[i] = tv(i == 0 ? "0" : "—", i == 0 ? (small ? 20 : 28) : small ? 14 : 19, TEXT, true);
-            vals[i].setSingleLine(true);
-            t.addView(vals[i], new LinearLayout.LayoutParams(-1, -2));
-            TextView l = tv(labels[i], 12.5f, SOFT, false);
-            l.setSingleLine(true);
-            t.addView(l, new LinearLayout.LayoutParams(-1, -2));
-            labs[i] = l;
-            place(card, t, p + i * (tw + gap), ty, tw, th);
-        }
+        gpsTv = null; carGauge = null;
+        carTv = tv("", 14, TEXT, true);   // sin título; otros temas sí lo usan
+        aaCarCard = new CarCard(card, w, hh, s, FONT, LIGHT, TEXT, SOFT, useMph() ? "mph" : "km/h");
         gpsDot = new View(this); gpsTv = tv("GPS", 10, MUTED, false);   // no se ven, pero showSpeed los usa junto con speedTv
-        speedTv = vals[0]; aaTempTv = vals[1]; aaFuelTv = vals[2]; aaTempLb = labs[1]; aaFuelLb = labs[2];   // la velocidad la pone showSpeed, como en los demás temas
+        speedTv = aaCarCard.speed;   // la velocidad la pone showSpeed, como en los demás temas
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_CX5); } });
+        Halo.Trip.load(prefs, System.currentTimeMillis());
+        aaCx5Paint();
         h.removeCallbacks(aaCx5Tick);
         if (resumed) h.post(aaCx5Tick);   // en pausa lo arranca onResume
     }
 
-    /** Lo que el carro informó por última vez; «—» mientras no haya dato. */
     private void aaCx5Paint() {
         cx5LivePaint();
-        if (aaFuelTv == null) return;
-        aaTilesPaint();
-        int d = Cx5Car.doors;
-        boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
-        aaDoorsTv.setText(d < 0 ? "" : I18n.t(open ? Cx5Car.doorsText() : "Puertas cerradas"));
-        aaDoorsTv.setTextColor(open ? (LIGHT ? 0xFF9A4508 : 0xFFFFB74D) : (LIGHT ? 0xFF1E7B45 : 0xFF7CE0A3));
+        if (aaCarCard == null) return;
+        boolean rotate = prefs.getBoolean("cx5_rotate", true);
+        long now = SystemClock.elapsedRealtime();
+        if (rotate && now - aaTurnAt >= 7500) { aaTurnAt = now; aaTurn++; }
+        List<CarCard.Item> all = aaItems();
+        CarCard.Item[] four = CarCard.choose(all, rotate ? aaTurn : 0);
+        for (int i = 0; i < four.length; i++) aaCarCard.put(i, four[i]);
+        aaHead(all);
     }
 
-    /** Un dato para los recuadros de la tarjeta. level: 0 normal, 1 ámbar, 2 rojo. */
-    private static class AaItem {
-        final String key, label, value;
-        final int level;
-        AaItem(String key, String label, String value, int level) { this.key = key; this.label = label; this.value = value; this.level = level; }
+    /** El renglón de arriba: lo que está mal, lo que está por vencer o que todo está en orden; a la derecha, el viaje. */
+    private void aaHead(List<CarCard.Item> all) {
+        int d = Cx5Car.doors, level = 0;
+        String st = I18n.t(Cx5Car.count > 0 ? "Todo en orden" : "Esperando los datos del carro");
+        CarCard.Item worst = null, soon = null;
+        for (CarCard.Item i : all) {
+            if (i.level > (worst == null ? 0 : worst.level)) worst = i;
+            if (soon == null && i.key.startsWith("maint!")) soon = i;
+        }
+        if (d >= 0 && (d & Cx5Car.ANY) != 0) { st = I18n.t(Cx5Car.doorsText()); level = currentKmh() > 5 ? 2 : 1; }
+        else if (worst != null) { st = worst.label + ": " + worst.value; level = worst.level; }
+        else if (soon != null) st = soon.label + ": " + soon.value;
+        String tr = "";
+        float km = Halo.Trip.km();
+        int min = Halo.Trip.minutes();
+        if (km >= 0.5f) tr = fmtTrip(km) + " · " + (min >= 60 ? min / 60 + " h " + min % 60 + " min" : min + " min");
+        aaCarCard.head(st, level, tr);
     }
 
-    private String aaMidKey = "motor", aaEndKey = "consumo";   // qué dato muestra cada recuadro
-    private boolean aaMidTurn = true, aaAlerting;
-    private long aaTurnAt;
+    private String fmtTrip(float km) {
+        float v = toUnit(km);
+        return (v < 100 ? String.format(java.util.Locale.getDefault(), "%.1f", v) : String.valueOf(Math.round(v))) + " " + unit();
+    }
 
     /** El dato del escáner es de ahora (los lentos se leen de vez en cuando). */
     private static boolean aaFresh(Obd.Sensor o) { return Obd.running() && o.has() && SystemClock.elapsedRealtime() - o.at < 120000; }
 
-    /** Lo que vale la pena tener presente, en el orden en que rota. Solo entra lo que el carro sí informa. */
-    private List<AaItem> aaItems() {
-        List<AaItem> l = new ArrayList<AaItem>();
+    private static final float TANK_L = 58;   // CX-5 AWD (ficha)
+
+    /** Lo que vale la pena tener presente: los tres primeros quedan fijos y lo demás rota. Solo entra lo que el carro sí informa. */
+    private List<CarCard.Item> aaItems() {
+        List<CarCard.Item> l = new ArrayList<CarCard.Item>();
         // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
         boolean hot = Cx5Car.coolant >= 105 && Cx5Car.recent(0x11, 150000);   // se pregunta cada minuto; NaN da falso
         int ml = aaFresh(Obd.COOLANT) && Obd.COOLANT.level == Obd.CRIT ? 2 : hot ? 1 : 0;
         String c = Cx5Car.coolantText();
-        l.add(new AaItem("motor", "Motor", c.startsWith("Sin") ? "—" : c, ml));
+        aaAdd(l, "motor", "Motor", c.startsWith("Sin") ? "—" : c, ml);
         // el del viaje, solo después de compararlo con el tablero; mientras tanto, el acumulado que informa el carro
         String trip = prefs.contains("cx5_trip_cal") ? tripFuelText() : "Sin", avg = Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0));
-        if (!trip.startsWith("Sin")) l.add(new AaItem("viaje", "Este viaje", trip, 0));
-        l.add(new AaItem("consumo", "Promedio", avg.startsWith("Sin") ? "—" : avg, 0));
-        if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) l.add(new AaItem("volt", "Batería", Obd.VOLT.full(), Obd.VOLT.level));
-        if (aaFresh(Obd.FUEL)) l.add(new AaItem("fuel", "Combustible", Obd.FUEL.full(), Obd.FUEL.level));
-        if (aaFresh(Obd.OILT)) l.add(new AaItem("oilt", "Aceite del motor", Obd.OILT.full(), Obd.OILT.level));
-        if (Obd.running() && Obd.tripFresh() && Obd.tripKm() >= 0.5) l.add(new AaItem("km", "Recorrido", fmtDist((float) Obd.tripKm()), 0));
-        try {
-            int n = nearestMaint();
-            if (n >= 0) {
-                org.json.JSONObject o = maint().get(n);
-                boolean due = taskFrac(o) <= 0;
-                l.add(new AaItem("maint", taskName(o), due ? "¡Ya toca!" : taskLeftText(o), 0));
-            }
-        } catch (Throwable ignored) { }
+        if (!trip.startsWith("Sin")) aaAdd(l, "viaje", "Consumo del viaje", trip, 0);
+        else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
+        boolean fuel = aaFresh(Obd.FUEL);
+        // aproximada, con el consumo acumulado: se redondea a 10 para no prometer más de lo que se sabe
+        if (fuel && Cx5Car.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + fmtDist(Math.round(Obd.FUEL.value / 100 * TANK_L * 100 / Cx5Car.avgFuel / 10) * 10), 0);
+        try { aaMaint(l); } catch (Throwable ignored) { }
+        if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
+        if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
+        if (aaFresh(Obd.OILT)) aaAdd(l, "oilt", Obd.OILT.label, Obd.OILT.full(), Obd.OILT.level);
+        if (!Obd.running()) return l;
+        List<String> codes = Obd.dtcs;
+        if (Obd.mil || !codes.isEmpty()) aaAdd(l, "dtc", "Falla del motor", codes.isEmpty() ? "Revisar" : codes.get(0), 1);
+        for (Obd.Sensor o : Obd.ALL)
+            if (o.level > 0 && o != Obd.COOLANT && o != Obd.VOLT && o != Obd.FUEL && o != Obd.OILT && aaFresh(o)) aaAdd(l, o.key, o.label, o.full(), o.level);
         return l;
     }
 
-    /** Lo que está mal ahora, lo más grave primero. */
-    private List<AaItem> aaAlerts(List<AaItem> items) {
-        List<AaItem> red = new ArrayList<AaItem>(), amber = new ArrayList<AaItem>();
-        for (AaItem i : items) if (i.level > 0) (i.level > 1 ? red : amber).add(i);
-        if (Obd.running()) {
-            List<String> codes = Obd.dtcs;
-            if (Obd.mil || !codes.isEmpty()) amber.add(new AaItem("dtc", "Falla del motor", codes.isEmpty() ? "Revisar" : codes.get(0), 1));
-            for (Obd.Sensor o : Obd.ALL) {
-                if (o.level <= 0 || o == Obd.COOLANT || o == Obd.VOLT || o == Obd.FUEL || o == Obd.OILT || !aaFresh(o)) continue;
-                (o.level > 1 ? red : amber).add(new AaItem(o.key, o.label, o.full(), o.level));
-            }
-        }
-        red.addAll(amber);
-        return red;
-    }
-
-    private static AaItem aaFind(List<AaItem> l, String key) {
-        for (AaItem i : l) if (i.key.equals(key)) return i;
-        return null;
-    }
-
-    /** El que sigue de «from», sin repetir el del otro recuadro. */
-    private static AaItem aaNext(List<AaItem> l, String from, String other) {
-        int at = -1;
-        for (int i = 0; i < l.size(); i++) if (l.get(i).key.equals(from)) at = i;
-        for (int k = 1; k <= l.size(); k++) {
-            AaItem i = l.get((at + k + l.size()) % l.size());
-            if (!i.key.equals(other)) return i;
-        }
-        return l.get(0);
+    private static void aaAdd(List<CarCard.Item> l, String key, String label, String value, int level) {
+        l.add(new CarCard.Item(key, I18n.t(label), I18n.t(value), level));
     }
 
     /**
-     * Fork: la velocidad queda fija y los otros dos recuadros rotan, uno cada 8 s por turnos. Si algo está mal, el del centro
-     * lo muestra en ámbar o rojo hasta que pase (si son varios, se turnan) y el otro sigue rotando.
+     * Los vencimientos, el más cercano primero, con el aceite entre ellos. Con «maint!» en la clave, ya casi toca: 30 días o
+     * 500 km (sacar una cita y renovar un papel toma tiempo).
      */
-    private void aaTilesPaint() {
-        List<AaItem> all = aaItems();
-        long now = SystemClock.elapsedRealtime();
-        boolean turn = now - aaTurnAt >= 7500, rotate = prefs.getBoolean("cx5_rotate", true);
-        List<AaItem> bad = rotate ? aaAlerts(all) : new ArrayList<AaItem>();
-        List<AaItem> calm = new ArrayList<AaItem>();
-        for (AaItem i : all) if (aaFind(bad, i.key) == null) calm.add(i);
-        AaItem mid, end;
-        if (!rotate) {
-            mid = aaFind(all, "motor");
-            end = aaFind(all, "viaje");
-            if (end == null) end = aaFind(all, "consumo");
-            aaAlerting = false;
-        } else {
-            if (turn) { aaTurnAt = now; aaMidTurn = !aaMidTurn; }
-            boolean midTurn = turn && aaMidTurn, endTurn = turn && !aaMidTurn;
-            end = aaFind(calm, aaEndKey);
-            if (!bad.isEmpty()) {
-                mid = aaFind(bad, aaMidKey);
-                if (mid == null || !aaAlerting) mid = bad.get(0);
-                else if (midTurn) mid = aaNext(bad, aaMidKey, "");
-            } else {
-                mid = aaFind(calm, aaMidKey);
-                if (mid == null || midTurn) mid = aaNext(calm, aaLastKey, aaEndKey);
-            }
-            if (end == null || endTurn || end.key.equals(mid.key)) end = aaNext(calm, bad.isEmpty() ? aaLastKey : aaEndKey, mid.key);
-            aaAlerting = !bad.isEmpty();
+    private void aaMaint(List<CarCard.Item> l) {
+        final List<Object[]> m = new ArrayList<Object[]>();   // {qué tan cerca, clave, nombre, lo que falta, ya casi}
+        if (oilOn()) {
+            float left = oilNextKm() - odoKm();
+            m.add(new Object[]{(double) (left / Math.max(1, prefs.getFloat("oil_interval_km", 5000))), "oil", I18n.t("Cambio de aceite"),
+                left <= 0 ? I18n.t("¡Ya toca!") : fmtDist(left), left < 500});
         }
-        aaTile(aaTempTv, aaTempLb, mid, !mid.key.equals(aaMidKey));
-        aaTile(aaFuelTv, aaFuelLb, end, !end.key.equals(aaEndKey));
-        if (!mid.key.equals(aaMidKey)) aaLastKey = mid.key;
-        if (!end.key.equals(aaEndKey)) aaLastKey = end.key;
-        aaMidKey = mid.key;
-        aaEndKey = end.key;
-    }
-
-    /** El último dato que entró a la tarjeta: de ahí sigue la rotación. */
-    private String aaLastKey = "consumo";
-
-    private void aaTile(TextView v, TextView l, AaItem i, boolean fresh) {
-        v.setText(I18n.t(i.value));
-        v.setTextColor(i.level > 1 ? readable(0xFFFF3B30, LIGHT ? 0xFFF0F0F0 : 0xFF292F36) : i.level > 0 ? (LIGHT ? 0xFF9A4508 : 0xFFFFB74D) : TEXT);
-        l.setText(I18n.t(i.label));
-        if (!fresh) return;
-        v.setAlpha(0f); v.animate().alpha(1f).setDuration(350);
-        l.setAlpha(0f); l.animate().alpha(1f).setDuration(350);
+        int n = 0;
+        for (org.json.JSONObject o : maint()) {
+            double km = o.optDouble("km", 0);
+            boolean near = taskDays(o) > 0 && taskDaysLeft(o) <= 30 || km > 0 && prefs.contains("odo_base_km") && taskKmLeft(o) < 500;
+            String t = o.optString("t", ""), name = o.optString("n", "").length() > 0 ? taskName(o)
+                : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Tecnomecánica") : taskName(o);
+            m.add(new Object[]{taskFrac(o), "m" + n++, name, taskLeftText(o), near});
+        }
+        java.util.Collections.sort(m, new java.util.Comparator<Object[]>() { public int compare(Object[] a, Object[] b) { return Double.compare((Double) a[0], (Double) b[0]); } });
+        for (Object[] o : m) l.add(new CarCard.Item(((Boolean) o[4] ? "maint!" : "maint") + o[1], (String) o[2], (String) o[3], (Double) o[0] <= 0 ? 1 : 0));
     }
 
     /** Refresca la tarjeta cada 4 s mientras se ve, y le vuelve a preguntar al carro cada minuto (solo lectura). */
     private final Runnable aaCx5Tick = new Runnable() { public void run() {
         h.removeCallbacks(this);
-        if (aaFuelTv == null || !resumed || isFinishing() || !(premium && Prem.aauto())) return;
+        if (aaCarCard == null || !resumed || isFinishing() || !(premium && Prem.aauto())) return;
         long now = SystemClock.elapsedRealtime();
         if (now - aaCx5Asked > 60000) { aaCx5Asked = now; Cx5Car.ask(); }
         aaCx5Paint();
@@ -17020,7 +16959,7 @@ public class Main extends Activity {
             feedMap(l);
             sunSpot(l.getLatitude(), l.getLongitude());
             saveLoc(l);
-            if (premium && Prem.halo()) Halo.Trip.fix(prefs, l.hasSpeed() ? l.getSpeed() * 3.6f : 0, l.hasAltitude() ? l.getAltitude() : Double.NaN);
+            if (premium && (Prem.halo() || Prem.aauto())) Halo.Trip.fix(prefs, l.hasSpeed() ? l.getSpeed() * 3.6f : 0, l.hasAltitude() ? l.getAltitude() : Double.NaN);
         }
         public void onStatusChanged(String p, int st, Bundle e) { }
         public void onProviderEnabled(String p) { }
@@ -20210,7 +20149,7 @@ public class Main extends Activity {
         segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
             prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
         }});
-        toggle(a, "Rotar los datos de la tarjeta", "En el inicio, junto a la velocidad: motor, consumo, batería, combustible y lo demás que informe el carro. Si algo está mal, se queda a la vista",
+        toggle(a, "Rotar los datos de la tarjeta", "El último cuadro va pasando por los vencimientos, la batería, el combustible y lo demás que informe el carro. Si algo está mal, se queda a la vista",
             prefs.getBoolean("cx5_rotate", true), new IntCb() { public void on(int i) { prefs.edit().putBoolean("cx5_rotate", i == 1).apply(); }});
         row(a, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
         cx5TempTv = lastValue(a);
