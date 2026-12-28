@@ -198,16 +198,12 @@ final class TwRadio {
     }
 
     /**
-     * Adelantar y atrasar desde el volante. La unidad se los manda a todos y solo los oía la app de Bluetooth: con la radio puesta no
-     * pasaba nada (la radio de fábrica, que los atendía, está deshabilitada). Pasa entre las favoritas; con menos de dos, busca emisora.
+     * Adelantar y atrasar desde el volante: la emisora con señal que sigue en el dial, como los botones de la tarjeta (así lo pidió el
+     * dueño, no entre favoritas). La unidad se los manda a todos y solo los oía la app de Bluetooth: la radio de fábrica, que los
+     * atendía, está deshabilitada.
      */
     private static void wheel(int step) {
-        if (!owns() || !TwSource.isRadio()) return;   // con el celular, una app o la radio en pausa, lo atiende quien lo atendía
-        java.util.List<RadioFavs.Fav> l = ctx == null ? null : RadioFavs.all(ctx);
-        if (l == null || l.size() < 2) { command(step); return; }
-        int now = goal != 0 ? goal : freq, at = -1;   // varios toques seguidos: desde donde va, no desde donde salió
-        for (int i = 0; i < l.size(); i++) if (l.get(i).freq == now) at = i;
-        tune(l.get(at < 0 ? step > 0 ? 0 : l.size() - 1 : (at + step + l.size()) % l.size()).freq);
+        if (TwSource.isRadio()) command(step);   // con el celular, una app o la radio en pausa, lo atiende quien lo atendía
     }
 
     private static final Runnable ask = new Runnable() { public void run() {

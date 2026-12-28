@@ -85,9 +85,9 @@ for MODO in oscuro claro; do
     pista | grep -q '102.9 FM' && ve 'Tropicana' "$MODO: Tropicana con su nombre completo"
   done
   toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
-  # el volante, con la segunda favorita puesta: a la tercera y de vuelta
+  # el volante: a la emisora que sigue en el dial y de vuelta
   A1=$(pista); sim tecla 19 5; A2=$(pista); sim tecla 21 5; A3=$(pista)
-  [ -n "$A1" ] && [ "$A1" != "$A2" ] && [ "${A1%%FM*}" = "${A3%%FM*}" ] && echo "BIEN  | $MODO: el volante pasa entre las favoritas | ${A1%%FM*} → ${A2%%FM*} → ${A3%%FM*}" | tee -a "$R" || echo "FALLA | $MODO: el volante | $A1 → $A2 → $A3" | tee -a "$R"
+  [ -n "$A1" ] && [ "$A1" != "$A2" ] && [ "${A1%%FM*}" = "${A3%%FM*}" ] && echo "BIEN  | $MODO: el volante busca la emisora que sigue | ${A1%%FM*} → ${A2%%FM*} → ${A3%%FM*}" | tee -a "$R" || echo "FALLA | $MODO: el volante | $A1 → $A2 → $A3" | tee -a "$R"
   toca 1418 467 4; ve '810 AM' "$MODO: cambia a AM"; foto $MODO-am 0
   toca 1375 303 5; ve '100.9 FM' "$MODO: de AM a una favorita de FM"
   [ $MODO = claro ] && { toca 1831 467 2; foto $MODO-quitada 0; toca 1831 467 1; }
