@@ -2741,7 +2741,7 @@ public class Main extends Activity {
 
     private void odoStep(Location l) {
         if (!validLoc(l)) return;
-        if (!odoNeeded()) return;
+        if (!odoOrTrip()) return;
         // con el escáner OBD entregando la velocidad, la distancia la pone el escáner (#52): el GPS no suma, pero
         // sigue la posición para no sumar de golpe el tramo recorrido cuando el escáner se desconecte
         if (obdDistOn()) { odoLast = l; return; }
@@ -2754,6 +2754,9 @@ public class Main extends Activity {
         odoLast = l;
         odoAdd(d);
     }
+
+    /** Fork: también se cuenta para el viaje de la tarjeta del carro, aunque no haya mantenimientos por kilómetros. */
+    private boolean odoOrTrip() { return odoNeeded() || premium && Prem.aauto() && Cx5Car.present(this); }
 
     /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
     private void odoAdd(float d) {
@@ -2805,12 +2808,12 @@ public class Main extends Activity {
             }
             return;
         }
-        if (m > 0 && odoNeeded()) odoAdd((float) m);
+        if (m > 0 && odoOrTrip()) odoAdd((float) m);
     }
 
     /** Solo escucha el GPS en segundo plano si el recordatorio está activo. */
     private void startOdo() {
-        boolean want = odoNeeded();
+        boolean want = odoOrTrip();
         if (want == odoRunning) return;
         try {
             if (want) lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 2000, 10, odoListener);
@@ -14436,7 +14439,8 @@ public class Main extends Activity {
     /** Aproximada: se redondea a 10 y no cambia por el vaivén de la gasolina en el tanque. */
     private String aaRange() {
         float v = toUnit(Obd.FUEL.value * TANK_L / Cx5Car.avgFuel);
-        if (Math.abs(v - aaRangeShown) > 12) aaRangeShown = Math.round(v / 10) * 10;
+        if (v < 50) aaRangeShown = (int) (v / 10) * 10;   // con poca gasolina, siempre hacia abajo y sin margen
+        else if (Math.abs(v - aaRangeShown) > 12) aaRangeShown = Math.round(v / 10) * 10;
         return I18n.integer(aaRangeShown) + " " + unit();
     }
 

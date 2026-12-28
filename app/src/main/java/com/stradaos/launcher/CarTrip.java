@@ -32,10 +32,10 @@ final class CarTrip {
         if (loaded) return;
         loaded = true;
         long ago = System.currentTimeMillis() - p.getLong("car_trip_at", 0);
-        if (ago >= NEW) return;
+        if (ago < 0 || ago >= NEW) return;   // negativo: la fecha de la pantalla está mal y no se sabe de cuándo es
         m = p.getFloat("car_trip_m", 0);
         ms = p.getLong("car_trip_ms", 0);
-        movedAt = Math.max(1, SystemClock.elapsedRealtime() - Math.max(0, ago));   // negativo: la fecha de la pantalla aún no se corrige
+        movedAt = Math.max(1, SystemClock.elapsedRealtime() - ago);
     }
 
     static boolean fresh() { return movedAt > 0 && SystemClock.elapsedRealtime() - movedAt < NEW; }
