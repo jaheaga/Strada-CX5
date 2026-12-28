@@ -14449,9 +14449,9 @@ public class Main extends Activity {
         if (!Float.isNaN(box)) aaAdd(l, "box", "Caja automática", Math.round(box) + " °C", 0);
         if (Cx5Car.flags >= 0) aaAdd(l, "lights", "Luces", (Cx5Car.flags & Cx5Car.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
         if (aaFresh(Obd.INTAKE)) aaAdd(l, Obd.INTAKE.key, Obd.INTAKE.label, Obd.INTAKE.full(), Obd.INTAKE.level);
-        for (CarCard.Item i : l) if (i.level > 0 && "volt".equals(i.key)) i.head = I18n.t(Obd.VOLT.value < 13 ? "Batería baja" : "La batería carga de más") + ": " + i.value;
         if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
         if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
+        for (CarCard.Item i : l) if (i.level > 0 && "volt".equals(i.key)) i.head = I18n.t(Obd.VOLT.value < 13 ? "Batería baja" : "La batería carga de más") + ": " + i.value;
         if (!Obd.running()) return l;
         List<String> codes = Obd.dtcs;
         if (Obd.mil || !codes.isEmpty()) {
