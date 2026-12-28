@@ -732,6 +732,7 @@ public class Elm {
                 }
                 return all.length() > 2 ? all.toString() : "NODATA";
             }
+            if ("1902FF".equals(c)) return "00B\r0:5902FF512A77\r1:09C0010008AAAA";   // fork: C112A-77 activa y U0001-00 guardada
             if ("221E1C".equals(c)) return "621E1C04D4";   // fork: la caja del CX-5, como contestó el 8 dic. 2026
             if (c.length() != 4 || !c.startsWith("01")) return "NODATA";
             int pid = Integer.parseInt(c.substring(2), 16);

@@ -20216,6 +20216,10 @@ public class Main extends Activity {
         cx5DoorsTv = lastValue(a);
         row(a, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { Cx5Car.ask(); cx5Later(2700); } });
 
+        row(a, "Fallas de todo el carro", "Frenos, carrocería, dirección y demás, con el escáner y el carro detenido. Solo lee, no borra nada", null, new Runnable() { public void run() { carFaults(); } });
+        final String lastFaults = prefs.getString("car_faults", "");
+        if (lastFaults.length() > 0) row(a, "Última lectura de fallas", lastFaults.substring(0, Math.max(0, lastFaults.indexOf('\n'))), "Ver", new Runnable() { public void run() {
+            new TB(Main.this, dlg()).setTitle("Fallas de todo el carro").setMessage(lastFaults).setPositiveButton("OK", null).show(); } });
         row(a, "Presión de llantas", "Prueba: le pregunta al carro con el escáner. Solo lee", null, new Runnable() { public void run() { cx5Tires(); } });
 
         LinearLayout b = section(body, "Sonido Bose");
@@ -20268,6 +20272,29 @@ public class Main extends Activity {
             rebuild();
             if (settingsView != null) showSettings(settingsCat);
         }});
+    }
+
+    private boolean carFaultsAsking;
+
+    /** Las fallas de todos los computadores del carro (CarFaults). */
+    private void carFaults() {
+        if (!Obd.running() || !Obd.RPM.has()) { toast("Hace falta el escáner conectado y el carro encendido"); return; }
+        if (!cx5Stopped()) { toast("Con el carro detenido"); return; }
+        if (carFaultsAsking) return;
+        carFaultsAsking = true;
+        CarFaults.request();
+        toast("Preguntando a los computadores del carro. Tarda hasta un minuto…");
+        final long t0 = SystemClock.elapsedRealtime();
+        h.postDelayed(new Runnable() { public void run() {
+            String r = CarFaults.result;
+            if (!cx5Stopped()) CarFaults.moving = true;
+            if (r == null && SystemClock.elapsedRealtime() - t0 < 90000) { h.postDelayed(this, 700); return; }
+            CarFaults.requested = false;
+            carFaultsAsking = false;
+            if (r != null) prefs.edit().putString("car_faults", new java.text.SimpleDateFormat("d/MM/yyyy HH:mm", java.util.Locale.US).format(new java.util.Date()) + "\n\n" + r).apply();
+            if (isFinishing() || settingsView == null || settingsCat != C_CX5) return;
+            new TB(Main.this, dlg()).setTitle("Fallas de todo el carro").setMessage(r != null ? r : I18n.t("El escáner no terminó de responder. Inténtalo otra vez.")).setPositiveButton("OK", null).show();
+        } }, 1500);
     }
 
     private boolean cx5TiresAsking;
