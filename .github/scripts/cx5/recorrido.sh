@@ -106,6 +106,8 @@ for MODO in oscuro claro; do
   adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
   hora true "$MODO: una sola hora con la app del mapa"
   hook ventana:cambiar 6; foto $MODO-mapa-propio; hora false "$MODO: una sola hora con el mapa propio"
+  adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 4; adb shell input keyevent HOME; sleep 8; hora false "$MODO: una sola hora al volver de otra app"
+  adb shell input keyevent SLEEP; sleep 4; adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 8; hora false "$MODO: una sola hora al prender la pantalla"; foto $MODO-mapa-propio-despierta 0
   hook ventana:cambiar 6; hora true "$MODO: una sola hora al volver a la app del mapa"
   vivo "$MODO: final"
 done
