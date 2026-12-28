@@ -732,6 +732,7 @@ public class Elm {
                 }
                 return all.length() > 2 ? all.toString() : "NODATA";
             }
+            if ("221E1C".equals(c)) return "621E1C04D4";   // fork: la caja del CX-5, como contestó el 8 dic. 2026
             if (c.length() != 4 || !c.startsWith("01")) return "NODATA";
             int pid = Integer.parseInt(c.substring(2), 16);
             double rpm = 1900 + climb * 1500 + 120 * Math.sin(t / 3);

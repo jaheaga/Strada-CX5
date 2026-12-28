@@ -17,7 +17,7 @@ import java.util.Map;
 
 /**
  * SOLO en la versión de prueba (src/debug): una TS10S de mentira para el emulador, con los mensajes grabados en la CX-5 el 27 dic.
- * 2026. En la pantalla de verdad gana la clase del firmware. Desde afuera: am broadcast -a cx5.sim --ei fuente 1 | puertas 1 | reversa 1
+ * 2026. En la pantalla de verdad gana la clase del firmware. Desde afuera: am broadcast -a cx5.sim --ei fuente 1 | puertas 128 | luces 1 | reversa 1
  */
 public class TWUtil {
     private static final int SOURCE = 0x0301, REQUEST = 0x9E11, RADIO = 0x0401, TUNE = 0x0402, RDS = 0x0404, CAN = 0x0501, REVERSE = 0x020B;
@@ -26,7 +26,7 @@ public class TWUtil {
 
     private static final Handler ui = new Handler(Looper.getMainLooper());
     private static final List<TWUtil> all = new ArrayList<>();
-    private static int source, station = 1, freq = DIAL[1], doors, seek;
+    private static int source, station = 1, freq = DIAL[1], doors, flags, seek;
     private static String name = NAME[1];
     private static boolean listening;
 
@@ -41,6 +41,7 @@ public class TWUtil {
             Context app = (Application) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
             app.registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context x, Intent i) {
                 if (i.hasExtra("fuente")) source(i.getIntExtra("fuente", 0));
+                if (i.hasExtra("luces")) { flags = i.getIntExtra("luces", 0) != 0 ? 4 : 0; can(0x02); }
                 if (i.hasExtra("puertas")) { doors = i.getIntExtra("puertas", 0); can(0x02); }
                 if (i.hasExtra("dial")) go(i.getIntExtra("dial", 0));
                 if (i.hasExtra("reversa")) send(REVERSE, i.getIntExtra("reversa", 0), 0, null);
@@ -125,7 +126,7 @@ public class TWUtil {
     } };
 
     private static void can(int code) {
-        byte[] d = code == 0x02 ? new byte[]{(byte) doors, 0} : code == 0x0B ? new byte[]{0, 95} : code == 0x11 ? new byte[]{(byte) 128}
+        byte[] d = code == 0x02 ? new byte[]{(byte) doors, (byte) flags} : code == 0x0B ? new byte[]{0, 95} : code == 0x11 ? new byte[]{(byte) 128}
             : code == 0x10 ? new byte[]{1, 0, 0x0A, 0x2A} : code == 0x0D ? new byte[]{0, 0, 3} : null;
         if (d != null) send(CAN, code, d.length, d);
     }

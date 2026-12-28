@@ -715,6 +715,7 @@ public class Obd {
             }
             if (empty >= 3) { status = LIVE; statusMsg = "Conectado"; }
             empty = 0;
+            if (app != null && Cx5Car.present(app)) Cx5Gearbox.poll(elm);   // fork
             evaluate();
             if (clearRequested) {
                 clearRequested = false;

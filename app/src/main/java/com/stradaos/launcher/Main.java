@@ -14393,7 +14393,7 @@ public class Main extends Activity {
         }
         boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
         int dl = !open ? 0 : currentKmh() > 5 ? 2 : 1;
-        if (open && (worst == null || worst.level <= dl)) { st = aaDoorsText(d); level = dl; }
+        if (open && (worst == null || worst.level <= dl)) { st = ((d & Cx5Car.DRIVER) != 0 && (Cx5Car.flags & Cx5Car.LIGHTS) != 0 && dl == 1 ? I18n.t("Luces encendidas") + " · " : "") + aaDoorsText(d); level = dl; }
         else if (worst != null) { st = worst.label + ": " + worst.value; level = worst.level; used = worst; }
         else if (!soon.isEmpty() && turn % (soon.size() + 1) > 0) {
             CarCard.Item o = soon.get(turn % (soon.size() + 1) - 1);
@@ -14443,14 +14443,19 @@ public class Main extends Activity {
         // aproximada, con el consumo acumulado: se redondea a 10 para no prometer más de lo que se sabe
         if (fuel && Cx5Car.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(), 0);
         try { aaMaint(l); } catch (Throwable ignored) { }
+        float box = Obd.running() ? Cx5Gearbox.celsius() : Float.NaN;
+        if (!Float.isNaN(box)) aaAdd(l, "box", "Caja automática", Math.round(box) + " °C", 0);
+        if (Cx5Car.flags >= 0) aaAdd(l, "lights", "Luces", (Cx5Car.flags & Cx5Car.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
+        if (aaFresh(Obd.INTAKE)) aaAdd(l, Obd.INTAKE.key, Obd.INTAKE.label, Obd.INTAKE.full(), Obd.INTAKE.level);
         if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
         if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
-        if (aaFresh(Obd.OILT)) aaAdd(l, "oilt", Obd.OILT.label, Obd.OILT.full(), Obd.OILT.level);
+        // con pocos datos (sin escáner) quedaría un cuadro vacío
+        if (l.size() < CarCard.TILES && Cx5Car.doors >= 0) aaAdd(l, "doors", "Puertas", (Cx5Car.doors & Cx5Car.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
         if (!Obd.running()) return l;
         List<String> codes = Obd.dtcs;
         if (Obd.mil || !codes.isEmpty()) aaAdd(l, "dtc", "Falla del motor", codes.isEmpty() ? "Revisar" : codes.get(0), 1);
         for (Obd.Sensor o : Obd.ALL)
-            if (o.level > 0 && o != Obd.COOLANT && o != Obd.VOLT && o != Obd.FUEL && o != Obd.OILT && aaFresh(o)) aaAdd(l, o.key, o.label, o.full(), o.level);
+            if (o.level > 0 && o != Obd.COOLANT && o != Obd.VOLT && o != Obd.FUEL && o != Obd.INTAKE && aaFresh(o)) aaAdd(l, o.key, o.label, o.full(), o.level);
         return l;
     }
 
@@ -14468,26 +14473,26 @@ public class Main extends Activity {
     }
 
     /**
-     * Los vencimientos, el más cercano primero, con el aceite entre ellos. Con «maint!» en la clave, ya casi toca: 30 días o
-     * 500 km; si se hace seguido, el último 10 % (sacar una cita y renovar un papel toma tiempo).
+     * Los vencimientos que ya casi tocan, el más cercano primero, con el aceite entre ellos: falta un mes o 1.000 km; si se hace
+     * seguido, el último 10 %. Los demás no salen (pedido del dueño: que sean alertas).
      */
     private void aaMaint(List<CarCard.Item> l) {
         final List<Object[]> m = new ArrayList<Object[]>();   // {qué tan cerca, clave, nombre, lo que falta, ya casi}
         if (oilOn()) {
             float left = oilNextKm() - odoKm();
             m.add(new Object[]{(double) (left / Math.max(1, prefs.getFloat("oil_interval_km", 5000))), "oil", I18n.t("Cambio de aceite"),
-                left <= 0 ? I18n.t("¡Ya toca!") : fmtDist(left), left < 500});
+                left <= 0 ? I18n.t("¡Ya toca!") : fmtDist(left), left < 1000});
         }
         int n = 0;
         for (org.json.JSONObject o : maint()) {
             double km = o.optDouble("km", 0);
-            boolean near = taskDays(o) > 0 && taskDaysLeft(o) <= Math.min(30, taskDays(o) * 0.1) || km > 0 && prefs.contains("odo_base_km") && taskKmLeft(o) < 500;
+            boolean near = taskDays(o) > 0 && taskDaysLeft(o) <= Math.min(30, taskDays(o) * 0.1) || km > 0 && prefs.contains("odo_base_km") && taskKmLeft(o) < 1000;
             String t = o.optString("t", ""), name = o.optString("n", "").length() > 0 ? taskName(o)
                 : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Revisión técnica") : taskName(o);
             m.add(new Object[]{taskFrac(o), "m" + n++, name, taskLeftText(o), near});
         }
         java.util.Collections.sort(m, new java.util.Comparator<Object[]>() { public int compare(Object[] a, Object[] b) { return Double.compare((Double) a[0], (Double) b[0]); } });
-        for (Object[] o : m) l.add(new CarCard.Item(((Boolean) o[4] ? "maint!" : "maint") + o[1], (String) o[2], (String) o[3], (Double) o[0] <= 0 ? 1 : 0));
+        for (Object[] o : m) if ((Boolean) o[4]) l.add(new CarCard.Item("maint!" + o[1], (String) o[2], (String) o[3], (Double) o[0] <= 0 ? 1 : 0));
     }
 
     /** Refresca la tarjeta cada 4 s mientras se ve, y le vuelve a preguntar al carro cada minuto (solo lectura). */
