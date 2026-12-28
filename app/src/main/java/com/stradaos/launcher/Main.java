@@ -14371,31 +14371,41 @@ public class Main extends Activity {
         boolean turn = rotate && now - aaTurnAt >= 7500;
         if (turn) aaTurnAt = now;
         List<CarCard.Item> all = aaItems();
+        CarCard.Item top = aaHead(all);
+        if (top != null) all.remove(top);   // ya se lee arriba
         CarCard.Item[] four = CarCard.choose(all, aaTurnKey, turn);
         aaTurnKey = four[3] == null ? null : four[3].key;
         for (int i = 0; i < four.length; i++) aaCarCard.put(i, four[i]);
-        aaHead(all);
     }
 
-    /** El renglón de arriba: lo que está mal, lo que está por vencer o que todo está en orden; a la derecha, el viaje. */
-    private void aaHead(List<CarCard.Item> all) {
+    /** El renglón de arriba: lo que está mal, lo que está por vencer o que todo está en orden; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
+    private CarCard.Item aaHead(List<CarCard.Item> all) {
         int d = Cx5Car.doors, level = 0;
         String st = I18n.t(d >= 0 && !Float.isNaN(Cx5Car.coolant) ? "Todo en orden" : "Esperando los datos del carro");
-        CarCard.Item worst = null, soon = null;
+        CarCard.Item worst = null, soon = null, used = null;
         for (CarCard.Item i : all) {
             if (i.level > (worst == null ? 0 : worst.level)) worst = i;
             if (soon == null && i.key.startsWith("maint!")) soon = i;
         }
         boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
         int dl = !open ? 0 : currentKmh() > 5 ? 2 : 1;
-        if (open && (worst == null || worst.level <= dl)) { st = I18n.t(Cx5Car.doorsText()); level = dl; }
-        else if (worst != null) { st = worst.label + ": " + worst.value; level = worst.level; }
-        else if (soon != null) st = soon.label + ": " + soon.value;
+        if (open && (worst == null || worst.level <= dl)) { st = aaDoorsText(d); level = dl; }
+        else if (worst != null) { st = worst.label + ": " + worst.value; level = worst.level; used = worst; }
+        else if (soon != null) { st = soon.label + " " + I18n.t("en") + " " + soon.value; used = soon; }
         String tr = "";
         float km = CarTrip.km();
         int min = CarTrip.minutes();
         if (km >= 0.5f) tr = fmtTrip(km) + " · " + (min >= 60 ? min / 60 + " h " + min % 60 + " min" : min + " min");
         aaCarCard.head(st, level, tr);
+        return used == null || "motor".equals(used.key) || "fuel".equals(used.key) ? null : used;   // la temperatura conserva su cuadro
+    }
+
+    private static String aaDoorsText(int d) {
+        if ((d & Cx5Car.ANY) == Cx5Car.TRUNK) return I18n.t("Baúl abierto");
+        String t = Cx5Car.doorsText();
+        int i = t.indexOf(": ");
+        if (i < 0) return I18n.t("Alguna puerta abierta");
+        return I18n.t(t.indexOf(',') > 0 ? "Puertas abiertas" : "Puerta abierta") + t.substring(i);
     }
 
     private String fmtTrip(float km) {
@@ -14464,7 +14474,7 @@ public class Main extends Activity {
             double km = o.optDouble("km", 0);
             boolean near = taskDays(o) > 0 && taskDaysLeft(o) <= Math.min(30, taskDays(o) * 0.1) || km > 0 && prefs.contains("odo_base_km") && taskKmLeft(o) < 500;
             String t = o.optString("t", ""), name = o.optString("n", "").length() > 0 ? taskName(o)
-                : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Tecnomecánica") : taskName(o);
+                : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Técnico-mecánica") : taskName(o);
             m.add(new Object[]{taskFrac(o), "m" + n++, name, taskLeftText(o), near});
         }
         java.util.Collections.sort(m, new java.util.Comparator<Object[]>() { public int compare(Object[] a, Object[] b) { return Double.compare((Double) a[0], (Double) b[0]); } });
