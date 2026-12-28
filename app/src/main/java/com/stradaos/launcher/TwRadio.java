@@ -22,6 +22,8 @@ import java.util.Locale;
 final class TwRadio {
     static final String ORIGIN = "twr";
     private static final int MSG_RADIO = 0x0401, MSG_TUNE = 0x0402, MSG_RDS = 0x0404, ASK = 0xFF;
+    /** Los botones del volante, medido en el CX-5 el 28 dic. 2026: 19 adelantar, 21 atrasar. */
+    private static final int MSG_KEY = 0x0201, KEY_NEXT = 19, KEY_PREV = 21;
 
     private TwRadio() { }
 
@@ -195,6 +197,19 @@ final class TwRadio {
         return true;
     }
 
+    /**
+     * Adelantar y atrasar desde el volante. La unidad se los manda a todos y solo los oía la app de Bluetooth: con la radio puesta no
+     * pasaba nada (la radio de fábrica, que los atendía, está deshabilitada). Pasa entre las favoritas; con menos de dos, busca emisora.
+     */
+    private static void wheel(int step) {
+        if (!owns()) return;   // con el celular o una app, lo atiende quien lo atendía
+        java.util.List<RadioFavs.Fav> l = ctx == null ? null : RadioFavs.all(ctx);
+        if (l == null || l.size() < 2) { command(step); return; }
+        int now = goal != 0 ? goal : freq, at = -1;   // varios toques seguidos: desde donde va, no desde donde salió
+        for (int i = 0; i < l.size(); i++) if (l.get(i).freq == now) at = i;
+        tune(l.get(at < 0 ? step > 0 ? 0 : l.size() - 1 : (at + step + l.size()) % l.size()).freq);
+    }
+
     private static final Runnable ask = new Runnable() { public void run() {
         link.write(MSG_RADIO, ASK);
         link.write(MSG_RDS, ASK, 0);
@@ -234,6 +249,11 @@ final class TwRadio {
                 }
                 freq = f;
                 if (n.length() > 0) piece(n);
+            } else if (m.what == MSG_KEY) {
+                int k = m.arg2 == KEY_NEXT || m.arg2 == KEY_PREV ? m.arg2 : m.arg1;
+                Log.i("TwRadio", "tecla " + m.arg1 + " " + m.arg2);
+                if (k == KEY_NEXT || k == KEY_PREV) wheel(k == KEY_NEXT ? 1 : -1);
+                return;
             } else if (m.what == MSG_RDS && m.obj instanceof String) piece(((String) m.obj).trim());
             else return;
             if (name().length() > 0) RadioFavs.learn(ctx, freq, name());
@@ -243,7 +263,7 @@ final class TwRadio {
 
     /** Conexión aparte de la de TwSource: si esta falla, el sonido y la reversa siguen igual. */
     private static boolean open() {
-        if (link == null && !failed && Tw.present) failed = (link = TwLink.open("TwRadio", "radio", handler, MSG_RADIO, MSG_TUNE, MSG_RDS)) == null;
+        if (link == null && !failed && Tw.present) failed = (link = TwLink.open("TwRadio", "radio", handler, MSG_RADIO, MSG_TUNE, MSG_RDS, MSG_KEY)) == null;
         return link != null;
     }
 }

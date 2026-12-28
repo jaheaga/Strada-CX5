@@ -41,6 +41,7 @@ public class TWUtil {
             Context app = (Application) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
             app.registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context x, Intent i) {
                 if (i.hasExtra("fuente")) source(i.getIntExtra("fuente", 0));
+                if (i.hasExtra("tecla")) send(0x0201, 1, i.getIntExtra("tecla", 0), null);   // volante: 19 adelantar, 21 atrasar
                 if (i.hasExtra("luces")) { flags = i.getIntExtra("luces", 0) != 0 ? 4 : 0; can(0x02); }
                 if (i.hasExtra("puertas")) { doors = i.getIntExtra("puertas", 0); can(0x02); }
                 if (i.hasExtra("dial")) go(i.getIntExtra("dial", 0));
