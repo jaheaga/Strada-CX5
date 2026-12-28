@@ -9,7 +9,7 @@ hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-
 toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
 sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
 # los dos botones de ajustes de la barra (uiautomator no los ve: el foco lo tiene la ventana del mapa)
-STRADA="36 492"; ANDROID="36 577"
+STRADA="41 482"; ANDROID="41 567"
 arriba() { adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus; }
 pista() { adb logcat -c; adb shell am start -n $A --es prueba pista-visible >/dev/null 2>&1; sleep 2; adb logcat -d -s StradaPista:I | tr -d '\r' | grep -o '«.*' | tail -1; }
 ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 | $p"; else echo "FALLA | $2 | $p (se esperaba $1)"; fi | tee -a "$R"; }

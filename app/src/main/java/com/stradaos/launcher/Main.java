@@ -13255,6 +13255,7 @@ public class Main extends Activity {
 
     private boolean aaRailLeft;
     private float aaRailX, aaRailY, aaRailW, aaRailH;
+    private float aaRailTop, aaRailEnd;   // la tarjeta de la barra: de dónde a dónde va
     private float aaTopX, aaTopY, aaTopW, aaPlX, aaPlY, aaPlW, aaPlH, aaSpX, aaSpY, aaSpW, aaSpH;
 
     /** Alto de la barra de estado de Android, en píxeles; 0 = no se sabe. */
@@ -13352,6 +13353,14 @@ public class Main extends Activity {
         if (!noDock) {
             aaRailX = aaRailLeft ? dockEdgePad : W0 - dockEdgePad - aaDockW;
             aaRailY = m; aaRailW = aaDockW; aaRailH = H - 2 * m;
+            aaRailTop = aaRailY; aaRailEnd = aaRailY + aaRailH;
+            if (aaMapCard) {
+                // fork (idea del dueño): la barra es otra tarjeta, a la altura del mapa; la hora queda afuera, en la franja de los
+                // íconos de Android. Un poco más ancha, con parte del aire que se le deja a la ventana del mapa
+                aaRailTop = mapY; aaRailEnd = mapY + mapH;
+                aaRailW = aaDockW + 6;
+                aaRailX = aaRailLeft ? 3 : W0 - 3 - aaRailW;
+            }
         }
         cardH = mapH; rowY = mapY; insL = insR = 0;
         carX = audX = 16; audW = 248;
@@ -13525,7 +13534,9 @@ public class Main extends Activity {
     aaRailList = null;
     float rw = aaRailW;
     float x = aaRailX;
-    float y = aaRailY, rh = aaRailH;
+    float y = aaRailY;
+    aautoCard(x, aaRailTop, rw, aaRailEnd - aaRailTop);
+    final float dateY = aaMapCard ? aaRailTop + 7 : y + 38;   // lo primero dentro de la tarjeta; sin la app del mapa, la hora también va adentro
 
     // ── 1. ARRIBA: Hora (estilo Android Auto), fecha en 2 líneas e iconos de estado ──
     // fork: un texto normal que pone updateClock (TextClock es de Android 4.2 y no seguía el ajuste de 12 o 24 horas)
@@ -13566,9 +13577,9 @@ public class Main extends Activity {
             }
         }
     });
-    place(board, dateTv, x, y + 38, rw, 34);
+    place(board, dateTv, x, dateY, rw, 34);
 
-    float topBound = y + 76;
+    float topBound = dateY + 38;
     if (prefs.getBoolean("status_icons", true)) {
         LinearLayout sr = new LinearLayout(this);
         sr.setGravity(Gravity.CENTER);
@@ -13590,8 +13601,8 @@ public class Main extends Activity {
         LinearLayout.LayoutParams btp = (LinearLayout.LayoutParams) btBox.getLayoutParams();
         btp.leftMargin = -(int) (5 * s);
         btBox.setLayoutParams(btp);
-        place(board, sr, x, y + 74, rw, 26);
-        topBound = y + 104;
+        place(board, sr, x, dateY + 36, rw, 26);
+        topBound = dateY + 66;
     } else {
         wifiIc = null;
         btIc = null;
@@ -13610,8 +13621,9 @@ public class Main extends Activity {
 
     // Un solo tamaño para todos: el que deja caber los de la lista y los tres fijos sin deslizar. Si ni apretados caben, la lista se desliza.
     final float cap = RailNames.cap(FONT);       // el nombre bajo los tres botones fijos
+    final float end = aaMapCard ? aaRailEnd - 2 : aaRailEnd, slim = Math.min(rw, RAIL * 0.6f);   // la tarjeta más ancha da aire, no íconos más grandes
     final float nameH = dockLabels ? cap : 0;    // y bajo los demás, si están puestos en Ajustes
-    final float space = y + rh - topBound, want = Math.min((rw - 12) * ik, rw - 6), least = Math.min(want, dockLabels ? 36 : 38);
+    final float space = end - topBound, want = Math.min((slim - 12) * ik, slim - 6), least = Math.min(want, dockLabels ? 33 : 38);
     float gap = 10, air = dockLabels ? 4 : 10;
     float tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3);
     if (tsz < 40) { gap = 4; air = dockLabels ? 1 : 10; tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3); }
@@ -13622,7 +13634,7 @@ public class Main extends Activity {
     // fork: antes un solo engranaje abría unos con un toque y los otros sostenido, y eso no se adivina (27 dic. 2026). Se distinguen
     // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. El nombre de estos tres va siempre.
     final float btnSz = tsz;
-    final float bottomBound = y + rh - (btnSz * 3 + cap * 3 + gap * 2 + 12), availH = Math.max(0, bottomBound - topBound);
+    final float bottomBound = end - (btnSz * 3 + cap * 3 + gap * 2 + 12), availH = Math.max(0, bottomBound - topBound);
     final float item = Math.max(tsz + nameH + air, Math.min(dockLabels ? tsz + nameH + 10 : 66, availH / Math.max(1, n)));
 
     float setH = btnSz + cap + gap, setY = bottomBound + 4 - gap / 2;
