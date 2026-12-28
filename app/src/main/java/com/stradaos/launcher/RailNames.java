@@ -11,11 +11,14 @@ import android.widget.TextView;
 final class RailNames {
     private RailNames() { }
 
-    /** Lo que ocupa el renglón del nombre y el tamaño de su letra, en unidades del tablero. */
-    static final float CAP = 15, SIZE = 11.5f;
+    /** El tamaño de la letra, en unidades del tablero. */
+    static final float SIZE = 11.5f;
+
+    /** Lo que ocupa el renglón del nombre, según el tamaño de letra escogido. */
+    static float cap(float font) { return Math.max(15, SIZE * font * 1.2f + 0.5f); }
 
     private static final String[][] SHORT = {
-        {"fn:web", "Navegador"}, {"fn:nav_home", "Casa"}, {"fn:nav_work", "Trabajo"}, {"fn:obd", "Vehículo"}, {"fn:settings", "Ajustes"},
+        {"fn:web", "Navegador"}, {"fn:nav_home", "Casa"}, {"fn:nav_work", "Trabajo"}, {"fn:obd", "Vehículo"}, {"fn:aa", "A. Auto"}, {"fn:settings", "Android"},
     };
 
     /** El nombre que se escribe en la barra. El que puso la persona no se toca. */
@@ -25,9 +28,10 @@ final class RailNames {
         return target.startsWith("app:") ? app(full) : full;
     }
 
-    /** «Google Maps» es «Maps» y «YouTube Music», «YT Music»: cortados por la mitad se confundirían con otra app. */
+    /** «Google Maps» es «Maps» y «YouTube Music», «YT Music»: cortados se confundirían con otra app. */
     static String app(String full) {
         String n = full.trim();
+        if ("Android Auto".equals(n)) return "A. Auto";
         if (n.startsWith("Google ") && n.length() > 7) return n.substring(7);
         return n.startsWith("YouTube ") ? "YT " + n.substring(8) : n;
     }

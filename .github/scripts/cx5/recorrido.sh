@@ -105,20 +105,12 @@ for MODO in oscuro claro; do
   hook ventana:cambiar 6; foto $MODO-mapa-propio; hook ventana:cambiar 6
   vivo "$MODO: final"
 done
-# la barra con más botones: uno de una app, uno de nombre largo y uno con nombre propio
-barra() { adb shell am force-stop $P; sleep 1; adb exec-out run-as $P cat shared_prefs/launcher.xml > /tmp/l.xml
-  python3 - "$1" <<'PY'
-import sys,xml.etree.ElementTree as T
-t=T.parse('/tmp/l.xml'); r=t.getroot()
-for e in [e for e in r if e.get('name')=='aa_dock']: r.remove(e)
-e=T.SubElement(r,'string',name='aa_dock'); e.text=sys.argv[1]; t.write('/tmp/l.xml',encoding='utf-8',xml_declaration=True)
-PY
-  adb push /tmp/l.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
-  adb shell run-as $P cp /data/local/tmp/launcher.xml shared_prefs/launcher.xml; adb shell am start -n $A >/dev/null; sleep 14; }
-B='["fn:radio",""],["fn:bt",""],["app:com.google.android.apps.youtube.music/falso.A",""]'
-barra "[$B]"; hook tema:oscuro 7; foto barra-4-oscuro; hook tema:claro 7; foto barra-4-claro
-barra "[$B,[\"fn:web\",\"\"]]"; hook tema:oscuro 7; foto barra-5
-barra "[$B,[\"fn:cam\",\"\"],[\"fn:nav_work\",\"\"],[\"fn:files\",\"Documentos\"]]"; foto barra-7
+# la barra con más botones (el del mapa se suma solo): de una app, de nombre largo y con nombre propio; con 8 se desliza
+B=fn:radio,fn:bt,app:com.google.android.apps.youtube.music/falso.A
+hook barra:$B 6; hook tema:claro 7; foto barra-4-claro; hook tema:oscuro 7; foto barra-4
+hook barra:$B,fn:cam 6; foto barra-5
+hook barra:$B,fn:aa,fn:files=Documentos 6; foto barra-6
+hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6; foto barra-8
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
 adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"

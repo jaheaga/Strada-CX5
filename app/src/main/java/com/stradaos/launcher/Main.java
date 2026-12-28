@@ -1432,6 +1432,11 @@ public class Main extends Activity {
                 else if (v.startsWith("bt-probar:")) { prefs.edit().putString("btaudio", v.substring(10)).apply(); openBtAudioApp(true); }
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
+                else if (v.startsWith("barra:")) {   // barra:fn:radio,fn:files=Documentos,app:paquete/Actividad
+                    List<String[]> l = new ArrayList<String[]>();
+                    for (String b : v.substring(6).split(",")) l.add(new String[]{b.split("=")[0], b.contains("=") ? b.split("=")[1] : ""});
+                    aaDockSave(l, null);
+                }
                 else if (v.startsWith("pack:")) { prefs.edit().putString("icon_pack", v.substring(5)).putString("dock_style", "apps").apply(); rebuild(); }
                 else if ("demo-aceite".equals(v)) {
                     prefs.edit().putBoolean("oil_on", true).putFloat("odo_base_km", 44200).putFloat("odo_gps_m", 0)
@@ -13565,36 +13570,28 @@ public class Main extends Activity {
     float ik = isz == 0 ? 0.86f : isz == 2 ? 1.12f : 1f;
     final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
 
-    float baseBtnSz = Math.min(38 * ik, rw - 10);
-    final float cap = RailNames.CAP;       // el nombre bajo los tres botones fijos
-    final float nameH = dockLabels ? cap : 0;   // y bajo los demás, si están puestos en Ajustes
-    float bottomH = (baseBtnSz * 3) + cap * 3 + 34;
-    float bottomBound = y + rh - bottomH;
-    float availH = Math.max(0, bottomBound - topBound);
-
-    // nunca más bajos que esto: con muchos, la barra se desliza en vez de encogerlos
-    final float minItem = dockLabels ? 54 : 50;
-    float item = Math.max(minItem, Math.min(dockLabels ? Math.min((rw - 12) * ik, rw - 6) + nameH + 10 : 66, availH / Math.max(1, n)));
-    float tsz = Math.min(rw - 12, item - (dockLabels ? nameH + 1 : 10)) * ik;
-    tsz = Math.min(tsz, rw - 6);
-    if (dockLabels) tsz = Math.min(tsz, item - nameH - 1);   // el ícono grande no le quita el renglón al nombre
+    // Un solo tamaño para todos: el que deja caber los de la lista y los tres fijos sin deslizar. Si ni apretados caben, la lista se desliza.
+    final float cap = RailNames.cap(FONT);       // el nombre bajo los tres botones fijos
+    final float nameH = dockLabels ? cap : 0;    // y bajo los demás, si están puestos en Ajustes
+    final float space = y + rh - topBound, want = Math.min((rw - 12) * ik, rw - 6), least = Math.min(want, dockLabels ? 36 : 38);
+    float gap = 10, air = dockLabels ? 4 : 10;
+    float tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3);
+    if (tsz < 40) { gap = 4; air = dockLabels ? 1 : 10; tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3); }
+    if (tsz < least) { gap = 10; air = 10; tsz = 40; }
+    tsz = Math.min(tsz, want);
 
     // ── 2. ABAJO: ajustes de Strada, ajustes de Android y cajón de apps respetando el tamaño (tsz / ik) ──
     // fork: antes un solo engranaje abría unos con un toque y los otros sostenido, y eso no se adivina (27 dic. 2026). Se distinguen
     // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. El nombre de estos tres va siempre.
-    float btnSz = tsz;
-    float gap = 10;
-    bottomH = (btnSz * 3) + cap * 3 + gap * 2 + 12;
-    bottomBound = y + rh - bottomH;
-    availH = Math.max(0, bottomBound - topBound);
-    item = Math.max(minItem, Math.min(item, availH / Math.max(1, n)));   // lo que de verdad quedó libre
-    if (dockLabels) tsz = Math.min(tsz, item - nameH - 1);
+    final float btnSz = tsz;
+    final float bottomBound = y + rh - (btnSz * 3 + cap * 3 + gap * 2 + 12), availH = Math.max(0, bottomBound - topBound);
+    final float item = Math.max(tsz + nameH + air, Math.min(dockLabels ? tsz + nameH + 10 : 66, availH / Math.max(1, n)));
 
     float setH = btnSz + cap + gap, setY = bottomBound + 4 - gap / 2;
     ImageView strada = new ImageView(this);
     strada.setImageBitmap(asset("logo.png"));
-    int air = (int) (btnSz * 0.06f * s);   // el cuadrado pesa más que el círculo: un poco más chico se ven iguales
-    strada.setPadding(air, air, air, air);
+    int edge = (int) (btnSz * 0.06f * s);   // el cuadrado pesa más que el círculo: un poco más chico se ven iguales
+    strada.setPadding(edge, edge, edge, edge);
     aaSetBtn(strada, btnSz, "Strada", "Ajustes de Strada", x, setY, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
     FrameLayout gear = circleIcon("settings", btnSz, btnSz * 0.72f, 0);
     GradientDrawable gd = round(Aauto.tile(LIGHT), btnSz / 2f);
