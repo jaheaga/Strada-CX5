@@ -45,6 +45,7 @@ final class RadioLogo {
     private static Bitmap logo;
     private static final HashSet<String> asked = new HashSet<>();   // nombres por los que ya se buscó
     private static final String KNOWN = "#";
+    private static String shown;      // cuál de ellos
     private static boolean byDial;    // el logo es de los que trae la app
     private static boolean blind;     // la búsqueda en espera es sin nombre
     private static Runnable job;      // búsqueda esperando turno o en marcha
@@ -65,8 +66,9 @@ final class RadioLogo {
             ui.removeCallbacks(job);
             job = null;
         }
-        if (byDial != (known != null)) {   // el nombre dice que es otra, o que sí era la de la tabla: lo anterior no sirve
+        if (byDial != (known != null) || byDial && !n.equals(shown)) {   // el nombre dice que es otra, o que sí era la de la tabla: lo anterior no sirve
             byDial = known != null;
+            shown = n;
             logo = null;
             ui.removeCallbacks(job);
             job = null;

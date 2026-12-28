@@ -104,7 +104,7 @@ final class RadioFondo extends Drawable {
         cv.save();
         clip.reset();
         clip.addRoundRect(new RectF(r), 18 * s, 18 * s, Path.Direction.CW);
-        cv.clipPath(clip);
+        if (android.os.Build.VERSION.SDK_INT >= 18) cv.clipPath(clip);   // antes no se puede con aceleración
         step();
         color(cv, w, hh, Color.rgb((int) now[0], (int) now[1], (int) now[2]), Color.rgb((int) now[3], (int) now[4], (int) now[5]));
         if (freq > 0) dial(cv, w, hh);

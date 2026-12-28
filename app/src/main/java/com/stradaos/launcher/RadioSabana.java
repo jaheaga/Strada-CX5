@@ -84,11 +84,14 @@ final class RadioSabana {
     }
 
     private static final long EVERY = 60000;
-    private static long checkedAt;
+    private static long checkedAt;      // 0 = nunca
+    private static int sureFreq;        // dial en el que el RDS ya confirmó cuál es
+    private static Station sure;
     private static double[] here;
 
     /** La de ese dial que transmite más cerca; null = no se sabe, estamos lejos o el RDS dice que es otra. Hilo principal. */
     static Station at(Context c, int freq, String rds) {
+        if (freq != sureFreq) sure = null;
         String r = null;
         String[] best = null;
         float near = 0;
@@ -101,13 +104,17 @@ final class RadioSabana {
             float km = RadioLogo.km(at, Double.parseDouble(s[4]), Double.parseDouble(s[5]));
             if (km <= Integer.parseInt(s[6]) && (best == null || km < near)) { best = s; near = km; }
         }
-        return best == null ? null : new Station(best[1], best[3]);
+        if (best == null) return sure;   // ya se supo cuál es: lo que manda ahora es un lema o una canción
+        Station found = new Station(best[1], best[3]);
+        if (r.length() >= 3) { sureFreq = freq; sure = found; }
+        return found;
     }
 
     /** Recién encendido no hay ubicación: vale la última, guardada en la unidad con 1 km de precisión. */
     private static double[] where(Context c) {
         long now = SystemClock.elapsedRealtime();
-        if (here != null && now - checkedAt < EVERY) return here;
+        if (checkedAt > 0 && now - checkedAt < (here != null ? EVERY : 5000)) return here;
+        checkedAt = now;
         SharedPreferences p = c.getSharedPreferences("launcher", Context.MODE_PRIVATE);
         double[] at = RadioLogo.where(c);
         if (at == null) {
@@ -118,7 +125,6 @@ final class RadioSabana {
                 p.edit().putFloat("cx5_radio_lat", (float) at[0]).putFloat("cx5_radio_lon", (float) at[1]).apply();
             here = at;
         }
-        if (here != null) checkedAt = now;
         return here;
     }
 
