@@ -53,10 +53,12 @@ final class CarFaults {
             if (searched) more(all, found);
             for (int i = 0; ; i++) {
                 if (i == all.size() && !searched && !moving) {   // al final: si el carro arranca, lo conocido ya se leyó
-                    found = search(elm);
-                    searched = found != null;   // null: arrancó a la mitad
-                    if (found != null && found.length() > 0) prefs.edit().putString("found", found).apply();
-                    if (found != null) more(all, found);
+                    try { found = search(elm); }
+                    catch (IOException e) { android.util.Log.w("Cx5Car", "búsqueda cortada: " + e.getMessage()); break; }   // lo ya leído se muestra
+                    if (found == null) { stopped = true; break; }   // arrancó a la mitad
+                    searched = true;
+                    prefs.edit().putString("found", found).apply();
+                    more(all, found);
                 }
                 if (i == all.size() && searched) break;
                 if (moving) { stopped = true; break; }
@@ -115,7 +117,7 @@ final class CarFaults {
                 String r = elm.cmd("3E00", 1500);
                 if (r.contains("7E00") || r.contains("7F3E")) o.append(id).append(' ');
             }
-        } finally { elm.cmd("ATST32", 1500); }   // el de fábrica
+        } finally { if (!elm.cmd("ATST32", 1500).contains("OK")) elm.cmd("ATST32", 1500); }   // el de fábrica
         android.util.Log.i("Cx5Car", "computadores: " + o);
         return o.toString().trim();
     }
