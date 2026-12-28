@@ -14407,7 +14407,7 @@ public class Main extends Activity {
         float km = CarTrip.km();
         int min = CarTrip.minutes();
         if (km >= 0.5f) tr = fmtTrip(km) + " · " + (min >= 60 ? min / 60 + " h " + min % 60 + " min" : min + " min");
-        aaCarCard.head(st, level, tr);
+        aaCarCard.head(st, level, level > 0 && st.length() > 34 ? "" : tr);   // un aviso largo usa todo el renglón
         return used == null || "motor".equals(used.key) || "fuel".equals(used.key) ? null : used;   // la temperatura conserva su cuadro
     }
 
@@ -14462,7 +14462,7 @@ public class Main extends Activity {
         }
         for (Obd.Sensor o : Obd.ALL)
             if (o.level > 0 && o != Obd.COOLANT && o != Obd.VOLT && o != Obd.FUEL && o != Obd.INTAKE && aaFresh(o)) {
-                aaAdd(l, o.key, o.label, o.full(), o.level);
+                aaAdd(l, o.key, o == Obd.STFT || o == Obd.LTFT ? o.value > 0 ? "Mezcla pobre" : "Mezcla rica" : o.label, o.full(), o.level);
                 String say = aaPlain(o);
                 if (say != null) l.get(l.size() - 1).head = I18n.t(say);
             }
