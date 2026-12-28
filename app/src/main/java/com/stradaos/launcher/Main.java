@@ -11494,11 +11494,11 @@ public class Main extends Activity {
     private void renderAautoWx() {
         Weather.Now n = weatherNow;
         if (aaWx2Tv != null) {
-            aaWx2Ic.setVisibility(n != null ? View.VISIBLE : View.GONE);
-            if (n != null) aaWx2Ic.setImageBitmap(asset("ic/" + Weather.icon(n.code, n.day) + ".png"));
+            // sin datos todavía (sin internet al prender): la nube y «--°», que también se puede tocar
+            aaWx2Ic.setImageBitmap(asset(n != null ? "ic/" + Weather.icon(n.code, n.day) + ".png" : "ic/cloud.png"));
             // la temperatura es lo que se busca de reojo: con el color y el peso del texto principal
-            String deg = n != null ? deg(n.temp) : "";
-            android.text.SpannableString wx = new android.text.SpannableString(n != null ? deg + "  " + I18n.t(Weather.describe(n.code)) : "");
+            String deg = n != null ? deg(n.temp) : "--°";
+            android.text.SpannableString wx = new android.text.SpannableString(n != null ? deg + "  " + I18n.t(Weather.describe(n.code)) : deg);
             wx.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, deg.length(), 0);
             wx.setSpan(new android.text.style.ForegroundColorSpan(TEXT), 0, deg.length(), 0);
             aaWx2Tv.setText(wx);
