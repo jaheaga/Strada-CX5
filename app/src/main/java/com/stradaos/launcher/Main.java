@@ -1434,6 +1434,7 @@ public class Main extends Activity {
                 else if (v.startsWith("bt-probar:")) { prefs.edit().putString("btaudio", v.substring(10)).apply(); openBtAudioApp(true); }
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
+                else if ("fallas".equals(v)) { showSettings(C_CX5); carFaults(); }
                 else if (v.startsWith("barra:")) {   // barra:fn:radio,fn:files=Documentos,app:paquete/Actividad
                     List<String[]> l = new ArrayList<String[]>();
                     for (String b : v.substring(6).split(",")) l.add(new String[]{b.split("=")[0], b.contains("=") ? b.split("=")[1] : ""});
