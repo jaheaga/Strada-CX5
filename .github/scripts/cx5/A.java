@@ -14,7 +14,7 @@ public class A extends Activity {
         final boolean map = "com.waze".equals(getPackageName());
         if (!map) startForegroundService(new Intent(this, S.class));
         if ("com.navimods.radio".equals(getPackageName())) sendBroadcast(new Intent("cx5.sim").putExtra("fuente", 1));
-        else if (!map) { finish(); return; }
+        else if (!map && !"com.google.android.apps.youtube.music".equals(getPackageName())) { finish(); return; }
         setContentView(new View(this) { @Override protected void onDraw(Canvas c) {
             Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             int w = getWidth(), h = getHeight();
@@ -25,7 +25,7 @@ public class A extends Activity {
             for (int y = 50; y < h; y += 120) c.drawLine(0, y, w, y + 40, p);
             p.setColor(map ? 0xFF30343A : 0xFFFFFFFF);
             p.setTextSize(44);
-            c.drawText(map ? "MAPA SIMULADO " + w + "x" + h : "RADIO SIMULADA", 40, h / 2f, p);
+            c.drawText(map ? "MAPA SIMULADO " + w + "x" + h : "APP SIMULADA " + getPackageName(), 40, h / 2f, p);
             // los bordes, para ver si algo los tapa
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(4);

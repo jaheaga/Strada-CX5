@@ -7471,6 +7471,7 @@ public class Main extends Activity {
     @Override protected void onStart() {
         super.onStart();
         winStarted = true;
+        AppSource.shown();
         barWatch.run();
         if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
@@ -17724,8 +17725,13 @@ public class Main extends Activity {
         aaSrcApp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             final String pkg = aaSrcAppPkg;
             if (SDK < 21 || pkg == null) return;
-            if (nowPlaying != null && nowPlaying.twPlaying()) Tw.command(Main.this, 0);   // el celular se pausa: si no, seguiría en silencio
-            AppSource.take(Main.this, pkg, new Runnable() { public void run() { launchPkg(pkg); } });
+            final boolean phone = nowPlaying != null && nowPlaying.twPlaying();
+            AppSource.take(Main.this, pkg, new AppSource.Host() {
+                public void open() { launchPkg(pkg); }
+                public boolean visible() { return winStarted; }
+                // el celular se pausa cuando la app ya suena: antes, si no arrancaba, quedaba todo callado
+                public void playing() { if (phone && nowPlaying != null && nowPlaying.twPlaying()) Tw.command(Main.this, 0); }
+            });
         } });
         aaSrcApp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
             pickFor(AppSource.CHOSEN, "Música", new Runnable() { public void run() { aaSrcLook(); } });
