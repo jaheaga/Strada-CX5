@@ -120,6 +120,19 @@ public class MediaWatcher {
         if (onApp != null) onApp.run();
     }
 
+    /** Le pide a esa app que suene, esté su sesión como esté. false: no tiene ninguna (está cerrada). */
+    static boolean playPkg(String pkg) {
+        MediaWatcher w = instance;
+        if (w == null) return false;
+        for (MediaController m : w.all) try {
+            if (!pkg.equals(m.getPackageName())) continue;
+            if (w.app == null || !pkg.equals(w.app.getPackageName())) w.app = m;
+            appPlay(true);
+            return true;
+        } catch (Throwable ignored) { }
+        return false;
+    }
+
     /** Reproduce o pausa esa app. Al sonar, la unidad suelta sola la radio o el Bluetooth (visto en el carro el 27 dic. 2026). */
     static void appPlay(final boolean play) {
         final MediaWatcher w = instance;

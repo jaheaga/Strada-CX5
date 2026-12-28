@@ -17715,16 +17715,21 @@ public class Main extends Activity {
         aaSrc.setBackground(g);
         aaSrcBt = aaSrcChip("bluetooth", "Bluetooth");
         aaSrcRadio = aaSrcChip("radio", "Radio");
-        aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeBt(Main.this); } });
-        aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwSource.takeRadio(); } });
+        aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { AppSource.cancel(); TwSource.takeBt(Main.this); } });
+        aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { AppSource.cancel(); TwSource.takeRadio(); } });
         aaSrcRadio.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(0); return true; } });
         aaSrcApp = aaSrcChip("music_note", "Música");
         aaSrcApp.setVisibility(View.GONE);
         aaSrcAppPkg = null;
         aaSrcApp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            if (SDK < 21) return;
+            final String pkg = aaSrcAppPkg;
+            if (SDK < 21 || pkg == null) return;
             if (nowPlaying != null && nowPlaying.twPlaying()) Tw.command(Main.this, 0);   // el celular se pausa: si no, seguiría en silencio
-            MediaWatcher.appPlay(true);
+            AppSource.take(Main.this, pkg, new Runnable() { public void run() { launchPkg(pkg); } });
+        } });
+        aaSrcApp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
+            pickFor(AppSource.CHOSEN, "Música", new Runnable() { public void run() { aaSrcLook(); } });
+            return true;
         } });
         placeWrap(card, aaSrc, x, 8);
         aaSrcLook();
@@ -17749,8 +17754,8 @@ public class Main extends Activity {
         aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? 56 * s : 0);   // debajo del clima
         aaSrcMark(aaSrcBt, TwSource.isBt());
         aaSrcMark(aaSrcRadio, TwSource.isRadio());
-        // la música de una app de la pantalla: solo si hay, con el ícono de esa app
-        String pkg = SDK >= 21 ? MediaWatcher.appPkg : null;
+        // la app de música de la pantalla, con su ícono: siempre, aunque esté cerrada (pedido del dueño)
+        String pkg = SDK >= 21 ? AppSource.pkg(this, prefs, MUSIC_PKGS) : null;
         aaSrcApp.setVisibility(pkg != null ? View.VISIBLE : View.GONE);
         if (pkg == null) return;
         if (!pkg.equals(aaSrcAppPkg)) {
@@ -23528,7 +23533,7 @@ public class Main extends Activity {
         List<String[]> extra = new ArrayList<String[]>();
         extra.add(new String[]{"auto", "↺  Automático (por defecto)", "restart_alt"});
         if ("nav_app".equals(key)) extra.add(new String[]{"internal", "★  En el mapa de StradaOS (integrada)", "navigation"});
-        String[] pin = "nav_app".equals(key) ? NAV_PKGS : "music_app".equals(key) ? MUSIC_PKGS : null;
+        String[] pin = "nav_app".equals(key) ? NAV_PKGS : "music_app".equals(key) || AppSource.CHOSEN.equals(key) ? MUSIC_PKGS : null;
         TargetCb done = new TargetCb() { public void on(String target) {
             if ("auto".equals(target)) {
                 prefs.edit().remove(key).apply();

@@ -110,6 +110,10 @@ for MODO in oscuro claro; do
   adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
   ve 'twr / Radio.*suena' "$MODO: de la app a la radio"
   toca 1507 94 4; ve 'Vale la Pena.*suena' "$MODO: de la radio a la app con el selector"; foto $MODO-app-otra-vez 0
+  # cerrada del todo: el botón sigue ahí, la abre, la hace sonar y vuelve a Strada
+  toca 1358 94 4; adb shell am force-stop com.google.android.apps.youtube.music; sleep 4; foto $MODO-app-cerrada 0
+  toca 1507 94 9; ve 'Vale la Pena.*suena' "$MODO: la app cerrada arranca desde el selector"; foto $MODO-app-arranca 0
+  adb shell dumpsys activity activities | tr -d '\r' | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q "$P" && echo "BIEN  | $MODO: vuelve a Strada después de arrancar la app" >> "$R" || echo "FALLA | $MODO: no volvió a Strada" >> "$R"
   toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
   sim puertas 128; foto $MODO-puerta; sim puertas 0
   toca $STRADA 3; foto $MODO-boton-strada 0
