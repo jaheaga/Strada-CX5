@@ -65,8 +65,13 @@ final class RadioLogo {
             ui.removeCallbacks(job);
             job = null;
         }
-        if (byDial && known == null) logo = null;   // el nombre dice que es otra
-        byDial = known != null;
+        if (byDial != (known != null)) {   // el nombre dice que es otra, o que sí era la de la tabla: lo anterior no sirve
+            byDial = known != null;
+            logo = null;
+            ui.removeCallbacks(job);
+            job = null;
+            asked.remove(n);
+        }
         if (KNOWN.equals(n)) return null;   // no tiene un logo que sirva
         if (logo != null || job != null || asked.size() >= NAMES || SystemClock.elapsedRealtime() < retryAt
             || !c.getSharedPreferences("launcher", Context.MODE_PRIVATE).getBoolean("cover_online", false)) return logo;

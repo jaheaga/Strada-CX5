@@ -146,7 +146,7 @@ final class TwRadio {
 
     /** Sin vocales, o de 2 o 3 letras que no son un artículo. */
     private static boolean sigla(String w) {
-        return w.length() < 2 || !w.matches(".*[AEIOUÁÉÍÓÚ].*") || w.length() < 4 && !" LA EL LOS LAS DE DEL SOL MAR ".contains(" " + w + " ");
+        return w.length() < 2 || w.equals("HJUT") || !w.matches(".*[AEIOUÁÉÍÓÚ].*") || w.length() < 4 && !" LA EL LOS LAS DE DEL SOL MAR ".contains(" " + w + " ");
     }
 
     private static int letters(String s) {

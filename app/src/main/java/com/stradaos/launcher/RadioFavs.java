@@ -51,7 +51,7 @@ final class RadioFavs {
     /** El nombre completo puede llegar después de guardarla. */
     static void learn(Context c, int freq, String name) {
         Fav f = find(c, freq);
-        if (f == null || name.length() <= f.name.length() || !name.startsWith(f.name)) return;
+        if (f == null || name.length() <= f.name.length() || !name.regionMatches(true, 0, f.name, 0, f.name.length())) return;
         f.name = name;
         save(c);
     }
