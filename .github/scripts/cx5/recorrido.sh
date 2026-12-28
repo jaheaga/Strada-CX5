@@ -112,8 +112,11 @@ for MODO in oscuro claro; do
   toca 1507 94 4; ve 'Vale la Pena.*suena' "$MODO: de la radio a la app con el selector"; foto $MODO-app-otra-vez 0
   # cerrada del todo: el botón sigue ahí, la abre, la hace sonar y vuelve a Strada
   toca 1358 94 4; adb shell am force-stop com.google.android.apps.youtube.music; sleep 4; foto $MODO-app-cerrada 0
-  toca 1507 94 9; ve 'Vale la Pena.*suena' "$MODO: la app cerrada arranca desde el selector"; foto $MODO-app-arranca 0
-  adb shell dumpsys activity activities | tr -d '\r' | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q "$P" && echo "BIEN  | $MODO: vuelve a Strada después de arrancar la app" >> "$R" || echo "FALLA | $MODO: no volvió a Strada" >> "$R"
+  # se mira antes que nada: «ve» trae a Strada al frente y taparía la falla. Arriba puede estar Waze, que es su ventana
+  toca 1507 94 9; adb exec-out screencap -p > /dev/null; T=$(adb shell dumpsys activity activities | tr -d '\r' | grep -m1 topResumedActivity)
+  foto $MODO-app-arranca 0
+  adb logcat -d -s TWSIM:I | grep -q 'app de música: suena' && ! echo "$T" | grep -q youtube && [ -n "$T" ] && echo "BIEN  | $MODO: vuelve a Strada después de arrancar la app" | tee -a "$R" || echo "FALLA | $MODO: no volvió a Strada: $T" | tee -a "$R"
+  ve 'Vale la Pena.*suena' "$MODO: la app cerrada arranca desde el selector"
   toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
   sim puertas 128; foto $MODO-puerta; sim puertas 0
   toca $STRADA 3; foto $MODO-boton-strada 0
