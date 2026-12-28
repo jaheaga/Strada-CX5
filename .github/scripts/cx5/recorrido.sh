@@ -16,6 +16,12 @@ ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 
 # pasa al mapa propio y cuenta las horas de arriba a la izquierda: la de Strada y la de la barra de Android nunca van juntas.
 # Vale lo que anota ese mismo gancho; otro gancho después haría que Android quitara su barra y la falla no se vería.
 hora() { local e; adb logcat -c; hook ventana:cambiar 6; e=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'abierta=[a-z]+|horas=[0-9]' | tail -2 | tr '\n' ' '); case "$e" in "abierta=false horas=1 ") echo "BIEN  | $1 | $e";; *) echo "FALLA | $1 | $e";; esac | tee -a "$R"; }
+# el mapa propio mide lo mismo que la ventana de Waze o Maps (se perdona 1 px de redondeo)
+tarjeta() { adb logcat -d -s StradaVentana:I | tr -d '\r' | grep 'estado quiere' | tail -1 | python3 -c '
+import re,sys
+t=sys.stdin.read(); q=[[int(x) for x in re.findall(r"\d+",m)] for m in re.findall(r"(?:mapa|hueco)=(\[\S+)",t)]
+ok=len(q)==2 and len(q[0])==4 and all(abs(a-b)<=1 for a,b in zip(*q))
+print(("BIEN " if ok else "FALLA")+" | '"$1"' | mapa y ventana: "+str(q))' | tee -a "$R"; }
 vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
 
 espera; adb root; sleep 4; adb wait-for-device
@@ -105,7 +111,7 @@ for MODO in oscuro claro; do
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
-  hora "$MODO: una sola hora con el mapa propio"; foto $MODO-mapa-propio; hook ventana:cambiar 6
+  hora "$MODO: una sola hora con el mapa propio"; tarjeta "$MODO: el mapa propio mide lo mismo que la app del mapa"; foto $MODO-mapa-propio; hook ventana:cambiar 6
   vivo "$MODO: final"
 done
 adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"

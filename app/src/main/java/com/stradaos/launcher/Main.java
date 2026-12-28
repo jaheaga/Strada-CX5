@@ -1252,6 +1252,7 @@ public class Main extends Activity {
                         android.graphics.Rect r = winHole();
                         android.util.Log.i("StradaVentana", "estado quiere=" + winWant + " abierta=" + winShown + " despejado=" + (winSeen == null ? "?" : "" + winSeen.seen) + (winTop ? " arriba" : "") + " tareas=" + MapWin.tasks(Main.this, winLast) + " lista=" + winReady() + " ocupado=" + winBusy()
                             + (aaRailClock == null || SDK < 30 ? "" : " horas=" + ((aaRailClock.getVisibility() == View.VISIBLE ? 1 : 0) + (Bars.statusShown(getWindow()) ? 1 : 0)))   // la propia y la de la barra
+                            + (mapClipView == null ? "" : " mapa=" + aaMapRect())
                             + " hueco=" + (r == null ? "no" : r.toShortString()) + " boton=" + (winBtn == null ? "no" : (o[0] + winBtn.getWidth() / 2) + "," + (o[1] + winBtn.getHeight() / 2)));
                     } }, 900);
                 }
@@ -5368,7 +5369,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        aaDoorsTv = null; aaFuelTv = null; aaTempTv = null; aaFuelLb = null; aaTempLb = null; aaMapIv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7560,7 +7561,7 @@ public class Main extends Activity {
     private android.graphics.RectF winArea() {
         // fork, Aauto: la tarjeta del mapa a lo ancho y la pantalla entera a lo alto (arriba y abajo no hay nada que tocar)
         if (Prem.aauto()) return vertical ? new android.graphics.RectF(mapX, mapY, mapX + mapW, mapY + mapH)
-            : new android.graphics.RectF(mapX, 0, mapX + mapW, boardH);
+            : new android.graphics.RectF(aaMapX, 0, aaMapX + aaMapW, boardH);
         float[] p = crPlaces(crRight(), crHid);
         if (vertical) return new android.graphics.RectF(0, 0, premW(), (crHid ? p[4] : p[1]) - CR_M);
         boolean rt = crRight();
@@ -7583,12 +7584,9 @@ public class Main extends Activity {
         r -= r >= o[0] + W - 1 ? edge : in;
         b -= b >= o[1] + H - 1 ? edge : in;
         if (Prem.aauto() && !vertical) {
-            // fork: más ancha que en Cristal. Android se queda con los toques a unos 30 dp de la ventana, y ahí solo hay bordes
-            // de tarjetas; del lado de la barra de apps se deja más, para que sus íconos respondan (medido en el carro: 16 dp)
-            boolean railL = !noDock && aaRailX < mapX, colL = showPlayer && aaPlX < mapX;
-            boolean railR = !noDock && !railL, colR = showPlayer && !colL;
-            l = o[0] + a.left * s + (railL && !colL ? 16 : 5) * d;
-            r = o[0] + a.right * s - (railR && !colR ? 16 : 5) * d;
+            // fork: más ancha que en Cristal
+            l = o[0] + a.left * s + aaMapPad(true) * d;
+            r = o[0] + a.right * s - aaMapPad(false) * d;
         }
         android.graphics.Point z = new android.graphics.Point();
         getWindowManager().getDefaultDisplay().getRealSize(z);
@@ -7626,10 +7624,17 @@ public class Main extends Activity {
         else WinCorners.hide();
     }
 
-    /** El clima de la tarjeta de música: con la app del mapa va arriba de ella, y con la radio no cabe. */
+    /** Pruebas: dónde quedó el mapa propio, en píxeles de la pantalla; tiene que ser igual al hueco de la ventana. */
+    private String aaMapRect() {
+        int[] o = new int[2];
+        mapClipView.getLocationOnScreen(o);
+        return new android.graphics.Rect(o[0], o[1], o[0] + mapClipView.getWidth(), o[1] + mapClipView.getHeight()).toShortString();
+    }
+
+    /** El clima de la tarjeta de música: si ya va arriba del mapa no se repite, y con la radio no cabe. */
     private void aaWxLook() {
         if (aaWxBtn == null) return;
-        boolean hide = aaWinBack != null && aaWinBack.getVisibility() == View.VISIBLE || aaRadio != null && aaRadio.getVisibility() == View.VISIBLE;
+        boolean hide = aaWxTop != null && aaWxTop.getVisibility() == View.VISIBLE || aaRadio != null && aaRadio.getVisibility() == View.VISIBLE;
         aaWxBtn.setVisibility(hide ? View.GONE : View.VISIBLE);
         aaSrcLook();
     }
@@ -7638,11 +7643,14 @@ public class Main extends Activity {
     private void aaWinLook(boolean on) {
         if (aaWinBack == null) return;
         aaWinBack.setVisibility(on ? View.VISIBLE : View.GONE);
+        aaWxTop.setVisibility(on || aaMapCard ? View.VISIBLE : View.GONE);
+        aaWxTop.getChildAt(0).setClickable(!on);
         aaWxLook();
         if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
         aaSrcLook();
     }
     private View aaWinBack, aaWxBtn;
+    private FrameLayout aaWxTop;   // el clima, arriba del mapa
     private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
     private ImageView aaWx2Ic;
     private TextView aaWx2Tv;
@@ -13252,8 +13260,21 @@ public class Main extends Activity {
         } catch (Throwable e) { return 0; }
     }
 
+    private boolean aaMapCard;       // el mapa propio mide lo mismo que la ventana de Waze o Maps
+    private float aaMapX, aaMapW;    // el espacio entre la barra de apps y las tarjetas; adentro va la ventana
+
+    /**
+     * Aire a cada lado de la ventana del mapa, en dp. Android se queda con los toques a unos 30 dp de la ventana, y ahí solo hay
+     * bordes de tarjetas; del lado de la barra de apps se deja más, para que sus íconos respondan (medido en el carro: 16 dp).
+     */
+    private int aaMapPad(boolean left) {
+        boolean rail = !noDock && aaRailLeft == left, col = showPlayer && playerLeft == left;
+        return rail && !col ? 16 : 5;
+    }
+
     /** Aauto: margen de 10, barra lateral al costado (izquierda por defecto) y el resto para el mapa y la columna. */
     private void aautoMetrics() {
+        aaMapCard = false;
         float W0 = premW(), H = boardH, m = 4, gap = 4;
 
         // Márgenes exclusivos para el dock vertical:
@@ -13311,7 +13332,17 @@ public class Main extends Activity {
             aaPlH = rcH - (mediaY - m) - (showCar ? gap + carH : 0);
             float mapL = playerLeft ? rcX + rcW + gap : cx0;
             float mapR = playerLeft ? cx1 : rcX - gap;
-            mapX = mapL; mapY = m; mapW = mapR - mapL; mapH = rcH;
+            mapX = aaMapX = mapL; mapY = m; mapW = aaMapW = mapR - mapL; mapH = rcH;
+            // fork (idea del dueño): con Waze o Maps elegido, el mapa propio es una tarjeta del mismo tamaño y en el mismo lugar
+            // que esa ventana (winHole): al cambiar de uno a otro no se mueve nada, y los íconos de Android no caen encima del buscador
+            aaMapCard = !topRow && winPkg() != null && MapWin.possible();
+            if (aaMapCard) {
+                float d = getResources().getDisplayMetrics().density / s;
+                mapX += aaMapPad(true) * d;
+                mapW -= (aaMapPad(true) + aaMapPad(false)) * d;
+                mapY = Math.max(8 * d, statusBarPx() / s);
+                mapH = Math.max(120, H - 8 * d - mapY);
+            }
         }
         if (!noDock) {
             aaRailX = aaRailLeft ? dockEdgePad : W0 - dockEdgePad - aaDockW;
@@ -13349,14 +13380,19 @@ public class Main extends Activity {
         aaWx2Tv.setSingleLine(true);
         aaWx2Tv.setPadding((int) (8 * s), 0, 0, 0);
         wb.addView(aaWx2Tv);
-        aaWinBack = new FrameLayout(this);
-        placeWrap((FrameLayout) aaWinBack, wb, 0, 0);
         // en el renglón de la hora de Android y pegado al borde derecho de la ventana del mapa: a la izquierda van sus botones.
-        // Es solo para mirarlo (la barra se queda con los toques de esa franja), por eso no parece un botón
-        FrameLayout.LayoutParams wl = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, (int) Math.max(36 * s, statusBarPx() - mapY * s), (playerLeft ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP);
+        // Con la app del mapa es solo para mirarlo (la barra se queda con los toques de esa franja), por eso no parece un botón
+        float wy = 4, wh = Math.max(36, statusBarPx() / s - wy);
+        aaWxTop = new FrameLayout(this);
+        placeWrap(aaWxTop, wb, 0, 0);
+        FrameLayout.LayoutParams wl = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, (int) (wh * s), (playerLeft ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP);
         wl.leftMargin = wl.rightMargin = (int) (12 * s);   // con la música a la izquierda, el borde derecho es el de la hora de Android
         wb.setLayoutParams(wl);
-        place(board, aaWinBack, mapX, mapY, mapW, mapH);
+        wb.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
+        float bx = vertical ? mapX : aaMapX, bw = vertical ? mapW : aaMapW, by = vertical ? mapY : wy, bh = vertical ? mapH : boardH - 2 * wy;
+        aaWinBack = new FrameLayout(this);
+        place(board, aaWinBack, bx, by, bw, bh);
+        place(board, aaWxTop, bx, by, bw, wh);
         // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
         aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null && perilla.active()) { perilla.hide(); MapKeys.give(30000); } } });
         aaWinBack.setContentDescription(I18n.t("Mapa"));
@@ -13371,6 +13407,7 @@ public class Main extends Activity {
             if (Cx5Car.present(this) && !vertical) buildAautoCx5(aaSpX, aaSpY, aaSpW, aaSpH);   // fork: los datos del carro
             else buildAautoCar(aaSpX, aaSpY, aaSpW, aaSpH);
         }
+        aaWxLook();
         updateOilBadge();
     }
 
