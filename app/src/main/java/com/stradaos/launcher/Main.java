@@ -20287,12 +20287,14 @@ public class Main extends Activity {
         final long t0 = SystemClock.elapsedRealtime();
         h.postDelayed(new Runnable() { public void run() {
             String r = CarFaults.result;
-            if (!cx5Stopped()) CarFaults.moving = true;
-            if (r == null && SystemClock.elapsedRealtime() - t0 < 90000) { h.postDelayed(this, 700); return; }
+            float kmh = currentKmh();
+            if (!Float.isNaN(kmh) && kmh >= 5) CarFaults.moving = true;   // sin GPS (un sótano) no se sabe, y no es lo mismo que andar
+            if (r == null && SystemClock.elapsedRealtime() - t0 < 180000) { h.postDelayed(this, 700); return; }
             CarFaults.requested = false;
             carFaultsAsking = false;
             if (r != null) prefs.edit().putString("car_faults", new java.text.SimpleDateFormat("d/MM/yyyy HH:mm", java.util.Locale.US).format(new java.util.Date()) + "\n\n" + r).apply();
             if (isFinishing() || settingsView == null || settingsCat != C_CX5) return;
+            showSettings(settingsCat);   // la fila de la última lectura
             new TB(Main.this, dlg()).setTitle("Fallas de todo el carro").setMessage(r != null ? r : I18n.t("El escáner no terminó de responder. Inténtalo otra vez.")).setPositiveButton("OK", null).show();
         } }, 1500);
     }
