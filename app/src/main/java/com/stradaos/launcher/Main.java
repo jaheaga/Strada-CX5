@@ -1251,6 +1251,7 @@ public class Main extends Activity {
                         if (winBtn != null) winBtn.getLocationOnScreen(o);
                         android.graphics.Rect r = winHole();
                         android.util.Log.i("StradaVentana", "estado quiere=" + winWant + " abierta=" + winShown + " despejado=" + (winSeen == null ? "?" : "" + winSeen.seen) + (winTop ? " arriba" : "") + " tareas=" + MapWin.tasks(Main.this, winLast) + " lista=" + winReady() + " ocupado=" + winBusy()
+                            + (aaRailClock == null || SDK < 30 ? "" : " horas=" + ((aaRailClock.getVisibility() == View.VISIBLE ? 1 : 0) + (Bars.statusShown(getWindow()) ? 1 : 0)))   // la propia y la de la barra
                             + " hueco=" + (r == null ? "no" : r.toShortString()) + " boton=" + (winBtn == null ? "no" : (o[0] + winBtn.getWidth() / 2) + "," + (o[1] + winBtn.getHeight() / 2)));
                     } }, 900);
                 }
@@ -1819,17 +1820,19 @@ public class Main extends Activity {
      * Fork: con otra app en ventana, Android 12 fuerza su barra cada vez que cambia el foco, y StradaOS no la puede esconder.
      * Esconder y volver a mostrar la ventana la quitaba, pero hecho dos veces seguidas dejó a Waze sin dibujar (hueco negro,
      * TS10S, 27 dic. 2026). Ahora no se toca la ventana: mientras la barra está a la vista, la hora propia, que quedaba debajo de
-     * sus botones, no se muestra (la barra trae la suya).
+     * sus botones, no se muestra (la barra trae la suya). Con el mapa propio igual: la otra app queda escondida en la esquina,
+     * no cerrada, y mientras siga ahí Android no quita su barra (28 dic. 2026: la hora salía dos veces, encimada).
      */
     private final Runnable barWatch = new Runnable() { public void run() {
         h.removeCallbacks(this);
-        boolean over = winShown && premium && Prem.aauto() && !hlOpen && !noImmersive;
+        boolean over = winLast != null && premium && Prem.aauto() && !hlOpen && !noImmersive;
         // cambió el modo claro u oscuro
         if (((getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) immersive();
-        // solo se sigue mirando con la app del mapa a la vista; al volver a mostrarla, winLook lo arranca otra vez
         over &= SDK >= 30;
-        if (over && winStarted && !isFinishing()) h.postDelayed(this, 1500);
+        boolean aa = over;
         try { over = over && Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
+        // se sigue mirando con la app del mapa o la barra a la vista, y un momento después de esconderla; luego lo arranca winLook
+        if (aa && winStarted && !isFinishing() && (winShown || over || SystemClock.elapsedRealtime() - winHiddenAt < 6000)) h.postDelayed(this, 1500);
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
     } };
