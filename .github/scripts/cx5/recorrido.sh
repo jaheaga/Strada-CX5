@@ -43,7 +43,8 @@ adb shell cmd package set-home-activity $A >/dev/null
 printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="setup_done" value="true"/><boolean name="cover_online" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><int name="cx5_fuel" value="1"/></map>\n' > /tmp/launcher.xml
 adb push /tmp/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
 adb shell run-as $P sh -c "'mkdir -p shared_prefs; cp /data/local/tmp/launcher.xml shared_prefs/launcher.xml'"
-( while true; do adb emu geo fix -74.08 4.65 >/dev/null 2>&1; sleep 3; done ) & GEO=$!
+echo "-74.08 4.65" > /tmp/lugar
+( while true; do adb emu geo fix $(cat /tmp/lugar) >/dev/null 2>&1; sleep 3; done ) & GEO=$!
 adb logcat -v time -s StradaVentana:I StradaMusica:I TwSource:V TwRadio:V RadioLogo:V Cx5Car:V TWSIM:I AndroidRuntime:E > "$OUT/registro.txt" & LOG=$!
 
 adb shell am start -n com.google.android.apps.youtube.music/falso.A >/dev/null; sleep 2
@@ -76,6 +77,15 @@ for MODO in oscuro claro; do
   # una emisora que no manda su nombre: el logo sale por el dial y el lugar (Blu Radio Bogotá)
   sim dial 8990 16; foto $MODO-sin-nombre 0; ve '89.9 FM.*carátula sí' "$MODO: logo sin nombre, por dial y ubicación"
   sim dial 10390 6; foto $MODO-la-x 0; ve '103.9 FM.*La X.*carátula sí' "$MODO: nombre y logo de Bogotá solo con el dial"
+  if [ $MODO = oscuro ]; then
+    # todas las de Bogotá, para mirar logos y colores; y las de Zipaquirá estando allá (la app mira dónde está cada minuto)
+    for d in 8890 8990 9040 9090 9190 9240 9290 9340 9390 9490 9590 9690 9740 9790 9850 9910 9990 10040 10090 10190 10290 10390 10440 10490 10540 10590 10690 10790; do sim dial $d 2; foto logo-$d 0; done
+    ve '107.9 FM.*Minuto de Dios.*carátula sí' "la lista de Bogotá pone nombre y logo"
+    echo "-74.00 5.02" > /tmp/lugar; sleep 66
+    for d in 10740 9630 10340 10640 9950 8830; do sim dial $d 2; foto zipa-$d 0; done; sim dial 10740 2; ve '107.4 FM.*Catedral.*carátula sí' "en Zipaquirá, 107.4 es Catedral Stereo"
+    echo "-74.22 4.58" > /tmp/lugar; sleep 66; sim dial 9000 2; sim dial 10740 2; ve '107.4 FM.*Radio Rumbo' "en Soacha, 107.4 es Radio Rumbo"
+    echo "-74.08 4.65" > /tmp/lugar
+  fi
   # la tercera fuente: una app de la pantalla
   adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 4; foto $MODO-app 0; ve 'Vale la Pena.*suena' "$MODO: la app de la pantalla en la tarjeta"
   adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"

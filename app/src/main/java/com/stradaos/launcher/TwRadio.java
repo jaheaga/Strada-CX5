@@ -48,10 +48,10 @@ final class TwRadio {
     static int freq() { return freq; }
     /** El que manda la emisora o, si se sabe cuál es por el dial, el completo. */
     static String name() {
-        RadioBogota.Station s = station();
+        RadioSabana.Station s = station();
         return s != null ? s.name : name;
     }
-    private static RadioBogota.Station station() { return ctx == null ? null : RadioBogota.at(ctx, freq, name); }
+    private static RadioSabana.Station station() { return ctx == null ? null : RadioSabana.at(ctx, freq, name); }
     static boolean am() { return freq > 0 && freq < 2000; }
 
     /** El dial al que se va; 0 = ninguno. */

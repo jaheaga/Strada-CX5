@@ -45,15 +45,15 @@ final class RadioLogo {
     private static Bitmap logo;
     private static final HashSet<String> asked = new HashSet<>();   // nombres por los que ya se buscó
     private static final String KNOWN = "#";
-    private static boolean byDial;    // el logo es el de RadioBogota
+    private static boolean byDial;    // el logo es de los que trae la app
     private static boolean blind;     // la búsqueda en espera es sin nombre
     private static Runnable job;      // búsqueda esperando turno o en marcha
     private static long retryAt;      // sin internet: no antes de esta hora
 
     /** El logo si ya se tiene; si no, null y se busca: «ready» avisa en el hilo principal. Llamar en el hilo principal. */
-    static Bitmap get(Context c, String name, String station, RadioBogota.Station known, Runnable ready) {
+    static Bitmap get(Context c, String name, String station, RadioSabana.Station known, Runnable ready) {
         String n = CoverFetch.norm(name);
-        if (known != null) n = KNOWN + known.uuid;   // se sabe cuál es: su logo, sin buscar por nombre
+        if (known != null) n = KNOWN + known.logo;   // se sabe cuál es: su logo, sin buscar por nombre
         else if (n.replaceAll("[^a-z]", "").length() < 3 || "radio".equals(n)) n = "";   // sin nombre: por el dial y el lugar
         // llegó el nombre mientras se esperaba para buscar sin él
         if (station.equals(dial) && job != null && blind && n.length() > 0) { ui.removeCallbacks(job); job = null; }
@@ -73,12 +73,13 @@ final class RadioLogo {
             asked.remove(n);
         }
         if (KNOWN.equals(n)) return null;   // no tiene un logo que sirva
-        if (logo != null || job != null || asked.size() >= NAMES || SystemClock.elapsedRealtime() < retryAt
-            || !c.getSharedPreferences("launcher", Context.MODE_PRIVATE).getBoolean("cover_online", false)) return logo;
+        if (logo != null || job != null) return logo;
+        if (!byDial && (asked.size() >= NAMES || SystemClock.elapsedRealtime() < retryAt
+            || !c.getSharedPreferences("launcher", Context.MODE_PRIVATE).getBoolean("cover_online", false))) return null;
         if (!asked.add(n)) return null;
         blind = n.length() == 0;
         // al buscar emisora pasan muchas: solo se pregunta por la que se queda; y sin nombre, se le da tiempo de llegar
-        ui.postDelayed(job = search(c, n, name.length() >= 8, station, ready), n.length() == 0 ? NAMELESS : WAIT);
+        ui.postDelayed(job = search(c, n, name.length() >= 8, station, ready), byDial ? 0 : n.length() == 0 ? NAMELESS : WAIT);
         return null;
     }
 
@@ -118,6 +119,7 @@ final class RadioLogo {
 
     /** null = no hay logo (se recuerda una semana). Lanza un error si no se pudo preguntar. */
     private static Bitmap load(Context c, String n, boolean cut, String station) throws Exception {
+        if (n.startsWith(KNOWN)) return RadioSabana.logo(c, n.substring(KNOWN.length()));
         File dir = dir(c);
         dir.mkdirs();
         double[] at = n.length() == 0 ? where(c) : null;
@@ -126,10 +128,8 @@ final class RadioLogo {
         File f = new File(dir, id + ".img"), none = new File(dir, id + ".no");
         if (f.exists()) return image(f);
         if (none.exists() && System.currentTimeMillis() - none.lastModified() < WEEK) return null;
-        boolean known = n.startsWith(KNOWN);
-        String query = known ? "byuuid/" + n.substring(KNOWN.length())
-            : "search?hidebroken=false&limit=40&order=votes&reverse=true&name="
-                + URLEncoder.encode(n.length() > 0 ? n : station.replaceAll("[^0-9.]", ""), "UTF-8") + "&countrycode=" + country();
+        String query = "search?hidebroken=false&limit=40&order=votes&reverse=true&name="
+            + URLEncoder.encode(n.length() > 0 ? n : station.replaceAll("[^0-9.]", ""), "UTF-8") + "&countrycode=" + country();
         JSONArray list = null;
         Exception err = null;
         for (int i = 0; i < SERVERS.length && list == null; i++) try {
@@ -144,8 +144,8 @@ final class RadioLogo {
         for (int pass = 0; pass < 2; pass++) for (int i = 0; i < list.length() && tried.size() < 6; i++) {
             JSONObject o = list.getJSONObject(i);
             String raw = o.optString("name"), title = CoverFetch.norm(raw) + " ", url = o.optString("favicon").trim();
-            boolean same = known || (at != null ? pass == 0 && hasDial(raw, station) && near(o, title, at) : pass == 0 ? hasDial(raw, station) && (" " + title).contains(" " + word)
-                : title.startsWith(word) || title.replaceFirst("^(radio|emisora) ", "").startsWith(word));
+            boolean same = at != null ? pass == 0 && hasDial(raw, station) && near(o, title, at) : pass == 0 ? hasDial(raw, station) && (" " + title).contains(" " + word)
+                : title.startsWith(word) || title.replaceFirst("^(radio|emisora) ", "").startsWith(word);
             // ui-avatars.com inventa una imagen con las iniciales: no es un logo (Alerta 104.4 salía con «AP»)
             if (!same || !url.startsWith("http") || url.contains("ui-avatars.com") || !tried.add(url)) continue;
             try {
@@ -191,13 +191,13 @@ final class RadioLogo {
         for (int i = 0; Double.isNaN(la) && i < CITIES.length; i++)
             if (text.contains(" " + CITIES[i][0] + " ")) { la = (Double) CITIES[i][1]; lo = (Double) CITIES[i][2]; }
         if (Double.isNaN(la) || Double.isNaN(lo)) return false;
-        return within(at, la, lo);
+        return km(at, la, lo) < 70;
     }
 
-    static boolean within(double[] at, double la, double lo) {
+    static float km(double[] at, double la, double lo) {
         float[] d = new float[1];
         android.location.Location.distanceBetween(at[0], at[1], la, lo, d);
-        return d[0] < 70000;
+        return d[0] / 1000;
     }
 
     /** El nombre del directorio trae ese dial: «Caracol Radio - 100.9 FM». */

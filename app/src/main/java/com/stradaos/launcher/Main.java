@@ -17478,19 +17478,24 @@ public class Main extends Activity {
     private LinearLayout aaRadioFavs, aaRadioBand, aaRadioKeep;
     private TextView aaRadioFm, aaRadioAm;
     private String aaRadioKey;
+    private RadioFondo aaRadioBg;
 
     private void aaRadioBuild(FrameLayout card, float w, float hh, float p, float by, float ps, float mid) {
         aaRadio = null;
         float sw = (w - mid) / 2f - p - 12;
         if (!Tw.present || sw < 90 || by < 250) return;   // en una tarjeta angosta o baja no cabe: queda la de siempre
         aaRadio = new FrameLayout(this);
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF343A43, 0xFF121418});
-        bg.setCornerRadius(18 * s);
-        aaRadio.setBackground(bg);
+        aaRadio.setBackground(aaRadioBg = new RadioFondo(s, by - 42));
         place(card, aaRadio, 0, 0, w, hh);
         float lg = 88, ly = 66, tx = p + lg + 18;
         aaRadioLogo = new ImageView(this);
         aaRadioLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        if (SDK >= 21) {
+            aaRadioLogo.setClipToOutline(true);
+            aaRadioLogo.setOutlineProvider(new android.view.ViewOutlineProvider() { public void getOutline(View v, android.graphics.Outline o) {
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), 16 * s);
+            } });
+        }
         place(aaRadio, aaRadioLogo, p, ly, lg, lg);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.BOTTOM);
@@ -17545,6 +17550,20 @@ public class Main extends Activity {
         aaRadioKey = null;
     }
 
+    /** El color del cuadro detrás del logo: 0 = trae el suyo; oscuro si el logo es blanco; si no, blanco. */
+    private static int aaLogoTile(Bitmap b) {
+        int w = b.getWidth(), hh = b.getHeight(), light = 0, n = 0;
+        if (w < hh * 1.15f && hh < w * 1.15f && Color.alpha(b.getPixel(w / 2, 1)) > 200 && Color.alpha(b.getPixel(w / 2, hh - 2)) > 200
+            && Color.alpha(b.getPixel(1, hh / 2)) > 200 && Color.alpha(b.getPixel(w - 2, hh / 2)) > 200) return 0;
+        for (int y = 0; y < 40; y++) for (int x = 0; x < 40; x++) {
+            int k = b.getPixel(x * w / 40, y * hh / 40);
+            if (Color.alpha(k) < 128) continue;
+            n++;
+            if (Math.min(Color.red(k), Math.min(Color.green(k), Color.blue(k))) > 215) light++;
+        }
+        return light > n * 0.8f && n < 1500 ? 0xFF14161B : 0xFFFFFFFF;
+    }
+
     private TextView aaRadioBandBtn(String name, final boolean am, float bw) {
         TextView t = tv(name, 14, 0xFFFFFFFF, true);
         t.setGravity(Gravity.CENTER);
@@ -17575,6 +17594,7 @@ public class Main extends Activity {
         int sp = dial.indexOf(' ');
         aaRadioDial.setText(sp > 0 ? dial.substring(0, sp) : I18n.t("Radio"));
         aaRadioUnit.setText(sp > 0 ? dial.substring(sp + 1) : "");
+        aaRadioBg.set(f, curArt);
         aaRadioName.setText(TwRadio.pretty(name));
         aaRadioName.setVisibility(name.length() > 0 ? View.VISIBLE : View.GONE);
         List<RadioFavs.Fav> favs = RadioFavs.all(this);
@@ -17583,8 +17603,9 @@ public class Main extends Activity {
         if (k.toString().equals(aaRadioKey)) return;   // al buscar emisora cambia el dial 10 veces por segundo: lo demás no se rehace
         aaRadioKey = k.toString();
         aaRadioLogo.setImageBitmap(curArt != null ? curArt : asset("ic/radio.png"));
-        aaRadioLogo.setBackground(round(curArt != null ? 0xFFFFFFFF : 0x24FFFFFF, 16));
-        int in = (int) ((curArt != null ? 7 : 20) * s);
+        int tile = curArt == null ? 0x24FFFFFF : aaLogoTile(curArt);
+        aaRadioLogo.setBackground(round(tile, 16));
+        int in = (int) ((curArt == null ? 20 : tile == 0 ? 0 : 7) * s);   // el que trae su propio fondo llena el cuadro
         aaRadioLogo.setPadding(in, in, in, in);
         aaRadioOn(aaRadioFm, !TwRadio.am(), 23);
         aaRadioOn(aaRadioAm, TwRadio.am(), 23);
