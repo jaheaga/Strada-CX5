@@ -14,12 +14,12 @@ import java.io.InputStream;
  *
  * Diales y municipios: listado de emisoras del MinTIC, noviembre de 2026 (mintic.gov.co/portal/maparadio); los nombres que esa lista
  * trae atrasados, de https://es.wikipedia.org/wiki/Anexo:Emisoras_de_Bogot%C3%A1. Logos: de la página de cada emisora y, donde no
- * tiene, de su ficha en un directorio; son marcas de sus dueños y aquí solo las identifican. Sin logo = no hay uno que sirva.
+ * tiene, de su ficha en un directorio (99.9 fue W Radio hasta enero de 2026; Caracol Estéreo sale con la imagen de Caracol Radio); son marcas de sus dueños y aquí solo las identifican. Sin logo = no hay uno que sirva.
  */
 final class RadioSabana {
     private RadioSabana() { }
 
-    /** Dial, nombre, cómo se reconoce en el RDS (sin espacios ni tildes), logo, desde dónde transmite y hasta cuántos km. */
+    /** Dial, nombre, cómo se reconoce en el RDS (sin espacios ni tildes; «|» separa varias), logo, desde dónde transmite y hasta cuántos km. */
     private static final String[][] FM = {
         {"8890", "Radio Uno", "uno", "radiouno.png", "4.65", "-74.08", "70"},
         {"8990", "Blu Radio", "blu", "blu.png", "4.65", "-74.08", "70"},
@@ -38,7 +38,7 @@ final class RadioSabana {
         {"9790", "Radioacktiva", "radioa", "radioacktiva.png", "4.65", "-74.08", "70"},
         {"9850", "Radio UNAL", "un", "unal.png", "4.65", "-74.08", "70"},
         {"9910", "Radiónica", "radion", "radionica.png", "4.65", "-74.08", "70"},
-        {"9990", "Caracol Estéreo", "carac", "", "4.65", "-74.08", "70"},
+        {"9990", "Caracol Estéreo", "carac|wradio", "caracol.png", "4.65", "-74.08", "70"},
         {"10040", "Los 40", "40", "los40.png", "4.65", "-74.08", "70"},
         {"10090", "Caracol Radio", "carac", "caracol.png", "4.65", "-74.08", "70"},
         {"10190", "Candela Estéreo", "cande", "candela.png", "4.65", "-74.08", "70"},
@@ -98,7 +98,7 @@ final class RadioSabana {
         for (String[] s : FM) {
             if (Integer.parseInt(s[0]) != freq) continue;
             if (r == null) r = CoverFetch.norm(rds).replaceAll("[^a-z0-9]", "");
-            if (r.length() >= 3 && !r.contains(s[2])) continue;
+            if (r.length() >= 3 && !says(r, s[2])) continue;
             float km = km(c, s);
             if (km <= Integer.parseInt(s[6]) && (best == null || km < near)) { best = s; near = km; }
         }
@@ -107,6 +107,11 @@ final class RadioSabana {
             best = sure;
         } else if (r.length() >= 3) { sureFreq = freq; sure = best; }
         return new Station(best[1], best[3]);
+    }
+
+    private static boolean says(String rds, String keys) {
+        for (String k : keys.split("\\|")) if (rds.contains(k)) return true;
+        return false;
     }
 
     private static float km(Context c, String[] s) {
