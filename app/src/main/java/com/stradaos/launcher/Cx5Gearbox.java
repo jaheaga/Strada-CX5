@@ -1,5 +1,6 @@
 package com.stradaos.launcher;
 
+import android.content.Context;
 import android.os.SystemClock;
 
 import java.io.IOException;
@@ -13,34 +14,40 @@ final class Cx5Gearbox {
     private Cx5Gearbox() { }
 
     private static final int DID = 0x1E1C;
-    private static final long EVERY = 60000;
+    /** La primera pregunta espera: un corte en los primeros 90 s haría que Obd le echara la culpa a la lectura agrupada. */
+    private static final long EVERY = 60000, FIRST = 100000;
     private static volatile float temp = Float.NaN;
     private static volatile long at;
-    private static long askedAt;
+    private static long nextAt;
     private static int silent;
     private static Elm last;
+    /** Quedó a medias: el escáner se cortó en plena pregunta. No se vuelve a intentar mientras la app siga abierta. */
+    private static boolean broke;
 
     /** °C, o NaN si no hay un dato de los últimos minutos. */
     static float celsius() { return at > 0 && SystemClock.elapsedRealtime() - at < 3 * EVERY ? temp : Float.NaN; }
 
     /** En el hilo del escáner, en cada vuelta con el motor contestando. Si no responde tres veces, no se insiste hasta reconectar. */
-    static void poll(Elm elm) throws IOException {
+    static void poll(Context c, Elm elm) throws IOException {
         long now = SystemClock.elapsedRealtime();
-        if (elm != last) { last = elm; silent = 0; askedAt = 0; }
-        if (silent >= 3 || askedAt > 0 && now - askedAt < EVERY) return;
-        askedAt = now;
-        try {
-            if (!elm.cmd("ATSH7E1", 1500).contains("OK")) { silent = 3; return; }
+        if (elm != last) { last = elm; silent = 0; nextAt = now + FIRST; }
+        if (broke || silent >= 3 || now < nextAt) return;
+        nextAt = now + EVERY;
+        if (!Cx5Car.present(c)) return;
+        broke = true;
+        String h = elm.cmd("ATSH7E1", 1500);
+        boolean moved = h.contains("OK");
+        if (moved) {
             String r = elm.cmd("221E1C", 2000);
             int a = Cx5Tires.value(r, DID, 0), b = Cx5Tires.value(r, DID, 1);
-            float c = (a * 256 + b) / 16f;
-            if (a < 0 || b < 0 || c < 1 || c > 180) { silent++; return; }
-            silent = 0;
-            temp = c;
-            at = now;
-        } finally {
-            // de vuelta al motor, y comprobado: si no, sus alertas quedarían calladas
-            if (!elm.cmd("ATSH7DF", 1500).contains("OK") && !elm.cmd("ATSH7DF", 1500).contains("OK")) throw new IOException("El escáner no volvió a leer el motor");
-        }
+            float v = (a * 256 + b) / 16f;
+            if (a < 0 || b < 0 || v < 1 || v > 180) silent++;
+            else { silent = 0; temp = v; at = now; }
+        } else silent++;
+        // de vuelta al motor. Si aceptó salir, tiene que confirmar que volvió: si no, las alertas del motor quedarían calladas
+        boolean back = elm.cmd("ATSH7DF", 1500).contains("OK") || elm.cmd("ATSH7DF", 1500).contains("OK");
+        if (!back && (moved || !h.contains("?"))) throw new IOException("El escáner no volvió a leer el motor");
+        broke = false;
+        if (!back) silent = 3;   // no entiende la orden: la cabecera nunca cambió
     }
 }

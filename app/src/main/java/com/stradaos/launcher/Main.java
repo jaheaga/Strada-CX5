@@ -14378,7 +14378,9 @@ public class Main extends Activity {
         if (top != null) all.remove(top);   // ya se lee arriba
         // los que ya casi vencen avisan arriba; si ahí hay algo mal, se turnan en los cuadros
         if (!aaHeadBusy) for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).key.startsWith("maint!")) all.remove(i);
-        aaCarCard.show(all, turn && rotate);
+        // con pocos datos (sin escáner) quedaría un cuadro vacío
+        if (all.size() < CarCard.TILES && Cx5Car.doors >= 0) aaAdd(all, "doors", "Puertas", (Cx5Car.doors & Cx5Car.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
+        aaCarCard.show(all, turn && (rotate || aaHeadBusy));   // con algo mal arriba, los vencimientos solo caben por turnos abajo
     }
 
     /** El renglón de arriba: lo que está mal se queda hasta que se resuelva; si no, se turnan «Todo en orden» y lo que está por vencer; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
@@ -14449,8 +14451,6 @@ public class Main extends Activity {
         if (aaFresh(Obd.INTAKE)) aaAdd(l, Obd.INTAKE.key, Obd.INTAKE.label, Obd.INTAKE.full(), Obd.INTAKE.level);
         if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
         if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
-        // con pocos datos (sin escáner) quedaría un cuadro vacío
-        if (l.size() < CarCard.TILES && Cx5Car.doors >= 0) aaAdd(l, "doors", "Puertas", (Cx5Car.doors & Cx5Car.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
         if (!Obd.running()) return l;
         List<String> codes = Obd.dtcs;
         if (Obd.mil || !codes.isEmpty()) aaAdd(l, "dtc", "Falla del motor", codes.isEmpty() ? "Revisar" : codes.get(0), 1);
