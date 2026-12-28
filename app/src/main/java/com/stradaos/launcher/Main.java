@@ -1825,14 +1825,12 @@ public class Main extends Activity {
      */
     private final Runnable barWatch = new Runnable() { public void run() {
         h.removeCallbacks(this);
-        boolean over = winLast != null && premium && Prem.aauto() && !hlOpen && !noImmersive;
+        boolean over = SDK >= 30 && MapWin.possible() && premium && Prem.aauto() && !hlOpen && !noImmersive;
         // cambió el modo claro u oscuro
         if (((getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) immersive();
-        over &= SDK >= 30;
-        boolean aa = over;
+        // se sigue mirando mientras StradaOS esté a la vista: al despertar la unidad o cerrar un aviso, la barra vuelve sin avisar
+        if (over && winStarted && !isFinishing()) h.postDelayed(this, 1500);
         try { over = over && Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
-        // se sigue mirando con la app del mapa o la barra a la vista, y un momento después de esconderla; luego lo arranca winLook
-        if (aa && winStarted && !isFinishing() && (winShown || over || SystemClock.elapsedRealtime() - winHiddenAt < 6000)) h.postDelayed(this, 1500);
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
     } };
