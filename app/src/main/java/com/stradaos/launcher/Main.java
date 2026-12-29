@@ -309,6 +309,12 @@ public class Main extends Activity {
                 mediaWatcher.start();
             } catch (Throwable e) { mediaWatcher = null; }
         }
+        // fork: quien ya tenía «Probar de todas formas» antes de la 2.59 es porque le funciona; sin esto, una llamada recién encendida se lo quitaba
+        if (!prefs.getBoolean("cx5_win_259", false)) {
+            SharedPreferences.Editor e = prefs.edit().putBoolean("cx5_win_259", true);
+            if (prefs.getBoolean("map_win_force", false)) e.putBoolean("map_win_proved", true);
+            e.apply();
+        }
         Cx5Car.start(this);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(Main.this, prefs, currentKmh()); aaCx5Paint(); } };
         Cx5Car.onDoors = cx5Doors;
@@ -7577,7 +7583,7 @@ public class Main extends Activity {
         if (!prefs.getBoolean("map_win_failed", false) || !winStarted || isFinishing()) return;
         if (winBusy() || hlTray != null) { h.postDelayed(this, 2000); return; }
         prefs.edit().remove("map_win_failed").apply();
-        final boolean cr = premium && Prem.cristal();
+        final boolean cr = winTheme();   // fork: Aauto también usa la ventana
         if (!cr && !haloOn()) return;
         TB b = new TB(Main.this, dlg())
             .setTitle("La app no se abrió en una ventana")
