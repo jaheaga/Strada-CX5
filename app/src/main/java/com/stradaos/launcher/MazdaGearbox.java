@@ -33,7 +33,7 @@ final class MazdaGearbox {
         if (elm != last) { last = elm; silent = 0; nextAt = now + FIRST; }
         if (broke || silent >= 3 || now < nextAt) return;
         nextAt = now + EVERY;
-        if (!MazdaCar.present(c)) return;
+        if (!CarProfile.has(c, CarProfile.GEARBOX)) return;
         broke = true;
         String h = elm.cmd("ATSH7E1", 1500);
         boolean moved = h.contains("OK");

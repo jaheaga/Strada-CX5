@@ -40,7 +40,7 @@ final class EqLink {
         return (what == FRONT_REAR || what == LEFT_RIGHT) && value >= 0 && value <= EqState.EDGE;
     }
 
-    private static boolean ready(Context c) { return TwEq.chipCode(TwEq.version) == '6' && Tw.present && MazdaCar.present(c); }
+    private static boolean ready(Context c) { return TwEq.chipCode(TwEq.version) == '6' && Tw.present && CarProfile.orders(c); }
 
     /** Se abrió la página: lo que se sabía de antes ya no vale y se vuelve a preguntar. */
     static void open(Context c, Runnable changed) {

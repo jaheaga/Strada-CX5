@@ -2652,3 +2652,14 @@ Cambiar	Change
 Solo con el carro detenido	Only with the car stopped
 Sin velocidad del GPS: no se puede cambiar	No GPS speed: it can't be changed
 Balance	Balance
+Otro	Other
+Distancia del viaje	Trip distance
+Tiempo de viaje	Trip time
+Velocidad promedio	Average speed
+Al día	Up to date
+Pronto	Soon
+Consumo del viaje, con el escáner	Trip fuel use, with the scanner
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Recognized automatically: {}. What you choose here is used when it can't be recognized
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Not recognized automatically. If you choose it by hand, no commands are sent to the car
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	The car's box and the scanner don't match: no commands are sent to the car
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculated by the scanner. To adjust it: reset the dashboard average when you leave and, on arrival, tap here and type what it shows

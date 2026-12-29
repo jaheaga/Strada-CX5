@@ -2648,3 +2648,14 @@ Cambiar	تغيير
 Solo con el carro detenido	فقط والسيارة متوقفة
 Sin velocidad del GPS: no se puede cambiar	لا توجد سرعة من GPS: لا يمكن التغيير
 Balance	التوازن
+Otro	أخرى
+Distancia del viaje	مسافة الرحلة
+Tiempo de viaje	مدة الرحلة
+Velocidad promedio	متوسط السرعة
+Al día	لا شيء مستحق
+Pronto	قريبًا
+Consumo del viaje, con el escáner	استهلاك الرحلة، باستخدام الماسح
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	تم التعرف عليها تلقائيًا: {}. يُستخدم اختيارك هنا عندما يتعذر التعرف عليها
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	لم يتم التعرف عليها تلقائيًا. عند الاختيار يدويًا لا تُرسل أي أوامر إلى السيارة
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	صندوق السيارة والماسح غير متطابقين: لا تُرسل أي أوامر إلى السيارة
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	يحسبه الماسح. لضبطه: صفّر متوسط لوحة العدادات عند الانطلاق، وعند الوصول المس هنا واكتب القيمة المعروضة

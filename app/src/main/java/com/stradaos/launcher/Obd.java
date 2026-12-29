@@ -633,6 +633,7 @@ public class Obd {
                 liveAt = android.os.SystemClock.elapsedRealtime();
                 changed();
                 try { vin = elm.vin(); } catch (Throwable ignored) { }
+                if (!"demo".equals(addr)) CarProfile.heard(app, vin);   // fork: solo la marca
                 poll(g);
             } catch (Throwable t) {
                 if (!alive(g)) break;
@@ -776,7 +777,7 @@ public class Obd {
 
     /** El viaje que iba (si el auto se apagó hace menos de {@link #TRIP_GAP_MS}, sigue; si no, empieza de cero). */
     private static void tripLoad() {
-        try { if (MazdaCar.present(app)) tripGap = 3 * 60000L; } catch (Throwable ignored) { }
+        try { if (CarProfile.has(app, CarProfile.CAN)) tripGap = 3 * 60000L; } catch (Throwable ignored) { }
         synchronized (TRIP) {
             SharedPreferences p = prefs(app);
             long t = p.getLong("obd_trip_t", 0), now = System.currentTimeMillis();

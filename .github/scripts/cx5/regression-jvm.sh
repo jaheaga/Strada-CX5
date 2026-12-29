@@ -155,7 +155,7 @@ public class Check {
  static byte[] eq(int... change){byte[] b=hex(ROCK);for(int i=0;i<change.length;i+=2)b[change[i]]=(byte)change[i+1];return b;}
  static void reply(byte[] b){android.os.Message m=new android.os.Message();m.what=0x101;m.obj=b;android.tw.john.TWUtil.heard.handleMessage(m);}
  static void equalizer()throws Exception{
-  List<String> sent=android.tw.john.TWUtil.orders; Context c=new Context(); int[] painted={0};
+  List<String> sent=android.tw.john.TWUtil.orders; Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class); int[] painted={0};
   Runnable page=()->painted[0]++;
   EqState r=EqState.parse(eq());
   ok("eq real bytes",r.name().equals("Rock")&&Arrays.equals(r.db,new int[]{6,4,4,6,2,-4,-2,0,1,2,0,2,2,4,8,-1})&&r.frontRear==8&&r.leftRight==9);
@@ -210,8 +210,56 @@ public class Check {
   StringBuilder k=new StringBuilder();for(byte b:EqCoef.band(1000,2.2,3))k.append(String.format("%02X",b));
   ok("eq coefficients match the factory sample",k.toString().equals("0818575AF0980A240771A6C50F67F5DCF87601E1"));
  }
+ // qué carro es: caja CAN, marca del VIN y lo escogido a mano. Los VIN son inventados
+ static void profile()throws Exception{
+  int O=CarProfile.OTHER,M=CarProfile.CX5,L=CarProfile.LOGAN,A=CarProfile.AUTO; String mz=CarProfile.MAZDA,rn=CarProfile.RENAULT,fo=CarProfile.FOREIGN;
+  Object[][] table={ // caja, marca, escogido -> carro, ¿órdenes?
+   {"558",null,A,M,true},{"558",mz,A,M,true},{"558",null,L,M,true},{"558",null,O,M,true},
+   {"558",rn,A,L,false},{"558",rn,M,L,false},{"558",fo,A,O,false},{"558",fo,M,M,false},
+   {null,null,A,O,false},{null,null,M,M,false},{null,null,L,L,false},{null,null,O,O,false},
+   {null,mz,A,M,false},{null,mz,L,M,false},{null,rn,A,L,false},{null,rn,M,L,false},{null,fo,L,L,false},
+   {"559",null,A,O,false},{"559",null,M,M,false},{"",mz,M,M,false},{"0558",mz,M,M,false},{"558 ",mz,M,M,false}};
+  for(Object[] t:table)ok("profile "+Arrays.toString(t),CarProfile.which((String)t[0],(String)t[1],(Integer)t[2])==(Integer)t[3]
+   &&CarProfile.orders((String)t[0],(String)t[1])==(Boolean)t[4]&&(CarProfile.caps((String)t[0],(String)t[1],(Integer)t[2])!=0)==(Boolean)t[4]);
+  boolean hand=true,box=true;
+  for(String b:new String[]{null,"","0","55","557","558","559","5580"})for(String v:new String[]{null,mz,rn,fo,""}){
+   int auto=CarProfile.caps(b,v,A);
+   for(int ch=-3;ch<9;ch++){int now=CarProfile.caps(b,v,ch);hand&=now==auto;box&=now==0||"558".equals(b)&&(v==null||v.equals(mz));}
+  }
+  ok("profile choosing by hand never changes what the car allows",hand);
+  ok("profile nothing without 558 or against the VIN",box);
+  ok("profile brands",mz.equals(CarProfile.maker("JM7XX00X0X0000001"))&&mz.equals(CarProfile.maker("3MZXX00X0X0000001"))&&rn.equals(CarProfile.maker("9FBXX00X0X0000001"))
+   &&rn.equals(CarProfile.maker("VF1XX00X0X0000001"))&&fo.equals(CarProfile.maker("JMBXX00X0X0000001"))&&fo.equals(CarProfile.maker("WVWXX00X0X0000001")));
+  boolean bad=true;
+  for(String v:new String[]{null,"","JM7","JM7XX00X0X000000","JM7XX00X0X00000011","DEMOSTRADAOS00001","XX000000010000001","WVWXX00X0X00000A1","jm7XX00X0X0000001"})bad&=CarProfile.maker(v)==null;
+  ok("profile broken or mixed VIN says nothing",bad);
+  // con la app: lo que de verdad sale hacia la unidad y hacia el escáner
+  List<String> sent=android.tw.john.TWUtil.orders; sent.clear(); values.clear();
+  Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class);
+  int code=MazdaOptions.code(0,3); ok("profile test uses a real option",MazdaOptions.allowed(code,1));
+  Elm e=new Elm(); e.reject="";
+  for(String id:new String[]{null,"559"})for(int ch=A;ch<=L;ch++){
+   android.provider.Settings.System.id=id; CarProfile.choose(c,ch); MazdaCar.start(c); MazdaCar.ask(); MazdaCar.askDoors();
+   android.os.Handler.pass(5000);
+   ok("profile no 558, chosen "+ch+": nothing leaves",!MazdaCar.set(code,1)&&!MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.isEmpty()&&!CarProfile.has(c,-1));
+   MazdaGearbox.poll(c,e);SystemClock.now+=200000;MazdaGearbox.poll(c,e);
+  }
+  ok("profile no 558: the scanner asks nothing of the Mazda",e.sent.isEmpty());
+  android.provider.Settings.System.id="558"; CarProfile.choose(c,L); MazdaCar.start(c);
+  ok("profile 558 allows orders",MazdaCar.set(code,1)&&MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.size()==2&&CarProfile.current(c)==M);
+  int[] told={0}; CarProfile.onChange=()->told[0]++;
+  CarProfile.heard(c,"JM7XX00X0X0000001"); ok("profile Mazda VIN changes nothing",MazdaCar.set(code,1)&&told[0]==0&&sent.size()==3);
+  CarProfile.heard(c,"9FBXX00X0X0000001"); MazdaCar.ask(); android.os.Handler.pass(5000);
+  ok("profile Renault VIN stops everything",told[0]==1&&CarProfile.conflict(c)&&!MazdaCar.set(code,1)&&!MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.size()==3&&CarProfile.current(c)==L);
+  int asked=android.tw.john.TWUtil.asked; EqLink.open(c,()->{}); ok("profile Renault VIN: nor the equalizer",android.tw.john.TWUtil.asked==asked);
+  CarProfile.heard(c,null); CarProfile.heard(c,"JM7"); ok("profile a bad reading keeps what was known",CarProfile.conflict(c));
+  ok("profile only the brand is kept",rn.equals(values.get("maker"))&&!values.toString().contains("9FBXX")&&!values.toString().contains("0000001"));
+  android.provider.Settings.System.id=null; CarProfile.heard(c,"JM7XX00X0X0000001"); ok("profile box gone: nothing leaves",!MazdaCar.set(code,1)&&sent.size()==3);
+  CarProfile.onChange=null; android.provider.Settings.System.id="558"; values.clear();
+ }
  public static void main(String[] args)throws Exception{
   equalizer();
+  profile();
   ok("valid no DTC",CarFaults.parse("5902FF").isEmpty());
   ok("single active DTC",CarFaults.parse("5902FF12340009").get(0).startsWith("P1234-00"));
   ok("demo multiframe with padding",CarFaults.parse("00B\r0:5902FF512A77\r1:09C0010008AAAA").size()==2);

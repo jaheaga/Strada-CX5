@@ -2649,3 +2649,14 @@ Cambiar	Изменить
 Solo con el carro detenido	Только когда машина стоит
 Sin velocidad del GPS: no se puede cambiar	Нет скорости по GPS: изменить нельзя
 Balance	Баланс
+Otro	Другой
+Distancia del viaje	Расстояние поездки
+Tiempo de viaje	Время поездки
+Velocidad promedio	Средняя скорость
+Al día	В порядке
+Pronto	Скоро
+Consumo del viaje, con el escáner	Расход за поездку, со сканером
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Определён автоматически: {}. Ваш выбор здесь используется, когда определить не удаётся
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Не определён автоматически. При выборе вручную команды автомобилю не отправляются
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Блок автомобиля и сканер не совпадают: команды автомобилю не отправляются
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Рассчитывает сканер. Чтобы настроить: при выезде сбросьте средний расход на приборной панели, а по прибытии нажмите здесь и введите её показание

@@ -1,7 +1,6 @@
 package com.stradaos.launcher;
 
 import android.content.Context;
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
@@ -38,33 +37,20 @@ final class MazdaCar {
     private static Object tw;
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
-            if (m.what != MSG || !(m.obj instanceof byte[])) return;
+            if (m.what != MSG || !(m.obj instanceof byte[]) || !CarProfile.has(app, CarProfile.CAN)) return;
             try { read(m.arg1 & 0xFF, (byte[]) m.obj); } catch (Throwable e) { Log.w(TAG, "mensaje: " + e); }
         }
     };
 
     private MazdaCar() { }
 
-    private static boolean told;
-
-    /** Solo en Topway y con el perfil CAN 558: en otro carro los mismos códigos pueden significar otra cosa. */
-    static boolean present(Context c) {
-        if (Build.VERSION.SDK_INT < 21) return false;
-        try {
-            c.getPackageManager().getPackageInfo("com.tw.service", 0);
-            String id = android.provider.Settings.System.getString(c.getContentResolver(), "MCUID");
-            boolean ok = "558".equals(id);
-            if (!ok && !told) { told = true; state = "perfil CAN no reconocido: " + id; Log.w(TAG, state); }
-            return ok;
-        } catch (Throwable e) {
-            if (!told) { told = true; Log.w(TAG, "sin Topway o sin perfil CAN: " + e); }
-            return false;
-        }
-    }
+    /** Para preguntar, antes de cada envío, si este sigue siendo el CX-5. */
+    private static Context app;
 
     /** Se suscribe a los mensajes del carro. Si Android no lo permite, queda anotado en {@link #state}. */
     static synchronized void start(Context c) {
-        if (tw != null || !present(c)) return;
+        if (tw != null || !CarProfile.orders(c)) return;   // en otro carro los mismos códigos pueden significar otra cosa
+        app = c.getApplicationContext();
         try {
             Class<?> k = Class.forName("android.tw.john.TWUtil");
             Object t = k.getConstructor().newInstance();
@@ -176,9 +162,9 @@ final class MazdaCar {
         handler.postDelayed(new Runnable() { public void run() { send(0x83, code, 0); } }, delay);
     }
 
-    /** Escribe {código, valor}. Privado: solo lo usan la consulta y las órdenes permitidas. */
+    /** Escribe {código, valor}. Privado: solo lo usan la consulta y las órdenes permitidas. Sin el CX-5 confirmado no sale nada. */
     private static synchronized boolean send(int to, int code, int value) {
-        if (tw == null) return false;
+        if (tw == null || !CarProfile.orders(app)) return false;
         try {
             Object r = tw.getClass().getMethod("write", int.class, int.class, int.class, Object.class).invoke(tw, MSG, to, 2, new byte[]{(byte) code, (byte) value});
             return !(r instanceof Integer) || (Integer) r > 0;
@@ -227,6 +213,9 @@ final class MazdaCar {
 
     /** Vuelve a preguntar por las puertas: si se perdió el mensaje de una que se cerró, se corrige. */
     static void askDoors() { query(0x02, 0); }
+
+    /** Resultó ser otro carro: lo que se leyó ya no vale. */
+    static void forget() { doors = flags = bose = -1; seen.clear(); sets.clear(); }
 
     static String doorsText() {
         if (doors < 0 || !live(0x02)) return "Sin confirmar";

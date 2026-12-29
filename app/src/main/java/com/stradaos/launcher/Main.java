@@ -13377,7 +13377,7 @@ public class Main extends Activity {
         if (showPlayer) aautoMedia.buildAautoMedia(aautoLayout.aaPlX, aautoLayout.aaPlY, aautoLayout.aaPlW, aautoLayout.aaPlH);
         else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
         if (showCar && aautoLayout.aaSpW > 0) {
-            if (MazdaCar.present(this) && !vertical) carCardData.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
+            if (CarProfile.has(this, CarProfile.CAN) && !vertical) carCardData.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
             else aautoCar.buildAautoCar(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);
         }
         aautoWx.aaWxLook();
@@ -18258,6 +18258,7 @@ public class Main extends Activity {
     private void showSettings0(int cat) {
         if (cat == 0) { closeSettings(); return; }
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
+        if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;
         Obd.removeListener(obdSettingsL);
         obdLive.clear();
@@ -18306,7 +18307,7 @@ public class Main extends Activity {
         side.addView(brand);
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if ((i == C_SOUND || i == C_CAR) && !MazdaCar.present(this)) continue;   // fork: solo en el Mazda
+            if (!CarPages.category(this, i)) continue;   // fork: solo si el carro la tiene
             final int idx = i;
             boolean sel = i == cat;
             String grp = catGroup(i);
@@ -18398,7 +18399,7 @@ public class Main extends Activity {
         final View[] chosen = new View[1];
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if ((i == C_SOUND || i == C_CAR) && !MazdaCar.present(this)) continue;   // fork: solo en el Mazda
+            if (!CarPages.category(this, i)) continue;   // fork: solo si el carro la tiene
             final int idx = i;
             boolean sel = i == cat;
             LinearLayout it = new LinearLayout(this);
@@ -18729,7 +18730,7 @@ public class Main extends Activity {
     }
 
     /** Fila que muestra la opción elegida y abre una lista para cambiarla (cuando las opciones no caben en botones). */
-    private void choice(LinearLayout card, final String title, String sub, final String[] opts, final int sel, final IntCb cb) {
+    void choice(LinearLayout card, final String title, String sub, final String[] opts, final int sel, final IntCb cb) {
         row(card, title, sub, I18n.t(opts[Math.max(0, Math.min(opts.length - 1, sel))]), new Runnable() { public void run() {
             String[] tr = new String[opts.length];
             for (int i = 0; i < opts.length; i++) tr[i] = I18n.t(opts[i]);

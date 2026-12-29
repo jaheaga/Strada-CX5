@@ -2651,3 +2651,14 @@ Cambiar	Mudar
 Solo con el carro detenido	Só com o carro parado
 Sin velocidad del GPS: no se puede cambiar	Sem velocidade do GPS: não dá para mudar
 Balance	Balanço
+Otro	Outro
+Distancia del viaje	Distância da viagem
+Tiempo de viaje	Tempo de viagem
+Velocidad promedio	Velocidade média
+Al día	Em dia
+Pronto	Em breve
+Consumo del viaje, con el escáner	Consumo da viagem, com o scanner
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Reconhecido automaticamente: {}. O que você escolher aqui é usado quando não for reconhecido
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Não foi reconhecido automaticamente. Escolhido à mão, nenhum comando é enviado ao carro
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	A caixa do carro e o scanner não coincidem: nenhum comando é enviado ao carro
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculado pelo scanner. Para ajustar: zere a média do painel ao sair e, ao chegar, toque aqui e escreva o que ele marca

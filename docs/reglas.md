@@ -11,6 +11,8 @@ Complementan [CONTRIBUTING.md](../CONTRIBUTING.md) y [ramas.md](ramas.md). Valen
 
 ## Carro
 - Al carro solo salen las órdenes de `MazdaOptions.allowed()` y las del Bose. Nunca frenado, punto ciego, carril, límite, luces altas ni restablecer; el código `0x14`, jamás.
+- Qué carro es y qué tiene lo dice `CarProfile`; lo propio de un carro pregunta ahí (`has`). Sin la caja 558, o si el VIN dice otra marca, no sale nada hacia el carro; escogerlo a mano nunca lo permite.
+- Del VIN solo se guarda la marca. Lo común a los carros va en archivos `Car*`; lo del Mazda, en `Mazda*`.
 - Los ajustes se cambian solo con el carro detenido, uno a la vez, y se muestra lo que confirma el carro.
 - Nada se dibuja encima de la cámara de reversa.
 - Lo que no se ha comprobado en el carro lo dice, en la pantalla o en el PR.
