@@ -20254,7 +20254,11 @@ public class Main extends Activity {
 
     /** Fork: lo que el carro deja configurar. Se marca lo que informa el carro, no lo que se pidió. */
     private void catCar(LinearLayout body) {
-        if (!CarSets.pending() && SystemClock.elapsedRealtime() - carAskedAt > 30000) { carAskedAt = SystemClock.elapsedRealtime(); cx5Wait(false); }   // recién abierta: que lo diga el carro
+        if (!CarSets.busy() && SystemClock.elapsedRealtime() - carAskedAt > 30000) {   // recién abierta: que lo diga el carro
+            carAskedAt = SystemClock.elapsedRealtime();
+            cx5Wait(false);
+            h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CAR) showSettings(C_CAR); } }, 1800);   // 0x0D llega después
+        }
         TextView n = tv(cx5Stopped() ? "El carro tiene que estar detenido para cambiar algo." : "Para cambiar algo, detén el carro.", 13, MUTED, false);
         n.setSingleLine(false);
         n.setPadding((int) (6 * s), 0, 0, (int) (4 * s));
@@ -20276,7 +20280,8 @@ public class Main extends Activity {
         int chars = 0;
         for (String x : o) chars += I18n.t(x).length();
         boolean known = Cx5Options.current(g, k) >= 0 && !Cx5Car.old(Cx5Options.message(g, k));
-        String sub = note != null ? note : !known ? "Sin confirmar" : Cx5Options.checked(g, k) ? null : "Sin comprobar";
+        // siempre con renglón de abajo, aunque vacío: si apareciera y se quitara, lo demás se correría bajo el dedo
+        String sub = note != null ? note : !known ? "Sin confirmar" : Cx5Options.checked(g, k) ? "\u00A0" : "Sin comprobar";
         if (o.length <= 5 && chars <= 24) segmented(card, title, sub, o, known ? Cx5Options.current(g, k) : -1, new IntCb() { public void on(int i) { carSet(g, k, i); } });
         else row(card, title, sub, known ? Cx5Options.choice(g, k) : "—", cx5Pick(g, k));
     }

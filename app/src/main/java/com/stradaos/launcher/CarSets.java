@@ -9,7 +9,8 @@ import android.os.SystemClock;
 final class CarSets {
     private CarSets() { }
 
-    static final long WAIT = 3000;
+    /** Cuánto se espera al carro, y cuánto se deja a la vista que no contestó. */
+    static final long WAIT = 3000, TELL = 20000;
 
     private static int group = -1, item = -1, want = -1;
     private static long since;
@@ -38,6 +39,7 @@ final class CarSets {
     private static void settle() {
         if (want < 0) return;
         if (Cx5Car.heardAt(Cx5Options.message(group, item)) >= since && Cx5Options.current(group, item) == want) clear();   // también si contestó tarde
+        else if (SystemClock.elapsedRealtime() - since >= TELL) clear();
         else if (SystemClock.elapsedRealtime() - since >= WAIT - 50) lost = true;
     }
 }
