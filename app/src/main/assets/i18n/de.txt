@@ -2586,3 +2586,12 @@ No encontramos compras	Keine Käufe gefunden
 Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play findet mit dem Konto, das es gerade verwendet, keine gekauften Designs. Wenn du schon eines gekauft hast, prüfe das Konto, vor allem wenn du mehrere hast:\n\n1. Öffne den Play Store und tippe oben rechts auf dein Foto.\n2. Wähle das Konto, mit dem du gekauft hast. Es ist die E-Mail-Adresse, an die Google den Beleg geschickt hat.\n3. Geh zurück zu StradaOS und tippe noch einmal auf „Käufe wiederherstellen“.\n\nWenn es immer noch nicht erscheint, starte das Gerät neu und versuche es noch einmal.
 Abrir Play Store	Play Store öffnen
 Volumen de Android: {} · fijo: {} · último toque: {}	Android-Lautstärke: {} · fest: {} · letztes Tippen: {}
+Revisa el freno de mano	Feststellbremse prüfen
+Revisa los cinturones	Sicherheitsgurte prüfen
+Las luces están encendidas	Das Licht ist eingeschaltet
+El baúl está abierto	Der Kofferraum ist offen
+La puerta del conductor está abierta	Die Fahrertür ist offen
+La puerta del pasajero está abierta	Die Beifahrertür ist offen
+Hay una puerta de atrás abierta	Eine hintere Tür ist offen
+Hay puertas abiertas	Es sind Türen offen
+Los avisos de Mi CX-5 están listos	Die Hinweise für Mein CX-5 sind bereit

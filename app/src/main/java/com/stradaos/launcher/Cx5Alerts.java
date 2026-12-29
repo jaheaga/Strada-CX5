@@ -111,7 +111,6 @@ final class Cx5Alerts {
     private static final Runnable release = new Runnable() { public void run() { try { if (am != null) am.abandonAudioFocus(focus); } catch (Throwable ignored) { } } };
 
     private static void begin() {
-        try { tts.setLanguage(I18n.loc); } catch (Throwable ignored) { }
         String w = waiting; waiting = null;
         if (w != null) out(w);
     }
@@ -121,10 +120,11 @@ final class Cx5Alerts {
         HashMap<String, String> p = new HashMap<String, String>();
         p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
         try {
+            tts.setLanguage(I18n.loc);
             am.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);   // baja la música un momento
             ui.removeCallbacks(release);
             ui.postDelayed(release, 4000);
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
+            tts.speak(I18n.t(text), TextToSpeech.QUEUE_FLUSH, p);
         } catch (Throwable e) { Log.w("Cx5Car", "voz: " + e); }
     }
 

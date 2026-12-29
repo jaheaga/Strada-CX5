@@ -2588,3 +2588,12 @@ No encontramos compras	Satın alım bulunamadı
 Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play'in şu anda kullandığı hesapla satın alınmış tema yok. Daha önce satın aldıysan hesabı kontrol et, özellikle birden fazla hesabın varsa:\n\n1. Play Store'u aç ve sağ üstteki fotoğrafına dokun.\n2. Satın alırken kullandığın hesabı seç. Google makbuzunun geldiği e-posta adresidir.\n3. StradaOS'a dön ve «Satın alımları geri yükle» seçeneğine yeniden dokun.\n\nHâlâ görünmüyorsa ekranı yeniden başlatıp tekrar dene.
 Abrir Play Store	Play Store'u aç
 Volumen de Android: {} · fijo: {} · último toque: {}	Android ses düzeyi: {} · sabit: {} · son dokunuş: {}
+Revisa el freno de mano	Park frenini kontrol edin
+Revisa los cinturones	Emniyet kemerlerini kontrol edin
+Las luces están encendidas	Farlar açık
+El baúl está abierto	Bagaj açık
+La puerta del conductor está abierta	Sürücü kapısı açık
+La puerta del pasajero está abierta	Yolcu kapısı açık
+Hay una puerta de atrás abierta	Arka kapılardan biri açık
+Hay puertas abiertas	Açık kapılar var
+Los avisos de Mi CX-5 están listos	CX-5 uyarıları hazır

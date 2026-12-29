@@ -2590,3 +2590,12 @@ No encontramos compras	No purchases found
 Google Play no tiene temas comprados con la cuenta que está usando ahora. Si ya compraste uno, revisa la cuenta, sobre todo si tienes varias:\n\n1. Abre Play Store y toca tu foto, arriba a la derecha.\n2. Elige la cuenta con la que compraste. Es la del correo donde te llegó el recibo de Google.\n3. Vuelve a StradaOS y toca «Restaurar compras» otra vez.\n\nSi todavía no sale, apaga y enciende la pantalla e inténtalo de nuevo.	Google Play has no themes bought with the account it is using right now. If you already bought one, check the account, especially if you have more than one:\n\n1. Open Play Store and tap your photo at the top right.\n2. Choose the account you bought it with. It's the email address where you got Google's receipt.\n3. Come back to StradaOS and tap “Restore purchases” again.\n\nIf it still doesn't show up, restart the head unit and try again.
 Abrir Play Store	Open Play Store
 Volumen de Android: {} · fijo: {} · último toque: {}	Android volume: {} · fixed: {} · last tap: {}
+Revisa el freno de mano	Check the parking brake
+Revisa los cinturones	Check the seat belts
+Las luces están encendidas	The lights are on
+El baúl está abierto	The trunk is open
+La puerta del conductor está abierta	The driver's door is open
+La puerta del pasajero está abierta	The passenger door is open
+Hay una puerta de atrás abierta	A rear door is open
+Hay puertas abiertas	Doors are open
+Los avisos de Mi CX-5 están listos	My CX-5 alerts are ready
