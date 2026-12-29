@@ -105,7 +105,7 @@ public class Main extends Activity {
     private FrameLayout root;
     private FrameLayout board;
     private FrameLayout drawer;
-    private float s = 1f;
+    float s = 1f;
     private int builtW, builtH;
     /** Ancho extra (en unidades de 1024x600) en pantallas más anchas. */
     private float ex;
@@ -1458,7 +1458,7 @@ public class Main extends Activity {
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
                 else if ("fallas".equals(v)) { showSettings(C_CX5); cx5Settings.carFaults(); }
-                else if (v.startsWith("carro:")) { String[] q = v.substring(6).split(","); carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
+                else if (v.startsWith("carro:")) { String[] q = v.substring(6).split(","); carSettings.carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
                 else if (v.startsWith("carro-ver:")) {   // lo que dice la página de esa opción
                     String[] q = v.substring(10).split(",");
                     int g = Integer.parseInt(q[0]), k = Integer.parseInt(q[1]);
@@ -16984,7 +16984,7 @@ public class Main extends Activity {
 
     // ───────────────────────── helpers de UI ─────────────────────────
 
-    private TextView tv(String t, float size, int color, boolean medium) {
+    TextView tv(String t, float size, int color, boolean medium) {
         TextView v = new TextView(this);
         v.setText(I18n.t(t));
         v.setTextColor(color);
@@ -20117,7 +20117,7 @@ public class Main extends Activity {
             case C_MAINT: catMaint(body); break;
             case C_CX5: cx5Settings.catCx5(body); break;
             case C_SOUND: catSound(body); break;
-            case C_CAR: catCar(body); break;
+            case C_CAR: carSettings.catCar(body); break;
             case C_HOME: catHome(body); break;
             case C_DOCK: catDock(body); break;
             case C_LOOK: catLook(body); break;
@@ -20373,83 +20373,12 @@ public class Main extends Activity {
     // ── fork: lo del carro y del tema Aauto, cada cosa en su archivo ──
     private Runnable cx5Doors;
     final Cx5Settings cx5Settings = new Cx5Settings(this);
-
-    private long carAskedAt = -60000;
-
-    /** Fork: lo que el carro deja configurar. Se marca lo que informa el carro, no lo que se pidió. */
-    private void catCar(LinearLayout body) {
-        if (!CarSets.busy() && SystemClock.elapsedRealtime() - carAskedAt > 30000) {   // recién abierta: que lo diga el carro
-            carAskedAt = SystemClock.elapsedRealtime();
-            cx5Wait(false);
-            h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CAR) showSettings(C_CAR); } }, 1800);   // 0x0D llega después
-        }
-        TextView n = tv(cx5Stopped() ? "El carro tiene que estar detenido para cambiar algo." : "Para cambiar algo, detén el carro.", 13, MUTED, false);
-        n.setSingleLine(false);
-        n.setPadding((int) (6 * s), 0, 0, (int) (4 * s));
-        body.addView(n);
-        for (int g = 0; g < Cx5Options.GROUPS.length; g++) {
-            LinearLayout l = section(body, g < Cx5Options.SAFETY ? Cx5Options.GROUPS[g] : I18n.t(Cx5Options.GROUPS[g]) + " · " + I18n.t("solo para ver"));
-            for (int k = 0; k < Cx5Options.size(g); k++) carOption(l, g, k);
-        }
-        TextView e = tv("Las ayudas de manejo no se cambian desde aquí, por seguridad.", 13, MUTED, false);
-        e.setSingleLine(false);
-        e.setPadding((int) (6 * s), 0, 0, 0);
-        body.addView(e);
-    }
-
-    private void carOption(LinearLayout card, final int g, final int k) {
-        final String[] o = Cx5Options.choices(g, k);
-        String title = Cx5Options.title(g, k), note = CarSets.note(g, k);
-        if (o == null) { row(card, title, null, Cx5Options.text(g, k), null); return; }
-        int chars = 0;
-        for (String x : o) chars += I18n.t(x).length();
-        boolean known = Cx5Options.current(g, k) >= 0 && !Cx5Car.old(Cx5Options.message(g, k));
-        // siempre con renglón de abajo, aunque vacío: si apareciera y se quitara, lo demás se correría bajo el dedo
-        String sub = note != null ? note : !known ? "Sin confirmar" : Cx5Options.checked(g, k) ? "\u00A0" : "Sin comprobar";
-        if (o.length <= 5 && chars <= 24) segmented(card, title, sub, o, known ? Cx5Options.current(g, k) : -1, new IntCb() { public void on(int i) { carSet(g, k, i); } });
-        else row(card, title, sub, known ? Cx5Options.choice(g, k) : "—", cx5Pick(g, k));
-    }
-
-    private void carSet(int g, int k, int value) {
-        if (!cx5Stopped()) { toast(Float.isNaN(currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido"); return; }
-        if (CarSets.busy()) { toast("Esperando al carro…"); return; }
-        if (!Cx5Car.set(Cx5Options.code(g, k), value)) { toast("No se pudo enviar al carro"); return; }
-        CarSets.sent(g, k, value);
-        showSettings(settingsCat);
-        cx5Wait(Cx5Options.message(g, k) == 0x0D);
-    }
+    final CarSettings carSettings = new CarSettings(this);
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {
         float v = currentKmh();
         return !Float.isNaN(v) && v < 5;   // detenido, el GPS puede marcar 2 o 3 km/h
-    }
-
-    private Runnable cx5Pick(final int g, final int k) {
-        return new Runnable() { public void run() {
-            if (!cx5Stopped()) { toast(Float.isNaN(currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido"); return; }
-            new TB(Main.this, dlg()).wide().setTitle(Cx5Options.title(g, k))
-                .setSingleChoiceItems(Cx5Options.choices(g, k), Cx5Options.current(g, k), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                    d.dismiss();
-                    carSet(g, k, w);
-                }})
-                .setNegativeButton("Cancelar", null).show();
-        }};
-    }
-
-    /** Pregunta el estado y repinta con la respuesta del carro (0x0D o 0x09), o a los 3 s si no contestó. */
-    private void cx5Wait(boolean from0D) {
-        final Runnable paint = new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CAR) showSettings(C_CAR); } };
-        if (from0D) Cx5Car.onBose = paint; else Cx5Car.onSettings = paint;
-        Cx5Car.askLater();
-        h.postDelayed(new Runnable() { public void run() {
-            boolean mine = Cx5Car.onBose == paint || Cx5Car.onSettings == paint;
-            if (Cx5Car.onBose == paint) Cx5Car.onBose = null;
-            if (Cx5Car.onSettings == paint) Cx5Car.onSettings = null;
-            if (mine || CarSets.pending()) paint.run();
-        } }, 3000);
-        // la primera respuesta puede traer todavía el valor de antes: se mira otra vez con la siguiente
-        h.postDelayed(new Runnable() { public void run() { if (CarSets.pending()) paint.run(); } }, 2000);
     }
 
     /** Fork: el Bose y, solo para ver, el sonido de la pantalla. */
