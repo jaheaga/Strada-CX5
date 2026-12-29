@@ -243,10 +243,11 @@ adb shell input keyevent 223; sleep 4; sim marcha 0 1; tema reversa 'sabida=0, r
 adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
 vivo "pantalla apagada y encendida"
 # el escáner que repite lo último que dijo (CX-5 con el motor apagado, 29 dic. 2026): no puede verse como dato en vivo
-adb logcat -c; hook obd-demo 25; hook obd-repite:1 50; hook obd-panel 4; foto escaner-repite 0
-pagina "el escáner repite: lo dice y no lo muestra en vivo" "Motor apagado o escáner sin datos nuevos" "En vivo"
+panel() { local e; e=$(adb logcat -d -s StradaOBD:I | tr -d '\r' | grep -o 'panel: .*' | tail -1); echo "$e" | grep -qE "$1" && echo "BIEN  | $2 | $e" || echo "FALLA | $2 | $e (se esperaba $1)"; }
+adb logcat -c; hook obd-demo 25; hook obd-panel 4; panel 'En vivo.*rpm [0-9]' "con datos que cambian, en vivo" | tee -a "$R"
+hook obd-repite:1 50; foto escaner-repite 0; panel 'Motor apagado o escáner sin datos nuevos.*rpm —' "el escáner repite: lo dice y no lo muestra en vivo" | tee -a "$R"
 adb logcat -d -s StradaOBD:I | grep -q 'repite lo mismo.*0C=' && echo "BIEN  | anota las respuestas repetidas" | tee -a "$R" || echo "FALLA | no anotó las respuestas repetidas" | tee -a "$R"
-hook obd-repite:0 15; foto escaner-vuelve 0; pagina "el escáner vuelve solo" "En vivo" "sin datos nuevos"
+hook obd-repite:0 15; foto escaner-vuelve 0; panel 'En vivo' "el escáner vuelve solo" | tee -a "$R"
 adb shell input keyevent BACK; sleep 2; hook obd-off 3
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
