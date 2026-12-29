@@ -93,11 +93,12 @@ for MODO in oscuro claro; do
   sim mudo 0; toca 895 225 4; bose CenterPoint Encendido "$MODO: vuelve a encender CenterPoint" | tee -a "$R"; hook ajustes:0 3
   # Ajustes del carro: «Bloqueo al alejarse» (0,3) se enciende, se apaga y, si el carro no contesta, lo dice y no cambia; andando no se puede
   opc() { local e; adb logcat -c; hook carro-ver:$1 2; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep 'opción en pantalla' | tail -1 | sed 's/.*pantalla: //'); [ "$e" = "$2" ] && echo "BIEN  | $MODO: $3 | $e" || echo "FALLA | $MODO: $3 | $e (se esperaba $2)"; }
-  hook vel:0 2; hook ajustes:14 5; foto $MODO-carro 0; opc 0,3 'Encendido|null' "el carro dice cómo está" | tee -a "$R"
+  hook video-vel:0 2; hook ajustes:14 5; foto $MODO-carro 0; opc 0,3 'Encendido|null' "el carro dice cómo está" | tee -a "$R"
   hook carro:0,3,0 4; opc 0,3 'Apagado|null' "cambia una opción y el carro la confirma" | tee -a "$R"
   sim mudo 1; hook carro:0,3,1 1; opc 0,3 'Apagado|Esperando al carro…' "no la da por hecha" | tee -a "$R"; sleep 3; foto $MODO-carro-mudo 0; opc 0,3 'Apagado|El carro no lo confirmó' "avisa si el carro no contesta" | tee -a "$R"
   sim mudo 0; hook carro:0,3,1 4; opc 0,3 'Encendido|null' "vuelve a encenderla" | tee -a "$R"
-  hook vel:30 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "andando no la cambia" | tee -a "$R"; hook vel:0 2
+  hook video-vel:30 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "andando no la cambia" | tee -a "$R"
+  hook video-vel:nan 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "sin saber la velocidad tampoco" | tee -a "$R"; hook video-vel:x 2
   adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-2 2; adb shell input swipe 1100 600 1100 100 400; adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-3 2; hook ajustes:0 3
   toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
   # el volante: a la emisora que sigue en el dial y de vuelta
