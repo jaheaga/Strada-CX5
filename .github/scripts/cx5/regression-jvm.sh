@@ -277,6 +277,7 @@ public class Check {
   SystemClock.now+=240000;CarTrip.add(c.prefs,50000);ok("impossible jump adds no time",CarTrip.minutes()==5);
   SystemClock.now+=60000;CarTrip.add(c.prefs,500);ok("counts normally again",CarTrip.minutes()==6);
   int[] told={0};ReversaSabida.onChange=()->told[0]++;
+  ReversaSabida.forget();ReversaSabida.message(true,false);ok("started with the screen off: a late «out» is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);ReversaSabida.awake();
   long t0=1000000;
   for(int i=0;i<20;i++)ReversaSabida.speed(90,t0,t0+i*400);
   ok("one bad reading repeated is one reading",ReversaSabida.state()==ReversaSabida.UNKNOWN);
