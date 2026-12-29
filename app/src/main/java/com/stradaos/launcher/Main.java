@@ -640,36 +640,6 @@ public class Main extends Activity {
     /** Fork: perilla central del carro (ver Perilla). */
     Perilla perilla;
 
-    /** Fork, Aauto: la perilla recorre la barra de arriba abajo, el mapa y después las tarjetas. */
-    private final java.util.Comparator<View> aaOrder = new java.util.Comparator<View>() {
-        private long at(View v) {
-            int[] p = new int[2], b = new int[2];
-            v.getLocationInWindow(p);
-            board.getLocationInWindow(b);
-            float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
-            int col = v == aautoWx.aaWinBack ? 1 : !noDock && x >= aautoLayout.aaRailX && x <= aautoLayout.aaRailX + aautoLayout.aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
-            if (aautoDock.aaRailList != null && v.getParent() == aautoDock.aaRailList) return 10000000L + v.getTop();
-            if (radioCard.aaRadio != null && v.getParent() == radioCard.aaRadioFavs) return 200000000L + (long) Math.max(0, y / 16) * 10000 + v.getLeft() / 10;   // también las que quedaron fuera de la fila
-            if (col == 0 && y > aautoLayout.aaRailY + aautoLayout.aaRailH / 2) return 20000000L + (long) y;
-            return col * 100000000L + (long) Math.max(0, y / 16) * 10000 + (long) Math.max(0, x);
-        }
-        public int compare(View a, View b) { long d = at(a) - at(b); return d < 0 ? -1 : d > 0 ? 1 : 0; }
-    };
-
-    /** Fork: las teclas de la perilla mientras otra app ocupa el lugar del mapa (ver MapKeys). */
-    private final MapKeys.Host mapKeys = new MapKeys.Host() {
-        public boolean mapKey(KeyEvent e) {
-            int c = e.getKeyCode();
-            if (!(c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER)) return false;
-            return backing() || dispatchKeyEvent(e);   // con la cámara puesta no se toca nada de lo que tapa
-        }
-        public boolean keyboardOpen() { return Main.this.keyboardOpen(); }
-        public boolean mapKeysOk() { return resumed && winShown && !winBusy() && !backing(); }
-    };
-
-    /** En reversa. Si la pantalla no avisó que se quitó, andando a más de 20 km/h ya no se cree. Sin dato de velocidad (NaN), sí. */
-    private boolean backing() { return TwSource.reverse() && !(currentKmh() >= 20); }
-
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int c = e.getKeyCode();
@@ -680,7 +650,7 @@ public class Main extends Activity {
         if (root != null) {
             if (perilla == null) perilla = new Perilla(getWindow().getDecorView());
             boolean aa = premium && Prem.aauto() && !winBusy();
-            perilla.order = aa ? aaOrder : null;
+            perilla.order = aa ? aautoPerilla.aaOrder : null;
             perilla.wide = aa ? aautoWx.aaWinBack : null;
             if (perilla.key(e)) { idleReset(); return true; }
         }
@@ -1866,14 +1836,6 @@ public class Main extends Activity {
         int v = over ? View.INVISIBLE : View.VISIBLE;
         if (aautoDock.aaRailClock != null && aautoDock.aaRailClock.getVisibility() != v) aautoDock.aaRailClock.setVisibility(v);
     } };
-
-    /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
-    private boolean keyboardOpen() {
-        try {
-            Object im = getSystemService(INPUT_METHOD_SERVICE);
-            return ((Integer) im.getClass().getMethod("getInputMethodWindowVisibleHeight").invoke(im)) > 0;
-        } catch (Throwable e) { return false; }
-    }
 
     private static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
 
@@ -7288,7 +7250,7 @@ public class Main extends Activity {
     private void winFocus(boolean ours) {
         if (ours) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
         else getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
-        if (ours || !winShown || !(premium && Prem.aauto())) MapKeys.hide(); else MapKeys.show(this, mapKeys);
+        if (ours || !winShown || !(premium && Prem.aauto())) MapKeys.hide(); else MapKeys.show(this, aautoPerilla.mapKeys);
     }
 
     private void winOpen(final android.graphics.Rect r) {
@@ -18618,11 +18580,13 @@ public class Main extends Activity {
     final AautoMedia aautoMedia = new AautoMedia(this);
     final AautoCar aautoCar = new AautoCar(this);
     final AautoWx aautoWx = new AautoWx(this);
+    final AautoPerilla aautoPerilla = new AautoPerilla(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     void renderAautoWx() { aautoWx.renderAautoWx(weatherNow, weatherNow != null ? deg(weatherNow.temp) : null); }
     boolean mapAppSet() { return winPkg() != null; }
     FrameLayout strokeBtn(int type, float box, float ic, int bg) { return faroIconBtn(type, box, ic, bg); }
+    boolean homeBusy() { return winBusy(); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
