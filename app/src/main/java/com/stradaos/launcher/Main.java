@@ -521,6 +521,7 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        cx5Settings.cancelScan();
         if (winSeen != null) winSeen.stop();
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
         if (TwSource.onSource == twSrc) TwSource.onSource = null;

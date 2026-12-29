@@ -1,6 +1,5 @@
 package com.stradaos.launcher;
 
-import android.os.SystemClock;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -78,50 +77,46 @@ final class Cx5Settings {
         }});
     }
 
-    private boolean carFaultsAsking;
+    private Cx5Scan scan;
 
-    /** Las fallas de todos los computadores del carro (CarFaults). */
-    void carFaults() {
-        if (!Obd.running() || !Obd.RPM.has()) { m.toast("Hace falta el escáner conectado y el carro encendido"); return; }
-        if (!m.cx5Stopped()) { m.toast("Con el carro detenido"); return; }
-        if (carFaultsAsking) return;
-        carFaultsAsking = true;
-        CarFaults.request();
-        m.toast("Preguntando a los computadores del carro. La primera vez tarda hasta dos minutos…");
-        final long t0 = SystemClock.elapsedRealtime();
-        m.h.postDelayed(new Runnable() { public void run() {
-            String r = CarFaults.result;
-            float kmh = m.currentKmh();
-            if (!Float.isNaN(kmh) && kmh >= 5) CarFaults.moving = true;   // sin GPS (un sótano) no se sabe, y no es lo mismo que andar
-            if (r == null && SystemClock.elapsedRealtime() - t0 < 180000) { m.h.postDelayed(this, 700); return; }
-            CarFaults.requested = false;
-            carFaultsAsking = false;
-            if (r != null) m.prefs.edit().putString("car_faults", new java.text.SimpleDateFormat("d/MM/yyyy HH:mm", java.util.Locale.US).format(new java.util.Date()) + "\n\n" + r).apply();
-            if (m.isFinishing() || m.settingsView == null || m.settingsCat != Main.C_CX5) return;
-            m.showSettings(m.settingsCat);   // la fila de la última lectura
-            new TB(m, Main.dlg()).setTitle("Fallas de todo el carro").setMessage(r != null ? r : I18n.t("El escáner no terminó de responder. Inténtalo otra vez.")).setPositiveButton("OK", null).show();
-        } }, 1500);
+    void cancelScan() {
+        if (scan != null) scan.cancel();
+        scan = null;
     }
 
-    private boolean cx5TiresAsking;
+    void carFaults() { startScan(false); }
+    private void cx5Tires() { startScan(true); }
 
-    private void cx5Tires() {
-        if (!Obd.running() || !Obd.SPEED.has()) { m.toast("Hace falta el escáner conectado y el motor encendido"); return; }
+    private void startScan(final boolean tires) {
+        if (!Obd.running() || !(tires ? Obd.SPEED : Obd.RPM).has()) {
+            m.toast(tires ? "Hace falta el escáner conectado y el motor encendido" : "Hace falta el escáner conectado y el carro encendido");
+            return;
+        }
         if (!m.cx5Stopped()) { m.toast("Con el carro detenido"); return; }
-        if (cx5TiresAsking) return;
-        cx5TiresAsking = true;
-        Cx5Tires.request();
-        m.toast("Preguntando al carro…");
-        final long t0 = SystemClock.elapsedRealtime();
+        if (scan != null) return;
+        final Cx5Scan job = Cx5Scan.request(tires);
+        if (job == null) { m.toast("Esperando al carro…"); return; }
+        scan = job;
+        m.toast(tires ? "Preguntando al carro…" : "Preguntando a los computadores del carro. La primera vez tarda hasta dos minutos…");
         m.h.postDelayed(new Runnable() { public void run() {
-            String r = Cx5Tires.result;
-            if (r == null && SystemClock.elapsedRealtime() - t0 < 45000) { m.h.postDelayed(this, 700); return; }
-            Cx5Tires.requested = false;
-            cx5TiresAsking = false;
+            if (scan != job) return;
+            if (!job.finished) {
+                if (m.currentKmh() >= 5) job.moving = true;
+                if (!job.expired()) { m.h.postDelayed(this, 700); return; }
+                job.cancel();
+            }
+            scan = null;
+            String r = job.cancelled ? null : job.result;
+            if (!tires && r != null && r.length() > 0) {
+                String date = new java.text.SimpleDateFormat("d/MM/yyyy HH:mm", java.util.Locale.US).format(new java.util.Date());
+                m.prefs.edit().putString("car_faults", date + "\n\n" + r).apply();
+            }
             if (m.isFinishing() || m.settingsView == null || m.settingsCat != Main.C_CX5) return;
-            new TB(m, Main.dlg()).setTitle("Presión de llantas").setMessage(r != null ? r : I18n.t("El escáner no respondió. Inténtalo otra vez."))
-                .setPositiveButton("OK", null).show();
-        } }, 1500);
+            if (!tires) m.showSettings(m.settingsCat);
+            if (r == null && job.moving) r = I18n.t("Se detuvo porque el carro empezó a andar.");
+            if (r == null) r = I18n.t(tires ? "El escáner no respondió. Inténtalo otra vez." : "El escáner no terminó de responder. Inténtalo otra vez.");
+            new TB(m, Main.dlg()).setTitle(tires ? "Presión de llantas" : "Fallas de todo el carro").setMessage(r).setPositiveButton("OK", null).show();
+        } }, 700);
     }
 
     /** Estado que se actualiza solo mientras se ve Mi CX-5 (antes quedaba como estaba al abrir la página). */
