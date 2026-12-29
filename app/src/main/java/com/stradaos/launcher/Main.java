@@ -153,8 +153,6 @@ public class Main extends Activity {
     private LinearLayout panelWx, panelWxHours;
     private ImageView panelWxIc;
     private TextView panelWxTemp, panelWxDesc, panelWxHiLo;
-    ImageView aaWxIc;   // Aauto: el clima va en el botón del reproductor (sustituye a la hora)
-    TextView aaWxTemp, aaWxDesc;
     FrameLayout settingsView;
     int settingsCat = -1;
     TextView timeTv, dateTv, greetTv, speedTv, gpsTv, aaBtnTv, aaSubTv, trackTv, artistTv, carTv, chipTv;
@@ -640,7 +638,7 @@ public class Main extends Activity {
     }
 
     /** Fork: perilla central del carro (ver Perilla). */
-    private Perilla perilla;
+    Perilla perilla;
 
     /** Fork, Aauto: la perilla recorre la barra de arriba abajo, el mapa y después las tarjetas. */
     private final java.util.Comparator<View> aaOrder = new java.util.Comparator<View>() {
@@ -649,7 +647,7 @@ public class Main extends Activity {
             v.getLocationInWindow(p);
             board.getLocationInWindow(b);
             float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
-            int col = v == aaWinBack ? 1 : !noDock && x >= aautoLayout.aaRailX && x <= aautoLayout.aaRailX + aautoLayout.aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
+            int col = v == aautoWx.aaWinBack ? 1 : !noDock && x >= aautoLayout.aaRailX && x <= aautoLayout.aaRailX + aautoLayout.aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
             if (aautoDock.aaRailList != null && v.getParent() == aautoDock.aaRailList) return 10000000L + v.getTop();
             if (radioCard.aaRadio != null && v.getParent() == radioCard.aaRadioFavs) return 200000000L + (long) Math.max(0, y / 16) * 10000 + v.getLeft() / 10;   // también las que quedaron fuera de la fila
             if (col == 0 && y > aautoLayout.aaRailY + aautoLayout.aaRailH / 2) return 20000000L + (long) y;
@@ -683,7 +681,7 @@ public class Main extends Activity {
             if (perilla == null) perilla = new Perilla(getWindow().getDecorView());
             boolean aa = premium && Prem.aauto() && !winBusy();
             perilla.order = aa ? aaOrder : null;
-            perilla.wide = aa ? aaWinBack : null;
+            perilla.wide = aa ? aautoWx.aaWinBack : null;
             if (perilla.key(e)) { idleReset(); return true; }
         }
         return super.dispatchKeyEvent(e);
@@ -5412,8 +5410,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        cx5Card.aaCarCard = null; aautoDock.aaMapIv = null; aautoDock.aaMapTv = null; aautoDock.aaMapHit = null; aautoDock.aaRailList = null; sourcePicker.aaSrc = null; aautoDock.aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
-        aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
+        cx5Card.aaCarCard = null; aautoDock.aaMapIv = null; aautoDock.aaMapTv = null; aautoDock.aaMapHit = null; aautoDock.aaRailList = null; sourcePicker.aaSrc = null; aautoDock.aaRailClock = null; aautoWx.clear();   // fork
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
         if (Prem.halo()) { buildHalo(); setGps(false, 0); return; }
@@ -7723,7 +7720,7 @@ public class Main extends Activity {
             if (crNavBox != null) crNavBox.setAlpha(on ? 0 : 1);
             if (crSearch != null) { crSearch.setAlpha(on ? 0 : 1); crSearch.setEnabled(!on); }
         }
-        if (premium && Prem.aauto()) aaWinLook(on);
+        if (premium && Prem.aauto()) aautoWx.aaWinLook(on, mapCardView);
         barWatch.run();
         winBtnLook(ready, on);
         if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical && !TwSource.reverse()) WinCorners.show(this, winSent, 18 * s, premBg, Aauto.base(LIGHT));
@@ -7737,29 +7734,7 @@ public class Main extends Activity {
         return new android.graphics.Rect(o[0], o[1], o[0] + mapClipView.getWidth(), o[1] + mapClipView.getHeight()).toShortString();
     }
 
-    /** El clima de la tarjeta de música: si ya va arriba del mapa no se repite, y con la radio no cabe. */
-    void aaWxLook() {
-        if (aaWxBtn == null) return;
-        boolean hide = aaWxTop != null && aaWxTop.getVisibility() == View.VISIBLE || radioCard.aaRadio != null && radioCard.aaRadio.getVisibility() == View.VISIBLE;
-        aaWxBtn.setVisibility(hide ? View.GONE : View.VISIBLE);
-        sourcePicker.aaSrcLook();
-    }
-
-    /** Fork, Aauto: con Waze o Maps en el lugar del mapa, detrás va una tarjeta lisa (si no, el otro mapa y sus botones se asoman por los bordes). */
-    private void aaWinLook(boolean on) {
-        if (aaWinBack == null) return;
-        aaWinBack.setVisibility(on ? View.VISIBLE : View.GONE);
-        aaWxTop.setVisibility(on || aautoLayout.aaMapCard ? View.VISIBLE : View.GONE);
-        aaWxTop.getChildAt(0).setClickable(!on);
-        aaWxLook();
-        if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
-        sourcePicker.aaSrcLook();
-    }
-    View aaWinBack, aaWxBtn;
-    private FrameLayout aaWxTop;   // el clima, arriba del mapa
     private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
-    private ImageView aaWx2Ic;
-    private TextView aaWx2Tv;
 
     Drawable winIcon() {
         try { return getPackageManager().getApplicationIcon(winPkg()); } catch (Throwable e) { return null; }
@@ -11624,25 +11599,6 @@ public class Main extends Activity {
         if (ckCityTv != null) ckCityTv.setText(n != null && n.city != null && n.city.length() > 0 ? n.city : I18n.t("Mapa"));
     }
 
-    /** Aauto: el botón de clima del reproductor (ícono, temperatura y estado). */
-    void renderAautoWx() {
-        Weather.Now n = weatherNow;
-        if (aaWx2Tv != null) {
-            // sin datos todavía (sin internet al prender): la nube y «--°», que también se puede tocar
-            aaWx2Ic.setImageBitmap(asset(n != null ? "ic/" + Weather.icon(n.code, n.day) + ".png" : "ic/cloud.png"));
-            // la temperatura es lo que se busca de reojo: con el color y el peso del texto principal
-            String deg = n != null ? deg(n.temp) : "--°";
-            android.text.SpannableString wx = new android.text.SpannableString(n != null ? deg + "  " + I18n.t(Weather.describe(n.code)) : deg);
-            wx.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, deg.length(), 0);
-            wx.setSpan(new android.text.style.ForegroundColorSpan(TEXT), 0, deg.length(), 0);
-            aaWx2Tv.setText(wx);
-        }
-        if (aaWxIc == null) return;
-        aaWxIc.setImageBitmap(n != null ? asset("ic/" + Weather.icon(n.code, n.day) + ".png") : asset("ic/cloud.png"));
-        aaWxTemp.setText(n != null ? deg(n.temp) : "--°");
-        aaWxDesc.setText(n != null ? I18n.t(Weather.describe(n.code)) : I18n.t("Clima"));
-    }
-
     /**
      * Reproductor: la carátula redonda con el resplandor del acento a la izquierda; la canción y el artista, los minutos
      * con la línea de tiempo y abajo volumen −, anterior, reproducir (redondo, del color de acento), siguiente y
@@ -13412,36 +13368,11 @@ public class Main extends Activity {
         faroRainBox = null; faroRainTv = null; faroHumBox = null; faroHumTv = null; faroHours = null;
         carTv = null; chipTv = null;
         speedTv = null; gpsDot = null; gpsTv = null;   // la velocidad vive en la tarjeta del carro
-        aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
+        aautoWx.aaWxIc = null; aautoWx.aaWxTemp = null; aautoWx.aaWxDesc = null;
         oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
         buildAaCard();
-        // Android no deja subir la ventana a la franja de su barra de iconos: ahí va el clima, que así no tapa la carátula
-        LinearLayout wb = new LinearLayout(this);
-        wb.setGravity(Gravity.CENTER_VERTICAL);
-        aaWx2Ic = icon("cloud", 22);
-        wb.addView(aaWx2Ic, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
-        aaWx2Tv = tv("", 16, SOFT, false);
-        aaWx2Tv.setSingleLine(true);
-        aaWx2Tv.setPadding((int) (8 * s), 0, 0, 0);
-        wb.addView(aaWx2Tv);
-        // en el renglón de la hora de Android y pegado al borde derecho de la ventana del mapa: a la izquierda van sus botones.
-        // Con la app del mapa es solo para mirarlo (la barra se queda con los toques de esa franja), por eso no parece un botón
-        float wy = 4, wh = Math.max(36, aautoLayout.statusBarPx() / s - wy);
-        aaWxTop = new FrameLayout(this);
-        placeWrap(aaWxTop, wb, 0, 0);
-        FrameLayout.LayoutParams wl = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, (int) (wh * s), (playerLeft ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP);
-        wl.leftMargin = wl.rightMargin = (int) (12 * s);   // con la música a la izquierda, el borde derecho es el de la hora de Android
-        wb.setLayoutParams(wl);
-        wb.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
-        float bx = vertical ? mapX : aautoLayout.aaMapX, bw = vertical ? mapW : aautoLayout.aaMapW, by = vertical ? mapY : wy, bh = vertical ? mapH : boardH - 2 * wy;
-        aaWinBack = new FrameLayout(this);
-        place(board, aaWinBack, bx, by, bw, bh);
-        place(board, aaWxTop, bx, by, bw, wh);
-        // con la perilla: entrar a la app del mapa (30 s, o hasta tocar StradaOS)
-        aaWinBack.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (perilla != null && perilla.active()) { perilla.hide(); MapKeys.give(30000); } } });
-        aaWinBack.setContentDescription(I18n.t("Mapa"));
-        aaWinBack.setFocusable(false);   // la perilla no usa el foco de Android, que le pintaba un recuadro gris
-        aaWinLook(winShown);
+        aautoWx.build(boardH);
+        aautoWx.aaWinLook(winShown, mapCardView);
         if (!noDock) aautoDock.buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
         if (noDock || !showPlayer) premTopRow = aautoDock.buildAautoTop();
@@ -13451,7 +13382,7 @@ public class Main extends Activity {
             if (Cx5Car.present(this) && !vertical) cx5Card.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
             else aautoCar.buildAautoCar(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);
         }
-        aaWxLook();
+        aautoWx.aaWxLook();
         updateOilBadge();
     }
 
@@ -18686,8 +18617,10 @@ public class Main extends Activity {
     final AautoDock aautoDock = new AautoDock(this);
     final AautoMedia aautoMedia = new AautoMedia(this);
     final AautoCar aautoCar = new AautoCar(this);
+    final AautoWx aautoWx = new AautoWx(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
+    void renderAautoWx() { aautoWx.renderAautoWx(weatherNow, weatherNow != null ? deg(weatherNow.temp) : null); }
     boolean mapAppSet() { return winPkg() != null; }
     FrameLayout strokeBtn(int type, float box, float ic, int bg) { return faroIconBtn(type, box, ic, bg); }
     void carPhotoMenu() { photoMenu(); }
