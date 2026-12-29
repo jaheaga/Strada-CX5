@@ -67,7 +67,7 @@ final class EqPanel {
 
         LinearLayout b = m.section(view, "Balance");
         for (int i = 0; i < 2; i++) axis(b, i);
-        TextView all = m.tv("Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.", 13, Main.MUTED, false);
+        TextView all = m.tv("Los cambios valen para toda la pantalla, no solo para StradaAuto.", 13, Main.MUTED, false);
         all.setSingleLine(false);
         all.setPadding(px(6), 0, 0, px(12));
         view.addView(all);

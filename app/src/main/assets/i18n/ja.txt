@@ -2637,7 +2637,7 @@ La pantalla no lo confirmó	画面が確認を返しませんでした
 La pantalla no contestó	画面が応答しませんでした
 Este chip de sonido no se maneja desde aquí	この音声チップはここから操作できません
 Curva aproximada	おおよその曲線
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	変更は StradaAuto だけでなく画面全体に適用されます。車ではまだ未確認です。
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	変更は StradaAuto だけでなく画面全体に適用されます。
 Graves	低音
 Medios	中音
 Agudos	高音

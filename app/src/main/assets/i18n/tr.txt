@@ -2635,7 +2635,7 @@ La pantalla no lo confirmó	Ekran bunu onaylamadı
 La pantalla no contestó	Ekran yanıt vermedi
 Este chip de sonido no se maneja desde aquí	Bu ses çipi buradan yönetilemiyor
 Curva aproximada	Yaklaşık eğri
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Değişiklikler yalnızca StradaAuto için değil, tüm ekran için geçerlidir. Araçta henüz denenmedi.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Değişiklikler yalnızca StradaAuto için değil, tüm ekran için geçerlidir.
 Graves	Bas
 Medios	Orta
 Agudos	Tiz

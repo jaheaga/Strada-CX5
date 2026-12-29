@@ -2633,7 +2633,7 @@ La pantalla no lo confirmó	Das Radio hat es nicht bestätigt
 La pantalla no contestó	Das Radio hat nicht geantwortet
 Este chip de sonido no se maneja desde aquí	Dieser Soundchip lässt sich hier nicht steuern
 Curva aproximada	Ungefähre Kurve
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Änderungen gelten für das ganze Radio, nicht nur für StradaAuto. Im Auto noch nicht getestet.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Änderungen gelten für das ganze Radio, nicht nur für StradaAuto.
 Graves	Bässe
 Medios	Mitten
 Agudos	Höhen

@@ -2637,7 +2637,7 @@ La pantalla no lo confirmó	The screen didn't confirm it
 La pantalla no contestó	The screen didn't answer
 Este chip de sonido no se maneja desde aquí	This sound chip can't be controlled from here
 Curva aproximada	Approximate curve
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Changes apply to the whole screen, not just StradaAuto. Not tested in the car yet.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Changes apply to the whole screen, not just StradaAuto.
 Graves	Bass
 Medios	Mids
 Agudos	Treble

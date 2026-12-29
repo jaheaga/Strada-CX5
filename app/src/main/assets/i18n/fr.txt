@@ -2633,7 +2633,7 @@ La pantalla no lo confirmó	L'écran ne l'a pas confirmé
 La pantalla no contestó	L'écran n'a pas répondu
 Este chip de sonido no se maneja desde aquí	Cette puce audio ne se règle pas d'ici
 Curva aproximada	Courbe approximative
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Les changements valent pour tout l'écran, pas seulement StradaAuto. Pas encore testé en voiture.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Les changements valent pour tout l'écran, pas seulement StradaAuto.
 Graves	Graves
 Medios	Médiums
 Agudos	Aigus

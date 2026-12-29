@@ -2633,7 +2633,7 @@ La pantalla no lo confirmó	Skrin tidak mengesahkannya
 La pantalla no contestó	Skrin tidak menjawab
 Este chip de sonido no se maneja desde aquí	Cip bunyi ini tidak boleh dikawal dari sini
 Curva aproximada	Lengkung anggaran
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Perubahan melibatkan seluruh skrin, bukan StradaAuto sahaja. Belum diuji dalam kereta.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Perubahan melibatkan seluruh skrin, bukan StradaAuto sahaja.
 Graves	Bes
 Medios	Pertengahan
 Agudos	Trebel
