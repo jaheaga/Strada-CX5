@@ -29,7 +29,10 @@ final class ObdQuieto {
         long at;
     }
     private final Map<Integer, Seen> seen = new TreeMap<Integer, Seen>();
-    private final java.util.Set<Integer> woke = new java.util.TreeSet<Integer>();
+    /** Congelado: cuándo cambió cada uno por última vez. */
+    private final Map<Integer, Long> woke = new TreeMap<Integer, Long>();
+    /** Los cambios tienen que venir juntos: con el escáner congelado hay una vuelta cada 2 s. */
+    private static final long TOGETHER = 10000;
     private long changedAt, since;
     private boolean retried;
     private volatile boolean on;
@@ -51,7 +54,7 @@ final class ObdQuieto {
         s.raw = raw.clone();
         s.times = 1;
         if (first) return;
-        if (on) { woke.add(pid); return; }
+        if (on) { woke.put(pid, now); return; }
         changedAt = now;
         for (Seen x : seen.values()) x.times = Math.min(x.times, 1);
     }
@@ -59,8 +62,11 @@ final class ObdQuieto {
     /** true si acaba de cambiar: quedó congelado o volvió a andar. */
     synchronized boolean check(long now) {
         if (on) {
-            // uno solo distinto puede ser una respuesta dañada
-            if (woke.size() < 2) return false;
+            // uno solo distinto puede ser una respuesta dañada: las revoluciones y algo más, casi a la vez
+            Long r = woke.get(RPM);
+            boolean other = false;
+            for (Map.Entry<Integer, Long> e : woke.entrySet()) if (e.getKey() != RPM && r != null && Math.abs(e.getValue() - r) <= TOGETHER) other = true;
+            if (!other) return false;
             restart(now);
             return true;
         }
@@ -83,6 +89,9 @@ final class ObdQuieto {
         woke.clear();
         changedAt = now;
     }
+
+    /** Desde cuándo se repite todo (el último cambio de verdad). */
+    synchronized long from() { return changedAt; }
 
     /** ¿Toca reconectar el escáner? Una vez; lo que lo saca de aquí es que los datos cambien. */
     synchronized boolean retry(long now) {

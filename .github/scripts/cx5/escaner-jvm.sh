@@ -92,7 +92,10 @@ public class Escaner {
   q=new ObdQuieto();for(int i=0;i<4;i++)run(q,1000+i*60000L,10,2412,0,0);
   ok("silence between answers is not repetition",!q.on());
   q=new ObdQuieto();run(q,1000,40,2412,0,0);q.feed(0x0C,b(9,0x6D),42000);q.check(42000);ok("one odd answer does not wake it",q.on());
-  q.feed(0x04,b(80),43000);ok("two different answers do",q.check(43000)&&!q.on());
+  q.feed(0x04,b(80),43000);ok("rpm and another one together do",q.check(43000)&&!q.on());
+  q=new ObdQuieto();run(q,1000,40,2412,0,0);q.feed(0x04,b(80),42000);q.feed(0x10,b(1,99),43000);q.check(43000);ok("two changes without rpm do not",q.on());
+  q=new ObdQuieto();run(q,1000,40,2412,0,0);q.feed(0x04,b(80),42000);q.check(42000);q.feed(0x0C,b(9,0x6D),600000);q.check(600000);ok("two odd answers minutes apart do not",q.on());
+  q.feed(0x04,b(90),602000);ok("and it still wakes afterwards",q.check(602000)&&!q.on());
   q=new ObdQuieto();run(q,1000,40,2412,0,0);int n=0;for(long t=41000;t<24*3600000L;t+=2000)if(q.retry(t))n++;
   ok("one reconnection at most in a day",n==1);
   ok("raw answers for the log",q.raws().contains("0C=096C x"));
@@ -114,6 +117,7 @@ public class Escaner {
   Obd.start(c);
   ok("simulated car is live",until(8000,()->Obd.status==Obd.LIVE&&Obd.RPM.has()&&Obd.INTAKE.has()&&Obd.MAF.has()));
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
+  Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
   Elm.Demo.repeat=true;Obd.INTAKE.hi1=20;Obd.INTAKE.holdS=1;
   ok("the frozen reading does raise the false alarm at first",until(5000,()->alert("intake")));
   until(9000,()->Obd.status!=Obd.LIVE);
@@ -123,6 +127,7 @@ public class Escaner {
   until(15000,()->logged("conectado: ")>=2);Thread.sleep(3000);
   ok("no fuel or distance added while frozen",l==(Double)field("tripL")&&km==(Double)field("tripKm"));
   ok("no alerts while frozen",!alert("intake"));
+  ok("the real alert from before is kept",alert("coolant"));
   ok("one gentle reconnection, still frozen",logged("se reconecta el escáner")==1&&logged("conectado: ")==2&&Obd.status==Obd.WAITING&&!Obd.RPM.has());
   ok("nobody is told the connection was lost",logged("Se perdió")==0);
   ok("one line with the raw answers",logged("el escáner repite lo mismo")==1);
