@@ -7926,29 +7926,13 @@ public class Main extends Activity {
     /** Fork: la próxima vez, la app del mapa se abre desde cero (ver MapWin.open). */
     private long winFreshAt;   // cuándo se pidió; vale 1 minuto, para no reiniciar la app mucho después
     /** La app del mapa vuelve a su sitio al regresar de los ajustes de Android. */
-    private boolean winBack;
-
-    /** Fork: Android no deja cerrar otra app; la anterior puede seguir hablando por detrás. Se ofrece ir a cerrarla. */
-    private void winOld(final String old) {
-        String n;
-        try { n = getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(old, 0)).toString(); } catch (Throwable e) { return; }
-        new TB(this, dlg()).setTitle(I18n.t("¿Cerrar {}?").replace("{}", n))
-            .setMessage(I18n.t("Sigue abierta por detrás y puede dar avisos de voz. Para cerrarla, toca «Forzar detención» en la pantalla que se abre."))
-            .setPositiveButton("Ir a cerrarla", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                // la app nueva espera a que vuelva: si no, se abriría encima de los ajustes de Android
-                if (winWant) { winWant = false; winBack = true; }
-                try {
-                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + old)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                } catch (Throwable e) { if (winBack) { winBack = false; winWant = true; } openSystemSettings(); }
-            }})
-            .setNegativeButton("Dejarla", null).show();
-    }
+    boolean winBack;
 
     private void winSet(String pkg) {
         String old = winPkg();
         if (old != null && !old.equals(pkg)) {
             try { ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(old); } catch (Throwable ignored) { }
-            if (cx5Stopped()) winOld(old);   // andando no se distrae con una pregunta
+            if (cx5Stopped()) MapOld.winOld(this, old);   // andando no se distrae con una pregunta
         }
         if (pkg.length() > 0 && !pkg.equals(old)) winFreshAt = SystemClock.elapsedRealtime();
         if (winShown) winCover();
