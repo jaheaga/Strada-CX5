@@ -44,10 +44,11 @@ final class CarSettings {
         int chars = 0;
         for (String x : o) chars += I18n.t(x).length();
         boolean known = Cx5Options.current(g, k) >= 0 && !Cx5Car.old(Cx5Options.message(g, k));
-        // siempre con renglón de abajo, aunque vacío: si apareciera y se quitara, lo demás se correría bajo el dedo
-        String sub = note != null ? note : !known ? "Sin confirmar" : Cx5Options.checked(g, k) ? "\u00A0" : "Sin comprobar";
+        String sub = note != null ? note : !known ? "Sin confirmar" : Cx5Options.checked(g, k) ? null : "Sin comprobar";
         if (o.length <= 5 && chars <= 24) m.segmented(card, title, sub, o, known ? Cx5Options.current(g, k) : -1, new Main.IntCb() { public void on(int i) { carSet(g, k, i); } });
         else m.row(card, title, sub, known ? Cx5Options.choice(g, k) : "—", cx5Pick(g, k));
+        // todos del mismo alto, con o sin renglón de abajo: si creciera al salir un aviso, lo demás se correría bajo el dedo
+        card.getChildAt(card.getChildCount() - 1).setMinimumHeight((int) (70 * m.s * Main.FONT));
     }
 
     /** Detenido, que es la única forma de cambiar algo; si no, dice por qué. */

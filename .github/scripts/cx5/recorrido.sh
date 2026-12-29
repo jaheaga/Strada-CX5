@@ -93,12 +93,13 @@ for MODO in oscuro claro; do
   sim mudo 0; toca 895 225 4; bose CenterPoint Encendido "$MODO: vuelve a encender CenterPoint" | tee -a "$R"; hook ajustes:0 3
   # Ajustes del carro: «Bloqueo al alejarse» (0,3) se enciende, se apaga y, si el carro no contesta, lo dice y no cambia; andando no se puede
   opc() { local e; adb logcat -c; hook carro-ver:$1 2; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep 'opción en pantalla' | tail -1 | sed 's/.*pantalla: //'); [ "$e" = "$2" ] && echo "BIEN  | $MODO: $3 | $e" || echo "FALLA | $MODO: $3 | $e (se esperaba $2)"; }
-  hook vel:0 2; hook ajustes:14 5; foto $MODO-carro 0; opc 0,3 'Encendido|null' "el carro dice cómo está" | tee -a "$R"
+  hook video-vel:0 2; hook ajustes:14 5; foto $MODO-carro 0; opc 0,3 'Encendido|null' "el carro dice cómo está" | tee -a "$R"
   hook carro:0,3,0 4; opc 0,3 'Apagado|null' "cambia una opción y el carro la confirma" | tee -a "$R"
   sim mudo 1; hook carro:0,3,1 1; opc 0,3 'Apagado|Esperando al carro…' "no la da por hecha" | tee -a "$R"; sleep 3; foto $MODO-carro-mudo 0; opc 0,3 'Apagado|El carro no lo confirmó' "avisa si el carro no contesta" | tee -a "$R"
   sim mudo 0; hook carro:0,3,1 4; opc 0,3 'Encendido|null' "vuelve a encenderla" | tee -a "$R"
-  hook vel:30 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "andando no la cambia" | tee -a "$R"; hook vel:0 2
-  adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-2 2; adb shell input swipe 1100 600 1100 100 400; adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-3 2; hook ajustes:0 3
+  hook video-vel:30 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "andando no la cambia" | tee -a "$R"
+  hook video-vel:nan 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "sin saber la velocidad tampoco" | tee -a "$R"; hook video-vel:x 2
+  hook ajustes:14 4; adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-2 2; adb shell input swipe 1100 600 1100 100 400; adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-3 2; hook ajustes:0 3
   toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
   # el volante: a la emisora que sigue en el dial y de vuelta
   A1=$(pista); sim tecla 19 5; A2=$(pista); sim tecla 21 5; A3=$(pista)
@@ -158,11 +159,12 @@ hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6; foto barra-8
 # el otro estilo de la tarjeta de música, en claro y oscuro, con el celular y con la radio; y que al salir y volver siga viva
 hook barra:$B 6
 for MODO in claro oscuro; do
-  hook tema:$MODO 7; hook estilo-musica:1 7; sim fuente 8 3; foto estilo1-$MODO-celular 0; ve "suena|pausa" "estilo 1, $MODO: la música del celular"
+  hook tema:$MODO 7; hook estilo-musica:1 7; sim fuente 8 3; foto estilo1-$MODO-celular 0; ve "suena" "estilo 1, $MODO: la música del celular"
   toca 1608 468; toca 1608 468; sim fuente 1 4; foto estilo1-$MODO-radio 0; ve "FM.*twr / Radio" "estilo 1, $MODO: la radio"
   adb shell am start -a android.settings.SETTINGS >/dev/null 2>&1; sleep 4; adb shell input keyevent HOME; sleep 5; foto estilo1-$MODO-volver 0; ve "FM.*twr / Radio" "estilo 1, $MODO: sigue al volver"
 done
-hook estilo-musica:0 7; sim fuente 8 3; foto estilo0-de-vuelta 0; ve "suena|pausa" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
+hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
+hook estilo-musica:0 7; sim fuente 8 3; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
 adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
