@@ -137,23 +137,20 @@ final class Cx5Settings {
 
     /** El texto del valor de la última fila de la tarjeta, o null. */
     static TextView lastValue(LinearLayout card) {
-        for (int i = card.getChildCount() - 1; i >= 0; i--) {
-            if (!(card.getChildAt(i) instanceof LinearLayout)) continue;
-            LinearLayout r = (LinearLayout) card.getChildAt(i);
-            View v = r.getChildAt(r.getChildCount() - 1);
-            return v instanceof TextView ? (TextView) v : null;
-        }
-        return null;
+        LinearLayout r = lastRow(card);
+        View v = r == null ? null : r.getChildAt(r.getChildCount() - 1);
+        return v instanceof TextView ? (TextView) v : null;
     }
 
     /** Lo mismo cuando la fila se toca: el valor va antes de la flecha. */
     private static TextView valueOf(LinearLayout card) {
-        for (int i = card.getChildCount() - 1; i >= 0; i--) {
-            if (!(card.getChildAt(i) instanceof LinearLayout)) continue;
-            LinearLayout r = (LinearLayout) card.getChildAt(i);
-            View v = r.getChildCount() > 2 ? r.getChildAt(r.getChildCount() - 2) : null;
-            return v instanceof TextView ? (TextView) v : null;
-        }
+        LinearLayout r = lastRow(card);
+        View v = r != null && r.getChildCount() > 2 ? r.getChildAt(r.getChildCount() - 2) : null;
+        return v instanceof TextView ? (TextView) v : null;
+    }
+
+    private static LinearLayout lastRow(LinearLayout card) {
+        for (int i = card.getChildCount() - 1; i >= 0; i--) if (card.getChildAt(i) instanceof LinearLayout) return (LinearLayout) card.getChildAt(i);
         return null;
     }
 

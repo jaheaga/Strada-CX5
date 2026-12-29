@@ -24,7 +24,7 @@ final class SoundSettings {
         body.addView(n);
 
         LinearLayout q = m.section(body, "Sonido de la pantalla");
-        m.row(q, "Volumen", null, TwEq.volume < 0 ? "—" : TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume, null);
+        m.row(q, "Volumen", null, TwEq.volume < 0 ? "—" : volume(), null);
         final TextView vol = Cx5Settings.lastValue(q);
         final Intent eq = m.getPackageManager().getLaunchIntentForPackage("com.tw.eq");
         if (eq != null) m.row(q, "Ecualizador de fábrica", "Graves, agudos y balance", null, new Runnable() { public void run() { try { m.startActivity(eq); } catch (Exception e) { m.toast("No se pudo abrir"); } } });
@@ -32,9 +32,11 @@ final class SoundSettings {
         final TextView chip = Cx5Settings.lastValue(q);
         TwEq.onChange = new Runnable() { public void run() {
             if (m.settingsView == null || m.settingsCat != Main.C_SOUND) { TwEq.onChange = null; return; }
-            if (TwEq.volume >= 0) vol.setText(TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume);
+            if (TwEq.volume >= 0) vol.setText(volume());
             if (TwEq.chip(TwEq.version) != null) chip.setText(I18n.t(TwEq.chip(TwEq.version)));
         } };
         TwEq.ask();
     }
+
+    private static String volume() { return TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume; }
 }

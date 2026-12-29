@@ -51,8 +51,15 @@ final class CarSettings {
         else m.row(card, title, sub, known ? Cx5Options.choice(g, k) : "—", cx5Pick(g, k));
     }
 
+    /** Detenido, que es la única forma de cambiar algo; si no, dice por qué. */
+    private boolean stopped() {
+        if (m.cx5Stopped()) return true;
+        m.toast(Float.isNaN(m.currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido");
+        return false;
+    }
+
     void carSet(int g, int k, int value) {
-        if (!m.cx5Stopped()) { m.toast(Float.isNaN(m.currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido"); return; }
+        if (!stopped()) return;
         if (CarSets.busy()) { m.toast("Esperando al carro…"); return; }
         if (!Cx5Car.set(Cx5Options.code(g, k), value)) { m.toast("No se pudo enviar al carro"); return; }
         CarSets.sent(g, k, value);
@@ -62,7 +69,7 @@ final class CarSettings {
 
     private Runnable cx5Pick(final int g, final int k) {
         return new Runnable() { public void run() {
-            if (!m.cx5Stopped()) { m.toast(Float.isNaN(m.currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido"); return; }
+            if (!stopped()) return;
             new TB(m, Main.dlg()).wide().setTitle(Cx5Options.title(g, k))
                 .setSingleChoiceItems(Cx5Options.choices(g, k), Cx5Options.current(g, k), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                     d.dismiss();
