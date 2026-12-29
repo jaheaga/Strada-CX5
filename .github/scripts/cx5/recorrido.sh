@@ -235,6 +235,13 @@ done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
 hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
+# lo que lee StradaCaller: el tema y la reversa, que se olvida al apagar la pantalla
+tema() { local e; e=$(adb shell content query --uri content://$P.tema/$1 | tr -d '\r' | head -1); [ "$e" = "Row: 0 $2" ] && echo "BIEN  | $3 | $e" || echo "FALLA | $3 | $e (se esperaba $2)"; }
+hook tema:claro 7; tema claro claro=1 "StradaCaller lee el tema claro" | tee -a "$R"; hook tema:oscuro 7; tema claro claro=0 "StradaCaller lee el tema oscuro" | tee -a "$R"
+sim marcha 1 2; tema reversa 'sabida=1, reversa=1' "la reversa puesta se cuenta" | tee -a "$R"; sim marcha 0 2; tema reversa 'sabida=1, reversa=0' "la reversa quitada se cuenta" | tee -a "$R"
+adb shell input keyevent 223; sleep 4; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 4; tema reversa 'sabida=0, reversa=0' "tras apagar la pantalla, la reversa no se sabe" | tee -a "$R"
+adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
+vivo "pantalla apagada y encendida"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"

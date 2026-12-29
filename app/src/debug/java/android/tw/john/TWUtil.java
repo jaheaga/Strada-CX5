@@ -53,6 +53,7 @@ public class TWUtil {
                 if (i.hasExtra("eqmudo")) eqMute = i.getIntExtra("eqmudo", 0) != 0;   // el ecualizador no hace caso, pero sigue diciendo cómo está
                 if (i.hasExtra("eqperfil")) profile(i.getIntExtra("eqperfil", 10));   // como si se cambiara en la app de fábrica
                 if (i.hasExtra("dial")) go(i.getIntExtra("dial", 0));
+                if (i.hasExtra("marcha")) send(0x9F1C, i.getIntExtra("marcha", 0), 0, null);   // la reversa como la avisa la unidad de verdad
                 if (i.hasExtra("reversa")) send(REVERSE, i.getIntExtra("reversa", 0), 0, null);
             } }, new IntentFilter("cx5.sim"));
             listening = true;

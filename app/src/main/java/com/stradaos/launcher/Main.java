@@ -15785,6 +15785,8 @@ public class Main extends Activity {
 
     private float lastKmh;
     private boolean lastOk;
+    float gpsKmh() { return lastKmh; }                 // fork: la última lectura del GPS
+    long gpsAt() { return lastOk ? lastFix : 0; }      // fork: y cuándo llegó (0 = sin GPS)
 
     private void setGps(boolean ok, float kmh) {
         lastKmh = kmh;

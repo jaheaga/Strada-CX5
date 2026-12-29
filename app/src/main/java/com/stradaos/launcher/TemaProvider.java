@@ -43,9 +43,9 @@ public class TemaProvider extends ContentProvider {
             r = new MatrixCursor(new String[]{COLUMN}, 1);
             r.addRow(new Object[]{getContext().getSharedPreferences(FILE, 0).getInt(COLUMN, 0)});   // de fábrica, oscuro
         } else if (REVERSE.equals(u.getLastPathSegment())) {
-            boolean known = ReversaSabida.known();
+            int s = ReversaSabida.state();   // una sola lectura: puede cambiar entre una y otra
             r = new MatrixCursor(new String[]{"sabida", REVERSE}, 1);
-            r.addRow(new Object[]{known ? 1 : 0, ReversaSabida.on() ? 1 : 0});
+            r.addRow(new Object[]{s != ReversaSabida.UNKNOWN ? 1 : 0, s == ReversaSabida.ON ? 1 : 0});
         } else return null;
         r.setNotificationUri(getContext().getContentResolver(), u);
         return r;
