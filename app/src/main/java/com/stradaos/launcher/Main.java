@@ -13450,7 +13450,7 @@ public class Main extends Activity {
         else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
         if (showCar && aautoLayout.aaSpW > 0) {
             if (Cx5Car.present(this) && !vertical) cx5Card.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
-            else buildAautoCar(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);
+            else aautoCar.buildAautoCar(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);
         }
         aaWxLook();
         updateOilBadge();
@@ -13490,117 +13490,6 @@ public class Main extends Activity {
         }
         place(board, row, aautoLayout.aaTopX, aautoLayout.aaTopY, aautoLayout.aaTopW, cbTopH);
         premTopRow = row;
-    }
-
-    /**
-     * Tarjeta del carro: la foto de Ajustes → Tu vehículo a la izquierda (como en el tema clásico: marcador con el
-     * ícono del carro si no hay foto, toca para ponerla, presión larga para el menú) y la velocidad a la derecha,
-     * con el velocímetro que se elige en Ajustes → Tarjetas (digital, analógico o mixto).
-     */
-    private void buildAautoCar(float x, float y, float w, float hh) {
-        FrameLayout card = AautoCard.aautoCard(this, x, y, w, hh);
-        // Fondo de la tarjeta: foto a todo lo ancho (tema oscuro: fondo_carro_b, claro: fondo_carro)
-        Bitmap bgCar = asset(LIGHT ? "aauto/fondo_carro.jpg" : "aauto/fondo_carro_b.jpg");
-        if (bgCar != null && bgCar.getWidth() > 1) {
-            ImageView bg = new ImageView(this);
-            bg.setImageBitmap(bgCar);
-            bg.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            place(card, bg, 0, 0, w, hh);
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
-                card.setClipToOutline(true);
-            }
-        }
-        float p = 14;
-        float gap = 8; // Separación entre el velocímetro y el auto
-        int speedo = carSpeed ? prefs.getInt("speedo", 0) : 0;   // 0 digital, 1 analógico, 2 mixto
-        carTv = tv(prefs.getString("car_name", "Mi vehículo"), 12, MUTED, true);
-
-        // ── Proporciones configurables del widget (40% velocímetro / 60% auto) ──
-        float speedoRatio = 0.40f; // Cambia este valor para ajustar el porcentaje (ej: 0.40f = 40%)
-        float innerW = w - 2 * p - (carSpeed ? gap : 0);
-
-        float zw = carSpeed ? innerW * speedoRatio : 0;
-        float pw = carSpeed ? innerW * (1f - speedoRatio) : (w - 2 * p);
-
-        // Velocímetro a la izquierda (p) y foto del auto a la derecha (p + zw + gap)
-        float zx = p, zy = p, zh = hh - 2 * p;
-        float px = carSpeed ? (p + zw + gap) : p, py = p, ph = hh - 2 * p;
-
-        Bitmap photo = CarPhoto.load(this);
-        if (photo != null) {
-            ImageView car = new ImageView(this);
-            boolean cutout = false;
-            try { cutout = CarPhoto.hasTransparency(photo); } catch (Throwable ignored) { }
-            if (cutout) car.setImageBitmap(photo);
-            else car.setImageBitmap(CarPhoto.cardCrop(photo, (int) (pw * s), (int) (ph * s), 12 * s));
-            car.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            place(card, car, px, py, pw, ph);
-            car.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { photoMenu(); return true; } });
-        } else {
-            LinearLayout ph2 = new LinearLayout(this);
-            ph2.setOrientation(LinearLayout.VERTICAL);
-            ph2.setGravity(Gravity.CENTER);
-            ph2.setBackground(round(Aauto.soft(LIGHT), 12));
-            ImageView ic = icon("directions_car", 44);
-            ic.setAlpha(0.35f);
-            ph2.addView(ic, new LinearLayout.LayoutParams((int) (44 * s), (int) (44 * s)));
-            if (pw > 110) {
-                TextView t = tv("Toca para poner la foto de tu vehículo", 11, MUTED, false);
-                t.setSingleLine(false);
-                t.setMaxLines(2);
-                t.setGravity(Gravity.CENTER);
-                t.setPadding((int) (8 * s), (int) (4 * s), (int) (8 * s), 0);
-                ph2.addView(t, new LinearLayout.LayoutParams(-1, -2));
-            }
-            place(card, ph2, px, py, pw, ph);
-            ph2.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickPhoto(); } });
-            ph2.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { photoMenu(); return true; } });
-        }
-
-        if (carSpeed) {
-            gpsDot = new View(this);
-            gpsDot.setBackground(round(MUTED, 4));
-            gpsTv = tv("GPS", 10, MUTED, false);
-            gpsTv.setPadding((int) (5 * s), 0, 0, 0);
-            speedTv = tv("0", zw >= 105 ? 56 : 46, TEXT, true);
-            // Barra de mantenimiento de aceite abajo de la card (la misma barrita del inicio/Aurora), en
-            // los tres modos (digital, analógico y mixto); se reserva su altura para que no choque con
-            // el número ni con el aro
-            float oilH = 34;
-            float freeH = oilHome ? Math.max(20, zh + p - oilH) : zh;
-            if (speedo > 0) {
-                carGauge = new Gauge(this, s);
-                carGauge.setColors(RED, TEXT, SOFT);
-                carGauge.setUnit(useMph());
-                carGauge.setNumber(speedo == 2);
-                carGauge.setCompact(true);
-                float gr = zw / 2f * 0.97f, gh = Math.min(1.56f * gr + 2, freeH);
-                place(card, carGauge, zx, zy + Math.max(0, (freeH - gh) / 2), zw, gh);
-                LinearLayout g = new LinearLayout(this);
-                g.setGravity(Gravity.CENTER);
-                g.addView(gpsDot, new LinearLayout.LayoutParams((int) (7 * s), (int) (7 * s)));
-                g.addView(gpsTv);
-                gpsTv.setVisibility(View.GONE);
-                place(card, g, zx, zy, 14, 14);
-            } else {
-                // digital: el punto y la etiqueta GPS van arriba a la izquierda del card; el número de
-                // velocidad (más grande) y la unidad (km/h o mph) con el color de acento van centrados
-                LinearLayout g = new LinearLayout(this);
-                g.setGravity(Gravity.CENTER_VERTICAL);
-                g.addView(gpsDot, new LinearLayout.LayoutParams((int) (7 * s), (int) (7 * s)));
-                g.addView(gpsTv);
-                placeWrap(card, g, zx, zy);
-                LinearLayout zc = new LinearLayout(this);
-                zc.setOrientation(LinearLayout.VERTICAL);
-                zc.setGravity(Gravity.CENTER);
-                zc.addView(speedTv, new LinearLayout.LayoutParams(-2, -2));
-                TextView unit = tv(useMph() ? "mph" : "km/h", 12, RED, true);
-                unit.setPadding(0, (int) (3 * s), 0, 0);
-                zc.addView(unit, new LinearLayout.LayoutParams(-2, -2));
-                place(card, zc, zx, zy, zw, freeH);
-            }
-            if (oilHome) buildOilStrip(card, zx, hh - oilH, zw, oilH);
-        }
     }
 
     /** Barra de arriba: saludo (o la hora con «Solo mapa»), íconos, «Solo mapa» y Ajustes. */
@@ -18843,9 +18732,13 @@ public class Main extends Activity {
     final AautoLayout aautoLayout = new AautoLayout(this);
     final AautoDock aautoDock = new AautoDock(this);
     final AautoMedia aautoMedia = new AautoMedia(this);
+    final AautoCar aautoCar = new AautoCar(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     boolean mapAppSet() { return winPkg() != null; }
+    void carPhotoMenu() { photoMenu(); }
+    void carPhotoPick() { pickPhoto(); }
+    void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {
