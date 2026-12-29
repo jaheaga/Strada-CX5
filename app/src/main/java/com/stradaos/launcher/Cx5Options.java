@@ -13,7 +13,7 @@ import java.util.List;
 final class Cx5Options {
     private Cx5Options() { }
 
-    static final String[] GROUPS = {"Seguros y puertas", "Luces", "Tablero proyectado", "Frenado y punto ciego", "Carril", "Límite de velocidad"};
+    static final String[] GROUPS = {"Seguros y puertas", "Luces", "Tablero", "Frenado y punto ciego", "Carril", "Límite de velocidad"};
 
     private static final String[][] T = {
         {
@@ -35,12 +35,13 @@ final class Cx5Options {
             "Control de luces altas|0D|0|6|6|Apagado,Encendido",
             "Luces al llegar a casa|0D|0|3|5|Apagado,30 s,60 s,90 s,120 s|21",
         }, {
-            "Tablero proyectado|09|2|5|5|Apagado,Encendido",
+            "Tablero proyectado|09|2|5|5|Apagado,Encendido|11",
             "Altura|09|4|0|7|=13",
             "Brillo|09|2|6|6|Automático,Manual|0F",
             "Ajuste de brillo|09|5|0|7|=20",
             "Calibración|09|6|0|7|=2",
             "Navegación en el tablero|09|2|4|4|Apagado,Encendido|12",
+            "Reiniciar el promedio con el Trip A|09|2|2|2|Apagado,Encendido|16",
         }, {
             "Frenado en ciudad (SCBS)|09|2|3|3|Apagado,Encendido",
             "Modo SBS/SCBS|09|7|7|7|Apagado,Encendido",
@@ -69,6 +70,12 @@ final class Cx5Options {
         "Volumen al cerrar sin llave", "Limpiaparabrisas automático", "Altura", "Brillo", "Ajuste de brillo", "Calibración",
         "Navegación en el tablero", "Volumen de punto ciego");
 
+    /** Los grupos desde este son ayudas de manejo: solo para ver, por seguridad. */
+    static final int SAFETY = 3;
+
+    /** Nadie lo ha comparado todavía con lo que hace el carro. */
+    static boolean checked(int group, int i) { return CHECKED.contains(title(group, i)); }
+
     static int size(int group) { return T[group].length; }
     static String title(int group, int i) { return T[group][i].split("\\|")[0]; }
 
@@ -80,6 +87,13 @@ final class Cx5Options {
         String[] o = p[5].split(",");
         String t = p[5].startsWith("=") ? String.valueOf(v - Integer.parseInt(p[5].substring(1))) : v < o.length ? o[v] : "Valor desconocido (" + v + ")";
         return CHECKED.contains(p[0]) ? t : t + " · sin comprobar";
+    }
+
+    /** El nombre del valor actual, sin más. */
+    static String choice(int group, int i) {
+        String[] o = choices(group, i);
+        int v = current(group, i);
+        return o == null || v < 0 ? "—" : v < o.length ? o[v] : "Valor desconocido (" + v + ")";
     }
 
     /** Valor actual, o -1 si el carro no lo ha informado. */
