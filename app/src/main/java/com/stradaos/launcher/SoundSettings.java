@@ -17,7 +17,7 @@ final class SoundSettings {
         body.addView(t);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.bottomMargin = (int) (6 * m.s);
-        body.addView(new BoseTiles(m, m.s, Main.FONT, Main.CARD, Main.TEXT, Main.SOFT, Main.accentFill()).view, lp);
+        body.addView(new BoseTiles(m, m.s, Main.FONT, Main.CARD, Main.TEXT, Main.SOFT, Contrast.accentFill()).view, lp);
         TextView n = m.tv("Se muestra lo que contesta el carro. La app de fábrica confunde estos dos.", 13, Main.MUTED, false);
         n.setPadding((int) (6 * m.s), 0, 0, (int) (6 * m.s));
         body.addView(n);
