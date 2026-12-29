@@ -313,18 +313,7 @@ public class Main extends Activity {
             if (prefs.getBoolean("map_win_force", false)) e.putBoolean("map_win_proved", true);
             e.apply();
         }
-        Cx5Car.start(this);   // fork: datos del carro por la caja CAN
-        cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(Main.this, prefs, currentKmh()); cx5Card.aaCx5Paint(); } };
-        Cx5Car.onDoors = cx5Doors;
-        twReverse = new Runnable() { public void run() { winSoon(TwSource.reverse() ? 0 : 400); } };
-        TwSource.onReverse = twReverse;
-        twSrc = new Runnable() { public void run() { if (isFinishing()) return; sourcePicker.aaSrcLook(); updatePlayIcon(); } };
-        TwSource.onSource = twSrc;
-        if (SDK >= 21) MediaWatcher.onApp = twSrc;
-        twRadio = new NowPlaying.Listener() { public void onTrack(NowPlaying.Track t) { if (!isFinishing()) showTrack(t); } };
-        TwRadio.ctx = getApplicationContext();
-        TwRadio.listener = twRadio;
-        h.post(new Runnable() { public void run() { if (!isFinishing()) TwRadio.source(); } });   // si la pantalla se rehízo con la radio puesta
+        carLinks.start();   // fork: el carro y la unidad Topway
         bt = new BtBridge(this, new BtBridge.Listener() {
             public void onBtState(NowPlaying.Track t) { showTrack(t); }
         });
@@ -521,11 +510,7 @@ public class Main extends Activity {
     protected void onDestroy() {
         cx5Settings.cancelScan();
         if (winSeen != null) winSeen.stop();
-        if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
-        if (TwSource.onSource == twSrc) TwSource.onSource = null;
-        if (SDK >= 21 && MediaWatcher.onApp == twSrc) MediaWatcher.onApp = null;
-        if (TwRadio.listener == twRadio) TwRadio.listener = null;
-        if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
+        carLinks.stop();
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
         if (Canal.PLAY) Pay.end();
         removeWelcome();
@@ -7672,7 +7657,6 @@ public class Main extends Activity {
         return new android.graphics.Rect(o[0], o[1], o[0] + mapClipView.getWidth(), o[1] + mapClipView.getHeight()).toShortString();
     }
 
-    private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
 
     Drawable winIcon() {
         try { return getPackageManager().getApplicationIcon(winPkg()); } catch (Throwable e) { return null; }
@@ -16172,8 +16156,6 @@ public class Main extends Activity {
         return "ms".equals(t.origin) && (!Boolean.TRUE.equals(t.playing) || MediaWatcher.ZLINK_SRC.equals(t.source));
     }
 
-    private NowPlaying.Listener twRadio;   // fork: la emisora que informa la unidad
-
     private void showTrack(NowPlaying.Track t) {
         long now = SystemClock.elapsedRealtime();
         // fork: con la radio puesta (o en pausa), ni el celular ni una app en pausa le quitan la tarjeta a la emisora
@@ -18543,7 +18525,6 @@ public class Main extends Activity {
     }
 
     // ── fork: lo del carro y del tema Aauto, cada cosa en su archivo ──
-    private Runnable cx5Doors;
     final Cx5Settings cx5Settings = new Cx5Settings(this);
     final CarSettings carSettings = new CarSettings(this);
     final SoundSettings soundSettings = new SoundSettings(this);
@@ -18558,6 +18539,7 @@ public class Main extends Activity {
     final AautoWx aautoWx = new AautoWx(this);
     final AautoPerilla aautoPerilla = new AautoPerilla(this);
     private final UpdTick updTick = new UpdTick(this);
+    private final CarLinks carLinks = new CarLinks(this);
     private final BarWatch barWatch = new BarWatch(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
@@ -18568,6 +18550,9 @@ public class Main extends Activity {
     void hideBars() { immersive(); }
     boolean updBlocked() { return updBusy || welcome != null || settingsView != null || drawer != null; }
     void checkNow() { checkUpdates(false); }
+    void winLater(long ms) { winSoon(ms); }
+    void playIconLook() { updatePlayIcon(); }
+    void trackLook(NowPlaying.Track t) { showTrack(t); }
     boolean homeBusy() { return winBusy(); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
