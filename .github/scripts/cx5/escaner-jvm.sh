@@ -118,6 +118,7 @@ public class Escaner {
   ok("simulated car is live",until(8000,()->Obd.status==Obd.LIVE&&Obd.RPM.has()&&Obd.INTAKE.has()&&Obd.MAF.has()));
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
   Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
+  Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
   Elm.Demo.repeat=true;Obd.INTAKE.hi1=20;Obd.INTAKE.holdS=1;
   ok("the frozen reading does raise the false alarm at first",until(5000,()->alert("intake")));
   until(9000,()->Obd.status!=Obd.LIVE);
@@ -128,6 +129,7 @@ public class Escaner {
   ok("no fuel or distance added while frozen",l==(Double)field("tripL")&&km==(Double)field("tripKm"));
   ok("no alerts while frozen",!alert("intake"));
   ok("the real alert from before is kept",alert("coolant"));
+  ok("and the one that was waiting its time when the data froze",alert("load"));
   ok("one gentle reconnection, still frozen",logged("se reconecta el escáner")==1&&logged("conectado: ")==2&&Obd.status==Obd.WAITING&&!Obd.RPM.has());
   ok("nobody is told the connection was lost",logged("Se perdió")==0);
   ok("one line with the raw answers",logged("el escáner repite lo mismo")==1);
