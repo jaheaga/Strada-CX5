@@ -15,7 +15,7 @@ final class CarLinks {
         cx5Doors = new Runnable() { public void run() { CarAlerts.check(m, m.prefs, m.currentKmh()); m.carCardData.aaCx5Paint(); } };
         MazdaCar.onDoors = cx5Doors;
         profile = new Runnable() { public void run() {
-            if (!CarProfile.has(m, CarProfile.CAN)) MazdaCar.forget();
+            if (CarProfile.has(m, CarProfile.CAN)) MazdaCar.start(m); else MazdaCar.forget();
             if (!m.isFinishing()) m.carInfo.profileChanged();
         } };
         CarProfile.onChange = profile;
