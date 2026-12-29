@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Fork: la tarjeta de música del tema Aauto, con sus dos estilos («aa_media_style»). Encima van la radio (RadioCard) y la fuente (SourcePicker). */
+/** Fork: la tarjeta de música del tema Aauto, con sus dos estilos («aa_media_style»). Encima van la radio (RadioCard) y la fuente (SourcePicker). Viene del tema de vickoc911 (PR #142). */
 final class AautoMedia {
     private final Main m;
 

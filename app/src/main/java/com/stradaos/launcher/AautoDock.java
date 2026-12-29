@@ -13,7 +13,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Fork: la barra de apps del tema Aauto: la hora, la fecha, el estado, los botones de la persona, el del mapa y los tres fijos de abajo. */
+/** Fork: la barra de apps del tema Aauto: la hora, la fecha, el estado, los botones de la persona, el del mapa y los tres fijos de abajo. Parte del tema de vickoc911 (PR #142). */
 final class AautoDock {
     private final Main m;
 
@@ -27,9 +27,7 @@ final class AautoDock {
 
     private FrameLayout aaMapBtn(float size) {
         FrameLayout f = aaMapHit = new FrameLayout(m), tile = new FrameLayout(m);
-        GradientDrawable d = m.round(Aauto.soft(Main.LIGHT), size / 2f);
-        d.setStroke(Math.max(1, (int) m.s), Aauto.glassEdge(Main.LIGHT));
-        tile.setBackground(d);
+        tile.setBackground(circle(size));
         aaMapIv = new ImageView(m);
         aaMapIv.setScaleType(ImageView.ScaleType.FIT_CENTER);
         FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams((int) (size * 0.72f * m.s), (int) (size * 0.72f * m.s));
@@ -54,6 +52,28 @@ final class AautoDock {
     }
 
     private void aaRailName(TextView t, String name) { RailNames.fit(t, name, RailNames.SIZE * m.s * Main.FONT, (m.aaRailW - 2) * m.s); }
+
+    /** El círculo de los botones de la barra, con su borde. */
+    private GradientDrawable circle(float size) {
+        GradientDrawable d = m.round(Aauto.soft(Main.LIGHT), size / 2f);
+        d.setStroke(Math.max(1, (int) m.s), Aauto.glassEdge(Main.LIGHT));
+        return d;
+    }
+
+    /** Wi-Fi y Bluetooth, en la barra o en la fila de arriba (`Main`, sin barra). Un poco más juntos: la celda de statusIcon mide 36dp con icono de 20dp. */
+    void status(LinearLayout row) {
+        m.wifiIc = m.statusIcon(row, "wifi", new Runnable() { public void run() { m.toggleWifi(); } },
+            new Runnable() { public void run() { m.openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { m.openSystemSettings(); } }); } });
+        m.btIc = m.statusIcon(row, "bluetooth", new Runnable() { public void run() { m.toggleBt(); } },
+            new Runnable() { public void run() {
+                if (m.clwBt) m.openSlot(1);
+                else m.openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { m.openSlot(1); } });
+            } });
+        View btBox = (View) m.btIc.getParent();
+        LinearLayout.LayoutParams btp = (LinearLayout.LayoutParams) btBox.getLayoutParams();
+        btp.leftMargin = -(int) (5 * m.s);
+        btBox.setLayoutParams(btp);
+    }
 
     /** Un botón fijo de abajo con su nombre; se toca en todo el espacio. */
     private View aaSetBtn(View icon, float size, String name, String desc, float x, float y, float w, float hh) {
@@ -133,23 +153,12 @@ final class AautoDock {
             LinearLayout sr = new LinearLayout(m);
             sr.setGravity(Gravity.CENTER);
             sr.setBaselineAligned(false);
-            m.wifiIc = m.statusIcon(sr, "wifi", new Runnable() { public void run() { m.toggleWifi(); } },
-                new Runnable() { public void run() { m.openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { m.openSystemSettings(); } }); } });
-            m.btIc = m.statusIcon(sr, "bluetooth", new Runnable() { public void run() { m.toggleBt(); } },
-                new Runnable() { public void run() {
-                    if (m.clwBt) m.openSlot(1);
-                    else m.openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { m.openSlot(1); } });
-                } });
-            // Ajustes finos (solo Aauto): la celda de statusIcon mide 36dp con icono de 20dp;
-            // bluetooth un poco más junto y la fila entera un toque a la derecha
+            status(sr);
+            // la fila entera, un toque a la derecha
             View wxBox = (View) m.wifiIc.getParent();
             LinearLayout.LayoutParams wxp = (LinearLayout.LayoutParams) wxBox.getLayoutParams();
             wxp.leftMargin = (int) (6 * m.s);
             wxBox.setLayoutParams(wxp);
-            View btBox = (View) m.btIc.getParent();
-            LinearLayout.LayoutParams btp = (LinearLayout.LayoutParams) btBox.getLayoutParams();
-            btp.leftMargin = -(int) (5 * m.s);
-            btBox.setLayoutParams(btp);
             m.place(m.board, sr, x, dateY + 36, rw, 26);
             topBound = dateY + 66;
         } else {
@@ -193,15 +202,11 @@ final class AautoDock {
         strada.setPadding(edge, edge, edge, edge);
         aaSetBtn(strada, btnSz, "Strada", "Ajustes de Strada", x, setY, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openSettings(); } });
         FrameLayout gear = m.circleIcon("settings", btnSz, btnSz * 0.72f, 0);
-        GradientDrawable gd = m.round(Aauto.soft(Main.LIGHT), btnSz / 2f);
-        gd.setStroke(Math.max(1, (int) m.s), Aauto.glassEdge(Main.LIGHT));
-        gear.setBackground(gd);
+        gear.setBackground(circle(btnSz));
         aaSetBtn(gear, btnSz, "Android", "Ajustes de Android", x, setY + setH, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openSlot(4); } });
 
         FrameLayout apps = m.circleIcon("apps", btnSz, btnSz * 0.82f, 0);
-        GradientDrawable ad = m.round(Aauto.soft(Main.LIGHT), btnSz / 2f);
-        ad.setStroke(Math.max(1, (int) m.s), Aauto.glassEdge(Main.LIGHT));
-        apps.setBackground(ad);
+        apps.setBackground(circle(btnSz));
         aaSetBtn(apps, btnSz, "Apps", "Apps", x, setY + setH * 2, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openDrawer(); } });
 
         // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
@@ -228,9 +233,7 @@ final class AautoDock {
                 String id = t.substring(t.indexOf(':') + 1);
                 FrameLayout tile = new FrameLayout(m);
                 // fork: el mismo círculo y el mismo tamaño de ícono que el engranaje de abajo
-                GradientDrawable td = m.round(Aauto.soft(Main.LIGHT), tsz / 2f);
-                td.setStroke(Math.max(1, (int) m.s), Aauto.glassEdge(Main.LIGHT));
-                tile.setBackground(td);
+                tile.setBackground(circle(tsz));
                 View g;
                 float gs;
                 if ("apps".equals(id)) {

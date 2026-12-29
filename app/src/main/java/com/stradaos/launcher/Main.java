@@ -13626,20 +13626,7 @@ public class Main extends Activity {
             alp.leftMargin = (int) (10 * s);
             row.addView(apps, alp);
             apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
-            if (prefs.getBoolean("status_icons", true)) {
-                wifiIc = statusIcon(row, "wifi", new Runnable() { public void run() { toggleWifi(); } },
-                    new Runnable() { public void run() { openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } }); } });
-                btIc = statusIcon(row, "bluetooth", new Runnable() { public void run() { toggleBt(); } },
-                    new Runnable() { public void run() {
-                        if (clwBt) openSlot(1);
-                        else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
-                    } });
-                // Un poco más juntos (solo Aauto): la celda de statusIcon mide 36dp con icono de 20dp
-                View btBox = (View) btIc.getParent();
-                LinearLayout.LayoutParams btp = (LinearLayout.LayoutParams) btBox.getLayoutParams();
-                btp.leftMargin = -(int) (5 * s);
-                btBox.setLayoutParams(btp);
-            }
+            if (prefs.getBoolean("status_icons", true)) aautoDock.status(row);
             FrameLayout gear = circleIcon("settings", 34, 18, 0);
             GradientDrawable gd = round(Aauto.tile(LIGHT), 17);
             gd.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));

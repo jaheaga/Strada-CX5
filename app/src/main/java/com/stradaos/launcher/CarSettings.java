@@ -2,7 +2,6 @@ package com.stradaos.launcher;
 
 import android.content.DialogInterface;
 import android.os.SystemClock;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
