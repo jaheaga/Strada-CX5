@@ -150,4 +150,6 @@ hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6; foto barra-8
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
 adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
-echo; cat "$R"; exit 0
+echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"
+# en rojo si algo falló o si no llegó a comprobar nada: antes salía en verde siempre
+grep -q '^BIEN' "$R" && ! grep -q '^FALLA' "$R"
