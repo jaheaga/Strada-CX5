@@ -763,6 +763,7 @@ public class Obd {
         }
         distAt = at;
         distV = v;
+        if (!"demo".equals(addrNow)) CarTrip.speed(v, at);   // fork: el tiempo del viaje, también con otra app delante
     }
 
     // ── 2.52 (#105): consumo promedio del viaje ──
