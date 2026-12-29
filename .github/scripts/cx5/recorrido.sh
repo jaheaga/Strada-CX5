@@ -232,6 +232,12 @@ done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
 hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
+# el escáner que repite lo último que dijo (CX-5 con el motor apagado, 29 dic. 2026): no puede verse como dato en vivo
+adb logcat -c; hook obd-demo 25; hook obd-repite:1 50; hook obd-panel 4; foto escaner-repite 0
+pagina "el escáner repite: lo dice y no lo muestra en vivo" "Motor apagado o escáner sin datos nuevos" "En vivo"
+adb logcat -d -s StradaOBD:I | grep -q 'repite lo mismo.*0C=' && echo "BIEN  | anota las respuestas repetidas" | tee -a "$R" || echo "FALLA | no anotó las respuestas repetidas" | tee -a "$R"
+hook obd-repite:0 15; foto escaner-vuelve 0; pagina "el escáner vuelve solo" "En vivo" "sin datos nuevos"
+adb shell input keyevent BACK; sleep 2; hook obd-off 3
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"
