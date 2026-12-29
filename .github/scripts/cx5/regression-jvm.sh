@@ -18,7 +18,54 @@ public class Looper {public static Looper getMainLooper(){return new Looper();}}
 JAVA
 cat > Handler.java <<'JAVA'
 package android.os;
-public class Handler {public Handler(Looper l){} public boolean post(Runnable r){r.run();return true;}}
+public class Handler {
+ // lo que se deja para después espera en la lista, con su hora, hasta que la prueba lo corra
+ public static java.util.List<Object[]> later=new java.util.ArrayList<Object[]>();
+ public Handler(Looper l){} public boolean post(Runnable r){r.run();return true;}
+ public boolean postDelayed(Runnable r,long ms){later.add(new Object[]{SystemClock.now+ms,r});return true;}
+ public void removeCallbacks(Runnable r){for(java.util.Iterator<Object[]> i=later.iterator();i.hasNext();)if(i.next()[1]==r)i.remove();}
+ public void handleMessage(Message m){}
+ public static void pass(long ms){
+  long end=SystemClock.now+ms;
+  while(true){Object[] n=null;for(Object[] o:later)if((Long)o[0]<=end&&(n==null||(Long)o[0]<(Long)n[0]))n=o;
+   if(n==null)break;later.remove(n);SystemClock.now=Math.max(SystemClock.now,(Long)n[0]);((Runnable)n[1]).run();}
+  SystemClock.now=end;
+ }
+}
+JAVA
+cat > Message.java <<'JAVA'
+package android.os;
+public class Message {public int what,arg1,arg2;public Object obj;}
+JAVA
+cat > Build.java <<'JAVA'
+package android.os;
+public class Build {public static class VERSION {public static int SDK_INT=31;}}
+JAVA
+cat > PackageManager.java <<'JAVA'
+package android.content.pm;
+public class PackageManager {public PackageInfo getPackageInfo(String p,int f){return null;}}
+JAVA
+cat > ContentResolver.java <<'JAVA'
+package android.content;
+public class ContentResolver {}
+JAVA
+cat > Settings.java <<'JAVA'
+package android.provider;
+public class Settings {public static class System {public static String id="558";public static String getString(android.content.ContentResolver c,String k){return id;}}}
+JAVA
+cat > TWUtil.java <<'JAVA'
+package android.tw.john;
+import android.os.*;
+// la unidad: anota lo que le llega; las órdenes las cuenta aparte de las preguntas
+public class TWUtil {
+ public static java.util.List<String> orders=new java.util.ArrayList<String>(); public static int asked;
+ public static Handler heard;
+ public int open(short[] c){return 0;} public void start(){}
+ public void addHandler(String n,Handler h){heard=h;}
+ public int write(int w,int a){if(w==0x101&&a==255)asked++;else orders.add(w+","+a);return 1;}
+ public int write(int w,int a,int b){orders.add(w+","+a+","+b);return 1;}
+ public int write(int w,int a,int b,Object o){orders.add(w+","+a+","+b+",obj");return 1;}
+}
 JAVA
 cat > Process.java <<'JAVA'
 package android.os;
@@ -26,13 +73,15 @@ public class Process {public static void setThreadPriority(int i){}}
 JAVA
 cat > Log.java <<'JAVA'
 package android.util;
-public class Log {public static int i(String a,String b){return 0;}}
+public class Log {public static int i(String a,String b){return 0;} public static int w(String a,String b){return 0;}}
 JAVA
 cat > Context.java <<'JAVA'
 package android.content;
 public class Context {
  public SharedPreferences prefs;
  public Context getApplicationContext(){return this;}
+ public android.content.pm.PackageManager getPackageManager(){return new android.content.pm.PackageManager();}
+ public ContentResolver getContentResolver(){return new ContentResolver();}
  public SharedPreferences getSharedPreferences(String name,int mode){return prefs;}
 }
 JAVA
@@ -100,7 +149,69 @@ public class Check {
   d.writeShort(256);d.writeByte(8);d.writeBytes("Mercator");d.writeByte(0);d.writeInt(0);
   d.writeByte(1);d.write(new byte[3]);d.writeLong(96);d.writeLong(5);d.write(new byte[5]);return b.toByteArray();
  }
+ // los 52 bytes que contestó la unidad el 29 dic. 2026
+ static final String ROCK="0A1412121410 0A0C0E0F100E10101216 0D 16161616161616161616161616161616 01071B0005000500000809000000000000 0007".replace(" ","");
+ static byte[] hex(String s){byte[] b=new byte[s.length()/2];for(int i=0;i<b.length;i++)b[i]=(byte)Integer.parseInt(s.substring(2*i,2*i+2),16);return b;}
+ static byte[] eq(int... change){byte[] b=hex(ROCK);for(int i=0;i<change.length;i+=2)b[change[i]]=(byte)change[i+1];return b;}
+ static void reply(byte[] b){android.os.Message m=new android.os.Message();m.what=0x101;m.obj=b;android.tw.john.TWUtil.heard.handleMessage(m);}
+ static void equalizer()throws Exception{
+  List<String> sent=android.tw.john.TWUtil.orders; Context c=new Context(); int[] painted={0};
+  Runnable page=()->painted[0]++;
+  EqState r=EqState.parse(eq());
+  ok("eq real bytes",r.name().equals("Rock")&&Arrays.equals(r.db,new int[]{6,4,4,6,2,-4,-2,0,1,2,0,2,2,4,8,-1})&&r.frontRear==8&&r.leftRight==9);
+  boolean bad=EqState.parse(null)==null;
+  for(int n=0;n<120;n++)bad&=(EqState.parse(Arrays.copyOf(eq(),n))!=null)==(n==52);
+  ok("eq only 52 bytes",bad);
+  bad=true;for(int p=0;p<256;p++)bad&=(EqState.parse(eq(0,p))!=null)==(p==1||p>=6&&p<=13);
+  ok("eq unknown profile is no reading",bad);
+  ok("eq bad gain or balance is no reading",EqState.parse(eq(3,29))==null&&EqState.parse(eq(42,19))==null&&EqState.parse(eq(43,255))==null);
+  ok("eq custom profile",EqState.parse(eq(0,1,1,12)).custom()&&EqState.parse(eq(0,1,1,12)).db[0]==0);
+  bad=true;int good=0;
+  for(int a=-2;a<=300;a++)for(int v=-300;v<=300;v++)if(EqLink.allowed(a,v)){good++;bad&=a==0&&v>=6&&v<=13||(a==42||a==43)&&v>=0&&v<=18;}
+  ok("eq whitelist: only 0, 42 and 43 in range",bad&&good==8+19+19);
+  Method low=EqLink.class.getDeclaredMethod("write",int.class,int.class);
+  ok("eq low-level write is private",java.lang.reflect.Modifier.isPrivate(low.getModifiers()));
+  // sin la página, sin el chip o en otro carro no sale ni la pregunta
+  Tw.present=true;
+  ok("eq closed page refuses",!EqLink.set(c,true,0,6)&&sent.isEmpty());
+  for(String v:new String[]{"","Ts10.1.1-100-558-A7C89D-260130","Ts10.1.1-100-558-A7C-260130","6666"}){TwEq.version=v;EqLink.open(c,page);android.os.Handler.pass(3000);EqLink.close(page);}
+  TwEq.version="Ts10.1.1-100-558-A7C69D-260130";
+  android.provider.Settings.System.id="559";EqLink.open(c,page);ok("eq other car refuses",!EqLink.set(c,true,0,6));EqLink.close(page);
+  android.provider.Settings.System.id="558";Tw.present=false;EqLink.open(c,page);EqLink.close(page);Tw.present=true;
+  ok("eq other chip or car: not even a question",android.tw.john.TWUtil.asked==0&&sent.isEmpty());
+  EqLink.open(c,page);
+  ok("eq opening only asks",android.tw.john.TWUtil.asked==1&&sent.isEmpty()&&!EqLink.set(c,true,0,6)&&sent.isEmpty());
+  android.os.Handler.pass(5000);
+  ok("eq silence is told",EqLink.note().contains("no contestó")&&sent.isEmpty());
+  reply(eq());android.os.Handler.pass(60000);
+  ok("eq open page sends nothing by itself",EqLink.state.profile==10&&EqLink.note().isEmpty()&&sent.isEmpty());
+  // con todo confirmado: de cada número y valor solo pasa lo de la lista, y del balance un paso o el centro
+  Set<String> want=new TreeSet<String>(),out=new TreeSet<String>();
+  for(int p=6;p<=13;p++)if(p!=10)want.add("257,0,"+p);
+  Collections.addAll(want,"257,42,7","257,42,9","257,43,8","257,43,10");
+  for(int a=-1;a<=256;a++)for(int v=-1;v<=256;v++){
+   if(EqLink.set(c,true,a,v)){EqLink.close(page);EqLink.open(c,page);reply(eq());}
+   SystemClock.now+=1000;
+  }
+  out.addAll(sent);ok("eq every arg1 0-255 rejected except three "+out,out.equals(want)&&sent.size()==want.size());
+  sent.clear();
+  ok("eq refused while moving",!EqLink.set(c,false,0,6)&&sent.isEmpty());
+  ok("eq one tap one order",EqLink.set(c,true,0,6)&&!EqLink.set(c,true,0,7)&&sent.size()==1&&EqLink.state.profile==10&&EqLink.note().contains("Esperando"));
+  reply(eq());ok("eq old answer does not confirm",EqLink.busy()&&EqLink.state.profile==10);
+  reply(eq(0,6));ok("eq confirmed by the unit",!EqLink.busy()&&EqLink.state.profile==6&&EqLink.note().isEmpty());
+  ok("eq minimum gap",!EqLink.set(c,true,0,7)&&sent.size()==1);
+  SystemClock.now+=1000;int before=android.tw.john.TWUtil.asked;
+  EqLink.set(c,true,43,10);android.os.Handler.pass(2100);
+  ok("eq asks back and tells it was not confirmed",android.tw.john.TWUtil.asked==before+2&&EqLink.state.leftRight==9&&EqLink.note().contains("no lo confirmó")&&sent.size()==2);
+  reply(eq(0,6,43,10));ok("eq late confirmation",EqLink.note().isEmpty()&&EqLink.state.leftRight==10);
+  SystemClock.now+=1000;EqLink.set(c,true,43,9);EqLink.close(page);before=android.tw.john.TWUtil.asked;int p0=painted[0];
+  reply(eq());android.os.Handler.pass(10000);
+  ok("eq leaving the page drops everything",EqLink.state==null&&painted[0]==p0&&android.tw.john.TWUtil.asked==before&&sent.size()==3&&!EqLink.set(c,true,0,6));
+  StringBuilder k=new StringBuilder();for(byte b:EqCoef.band(1000,2.2,3))k.append(String.format("%02X",b));
+  ok("eq coefficients match the factory sample",k.toString().equals("0818575AF0980A240771A6C50F67F5DCF87601E1"));
+ }
  public static void main(String[] args)throws Exception{
+  equalizer();
   ok("valid no DTC",CarFaults.parse("5902FF").isEmpty());
   ok("single active DTC",CarFaults.parse("5902FF12340009").get(0).startsWith("P1234-00"));
   ok("demo multiframe with padding",CarFaults.parse("00B\r0:5902FF512A77\r1:09C0010008AAAA").size()==2);
