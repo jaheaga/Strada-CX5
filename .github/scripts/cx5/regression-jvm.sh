@@ -276,6 +276,20 @@ public class Check {
   SystemClock.now+=900000;CarTrip.add(c.prefs,2000);ok("exclude long stop with a short drive after it",CarTrip.minutes()==5);
   SystemClock.now+=240000;CarTrip.add(c.prefs,50000);ok("impossible jump adds no time",CarTrip.minutes()==5);
   SystemClock.now+=60000;CarTrip.add(c.prefs,500);ok("counts normally again",CarTrip.minutes()==6);
+  // el escáner da una velocidad cada segundo mientras otra app está delante; los kilómetros llegan juntos al volver
+  CarTrip.speed(25,SystemClock.now);int m0=CarTrip.minutes();float k0=CarTrip.km();
+  for(int i=0;i<242;i++){SystemClock.now+=1000;CarTrip.speed(i%60<20?0:25,SystemClock.now);}
+  CarTrip.add(c.prefs,1100);ok("slow town traffic behind another app, 1.1 km in 4 min",CarTrip.minutes()-m0==4&&CarTrip.km()-k0>1);
+  m0=CarTrip.minutes();for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<61;i++){SystemClock.now+=1000;CarTrip.speed(12,SystemClock.now);}
+  CarTrip.add(c.prefs,200);ok("ten minutes parked and one crawling",CarTrip.minutes()-m0==1);
+  m0=CarTrip.minutes();for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<301;i++){SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);}
+  CarTrip.add(c.prefs,6700);ok("ten minutes parked, then fast: only the driving",CarTrip.minutes()-m0==5);
+  m0=CarTrip.minutes();k0=CarTrip.km();for(int i=0;i<2700;i++){SystemClock.now+=1000;CarTrip.speed(60,SystemClock.now);}
+  CarTrip.add(c.prefs,45000);ok("forty-five minutes behind another app is the same trip",CarTrip.minutes()-m0==45&&CarTrip.km()-k0>44);
+  for(int i=0;i<2400;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  SystemClock.now+=1000;CarTrip.speed(20,SystemClock.now);CarTrip.add(c.prefs,30);ok("forty minutes parked is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
   int[] told={0};ReversaSabida.onChange=()->told[0]++;
   ReversaSabida.forget();ReversaSabida.message(true,false);ok("started with the screen off: a late «out» is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);ReversaSabida.awake();
   long t0=1000000;

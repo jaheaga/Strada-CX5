@@ -17,11 +17,33 @@ final class CarTrip {
     private static long ms, movedAt = Long.MIN_VALUE, savedAt;   // Puede ser negativo tras reiniciar.
     private static boolean loaded;
 
+    /**
+     * Con otra app delante los kilómetros llegan de una sola vez al volver, y de la distancia no se sabe cuánto fue andar y cuánto
+     * esperar: 1,1 km en 4 min es un trancón, y también una parada con un arranque rápido. Por eso el tiempo se va sumando con cada
+     * velocidad del escáner, que sigue llegando, y con la misma regla de siempre: lo parado cuenta si no pasa de STOP.
+     */
+    private static long rodeAt, rode;
+    private static final Object RODE = new Object();   // llega desde el hilo del escáner
+
+    /** Una velocidad del escáner y cuándo la dio (elapsedRealtime). */
+    static void speed(float kmh, long at) {
+        if (!(kmh > 0)) return;
+        synchronized (RODE) {
+            if (rodeAt > 0 && at > rodeAt && at - rodeAt <= STOP) rode += at - rodeAt;
+            rodeAt = at;
+        }
+    }
+
     static void add(SharedPreferences p, float meters) {
         load(p);
-        long now = SystemClock.elapsedRealtime();
-        if (!fresh()) { m = 0; ms = 0; movedAt = Long.MIN_VALUE; }
-        if (movedAt != Long.MIN_VALUE && (now - movedAt <= STOP || moving(meters, now - movedAt))) ms += now - movedAt;
+        long now = SystemClock.elapsedRealtime(), measured;
+        synchronized (RODE) { measured = rode; rode = 0; }
+        long gap = movedAt == Long.MIN_VALUE ? 0 : now - movedAt;
+        // más de media hora con otra app delante no es otro viaje si el escáner lo vio andar
+        if (gap - Math.min(measured, gap) >= NEW) { m = 0; ms = 0; movedAt = Long.MIN_VALUE; }
+        else if (gap <= STOP) ms += gap;
+        else if (measured > 0) ms += Math.min(measured, gap);
+        else if (moving(meters, gap)) ms += gap;   // sin escáner
         movedAt = now;
         m += meters;
         if (now - savedAt < 20000) return;
