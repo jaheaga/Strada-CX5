@@ -271,6 +271,11 @@ public class Check {
   CarTrip.add(c.prefs,1000);ok("fresh trip",CarTrip.km()==1 && CarTrip.minutes()==0);
   SystemClock.now+=60000;CarTrip.add(c.prefs,1000);ok("normal travel",CarTrip.km()==2 && CarTrip.minutes()==1);
   SystemClock.now+=181000;CarTrip.add(c.prefs,1000);ok("exclude long stop",CarTrip.minutes()==1);
+  SystemClock.now+=240000;CarTrip.add(c.prefs,1900);ok("four minutes behind another app while driving",CarTrip.minutes()==5);
+  SystemClock.now+=600000;CarTrip.add(c.prefs,20);ok("exclude ten minutes parked",CarTrip.minutes()==5);
+  SystemClock.now+=900000;CarTrip.add(c.prefs,2000);ok("exclude long stop with a short drive after it",CarTrip.minutes()==5);
+  SystemClock.now+=240000;CarTrip.add(c.prefs,50000);ok("impossible jump adds no time",CarTrip.minutes()==5);
+  SystemClock.now+=60000;CarTrip.add(c.prefs,500);ok("counts normally again",CarTrip.minutes()==6);
   Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
   read.invoke(null,2,new byte[]{0,0});read.invoke(null,17,new byte[]{(byte)150});read.invoke(null,11,new byte[]{0,100});
   ok("fresh doors",Cx5Car.doorsText().equals("Cerradas"));
