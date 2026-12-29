@@ -42,7 +42,11 @@ public class S extends Service {
             @Override public void onPlay() { app(true); }
             @Override public void onPause() { app(false); }
         } : new MediaSession.Callback() { });
-        if (app) registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) { app(x.getIntExtra("suena", 0) == 1); } }, new IntentFilter("falso.app"));
+        if (app) registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) {
+            // «tarde»: el aviso de la app llega cuando la unidad ya está en otra fuente
+            if (x.hasExtra("tarde")) { used = true; playing = x.getIntExtra("tarde", 0) == 1; state(); return; }
+            app(x.getIntExtra("suena", 0) == 1);
+        } }, new IntentFilter("falso.app"));
         if (bt) meta(SONGS[0][0], SONGS[0][1]); else if (radio) meta("CARACOL", "-"); else meta("Vale la Pena", "Juan Luis Guerra 4.40");
         state();
         session.setActive(true);
