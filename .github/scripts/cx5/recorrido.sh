@@ -99,12 +99,38 @@ for MODO in oscuro claro; do
     pista | grep -q '102.9 FM' && ve 'Tropicana' "$MODO: Tropicana con su nombre completo"
   done
   O=$(adb shell cat /sdcard/Android/data/$P/files/emisoras-oidas.txt 2>/dev/null | tr -d '\r'); echo "$O" | grep -q 'CARACOL' && echo "BIEN  | $MODO: anota lo que mandan las emisoras | $(echo "$O" | tr '\t\n' ' ;' | cut -c1-140)" | tee -a "$R" || echo "FALLA | $MODO: no anotó las emisoras | $O" | tee -a "$R"
+  # Ecualizador: la unidad simulada empieza como la de verdad, en Rock y un paso adelante. «eq» compara lo que dice la página;
+  # «ordenes», todo lo que salió hacia el ecualizador sin contar las preguntas (255)
+  eq() { local e; e=$(adb logcat -d -s TwEq:I | tr -d '\r' | grep 'en pantalla: ' | tail -1 | sed 's/.*en pantalla: //'); [ "$e" = "$1" ] && echo "BIEN  | $MODO: $2 | $e" || echo "FALLA | $MODO: $2 | $e (se esperaba $1)"; }
+  ordenes() { local e; e=$(adb logcat -d -s TWSIM:V | tr -d '\r' | grep -o 'orden 0x101 .*' | grep -v '0x101 255 0' | sed 's/orden 0x101 //' | tr '\n' ';'); [ "$e" = "$1" ] && echo "BIEN  | $MODO: $2 | órdenes: ${e:-ninguna}" || echo "FALLA | $MODO: $2 | órdenes: $e (se esperaba ${1:-ninguna})"; }
+  hook video-vel:0 2; sim eqperfil 10; adb logcat -c; hook ajustes:13 5; foto $MODO-ecualizador 0
+  { eq 'Rock|Centrado|Delante 1|' "el ecualizador sale como lo dice la unidad"; ordenes '' "abrir la página no manda nada"; } | tee -a "$R"
+  adb logcat -d -s TWSIM:V | grep -q 'orden 0x101 255 0' && echo "BIEN  | $MODO: la página sí preguntó cómo está" >> "$R" || echo "FALLA | $MODO: la página no preguntó cómo está" >> "$R"
+  pagina "$MODO: perfiles y aviso" "Ecualizador|Plano|Metal|Suena: Rock|StradaAuto" "Personalizado"
+  texto Plano 3; foto $MODO-ecualizador-plano 0; { eq 'Plano|Centrado|Delante 1|' "cambia a Plano y la unidad lo confirma"; ordenes '0 6;' "un toque, una orden"; } | tee -a "$R"
+  sim eqmudo 1; adb logcat -c; texto Rock 0; foto $MODO-ecualizador-mudo 3; { eq 'Plano|Centrado|Delante 1|La pantalla no lo confirmó' "avisa si la unidad no lo confirma"; ordenes '0 10;' "no insiste con la orden"; } | tee -a "$R"
+  sim eqmudo 0; texto Rock 3; eq 'Rock|Centrado|Delante 1|' "vuelve a Rock" | tee -a "$R"
+  # el balance queda más abajo
+  adb logcat -c; adb shell input swipe 1100 600 1100 250 600; sleep 2; texto Derecha 3; { eq 'Rock|Derecha 1|Delante 1|' "balance: un paso a la derecha"; ordenes '43 10;' "un paso, una orden"; } | tee -a "$R"; foto $MODO-balance 0
+  texto Izquierda 3; eq 'Rock|Centrado|Delante 1|' "balance: un paso de vuelta" | tee -a "$R"
+  texto Detrás 3; eq 'Rock|Centrado|Centrado|' "balance: un paso atrás" | tee -a "$R"
+  adb logcat -c; texto Centrar 3; ordenes '' "ya centrado no manda nada" | tee -a "$R"; texto Delante 3; ordenes '42 8;' "balance: un paso adelante" | tee -a "$R"
+  # andando, y sin saber la velocidad, no se cambia
+  for v in 30 nan; do hook video-vel:$v 2; hook ajustes:13 4; adb logcat -c; texto Plano 3; ordenes '' "velocidad $v: no manda nada" | tee -a "$R"; done
+  # el perfil hecho en la app de fábrica: se avisa antes de dejarlo
+  hook video-vel:0 2; sim eqperfil 1; adb logcat -c; hook ajustes:13 4; eq 'Personalizado|Centrado|Delante 1|Curva aproximada' "perfil propio de fábrica" | tee -a "$R"
+  texto Rock 2; foto $MODO-ecualizador-propio 0; pagina "$MODO: avisa antes de dejar el perfil propio" "¿Salir de «Personalizado»?|no puede volver a ponerlo" ""; ordenes '' "sin aceptar no manda nada" | tee -a "$R"
+  texto Cancelar 2; ordenes '' "cancelar no manda nada" | tee -a "$R"; texto Rock 2; texto Cambiar 3; { eq 'Rock|Centrado|Delante 1|' "al aceptar, cambia"; ordenes '0 10;' "y manda una sola orden"; } | tee -a "$R"
+  adb logcat -d -s TWSIM:V | grep -q 'ORDEN PELIGROSA' && echo "FALLA | $MODO: salió una orden peligrosa al ecualizador" | tee -a "$R"
+  # con la letra más grande no se corta ningún nombre (se mira en la captura)
+  hook diseno:letra-3 6; hook ajustes:13 4; foto $MODO-ecualizador-letra 0; adb shell input swipe 1100 600 1100 250 600; foto $MODO-balance-letra 2; hook diseno:letra-1 6
+  hook ajustes:0 2; hook video-vel:x 2
   # Sonido: el Bose muestra lo que contesta el carro, y lo dice cuando no contesta
   bose() { local e; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep "Bose en pantalla, $1" | tail -1 | sed 's/.*: //'); [ "$e" = "$2" ] && echo "BIEN  | $3 | $1: $e" || echo "FALLA | $3 | $1: $e (se esperaba $2)"; }
-  adb logcat -c; hook ajustes:13 5; foto $MODO-sonido 0; { bose CenterPoint Encendido "$MODO: el Bose sale como lo dice el carro"; bose AudioPilot Encendido "$MODO: el Bose sale como lo dice el carro"; } | tee -a "$R"
-  toca 895 225 3; foto $MODO-sonido-centerpoint 0; { bose CenterPoint Apagado "$MODO: apaga CenterPoint"; bose AudioPilot Encendido "$MODO: sin tocar AudioPilot"; } | tee -a "$R"
-  sim mudo 1; toca 895 225 5; foto $MODO-sonido-mudo 0; bose CenterPoint 'El carro no lo confirmó' "$MODO: avisa si el carro no contesta" | tee -a "$R"
-  sim mudo 0; toca 895 225 4; bose CenterPoint Encendido "$MODO: vuelve a encender CenterPoint" | tee -a "$R"; hook ajustes:0 3
+  adb logcat -c; hook ajustes:13 5; adb shell input swipe 1100 600 1100 100 400; adb shell input swipe 1100 600 1100 100 400; foto $MODO-sonido 2; { bose CenterPoint Encendido "$MODO: el Bose sale como lo dice el carro"; bose AudioPilot Encendido "$MODO: el Bose sale como lo dice el carro"; } | tee -a "$R"
+  texto CenterPoint 3; foto $MODO-sonido-centerpoint 0; { bose CenterPoint Apagado "$MODO: apaga CenterPoint"; bose AudioPilot Encendido "$MODO: sin tocar AudioPilot"; } | tee -a "$R"
+  sim mudo 1; texto CenterPoint 5; foto $MODO-sonido-mudo 0; bose CenterPoint 'El carro no lo confirmó' "$MODO: avisa si el carro no contesta" | tee -a "$R"
+  sim mudo 0; texto CenterPoint 4; bose CenterPoint Encendido "$MODO: vuelve a encender CenterPoint" | tee -a "$R"; hook ajustes:0 3
   # Ajustes del carro: «Bloqueo al alejarse» (0,3) se enciende, se apaga y, si el carro no contesta, lo dice y no cambia; andando no se puede
   opc() { local e; adb logcat -c; hook carro-ver:$1 2; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep 'opción en pantalla' | tail -1 | sed 's/.*pantalla: //'); [ "$e" = "$2" ] && echo "BIEN  | $MODO: $3 | $e" || echo "FALLA | $MODO: $3 | $e (se esperaba $2)"; }
   hook video-vel:0 2; hook ajustes:14 5; foto $MODO-carro 0; opc 0,3 'Encendido|null' "el carro dice cómo está" | tee -a "$R"
