@@ -45,6 +45,7 @@ public class Obd {
         float value = Float.NaN;
         int level = OK;
         long badSince;
+        long badFrom;                 // fork: lo mismo en elapsedRealtime, para compararlo con el escáner congelado
         /** Cuántas lecturas van: la pantalla redibuja la tarjeta solo cuando cambia. */
         volatile long pushes;
         /** Hora (SystemClock.elapsedRealtime) de la última lectura: para no mostrar un dato viejo si el escáner se calla. */
@@ -701,11 +702,12 @@ public class Obd {
             log((quiet.on() ? "el escáner repite lo mismo, sin datos nuevos: " + quiet.raws() : "vuelven a llegar datos nuevos: " + raws));
             if (quiet.on()) {
                 for (Sensor s : ALL) if (s != AVG) { s.value = Float.NaN; s.level = OK; s.badSince = 0; s.pushes++; }
-                // los avisos que empezaron con esas lecturas repetidas; los de antes eran de verdad y se quedan
+                // los avisos que empezaron con esas lecturas repetidas; los de antes eran de verdad y se quedan, menos el de la
+                // admisión: con el motor apagado calentarse es normal
                 synchronized (alerts) {
                     for (int i = alerts.size() - 1; i >= 0; i--) {
                         Alert a = alerts.get(i);
-                        if (a.first >= quiet.from() && !a.key.startsWith("dtc_")) alerts.remove(i);
+                        if ((a.first >= quiet.from() || INTAKE.key.equals(a.key)) && !a.key.startsWith("dtc_")) alerts.remove(i);
                     }
                 }
                 quietStatus();
@@ -1134,13 +1136,16 @@ public class Obd {
             if (s.has() && !recent(s, 60000)) raw = OK;   // fork: el auto dejó de mandarlo: no se avisa con lo último que dijo
             if (!s.enabled) raw = OK;
             if (raw == OK) { s.badSince = 0; s.level = OK; continue; }
-            if (s.badSince == 0) s.badSince = now;
+            if (s.badSince == 0) { s.badSince = now; s.badFrom = android.os.SystemClock.elapsedRealtime(); }
             // detenido o en un trancón la admisión sube unos segundos y vuelve a bajar: ahí se espera más (PR #166)
             int hold = s == INTAKE && SPEED.has() && SPEED.value < 10 ? Math.max(s.holdS, 45) : s.holdS;
             if (now - s.badSince < hold * 1000L) continue;
             s.level = raw;
             Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
-            if (a != null) synchronized (alerts) { a.label = s.label; }
+            if (a != null) synchronized (alerts) {
+                a.label = s.label;
+                if (s.badFrom > 0 && s.badFrom < a.first) a.first = s.badFrom;   // fork: empezó cuando pasó el límite, no al terminar la espera
+            }
         }
         // subida rápida del refrigerante: avisa antes de llegar al límite (cuestas largas, ventilador que no prende)
         long[] when = new long[1];
