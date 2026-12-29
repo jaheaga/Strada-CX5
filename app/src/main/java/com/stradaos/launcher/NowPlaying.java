@@ -103,7 +103,7 @@ public class NowPlaying {
         f.addAction(Tw.SEND_ID3);
         boolean tw = Tw.check(ctx);
         if (tw) TwSource.start();   // fork: reversa y fuente de sonido
-        if (tw) f.addAction(Tw.BT_CONNECTED);
+        if (tw) { f.addAction(Tw.BT_CONNECTED); f.addAction(Tw.CALL); }
         // 2.56.1 (Jeffer, NWD K2401): música USB de la app de fábrica com.nwd.android.music.ui (solo si está; ver NwdMusic)
         boolean nwdMusic = NwdMusic.check(ctx);
         if (nwdMusic) { f.addAction(NwdMusic.TIME); f.addAction(NwdMusic.DIED); }
@@ -401,6 +401,7 @@ public class NowPlaying {
                 TwSuena.moved(twMovedAt);   // fork
                 TwSource.playing(ctx);   // fork: que suene sin abrir la app de fábrica
             } else if (twPlaying) t.playing = true;
+            if (TwSuena.on()) { t.playing = true; t.positionMs = -1; }   // fork: repite el último tiempo aunque la canción siga
             twLastPos = pos;
         }
         if (t.title == null && t.artist == null) {
@@ -430,6 +431,7 @@ public class NowPlaying {
     /** Avisos propios de la pantalla (Bluetooth Autochips y widget multimedia Clinkway). */
     private boolean handleVendor(String a, Bundle x) {
         if (Tw.SEND_ID3.equals(a)) return handleTw(x);
+        if (Tw.CALL.equals(a)) { TwSuena.call(x.getInt("state", 0)); return true; }   // fork: solo si hay llamada; no se lee de quién
         if (Tw.BT_CONNECTED.equals(a)) {
             ui.postDelayed(new Runnable() { public void run() { Tw.ask(ctx); } }, 1500);
             return true;
