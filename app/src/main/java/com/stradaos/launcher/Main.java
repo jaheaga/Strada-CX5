@@ -6425,7 +6425,7 @@ public class Main extends Activity {
             li.setScaleType(ImageView.ScaleType.FIT_CENTER);
             logo.addView(li, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
             TextView lt = tv("", 15, TEXT, true);
-            lt.setText("StradaOS");
+            lt.setText("StradaAuto");
             lt.setPadding((int) (8 * s), 0, 0, 0);
             logo.addView(lt);
             place(board, logo, x + w / 2 - 80, y, 160, cdTopH);
@@ -21057,7 +21057,7 @@ public class Main extends Activity {
         LinearLayout c = section(body, "StradaOS");
         LinearLayout r = rowBase(c, "StradaOS · Auto Head Unit UI", "Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.");
         ImageView logo = new ImageView(this);
-        logo.setImageBitmap(asset("logo.png"));
+        logo.setImageBitmap(asset("logo-stradaos.png"));
         r.addView(logo, 0, new LinearLayout.LayoutParams((int) (56 * s), (int) (56 * s)));
         ((LinearLayout.LayoutParams) r.getChildAt(1).getLayoutParams()).leftMargin = (int) (14 * s);
         // 2.41: descarga oficial (por la página falsa stradaos.com)
@@ -21289,7 +21289,7 @@ public class Main extends Activity {
         int pad = (int) (22 * s);
         box.setPadding(pad, pad, pad, (int) (6 * s));
         ImageView logo = new ImageView(this);
-        logo.setImageBitmap(asset("logo.png"));
+        logo.setImageBitmap(asset("logo-stradaos.png"));
         box.addView(logo, new LinearLayout.LayoutParams((int) (64 * s), (int) (64 * s)));
         TextView t = tv("¿Disfrutando StradaOS?", 20, TEXT, true);
         t.setGravity(Gravity.CENTER);
