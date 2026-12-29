@@ -1216,6 +1216,7 @@ public class Main extends Activity {
                     curArt = art;
                     renderTrack();
                 }
+                else if (v.startsWith("estilo-musica:")) { prefs.edit().putInt("aa_media_style", Integer.parseInt(v.substring(14))).apply(); rebuild(); }
                 else if ("tema:claro".equals(v) || "tema:oscuro".equals(v) || "tema:sistema".equals(v)) {
                     prefs.edit().putString("theme", "tema:claro".equals(v) ? "light" : "tema:sistema".equals(v) ? "system" : "dark").apply();
                     applyThemeNow(); applyAccent(); rebuild();
