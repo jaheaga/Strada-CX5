@@ -2618,3 +2618,33 @@ Faltan temas por activar	有主题需要激活
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	您的设置已恢复。尚需激活：{}。\n\n它们是用 ID {1} 激活的，而此屏幕现在的 ID 是 {2}。恢复出厂设置或把备份转到另一块屏幕时，ID 会改变。\n\n请通过 stradaos.org（联系）把两个 ID 发给我们，我们会免费重新激活。
 ID de esta pantalla	此屏幕的 ID
 Te lo pedimos si escribes por un tema que ya tenías	如果您就已拥有的主题联系我们，我们会需要它
+Ecualizador	均衡器
+Plano	平直
+Jazz	爵士
+Pop	流行
+Clásica	古典
+Rock	摇滚
+Voz	人声
+Metal	金属
+Personalizado	自定义
+Suena: {}	音效：{}
+Esperando a la pantalla…	正在等待车机…
+La pantalla no lo confirmó	车机未确认
+La pantalla no contestó	车机没有回应
+Este chip de sonido no se maneja desde aquí	无法在此控制这种音频芯片
+Curva aproximada	近似曲线
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	更改对整个车机生效，不只是 StradaAuto。尚未在车上测试。
+Graves	低音
+Medios	中音
+Agudos	高音
+Izquierda y derecha	左右
+Delante y detrás	前后
+Delante	前
+Detrás	后
+Centrado	居中
+¿Salir de «Personalizado»?	离开“自定义”？
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	该音效是在原厂应用中设置的，StradaAuto 无法恢复它。
+Cambiar	更改
+Solo con el carro detenido	仅限停车时
+Sin velocidad del GPS: no se puede cambiar	没有 GPS 速度：无法更改
+Balance	平衡

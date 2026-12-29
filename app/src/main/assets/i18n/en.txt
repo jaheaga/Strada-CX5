@@ -2622,3 +2622,33 @@ Faltan temas por activar	Some themes still need activating
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Your settings are back. Still to activate: {}.\n\nThey were activated with ID {1} and this screen now has ID {2}. The ID changes after a factory reset or when you move the backup to another screen.\n\nWrite to us at stradaos.org (Contact) with both IDs and we will activate them again at no cost.
 ID de esta pantalla	This screen's ID
 Te lo pedimos si escribes por un tema que ya tenías	We ask for it if you write about a theme you already had
+Ecualizador	Equalizer
+Plano	Flat
+Jazz	Jazz
+Pop	Pop
+Clásica	Classical
+Rock	Rock
+Voz	Voice
+Metal	Metal
+Personalizado	Custom
+Suena: {}	Playing with: {}
+Esperando a la pantalla…	Waiting for the screen…
+La pantalla no lo confirmó	The screen didn't confirm it
+La pantalla no contestó	The screen didn't answer
+Este chip de sonido no se maneja desde aquí	This sound chip can't be controlled from here
+Curva aproximada	Approximate curve
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Changes apply to the whole screen, not just StradaAuto. Not tested in the car yet.
+Graves	Bass
+Medios	Mids
+Agudos	Treble
+Izquierda y derecha	Left and right
+Delante y detrás	Front and rear
+Delante	Front
+Detrás	Rear
+Centrado	Centered
+¿Salir de «Personalizado»?	Leave «Custom»?
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	That sound was made in the factory app and StradaAuto can't bring it back.
+Cambiar	Change
+Solo con el carro detenido	Only with the car stopped
+Sin velocidad del GPS: no se puede cambiar	No GPS speed: it can't be changed
+Balance	Balance

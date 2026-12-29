@@ -2619,3 +2619,33 @@ Faltan temas por activar	Есть темы, которые нужно актив
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Ваши настройки восстановлены. Осталось активировать: {}.\n\nОни были активированы с ID {1}, а у этого экрана теперь ID {2}. ID меняется после сброса до заводских настроек или при переносе копии на другой экран.\n\nНапишите нам через stradaos.org (Контакты), указав оба ID, и мы бесплатно активируем их снова.
 ID de esta pantalla	ID этого экрана
 Te lo pedimos si escribes por un tema que ya tenías	Мы попросим его, если вы напишете о теме, которая у вас уже была
+Ecualizador	Эквалайзер
+Plano	Ровный
+Jazz	Джаз
+Pop	Поп
+Clásica	Классика
+Rock	Рок
+Voz	Голос
+Metal	Метал
+Personalizado	Свой
+Suena: {}	Звук: {}
+Esperando a la pantalla…	Ожидание ответа магнитолы…
+La pantalla no lo confirmó	Магнитола не подтвердила
+La pantalla no contestó	Магнитола не ответила
+Este chip de sonido no se maneja desde aquí	Этим звуковым чипом нельзя управлять отсюда
+Curva aproximada	Примерная кривая
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Изменения действуют на всю магнитолу, а не только на StradaAuto. В машине ещё не проверено.
+Graves	Низкие
+Medios	Средние
+Agudos	Высокие
+Izquierda y derecha	Слева и справа
+Delante y detrás	Спереди и сзади
+Delante	Спереди
+Detrás	Сзади
+Centrado	По центру
+¿Salir de «Personalizado»?	Выйти из режима «Свой»?
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	Этот звук настроен в заводском приложении, StradaAuto не сможет его вернуть.
+Cambiar	Изменить
+Solo con el carro detenido	Только когда машина стоит
+Sin velocidad del GPS: no se puede cambiar	Нет скорости по GPS: изменить нельзя
+Balance	Баланс

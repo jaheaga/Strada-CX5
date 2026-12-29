@@ -2618,3 +2618,33 @@ Faltan temas por activar	توجد سمات تحتاج إلى تفعيل
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	عادت إعداداتك. بقي تفعيل: {}.\n\nفُعّلت بالمعرّف {1} ومعرّف هذه الشاشة الآن {2}. يتغيّر المعرّف عند إعادة ضبط المصنع أو عند نقل النسخة إلى شاشة أخرى.\n\nراسلنا من stradaos.org (اتصل بنا) بالمعرّفين وسنفعّلها من جديد مجانًا.
 ID de esta pantalla	معرّف هذه الشاشة
 Te lo pedimos si escribes por un tema que ya tenías	نطلبه إذا راسلتنا بشأن سمة كانت لديك
+Ecualizador	معادل الصوت
+Plano	مسطح
+Jazz	جاز
+Pop	بوب
+Clásica	كلاسيكي
+Rock	روك
+Voz	صوت بشري
+Metal	ميتال
+Personalizado	مخصص
+Suena: {}	الصوت: {}
+Esperando a la pantalla…	في انتظار الشاشة…
+La pantalla no lo confirmó	لم تؤكد الشاشة ذلك
+La pantalla no contestó	لم ترد الشاشة
+Este chip de sonido no se maneja desde aquí	لا يمكن التحكم في شريحة الصوت هذه من هنا
+Curva aproximada	منحنى تقريبي
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	تسري التغييرات على الشاشة كلها، وليس على StradaAuto فقط. لم يُختبر في السيارة بعد.
+Graves	الجهير
+Medios	المتوسط
+Agudos	الحاد
+Izquierda y derecha	اليسار واليمين
+Delante y detrás	الأمام والخلف
+Delante	أمام
+Detrás	خلف
+Centrado	في الوسط
+¿Salir de «Personalizado»?	الخروج من «مخصص»؟
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	تم إعداد هذا الصوت في تطبيق المصنع ولا يستطيع StradaAuto إعادته.
+Cambiar	تغيير
+Solo con el carro detenido	فقط والسيارة متوقفة
+Sin velocidad del GPS: no se puede cambiar	لا توجد سرعة من GPS: لا يمكن التغيير
+Balance	التوازن

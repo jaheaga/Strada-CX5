@@ -2620,3 +2620,33 @@ Faltan temas por activar	Etkinleştirilecek temalar var
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Ayarlarınız geri geldi. Etkinleştirilmesi gereken: {}.\n\n{1} kimliğiyle etkinleştirilmişlerdi ve bu ekranın kimliği artık {2}. Kimlik, ekran fabrika ayarlarına döndürülünce veya yedek başka bir ekrana taşınınca değişir.\n\nstradaos.org (İletişim) üzerinden iki kimlikle bize yazın, ücretsiz olarak yeniden etkinleştirelim.
 ID de esta pantalla	Bu ekranın kimliği
 Te lo pedimos si escribes por un tema que ya tenías	Daha önce sahip olduğunuz bir tema için yazarsanız bunu isteriz
+Ecualizador	Ekolayzer
+Plano	Düz
+Jazz	Caz
+Pop	Pop
+Clásica	Klasik
+Rock	Rock
+Voz	Ses
+Metal	Metal
+Personalizado	Özel
+Suena: {}	Ses ayarı: {}
+Esperando a la pantalla…	Ekran bekleniyor…
+La pantalla no lo confirmó	Ekran bunu onaylamadı
+La pantalla no contestó	Ekran yanıt vermedi
+Este chip de sonido no se maneja desde aquí	Bu ses çipi buradan yönetilemiyor
+Curva aproximada	Yaklaşık eğri
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Değişiklikler yalnızca StradaAuto için değil, tüm ekran için geçerlidir. Araçta henüz denenmedi.
+Graves	Bas
+Medios	Orta
+Agudos	Tiz
+Izquierda y derecha	Sol ve sağ
+Delante y detrás	Ön ve arka
+Delante	Ön
+Detrás	Arka
+Centrado	Ortada
+¿Salir de «Personalizado»?	«Özel» ayarından çıkılsın mı?
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	Bu ses fabrika uygulamasında yapıldı ve StradaAuto onu geri getiremez.
+Cambiar	Değiştir
+Solo con el carro detenido	Yalnızca araç dururken
+Sin velocidad del GPS: no se puede cambiar	GPS hızı yok: değiştirilemez
+Balance	Denge

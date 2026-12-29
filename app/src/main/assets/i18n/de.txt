@@ -2618,3 +2618,33 @@ Faltan temas por activar	Einige Themes müssen noch aktiviert werden
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Deine Einstellungen sind wieder da. Noch zu aktivieren: {}.\n\nSie wurden mit der ID {1} aktiviert und dieser Bildschirm hat jetzt die ID {2}. Die ID ändert sich nach dem Zurücksetzen auf Werkseinstellungen oder wenn du die Sicherung auf einen anderen Bildschirm überträgst.\n\nSchreib uns über stradaos.org (Kontakt) mit beiden IDs und wir aktivieren sie kostenlos wieder.
 ID de esta pantalla	ID dieses Bildschirms
 Te lo pedimos si escribes por un tema que ya tenías	Wir fragen danach, wenn du wegen eines Themes schreibst, das du schon hattest
+Ecualizador	Equalizer
+Plano	Neutral
+Jazz	Jazz
+Pop	Pop
+Clásica	Klassik
+Rock	Rock
+Voz	Stimme
+Metal	Metal
+Personalizado	Eigenes
+Suena: {}	Klang: {}
+Esperando a la pantalla…	Warten auf das Radio…
+La pantalla no lo confirmó	Das Radio hat es nicht bestätigt
+La pantalla no contestó	Das Radio hat nicht geantwortet
+Este chip de sonido no se maneja desde aquí	Dieser Soundchip lässt sich hier nicht steuern
+Curva aproximada	Ungefähre Kurve
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Änderungen gelten für das ganze Radio, nicht nur für StradaAuto. Im Auto noch nicht getestet.
+Graves	Bässe
+Medios	Mitten
+Agudos	Höhen
+Izquierda y derecha	Links und rechts
+Delante y detrás	Vorne und hinten
+Delante	Vorne
+Detrás	Hinten
+Centrado	Zentriert
+¿Salir de «Personalizado»?	«Eigenes» verlassen?
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	Dieser Klang wurde in der Werks-App erstellt, StradaAuto kann ihn nicht wiederherstellen.
+Cambiar	Ändern
+Solo con el carro detenido	Nur bei stehendem Auto
+Sin velocidad del GPS: no se puede cambiar	Keine GPS-Geschwindigkeit: Änderung nicht möglich
+Balance	Balance

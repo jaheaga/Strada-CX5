@@ -2618,3 +2618,33 @@ Faltan temas por activar	Ada tema yang perlu diaktifkan
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Tetapan anda sudah kembali. Masih perlu diaktifkan: {}.\n\nIa diaktifkan dengan ID {1} dan skrin ini kini mempunyai ID {2}. ID berubah selepas tetapan semula kilang atau apabila sandaran dipindahkan ke skrin lain.\n\nTulis kepada kami di stradaos.org (Hubungi) dengan kedua-dua ID dan kami akan mengaktifkannya semula tanpa kos.
 ID de esta pantalla	ID skrin ini
 Te lo pedimos si escribes por un tema que ya tenías	Kami memintanya jika anda menulis tentang tema yang sudah anda miliki
+Ecualizador	Penyama bunyi
+Plano	Rata
+Jazz	Jazz
+Pop	Pop
+Clásica	Klasik
+Rock	Rock
+Voz	Suara
+Metal	Metal
+Personalizado	Tersuai
+Suena: {}	Bunyi: {}
+Esperando a la pantalla…	Menunggu skrin…
+La pantalla no lo confirmó	Skrin tidak mengesahkannya
+La pantalla no contestó	Skrin tidak menjawab
+Este chip de sonido no se maneja desde aquí	Cip bunyi ini tidak boleh dikawal dari sini
+Curva aproximada	Lengkung anggaran
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Perubahan melibatkan seluruh skrin, bukan StradaAuto sahaja. Belum diuji dalam kereta.
+Graves	Bes
+Medios	Pertengahan
+Agudos	Trebel
+Izquierda y derecha	Kiri dan kanan
+Delante y detrás	Depan dan belakang
+Delante	Depan
+Detrás	Belakang
+Centrado	Di tengah
+¿Salir de «Personalizado»?	Keluar daripada «Tersuai»?
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	Bunyi itu dibuat dalam aplikasi kilang dan StradaAuto tidak dapat mengembalikannya.
+Cambiar	Tukar
+Solo con el carro detenido	Hanya semasa kereta berhenti
+Sin velocidad del GPS: no se puede cambiar	Tiada kelajuan GPS: tidak boleh ditukar
+Balance	Imbangan

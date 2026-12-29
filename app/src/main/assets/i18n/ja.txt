@@ -2622,3 +2622,33 @@ Faltan temas por activar	有効化が必要なテーマがあります
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	設定は元に戻りました。有効化が必要：{}。\n\nこれらは ID {1} で有効化されましたが、この画面の ID は現在 {2} です。ID は、画面を初期化したときや、バックアップを別の画面に移したときに変わります。\n\nstradaos.org（お問い合わせ）から両方の ID をお知らせください。無料で再度有効化します。
 ID de esta pantalla	この画面の ID
 Te lo pedimos si escribes por un tema que ya tenías	すでにお持ちのテーマについてご連絡いただく際にお尋ねします
+Ecualizador	イコライザー
+Plano	フラット
+Jazz	ジャズ
+Pop	ポップ
+Clásica	クラシック
+Rock	ロック
+Voz	ボイス
+Metal	メタル
+Personalizado	カスタム
+Suena: {}	音質：{}
+Esperando a la pantalla…	画面の応答を待っています…
+La pantalla no lo confirmó	画面が確認を返しませんでした
+La pantalla no contestó	画面が応答しませんでした
+Este chip de sonido no se maneja desde aquí	この音声チップはここから操作できません
+Curva aproximada	おおよその曲線
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	変更は StradaAuto だけでなく画面全体に適用されます。車ではまだ未確認です。
+Graves	低音
+Medios	中音
+Agudos	高音
+Izquierda y derecha	左右
+Delante y detrás	前後
+Delante	前
+Detrás	後ろ
+Centrado	中央
+¿Salir de «Personalizado»?	「カスタム」をやめますか？
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	この音は純正アプリで作られたもので、StradaAuto では元に戻せません。
+Cambiar	変更
+Solo con el carro detenido	停車中のみ
+Sin velocidad del GPS: no se puede cambiar	GPS の速度がないため変更できません
+Balance	バランス

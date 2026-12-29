@@ -2618,3 +2618,33 @@ Faltan temas por activar	Des thèmes restent à activer
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	Vos réglages sont revenus. Reste à activer : {}.\n\nIls ont été activés avec l'ID {1} et cet écran a maintenant l'ID {2}. L'ID change après une réinitialisation d'usine ou quand vous passez la sauvegarde sur un autre écran.\n\nÉcrivez-nous depuis stradaos.org (Contact) avec les deux ID et nous les réactiverons gratuitement.
 ID de esta pantalla	ID de cet écran
 Te lo pedimos si escribes por un tema que ya tenías	Nous le demandons si vous écrivez pour un thème que vous aviez déjà
+Ecualizador	Égaliseur
+Plano	Neutre
+Jazz	Jazz
+Pop	Pop
+Clásica	Classique
+Rock	Rock
+Voz	Voix
+Metal	Metal
+Personalizado	Personnalisé
+Suena: {}	Son : {}
+Esperando a la pantalla…	En attente de l'écran…
+La pantalla no lo confirmó	L'écran ne l'a pas confirmé
+La pantalla no contestó	L'écran n'a pas répondu
+Este chip de sonido no se maneja desde aquí	Cette puce audio ne se règle pas d'ici
+Curva aproximada	Courbe approximative
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Les changements valent pour tout l'écran, pas seulement StradaAuto. Pas encore testé en voiture.
+Graves	Graves
+Medios	Médiums
+Agudos	Aigus
+Izquierda y derecha	Gauche et droite
+Delante y detrás	Avant et arrière
+Delante	Avant
+Detrás	Arrière
+Centrado	Centré
+¿Salir de «Personalizado»?	Quitter «Personnalisé» ?
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	Ce son a été fait dans l'appli d'origine et StradaAuto ne peut pas le remettre.
+Cambiar	Changer
+Solo con el carro detenido	Seulement à l'arrêt
+Sin velocidad del GPS: no se puede cambiar	Pas de vitesse GPS : changement impossible
+Balance	Balance

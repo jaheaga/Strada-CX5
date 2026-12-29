@@ -52,7 +52,7 @@ final class CarSettings {
     }
 
     /** Detenido, que es la única forma de cambiar algo; si no, dice por qué. */
-    private boolean stopped() {
+    boolean stopped() {
         if (m.cx5Stopped()) return true;
         m.toast(Float.isNaN(m.currentKmh()) ? "Sin velocidad del GPS: no se puede cambiar" : "Solo con el carro detenido");
         return false;

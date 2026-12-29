@@ -2603,3 +2603,33 @@ Faltan temas por activar	Vannak még aktiválandó témák
 Tus ajustes ya volvieron. Falta activar: {}.\n\nSe activaron con el ID {1} y esta pantalla ahora tiene el ID {2}. El ID cambia al restablecer la pantalla de fábrica o al pasar la copia a otra pantalla.\n\nEscríbenos desde stradaos.org (Contacto) con los dos ID y te los activamos otra vez sin costo.	A beállításaid visszatértek. Még aktiválni kell: {}.\n\nA(z) {1} azonosítóval lettek aktiválva, ennek a képernyőnek pedig most {2} az azonosítója. Az azonosító megváltozik gyári visszaállításkor, vagy ha a mentést másik képernyőre viszed.\n\nÍrj nekünk a stradaos.org oldalon (Kapcsolat) a két azonosítóval, és ingyen újra aktiváljuk őket.
 ID de esta pantalla	A képernyő azonosítója
 Te lo pedimos si escribes por un tema que ya tenías	Ezt kérjük, ha egy már meglévő témád miatt írsz
+Ecualizador	Hangszínszabályzó
+Plano	Lapos
+Jazz	Jazz
+Pop	Pop
+Clásica	Klasszikus
+Rock	Rock
+Voz	Beszéd
+Metal	Metal
+Personalizado	Egyéni
+Suena: {}	Hangzás: {}
+Esperando a la pantalla…	Várakozás a kijelzőre…
+La pantalla no lo confirmó	A kijelző nem erősítette meg
+La pantalla no contestó	A kijelző nem válaszolt
+Este chip de sonido no se maneja desde aquí	Ez a hangchip innen nem vezérelhető
+Curva aproximada	Közelítő görbe
+Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	A módosítások az egész kijelzőre érvényesek, nem csak a StradaAutóra. Autóban még nincs kipróbálva.
+Graves	Mély
+Medios	Közép
+Agudos	Magas
+Izquierda y derecha	Bal és jobb
+Delante y detrás	Elöl és hátul
+Delante	Elöl
+Detrás	Hátul
+Centrado	Középen
+¿Salir de «Personalizado»?	Kilépsz az «Egyéni» beállításból?
+Ese sonido se hizo en la app de fábrica y StradaAuto no puede volver a ponerlo.	Ezt a hangzást a gyári alkalmazásban állították be, a StradaAuto nem tudja visszaállítani.
+Cambiar	Módosítás
+Solo con el carro detenido	Csak álló autóval
+Sin velocidad del GPS: no se puede cambiar	Nincs GPS-sebesség: nem módosítható
+Balance	Balansz
