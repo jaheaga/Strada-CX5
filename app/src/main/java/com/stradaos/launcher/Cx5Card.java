@@ -188,8 +188,9 @@ final class Cx5Card {
         m.h.removeCallbacks(this);
         if (aaCarCard == null || !m.resumed || m.isFinishing() || !(m.premium && Prem.aauto())) return;
         long now = SystemClock.elapsedRealtime();
-        if (now - aaCx5Asked > 60000) { aaCx5Asked = now; Cx5Car.ask(); }
+        boolean ask = now - aaCx5Asked > 60000;
+        if (ask) { aaCx5Asked = now; Cx5Car.ask(); }
         aaCx5Paint();
-        m.h.postDelayed(this, 4000);
+        m.h.postDelayed(this, ask ? 1200 : 4000);   // lo recién contestado, sin esperar 4 s: al volver de otra app lo de antes ya venció
     }};
 }
