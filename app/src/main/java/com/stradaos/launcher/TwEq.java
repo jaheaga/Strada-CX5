@@ -8,8 +8,9 @@ import android.util.Log;
 import java.util.Locale;
 
 /**
- * Fork: el sonido de las pantallas Topway, SOLO para leer. Se pregunta con 255, como lo hacen las apps de fábrica: 0x010A trae la
- * versión del controlador, 0x0101 los ajustes del ecualizador y 0x0203 el volumen. No se manda ningún cambio: cada chip lleva sus
+ * Fork: el sonido de las pantallas Topway, SOLO para leer. Se pregunta con 255, como lo hacen la radio de fábrica y NavRadio+:
+ * 0x010A trae la versión del controlador y 0x0203 el volumen. 0x0101, los ajustes del ecualizador, solo se escucha: que 255 sea ahí una
+ * pregunta no se ha visto en ninguna app de esta pantalla. No se manda ningún cambio: cada chip lleva sus
  * propios números, y uno equivocado puede dañar los parlantes. Que ese mensaje dice el chip se supo por el proyecto
  * https://github.com/StqltHD/topway-ak7604-dsp (TS18); en la TS10S está sin comprobar.
  */
@@ -31,7 +32,6 @@ final class TwEq {
         if (link == null && !failed && Tw.present) failed = (link = TwLink.open("TwEq", "sonido", handler, MSG_EQ, MSG_VERSION, MSG_VOLUME)) == null;
         if (link == null) return;
         link.write(MSG_VERSION, ASK);
-        link.write(MSG_EQ, ASK);
         link.write(MSG_VOLUME, ASK);
     }
 

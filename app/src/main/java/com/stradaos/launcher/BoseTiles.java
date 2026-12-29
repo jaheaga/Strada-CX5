@@ -36,6 +36,8 @@ final class BoseTiles {
     private final int[] want = {-1, -1};
     private final long[] since = new long[2];
     private final boolean[] noAnswer = new boolean[2];
+    private final int[] asked = {-1, -1};
+    private boolean attached;
     private final String[] told = new String[2];
     final LinearLayout view;
 
@@ -48,15 +50,15 @@ final class BoseTiles {
             view.addView(tile(i), lp);
         }
         view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override public void onViewAttachedToWindow(View v) { Cx5Car.onBose = heard; Cx5Car.ask(); h.postDelayed(paint, WAIT); }
-            @Override public void onViewDetachedFromWindow(View v) { if (Cx5Car.onBose == heard) Cx5Car.onBose = null; h.removeCallbacksAndMessages(null); }
+            @Override public void onViewAttachedToWindow(View v) { attached = true; Cx5Car.onBose = heard; Cx5Car.ask(); h.postDelayed(paint, WAIT); }
+            @Override public void onViewDetachedFromWindow(View v) { attached = false; if (Cx5Car.onBose == heard) Cx5Car.onBose = null; h.removeCallbacksAndMessages(null); }
         });
         paint();
     }
 
     private final Runnable paint = new Runnable() { public void run() { paint(); } };
     /** Contestó: Cx5Car avisa una sola vez, así que se vuelve a pedir. */
-    private final Runnable heard = new Runnable() { public void run() { Cx5Car.onBose = heard; paint(); } };
+    private final Runnable heard = new Runnable() { public void run() { if (!attached) return; Cx5Car.onBose = heard; paint(); } };
 
     private LinearLayout tile(final int i) {
         LinearLayout b = new LinearLayout(c);
@@ -79,7 +81,7 @@ final class BoseTiles {
     private void press(int i) {
         if (want[i] >= 0) return;   // ya va una orden en camino
         int now = Cx5Car.boseState(ITEM[i]);
-        want[i] = now == 1 ? 0 : 1;   // sin saber cómo está, se enciende: así venía de fábrica
+        asked[i] = want[i] = now == 1 ? 0 : 1;   // sin saber cómo está, se enciende: así venía de fábrica
         since[i] = SystemClock.elapsedRealtime();
         noAnswer[i] = false;
         if (!Cx5Car.bose(ITEM[i], want[i] == 1)) { want[i] = -1; noAnswer[i] = true; paint(); return; }
@@ -97,6 +99,7 @@ final class BoseTiles {
                 if (fresh && now == want[i]) want[i] = -1;
                 else if (SystemClock.elapsedRealtime() - since[i] >= WAIT - 50) { want[i] = -1; noAnswer[i] = true; }
             }
+            if (noAnswer[i] && now == asked[i] && Cx5Car.boseAt() >= since[i]) noAnswer[i] = false;   // contestó tarde
             boolean on = now == 1;
             String t = want[i] >= 0 ? "Esperando al carro…" : noAnswer[i] ? "El carro no lo confirmó" : now < 0 ? "Sin confirmar" : on ? "Encendido" : "Apagado";
             int bg = on ? accent : off, ink = on ? Color.WHITE : text;
