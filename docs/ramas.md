@@ -9,3 +9,5 @@
 
 Las ramas no cambian `versionCode`, `versionName` ni las notas de versión: eso se hace al preparar el APK para el carro. Cada área vive en sus
 propios archivos y deja en `Main.java` solo ganchos cortos. La etiqueta `vX.Y.Z` se pone sobre `cx5` después de la prueba en el carro.
+
+Lo demás, en [reglas.md](reglas.md).
