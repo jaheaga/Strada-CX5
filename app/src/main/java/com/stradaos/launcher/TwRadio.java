@@ -138,7 +138,7 @@ final class TwRadio {
         piece = p;
         final int f = freq;
         handler.postDelayed(new Runnable() { public void run() {   // justo al cambiar de dial puede llegar todavía el de la anterior
-            if (f == freq && p.length() > 0 && p.equals(piece)) RadioHeard.note(ctx, f, p, RadioSabana.place(ctx));
+            if (f == freq && p.length() > 0 && p.equals(piece)) RadioHeard.note(ctx, f, p.equals(earlier) ? p + " (¿de la anterior?)" : p, RadioSabana.place(ctx));
         } }, 2500);
         handler.removeCallbacks(settle);
         boolean tail = before.length() == 8 && p.length() > 0 && p.length() <= 4 && letters(p) == p.length() && !p.equalsIgnoreCase("FM") && !p.equalsIgnoreCase("AM");
@@ -244,6 +244,9 @@ final class TwRadio {
         listener.onTrack(t);
     }
 
+    /** Lo último que mandó la emisora anterior: a la unidad se le puede quedar pegado en una que no manda nada. */
+    private static String earlier = "";
+
     /** Un minuto en la misma emisora y no mandó nombre: también sirve saberlo. */
     private static final Runnable nameless = new Runnable() { public void run() {
         if (piece.length() == 0 && TwSource.isRadio()) RadioHeard.note(ctx, freq, "", RadioSabana.place(ctx));
@@ -258,6 +261,7 @@ final class TwRadio {
                 String n = "";
                 try { if (b.length > 5) n = new String(b, 5, b.length - 5, "ISO-8859-1").trim(); } catch (Exception ignored) { }
                 if (f != freq) {   // el nombre era de la otra emisora
+                    if (piece.length() > 0) earlier = piece;
                     name = piece = "";
                     removeCallbacks(settle);
                     removeCallbacks(nameless);
