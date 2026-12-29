@@ -120,8 +120,24 @@ public class MediaWatcher {
         if (onApp != null) onApp.run();
     }
 
+    /** Le pide a esa app que suene, esté su sesión como esté. false: no tiene ninguna (está cerrada). */
+    static boolean playPkg(String pkg) {
+        MediaWatcher w = instance;
+        if (w == null) return false;
+        for (MediaController m : w.all) try {
+            if (!pkg.equals(m.getPackageName())) continue;
+            if (w.app == null || !pkg.equals(w.app.getPackageName())) w.app = m;
+            appPlay(true);
+            return true;
+        } catch (Throwable ignored) { }
+        return false;
+    }
+
     /** Reproduce o pausa esa app. Al sonar, la unidad suelta sola la radio o el Bluetooth (visto en el carro el 27 dic. 2026). */
+    static int appTurn;   // cambia cuando se escoge otra fuente: el segundo intento ya no va
+
     static void appPlay(final boolean play) {
+        final int turn = appTurn;
         final MediaWatcher w = instance;
         if (w == null || w.app == null || !play && !appOn) return;
         final MediaController c = w.app;
@@ -132,7 +148,7 @@ public class MediaWatcher {
         } catch (Throwable ignored) { }
         // hay apps que solo atienden la tecla (Apple Music)
         w.ui.postDelayed(new Runnable() { public void run() {
-            if (c != w.app || appOn == play) return;
+            if (c != w.app || appOn == play || turn != appTurn) return;
             int k = play ? android.view.KeyEvent.KEYCODE_MEDIA_PLAY : android.view.KeyEvent.KEYCODE_MEDIA_PAUSE;
             try {
                 c.dispatchMediaButtonEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, k));

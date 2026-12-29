@@ -9,10 +9,19 @@ hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-
 toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
 sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
 # los dos botones de ajustes de la barra (uiautomator no los ve: el foco lo tiene la ventana del mapa)
-STRADA="36 510"; ANDROID="36 595"
+STRADA="41 482"; ANDROID="41 567"
 arriba() { adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus; }
 pista() { adb logcat -c; adb shell am start -n $A --es prueba pista-visible >/dev/null 2>&1; sleep 2; adb logcat -d -s StradaPista:I | tr -d '\r' | grep -o '«.*' | tail -1; }
 ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 | $p"; else echo "FALLA | $2 | $p (se esperaba $1)"; fi | tee -a "$R"; }
+# pasa al mapa propio y cuenta las horas de arriba a la izquierda: la de Strada y la de la barra de Android nunca van juntas.
+# Vale lo que anota ese mismo gancho; otro gancho después haría que Android quitara su barra y la falla no se vería.
+hora() { local e; adb logcat -c; hook ventana:cambiar 6; e=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'abierta=[a-z]+|horas=[0-9]' | tail -2 | tr '\n' ' '); case "$e" in "abierta=false horas=1 ") echo "BIEN  | $1 | $e";; *) echo "FALLA | $1 | $e";; esac | tee -a "$R"; }
+# el mapa propio mide lo mismo que la ventana de Waze o Maps (se perdona 1 px de redondeo)
+tarjeta() { adb logcat -d -s StradaVentana:I | tr -d '\r' | grep 'estado quiere' | tail -1 | python3 -c '
+import re,sys
+t=sys.stdin.read(); q=[[int(x) for x in re.findall(r"\d+",m)] for m in re.findall(r"(?:mapa|hueco)=(\[\S+)",t)]
+ok=len(q)==2 and len(q[0])==4 and all(abs(a-b)<=1 for a,b in zip(*q))
+print(("BIEN " if ok else "FALLA")+" | '"$1"' | mapa y ventana: "+str(q))' | tee -a "$R"; }
 vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
 
 espera; adb root; sleep 4; adb wait-for-device
@@ -41,6 +50,16 @@ adb shell cmd notification allow_listener $P/com.stradaos.launcher.MediaListener
 adb shell settings put system MCUID 558
 adb shell cmd package set-home-activity $A >/dev/null
 printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="setup_done" value="true"/><boolean name="cover_online" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><int name="cx5_fuel" value="1"/></map>\n' > /tmp/launcher.xml
+# vencimientos y un viaje a medias, para la tarjeta del carro (nombres largos y uno por vencer, inventados)
+python3 - <<'PY'
+import time,json
+from xml.sax.saxutils import escape
+now=int(time.time()*1000); d=86400000
+m=[{"t":"insurance","km":0,"mo":12,"ld":now-20*d},{"t":"inspection","km":0,"mo":12,"ld":now-295*d},{"t":"x","n":"Seguro todo riesgo del carro","km":0,"mo":12,"ld":now-340*d}]
+x='<string name="maint">'+escape(json.dumps(m))+'</string><boolean name="oil_on" value="true"/><float name="odo_base_km" value="50000"/><float name="oil_last_km" value="43500"/><float name="oil_interval_km" value="10000"/>'
+x+='<float name="car_trip_m" value="12400"/><long name="car_trip_ms" value="1500000"/><long name="car_trip_at" value="%d"/>'%now
+s=open('/tmp/launcher.xml').read(); open('/tmp/launcher.xml','w').write(s.replace('</map>',x+'</map>'))
+PY
 adb push /tmp/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
 adb shell run-as $P sh -c "'mkdir -p shared_prefs; cp /data/local/tmp/launcher.xml shared_prefs/launcher.xml'"
 echo "-74.08 4.65" > /tmp/lugar
@@ -91,6 +110,13 @@ for MODO in oscuro claro; do
   adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
   ve 'twr / Radio.*suena' "$MODO: de la app a la radio"
   toca 1507 94 4; ve 'Vale la Pena.*suena' "$MODO: de la radio a la app con el selector"; foto $MODO-app-otra-vez 0
+  # cerrada del todo: el botón sigue ahí, la abre, la hace sonar y vuelve a Strada
+  toca 1358 94 4; adb shell am force-stop com.google.android.apps.youtube.music; sleep 4; foto $MODO-app-cerrada 0
+  # se mira antes que nada: «ve» trae a Strada al frente y taparía la falla. Arriba puede estar Waze, que es su ventana
+  toca 1507 94 9; adb exec-out screencap -p > /dev/null; T=$(adb shell dumpsys activity activities | tr -d '\r' | grep -m1 -E 'ResumedActivity[:=]')
+  foto $MODO-app-arranca 0
+  adb logcat -d -s TWSIM:I | grep -q 'app de música: suena' && ! echo "$T" | grep -q youtube && [ -n "$T" ] && echo "BIEN  | $MODO: vuelve a Strada después de arrancar la app" | tee -a "$R" || echo "FALLA | $MODO: no volvió a Strada: $T" | tee -a "$R"
+  ve 'Vale la Pena.*suena' "$MODO: la app cerrada arranca desde el selector"
   toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
   sim puertas 128; foto $MODO-puerta; sim puertas 0
   toca $STRADA 3; foto $MODO-boton-strada 0
@@ -102,9 +128,16 @@ for MODO in oscuro claro; do
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
-  hook ventana:cambiar 6; foto $MODO-mapa-propio; hook ventana:cambiar 6
+  hora "$MODO: una sola hora con el mapa propio"; tarjeta "$MODO: el mapa propio mide lo mismo que la app del mapa"; foto $MODO-mapa-propio; hook ventana:cambiar 6
   vivo "$MODO: final"
 done
+# la barra con más botones (el del mapa se suma solo): de una app, de nombre largo y con nombre propio; con 8 se desliza
+B=fn:radio,fn:bt,app:com.google.android.apps.youtube.music/falso.A
+hook barra:$B 6; hook tema:claro 7; foto barra-4-claro; hook tema:oscuro 7; foto barra-4
+hook barra:$B,fn:cam 6; foto barra-5
+hook barra:$B,fn:aa,fn:files=Documentos 6; foto barra-6
+hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6; foto barra-8
+hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
 adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
 echo; cat "$R"; exit 0

@@ -680,6 +680,7 @@ public class Obd {
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }
             if (Cx5Tires.requested) { Cx5Tires.requested = false; Cx5Tires.read(elm); }   // fork
+            if (CarFaults.requested) { CarFaults.requested = false; CarFaults.read(app, elm); }   // fork
             int got = 0;
             boolean grouped = elm.multi;
             if (grouped) got = readGrouped(round);
@@ -715,6 +716,7 @@ public class Obd {
             }
             if (empty >= 3) { status = LIVE; statusMsg = "Conectado"; }
             empty = 0;
+            if (app != null) Cx5Gearbox.poll(app, elm);   // fork
             evaluate();
             if (clearRequested) {
                 clearRequested = false;
