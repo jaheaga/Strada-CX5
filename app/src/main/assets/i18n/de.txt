@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	Gib eine Zahl zwischen 0,5 und 8 ein
 Conectando con el escáner…	Verbinde mit dem Scanner…
 Conectado	Verbunden
 Esperando al auto (¿contacto apagado?)	Warte auf das Auto (Zündung aus?)
+Motor apagado o escáner sin datos nuevos	Motor aus oder keine neuen Daten vom Scanner
 Escáner conectado. Vigilando el motor.	Scanner verbunden. Motor wird überwacht.
 Se perdió la conexión con el escáner.	Verbindung zum Scanner verloren.
 Códigos borrados.	Codes gelöscht.

@@ -242,6 +242,12 @@ sim marcha 1 2; tema reversa 'sabida=1, reversa=1' "la reversa puesta se cuenta"
 adb shell input keyevent 223; sleep 4; sim marcha 0 1; tema reversa 'sabida=0, reversa=0' "un aviso atrasado con la pantalla apagada no se cree" | tee -a "$R"; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 4; tema reversa 'sabida=0, reversa=0' "tras apagar la pantalla, la reversa no se sabe" | tee -a "$R"
 adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
 vivo "pantalla apagada y encendida"
+# el escáner que repite lo último que dijo (CX-5 con el motor apagado, 29 dic. 2026): no puede verse como dato en vivo
+adb logcat -c; hook obd-demo 25; hook obd-repite:1 50; hook obd-panel 4; foto escaner-repite 0
+pagina "el escáner repite: lo dice y no lo muestra en vivo" "Motor apagado o escáner sin datos nuevos" "En vivo"
+adb logcat -d -s StradaOBD:I | grep -q 'repite lo mismo.*0C=' && echo "BIEN  | anota las respuestas repetidas" | tee -a "$R" || echo "FALLA | no anotó las respuestas repetidas" | tee -a "$R"
+hook obd-repite:0 15; foto escaner-vuelve 0; pagina "el escáner vuelve solo" "En vivo" "sin datos nuevos"
+adb shell input keyevent BACK; sleep 2; hook obd-off 3
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"
