@@ -190,7 +190,7 @@ final class Cx5Card {
         long now = SystemClock.elapsedRealtime();
         boolean ask = now - aaCx5Asked > 60000;
         if (ask) { aaCx5Asked = now; Cx5Car.ask(); }
-        aaCx5Paint();
+        if (!ask || Cx5Car.live(0x02) || Cx5Car.doors < 0) aaCx5Paint();   // vencido y recién preguntado: esperar la respuesta, no vaciar la tarjeta
         m.h.postDelayed(this, ask ? 1200 : 4000);   // lo recién contestado, sin esperar 4 s: al volver de otra app lo de antes ya venció
     }};
 }

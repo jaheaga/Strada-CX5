@@ -39,7 +39,8 @@ final class Cx5Alerts {
     static void check(Context c, SharedPreferences p, float kmh) {
         if (Cx5Car.doors < 0) return;
         if (!Cx5Car.live(0x02)) {
-            if (kmh >= MOVING && SystemClock.elapsedRealtime() - lastQuery >= AGAIN_MS) {
+            // cada 3 s hasta que conteste: si se pierde una respuesta, el aviso de puerta abierta no puede tardar medio minuto
+            if (kmh >= MOVING && SystemClock.elapsedRealtime() - lastQuery >= 3000) {
                 lastQuery = SystemClock.elapsedRealtime();
                 Cx5Car.askDoors();
             }
