@@ -20116,7 +20116,7 @@ public class Main extends Activity {
             case C_VEHICLE: if (settingsSub != null) obdPage(body, settingsSub); else catVehicle(body); break;
             case C_MAINT: catMaint(body); break;
             case C_CX5: cx5Settings.catCx5(body); break;
-            case C_SOUND: catSound(body); break;
+            case C_SOUND: soundSettings.catSound(body); break;
             case C_CAR: carSettings.catCar(body); break;
             case C_HOME: catHome(body); break;
             case C_DOCK: catDock(body); break;
@@ -20374,38 +20374,12 @@ public class Main extends Activity {
     private Runnable cx5Doors;
     final Cx5Settings cx5Settings = new Cx5Settings(this);
     final CarSettings carSettings = new CarSettings(this);
+    final SoundSettings soundSettings = new SoundSettings(this);
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {
         float v = currentKmh();
         return !Float.isNaN(v) && v < 5;   // detenido, el GPS puede marcar 2 o 3 km/h
-    }
-
-    /** Fork: el Bose y, solo para ver, el sonido de la pantalla. */
-    private void catSound(LinearLayout body) {
-        TextView t = tv("Bose", 14, SOFT, true);
-        t.setPadding((int) (6 * s), 0, 0, (int) (8 * s));
-        body.addView(t);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.bottomMargin = (int) (6 * s);
-        body.addView(new BoseTiles(this, s, FONT, CARD, TEXT, SOFT, accentFill()).view, lp);
-        TextView n = tv("Se muestra lo que contesta el carro. La app de fábrica confunde estos dos.", 13, MUTED, false);
-        n.setPadding((int) (6 * s), 0, 0, (int) (6 * s));
-        body.addView(n);
-
-        LinearLayout q = section(body, "Sonido de la pantalla");
-        row(q, "Volumen", null, TwEq.volume < 0 ? "—" : TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume, null);
-        final TextView vol = Cx5Settings.lastValue(q);
-        final Intent eq = getPackageManager().getLaunchIntentForPackage("com.tw.eq");
-        if (eq != null) row(q, "Ecualizador de fábrica", "Graves, agudos y balance", null, new Runnable() { public void run() { try { startActivity(eq); } catch (Exception e) { toast("No se pudo abrir"); } } });
-        row(q, "Chip de sonido", "Solo para saber qué ecualizador se puede hacer", TwEq.chip(TwEq.version) == null ? "—" : I18n.t(TwEq.chip(TwEq.version)), null);
-        final TextView chip = Cx5Settings.lastValue(q);
-        TwEq.onChange = new Runnable() { public void run() {
-            if (settingsView == null || settingsCat != C_SOUND) { TwEq.onChange = null; return; }
-            if (TwEq.volume >= 0) vol.setText(TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume);
-            if (TwEq.chip(TwEq.version) != null) chip.setText(I18n.t(TwEq.chip(TwEq.version)));
-        } };
-        TwEq.ask();
     }
 
     LinearLayout section(LinearLayout body, String name) {
