@@ -118,25 +118,12 @@ final class MazdaCar {
         Log.i(TAG, String.format(Locale.US, "0x%02X consumo=%.1f temp=%.0f km=%d bose=%d", code, avgFuel, coolant, distanceKm, bose));
     }
 
-    /** Unidades del consumo (preferencia «cx5_fuel»). El galón es el de Estados Unidos, que es el que se usa en Colombia. */
-    static final String[] FUEL_UNITS = {"km/L", "km/gal", "L/100 km"};
-    private static final float GALLON = 3.785412f;
-
     // Dos consultas de un minuto más margen para la respuesta.
     static boolean live(int code) { return recent(code, 150000); }
 
     static String fuelText(int unit) {
-        return fuelText(live(0x0B) ? avgFuel : Float.NaN, unit);
+        return CarFuel.text(live(0x0B) ? avgFuel : Float.NaN, unit);
     }
-
-    /** l100: litros cada 100 km. */
-    static String fuelText(float l100, int unit) {
-        if (Float.isNaN(l100) || l100 <= 0) return "Sin dato";
-        float kml = 100 / l100, v = unit == 1 ? kml * GALLON : unit == 2 ? l100 : kml;
-        return String.format(I18n.loc, "%.1f %s", v, FUEL_UNITS[unit < 0 || unit > 2 ? 0 : unit]);
-    }
-    /** De la unidad elegida a litros cada 100 km. */
-    static float toL100(float v, int unit) { return v <= 0 ? Float.NaN : unit == 2 ? v : 100 / (unit == 1 ? v / GALLON : v); }
 
     static String coolantText() { return !live(0x11) || Float.isNaN(coolant) ? "Sin dato" : Math.round(coolant) + " °C"; }
 

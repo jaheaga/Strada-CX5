@@ -20,7 +20,7 @@ final class CarInfo {
         m.row(a, "Consumo de este viaje", "Desde que se enciende el carro, con el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca",
             cx5TripRow(), new Runnable() { public void run() { cx5TripCal(); } });
         cx5TripTv = valueOf(a);
-        m.segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", MazdaCar.FUEL_UNITS, m.prefs.getInt("cx5_fuel", 0), new Main.IntCb() { public void on(int i) {
+        m.segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", CarFuel.UNITS, m.prefs.getInt("cx5_fuel", 0), new Main.IntCb() { public void on(int i) {
             m.prefs.edit().putInt("cx5_fuel", i).apply(); m.showSettings(m.settingsCat);
         }});
         m.toggle(a, "Rotar los datos de la tarjeta", "El último cuadro va pasando por los vencimientos, la batería, el combustible y lo demás que informe el carro. Si algo está mal, se queda a la vista",
@@ -60,7 +60,7 @@ final class CarInfo {
      */
     String tripFuelText() {
         float v = Obd.running() && Obd.AVG.has() && Obd.tripFresh() ? Obd.AVG.value * m.prefs.getFloat("cx5_trip_cal", 1f) : Float.NaN;
-        return MazdaCar.fuelText(v, m.prefs.getInt("cx5_fuel", 0));
+        return CarFuel.text(v, m.prefs.getInt("cx5_fuel", 0));
     }
 
     private String cx5TripRow() { return tripFuelText() + (m.prefs.contains("cx5_trip_cal") || !Obd.AVG.has() ? "" : " · sin ajustar"); }
@@ -70,10 +70,10 @@ final class CarInfo {
         if (!m.cx5Stopped()) { m.toast("Con el carro detenido"); return; }
         final int u = m.prefs.getInt("cx5_fuel", 0);
         final float raw = Obd.AVG.value;
-        m.askText(I18n.t("Promedio de este mismo viaje según el tablero") + " (" + MazdaCar.FUEL_UNITS[u] + ")", "", new Main.TextCb() { public void on(String x) {
+        m.askText(I18n.t("Promedio de este mismo viaje según el tablero") + " (" + CarFuel.UNITS[u] + ")", "", new Main.TextCb() { public void on(String x) {
             float v;
             try { v = Float.parseFloat(x.trim().replace(',', '.')); } catch (Throwable e) { m.toast("Escribe un número válido"); return; }
-            float k = MazdaCar.toL100(v, u) / raw;
+            float k = CarFuel.toL100(v, u) / raw;
             if (Float.isNaN(k) || k < 0.4f || k > 2.5f) { m.toast("Ese número no cuadra con este viaje. Revísalo"); return; }
             m.prefs.edit().putFloat("cx5_trip_cal", k).apply();
             m.toast("Listo");
