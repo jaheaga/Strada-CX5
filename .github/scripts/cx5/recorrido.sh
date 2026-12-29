@@ -232,6 +232,13 @@ done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
 hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
+# com.tw.bt dice «pausa» con la música sonando (carro, 29 dic. 2026). 1: el tiempo sigue llegando. 2: tampoco llega, como tras un dictado
+miente() { adb shell am broadcast -a falso.tecla --ei miente $1 --ei audio ${2:-1} >/dev/null; sleep "${3:-3}"; }
+sim fuente 8 3; miente 0 1 3; ve "suena" "la canción del celular, sonando"
+miente 1 1 8; for i in 1 2 3; do ve "suena" "la sesión dice pausa y el tiempo avanza ($i)"; done; foto musica-miente 0
+miente 2 0 6; ve "pausa" "sin tiempo y sin audio, en pausa"; miente 2 1 4; ve "pausa" "un sonido corto no la da por sonando"
+sleep 14; ve "suena" "sin tiempo, pero el audio sigue"; foto musica-miente-sin-tiempo 0; miente 2 0 8; ve "pausa" "el audio se calló"
+miente 0 1 5; ve "suena" "vuelve lo normal"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"

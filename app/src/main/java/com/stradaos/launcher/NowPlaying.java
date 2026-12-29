@@ -398,6 +398,7 @@ public class NowPlaying {
                 t.playing = true;
                 ui.removeCallbacks(twPause);
                 ui.postDelayed(twPause, 3000);
+                TwSuena.moved(twMovedAt);   // fork
                 TwSource.playing(ctx);   // fork: que suene sin abrir la app de fábrica
             } else if (twPlaying) t.playing = true;
             twLastPos = pos;
@@ -407,6 +408,7 @@ public class NowPlaying {
             if (btTitle == null && btArtist == null) return true;
             btTitle = null; btArtist = null; twPlaying = false; twLastPos = -1;
             TwSource.gone();
+            TwSuena.gone();
             t.clear = true;
             t.playing = false;
         }

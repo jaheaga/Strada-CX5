@@ -271,6 +271,27 @@ public class Check {
   CarTrip.add(c.prefs,1000);ok("fresh trip",CarTrip.km()==1 && CarTrip.minutes()==0);
   SystemClock.now+=60000;CarTrip.add(c.prefs,1000);ok("normal travel",CarTrip.km()==2 && CarTrip.minutes()==1);
   SystemClock.now+=181000;CarTrip.add(c.prefs,1000);ok("exclude long stop",CarTrip.minutes()==1);
+  long a0=5000000;
+  TwSuena.lies(false,a0);ok("bt paused, nothing else known",!TwSuena.lies(false,a0+5000));
+  TwSuena.moved(a0+1000);ok("bt last second arriving after a real pause",!TwSuena.lies(false,a0+1100));
+  TwSuena.moved(a0+6000);ok("bt says paused but time moves on",TwSuena.lies(false,a0+6500)&&!TwSuena.lies(false,a0+9100));
+  TwSuena.gone();a0+=100000;TwSuena.moved(a0);boolean early=false;long at=0;
+  for(int i=1;i<=20;i++){TwSuena.tick(true,true,a0+i*2000);if(TwSuena.on()&&at==0)at=i*2000;}
+  ok("bt no time but audio goes on, after "+at,at>=13000&&at<=18000&&TwSuena.lies(false,a0+40000));
+  TwSuena.tick(true,false,a0+42000);ok("bt a gap between songs is not a pause",TwSuena.on());
+  ok("bt audio stopped",TwSuena.tick(true,false,a0+44000)&&!TwSuena.on());
+  TwSuena.gone();a0+=100000;TwSuena.moved(a0);
+  for(int i=1;i<=30;i++){TwSuena.tick(true,i<=6,a0+i*2000);early|=TwSuena.on();}
+  ok("bt real pause, audio says yes for 8 more seconds as in the car",!early);
+  for(int i=31;i<=90;i++){TwSuena.tick(true,i%8<4,a0+i*2000);early|=TwSuena.on();}
+  ok("bt paused with the map voice talking 8 s at a time",!early);
+  for(int i=91;i<=120;i++){TwSuena.tick(false,true,a0+i*2000);early|=TwSuena.on();}
+  ok("bt other source, call or app",!early);
+  for(int i=121;i<=130;i++)TwSuena.tick(true,true,a0+i*2000);ok("bt sounding again",TwSuena.on());
+  TwSuena.tapped(a0+260500);ok("bt pause touched: off and told once",!TwSuena.on()&&TwSuena.tick(true,true,a0+262000)&&!TwSuena.tick(true,true,a0+264000));
+  for(int i=133;i<=137;i++){TwSuena.tick(true,true,a0+i*2000);early|=TwSuena.on();}ok("bt touch believed for 15 s",!early);
+  for(int i=138;i<=139;i++)TwSuena.tick(true,true,a0+i*2000);ok("bt still sounding after that",TwSuena.on());
+  TwSuena.tick(false,true,a0+280000);ok("bt source changed",!TwSuena.on());TwSuena.gone();
   Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
   read.invoke(null,2,new byte[]{0,0});read.invoke(null,17,new byte[]{(byte)150});read.invoke(null,11,new byte[]{0,100});
   ok("fresh doors",Cx5Car.doorsText().equals("Cerradas"));
