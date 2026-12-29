@@ -276,6 +276,17 @@ public class Check {
   SystemClock.now+=900000;CarTrip.add(c.prefs,2000);ok("exclude long stop with a short drive after it",CarTrip.minutes()==5);
   SystemClock.now+=240000;CarTrip.add(c.prefs,50000);ok("impossible jump adds no time",CarTrip.minutes()==5);
   SystemClock.now+=60000;CarTrip.add(c.prefs,500);ok("counts normally again",CarTrip.minutes()==6);
+  int[] told={0};ReversaSabida.onChange=()->told[0]++;
+  ReversaSabida.speed(20,1000);ReversaSabida.speed(20,2500);ReversaSabida.speed(Float.NaN,3000);ReversaSabida.speed(20,4000);ReversaSabida.speed(20,6500);
+  ok("reverse unknown without three seconds in a row",!ReversaSabida.known()&&told[0]==0);
+  ReversaSabida.speed(20,60000);ReversaSabida.speed(15,61500);ReversaSabida.speed(20,63000);
+  ok("a gap or a slow reading starts over",!ReversaSabida.known());
+  ReversaSabida.message(false,false);ok("0x020B alone cannot say it is off",!ReversaSabida.known());
+  ReversaSabida.speed(20,64500);ReversaSabida.speed(20,66000);ok("driving means not in reverse",ReversaSabida.known()&&!ReversaSabida.on()&&told[0]==1);
+  ReversaSabida.message(false,true);ok("any notice of reverse counts at once",ReversaSabida.on()&&told[0]==2);
+  ReversaSabida.message(true,true);ReversaSabida.message(false,false);ReversaSabida.speed(20,70000);ReversaSabida.speed(20,73500);
+  ok("0x9F1C wins over speed and 0x020B",ReversaSabida.on()&&told[0]==2);
+  ReversaSabida.message(true,false);ok("0x9F1C takes it out",ReversaSabida.known()&&!ReversaSabida.on()&&told[0]==3);
   Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
   read.invoke(null,2,new byte[]{0,0});read.invoke(null,17,new byte[]{(byte)150});read.invoke(null,11,new byte[]{0,100});
   ok("fresh doors",Cx5Car.doorsText().equals("Cerradas"));

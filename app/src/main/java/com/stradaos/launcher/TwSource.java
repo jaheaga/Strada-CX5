@@ -93,7 +93,7 @@ final class TwSource {
         @Override public void handleMessage(Message m) {
             if ((m.what & 0xFFFF) == MSG_REVERSE || (m.what & 0xFFFF) == MSG_REVERSE2) {
                 boolean r = m.arg1 != 0;
-                if ((m.what & 0xFFFF) == MSG_REVERSE2) { said = r; saidAsleep = asleepMs(); heard = true; }
+                ReversaSabida.message((m.what & 0xFFFF) == MSG_REVERSE2, r);
                 if (r == reverse) return;
                 reverse = r;
                 Log.i(TAG, "reversa " + r + " (0x" + Integer.toHexString(m.what & 0xFFFF) + ", " + m.arg1 + ")");
@@ -124,16 +124,8 @@ final class TwSource {
     /** Se llama en el hilo principal cuando entra o sale la reversa. */
     static Runnable onReverse;
     static boolean reverse() { return reverse; }
-
-    /** Lo último que dijo 0x9F1C, el único aviso de reversa visto en esta unidad, y si todavía vale (ver CuidaLlamadas). */
-    private static boolean heard, said;
-    private static long saidAsleep;
-    static boolean reverseSaid() { return said; }
-    /** Lo dijo la unidad desde que StradaAuto arrancó y no ha dormido después. */
-    static boolean reverseKnown() { return heard && asleepMs() - saidAsleep < 2000; }
-    static void slept() { heard = false; }
-    /** Cuánto ha dormido la unidad desde que se encendió. */
-    private static long asleepMs() { return SystemClock.elapsedRealtime() - SystemClock.uptimeMillis(); }
+    /** Hay conexión con la unidad: un cambio de reversa llegaría. */
+    static boolean listening() { return link != null; }
 
     /** Al arrancar: escucha la reversa y pregunta qué fuente está activa. */
     static void start() { if (open()) { askedAt = SystemClock.elapsedRealtime(); askSource.run(); } }
