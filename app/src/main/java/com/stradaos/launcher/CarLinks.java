@@ -5,6 +5,7 @@ final class CarLinks {
     private final Main m;
     private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
     private Runnable cx5Doors;
+    private Runnable profile;   // el VIN dijo qué carro es
     private NowPlaying.Listener twRadio;   // la emisora que informa la unidad
 
     private final CuidaLlamadas llamadas;
@@ -16,9 +17,14 @@ final class CarLinks {
 
     void start() {
         llamadas.start();
-        Cx5Car.start(m);   // fork: datos del carro por la caja CAN
-        cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(m, m.prefs, m.currentKmh()); m.cx5Card.aaCx5Paint(); } };
-        Cx5Car.onDoors = cx5Doors;
+        MazdaCar.start(m);   // fork: datos del carro por la caja CAN
+        cx5Doors = new Runnable() { public void run() { CarAlerts.check(m, m.prefs, m.currentKmh()); m.carCardData.aaCx5Paint(); } };
+        MazdaCar.onDoors = cx5Doors;
+        profile = new Runnable() { public void run() {
+            if (CarProfile.has(m, CarProfile.CAN)) MazdaCar.start(m); else MazdaCar.forget();
+            if (!m.isFinishing()) m.carInfo.profileChanged();
+        } };
+        CarProfile.onChange = profile;
         twReverse = new Runnable() { public void run() { m.winLater(TwSource.reverse() ? 0 : 400); } };
         TwSource.onReverse = twReverse;
         twSrc = new Runnable() { public void run() { if (m.isFinishing()) return; m.sourcePicker.aaSrcLook(); m.playIconLook(); } };
@@ -33,9 +39,10 @@ final class CarLinks {
     void stop() {
         llamadas.stop();
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
+        if (CarProfile.onChange == profile) CarProfile.onChange = null;
         if (TwSource.onSource == twSrc) TwSource.onSource = null;
         if (Main.SDK >= 21 && MediaWatcher.onApp == twSrc) MediaWatcher.onApp = null;
         if (TwRadio.listener == twRadio) TwRadio.listener = null;
-        if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
+        if (MazdaCar.onDoors == cx5Doors) { MazdaCar.onDoors = null; CarAlerts.stop(); }   // si ya hay otra pantalla, es de ella
     }
 }

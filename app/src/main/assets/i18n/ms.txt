@@ -2649,3 +2649,14 @@ Cambiar	Tukar
 Solo con el carro detenido	Hanya semasa kereta berhenti
 Sin velocidad del GPS: no se puede cambiar	Tiada kelajuan GPS: tidak boleh ditukar
 Balance	Imbangan
+Otro	Lain-lain
+Distancia del viaje	Jarak perjalanan
+Tiempo de viaje	Masa perjalanan
+Velocidad promedio	Kelajuan purata
+Al día	Terkini
+Pronto	Tidak lama lagi
+Consumo del viaje, con el escáner	Penggunaan bahan api perjalanan, dengan pengimbas
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Dikenali secara automatik: {}. Pilihan anda di sini digunakan apabila ia tidak dikenali
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Tidak dikenali secara automatik. Jika dipilih sendiri, tiada arahan dihantar ke kereta
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Kotak kereta dan pengimbas tidak sepadan: tiada arahan dihantar ke kereta
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Dikira oleh pengimbas. Untuk melaraskannya: sifarkan purata papan pemuka semasa bertolak dan, apabila tiba, ketik di sini dan tulis nilai yang dipaparkan

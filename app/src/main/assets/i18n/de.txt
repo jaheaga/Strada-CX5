@@ -2649,3 +2649,14 @@ Cambiar	Ändern
 Solo con el carro detenido	Nur bei stehendem Auto
 Sin velocidad del GPS: no se puede cambiar	Keine GPS-Geschwindigkeit: Änderung nicht möglich
 Balance	Balance
+Otro	Anderes
+Distancia del viaje	Fahrstrecke
+Tiempo de viaje	Fahrzeit
+Velocidad promedio	Durchschnittstempo
+Al día	Alles aktuell
+Pronto	Bald
+Consumo del viaje, con el escáner	Verbrauch der Fahrt, mit dem Scanner
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Automatisch erkannt: {}. Deine Auswahl hier gilt, wenn es nicht erkannt wird
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Nicht automatisch erkannt. Bei Auswahl von Hand werden keine Befehle ans Auto gesendet
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Die Box des Autos und der Scanner stimmen nicht überein: Es werden keine Befehle ans Auto gesendet
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Vom Scanner berechnet. Zum Anpassen: Durchschnitt im Bordcomputer bei der Abfahrt auf null setzen und bei der Ankunft hier tippen und den angezeigten Wert eingeben

@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Fork: la tarjeta del carro del tema Aauto. Arriba, un renglón con el estado del carro y el viaje; abajo, la velocidad y cuatro
- * cuadros con el nombre a la izquierda (en dos líneas si es largo) y el dato a la derecha. Solo dibuja: qué se muestra lo decide Cx5Card.
+ * cuadros con el nombre a la izquierda (en dos líneas si es largo) y el dato a la derecha. Solo dibuja: qué se muestra lo decide CarCardData.
  * El color es únicamente para avisar: ámbar, poner atención; rojo, grave. Lo demás va en los grises del tema.
  */
 final class CarCard {
@@ -165,6 +165,13 @@ final class CarCard {
         }
         for (int i = n; i < TILES; i++) if (r[i] == null) r[i] = after(rest, shown[i], r);
         for (int i = 0; i < TILES; i++) put(i, r[i]);
+    }
+
+    /** Lo que se lee en los cuadros, para la prueba; «—vacío—» = quedó un hueco. */
+    String text() {
+        StringBuilder o = new StringBuilder();
+        for (int i = 0; i < TILES; i++) o.append(i > 0 ? "|" : "").append(shown[i] == null ? "—vacío—" : label[i].getText() + ": " + value[i].getText());
+        return o.toString();
     }
 
     private static boolean has(Item[] r, Item x) { for (Item i : r) if (i == x) return true; return false; }

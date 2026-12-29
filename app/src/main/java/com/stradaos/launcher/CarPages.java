@@ -4,7 +4,7 @@ import android.widget.LinearLayout;
 
 /**
  * Fork: las páginas del carro dentro de «Tu vehículo»: estado y consumo, revisión con escáner y avisos por voz.
- * Aquí están sus nombres, sus filas y cómo se abren; lo que trae cada una está en Cx5Settings. No pasan por el monitor OBD
+ * Aquí están sus nombres, sus filas y cómo se abren; lo que trae cada una está en CarInfo. No pasan por el monitor OBD
  * de StradaOS: sus claves no empiezan por «obd».
  */
 final class CarPages {
@@ -25,15 +25,44 @@ final class CarPages {
         return null;
     }
 
-    /** Las filas de «Tu vehículo»; solo salen en un carro que sí informa estos datos. */
+    /** Esa página tiene algo que mostrar en este carro. «Estado y consumo» sirve en todos: el consumo del viaje sale del escáner. */
+    private static boolean available(Main m, String sub) {
+        return STATE.equals(sub) || CarProfile.has(m, SCAN.equals(sub) ? CarProfile.MODULES : CarProfile.CAN);
+    }
+
+    /** «Sonido» y «Ajustes del carro» solo salen si el carro los tiene. */
+    static boolean category(Main m, int cat) {
+        return cat != Main.C_SOUND && cat != Main.C_CAR || CarProfile.has(m, cat == Main.C_SOUND ? CarProfile.BOSE : CarProfile.SETTINGS);
+    }
+
+    /** Qué carro es, y las páginas que este carro sí tiene. */
     static void rows(final Main m, LinearLayout body) {
-        if (!Cx5Car.present(m)) return;
         LinearLayout c = m.section(body, "Tu carro");
-        for (final String[] p : PAGES) m.row(c, p[1], p[2], null, new Runnable() { public void run() { open(m, p[0]); } });
+        vehicle(m, c);
+        boolean can = CarProfile.has(m, CarProfile.CAN);
+        for (final String[] p : PAGES) if (available(m, p[0])) m.row(c, p[1], can ? p[2] : "Consumo del viaje, con el escáner", null, new Runnable() { public void run() { open(m, p[0]); } });
+    }
+
+    /** Se reconoce solo; escogerlo a mano sirve cuando no se puede, y no permite darle órdenes al carro. */
+    private static void vehicle(final Main m, LinearLayout card) {
+        final int[] cars = {CarProfile.AUTO, CarProfile.CX5, CarProfile.LOGAN, CarProfile.OTHER};
+        String[] names = new String[cars.length];
+        int sel = 0;
+        for (int i = 0; i < cars.length; i++) {
+            names[i] = cars[i] == CarProfile.AUTO ? "Automático" : CarProfile.NAMES[cars[i]];
+            if (cars[i] == CarProfile.chosen(m)) sel = i;
+        }
+        String sub = CarProfile.conflict(m) ? "La caja del carro y el escáner no coinciden: no se le dan órdenes al carro"
+            : CarProfile.found(m) ? I18n.t("Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca").replace("{}", CarProfile.NAMES[CarProfile.current(m)])
+            : "No se reconoció solo. Escogido a mano, no se le dan órdenes al carro";
+        m.choice(card, "Vehículo", sub, names, sel, new Main.IntCb() { public void on(int i) {
+            CarProfile.choose(m, cars[i]);
+            m.carInfo.profileChanged();
+        }});
     }
 
     static void open(Main m, String sub) {
-        m.settingsSub = sub;
+        m.settingsSub = available(m, sub) ? sub : null;
         m.showSettings(Main.C_VEHICLE);
     }
 
@@ -43,9 +72,9 @@ final class CarPages {
 
     /** Dibuja la página si es una de estas. */
     static boolean draw(Main m, LinearLayout body, String sub) {
-        if (STATE.equals(sub)) m.cx5Settings.statePage(body);
-        else if (SCAN.equals(sub)) m.cx5Settings.scanPage(body);
-        else if (VOICE.equals(sub)) m.cx5Settings.voicePage(body);
+        if (STATE.equals(sub)) m.carInfo.statePage(body);
+        else if (SCAN.equals(sub)) m.carInfo.scanPage(body);
+        else if (VOICE.equals(sub)) m.carInfo.voicePage(body);
         else return false;
         return true;
     }

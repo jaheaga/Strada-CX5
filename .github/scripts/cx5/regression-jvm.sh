@@ -155,7 +155,7 @@ public class Check {
  static byte[] eq(int... change){byte[] b=hex(ROCK);for(int i=0;i<change.length;i+=2)b[change[i]]=(byte)change[i+1];return b;}
  static void reply(byte[] b){android.os.Message m=new android.os.Message();m.what=0x101;m.obj=b;android.tw.john.TWUtil.heard.handleMessage(m);}
  static void equalizer()throws Exception{
-  List<String> sent=android.tw.john.TWUtil.orders; Context c=new Context(); int[] painted={0};
+  List<String> sent=android.tw.john.TWUtil.orders; Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class); int[] painted={0};
   Runnable page=()->painted[0]++;
   EqState r=EqState.parse(eq());
   ok("eq real bytes",r.name().equals("Rock")&&Arrays.equals(r.db,new int[]{6,4,4,6,2,-4,-2,0,1,2,0,2,2,4,8,-1})&&r.frontRear==8&&r.leftRight==9);
@@ -210,8 +210,56 @@ public class Check {
   StringBuilder k=new StringBuilder();for(byte b:EqCoef.band(1000,2.2,3))k.append(String.format("%02X",b));
   ok("eq coefficients match the factory sample",k.toString().equals("0818575AF0980A240771A6C50F67F5DCF87601E1"));
  }
+ // qué carro es: caja CAN, marca del VIN y lo escogido a mano. Los VIN son inventados
+ static void profile()throws Exception{
+  int O=CarProfile.OTHER,M=CarProfile.CX5,L=CarProfile.LOGAN,A=CarProfile.AUTO; String mz=CarProfile.MAZDA,rn=CarProfile.RENAULT,fo=CarProfile.FOREIGN;
+  Object[][] table={ // caja, marca, escogido -> carro, ¿órdenes?
+   {"558",null,A,M,true},{"558",mz,A,M,true},{"558",null,L,M,true},{"558",null,O,M,true},
+   {"558",rn,A,L,false},{"558",rn,M,L,false},{"558",fo,A,O,false},{"558",fo,M,M,false},
+   {null,null,A,O,false},{null,null,M,M,false},{null,null,L,L,false},{null,null,O,O,false},
+   {null,mz,A,M,false},{null,mz,L,M,false},{null,rn,A,L,false},{null,rn,M,L,false},{null,fo,L,L,false},
+   {"559",null,A,O,false},{"559",null,M,M,false},{"",mz,M,M,false},{"0558",mz,M,M,false},{"558 ",mz,M,M,false}};
+  for(Object[] t:table)ok("profile "+Arrays.toString(t),CarProfile.which((String)t[0],(String)t[1],(Integer)t[2])==(Integer)t[3]
+   &&CarProfile.orders((String)t[0],(String)t[1])==(Boolean)t[4]&&(CarProfile.caps((String)t[0],(String)t[1],(Integer)t[2])!=0)==(Boolean)t[4]);
+  boolean hand=true,box=true;
+  for(String b:new String[]{null,"","0","55","557","558","559","5580"})for(String v:new String[]{null,mz,rn,fo,""}){
+   int auto=CarProfile.caps(b,v,A);
+   for(int ch=-3;ch<9;ch++){int now=CarProfile.caps(b,v,ch);hand&=now==auto;box&=now==0||"558".equals(b)&&(v==null||v.equals(mz));}
+  }
+  ok("profile choosing by hand never changes what the car allows",hand);
+  ok("profile nothing without 558 or against the VIN",box);
+  ok("profile brands",mz.equals(CarProfile.maker("JM7XX00X0X0000001"))&&mz.equals(CarProfile.maker("3MZXX00X0X0000001"))&&rn.equals(CarProfile.maker("9FBXX00X0X0000001"))
+   &&rn.equals(CarProfile.maker("VF1XX00X0X0000001"))&&fo.equals(CarProfile.maker("JMBXX00X0X0000001"))&&fo.equals(CarProfile.maker("WVWXX00X0X0000001")));
+  boolean bad=true;
+  for(String v:new String[]{null,"","JM7","JM7XX00X0X000000","JM7XX00X0X00000011","DEMOSTRADAOS00001","XX000000010000001","WVWXX00X0X00000A1","jm7XX00X0X0000001"})bad&=CarProfile.maker(v)==null;
+  ok("profile broken or mixed VIN says nothing",bad);
+  // con la app: lo que de verdad sale hacia la unidad y hacia el escáner
+  List<String> sent=android.tw.john.TWUtil.orders; sent.clear(); values.clear();
+  Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class);
+  int code=MazdaOptions.code(0,3); ok("profile test uses a real option",MazdaOptions.allowed(code,1));
+  Elm e=new Elm(); e.reject="";
+  for(String id:new String[]{null,"559"})for(int ch=A;ch<=L;ch++){
+   android.provider.Settings.System.id=id; CarProfile.choose(c,ch); MazdaCar.start(c); MazdaCar.ask(); MazdaCar.askDoors();
+   android.os.Handler.pass(5000);
+   ok("profile no 558, chosen "+ch+": nothing leaves",!MazdaCar.set(code,1)&&!MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.isEmpty()&&!CarProfile.has(c,-1));
+   MazdaGearbox.poll(c,e);SystemClock.now+=200000;MazdaGearbox.poll(c,e);
+  }
+  ok("profile no 558: the scanner asks nothing of the Mazda",e.sent.isEmpty());
+  android.provider.Settings.System.id="558"; CarProfile.choose(c,L); MazdaCar.start(c);
+  ok("profile 558 allows orders",MazdaCar.set(code,1)&&MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.size()==2&&CarProfile.current(c)==M);
+  int[] told={0}; CarProfile.onChange=()->told[0]++;
+  CarProfile.heard(c,"JM7XX00X0X0000001"); ok("profile Mazda VIN changes nothing",MazdaCar.set(code,1)&&told[0]==0&&sent.size()==3);
+  CarProfile.heard(c,"9FBXX00X0X0000001"); MazdaCar.ask(); android.os.Handler.pass(5000);
+  ok("profile Renault VIN stops everything",told[0]==1&&CarProfile.conflict(c)&&!MazdaCar.set(code,1)&&!MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.size()==3&&CarProfile.current(c)==L);
+  int asked=android.tw.john.TWUtil.asked; EqLink.open(c,()->{}); ok("profile Renault VIN: nor the equalizer",android.tw.john.TWUtil.asked==asked);
+  CarProfile.heard(c,null); CarProfile.heard(c,"JM7"); ok("profile a bad reading keeps what was known",CarProfile.conflict(c));
+  ok("profile only the brand is kept",rn.equals(values.get("maker"))&&!values.toString().contains("9FBXX")&&!values.toString().contains("0000001"));
+  android.provider.Settings.System.id=null; CarProfile.heard(c,"JM7XX00X0X0000001"); ok("profile box gone: nothing leaves",!MazdaCar.set(code,1)&&sent.size()==3);
+  CarProfile.onChange=null; android.provider.Settings.System.id="558"; values.clear();
+ }
  public static void main(String[] args)throws Exception{
   equalizer();
+  profile();
   ok("valid no DTC",CarFaults.parse("5902FF").isEmpty());
   ok("single active DTC",CarFaults.parse("5902FF12340009").get(0).startsWith("P1234-00"));
   ok("demo multiframe with padding",CarFaults.parse("00B\r0:5902FF512A77\r1:09C0010008AAAA").size()==2);
@@ -224,46 +272,46 @@ public class Check {
   ok("760 real",CarFaults.parse("59027B4023622B").get(0).startsWith("C0023-62"));
   ok("756 real",CarFaults.parse("5902CB50206808").get(0).startsWith("C1020-68"));
   ok("726 real, seis tramas",CarFaults.parse("02F\r0:59024A908788\r1:40908888409092\r2:1140909A124090\r3:A8124093D21240\r4:9C841240C00188\r5:40C1646840C298\r6:6840F000564000").isEmpty());
-  ok("gearbox valid",Cx5Tires.value("621E1C04D4",0x1e1c,1)==212);
-  ok("no fabricated byte",Cx5Tires.value("621E1C04\rNO DATA",0x1e1c,1)==-1);
-  ok("correct fourth tire",Cx5Tires.value("62C901ABACADAE",0xc901,3)==174);
-  ok("reject wrong DID",Cx5Tires.value("62D923AA",0xd922)==-1);
-  Cx5Scan job; Elm e=new Elm();job=Cx5Scan.request(true);Cx5Scan.poll(null,e);
+  ok("gearbox valid",CarReply.value("621E1C04D4",0x1e1c,1)==212);
+  ok("no fabricated byte",CarReply.value("621E1C04\rNO DATA",0x1e1c,1)==-1);
+  ok("correct fourth tire",CarReply.value("62C901ABACADAE",0xc901,3)==174);
+  ok("reject wrong DID",CarReply.value("62D923AA",0xd922)==-1);
+  CarScan job; Elm e=new Elm();job=CarScan.request(true);CarScan.poll(null,e);
   ok("adapter rejected before reads",!e.sent.contains("22D922") && job.result.contains("escáner"));
   ok("engine restored after rejection",e.sent.containsAll(Arrays.asList("ATSH7DF","ATCRA","ATAR")));
-  e=new Elm();e.reject="ATCRA72E";job=Cx5Scan.request(true);Cx5Scan.poll(null,e);
+  e=new Elm();e.reject="ATCRA72E";job=CarScan.request(true);CarScan.poll(null,e);
   ok("filter rejection",!e.sent.contains("22D922") && e.sent.contains("ATSH7DF"));
-  e=new Elm();e.reject="";job=Cx5Scan.request(true);Cx5Scan.poll(null,e);ok("valid 34 psi",job.result.contains("34 psi"));
+  e=new Elm();e.reject="";job=CarScan.request(true);CarScan.poll(null,e);ok("valid 34 psi",job.result.contains("34 psi"));
   Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class);
   values.put("found","");
   e=new Elm(){String cmd(String cmd,int t)throws IOException{return cmd.equals("1902FF")?"5902":super.cmd(cmd,t);}};
-  job=Cx5Scan.request(false);Cx5Scan.poll(c,e);
+  job=CarScan.request(false);CarScan.poll(c,e);
   ok("truncated fault report never clean",job.result.contains("No contestaron")&&!job.result.contains("Sin fallas guardadas"));
   ok("engine restored after incomplete scan",e.sent.contains("ATSH7DF"));
   e=new Elm(){String cmd(String cmd,int t)throws IOException{return cmd.equals("1902FF")?"5902FF":super.cmd(cmd,t);}};
-  job=Cx5Scan.request(false);Cx5Scan.poll(c,e);ok("complete report clean",job.result.contains("Sin fallas guardadas"));
+  job=CarScan.request(false);CarScan.poll(c,e);ok("complete report clean",job.result.contains("Sin fallas guardadas"));
   e=new Elm(){String cmd(String cmd,int t)throws IOException{if(cmd.equals("22D922"))throw new IOException("test");return super.cmd(cmd,t);}};
   e.reject="";
-  try{job=Cx5Scan.request(true);Cx5Scan.poll(null,e);throw new AssertionError();}catch(IOException expected){ok("restore after failed data read",e.sent.contains("ATSH7DF"));}
+  try{job=CarScan.request(true);CarScan.poll(null,e);throw new AssertionError();}catch(IOException expected){ok("restore after failed data read",e.sent.contains("ATSH7DF"));}
   e=new Elm();e.reject="ATSH7DF";
-  try{job=Cx5Scan.request(true);Cx5Scan.poll(null,e);throw new AssertionError();}catch(IOException expected){ok("failed engine restoration reaches reconnect path",Collections.frequency(e.sent,"ATSH7DF")==2);}
-  job=Cx5Scan.request(false);
-  ok("one request at a time",job!=null && Cx5Scan.request(true)==null);
-  job.cancel();Cx5Scan next=Cx5Scan.request(true);job.cancel();
-  ok("stale cancellation cannot cancel retry",next!=null&&Cx5Scan.request(false)==null);
-  SystemClock.now+=45001;e=new Elm();Cx5Scan.poll(c,e);
+  try{job=CarScan.request(true);CarScan.poll(null,e);throw new AssertionError();}catch(IOException expected){ok("failed engine restoration reaches reconnect path",Collections.frequency(e.sent,"ATSH7DF")==2);}
+  job=CarScan.request(false);
+  ok("one request at a time",job!=null && CarScan.request(true)==null);
+  job.cancel();CarScan next=CarScan.request(true);job.cancel();
+  ok("stale cancellation cannot cancel retry",next!=null&&CarScan.request(false)==null);
+  SystemClock.now+=45001;e=new Elm();CarScan.poll(c,e);
   ok("expired request sends nothing",next.finished&&next.result==null&&e.sent.isEmpty());
-  job=Cx5Scan.request(false);
+  job=CarScan.request(false);
   e=new Elm(){String cmd(String cmd,int t)throws IOException{if(cmd.equals("1902FF"))SystemClock.now+=180001;return super.cmd(cmd,t);}};
-  Cx5Scan.poll(c,e);
+  CarScan.poll(c,e);
   ok("stop after worker deadline",Collections.frequency(e.sent,"1902FF")==1 && e.sent.contains("ATSH7DF") && job.finished && job.result==null);
-  final Cx5Scan tire=Cx5Scan.request(true);
-  e=new Elm(){String cmd(String cmd,int t)throws IOException{if(cmd.equals("22D922")){tire.cancel();if(Cx5Scan.request(false)!=null)throw new AssertionError("overlap");}return super.cmd(cmd,t);}};
-  e.reject="";Cx5Scan.poll(c,e);
+  final CarScan tire=CarScan.request(true);
+  e=new Elm(){String cmd(String cmd,int t)throws IOException{if(cmd.equals("22D922")){tire.cancel();if(CarScan.request(false)!=null)throw new AssertionError("overlap");}return super.cmd(cmd,t);}};
+  e.reject="";CarScan.poll(c,e);
   ok("cancel during read restores engine",!e.sent.contains("22D926")&&e.sent.contains("ATSH7DF")&&tire.finished&&tire.result==null);
-  final Cx5Scan moving=Cx5Scan.request(false);
+  final CarScan moving=CarScan.request(false);
   e=new Elm(){String cmd(String cmd,int t)throws IOException{if(cmd.startsWith("ATCRA"))moving.moving=true;return super.cmd(cmd,t);}};
-  Cx5Scan.poll(c,e);
+  CarScan.poll(c,e);
   ok("movement stops next diagnostic read",!e.sent.contains("1902FF")&&e.sent.contains("ATSH7DF")&&moving.result.contains("Se detuvo"));
   values.put("car_trip_at",System.currentTimeMillis()-29*60000);values.put("car_trip_m",10000f);
   CarTrip.load(c.prefs);ok("restore before deadline",CarTrip.km()==10);
@@ -367,35 +415,35 @@ public class Check {
   ok("bt home hidden and now silent: cleared at the first look",TwSuena.tick(true,false,a0+222000)&&!TwSuena.on());
   for(int i=0;i<=11;i++)TwSuena.tick(true,true,a0+224000+i*2000);ok("bt on once more",TwSuena.on());
   TwSuena.tick(false,true,a0+248000);ok("bt source changed",!TwSuena.on());TwSuena.gone();
-  Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
+  Method read=MazdaCar.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
   read.invoke(null,2,new byte[]{0,0});read.invoke(null,17,new byte[]{(byte)150});read.invoke(null,11,new byte[]{0,100});
-  ok("fresh doors",Cx5Car.doorsText().equals("Cerradas"));
-  ok("fresh temperature",Cx5Car.coolantText().contains("110"));
-  ok("fresh fuel",Cx5Car.fuelText(0).contains("km/L"));
+  ok("fresh doors",MazdaCar.doorsText().equals("Cerradas"));
+  ok("fresh temperature",MazdaCar.coolantText().contains("110"));
+  ok("fresh fuel",MazdaCar.fuelText(0).contains("km/L"));
   SystemClock.now+=150000;read.invoke(null,2,new byte[]{0});read.invoke(null,17,new byte[0]);read.invoke(null,11,new byte[]{0});
-  ok("short frames cannot refresh doors",Cx5Car.doorsText().equals("Sin confirmar"));
-  ok("expired temperature",Cx5Car.coolantText().equals("Sin dato"));
-  ok("expired fuel",Cx5Car.fuelText(0).equals("Sin dato"));
-  read.invoke(null,2,new byte[]{0,0});ok("unchanged valid frame refreshes",Cx5Car.live(2));
+  ok("short frames cannot refresh doors",MazdaCar.doorsText().equals("Sin confirmar"));
+  ok("expired temperature",MazdaCar.coolantText().equals("Sin dato"));
+  ok("expired fuel",MazdaCar.fuelText(0).equals("Sin dato"));
+  read.invoke(null,2,new byte[]{0,0});ok("unchanged valid frame refreshes",MazdaCar.live(2));
   boolean readOnly=true,blocked=true,ranges=true;
-  for(int g=0;g<Cx5Options.GROUPS.length;g++)for(int k=0;k<Cx5Options.size(g);k++){
-    int code=Cx5Options.code(g,k);
-    if(g>=Cx5Options.SAFETY)readOnly&=code<0;
+  for(int g=0;g<MazdaOptions.GROUPS.length;g++)for(int k=0;k<MazdaOptions.size(g);k++){
+    int code=MazdaOptions.code(g,k);
+    if(g>=MazdaOptions.SAFETY)readOnly&=code<0;
     if(code<0)continue;
-    int count=Cx5Options.choices(g,k).length;
-    ranges&=!Cx5Options.allowed(code,-1) && !Cx5Options.allowed(code,count);
-    for(int v=0;v<count;v++)ranges&=Cx5Options.allowed(code,v);
+    int count=MazdaOptions.choices(g,k).length;
+    ranges&=!MazdaOptions.allowed(code,-1) && !MazdaOptions.allowed(code,count);
+    for(int v=0;v<count;v++)ranges&=MazdaOptions.allowed(code,v);
   }
-  for(int v=0;v<256;v++)blocked&=!Cx5Options.allowed(0x14,v);
+  for(int v=0;v<256;v++)blocked&=!MazdaOptions.allowed(0x14,v);
   ok("driver-assistance groups read-only",readOnly);
   ok("excluded code remains blocked",blocked);
   ok("option boundaries",ranges);
   read.invoke(null,9,new byte[]{0,0});SystemClock.now++;CarSets.sent(0,3,1);
   ok("waiting for confirmation",CarSets.busy()&&CarSets.note(0,3).contains("Esperando"));
   SystemClock.now+=3100;
-  ok("timeout preserves actual state",!CarSets.busy()&&CarSets.note(0,3).contains("no lo confirmó")&&Cx5Options.current(0,3)==0);
+  ok("timeout preserves actual state",!CarSets.busy()&&CarSets.note(0,3).contains("no lo confirmó")&&MazdaOptions.current(0,3)==0);
   read.invoke(null,9,new byte[]{0,64});
-  ok("late confirmation",CarSets.note(0,3)==null&&Cx5Options.current(0,3)==1);
+  ok("late confirmation",CarSets.note(0,3)==null&&MazdaOptions.current(0,3)==1);
   for(String h:new String[]{null,"bytes 101-199/500","bytes 100-199/199","bytes 100-200/500","bytes 100-199/*","bytes 100-99/500"}){
    try{MapRange.parse(h,100,100);throw new AssertionError(h);}catch(IOException expected){ok("reject range "+h,true);}
   }

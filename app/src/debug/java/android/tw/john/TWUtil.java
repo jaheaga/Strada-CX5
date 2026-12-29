@@ -73,6 +73,7 @@ public class TWUtil {
 
     public int write(int what, int a, int b, Object o) {
         if (what != SOURCE && what != CAN) Log.i("TWSIM", "orden 0x" + Integer.toHexString(what) + " " + a + " " + b);
+        if (what == CAN) Log.i("TWSIM", "al carro 0x" + Integer.toHexString(a) + (o instanceof byte[] ? " " + java.util.Arrays.toString((byte[]) o) : ""));
         if (what == SOURCE && a == 0xFF) send(SOURCE, source, 0, null);
         else if (what == REQUEST && a == 0xC0) source((b & 0x80) != 0 ? 0 : b);
         else if (what == RADIO && a == 0xFF) dial();
@@ -167,7 +168,7 @@ public class TWUtil {
     /** Cambia los bits de esa opción según la tabla de la app y contesta, como el carro. */
     private static void option(int code, int v) {
         try {
-            java.lang.reflect.Field f = Class.forName("com.stradaos.launcher.Cx5Options").getDeclaredField("T");
+            java.lang.reflect.Field f = Class.forName("com.stradaos.launcher.MazdaOptions").getDeclaredField("T");
             f.setAccessible(true);
             for (String[] g : (String[][]) f.get(null)) for (String l : g) {
                 String[] p = l.split("\\|");
