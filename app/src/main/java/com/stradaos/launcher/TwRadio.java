@@ -59,7 +59,12 @@ final class TwRadio {
     /** El dial al que se va; 0 = ninguno. */
     private static int goal;
     private static int steps, way, from, rounds;
-    /** Este sintonizador no atiende el dial exacto (el TS10S del CX-5): se va directo a los pasos. */
+    /**
+     * Solo para saltar a un dial exacto. El TS10S del CX-5 no le hace caso a quien no se presenta como la radio (27 dic. 2026); NavRadio+
+     * manda la misma orden presentándose con el 1 y salta de una.
+     */
+    private static TwLink tuner;
+    /** Este sintonizador no atendió el dial exacto: se va directo a los pasos. */
     private static boolean deaf;
 
     /** Va a ese dial. Si es de la otra banda, primero cambia de banda. */
@@ -79,7 +84,9 @@ final class TwRadio {
         if (goal == 0 || !owns()) return;
         if (!deaf) {
             Log.i("TwRadio", "ir a " + goal + " desde " + freq);
-            link.write(MSG_TUNE, ASK, goal);
+            if (tuner == null) tuner = TwLink.openAs(1, "TwRadio", "tuner", new Handler(Looper.getMainLooper()), MSG_TUNE);
+            if (tuner == null) deaf = true;
+            else tuner.write(MSG_TUNE, ASK, goal);
         }
         handler.postDelayed(ask, 300);
         handler.postDelayed(walk, deaf ? 600 : 1200);
@@ -95,7 +102,7 @@ final class TwRadio {
             handler.postDelayed(this, steps > 0 ? 90 : 1300);
             return;
         }
-        if (freq == goal) { goal = 0; return; }
+        if (freq == goal) { if (rounds == 0) Log.i("TwRadio", "llegó de un salto a " + goal); goal = 0; return; }
         if (rounds == 0) deaf = true;
         if (++rounds > 3 || freq == from) { Log.w("TwRadio", "se quedó en " + freq + ", iba a " + goal); goal = 0; return; }
         from = freq;
