@@ -174,7 +174,7 @@ public class Main extends Activity {
     private PlayerArt playerArt;
     // estado de la pista
     private String curTitle, curArtist, curSource;
-    private Bitmap curArt;
+    Bitmap curArt;
     /** Canción cuya carátula de internet ya se pidió (clave de CoverFetch): no se pide dos veces. */
     private String coverAsked;
     /**
@@ -188,7 +188,7 @@ public class Main extends Activity {
     private String posSrc = "—";
     private long btPosMs = -1, btPosAt;
     private boolean posKnown;
-    private String curOrigin;
+    String curOrigin;
     private long otherAt;
     static int btSameSkips;   // Diagnóstico del reproductor   // 2.50 (#103): última pista aceptada de una fuente que no es Bluetooth
     private BtBridge bt;
@@ -650,7 +650,7 @@ public class Main extends Activity {
             float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
             int col = v == aaWinBack ? 1 : !noDock && x >= aaRailX && x <= aaRailX + aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
             if (aaRailList != null && v.getParent() == aaRailList) return 10000000L + v.getTop();
-            if (aaRadio != null && v.getParent() == aaRadioFavs) return 200000000L + (long) Math.max(0, y / 16) * 10000 + v.getLeft() / 10;   // también las que quedaron fuera de la fila
+            if (radioCard.aaRadio != null && v.getParent() == radioCard.aaRadioFavs) return 200000000L + (long) Math.max(0, y / 16) * 10000 + v.getLeft() / 10;   // también las que quedaron fuera de la fila
             if (col == 0 && y > aaRailY + aaRailH / 2) return 20000000L + (long) y;
             return col * 100000000L + (long) Math.max(0, y / 16) * 10000 + (long) Math.max(0, x);
         }
@@ -2179,7 +2179,7 @@ public class Main extends Activity {
         arClear();
         hlClear();
         if (liveMap != null) { liveMap.clearHoleFocus(); liveMap.clearBottomBlock(); }
-        aaRadio = null;
+        radioCard.aaRadio = null;
         if (premium) buildPremium();
         else {
             buildTop();
@@ -7735,9 +7735,9 @@ public class Main extends Activity {
     }
 
     /** El clima de la tarjeta de música: si ya va arriba del mapa no se repite, y con la radio no cabe. */
-    private void aaWxLook() {
+    void aaWxLook() {
         if (aaWxBtn == null) return;
-        boolean hide = aaWxTop != null && aaWxTop.getVisibility() == View.VISIBLE || aaRadio != null && aaRadio.getVisibility() == View.VISIBLE;
+        boolean hide = aaWxTop != null && aaWxTop.getVisibility() == View.VISIBLE || radioCard.aaRadio != null && radioCard.aaRadio.getVisibility() == View.VISIBLE;
         aaWxBtn.setVisibility(hide ? View.GONE : View.VISIBLE);
         aaSrcLook();
     }
@@ -14065,7 +14065,7 @@ public class Main extends Activity {
     };
     place(card, squigglyBar, p - 4, seekY, w - 2 * (p - 4), 16);
 
-    if (prefs.getInt("aa_media_style", 0) == 0) aaRadioBuild(card, w, hh, p, by, ps, bsW * 2 + ps + 32);   // fork: encima de la carátula y debajo de los botones
+    if (prefs.getInt("aa_media_style", 0) == 0) radioCard.aaRadioBuild(card, w, hh, p, by, ps, bsW * 2 + ps + 32);   // fork: encima de la carátula y debajo de los botones
 
     // Tiempo transcurrido y duración debajo de la barra
     timePosTv = tv("", 12, 0xFFC9CDD4, false);
@@ -16818,14 +16818,14 @@ public class Main extends Activity {
         return v;
     }
 
-    private GradientDrawable round(int color, float r) {
+    GradientDrawable round(int color, float r) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(color);
         d.setCornerRadius(r * s);
         return d;
     }
 
-    private void place(ViewGroup parent, View v, float x, float y, float w, float hh) {
+    void place(ViewGroup parent, View v, float x, float y, float w, float hh) {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (w * s), (int) (hh * s));
         lp.gravity = Gravity.TOP | Gravity.LEFT;
         lp.leftMargin = (int) (x * s);
@@ -16848,7 +16848,7 @@ public class Main extends Activity {
         return c;
     }
 
-    private ImageView icon(String name, float size) {
+    ImageView icon(String name, float size) {
         ImageView v = new ImageView(this);
         v.setImageBitmap(asset("ic/" + name + ".png"));
         v.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -16870,7 +16870,7 @@ public class Main extends Activity {
         return f;
     }
 
-    private Bitmap asset(String path) {
+    Bitmap asset(String path) {
         Bitmap b = iconCache.get(path);
         if (b != null) return b;
         try {
@@ -17482,191 +17482,6 @@ public class Main extends Activity {
 
     /** Fork: la canción es del celular, pero la unidad tiene puesta otra fuente: el botón ofrece reproducir, no pausar. */
     private boolean btSilent() { return "Bluetooth".equals(curSource) && TwSource.isRadio(); }
-
-    // ── fork: la tarjeta cuando suena la radio: el dial en grande, las favoritas como las memorias de un radio de carro, y a los
-    // lados de los botones la banda y guardar. Nada depende de dejar presionado: para quitar una favorita se toca otra vez «Guardada» ──
-    private FrameLayout aaRadio;
-    private ImageView aaRadioLogo, aaRadioStar;
-    private TextView aaRadioDial, aaRadioUnit, aaRadioName, aaRadioHint, aaRadioSave;
-    private LinearLayout aaRadioFavs, aaRadioBand, aaRadioKeep;
-    private TextView aaRadioFm, aaRadioAm;
-    private String aaRadioKey;
-    private RadioFondo aaRadioBg;
-
-    private void aaRadioBuild(FrameLayout card, float w, float hh, float p, float by, float ps, float mid) {
-        aaRadio = null;
-        float sw = (w - mid) / 2f - p - 12;
-        if (!Tw.present || sw < 90 || by < 250) return;   // en una tarjeta angosta o baja no cabe: queda la de siempre
-        aaRadio = new FrameLayout(this);
-        aaRadio.setBackground(aaRadioBg = new RadioFondo(s, by - 42));
-        place(card, aaRadio, 0, 0, w, hh);
-        float lg = 88, ly = 66, tx = p + lg + 18;
-        aaRadioLogo = new ImageView(this);
-        aaRadioLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        if (SDK >= 21) {
-            aaRadioLogo.setClipToOutline(true);
-            aaRadioLogo.setOutlineProvider(new android.view.ViewOutlineProvider() { public void getOutline(View v, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), 16 * s);
-            } });
-        }
-        place(aaRadio, aaRadioLogo, p, ly, lg, lg);
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.BOTTOM);
-        aaRadioDial = tv("", 42, 0xFFFFFFFF, true);
-        aaRadioDial.setIncludeFontPadding(false);
-        row.addView(aaRadioDial);
-        aaRadioUnit = tv("", 17, 0xFFB4BAC4, true);
-        aaRadioUnit.setPadding((int) (8 * s), 0, 0, (int) (6 * s));
-        row.addView(aaRadioUnit);
-        LinearLayout text = new LinearLayout(this);
-        text.setOrientation(LinearLayout.VERTICAL);
-        text.setGravity(Gravity.CENTER_VERTICAL);
-        text.addView(row);
-        aaRadioName = tv("", 18, 0xFFE2E5EA, false);
-        aaRadioName.setSingleLine(true);
-        aaRadioName.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        text.addView(aaRadioName);
-        place(aaRadio, text, tx, ly, w - tx - p, lg);
-        // favoritas
-        float fy = ly + lg + 22, fh = 74;   // altos: se tocan andando
-        android.widget.HorizontalScrollView sc = new android.widget.HorizontalScrollView(this);
-        sc.setHorizontalScrollBarEnabled(false);
-        sc.setHorizontalFadingEdgeEnabled(true);
-        sc.setFadingEdgeLength((int) (20 * s));
-        aaRadioFavs = new LinearLayout(this);
-        sc.addView(aaRadioFavs, new FrameLayout.LayoutParams(-2, -1));
-        place(aaRadio, sc, p, fy, w - 2 * p, fh);
-        aaRadioHint = tv(I18n.t("Toca Guardar y esta emisora queda aquí"), 14, 0xFFB4BAC4, false);
-        aaRadioHint.setGravity(Gravity.CENTER_VERTICAL);
-        place(aaRadio, aaRadioHint, p, fy, w - 2 * p, fh);
-        // a los lados de los botones
-        float sh = 46, sy = by + (ps - sh) / 2f;
-        aaRadioBand = new LinearLayout(this);
-        aaRadioBand.setBackground(round(0x24FFFFFF, sh / 2f));
-        aaRadioFm = aaRadioBandBtn("FM", false, sw / 2f);
-        aaRadioAm = aaRadioBandBtn("AM", true, sw / 2f);
-        place(aaRadio, aaRadioBand, p, sy, sw, sh);
-        aaRadioKeep = new LinearLayout(this);
-        aaRadioKeep.setGravity(Gravity.CENTER);
-        aaRadioKeep.setBackground(round(0x24FFFFFF, sh / 2f));
-        aaRadioStar = icon("star", 20);
-        aaRadioKeep.addView(aaRadioStar, new LinearLayout.LayoutParams((int) (20 * s), (int) (20 * s)));
-        aaRadioSave = tv("", 12.5f, 0xFFFFFFFF, true);
-        aaRadioSave.setSingleLine(true);
-        aaRadioSave.setPadding((int) (5 * s), 0, 0, 0);
-        aaRadioKeep.addView(aaRadioSave);
-        aaRadioKeep.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            if (!RadioFavs.toggle(Main.this, TwRadio.freq(), TwRadio.name())) toast("Ya tienes " + RadioFavs.MAX + " favoritas: quita una primero");
-            aaRadioLook();
-        } });
-        place(aaRadio, aaRadioKeep, w - p - sw, sy, sw, sh);
-        aaRadioKey = null;
-    }
-
-    /** El color del cuadro detrás del logo: 0 = trae el suyo; oscuro si el logo es blanco; si no, blanco. */
-    private static int aaLogoTile(Bitmap b) {
-        int w = b.getWidth(), hh = b.getHeight(), light = 0, n = 0;
-        if (w < hh * 1.15f && hh < w * 1.15f && Color.alpha(b.getPixel(w / 2, 1)) > 200 && Color.alpha(b.getPixel(w / 2, hh - 2)) > 200
-            && Color.alpha(b.getPixel(1, hh / 2)) > 200 && Color.alpha(b.getPixel(w - 2, hh / 2)) > 200) return 0;
-        for (int y = 0; y < 40; y++) for (int x = 0; x < 40; x++) {
-            int k = b.getPixel(x * w / 40, y * hh / 40);
-            if (Color.alpha(k) < 128) continue;
-            n++;
-            if (Math.min(Color.red(k), Math.min(Color.green(k), Color.blue(k))) > 215) light++;
-        }
-        return light > n * 0.8f && n < 1500 ? 0xFF14161B : 0xFFFFFFFF;
-    }
-
-    private TextView aaRadioBandBtn(String name, final boolean am, float bw) {
-        TextView t = tv(name, 14, 0xFFFFFFFF, true);
-        t.setGravity(Gravity.CENTER);
-        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwRadio.band(am); } });
-        aaRadioBand.addView(t, new LinearLayout.LayoutParams((int) (bw * s), -1));
-        return t;
-    }
-
-    /** Lo activo va en blanco, como en el selector de arriba. */
-    private void aaRadioOn(TextView t, boolean on, float r) {
-        t.setBackground(on ? round(0xFFFFFFFF, r) : null);
-        t.setTextColor(on ? 0xFF14161B : 0xFFFFFFFF);
-    }
-
-    private void aaRadioLook() {
-        if (aaRadio == null) return;
-        boolean on = TwRadio.ORIGIN.equals(curOrigin);
-        int v = on ? View.VISIBLE : View.GONE, other = on ? View.INVISIBLE : View.VISIBLE;
-        if (aaRadio.getVisibility() != v) aaRadio.setVisibility(v);
-        if (trackTv.getVisibility() != other) {
-            trackTv.setVisibility(other);
-            artistTv.setVisibility(other);
-            aaWxLook();
-        }
-        if (!on) return;
-        int f = TwRadio.freq();
-        String dial = TwRadio.dial(f), name = TwRadio.name();
-        int sp = dial.indexOf(' ');
-        aaRadioDial.setText(sp > 0 ? dial.substring(0, sp) : I18n.t("Radio"));
-        aaRadioUnit.setText(sp > 0 ? dial.substring(sp + 1) : "");
-        aaRadioBg.set(f, curArt);
-        aaRadioName.setText(TwRadio.pretty(name));
-        aaRadioName.setVisibility(name.length() > 0 ? View.VISIBLE : View.GONE);
-        List<RadioFavs.Fav> favs = RadioFavs.all(this);
-        StringBuilder k = new StringBuilder().append(RadioFavs.has(this, f) ? f : 0).append(TwRadio.am()).append(curArt == null ? 0 : curArt.hashCode());
-        for (RadioFavs.Fav x : favs) k.append('|').append(x.freq).append(x.name);
-        if (k.toString().equals(aaRadioKey)) return;   // al buscar emisora cambia el dial 10 veces por segundo: lo demás no se rehace
-        aaRadioKey = k.toString();
-        aaRadioLogo.setImageBitmap(curArt != null ? curArt : asset("ic/radio.png"));
-        int tile = curArt == null ? 0x24FFFFFF : aaLogoTile(curArt);
-        aaRadioLogo.setBackground(round(tile, 16));
-        int in = (int) ((curArt == null ? 20 : tile == 0 ? 0 : 7) * s);   // el que trae su propio fondo llena el cuadro
-        aaRadioLogo.setPadding(in, in, in, in);
-        aaRadioOn(aaRadioFm, !TwRadio.am(), 23);
-        aaRadioOn(aaRadioAm, TwRadio.am(), 23);
-        boolean kept = RadioFavs.has(this, f);
-        aaRadioStar.setColorFilter(kept ? 0xFFFFC44D : 0xFFB4BAC4);
-        aaRadioSave.setText(I18n.t(kept ? "Guardada" : "Guardar"));
-        aaRadioKeep.setContentDescription(I18n.t(kept ? "Quitar de favoritas" : "Guardar en favoritas"));
-        aaRadioHint.setVisibility(favs.isEmpty() ? View.VISIBLE : View.GONE);
-        // mismos diales: se repintan los botones que ya están, para que la perilla no pierda su lugar
-        boolean same = aaRadioFavs.getChildCount() == favs.size();
-        for (int i = 0; same && i < favs.size(); i++) same = Integer.valueOf(favs.get(i).freq).equals(aaRadioFavs.getChildAt(i).getTag());
-        if (!same) {
-            aaRadioFavs.removeAllViews();
-            for (RadioFavs.Fav x : favs) aaRadioFavBtn(x.freq, favs.size() > 5 ? 80 : 89);   // con más de 5, la sexta se asoma: se nota que hay más
-        }
-        for (int i = 0; i < favs.size(); i++) {
-            RadioFavs.Fav x = favs.get(i);
-            LinearLayout b = (LinearLayout) aaRadioFavs.getChildAt(i);
-            boolean now = x.freq == f;
-            b.setBackground(round(now ? 0xFFFFFFFF : 0x24FFFFFF, 14));
-            b.setContentDescription(TwRadio.dial(x.freq) + " " + x.name);
-            TextView num = (TextView) b.getChildAt(0), nm = (TextView) b.getChildAt(1);
-            num.setTextColor(now ? 0xFF14161B : 0xFFFFFFFF);
-            nm.setTextColor(now ? 0xFF4A505A : 0xFFB4BAC4);
-            nm.setText(TwRadio.pretty(x.name));
-            nm.setVisibility(x.name.length() > 0 ? View.VISIBLE : View.GONE);
-        }
-    }
-
-    private void aaRadioFavBtn(final int freq, float wide) {
-        LinearLayout b = new LinearLayout(this);
-        b.setOrientation(LinearLayout.VERTICAL);
-        b.setGravity(Gravity.CENTER);
-        b.setPadding((int) (6 * s), 0, (int) (6 * s), 0);
-        b.setTag(freq);
-        String d = TwRadio.dial(freq);
-        for (int i = 0; i < 2; i++) {
-            TextView t = tv(i > 0 ? "" : freq < 2000 ? d : d.substring(0, d.indexOf(' ')), i == 0 ? 21 : 13, 0xFFFFFFFF, i == 0);
-            t.setGravity(Gravity.CENTER);
-            t.setSingleLine(true);
-            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            b.addView(t, new LinearLayout.LayoutParams(-1, -2));
-        }
-        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { TwRadio.tune(freq); } });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (wide * s), -1);
-        lp.rightMargin = (int) (8 * s);
-        aaRadioFavs.addView(b, lp);
-    }
 
     // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
     private LinearLayout aaSrc;
@@ -18353,7 +18168,7 @@ public class Main extends Activity {
             if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
             crPlaying();
         }
-        aaRadioLook();
+        radioCard.aaRadioLook();
     }
 
     /**
@@ -20198,6 +20013,7 @@ public class Main extends Activity {
     final CarSettings carSettings = new CarSettings(this);
     final SoundSettings soundSettings = new SoundSettings(this);
     final Cx5Card cx5Card = new Cx5Card(this);
+    final RadioCard radioCard = new RadioCard(this);
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {
