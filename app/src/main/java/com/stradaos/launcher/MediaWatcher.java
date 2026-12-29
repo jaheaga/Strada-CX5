@@ -502,6 +502,8 @@ public class MediaWatcher {
                         pos += (long) ((SystemClock.elapsedRealtime() - st.getLastPositionUpdateTime()) * st.getPlaybackSpeed());
                     t.positionMs = pos;
                 }
+                // fork: com.tw.bt se queda diciendo «pausa» con la música sonando; si tampoco manda el tiempo, no se inventa
+                if (isTwBt(current) && TwSuena.lies(t.playing, SystemClock.elapsedRealtime())) { t.playing = true; if (TwSuena.on()) t.positionMs = -1; }
             }
         }
         // en pausa y sin canción: no se muestra nada (si otra fuente puso una canción, showTrack no la borra)

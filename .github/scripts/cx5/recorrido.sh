@@ -249,6 +249,13 @@ hook obd-repite:1 50; foto escaner-repite 0; panel 'Motor apagado o escáner sin
 adb logcat -d -s StradaOBD:I | grep -q 'repite lo mismo.*0C=' && echo "BIEN  | anota las respuestas repetidas" | tee -a "$R" || echo "FALLA | no anotó las respuestas repetidas" | tee -a "$R"
 hook obd-repite:0 15; foto escaner-vuelve 0; panel 'En vivo' "el escáner vuelve solo" | tee -a "$R"
 adb shell input keyevent BACK; sleep 2; hook obd-off 3
+# com.tw.bt dice «pausa» con la música sonando (carro, 29 dic. 2026). 1: el tiempo sigue llegando. 2: tampoco llega, como tras un dictado
+miente() { adb shell am broadcast -a falso.tecla --ei miente $1 --ei audio ${2:-1} >/dev/null; sleep "${3:-3}"; }
+sim fuente 8 3; miente 0 1 3; ve "suena" "la canción del celular, sonando"
+miente 1 1 8; for i in 1 2 3; do ve "suena" "la sesión dice pausa y el tiempo avanza ($i)"; done; foto musica-miente 0
+miente 2 0 6; ve "pausa" "sin tiempo y sin audio, en pausa"; miente 2 1 4; ve "pausa" "un sonido corto no la da por sonando"
+sleep 14; ve "suena" "sin tiempo, pero el audio sigue"; foto musica-miente-sin-tiempo 0; miente 2 0 8; ve "pausa" "el audio se calló"
+miente 0 1 5; ve "suena" "vuelve lo normal"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"
