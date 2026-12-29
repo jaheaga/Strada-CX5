@@ -137,6 +137,8 @@ for MODO in oscuro claro; do
   adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 4; foto $MODO-app 0; ve 'Vale la Pena.*suena' "$MODO: la app de la pantalla en la tarjeta"
   adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
   ve 'twr / Radio.*suena' "$MODO: de la app a la radio"
+  # StradaOS 2.60 deja fijar una app en la tarjeta: en Topway no puede ganarle a la fuente que se escogió
+  hook fuente:com.google.android.apps.youtube.music 6; ve 'twr / Radio.*suena' "$MODO: con una app fijada, la radio escogida se queda"; hook fuente: 4
   toca 1507 94 4; ve 'Vale la Pena.*suena' "$MODO: de la radio a la app con el selector"; foto $MODO-app-otra-vez 0
   # cerrada del todo: el botón sigue ahí, la abre, la hace sonar y vuelve a Strada
   toca 1358 94 4; adb shell am force-stop com.google.android.apps.youtube.music; sleep 4; foto $MODO-app-cerrada 0
