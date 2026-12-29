@@ -7476,7 +7476,7 @@ public class Main extends Activity {
         super.onStart();
         winStarted = true;
         AppSource.shown();
-        barWatch.run();
+        barWatch.back();
         if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         h.removeCallbacks(winExplain);
