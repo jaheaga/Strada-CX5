@@ -272,6 +272,7 @@ public class Check {
   SystemClock.now+=60000;CarTrip.add(c.prefs,1000);ok("normal travel",CarTrip.km()==2 && CarTrip.minutes()==1);
   SystemClock.now+=181000;CarTrip.add(c.prefs,1000);ok("exclude long stop",CarTrip.minutes()==1);
   int[] told={0};ReversaSabida.onChange=()->told[0]++;
+  ReversaSabida.forget();ReversaSabida.message(true,false);ok("started with the screen off: a late «out» is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);ReversaSabida.awake();
   long t0=1000000;
   for(int i=0;i<20;i++)ReversaSabida.speed(90,t0,t0+i*400);
   ok("one bad reading repeated is one reading",ReversaSabida.state()==ReversaSabida.UNKNOWN);
