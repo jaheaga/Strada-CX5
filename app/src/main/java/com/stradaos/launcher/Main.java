@@ -158,7 +158,7 @@ public class Main extends Activity {
     FrameLayout settingsView;
     int settingsCat = -1;
     TextView timeTv, dateTv, greetTv, speedTv, gpsTv, aaBtnTv, aaSubTv, trackTv, artistTv, carTv, chipTv;
-    private NowPlaying nowPlaying;
+    NowPlaying nowPlaying;
     private Boolean playingState;
     private TextView sourceTv, timePosTv, mapTagTv, cpSubTv;
     private View mapTagBox, navSearchBtn, navHud, navLaneBox, topNavPill;
@@ -320,7 +320,7 @@ public class Main extends Activity {
         Cx5Car.onDoors = cx5Doors;
         twReverse = new Runnable() { public void run() { winSoon(TwSource.reverse() ? 0 : 400); } };
         TwSource.onReverse = twReverse;
-        twSrc = new Runnable() { public void run() { if (isFinishing()) return; aaSrcLook(); updatePlayIcon(); } };
+        twSrc = new Runnable() { public void run() { if (isFinishing()) return; sourcePicker.aaSrcLook(); updatePlayIcon(); } };
         TwSource.onSource = twSrc;
         if (SDK >= 21) MediaWatcher.onApp = twSrc;
         twRadio = new NowPlaying.Listener() { public void onTrack(NowPlaying.Track t) { if (!isFinishing()) showTrack(t); } };
@@ -5409,7 +5409,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        cx5Card.aaCarCard = null; aaMapIv = null; aaMapTv = null; aaMapHit = null; aaRailList = null; aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        cx5Card.aaCarCard = null; aaMapIv = null; aaMapTv = null; aaMapHit = null; aaRailList = null; sourcePicker.aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7217,7 +7217,7 @@ public class Main extends Activity {
     // 3. Con la ventana abierta StradaOS no pide el foco (si no, al tocarlo la ventana se va detrás).
 
     /** Lo quiere ver el usuario (aunque ahora esté escondida por un diálogo) y lo que Android está mostrando. */
-    private boolean winWant, winShown, winStarted, winHeld;
+    boolean winWant, winShown, winStarted, winHeld;
     private String winLast;                 // la app que está en la ventana
     private android.graphics.Rect winSent;
     private long winAt, winOtherAt, winTouchAt;
@@ -7739,7 +7739,7 @@ public class Main extends Activity {
         if (aaWxBtn == null) return;
         boolean hide = aaWxTop != null && aaWxTop.getVisibility() == View.VISIBLE || radioCard.aaRadio != null && radioCard.aaRadio.getVisibility() == View.VISIBLE;
         aaWxBtn.setVisibility(hide ? View.GONE : View.VISIBLE);
-        aaSrcLook();
+        sourcePicker.aaSrcLook();
     }
 
     /** Fork, Aauto: con Waze o Maps en el lugar del mapa, detrás va una tarjeta lisa (si no, el otro mapa y sus botones se asoman por los bordes). */
@@ -7750,9 +7750,9 @@ public class Main extends Activity {
         aaWxTop.getChildAt(0).setClickable(!on);
         aaWxLook();
         if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
-        aaSrcLook();
+        sourcePicker.aaSrcLook();
     }
-    private View aaWinBack, aaWxBtn;
+    View aaWinBack, aaWxBtn;
     private FrameLayout aaWxTop;   // el clima, arriba del mapa
     private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
     private ImageView aaWx2Ic;
@@ -14462,7 +14462,7 @@ public class Main extends Activity {
     card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
     }
 
-    aaSrcBuild(card, p);
+    sourcePicker.aaSrcBuild(card, p);
     renderTrack();
 }
 
@@ -16833,7 +16833,7 @@ public class Main extends Activity {
         parent.addView(v, lp);
     }
 
-    private void placeWrap(ViewGroup parent, View v, float x, float y) {
+    void placeWrap(ViewGroup parent, View v, float x, float y) {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
         lp.gravity = Gravity.TOP | Gravity.LEFT;
         lp.leftMargin = (int) (x * s);
@@ -17482,89 +17482,6 @@ public class Main extends Activity {
 
     /** Fork: la canción es del celular, pero la unidad tiene puesta otra fuente: el botón ofrece reproducir, no pausar. */
     private boolean btSilent() { return "Bluetooth".equals(curSource) && TwSource.isRadio(); }
-
-    // ── fork: elegir la fuente de sonido en la tarjeta de música (pantallas Topway) ──
-    private LinearLayout aaSrc;
-    private FrameLayout aaSrcBt, aaSrcRadio, aaSrcApp;
-    private String aaSrcAppPkg;
-
-    private void aaSrcBuild(FrameLayout card, float x) {
-        aaSrc = null;
-        if (!Tw.present) return;
-        aaSrc = new LinearLayout(this);
-        GradientDrawable g = round(0x99181A1E, 23);
-        g.setStroke(Math.max(1, (int) s), 0x33FFFFFF);
-        aaSrc.setBackground(g);
-        aaSrcBt = aaSrcChip("bluetooth", "Bluetooth");
-        aaSrcRadio = aaSrcChip("radio", "Radio");
-        aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { AppSource.cancel(); TwSource.takeBt(Main.this); } });
-        aaSrcRadio.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { AppSource.cancel(); TwSource.takeRadio(); } });
-        aaSrcRadio.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSlot(0); return true; } });
-        aaSrcApp = aaSrcChip("music_note", "Música");
-        aaSrcApp.setVisibility(View.GONE);
-        aaSrcAppPkg = null;
-        aaSrcApp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            final String pkg = aaSrcAppPkg;
-            if (SDK < 21 || pkg == null) return;
-            final boolean phone = nowPlaying != null && nowPlaying.twPlaying();
-            AppSource.take(Main.this, pkg, new AppSource.Host() {
-                public void open() { launchPkg(pkg); }
-                public boolean visible() { return winStarted; }
-                // el celular se pausa cuando la app ya suena: antes, si no arrancaba, quedaba todo callado
-                public void playing() { if (phone && nowPlaying != null && nowPlaying.twPlaying()) Tw.command(Main.this, 0); }
-            });
-        } });
-        aaSrcApp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
-            pickFor(AppSource.CHOSEN, "Música", new Runnable() { public void run() { aaSrcLook(); } });
-            return true;
-        } });
-        placeWrap(card, aaSrc, x, 8);
-        aaSrcLook();
-    }
-
-    private FrameLayout aaSrcChip(String ic, String name) {
-        FrameLayout f = new FrameLayout(this);
-        ImageView iv = icon(ic, 24);
-        iv.setColorFilter(0xFFE6E8EC);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
-        lp.gravity = Gravity.CENTER;
-        f.addView(iv, lp);
-        f.setContentDescription(I18n.t(name));
-        aaSrc.addView(f, new LinearLayout.LayoutParams((int) (62 * s), (int) (46 * s)));
-        return f;
-    }
-
-    /** Marca la fuente que la unidad dice que está activa. Mientras no conteste, no se muestra. */
-    private void aaSrcLook() {
-        if (aaSrc == null) return;
-        aaSrc.setVisibility(TwSource.known() ? View.VISIBLE : View.GONE);
-        aaSrc.setTranslationY(aaWxBtn != null && aaWxBtn.getVisibility() == View.VISIBLE ? 56 * s : 0);   // debajo del clima
-        aaSrcMark(aaSrcBt, TwSource.isBt());
-        aaSrcMark(aaSrcRadio, TwSource.isRadio());
-        // la app de música de la pantalla, con su ícono: siempre, aunque esté cerrada (pedido del dueño)
-        String pkg = SDK >= 21 ? AppSource.pkg(this, prefs, MUSIC_PKGS) : null;
-        aaSrcApp.setVisibility(pkg != null ? View.VISIBLE : View.GONE);
-        if (pkg == null) return;
-        if (!pkg.equals(aaSrcAppPkg)) {
-            aaSrcAppPkg = pkg;
-            try {
-                PackageManager pm = getPackageManager();
-                ImageView iv = (ImageView) aaSrcApp.getChildAt(0);
-                iv.setImageDrawable(pm.getApplicationIcon(pkg));
-                iv.clearColorFilter();
-                aaSrcApp.setContentDescription(pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)));
-            } catch (Throwable ignored) { }
-        }
-        boolean on = MediaWatcher.appOn && !TwSource.isBt() && !TwSource.isRadio();
-        if (aaSrcApp.isSelected() != on) { aaSrcApp.setSelected(on); aaSrcApp.setBackground(on ? round(0xFFFFFFFF, 23) : null); }
-    }
-
-    private void aaSrcMark(FrameLayout f, boolean on) {
-        if (f.isSelected() == on) return;
-        f.setSelected(on);
-        f.setBackground(on ? round(0xFFFFFFFF, 23) : null);
-        ((ImageView) f.getChildAt(0)).setColorFilter(on ? 0xFF14161B : 0xFFE6E8EC);
-    }
 
     private void updatePlayIcon() {
         if (playIc == null) return;
@@ -20014,6 +19931,7 @@ public class Main extends Activity {
     final SoundSettings soundSettings = new SoundSettings(this);
     final Cx5Card cx5Card = new Cx5Card(this);
     final RadioCard radioCard = new RadioCard(this);
+    final SourcePicker sourcePicker = new SourcePicker(this);
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {
@@ -22923,7 +22841,7 @@ public class Main extends Activity {
     }
     @Override public void startActivity(Intent intent, Bundle options) { NotifArt.noteLaunch(intent); super.startActivity(intent, options); }
 
-    private boolean launchPkg(String pkg) {
+    boolean launchPkg(String pkg) {
         Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
         if (i == null) return false;
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
@@ -23119,7 +23037,7 @@ public class Main extends Activity {
             .show();
     }
 
-    private void openSlot(int idx) {
+    void openSlot(int idx) {
         String key = SLOTS[idx][0];
         if (launchSaved(key)) return;
         if ("settings".equals(key)) {
@@ -23137,9 +23055,9 @@ public class Main extends Activity {
 
     private static final List<String> ACC_KEYS = java.util.Arrays.asList("radio", "bt", "cam", "files", "settings", "web");
 
-    private void pickFor(final String key, String name) { pickFor(key, name, null); }
+    void pickFor(final String key, String name) { pickFor(key, name, null); }
 
-    private void pickFor(final String key, String name, final Runnable after) {
+    void pickFor(final String key, String name, final Runnable after) {
         List<String[]> extra = new ArrayList<String[]>();
         extra.add(new String[]{"auto", "↺  Automático (por defecto)", "restart_alt"});
         if ("nav_app".equals(key)) extra.add(new String[]{"internal", "★  En el mapa de StradaOS (integrada)", "navigation"});
