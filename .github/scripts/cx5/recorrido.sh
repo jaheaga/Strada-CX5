@@ -96,6 +96,15 @@ for MODO in oscuro claro; do
   hook video-vel:0 2; hook ajustes:14 5; foto $MODO-carro 0; opc 0,3 'Encendido|null' "el carro dice cómo está" | tee -a "$R"
   hook carro:0,3,0 4; opc 0,3 'Apagado|null' "cambia una opción y el carro la confirma" | tee -a "$R"
   sim mudo 1; hook carro:0,3,1 1; opc 0,3 'Apagado|Esperando al carro…' "no la da por hecha" | tee -a "$R"; sleep 3; foto $MODO-carro-mudo 0; opc 0,3 'Apagado|El carro no lo confirmó' "avisa si el carro no contesta" | tee -a "$R"
+  # Comprobar el aviso que se dibujó, además del estado interno del carro.
+  adb shell rm -f /data/local/tmp/cx5-aviso.xml
+  adb shell uiautomator dump /data/local/tmp/cx5-aviso.xml >/dev/null
+  adb exec-out cat /data/local/tmp/cx5-aviso.xml > "$OUT/$MODO-aviso.xml"
+  if grep -q "Bloqueo al alejarse" "$OUT/$MODO-aviso.xml" && grep -q "El carro no lo confirmó" "$OUT/$MODO-aviso.xml"; then
+    echo "BIEN  | $MODO: aviso de falta de confirmación visible" >> "$R"
+  else
+    echo "FALLA | $MODO: aviso ausente en la página del carro" >> "$R"
+  fi
   sim mudo 0; hook carro:0,3,1 4; opc 0,3 'Encendido|null' "vuelve a encenderla" | tee -a "$R"
   hook video-vel:30 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "andando no la cambia" | tee -a "$R"
   hook video-vel:nan 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "sin saber la velocidad tampoco" | tee -a "$R"; hook video-vel:x 2
@@ -166,7 +175,8 @@ done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
 hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
-adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
+kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
+grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
 echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"
 # en rojo si algo falló o si no llegó a comprobar nada: antes salía en verde siempre

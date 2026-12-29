@@ -940,7 +940,8 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() {
             try {
                 if (!v.startsWith("bienvenida")) removeWelcome();
-                if (settingsView != null) closeSettings();
+                boolean carTest = settingsCat == C_CAR && (v.startsWith("carro-ver:") || v.matches("carro:[0-9]+,[0-9]+,[0-9]+"));
+                if (settingsView != null && !carTest) closeSettings();
                 closeDrawer();
                 if (v.startsWith("ajustes:")) showSettings(Integer.parseInt(v.substring(8)));
                 // 2.38: bienvenida completa («bienvenida») o quieta en un instante («bienvenida:3500», en ms)
@@ -1460,7 +1461,7 @@ public class Main extends Activity {
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
                 else if ("fallas".equals(v)) { showSettings(C_CX5); cx5Settings.carFaults(); }
-                else if (v.startsWith("carro:")) { String[] q = v.substring(6).split(","); carSettings.carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
+                else if (v.matches("carro:[0-9]+,[0-9]+,[0-9]+")) { String[] q = v.substring(6).split(","); carSettings.carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
                 else if (v.startsWith("carro-ver:")) {   // lo que dice la página de esa opción
                     String[] q = v.substring(10).split(",");
                     int g = Integer.parseInt(q[0]), k = Integer.parseInt(q[1]);
@@ -1511,7 +1512,7 @@ public class Main extends Activity {
                     stEd.apply();
                     applyThemeNow(); applyAccent(); rebuild();
                 }
-                else if (v.startsWith("carro:")) {   // carro:abajo | carro:centro (#68)
+                else if ("carro:abajo".equals(v) || "carro:centro".equals(v)) {   // carro:abajo | carro:centro (#68)
                     boolean low = "abajo".equals(v.substring(6));
                     prefs.edit().putInt("map_car_pos", low ? 1 : 0).apply(); LiveMapView.carLow = low;
                     if (liveMap != null) liveMap.invalidate();
