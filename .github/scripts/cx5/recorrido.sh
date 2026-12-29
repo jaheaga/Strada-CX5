@@ -152,7 +152,7 @@ for MODO in oscuro claro; do
   adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
   ve 'twr / Radio.*suena' "$MODO: de la app a la radio"
   # un aviso de la app con la radio ya puesta: la tarjeta no se puede quedar en la app en pausa (falló una vez, 29 dic. 2026)
-  adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 2; adb shell am broadcast -a falso.app --ei suena 0 >/dev/null; sleep 3; ve 'twr / Radio.*suena' "$MODO: tras un aviso de la app, vuelve la radio"
+  adb shell am broadcast -a falso.app --ei tarde 1 >/dev/null; sleep 2; adb shell am broadcast -a falso.app --ei tarde 0 >/dev/null; sleep 3; ve 'twr / Radio.*suena' "$MODO: tras un aviso de la app, vuelve la radio"
   # StradaOS 2.60 deja fijar una app en la tarjeta: en Topway no puede ganarle a la fuente que se escogió
   hook fuente:com.google.android.apps.youtube.music 6; ve 'twr / Radio.*suena' "$MODO: con una app fijada, la radio escogida se queda"
   toca 1359 94 6; ve 'Te Voy hacer Falta.*Bluetooth' "$MODO: con una app fijada, el celular escogido se queda"; hook fuente: 4; toca 1433 94 5
