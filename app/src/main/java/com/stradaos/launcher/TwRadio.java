@@ -226,6 +226,14 @@ final class TwRadio {
 
     private static final Runnable show = new Runnable() { public void run() { show(); } };
 
+    /** Vuelve a poner la emisora aunque no haya cambiado: otra fuente ocupó la tarjeta. false = la radio no manda ahora. */
+    static boolean again() {
+        if (listener == null || !owns()) return false;
+        sent = null;
+        show();
+        return true;
+    }
+
     /** Pinta la tarjeta si cambió algo: el dial, el nombre, la pausa o el logo. */
     private static void show() {
         if (listener == null || !owns()) return;

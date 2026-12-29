@@ -16261,6 +16261,8 @@ public class Main extends Activity {
         if (TwSource.btMuted() && "bt".equals(t.origin)) return;
         if (TwRadio.owns() && !TwRadio.ORIGIN.equals(t.origin) && !Boolean.TRUE.equals(t.playing)
             && (curOrigin == null || TwRadio.ORIGIN.equals(curOrigin))) return;
+        // un aviso atrasado de la app alcanzó a quitarle la tarjeta a la radio que ya suena: al llegar la pausa, vuelve la emisora
+        if (TwSource.isRadio() && "ms".equals(t.origin) && "ms".equals(curOrigin) && Boolean.FALSE.equals(t.playing) && TwRadio.again()) return;
         // 2.60: con una app elegida en «Fuente del reproductor» y con canción, las demás fuentes no cambian la tarjeta
         boolean fixed = SDK >= 21 && mediaWatcher != null && MediaWatcher.holds();
         if (fixed && !"ms".equals(t.origin)) { if (!"ms".equals(curOrigin)) mediaWatcher.showNow(); return; }
