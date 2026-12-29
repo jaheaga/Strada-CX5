@@ -56,7 +56,8 @@ final class CarCardData {
     /** El renglón de arriba: lo que está mal se queda hasta que se resuelva; si no, se turnan «Todo en orden» y lo que está por vencer; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
     private CarCard.Item aaHead(List<CarCard.Item> all, int turn) {
         int d = MazdaCar.live(0x02) ? MazdaCar.doors : -1, level = 0;
-        String st = I18n.t(d >= 0 && MazdaCar.live(0x11) && !Float.isNaN(MazdaCar.coolant) ? "Todo en orden" : "Esperando los datos del carro");
+        boolean can = CarProfile.has(m, CarProfile.CAN);   // sin ella, arriba va el nombre del carro y el viaje, en los cuadros
+        String st = !can ? m.prefs.getString("car_name", CarProfile.NAMES[CarProfile.current(m)]) : I18n.t(d >= 0 && MazdaCar.live(0x11) && !Float.isNaN(MazdaCar.coolant) ? "Todo en orden" : "Esperando los datos del carro");
         CarCard.Item worst = null, used = null;
         List<CarCard.Item> soon = new ArrayList<CarCard.Item>();
         for (CarCard.Item i : all) {
@@ -76,7 +77,7 @@ final class CarCardData {
         String tr = "";
         float km = CarTrip.km();
         int min = CarTrip.minutes();
-        if (km >= 0.5f) tr = fmtTrip(km) + " · " + (min >= 60 ? min / 60 + " h " + min % 60 + " min" : min + " min");
+        if (km >= 0.5f && can) tr = fmtTrip(km) + " · " + hours(min);
         aaCarCard.head(st, level, level > 0 && st.length() > 34 ? "" : tr);   // un aviso largo usa todo el renglón
         return used == null || "motor".equals(used.key) || "fuel".equals(used.key) ? null : used;   // la temperatura conserva su cuadro
     }
@@ -97,24 +98,18 @@ final class CarCardData {
     /** El dato del escáner es de ahora (los lentos se leen de vez en cuando). */
     private static boolean aaFresh(Obd.Sensor o) { return Obd.running() && o.has() && SystemClock.elapsedRealtime() - o.at < 120000; }
 
-    private static final float TANK_L = 58;   // CX-5 AWD (ficha)
-
     /** Lo que vale la pena tener presente: los tres primeros quedan fijos y lo demás rota. Solo entra lo que el carro sí informa. */
     private List<CarCard.Item> aaItems() {
         List<CarCard.Item> l = new ArrayList<CarCard.Item>();
-        // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
-        boolean hot = MazdaCar.coolant >= 105 && MazdaCar.live(0x11);   // se pregunta cada minuto; NaN da falso
-        int ml = aaFresh(Obd.COOLANT) && Obd.COOLANT.level == Obd.CRIT ? 2 : hot ? 1 : 0;
-        String c = MazdaCar.coolantText();
-        aaAdd(l, "motor", "Motor", c.startsWith("Sin") ? "—" : c, ml);
-        // el del viaje, solo después de compararlo con el tablero; mientras tanto, el acumulado que informa el carro
-        String trip = m.prefs.contains("cx5_trip_cal") ? m.carInfo.tripFuelText() : "Sin", avg = MazdaCar.fuelText(m.prefs.getInt("cx5_fuel", 0));
-        if (!trip.startsWith("Sin")) aaAdd(l, "viaje", "Consumo del viaje", trip, 0);
-        else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
+        boolean can = CarProfile.has(m, CarProfile.CAN);
+        if (can) canItems(l); else tripItems(l);
         boolean fuel = aaFresh(Obd.FUEL);
         // aproximada, con el consumo acumulado: se redondea a 10 para no prometer más de lo que se sabe
-        if (fuel && MazdaCar.live(0x0B) && MazdaCar.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(), 0);
-        try { aaMaint(l); } catch (Throwable ignored) { }
+        float l100 = can ? MazdaCar.live(0x0B) ? MazdaCar.avgFuel : Float.NaN : Obd.tripKm() >= 10 ? m.carInfo.tripL100() : Float.NaN;
+        if (fuel && l100 > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(l100), 0);
+        String maint = "—";
+        try { maint = aaMaint(l); } catch (Throwable ignored) { }
+        if (!can) aaAdd(l, "maint", "Mantenimientos", maint, 0);
         float box = Obd.running() ? MazdaGearbox.celsius() : Float.NaN;
         if (!Float.isNaN(box)) aaAdd(l, "box", "Caja automática", Math.round(box) + " °C", 0);
         if (MazdaCar.live(0x02) && MazdaCar.flags >= 0) aaAdd(l, "lights", "Luces", (MazdaCar.flags & MazdaCar.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
@@ -139,6 +134,33 @@ final class CarCardData {
         return l;
     }
 
+    /** Lo que informa la caja CAN. */
+    private void canItems(List<CarCard.Item> l) {
+        // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
+        boolean hot = MazdaCar.coolant >= 105 && MazdaCar.live(0x11);   // se pregunta cada minuto; NaN da falso
+        int ml = aaFresh(Obd.COOLANT) && Obd.COOLANT.level == Obd.CRIT ? 2 : hot ? 1 : 0;
+        String c = MazdaCar.coolantText();
+        aaAdd(l, "motor", "Motor", c.startsWith("Sin") ? "—" : c, ml);
+        // el del viaje, solo después de compararlo con el tablero; mientras tanto, el acumulado que informa el carro
+        String trip = m.prefs.contains("cx5_trip_cal") ? m.carInfo.tripFuelText() : "Sin", avg = MazdaCar.fuelText(m.carInfo.unit());
+        if (!trip.startsWith("Sin")) aaAdd(l, "viaje", "Consumo del viaje", trip, 0);
+        else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
+    }
+
+    /** Sin caja CAN: el viaje, que lo cuenta la app, y lo del motor si está el escáner. Con «Mantenimientos» llenan siempre los cuatro cuadros. */
+    private void tripItems(List<CarCard.Item> l) {
+        if (aaFresh(Obd.COOLANT)) aaAdd(l, "motor", "Motor", Obd.COOLANT.full(), Obd.COOLANT.level);
+        String trip = m.carInfo.tripFuelText();
+        if (!trip.startsWith("Sin")) aaAdd(l, "viaje", "Consumo del viaje", trip, 0);
+        float km = CarTrip.km();
+        int min = km > 0 ? CarTrip.minutes() : 0;
+        aaAdd(l, "trip_km", "Distancia del viaje", fmtTrip(km), 0);
+        aaAdd(l, "trip_min", "Tiempo de viaje", hours(min), 0);
+        aaAdd(l, "trip_avg", "Velocidad promedio", min < 2 ? "—" : Math.round(m.toUnit(km) * 60 / min) + " " + (m.useMph() ? "mph" : "km/h"), 0);
+    }
+
+    private static String hours(int min) { return min >= 60 ? min / 60 + " h " + min % 60 + " min" : min + " min"; }
+
     /** Los datos de mecánico, dichos para quien maneja. */
     private static String aaPlain(Obd.Sensor o) {
         if (o == Obd.STFT || o == Obd.LTFT) return o.value > 0 ? "Mezcla pobre: le falta gasolina o le entra aire de más" : "Mezcla rica: está gastando gasolina de más";
@@ -149,8 +171,8 @@ final class CarCardData {
 
     private int aaRangeShown;
     /** Aproximada: se redondea a 10 y no cambia por el vaivén de la gasolina en el tanque. */
-    private String aaRange() {
-        float v = m.toUnit(Obd.FUEL.value * TANK_L / MazdaCar.avgFuel);
+    private String aaRange(float l100) {
+        float v = m.toUnit(Obd.FUEL.value * CarProfile.tank(m) / l100);
         if (v < 50) aaRangeShown = (int) (v / 10) * 10;   // con poca gasolina, siempre hacia abajo y sin margen
         else if (Math.abs(v - aaRangeShown) > 12) aaRangeShown = Math.round(v / 10) * 10;
         return I18n.integer(aaRangeShown) + " " + m.unit();
@@ -163,8 +185,9 @@ final class CarCardData {
     /**
      * Los vencimientos que ya casi tocan, el más cercano primero, con el aceite entre ellos: falta un mes o 1.000 km; si se hace
      * seguido, el último 10 %. Los demás no salen (pedido del dueño: que sean alertas).
+     * Devuelve cómo van en general; «—» = no hay ninguno.
      */
-    private void aaMaint(List<CarCard.Item> l) {
+    private String aaMaint(List<CarCard.Item> l) {
         final List<Object[]> due = new ArrayList<Object[]>();   // {qué tan cerca, clave, nombre, lo que falta, ya casi}
         if (m.oilOn()) {
             float left = m.oilNextKm() - m.odoKm();
@@ -181,6 +204,10 @@ final class CarCardData {
         }
         java.util.Collections.sort(due, new java.util.Comparator<Object[]>() { public int compare(Object[] a, Object[] b) { return Double.compare((Double) a[0], (Double) b[0]); } });
         for (Object[] o : due) if ((Boolean) o[4]) l.add(new CarCard.Item("maint!" + o[1], (String) o[2], (String) o[3], (Double) o[0] <= 0 ? 1 : 0));
+        if (due.isEmpty()) return "—";
+        boolean near = false;
+        for (Object[] o : due) near |= (Boolean) o[4];
+        return (Double) due.get(0)[0] <= 0 ? "Vencido" : near ? "Pronto" : "Al día";
     }
 
     /** Refresca la tarjeta cada 4 s mientras se ve, y le vuelve a preguntar al carro cada minuto (solo lectura). */

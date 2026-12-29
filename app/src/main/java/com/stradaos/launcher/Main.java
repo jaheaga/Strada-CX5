@@ -1450,6 +1450,7 @@ public class Main extends Activity {
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
                 else if ("fallas".equals(v)) { CarPages.open(Main.this, CarPages.SCAN); carInfo.carFaults(); }
                 else if (v.matches("carro:[0-9]+,[0-9]+,[0-9]+")) { String[] q = v.substring(6).split(","); carSettings.carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
+                else if ("tarjeta-carro".equals(v)) android.util.Log.i("Cx5Car", "tarjeta en pantalla: " + (carCardData.aaCarCard == null ? "foto" : carCardData.aaCarCard.text()));
                 else if (v.startsWith("carro-ver:")) {   // lo que dice la página de esa opción
                     String[] q = v.substring(10).split(",");
                     int g = Integer.parseInt(q[0]), k = Integer.parseInt(q[1]);
@@ -13377,7 +13378,7 @@ public class Main extends Activity {
         if (showPlayer) aautoMedia.buildAautoMedia(aautoLayout.aaPlX, aautoLayout.aaPlY, aautoLayout.aaPlW, aautoLayout.aaPlH);
         else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
         if (showCar && aautoLayout.aaSpW > 0) {
-            if (CarProfile.has(this, CarProfile.CAN) && !vertical) carCardData.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
+            if (CarProfile.card(this) && !vertical) carCardData.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
             else aautoCar.buildAautoCar(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);
         }
         aautoWx.aaWxLook();

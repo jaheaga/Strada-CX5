@@ -167,6 +167,13 @@ final class CarCard {
         for (int i = 0; i < TILES; i++) put(i, r[i]);
     }
 
+    /** Lo que se lee en los cuadros, para la prueba; «—vacío—» = quedó un hueco. */
+    String text() {
+        StringBuilder o = new StringBuilder();
+        for (int i = 0; i < TILES; i++) o.append(i > 0 ? "|" : "").append(shown[i] == null ? "—vacío—" : label[i].getText() + ": " + value[i].getText());
+        return o.toString();
+    }
+
     private static boolean has(Item[] r, Item x) { for (Item i : r) if (i == x) return true; return false; }
 
     private static Item find(List<Item> l, String key, Item[] r) {
