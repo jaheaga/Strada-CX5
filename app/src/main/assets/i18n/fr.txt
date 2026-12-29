@@ -76,7 +76,7 @@ Azul	Bleu
 Morado	Violet
 Rosa	Rose
 Plata	Argent
-Bienvenido a StradaOS	Bienvenue dans StradaOS
+Bienvenido a StradaAuto	Bienvenue dans StradaAuto
 Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Réglons le launcher à votre goût : votre nom, votre véhicule, la couleur et la photo. Cela prend moins d'une minute et vous pourrez le modifier ensuite avec l'engrenage ⚙.
 Empezar	Commencer
 ¿Cómo te llamas?	Comment vous appelez-vous ?
@@ -2228,7 +2228,7 @@ caja automática	boîte automatique
 Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Il manque l'autorisation « Afficher par-dessus les autres applis » : touche pour l'accorder
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Pour les écrans qui démarrent toujours sur leur menu d'usine. Sous Android 10 ou plus récent, il demande « Afficher par-dessus les autres applis »
 Para pantallas que siempre arrancan en su menú de fábrica	Pour les écrans qui démarrent toujours sur leur menu d'usine
-Volver a StradaOS al tocar Inicio	Revenir à StradaOS avec Accueil
+Volver a StradaAuto al tocar Inicio	Revenir à StradaAuto avec Accueil
 Falta activar la Accesibilidad de StradaOS: toca para abrirla	L'Accessibilité de StradaOS n'est pas encore activée : touche pour l'ouvrir
 Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Pour les écrans qui reviennent à leur menu d'usine même si StradaOS est le launcher. Utilise l'Accessibilité de StradaOS
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Depuis Android 10, une app ne peut s'ouvrir seule au démarrage que si elle a l'autorisation « Afficher par-dessus les autres applis ». StradaOS l'utilise uniquement pour cela.\n\nDans la fenêtre qui s'ouvre, cherche StradaOS et active-le.

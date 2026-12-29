@@ -76,7 +76,7 @@ Azul	Azul
 Morado	Roxo
 Rosa	Rosa
 Plata	Prata
-Bienvenido a StradaOS	Bem-vindo ao StradaOS
+Bienvenido a StradaAuto	Bem-vindo ao StradaAuto
 Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Vamos deixar o launcher do seu jeito: seu nome, seu veículo, a cor e a foto. Leva menos de um minuto e você pode mudar depois na engrenagem ⚙.
 Empezar	Começar
 ¿Cómo te llamas?	Qual é o seu nome?
@@ -2231,7 +2231,7 @@ caja automática	câmbio automático
 Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Falta a permissão “Sobrepor a outros apps”: toque para dar
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Para telas que sempre iniciam no menu de fábrica. No Android 10 ou mais novo pede “Sobrepor a outros apps”
 Para pantallas que siempre arrancan en su menú de fábrica	Para telas que sempre iniciam no menu de fábrica
-Volver a StradaOS al tocar Inicio	Voltar ao StradaOS ao tocar em Início
+Volver a StradaAuto al tocar Inicio	Voltar ao StradaAuto ao tocar em Início
 Falta activar la Accesibilidad de StradaOS: toca para abrirla	Falta ativar a Acessibilidade do StradaOS: toque para abrir
 Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Para telas que voltam ao menu de fábrica mesmo com o StradaOS como launcher. Usa a Acessibilidade do StradaOS
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Desde o Android 10, um app só pode abrir sozinho ao ligar se tiver a permissão “Sobrepor a outros apps”. O StradaOS a usa apenas para isso.\n\nNa janela que abrir, procure o StradaOS e ative.

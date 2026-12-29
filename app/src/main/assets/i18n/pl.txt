@@ -77,7 +77,7 @@ Azul	Niebieski
 Morado	Fioletowy
 Rosa	Różowy
 Plata	Srebrny
-Bienvenido a StradaOS	Witamy w StradaOS
+Bienvenido a StradaAuto	Witamy w StradaAuto
 Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Dostosujmy launcher do Twoich upodobań: Twoje imię, Twój pojazd, kolor i zdjęcie. Zajmie to mniej niż minutę, a później możesz to zmienić, klikając ikonę koła zębatego ⚙.
 Empezar	Rozpocznij
 ¿Cómo te llamas?	Jak się nazywasz?
@@ -2207,7 +2207,7 @@ caja automática	skrzynia automatyczna
 Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Brak uprawnienia „Wyświetlanie nad innymi aplikacjami”: dotknij, aby je nadać
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Dla ekranów, które zawsze startują w menu fabrycznym. Na Androidzie 10 lub nowszym prosi o „Wyświetlanie nad innymi aplikacjami”
 Para pantallas que siempre arrancan en su menú de fábrica	Dla ekranów, które zawsze startują w menu fabrycznym
-Volver a StradaOS al tocar Inicio	Powrót do StradaOS przyciskiem Ekran główny
+Volver a StradaAuto al tocar Inicio	Powrót do StradaAuto przyciskiem Ekran główny
 Falta activar la Accesibilidad de StradaOS: toca para abrirla	Ułatwienia dostępu StradaOS nie są jeszcze włączone: dotknij, aby otworzyć
 Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Dla ekranów, które wracają do menu fabrycznego, nawet gdy StradaOS jest launcherem. Używa ułatwień dostępu StradaOS
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Od Androida 10 aplikacja może sama otworzyć się przy uruchomieniu tylko z uprawnieniem „Wyświetlanie nad innymi aplikacjami”. StradaOS używa go tylko do tego.\n\nW oknie, które się otworzy, znajdź StradaOS i włącz.

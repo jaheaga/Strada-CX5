@@ -25,7 +25,7 @@ import java.util.Locale;
 /**
  * 2.38 (#80 de Audex-ia, saludo por voz #48): bienvenida al encender, unos 7 segundos.
  *
- * Fondo negro; el logo oficial (assets/logo.png, tal cual) queda fijo en el centro, encima del nombre y separado de él.
+ * Fondo negro; el logo de StradaAuto (assets/logo.png) queda fijo en el centro, encima del nombre y separado de él.
  * Por detrás de todo pasa una luz suave, de un lado a otro y despacio: el logo, las letras de «StradaOS» y el saludo
  * se iluminan solo donde la luz queda detrás de ellos. La segunda pasada termina en el centro, la luz se abre y todo
  * queda iluminado por completo; luego se desvanece hacia el launcher. Si suena la voz, el final la espera (hasta unos
@@ -51,7 +51,7 @@ final class Welcome extends View {
     /** Solo pruebas: la animación queda quieta en ese instante (ms). */
     long freezeAt = -1;
 
-    private final String word = "StradaOS", greet;
+    private final String word = "StradaAuto", greet;
     private Bitmap src, logo;
     private long t0 = -1, outA = HOLD;
     private boolean impacted, ended;

@@ -76,7 +76,7 @@ Azul	Biru
 Morado	Ungu
 Rosa	Merah jambu
 Plata	Perak
-Bienvenido a StradaOS	Selamat datang ke StradaOS
+Bienvenido a StradaAuto	Selamat datang ke StradaAuto
 Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Mari sesuaikan pelancar ikut citarasa anda: nama, kenderaan, warna dan gambar anda. Kurang dari seminit dan boleh ditukar kemudian dengan gear ⚙.
 Empezar	Mula
 ¿Cómo te llamas?	Siapa nama anda?
@@ -2228,7 +2228,7 @@ caja automática	gear automatik
 Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Kebenaran «Paparkan di atas apl lain» tiada: ketik untuk memberikannya
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Untuk skrin yang sentiasa bermula di menu kilang. Pada Android 10 atau lebih baharu ia meminta «Paparkan di atas apl lain»
 Para pantallas que siempre arrancan en su menú de fábrica	Untuk skrin yang sentiasa bermula di menu kilang
-Volver a StradaOS al tocar Inicio	Kembali ke StradaOS apabila menekan Utama
+Volver a StradaAuto al tocar Inicio	Kembali ke StradaAuto apabila menekan Utama
 Falta activar la Accesibilidad de StradaOS: toca para abrirla	Kebolehcapaian StradaOS belum dihidupkan: ketik untuk membukanya
 Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Untuk skrin yang kembali ke menu kilang walaupun StradaOS ialah pelancar. Menggunakan Kebolehcapaian StradaOS
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Sejak Android 10, apl hanya boleh dibuka sendiri semasa dihidupkan jika ia mempunyai kebenaran «Paparkan di atas apl lain». StradaOS menggunakannya hanya untuk itu.\n\nDalam tetingkap yang dibuka, cari StradaOS dan hidupkannya.

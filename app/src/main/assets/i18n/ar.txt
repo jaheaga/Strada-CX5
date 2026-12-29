@@ -76,7 +76,7 @@ Azul	أزرق
 Morado	بنفسجي
 Rosa	وردي
 Plata	فضي
-Bienvenido a StradaOS	مرحباً بك في StradaOS
+Bienvenido a StradaAuto	مرحباً بك في StradaAuto
 Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	لنضبط الواجهة على ذوقك: اسمك، مركبتك، اللون والصورة. يستغرق ذلك أقل من دقيقة ويمكنك تغييره لاحقاً من الترس ⚙.
 Empezar	ابدأ
 ¿Cómo te llamas?	ما اسمك؟
@@ -2228,7 +2228,7 @@ caja automática	ناقل الحركة الأوتوماتيكي
 Falta el permiso «Mostrar sobre otras apps»: toca para darlo	ينقص إذن «الظهور فوق التطبيقات الأخرى»: المس لمنحه
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	للشاشات التي تبدأ دائمًا بقائمة المصنع. في Android 10 أو أحدث يطلب «الظهور فوق التطبيقات الأخرى»
 Para pantallas que siempre arrancan en su menú de fábrica	للشاشات التي تبدأ دائمًا بقائمة المصنع
-Volver a StradaOS al tocar Inicio	العودة إلى StradaOS عند الضغط على الرئيسية
+Volver a StradaAuto al tocar Inicio	العودة إلى StradaAuto عند الضغط على الرئيسية
 Falta activar la Accesibilidad de StradaOS: toca para abrirla	لم يتم تفعيل إمكانية الوصول لـ StradaOS بعد: المس لفتحها
 Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	للشاشات التي تعود إلى قائمة المصنع حتى لو كان StradaOS هو الواجهة. يستخدم إمكانية الوصول لـ StradaOS
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	منذ Android 10، لا يمكن لتطبيق أن يفتح تلقائيًا عند التشغيل إلا إذا كان لديه إذن «الظهور فوق التطبيقات الأخرى». يستخدمه StradaOS لذلك فقط.\n\nفي النافذة التي تُفتح، ابحث عن StradaOS وفعّله.
