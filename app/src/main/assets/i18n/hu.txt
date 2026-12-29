@@ -1310,6 +1310,7 @@ Escribe un número entre 0,5 y 8	Adj meg egy számot 0,5 és 8 között
 Conectando con el escáner…	Csatlakozás a szkennerhez…
 Conectado	Csatlakoztatva
 Esperando al auto (¿contacto apagado?)	Várakozás az autóra (le van véve a gyújtás?)
+Motor apagado o escáner sin datos nuevos	A motor áll, vagy nincs új adat az olvasótól
 Escáner conectado. Vigilando el motor.	A szkenner csatlakoztatva. A motor figyelése folyamatban.
 Se perdió la conexión con el escáner.	Megszakadt a kapcsolat a szkennerrel.
 Códigos borrados.	Kódok törölve.

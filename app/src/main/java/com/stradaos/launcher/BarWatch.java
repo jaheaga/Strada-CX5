@@ -1,5 +1,6 @@
 package com.stradaos.launcher;
 
+import android.os.SystemClock;
 import android.view.View;
 
 /** Fork: la barra de Android en el tema Aauto: cuándo tapa la hora propia y de qué color van sus íconos. */
@@ -7,6 +8,19 @@ final class BarWatch implements Runnable {
     private final Main m;
 
     BarWatch(Main m) { this.m = m; }
+
+    private static final long SETTLE = 700;
+    private long backAt = -SETTLE;
+    private boolean watching;
+
+    /** StradaOS vuelve a estar a la vista. */
+    void back() { backAt = SystemClock.elapsedRealtime(); run(); }
+
+    /** Android cambió sus barras: solo esconde; mostrarla otra vez le toca a la revisión de siempre. */
+    private final Runnable onBars = new Runnable() { public void run() {
+        try { if (m.premium && Prem.aauto() && m.barsHidden() && MapWin.possible() && Bars.statusShown(m.getWindow())) clock(View.INVISIBLE); }
+        catch (Throwable ignored) { }
+    } };
 
     static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
 
@@ -19,6 +33,10 @@ final class BarWatch implements Runnable {
      * TS10S, 27 dic. 2026). Ahora no se toca la ventana: mientras la barra está a la vista, la hora propia, que quedaba debajo de
      * sus botones, no se muestra (la barra trae la suya). Con el mapa propio igual: la otra app queda escondida en la esquina,
      * no cerrada, y mientras siga ahí Android no quita su barra (28 dic. 2026: la hora salía dos veces, encimada).
+     *
+     * Al volver de otra app, la barra de Android llega un momento después que StradaOS, y mirando solo cada 1,5 s la hora propia
+     * alcanzaba a salir encima del botón Atrás (29 dic. 2026). Por eso se espera {@link #SETTLE} antes de mostrarla y se esconde
+     * en el mismo instante en que Android avisa que puso su barra.
      */
     public void run() {
         m.h.removeCallbacks(this);
@@ -26,9 +44,17 @@ final class BarWatch implements Runnable {
         // cambió el modo claro u oscuro
         if (((m.getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) m.hideBars();
         // se sigue mirando mientras StradaOS esté a la vista: al despertar la unidad o cerrar un aviso, la barra vuelve sin avisar
-        if (over && m.winStarted && !m.isFinishing()) m.h.postDelayed(this, 1500);
+        if (over && m.winStarted && !m.isFinishing()) {
+            if (!watching) try { Bars.watch(m.getWindow(), onBars); watching = true; } catch (Throwable ignored) { }
+            long wait = backAt + SETTLE - SystemClock.elapsedRealtime();
+            m.h.postDelayed(this, wait > 0 ? wait : 1500);
+            if (wait > 0) { clock(View.INVISIBLE); return; }
+        }
         try { over = over && Bars.statusShown(m.getWindow()); } catch (Throwable e) { over = false; }
-        int v = over ? View.INVISIBLE : View.VISIBLE;
+        clock(over ? View.INVISIBLE : View.VISIBLE);
+    }
+
+    private void clock(int v) {
         if (m.aautoDock.aaRailClock != null && m.aautoDock.aaRailClock.getVisibility() != v) m.aautoDock.aaRailClock.setVisibility(v);
     }
 }

@@ -271,6 +271,102 @@ public class Check {
   CarTrip.add(c.prefs,1000);ok("fresh trip",CarTrip.km()==1 && CarTrip.minutes()==0);
   SystemClock.now+=60000;CarTrip.add(c.prefs,1000);ok("normal travel",CarTrip.km()==2 && CarTrip.minutes()==1);
   SystemClock.now+=181000;CarTrip.add(c.prefs,1000);ok("exclude long stop",CarTrip.minutes()==1);
+  SystemClock.now+=240000;CarTrip.add(c.prefs,1900);ok("four minutes behind another app while driving",CarTrip.minutes()==5);
+  SystemClock.now+=600000;CarTrip.add(c.prefs,20);ok("exclude ten minutes parked",CarTrip.minutes()==5);
+  SystemClock.now+=900000;CarTrip.add(c.prefs,2000);ok("exclude long stop with a short drive after it",CarTrip.minutes()==5);
+  SystemClock.now+=240000;CarTrip.add(c.prefs,50000);ok("impossible jump adds no time",CarTrip.minutes()==5);
+  SystemClock.now+=60000;CarTrip.add(c.prefs,500);ok("counts normally again",CarTrip.minutes()==6);
+  // el escáner da una velocidad cada segundo mientras otra app está delante; los kilómetros llegan juntos al volver
+  CarTrip.speed(25,SystemClock.now);int m0=CarTrip.minutes();float k0=CarTrip.km();
+  for(int i=0;i<242;i++){SystemClock.now+=1000;CarTrip.speed(i%60<20?0:25,SystemClock.now);}
+  CarTrip.add(c.prefs,1100);ok("slow town traffic behind another app, 1.1 km in 4 min",CarTrip.minutes()-m0==4&&CarTrip.km()-k0>1);
+  m0=CarTrip.minutes();for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<61;i++){SystemClock.now+=1000;CarTrip.speed(12,SystemClock.now);}
+  CarTrip.add(c.prefs,200);ok("ten minutes parked and one crawling",CarTrip.minutes()-m0==1);
+  m0=CarTrip.minutes();for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<301;i++){SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);}
+  CarTrip.add(c.prefs,6700);ok("ten minutes parked, then fast: only the driving",CarTrip.minutes()-m0==5);
+  m0=CarTrip.minutes();k0=CarTrip.km();for(int i=0;i<2700;i++){SystemClock.now+=1000;CarTrip.speed(60,SystemClock.now);}
+  CarTrip.add(c.prefs,45000);ok("forty-five minutes behind another app is the same trip",CarTrip.minutes()-m0==45&&CarTrip.km()-k0>44);
+  for(int i=0;i<2400;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  SystemClock.now+=1000;CarTrip.speed(20,SystemClock.now);CarTrip.add(c.prefs,30);ok("forty minutes parked is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
+  // detrás de otra app: 10 min andando, 40 parado y 12 andando
+  for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  for(int i=0;i<2400;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<=720;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  CarTrip.add(c.prefs,13200);ok("a long stop behind another app starts a trip with what came after it",CarTrip.minutes()==12&&Math.abs(CarTrip.km()-7.2)<0.1);
+  // dos paradas de 20 min no suman una de 40
+  m0=CarTrip.minutes();k0=CarTrip.km();
+  for(int k=0;k<2;k++){for(int i=0;i<1200;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}for(int i=0;i<=300;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}}
+  CarTrip.add(c.prefs,6000);ok("two twenty-minute stops are still the same trip",CarTrip.minutes()-m0==10&&CarTrip.km()-k0>5.9);
+  // el escáner se calló después de andar un poco, y el GPS avisa horas más tarde
+  for(int i=0;i<60;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  SystemClock.now+=7200000;CarTrip.add(c.prefs,25);ok("hours later without scanner is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
+  int[] told={0};ReversaSabida.onChange=()->told[0]++;
+  ReversaSabida.forget();ReversaSabida.message(true,false);ok("started with the screen off: a late «out» is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);ReversaSabida.awake();
+  long t0=1000000;
+  for(int i=0;i<20;i++)ReversaSabida.speed(90,t0,t0+i*400);
+  ok("one bad reading repeated is one reading",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  t0+=60000;for(int i=0;i<8;i++)ReversaSabida.speed(90,t0+i*1000,t0+i*1000+2000);
+  ok("two-second-old readings do not count",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speed(i%5==4?29:60,t0+i*1000,t0+i*1000+100);
+  ok("a slow reading starts over",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speed(30,t0+i*1000,t0+i*1000+100);
+  for(int i=30;i<40;i++)ReversaSabida.speed(Float.NaN,t0+i*1000,t0+i*1000+100);
+  ok("30 km/h or no reading is not enough",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  t0+=60000;for(int i=0;i<10;i++)ReversaSabida.speed(60,t0+i*4000,t0+i*4000+100);
+  ok("readings too far apart start over",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  ReversaSabida.message(false,false);ok("0x020B alone cannot say it is off",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);
+  t0+=60000;for(int i=0;i<5;i++)ReversaSabida.speed(40,t0+i*1000,t0+i*1000+100);
+  ok("four seconds are not enough",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  ReversaSabida.speed(40,t0+5000,t0+5100);ok("five seconds over 30 mean not in reverse",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==1);
+  ReversaSabida.message(false,true);ok("any notice of reverse counts at once",ReversaSabida.state()==ReversaSabida.ON&&told[0]==2);
+  ReversaSabida.message(true,true);ReversaSabida.message(false,false);
+  for(int i=10;i<20;i++)ReversaSabida.speed(60,t0+i*1000,t0+i*1000+100);
+  ok("0x9F1C wins over speed and 0x020B",ReversaSabida.state()==ReversaSabida.ON&&told[0]==2);
+  ReversaSabida.message(true,false);ok("0x9F1C takes it out",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==3);
+  ReversaSabida.forget();ok("screen off forgets and tells",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==4);
+  ReversaSabida.message(true,false);ReversaSabida.message(false,false);ok("a late «out» while asleep is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==4);
+  for(int i=20;i<30;i++)ReversaSabida.speed(60,t0+i*1000,t0+i*1000+100);ok("nor speed",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  ReversaSabida.message(true,true);ReversaSabida.awake();ok("reverse noticed while waking survives the screen on",ReversaSabida.state()==ReversaSabida.ON&&told[0]==5);
+  ReversaSabida.message(true,false);ok("and «out» after the screen on is believed",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==6);
+  ReversaSabida.forget();ReversaSabida.awake();ok("waking by itself says nothing",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==7);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(Float.NaN,0,90,t0+i*1000,t0+i*1000+100);
+  ok("scanner alone never decides",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(0,t0+i*1000,90,t0+i*1000,t0+i*1000+100);
+  ok("frozen scanner speed with the GPS stopped",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(90,t0+i*1000,0,t0+i*1000,t0+i*1000+100);
+  ok("GPS and scanner must agree",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,58,t0+i*1000,t0+i*1000+100);
+  ok("both agree",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==8);ReversaSabida.forget();ReversaSabida.awake();
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,0,t0-60000,t0+i*1000+100);
+  ok("GPS alone, with an old scanner reading",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake();told[0]=4;t0+=60000;
+  ReversaSabida.speed(60,t0+20000,t0+20100);ok("one reading after waking is not enough",ReversaSabida.state()==ReversaSabida.UNKNOWN);
+  ReversaSabida.message(true,true);ReversaSabida.forget();ok("reverse is also forgotten",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==6);
+  long a0=5000000;
+  TwSuena.lies(false,a0);ok("bt paused, nothing else known",!TwSuena.lies(false,a0+5000));
+  TwSuena.moved(a0+1000);ok("bt last second arriving after a real pause",!TwSuena.lies(false,a0+1100));
+  TwSuena.moved(a0+6000);ok("bt says paused but time moves on",TwSuena.lies(false,a0+6500)&&!TwSuena.lies(false,a0+9100));
+  TwSuena.gone();a0+=100000;TwSuena.moved(a0);boolean early=false;long at=0;
+  for(int i=1;i<=20;i++){TwSuena.tick(true,true,a0+i*2000);if(TwSuena.on()&&at==0)at=i*2000;}
+  ok("bt no time but audio goes on, after "+at,at>=23000&&at<=26000&&TwSuena.lies(false,a0+40000));
+  TwSuena.tick(true,false,a0+42000);ok("bt a gap between songs is not a pause",TwSuena.on());
+  ok("bt audio stopped",TwSuena.tick(true,false,a0+44000)&&!TwSuena.on());
+  TwSuena.gone();a0+=100000;TwSuena.moved(a0);
+  for(int i=1;i<=30;i++){TwSuena.tick(true,i<=6,a0+i*2000);early|=TwSuena.on();}
+  ok("bt real pause, audio says yes for 12 more seconds",!early);
+  for(int i=31;i<=90;i++){TwSuena.tick(true,i%9<6,a0+i*2000);early|=TwSuena.on();}
+  ok("bt paused with 4 s of map voice plus 8 s of linger, again and again",!early);
+  for(int i=91;i<=120;i++){TwSuena.tick(false,true,a0+i*2000);early|=TwSuena.on();}
+  ok("bt other source, call or app",!early);
+  for(int i=121;i<=133;i++)TwSuena.tick(true,true,a0+i*2000);ok("bt sounding again",TwSuena.on());
+  a0+=266000;TwSuena.tapped(a0+500);ok("bt pause touched: off and told once",!TwSuena.on()&&TwSuena.tick(true,true,a0+2000)&&!TwSuena.tick(true,true,a0+4000));
+  for(int i=3;i<=10;i++){TwSuena.tick(true,true,a0+i*2000);early|=TwSuena.on();}ok("bt touch believed for 20 s",!early);
+  TwSuena.tick(true,true,a0+22000);ok("bt still sounding after that",TwSuena.on());
+  TwSuena.tick(true,true,a0+122000);ok("bt home hidden for a while, audio still there",TwSuena.on());
+  ok("bt home hidden and now silent: cleared at the first look",TwSuena.tick(true,false,a0+222000)&&!TwSuena.on());
+  for(int i=0;i<=11;i++)TwSuena.tick(true,true,a0+224000+i*2000);ok("bt on once more",TwSuena.on());
+  TwSuena.tick(false,true,a0+248000);ok("bt source changed",!TwSuena.on());TwSuena.gone();
   Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
   read.invoke(null,2,new byte[]{0,0});read.invoke(null,17,new byte[]{(byte)150});read.invoke(null,11,new byte[]{0,100});
   ok("fresh doors",Cx5Car.doorsText().equals("Cerradas"));

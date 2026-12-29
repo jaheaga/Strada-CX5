@@ -1249,6 +1249,7 @@ Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	U
 Conectando con el escáner…	Connecting to the scanner…
 Conectado	Connected
 Esperando al auto (¿contacto apagado?)	Waiting for the car (ignition off?)
+Motor apagado o escáner sin datos nuevos	Engine off or no new data from the scanner
 Escáner conectado. Vigilando el motor.	Scanner connected. Watching the engine.
 Se perdió la conexión con el escáner.	Lost connection to the scanner.
 Códigos borrados.	Codes cleared.

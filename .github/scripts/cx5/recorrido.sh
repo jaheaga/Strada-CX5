@@ -197,7 +197,10 @@ for MODO in oscuro claro; do
   adb shell input keyevent BACK; sleep 3
   toca $ANDROID 3; sleep 2; foto $MODO-boton-android 0
   arriba | grep -q settings && echo "BIEN  | $MODO: el botón Android abre los ajustes de Android" >> "$R" || echo "FALLA | $MODO: el botón Android abrió $(arriba)" >> "$R"
-  adb shell input keyevent HOME; sleep 6
+  # al volver de otra app: las fotos son del momento en que la hora propia se encimaba con el botón Atrás; ya quieto, queda una sola
+  adb shell input keyevent HOME; for i in 1 2 3 4; do foto $MODO-volviendo-$i 0; done; sleep 4
+  adb logcat -c; hook ventana:info 3; H=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'horas=[0-9]' | tail -1)
+  [ "$H" = horas=1 ] && echo "BIEN  | $MODO: una sola hora al volver de otra app" | tee -a "$R" || echo "FALLA | $MODO: al volver de otra app, $H" | tee -a "$R"
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
@@ -232,6 +235,28 @@ done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
 hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
+# lo que lee StradaCaller: el tema y la reversa, que se olvida al apagar la pantalla
+tema() { local e; e=$(adb shell content query --uri content://$P.tema/$1 | tr -d '\r' | head -1); [ "$e" = "Row: 0 $2" ] && echo "BIEN  | $3 | $e" || echo "FALLA | $3 | $e (se esperaba $2)"; }
+hook tema:claro 7; tema claro claro=1 "StradaCaller lee el tema claro" | tee -a "$R"; hook tema:oscuro 7; tema claro claro=0 "StradaCaller lee el tema oscuro" | tee -a "$R"
+sim marcha 1 2; tema reversa 'sabida=1, reversa=1' "la reversa puesta se cuenta" | tee -a "$R"; sim marcha 0 2; tema reversa 'sabida=1, reversa=0' "la reversa quitada se cuenta" | tee -a "$R"
+adb shell input keyevent 223; sleep 4; sim marcha 0 1; tema reversa 'sabida=0, reversa=0' "un aviso atrasado con la pantalla apagada no se cree" | tee -a "$R"; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 4; tema reversa 'sabida=0, reversa=0' "tras apagar la pantalla, la reversa no se sabe" | tee -a "$R"
+adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
+vivo "pantalla apagada y encendida"
+# el escáner que repite lo último que dijo (CX-5 con el motor apagado, 29 dic. 2026): no puede verse como dato en vivo
+panel() { local e; e=$(adb logcat -d -s StradaOBD:I | tr -d '\r' | grep -o 'panel: .*' | tail -1); echo "$e" | grep -qE "$1" && echo "BIEN  | $2 | $e" || echo "FALLA | $2 | $e (se esperaba $1)"; }
+adb logcat -c; hook obd-demo 25; hook obd-panel 4; panel 'En vivo.*rpm [0-9]' "con datos que cambian, en vivo" | tee -a "$R"
+hook obd-repite:1 50; foto escaner-repite 0; panel 'Motor apagado o escáner sin datos nuevos.*rpm —' "el escáner repite: lo dice y no lo muestra en vivo" | tee -a "$R"
+adb logcat -d -s StradaOBD:I | grep -q 'repite lo mismo.*0C=' && echo "BIEN  | anota las respuestas repetidas" | tee -a "$R" || echo "FALLA | no anotó las respuestas repetidas" | tee -a "$R"
+hook obd-repite:0 15; foto escaner-vuelve 0; panel 'En vivo' "el escáner vuelve solo" | tee -a "$R"
+adb shell input keyevent BACK; sleep 2; hook obd-off 3
+# com.tw.bt dice «pausa» con la música sonando (carro, 29 dic. 2026). 1: el tiempo sigue llegando. 2: tampoco llega, como tras un dictado
+miente() { adb shell am broadcast -a falso.tecla --ei miente $1 --ei audio ${2:-1} >/dev/null; sleep "${3:-3}"; }
+sim fuente 8 3; miente 0 1 3; ve "suena" "la canción del celular, sonando"
+ve "suena.*tiempo \[[0-9]+:[0-9]+\]" "con el tiempo sabido, dice por dónde va"; miente 1 1 8; for i in 1 2 3; do ve "suena" "la sesión dice pausa y el tiempo avanza ($i)"; done; foto musica-miente 0
+miente 2 0 6; ve "pausa" "sin tiempo y sin audio, en pausa"; miente 2 1 8; ve "pausa" "un sonido corto no la da por sonando"
+sleep 20; ve "suena" "sin tiempo, pero el audio sigue"; foto musica-miente-sin-tiempo 0; ve "suena.*tiempo \[\]" "sin saber por dónde va, no muestra tiempos"; miente 2 0 18; ve "pausa" "el audio se calló"
+adb shell am broadcast -a com.unisound.intent.action.SEND_CALL_INFO --ei state 2 >/dev/null; miente 2 1 32; ve "pausa" "en una llamada no se da por sonando"
+miente 0 1 5; ve "suena" "vuelve lo normal"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"

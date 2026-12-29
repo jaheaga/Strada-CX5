@@ -1,0 +1,58 @@
+package com.stradaos.launcher;
+
+import android.content.ContentProvider;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.database.MatrixCursor;
+import android.net.Uri;
+
+/**
+ * Fork: le dice a StradaCaller si se está viendo el tema claro (1) o el oscuro (0), para que las dos apps salgan iguales, y si
+ * está puesta la reversa, por si su servicio arranca con ella ya puesta.
+ * content://[paquete].tema/claro: una fila con «claro». content://[paquete].tema/reversa: una fila con «sabida» y «reversa»
+ * (1 o 0; sin saberse, las dos en 0; ver ReversaSabida). No entrega nada más, no se puede escribir y solo la leen apps
+ * firmadas con la misma llave (permiso [paquete].permission.TEMA). Avisa con notifyChange cuando cambia.
+ */
+public class TemaProvider extends ContentProvider {
+    private static final String COLUMN = "claro", REVERSE = "reversa", FILE = "tema";
+
+    /** Lo llama Main cada vez que decide el tema. Se guarda para contestar bien aunque la pantalla no se haya abierto. */
+    static void shown(Context c, boolean light) {
+        SharedPreferences p = c.getSharedPreferences(FILE, 0);
+        int now = light ? 1 : 0;
+        if (p.getInt(COLUMN, -1) == now) return;
+        p.edit().putInt(COLUMN, now).apply();
+        changed(c, COLUMN);
+    }
+
+    static void reverseChanged(Context c) { changed(c, REVERSE); }
+
+    private static void changed(Context c, String path) {
+        try { c.getContentResolver().notifyChange(Uri.parse("content://" + c.getPackageName() + ".tema/" + path), null); }
+        catch (Throwable ignored) { }   // sin nadie escuchando, todo sigue igual
+    }
+
+    @Override public boolean onCreate() { return true; }
+
+    @Override public Cursor query(Uri u, String[] projection, String where, String[] args, String order) {
+        if (u.getPathSegments().size() != 1) return null;
+        MatrixCursor r;
+        if (COLUMN.equals(u.getLastPathSegment())) {
+            r = new MatrixCursor(new String[]{COLUMN}, 1);
+            r.addRow(new Object[]{getContext().getSharedPreferences(FILE, 0).getInt(COLUMN, 0)});   // de fábrica, oscuro
+        } else if (REVERSE.equals(u.getLastPathSegment())) {
+            int s = ReversaSabida.state();   // una sola lectura: puede cambiar entre una y otra
+            r = new MatrixCursor(new String[]{"sabida", REVERSE}, 1);
+            r.addRow(new Object[]{s != ReversaSabida.UNKNOWN ? 1 : 0, s == ReversaSabida.ON ? 1 : 0});
+        } else return null;
+        r.setNotificationUri(getContext().getContentResolver(), u);
+        return r;
+    }
+
+    @Override public String getType(Uri u) { return null; }
+    @Override public Uri insert(Uri u, ContentValues v) { return null; }
+    @Override public int delete(Uri u, String s, String[] a) { return 0; }
+    @Override public int update(Uri u, ContentValues v, String s, String[] a) { return 0; }
+}
