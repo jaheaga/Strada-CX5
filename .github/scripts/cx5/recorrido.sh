@@ -99,7 +99,7 @@ for MODO in oscuro claro; do
   sim mudo 0; hook carro:0,3,1 4; opc 0,3 'Encendido|null' "vuelve a encenderla" | tee -a "$R"
   hook video-vel:30 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "andando no la cambia" | tee -a "$R"
   hook video-vel:nan 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "sin saber la velocidad tampoco" | tee -a "$R"; hook video-vel:x 2
-  adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-2 2; adb shell input swipe 1100 600 1100 100 400; adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-3 2; hook ajustes:0 3
+  hook ajustes:14 4; adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-2 2; adb shell input swipe 1100 600 1100 100 400; adb shell input swipe 1100 600 1100 100 400; foto $MODO-carro-3 2; hook ajustes:0 3
   toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
   # el volante: a la emisora que sigue en el dial y de vuelta
   A1=$(pista); sim tecla 19 5; A2=$(pista); sim tecla 21 5; A3=$(pista)
