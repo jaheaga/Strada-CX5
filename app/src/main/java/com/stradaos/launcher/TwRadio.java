@@ -66,6 +66,8 @@ final class TwRadio {
     private static TwLink tuner;
     /** Este sintonizador no atendió el dial exacto: se va directo a los pasos. */
     private static boolean deaf;
+    /** Saltos seguidos que no llegaron: uno solo puede ser que la banda o la radio en pausa tardaran. */
+    private static int missed;
 
     /** Va a ese dial. Si es de la otra banda, primero cambia de banda. */
     static void tune(int f) {
@@ -102,8 +104,8 @@ final class TwRadio {
             handler.postDelayed(this, steps > 0 ? 90 : 1300);
             return;
         }
-        if (freq == goal) { if (rounds == 0) Log.i("TwRadio", "llegó de un salto a " + goal); goal = 0; return; }
-        if (rounds == 0) deaf = true;
+        if (freq == goal) { if (rounds == 0 && !deaf) { missed = 0; Log.i("TwRadio", "llegó de un salto a " + goal); } goal = 0; return; }
+        if (rounds == 0 && !deaf && ++missed >= 3) deaf = true;
         if (++rounds > 3 || freq == from) { Log.w("TwRadio", "se quedó en " + freq + ", iba a " + goal); goal = 0; return; }
         from = freq;
         way = goal > freq ? 0 : 1;
