@@ -224,10 +224,10 @@ public class Check {
   ok("760 real",CarFaults.parse("59027B4023622B").get(0).startsWith("C0023-62"));
   ok("756 real",CarFaults.parse("5902CB50206808").get(0).startsWith("C1020-68"));
   ok("726 real, seis tramas",CarFaults.parse("02F\r0:59024A908788\r1:40908888409092\r2:1140909A124090\r3:A8124093D21240\r4:9C841240C00188\r5:40C1646840C298\r6:6840F000564000").isEmpty());
-  ok("gearbox valid",MazdaTires.value("621E1C04D4",0x1e1c,1)==212);
-  ok("no fabricated byte",MazdaTires.value("621E1C04\rNO DATA",0x1e1c,1)==-1);
-  ok("correct fourth tire",MazdaTires.value("62C901ABACADAE",0xc901,3)==174);
-  ok("reject wrong DID",MazdaTires.value("62D923AA",0xd922)==-1);
+  ok("gearbox valid",CarReply.value("621E1C04D4",0x1e1c,1)==212);
+  ok("no fabricated byte",CarReply.value("621E1C04\rNO DATA",0x1e1c,1)==-1);
+  ok("correct fourth tire",CarReply.value("62C901ABACADAE",0xc901,3)==174);
+  ok("reject wrong DID",CarReply.value("62D923AA",0xd922)==-1);
   CarScan job; Elm e=new Elm();job=CarScan.request(true);CarScan.poll(null,e);
   ok("adapter rejected before reads",!e.sent.contains("22D922") && job.result.contains("escáner"));
   ok("engine restored after rejection",e.sent.containsAll(Arrays.asList("ATSH7DF","ATCRA","ATAR")));

@@ -39,7 +39,7 @@ final class MazdaGearbox {
         boolean moved = h.contains("OK");
         if (moved) {
             String r = elm.cmd("221E1C", 2000);
-            int a = MazdaTires.value(r, DID, 0), b = MazdaTires.value(r, DID, 1);
+            int a = CarReply.value(r, DID, 0), b = CarReply.value(r, DID, 1);
             float v = (a * 256 + b) / 16f;
             if (a < 0 || b < 0 || v < 1 || v > 180) silent++;
             else { silent = 0; temp = v; at = now; }

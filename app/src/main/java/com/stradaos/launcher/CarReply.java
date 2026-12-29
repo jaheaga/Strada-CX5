@@ -30,4 +30,15 @@ final class CarReply {
         if (data.length() == 0 || data.length() < size) return null;
         return size < 0 ? data.toString() : data.substring(0, size);
     }
+
+    /** El byte que sigue a «62 D9 2x»; -1 = no contestó eso. */
+    static int value(String reply, int did) { return value(reply, did, 0); }
+
+    /** El byte número «n» (desde 0) después del código. */
+    static int value(String reply, int did, int n) {
+        String s = payload(reply);
+        int at = 6 + 2 * n;
+        if (s == null || !s.startsWith(String.format(java.util.Locale.US, "62%04X", did)) || at + 2 > s.length()) return -1;
+        try { return Integer.parseInt(s.substring(at, at + 2), 16); } catch (NumberFormatException e) { return -1; }
+    }
 }

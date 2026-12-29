@@ -32,7 +32,7 @@ final class MazdaTires {
                 if (job.stop()) return;
                 String t = elm.cmd(String.format(Locale.US, "22%04X", TEMP[i]), 2000);
                 raw.append(p.replaceAll("[\\r\\n]+", "/")).append(' ').append(t.replaceAll("[\\r\\n]+", "/")).append(' ');
-                int a = value(p, PRESSURE[i]), b = value(t, TEMP[i]);
+                int a = CarReply.value(p, PRESSURE[i]), b = CarReply.value(t, TEMP[i]);
                 if (a != -1) answers++;
                 boolean ok = a > 0 && a < 0xFE;
                 if (ok) values++;
@@ -53,12 +53,12 @@ final class MazdaTires {
                 raw.append("| 720: ").append(all.replaceAll("[\\r\\n]+", "/")).append(' ');
                 for (int i = 0; i < 4; i++) {
                     if (job.stop()) return;
-                    int a = value(all, 0xC901, i);
+                    int a = CarReply.value(all, 0xC901, i);
                     float psi = a / 5f;
                     if (a <= 0 || a >= 0xFE) {
                         String p = elm.cmd(String.format(Locale.US, "22%04X", PRESSURE2[i]), 2000);
                         raw.append(p.replaceAll("[\\r\\n]+", "/")).append(' ');
-                        a = value(p, PRESSURE2[i]);
+                        a = CarReply.value(p, PRESSURE2[i]);
                         psi = a * 0.01373f * 14.5038f;   // viene en bares
                     }
                     if (a != -1) answers++;
@@ -77,27 +77,10 @@ final class MazdaTires {
         } finally {
             // El motor otra vez, y comprobado: si el escáner no lo confirma, se reconecta desde cero. Si no, seguiría
             // hablándole al otro módulo y las alertas del motor quedarían calladas.
-            if (!engine(elm) && !engine(elm)) {
+            if (!CarScan.engine(elm) && !CarScan.engine(elm)) {
                 if (job.result == null) job.result = I18n.t("El escáner no volvió a leer el motor y se está reconectando. Inténtalo otra vez en un minuto.");
                 throw new IOException("El escáner no volvió a leer el motor");
             }
         }
-    }
-
-    /** Dirección y filtro de fábrica. Algunos escáneres no aceptan ATCRA solo, pero sí ATAR. */
-    static boolean engine(Elm elm) throws IOException {
-        boolean head = elm.cmd("ATSH7DF", 1500).contains("OK");
-        return (elm.cmd("ATCRA", 1500).contains("OK") | elm.cmd("ATAR", 1500).contains("OK")) && head;
-    }
-
-    /** El byte que sigue a «62 D9 2x»; -1 = no contestó eso. */
-    static int value(String reply, int did) { return value(reply, did, 0); }
-
-    /** El byte número «n» (desde 0) después del código. */
-    static int value(String reply, int did, int n) {
-        String s = CarReply.payload(reply);
-        int at = 6 + 2 * n;
-        if (s == null || !s.startsWith(String.format(Locale.US, "62%04X", did)) || at + 2 > s.length()) return -1;
-        try { return Integer.parseInt(s.substring(at, at + 2), 16); } catch (NumberFormatException e) { return -1; }
     }
 }

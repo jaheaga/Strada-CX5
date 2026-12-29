@@ -53,4 +53,10 @@ final class CarScan {
             }
         }
     }
+
+    /** Dirección y filtro de fábrica. Algunos escáneres no aceptan ATCRA solo, pero sí ATAR. */
+    static boolean engine(Elm elm) throws IOException {
+        boolean head = elm.cmd("ATSH7DF", 1500).contains("OK");
+        return (elm.cmd("ATCRA", 1500).contains("OK") | elm.cmd("ATAR", 1500).contains("OK")) && head;
+    }
 }
