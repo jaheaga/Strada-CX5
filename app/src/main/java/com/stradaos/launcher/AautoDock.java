@@ -62,7 +62,7 @@ final class AautoDock {
         return d;
     }
 
-    /** Wi-Fi y Bluetooth, en la barra o en la fila de arriba (`Main`, sin barra). Un poco más juntos: la celda de statusIcon mide 36dp con icono de 20dp. */
+    /** Wi-Fi y Bluetooth, en la barra o en la fila de arriba (buildAautoTop, sin barra). Un poco más juntos: la celda de statusIcon mide 36dp con icono de 20dp. */
     void status(LinearLayout row) {
         m.wifiIc = m.statusIcon(row, "wifi", new Runnable() { public void run() { m.toggleWifi(); } },
             new Runnable() { public void run() { m.openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { m.openSystemSettings(); } }); } });
