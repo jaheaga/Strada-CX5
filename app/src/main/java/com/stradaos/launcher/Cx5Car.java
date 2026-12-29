@@ -212,9 +212,15 @@ final class Cx5Car {
 
     /** Medido en el carro (22-dic-2026): 0x50 cambia el bit 1 y 0x51 el bit 0. El archivo de la app de fábrica dice 2 y 1. */
     static String boseText(int item) {
-        if (bose < 0 || stale()) return "Sin confirmar";
-        return (bose & (item == CENTERPOINT ? 2 : 1)) != 0 ? "Encendido" : "Apagado";
+        int v = boseState(item);
+        return v < 0 ? "Sin confirmar" : v == 1 ? "Encendido" : "Apagado";
     }
+
+    /** 1 encendido, 0 apagado, -1 el carro no lo ha dicho. */
+    static int boseState(int item) { return bose < 0 || stale() ? -1 : (bose & (item == CENTERPOINT ? 2 : 1)) != 0 ? 1 : 0; }
+
+    /** Cuándo lo informó el carro por última vez (elapsedRealtime). */
+    static long boseAt() { return boseAt; }
 
     /** La misma orden que manda la app de fábrica: destino 0x84, {opción, 0 o 1}. */
     static boolean bose(int item, boolean on) {
