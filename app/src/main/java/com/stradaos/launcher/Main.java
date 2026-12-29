@@ -1269,7 +1269,7 @@ public class Main extends Activity {
                         if (winBtn != null) winBtn.getLocationOnScreen(o);
                         android.graphics.Rect r = winHole();
                         android.util.Log.i("StradaVentana", "estado quiere=" + winWant + " abierta=" + winShown + " despejado=" + (winSeen == null ? "?" : "" + winSeen.seen) + (winTop ? " arriba" : "") + " tareas=" + MapWin.tasks(Main.this, winLast) + " lista=" + winReady() + " ocupado=" + winBusy()
-                            + (aaRailClock == null || SDK < 30 ? "" : " horas=" + ((aaRailClock.getVisibility() == View.VISIBLE ? 1 : 0) + (Bars.statusShown(getWindow()) ? 1 : 0)))   // la propia y la de la barra
+                            + (aautoDock.aaRailClock == null || SDK < 30 ? "" : " horas=" + ((aautoDock.aaRailClock.getVisibility() == View.VISIBLE ? 1 : 0) + (Bars.statusShown(getWindow()) ? 1 : 0)))   // la propia y la de la barra
                             + (mapClipView == null ? "" : " mapa=" + aaMapRect())
                             + " hueco=" + (r == null ? "no" : r.toShortString()) + " boton=" + (winBtn == null ? "no" : (o[0] + winBtn.getWidth() / 2) + "," + (o[1] + winBtn.getHeight() / 2)));
                     } }, 900);
@@ -1866,7 +1866,7 @@ public class Main extends Activity {
         if (over && winStarted && !isFinishing()) h.postDelayed(this, 1500);
         try { over = over && Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
         int v = over ? View.INVISIBLE : View.VISIBLE;
-        if (aaRailClock != null && aaRailClock.getVisibility() != v) aaRailClock.setVisibility(v);
+        if (aautoDock.aaRailClock != null && aautoDock.aaRailClock.getVisibility() != v) aautoDock.aaRailClock.setVisibility(v);
     } };
 
     /** El teclado está a la vista, aunque escriba otra app (método oculto de Android; si no está, se supone que no). */
@@ -5412,7 +5412,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        cx5Card.aaCarCard = null; aautoDock.aaMapIv = null; aautoDock.aaMapTv = null; aautoDock.aaMapHit = null; aautoDock.aaRailList = null; sourcePicker.aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        cx5Card.aaCarCard = null; aautoDock.aaMapIv = null; aautoDock.aaMapTv = null; aautoDock.aaMapHit = null; aautoDock.aaRailList = null; sourcePicker.aaSrc = null; aautoDock.aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7760,7 +7760,6 @@ public class Main extends Activity {
     private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
     private ImageView aaWx2Ic;
     private TextView aaWx2Tv;
-    TextView aaRailClock;   // la hora de la barra de apps
 
     Drawable winIcon() {
         try { return getPackageManager().getApplicationIcon(winPkg()); } catch (Throwable e) { return null; }
@@ -13445,7 +13444,7 @@ public class Main extends Activity {
         aaWinLook(winShown);
         if (!noDock) aautoDock.buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
-        if (noDock || !showPlayer) buildAautoTop();
+        if (noDock || !showPlayer) premTopRow = aautoDock.buildAautoTop();
         if (showPlayer) aautoMedia.buildAautoMedia(aautoLayout.aaPlX, aautoLayout.aaPlY, aautoLayout.aaPlW, aautoLayout.aaPlH);
         else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
         if (showCar && aautoLayout.aaSpW > 0) {
@@ -13454,42 +13453,6 @@ public class Main extends Activity {
         }
         aaWxLook();
         updateOilBadge();
-    }
-
-    /**
-     * Fila mínima de arriba, solo cuando toca: sin barra lateral (hora, fecha, cajón de apps, estado y Ajustes)
-     * o con barra pero sin la tarjeta de música (solo la hora: el estado y la fecha ya van en el rail). Con barra
-     * y música no hay fila: la hora va sobre la carátula (buildAautoMedia).
-     */
-    private void buildAautoTop() {
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBaselineAligned(false);
-        timeTv = tv("", vertical ? 20 : 17, TEXT, true);
-        row.addView(timeTv);
-        if (noDock) {
-            dateTv = tv("", 12, MUTED, false);
-            dateTv.setPadding((int) (10 * s), 0, 0, 0);
-            row.addView(dateTv);
-            row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-            // Sin barra lateral: el cajón se abre desde aquí y el estado (Wi-Fi y Bluetooth) vuelve a la fila
-            FrameLayout apps = faroIconBtn(Faro.I_APPS, 34, 18, Aauto.tile(LIGHT));
-            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
-            alp.leftMargin = (int) (10 * s);
-            row.addView(apps, alp);
-            apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
-            if (prefs.getBoolean("status_icons", true)) aautoDock.status(row);
-            FrameLayout gear = circleIcon("settings", 34, 18, 0);
-            GradientDrawable gd = round(Aauto.tile(LIGHT), 17);
-            gd.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
-            gear.setBackground(gd);
-            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
-            glp.leftMargin = (int) (10 * s);
-            row.addView(gear, glp);
-            gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
-        }
-        place(board, row, aautoLayout.aaTopX, aautoLayout.aaTopY, aautoLayout.aaTopW, cbTopH);
-        premTopRow = row;
     }
 
     /** Barra de arriba: saludo (o la hora con «Solo mapa»), íconos, «Solo mapa» y Ajustes. */
@@ -15722,17 +15685,7 @@ public class Main extends Activity {
         Date now = clockDemo != null ? clockDemo : new Date();
         String fmt = prefs.getString("clock", "auto");
         boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(this));
-        // Aauto: sin «A. M. / P. M.», como en Android Auto
-        if (aaRailClock != null) {
-            String rc = I18n.sdf(h24 ? "HH:mm" : "h:mm").format(now);
-            // que quepa siempre en la barra: con 24 horas y letra grande salía «18:…»
-            float full = 20 * s, room = aautoLayout.aaRailW * s - 4 * s;
-            aaRailClock.setPadding(0, 0, 0, 0);
-            aaRailClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, full);
-            float wide = aaRailClock.getPaint().measureText(rc);
-            if (wide > room && room > 0) aaRailClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, full * room / wide * 0.98f);
-            aaRailClock.setText(rc);
-        }
+        aautoDock.aaClock(h24, now);
         timeTv.setText(I18n.sdf(premium && Prem.aauto() ? (h24 ? "HH:mm" : "h:mm") : (h24 ? "HH:mm" : "h:mm a")).format(now));
         if ((cardsClock || ckClock || mgClock || arClock) && !h24) {
             // Premium Cards: la hora llena la tarjeta; «a. m.»/«PM» en pequeño para que quepa (Sport Cockpit: un poco)
@@ -18736,6 +18689,7 @@ public class Main extends Activity {
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     boolean mapAppSet() { return winPkg() != null; }
+    FrameLayout strokeBtn(int type, float box, float ic, int bg) { return faroIconBtn(type, box, ic, bg); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
