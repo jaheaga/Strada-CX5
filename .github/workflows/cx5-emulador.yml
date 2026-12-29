@@ -1,9 +1,13 @@
 name: Emulador Strada CX-5
 
-# Capturas y comprobaciones en un emulador puesto como la TS10S. Se lanza subiendo una rama «emulador/…».
+# Capturas y comprobaciones en un emulador puesto como la TS10S. Corre en cada PR a cx5 y, para probar antes de abrirlo, subiendo una
+# rama desechable «emulador/…» (herramientas/emulador.sh la borra al terminar).
 on:
   push:
     branches: [ 'emulador/**' ]
+  pull_request:
+    branches: [ cx5 ]
+  workflow_dispatch:
 
 permissions:
   contents: read
