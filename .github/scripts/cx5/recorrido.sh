@@ -159,12 +159,12 @@ hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6; foto barra-8
 # el otro estilo de la tarjeta de música, en claro y oscuro, con el celular y con la radio; y que al salir y volver siga viva
 hook barra:$B 6
 for MODO in claro oscuro; do
-  hook tema:$MODO 7; hook estilo-musica:1 7; sim fuente 8 3; foto estilo1-$MODO-celular 0; ve "suena" "estilo 1, $MODO: la música del celular"
-  toca 1608 468; toca 1608 468; sim fuente 1 4; foto estilo1-$MODO-radio 0; ve "FM.*twr / Radio" "estilo 1, $MODO: la radio"
+  hook tema:$MODO 7; hook estilo-musica:1 7; toca 1359 94 6; foto estilo1-$MODO-celular 0; ve "suena" "estilo 1, $MODO: la música del celular"
+  toca 1433 94 6; foto estilo1-$MODO-radio 0; ve "FM.*twr / Radio" "estilo 1, $MODO: la radio"
   adb shell am start -a android.settings.SETTINGS >/dev/null 2>&1; sleep 4; adb shell input keyevent HOME; sleep 5; foto estilo1-$MODO-volver 0; ve "FM.*twr / Radio" "estilo 1, $MODO: sigue al volver"
 done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
-hook estilo-musica:0 7; sim fuente 8 3; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
+hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
 adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
