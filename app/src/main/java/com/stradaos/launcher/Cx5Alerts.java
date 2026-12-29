@@ -21,7 +21,7 @@ final class Cx5Alerts {
     /** Veces que se repite cada aviso mientras no cambie nada: insistir más distrae. */
     private static final int TIMES = 3;
     private static final long GAP_MS = 8000;
-    private static long lastSay;
+    private static long lastSay, lastQuery;
 
     private static TextToSpeech tts;
     private static boolean ready;
@@ -38,6 +38,13 @@ final class Cx5Alerts {
     /** Con cada velocidad del GPS y con cada cambio de puertas. kmh = NaN si no se sabe. Siempre en el hilo principal. */
     static void check(Context c, SharedPreferences p, float kmh) {
         if (Cx5Car.doors < 0) return;
+        if (!Cx5Car.live(0x02)) {
+            if (kmh >= MOVING && SystemClock.elapsedRealtime() - lastQuery >= AGAIN_MS) {
+                lastQuery = SystemClock.elapsedRealtime();
+                Cx5Car.askDoors();
+            }
+            return;
+        }
         int d = Cx5Car.doors & Cx5Car.ANY, f = Cx5Car.flags;
         if (d != lastDoors) times.remove(DOOR);
         if (((f ^ lastFlags) & Cx5Car.BRAKE) != 0) times.remove(BRAKE);

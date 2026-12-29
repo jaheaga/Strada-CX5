@@ -91,6 +91,8 @@ final class Cx5Car {
     private static void read(int code, byte[] d) {
         count++;
         lastAt = SystemClock.elapsedRealtime();
+        if ((code == 0x02 || code == 0x0B) && d.length < 2 || code == 0x11 && d.length < 1
+                || code == 0x0D && d.length < 3) return;
         seen.put(code, lastAt);
         switch (code) {
             case 0x02: if (d.length >= 2 && (doors != u(d[0]) || flags != u(d[1]))) {
@@ -120,8 +122,11 @@ final class Cx5Car {
     static final String[] FUEL_UNITS = {"km/L", "km/gal", "L/100 km"};
     private static final float GALLON = 3.785412f;
 
+    // Dos consultas de un minuto más margen para la respuesta.
+    static boolean live(int code) { return recent(code, 150000); }
+
     static String fuelText(int unit) {
-        return fuelText(avgFuel, unit);
+        return fuelText(live(0x0B) ? avgFuel : Float.NaN, unit);
     }
 
     /** l100: litros cada 100 km. */
@@ -133,7 +138,7 @@ final class Cx5Car {
     /** De la unidad elegida a litros cada 100 km. */
     static float toL100(float v, int unit) { return v <= 0 ? Float.NaN : unit == 2 ? v : 100 / (unit == 1 ? v / GALLON : v); }
 
-    static String coolantText() { return Float.isNaN(coolant) ? "Sin dato" : Math.round(coolant) + " °C"; }
+    static String coolantText() { return !live(0x11) || Float.isNaN(coolant) ? "Sin dato" : Math.round(coolant) + " °C"; }
 
     /** Medido en el carro: CenterPoint cambia el bit 1 (la app de fábrica lo muestra, por error, como AudioPilot). */
     /** Últimos mensajes de ajustes (0x09, 0x0D); null = el carro no lo ha informado. */
@@ -237,7 +242,7 @@ final class Cx5Car {
     static void askDoors() { query(0x02, 0); }
 
     static String doorsText() {
-        if (doors < 0) return "Sin confirmar";
+        if (doors < 0 || !live(0x02)) return "Sin confirmar";
         StringBuilder b = new StringBuilder();
         if ((doors & DRIVER) != 0) b.append(", conductor");
         if ((doors & PASSENGER) != 0) b.append(", pasajero");

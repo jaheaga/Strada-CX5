@@ -49,14 +49,14 @@ final class Cx5Card {
         // los que ya casi vencen avisan arriba; si ahí hay algo mal, se turnan en los cuadros
         if (!aaHeadBusy) for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).key.startsWith("maint!")) all.remove(i);
         // con pocos datos (sin escáner) quedaría un cuadro vacío
-        if (all.size() < CarCard.TILES && Cx5Car.doors >= 0) aaAdd(all, "doors", "Puertas", (Cx5Car.doors & Cx5Car.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
+        if (all.size() < CarCard.TILES && Cx5Car.live(0x02) && Cx5Car.doors >= 0) aaAdd(all, "doors", "Puertas", (Cx5Car.doors & Cx5Car.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
         aaCarCard.show(all, turn && (rotate || aaHeadBusy));   // con algo mal arriba, los vencimientos solo caben por turnos abajo
     }
 
     /** El renglón de arriba: lo que está mal se queda hasta que se resuelva; si no, se turnan «Todo en orden» y lo que está por vencer; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
     private CarCard.Item aaHead(List<CarCard.Item> all, int turn) {
-        int d = Cx5Car.doors, level = 0;
-        String st = I18n.t(d >= 0 && !Float.isNaN(Cx5Car.coolant) ? "Todo en orden" : "Esperando los datos del carro");
+        int d = Cx5Car.live(0x02) ? Cx5Car.doors : -1, level = 0;
+        String st = I18n.t(d >= 0 && Cx5Car.live(0x11) && !Float.isNaN(Cx5Car.coolant) ? "Todo en orden" : "Esperando los datos del carro");
         CarCard.Item worst = null, used = null;
         List<CarCard.Item> soon = new ArrayList<CarCard.Item>();
         for (CarCard.Item i : all) {
@@ -103,7 +103,7 @@ final class Cx5Card {
     private List<CarCard.Item> aaItems() {
         List<CarCard.Item> l = new ArrayList<CarCard.Item>();
         // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
-        boolean hot = Cx5Car.coolant >= 105 && Cx5Car.recent(0x11, 150000);   // se pregunta cada minuto; NaN da falso
+        boolean hot = Cx5Car.coolant >= 105 && Cx5Car.live(0x11);   // se pregunta cada minuto; NaN da falso
         int ml = aaFresh(Obd.COOLANT) && Obd.COOLANT.level == Obd.CRIT ? 2 : hot ? 1 : 0;
         String c = Cx5Car.coolantText();
         aaAdd(l, "motor", "Motor", c.startsWith("Sin") ? "—" : c, ml);
@@ -113,11 +113,11 @@ final class Cx5Card {
         else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
         boolean fuel = aaFresh(Obd.FUEL);
         // aproximada, con el consumo acumulado: se redondea a 10 para no prometer más de lo que se sabe
-        if (fuel && Cx5Car.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(), 0);
+        if (fuel && Cx5Car.live(0x0B) && Cx5Car.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(), 0);
         try { aaMaint(l); } catch (Throwable ignored) { }
         float box = Obd.running() ? Cx5Gearbox.celsius() : Float.NaN;
         if (!Float.isNaN(box)) aaAdd(l, "box", "Caja automática", Math.round(box) + " °C", 0);
-        if (Cx5Car.flags >= 0) aaAdd(l, "lights", "Luces", (Cx5Car.flags & Cx5Car.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
+        if (Cx5Car.live(0x02) && Cx5Car.flags >= 0) aaAdd(l, "lights", "Luces", (Cx5Car.flags & Cx5Car.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
         if (aaFresh(Obd.INTAKE)) aaAdd(l, Obd.INTAKE.key, Obd.INTAKE.label, Obd.INTAKE.full(), Obd.INTAKE.level);
         if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
         if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
