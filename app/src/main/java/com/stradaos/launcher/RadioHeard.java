@@ -25,6 +25,8 @@ final class RadioHeard {
     /** Hay emisoras que pasan canciones y lemas: con unos cuantos basta para reconocerla. */
     private static final int PER_DIAL = 8, LINES = 600;
     private static Set<String> seen;
+    /** Lo ya pedido: unas emisoras alternan textos cada 3 segundos. Hilo principal. */
+    private static final Set<String> asked = new HashSet<>();
     private static final Map<String, Integer> count = new HashMap<>();
 
     /** «text» vacío = sonó un minuto sin mandar nombre. Hilo principal. */
@@ -32,6 +34,8 @@ final class RadioHeard {
         if (c == null || freq <= 0) return;
         final String where = at == null ? "?" : String.format(Locale.US, "%.1f,%.1f", at[0], at[1]);
         final String clean = text.replaceAll("[\\t\\r\\n]", " ").trim();
+        if (asked.size() > LINES) asked.clear();
+        if (!asked.add(freq + where + clean)) return;
         new Thread(new Runnable() { public void run() {
             try { add(c, freq + "\t" + where, clean.length() == 0 ? "(sin nombre)" : clean); }
             catch (Exception e) { Log.w("TwRadio", "emisoras oídas: " + e); }
