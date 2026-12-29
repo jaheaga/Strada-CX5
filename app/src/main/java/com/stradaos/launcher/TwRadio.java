@@ -136,6 +136,10 @@ final class TwRadio {
         if (p.equals(piece)) return;
         String before = piece;
         piece = p;
+        final int f = freq;
+        handler.postDelayed(new Runnable() { public void run() {   // justo al cambiar de dial puede llegar todavía el de la anterior
+            if (f == freq && p.length() > 0 && p.equals(piece)) RadioHeard.note(ctx, f, p, RadioSabana.place(ctx));
+        } }, 2500);
         handler.removeCallbacks(settle);
         boolean tail = before.length() == 8 && p.length() > 0 && p.length() <= 4 && letters(p) == p.length() && !p.equalsIgnoreCase("FM") && !p.equalsIgnoreCase("AM");
         if (tail && (before + p).length() > name.length()) name = before + p;
@@ -240,6 +244,11 @@ final class TwRadio {
         listener.onTrack(t);
     }
 
+    /** Un minuto en la misma emisora y no mandó nombre: también sirve saberlo. */
+    private static final Runnable nameless = new Runnable() { public void run() {
+        if (piece.length() == 0 && TwSource.isRadio()) RadioHeard.note(ctx, freq, "", RadioSabana.place(ctx));
+    } };
+
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
             if (m.what == MSG_RADIO && m.obj instanceof byte[]) {
@@ -251,6 +260,8 @@ final class TwRadio {
                 if (f != freq) {   // el nombre era de la otra emisora
                     name = piece = "";
                     removeCallbacks(settle);
+                    removeCallbacks(nameless);
+                    postDelayed(nameless, 60000);
                 }
                 freq = f;
                 if (n.length() > 0) piece(n);

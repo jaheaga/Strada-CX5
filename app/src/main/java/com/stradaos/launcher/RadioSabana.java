@@ -132,6 +132,8 @@ final class RadioSabana {
         return at == null ? Float.MAX_VALUE : RadioLogo.km(at, Double.parseDouble(s[4]), Double.parseDouble(s[5]));
     }
 
+    static double[] place(Context c) { return c == null ? null : where(c); }
+
     /** Recién encendido no hay ubicación: vale la última, guardada en la unidad con 1 km de precisión. */
     private static double[] where(Context c) {
         long now = SystemClock.elapsedRealtime();
