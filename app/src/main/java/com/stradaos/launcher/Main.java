@@ -19801,13 +19801,13 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Mi CX-5"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "speed"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Mi CX-5", "Sonido"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "speed", "tune"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11, C_CX5 = 12;
+        C_STYLE = 11, C_CX5 = 12, C_SOUND = 13;
     /** Orden en pantalla (los números de categoría no cambian: los usan los ganchos de prueba «ajustes:N»). */
     // 2.42 (Bloque 28): en tres grupos: Pantalla · Tu carro · StradaOS
-    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CX5, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
+    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CX5, C_SOUND, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
     /** Título del grupo que empieza en esta categoría (barra lateral de Ajustes), o null. */
     static String catGroup(int c) { return c == C_STYLE ? "Pantalla" : c == C_VEHICLE ? "Tu carro" : c == C_SYS ? "StradaOS" : null; }
 
@@ -19883,7 +19883,7 @@ public class Main extends Activity {
         side.addView(brand);
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if (i == C_CX5 && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
+            if ((i == C_CX5 || i == C_SOUND) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
             final int idx = i;
             boolean sel = i == cat;
             String grp = catGroup(i);
@@ -19955,6 +19955,7 @@ public class Main extends Activity {
             case C_VEHICLE: if (settingsSub != null) obdPage(body, settingsSub); else catVehicle(body); break;
             case C_MAINT: catMaint(body); break;
             case C_CX5: catCx5(body); break;
+            case C_SOUND: catSound(body); break;
             case C_HOME: catHome(body); break;
             case C_DOCK: catDock(body); break;
             case C_LOOK: catLook(body); break;
@@ -19974,7 +19975,7 @@ public class Main extends Activity {
         final View[] chosen = new View[1];
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if (i == C_CX5 && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
+            if ((i == C_CX5 || i == C_SOUND) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
             final int idx = i;
             boolean sel = i == cat;
             LinearLayout it = new LinearLayout(this);
@@ -20234,10 +20235,6 @@ public class Main extends Activity {
             new TB(Main.this, dlg()).setTitle("Fallas de todo el carro").setMessage(lastFaults).setPositiveButton("OK", null).show(); } });
         row(a, "Presión de llantas", "Prueba: le pregunta al carro con el escáner. Solo lee", null, new Runnable() { public void run() { cx5Tires(); } });
 
-        LinearLayout b = section(body, "Sonido Bose");
-        row(b, "CenterPoint", "Sonido envolvente", Cx5Car.boseText(Cx5Car.CENTERPOINT), boseAsk(Cx5Car.CENTERPOINT, "Bose CenterPoint"));
-        row(b, "AudioPilot", "Compensa el ruido de la vía", Cx5Car.boseText(Cx5Car.AUDIOPILOT), boseAsk(Cx5Car.AUDIOPILOT, "Bose AudioPilot"));
-
         LinearLayout v = section(body, "Avisos por voz");
         cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras Strada CX-5 está en pantalla", Cx5Alerts.DOOR);
         cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", Cx5Alerts.BRAKE);
@@ -20402,19 +20399,31 @@ public class Main extends Activity {
         } }, 3000);
     }
 
-    private Runnable boseAsk(final int item, final String name) {
-        return new Runnable() { public void run() {
-            new TB(Main.this, dlg()).setTitle(name)
-                .setMessage("Estado que informa el carro: " + Cx5Car.boseText(item))
-                .setPositiveButton("Encender", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { boseSet(item, true); } })
-                .setNegativeButton("Apagar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { boseSet(item, false); } })
-                .show();
-        }};
-    }
+    /** Fork: el Bose y, solo para ver, el sonido de la pantalla. */
+    private void catSound(LinearLayout body) {
+        TextView t = tv("Bose", 14, SOFT, true);
+        t.setPadding((int) (6 * s), 0, 0, (int) (8 * s));
+        body.addView(t);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.bottomMargin = (int) (6 * s);
+        body.addView(new BoseTiles(this, s, FONT, CARD, TEXT, SOFT, accentFill()).view, lp);
+        TextView n = tv("Se muestra lo que contesta el carro. La app de fábrica confunde estos dos.", 13, MUTED, false);
+        n.setPadding((int) (6 * s), 0, 0, (int) (6 * s));
+        body.addView(n);
 
-    private void boseSet(int item, boolean on) {
-        if (!Cx5Car.bose(item, on)) { toast("No se pudo enviar al carro"); return; }
-        cx5Wait(true);
+        LinearLayout q = section(body, "Sonido de la pantalla");
+        row(q, "Volumen", null, TwEq.volume < 0 ? "—" : TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume, null);
+        final TextView vol = lastValue(q);
+        final Intent eq = getPackageManager().getLaunchIntentForPackage("com.tw.eq");
+        if (eq != null) row(q, "Ecualizador de fábrica", "Graves, agudos y balance", null, new Runnable() { public void run() { try { startActivity(eq); } catch (Exception e) { toast("No se pudo abrir"); } } });
+        row(q, "Chip de sonido", "Solo para saber qué ecualizador se puede hacer", TwEq.chip(TwEq.version) == null ? "—" : I18n.t(TwEq.chip(TwEq.version)), null);
+        final TextView chip = lastValue(q);
+        TwEq.onChange = new Runnable() { public void run() {
+            if (settingsView == null || settingsCat != C_SOUND) { TwEq.onChange = null; return; }
+            if (TwEq.volume >= 0) vol.setText(TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume);
+            if (TwEq.chip(TwEq.version) != null) chip.setText(I18n.t(TwEq.chip(TwEq.version)));
+        } };
+        TwEq.ask();
     }
 
     private LinearLayout section(LinearLayout body, String name) {

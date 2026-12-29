@@ -85,6 +85,12 @@ for MODO in oscuro claro; do
     pista | grep -q '102.9 FM' && ve 'Tropicana' "$MODO: Tropicana con su nombre completo"
   done
   O=$(adb shell cat /sdcard/Android/data/$P/files/emisoras-oidas.txt 2>/dev/null | tr -d '\r'); echo "$O" | grep -q 'CARACOL' && echo "BIEN  | $MODO: anota lo que mandan las emisoras | $(echo "$O" | tr '\t\n' ' ;' | cut -c1-140)" | tee -a "$R" || echo "FALLA | $MODO: no anotó las emisoras | $O" | tee -a "$R"
+  # Sonido: el Bose muestra lo que contesta el carro, y lo dice cuando no contesta
+  bose() { local e; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep "Bose en pantalla, $1" | tail -1 | sed 's/.*: //'); [ "$e" = "$2" ] && echo "BIEN  | $3 | $1: $e" || echo "FALLA | $3 | $1: $e (se esperaba $2)"; }
+  adb logcat -c; hook ajustes:13 5; foto $MODO-sonido 0; { bose CenterPoint Encendido "$MODO: el Bose sale como lo dice el carro"; bose AudioPilot Encendido "$MODO: el Bose sale como lo dice el carro"; } | tee -a "$R"
+  toca 895 225 3; foto $MODO-sonido-centerpoint 0; { bose CenterPoint Apagado "$MODO: apaga CenterPoint"; bose AudioPilot Encendido "$MODO: sin tocar AudioPilot"; } | tee -a "$R"
+  sim mudo 1; toca 895 225 5; foto $MODO-sonido-mudo 0; bose CenterPoint 'El carro no lo confirmó' "$MODO: avisa si el carro no contesta" | tee -a "$R"
+  sim mudo 0; toca 895 225 4; bose CenterPoint Encendido "$MODO: vuelve a encender CenterPoint" | tee -a "$R"; hook ajustes:0 3
   toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
   # el volante: a la emisora que sigue en el dial y de vuelta
   A1=$(pista); sim tecla 19 5; A2=$(pista); sim tecla 21 5; A3=$(pista)
