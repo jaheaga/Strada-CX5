@@ -42,7 +42,7 @@ final class Aauto {
     static int track(boolean l) { return l ? 0xFFD8DBE0 : 0x33FFFFFF; }
     /** Acento: el botón de reproducir y los detalles. */
     static int accent(boolean l) { return l ? 0xFF1A5FD0 : 0xFF8AB4F8; }
-    static final int WARM = 0xFFFFF4E0, LAVENDER = 0xFFC9C4FF;
+    static final int LAVENDER = 0xFFC9C4FF;
     private static int base0(boolean l) { return l ? 0xFFECEEF1 : 0xFF0B0C0F; }
 
     // ── fondo ──

@@ -86,18 +86,6 @@ final class Cx5Car {
         Log.i(TAG, state);
     }
 
-    static synchronized void stop() {
-        if (tw == null) return;
-        try {
-            Class<?> k = tw.getClass();
-            k.getMethod("removeHandler", String.class).invoke(tw, NAME);
-            k.getMethod("stop").invoke(tw);
-            k.getMethod("close").invoke(tw);
-        } catch (Throwable e) { Log.w(TAG, "cerrar: " + e); }
-        tw = null;
-        state = "detenido";
-    }
-
     private static int u(byte b) { return b & 0xFF; }
 
     private static void read(int code, byte[] d) {
@@ -213,13 +201,10 @@ final class Cx5Car {
 
     static final int CENTERPOINT = 0x50, AUDIOPILOT = 0x51;
 
-    /** Medido en el carro (22-dic-2026): 0x50 cambia el bit 1 y 0x51 el bit 0. El archivo de la app de fábrica dice 2 y 1. */
-    static String boseText(int item) {
-        int v = boseState(item);
-        return v < 0 ? "Sin confirmar" : v == 1 ? "Encendido" : "Apagado";
-    }
-
-    /** 1 encendido, 0 apagado, -1 el carro no lo ha dicho. */
+    /**
+     * 1 encendido, 0 apagado, -1 el carro no lo ha dicho. Medido en el carro (22-dic-2026): 0x50 cambia el bit 1 y 0x51 el bit 0. El
+     * archivo de la app de fábrica dice 2 y 1.
+     */
     static int boseState(int item) { return bose < 0 || stale() ? -1 : (bose & (item == CENTERPOINT ? 2 : 1)) != 0 ? 1 : 0; }
 
     /** Cuándo lo informó el carro por última vez (elapsedRealtime). */
