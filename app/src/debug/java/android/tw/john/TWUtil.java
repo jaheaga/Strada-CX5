@@ -33,7 +33,11 @@ public class TWUtil {
     private final Map<String, Handler> handlers = new HashMap<>();
     private short[] codes = {};
 
-    public TWUtil() { }
+    /** Con qué número se presentó: como la unidad de verdad, el dial exacto solo se le atiende a la radio (1). */
+    private final int id;
+
+    public TWUtil() { this(0); }
+    public TWUtil(int id) { this.id = id; }
 
     public int open(short[] c) {
         codes = c;
@@ -41,6 +45,7 @@ public class TWUtil {
             Context app = (Application) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
             app.registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context x, Intent i) {
                 if (i.hasExtra("fuente")) source(i.getIntExtra("fuente", 0));
+                if (i.hasExtra("tecla")) send(0x0201, 1, i.getIntExtra("tecla", 0), null);   // volante: 19 adelantar, 21 atrasar
                 if (i.hasExtra("luces")) { flags = i.getIntExtra("luces", 0) != 0 ? 4 : 0; can(0x02); }
                 if (i.hasExtra("puertas")) { doors = i.getIntExtra("puertas", 0); can(0x02); }
                 if (i.hasExtra("dial")) go(i.getIntExtra("dial", 0));
@@ -68,7 +73,7 @@ public class TWUtil {
         else if (what == RADIO && a == 0xFF) dial();
         else if (what == RADIO && a == 1) search(b == 0 ? 1 : -1);
         else if (what == RADIO && a == 5) go(b == 2 ? 810 : DIAL[1]);
-        else if (what == TUNE && a == 0xFF) go(b);
+        else if (what == TUNE && a == 0xFF) { if (id == 1) go(b); }
         else if (what == RDS && a == 0xFF) send(RDS, 0, 0, name);
         else if (what == CAN && a == 0x83 && o instanceof byte[]) can(((byte[]) o)[0] & 0xFF);
         return 1;

@@ -19,9 +19,13 @@ final class TwLink {
     }
 
     /** Se abre y recibe esos mensajes en «handler»; null = no se pudo (queda en el registro). */
-    static TwLink open(String tag, String name, Handler handler, int... codes) {
+    static TwLink open(String tag, String name, Handler handler, int... codes) { return openAs(0, tag, name, handler, codes); }
+
+    /** Igual, presentándose con el número de una fuente (1 = la radio); 0 = sin número. */
+    static TwLink openAs(int id, String tag, String name, Handler handler, int... codes) {
         try {
-            Object t = Class.forName("android.tw.john.TWUtil").getConstructor().newInstance();
+            Class<?> u = Class.forName("android.tw.john.TWUtil");
+            Object t = id == 0 ? u.getConstructor().newInstance() : u.getConstructor(int.class).newInstance(id);
             Class<?> k = t.getClass();
             TwLink link = new TwLink(tag, t);
             short[] c = new short[codes.length];

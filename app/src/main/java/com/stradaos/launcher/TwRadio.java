@@ -22,6 +22,8 @@ import java.util.Locale;
 final class TwRadio {
     static final String ORIGIN = "twr";
     private static final int MSG_RADIO = 0x0401, MSG_TUNE = 0x0402, MSG_RDS = 0x0404, ASK = 0xFF;
+    /** Los botones del volante, medido en el CX-5 el 28 dic. 2026: 19 adelantar, 21 atrasar. */
+    private static final int MSG_KEY = 0x0201, KEY_NEXT = 19, KEY_PREV = 21;
 
     private TwRadio() { }
 
@@ -57,8 +59,15 @@ final class TwRadio {
     /** El dial al que se va; 0 = ninguno. */
     private static int goal;
     private static int steps, way, from, rounds;
-    /** Este sintonizador no atiende el dial exacto (el TS10S del CX-5): se va directo a los pasos. */
+    /**
+     * Solo para saltar a un dial exacto. El TS10S del CX-5 no le hace caso a quien no se presenta como la radio (27 dic. 2026); NavRadio+
+     * manda la misma orden presentándose con el 1 y salta de una.
+     */
+    private static TwLink tuner;
+    /** Este sintonizador no atendió el dial exacto: se va directo a los pasos. */
     private static boolean deaf;
+    /** Saltos seguidos que no llegaron: uno solo puede ser que la banda o la radio en pausa tardaran. */
+    private static int missed;
 
     /** Va a ese dial. Si es de la otra banda, primero cambia de banda. */
     static void tune(int f) {
@@ -77,7 +86,9 @@ final class TwRadio {
         if (goal == 0 || !owns()) return;
         if (!deaf) {
             Log.i("TwRadio", "ir a " + goal + " desde " + freq);
-            link.write(MSG_TUNE, ASK, goal);
+            if (tuner == null) tuner = TwLink.openAs(1, "TwRadio", "tuner", new Handler(Looper.getMainLooper()), MSG_TUNE);
+            if (tuner == null) deaf = true;
+            else tuner.write(MSG_TUNE, ASK, goal);
         }
         handler.postDelayed(ask, 300);
         handler.postDelayed(walk, deaf ? 600 : 1200);
@@ -93,8 +104,8 @@ final class TwRadio {
             handler.postDelayed(this, steps > 0 ? 90 : 1300);
             return;
         }
-        if (freq == goal) { goal = 0; return; }
-        if (rounds == 0) deaf = true;
+        if (freq == goal) { if (rounds == 0 && !deaf) { missed = 0; Log.i("TwRadio", "llegó de un salto a " + goal); } goal = 0; return; }
+        if (rounds == 0 && !deaf && ++missed >= 3) deaf = true;
         if (++rounds > 3 || freq == from) { Log.w("TwRadio", "se quedó en " + freq + ", iba a " + goal); goal = 0; return; }
         from = freq;
         way = goal > freq ? 0 : 1;
@@ -125,6 +136,10 @@ final class TwRadio {
         if (p.equals(piece)) return;
         String before = piece;
         piece = p;
+        final int f = freq;
+        handler.postDelayed(new Runnable() { public void run() {   // justo al cambiar de dial puede llegar todavía el de la anterior
+            if (f == freq && p.length() > 0 && p.equals(piece)) RadioHeard.note(ctx, f, p.equals(earlier) ? p + " (¿de la anterior?)" : p, RadioSabana.place(ctx));
+        } }, 2500);
         handler.removeCallbacks(settle);
         boolean tail = before.length() == 8 && p.length() > 0 && p.length() <= 4 && letters(p) == p.length() && !p.equalsIgnoreCase("FM") && !p.equalsIgnoreCase("AM");
         if (tail && (before + p).length() > name.length()) name = before + p;
@@ -195,6 +210,15 @@ final class TwRadio {
         return true;
     }
 
+    /**
+     * Adelantar y atrasar desde el volante: la emisora con señal que sigue en el dial, como los botones de la tarjeta (así lo pidió el
+     * dueño, no entre favoritas). La unidad se los manda a todos y solo los oía la app de Bluetooth: la radio de fábrica, que los
+     * atendía, está deshabilitada.
+     */
+    private static void wheel(int step) {
+        if (TwSource.isRadio()) command(step);   // con el celular, una app o la radio en pausa, lo atiende quien lo atendía
+    }
+
     private static final Runnable ask = new Runnable() { public void run() {
         link.write(MSG_RADIO, ASK);
         link.write(MSG_RDS, ASK, 0);
@@ -220,6 +244,14 @@ final class TwRadio {
         listener.onTrack(t);
     }
 
+    /** Lo último que mandó la emisora anterior: a la unidad se le puede quedar pegado en una que no manda nada. */
+    private static String earlier = "";
+
+    /** Un minuto en la misma emisora y no mandó nombre: también sirve saberlo. */
+    private static final Runnable nameless = new Runnable() { public void run() {
+        if (piece.length() == 0 && TwSource.isRadio()) RadioHeard.note(ctx, freq, "", RadioSabana.place(ctx));
+    } };
+
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
             if (m.what == MSG_RADIO && m.obj instanceof byte[]) {
@@ -229,11 +261,18 @@ final class TwRadio {
                 String n = "";
                 try { if (b.length > 5) n = new String(b, 5, b.length - 5, "ISO-8859-1").trim(); } catch (Exception ignored) { }
                 if (f != freq) {   // el nombre era de la otra emisora
+                    if (piece.length() > 0) earlier = piece;
                     name = piece = "";
                     removeCallbacks(settle);
+                    removeCallbacks(nameless);
+                    postDelayed(nameless, 60000);
                 }
                 freq = f;
                 if (n.length() > 0) piece(n);
+            } else if (m.what == MSG_KEY) {
+                Log.i("TwRadio", "tecla " + m.arg1 + " " + m.arg2);
+                if (m.arg2 == KEY_NEXT || m.arg2 == KEY_PREV) wheel(m.arg2 == KEY_NEXT ? 1 : -1);   // el código va en arg2, como lo lee com.tw.bt
+                return;
             } else if (m.what == MSG_RDS && m.obj instanceof String) piece(((String) m.obj).trim());
             else return;
             if (name().length() > 0) RadioFavs.learn(ctx, freq, name());
@@ -243,7 +282,7 @@ final class TwRadio {
 
     /** Conexión aparte de la de TwSource: si esta falla, el sonido y la reversa siguen igual. */
     private static boolean open() {
-        if (link == null && !failed && Tw.present) failed = (link = TwLink.open("TwRadio", "radio", handler, MSG_RADIO, MSG_TUNE, MSG_RDS)) == null;
+        if (link == null && !failed && Tw.present) failed = (link = TwLink.open("TwRadio", "radio", handler, MSG_RADIO, MSG_TUNE, MSG_RDS, MSG_KEY)) == null;
         return link != null;
     }
 }
