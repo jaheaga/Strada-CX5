@@ -9,12 +9,14 @@ import android.database.MatrixCursor;
 import android.net.Uri;
 
 /**
- * Fork: le dice a StradaCaller si se está viendo el tema claro (1) o el oscuro (0), para que las dos apps salgan iguales.
- * content://[paquete].tema/claro, una fila con la columna «claro». No entrega nada más, no se puede escribir y solo la leen
- * apps firmadas con la misma llave (permiso [paquete].permission.TEMA). Avisa con notifyChange cuando cambia.
+ * Fork: le dice a StradaCaller si se está viendo el tema claro (1) o el oscuro (0), para que las dos apps salgan iguales, y si
+ * está puesta la reversa, por si su servicio arranca con ella ya puesta.
+ * content://[paquete].tema/claro: una fila con «claro». content://[paquete].tema/reversa: una fila con «sabida» y «reversa»
+ * (1 o 0; sin saberse, las dos en 0; ver ReversaSabida). No entrega nada más, no se puede escribir y solo la leen apps
+ * firmadas con la misma llave (permiso [paquete].permission.TEMA). Avisa con notifyChange cuando cambia.
  */
 public class TemaProvider extends ContentProvider {
-    private static final String COLUMN = "claro", FILE = "tema";
+    private static final String COLUMN = "claro", REVERSE = "reversa", FILE = "tema";
 
     /** Lo llama Main cada vez que decide el tema. Se guarda para contestar bien aunque la pantalla no se haya abierto. */
     static void shown(Context c, boolean light) {
@@ -22,16 +24,29 @@ public class TemaProvider extends ContentProvider {
         int now = light ? 1 : 0;
         if (p.getInt(COLUMN, -1) == now) return;
         p.edit().putInt(COLUMN, now).apply();
-        try { c.getContentResolver().notifyChange(Uri.parse("content://" + c.getPackageName() + ".tema/" + COLUMN), null); }
-        catch (Throwable ignored) { }   // sin nadie escuchando, el tema cambia igual
+        changed(c, COLUMN);
+    }
+
+    static void reverseChanged(Context c) { changed(c, REVERSE); }
+
+    private static void changed(Context c, String path) {
+        try { c.getContentResolver().notifyChange(Uri.parse("content://" + c.getPackageName() + ".tema/" + path), null); }
+        catch (Throwable ignored) { }   // sin nadie escuchando, todo sigue igual
     }
 
     @Override public boolean onCreate() { return true; }
 
     @Override public Cursor query(Uri u, String[] projection, String where, String[] args, String order) {
-        if (u.getPathSegments().size() != 1 || !COLUMN.equals(u.getLastPathSegment())) return null;
-        MatrixCursor r = new MatrixCursor(new String[]{COLUMN}, 1);
-        r.addRow(new Object[]{getContext().getSharedPreferences(FILE, 0).getInt(COLUMN, 0)});   // de fábrica, oscuro
+        if (u.getPathSegments().size() != 1) return null;
+        MatrixCursor r;
+        if (COLUMN.equals(u.getLastPathSegment())) {
+            r = new MatrixCursor(new String[]{COLUMN}, 1);
+            r.addRow(new Object[]{getContext().getSharedPreferences(FILE, 0).getInt(COLUMN, 0)});   // de fábrica, oscuro
+        } else if (REVERSE.equals(u.getLastPathSegment())) {
+            boolean known = ReversaSabida.known();
+            r = new MatrixCursor(new String[]{"sabida", REVERSE}, 1);
+            r.addRow(new Object[]{known ? 1 : 0, ReversaSabida.on() ? 1 : 0});
+        } else return null;
         r.setNotificationUri(getContext().getContentResolver(), u);
         return r;
     }
