@@ -290,6 +290,18 @@ public class Check {
   CarTrip.add(c.prefs,45000);ok("forty-five minutes behind another app is the same trip",CarTrip.minutes()-m0==45&&CarTrip.km()-k0>44);
   for(int i=0;i<2400;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
   SystemClock.now+=1000;CarTrip.speed(20,SystemClock.now);CarTrip.add(c.prefs,30);ok("forty minutes parked is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
+  // detrás de otra app: 10 min andando, 40 parado y 12 andando
+  for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  for(int i=0;i<2400;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<=720;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  CarTrip.add(c.prefs,13200);ok("a long stop behind another app starts a trip with what came after it",CarTrip.minutes()==12&&Math.abs(CarTrip.km()-7.2)<0.1);
+  // dos paradas de 20 min no suman una de 40
+  m0=CarTrip.minutes();k0=CarTrip.km();
+  for(int k=0;k<2;k++){for(int i=0;i<1200;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}for(int i=0;i<=300;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}}
+  CarTrip.add(c.prefs,6000);ok("two twenty-minute stops are still the same trip",CarTrip.minutes()-m0==10&&CarTrip.km()-k0>5.9);
+  // el escáner se calló después de andar un poco, y el GPS avisa horas más tarde
+  for(int i=0;i<60;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  SystemClock.now+=7200000;CarTrip.add(c.prefs,25);ok("hours later without scanner is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
   int[] told={0};ReversaSabida.onChange=()->told[0]++;
   ReversaSabida.forget();ReversaSabida.message(true,false);ok("started with the screen off: a late «out» is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);ReversaSabida.awake();
   long t0=1000000;

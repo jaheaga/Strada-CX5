@@ -22,25 +22,34 @@ final class CarTrip {
      * esperar: 1,1 km en 4 min es un trancón, y también una parada con un arranque rápido. Por eso el tiempo se va sumando con cada
      * velocidad del escáner, que sigue llegando, y con la misma regla de siempre: lo parado cuenta si no pasa de STOP.
      */
-    private static long rodeAt, rode;
+    private static long rodeAt, rode;          // último instante andando; tiempo desde el último «add» o desde la última parada larga
+    private static double rodeM;               // lo mismo, en metros
+    private static boolean split;              // hubo una parada de más de NEW: lo de antes de ella es otro viaje
     private static final Object RODE = new Object();   // llega desde el hilo del escáner
 
     /** Una velocidad del escáner y cuándo la dio (elapsedRealtime). */
     static void speed(float kmh, long at) {
         if (!(kmh > 0)) return;
         synchronized (RODE) {
-            if (rodeAt > 0 && at > rodeAt && at - rodeAt <= STOP) rode += at - rodeAt;
+            long d = rodeAt > 0 ? at - rodeAt : 0;
+            if (d >= NEW) { split = true; rode = 0; rodeM = 0; }
+            else if (d > 0 && d <= STOP) { rode += d; if (d <= 15000) rodeM += kmh / 3.6 * d / 1000; }
             rodeAt = at;
         }
     }
 
     static void add(SharedPreferences p, float meters) {
         load(p);
-        long now = SystemClock.elapsedRealtime(), measured;
-        synchronized (RODE) { measured = rode; rode = 0; }
+        long now = SystemClock.elapsedRealtime(), measured, still;
+        double after;
+        boolean other;
+        synchronized (RODE) {
+            measured = rode; after = rodeM; other = split; still = now - rodeAt;
+            rode = 0; rodeM = 0; split = false;
+        }
         long gap = movedAt == Long.MIN_VALUE ? 0 : now - movedAt;
-        // más de media hora con otra app delante no es otro viaje si el escáner lo vio andar
-        if (gap - Math.min(measured, gap) >= NEW) { m = 0; ms = 0; movedAt = Long.MIN_VALUE; }
+        if (other) { m = -Math.max(0, meters - after); ms = Math.min(measured, gap); }   // solo lo andado después de esa parada
+        else if (gap >= NEW && (measured == 0 || still >= NEW)) { m = 0; ms = 0; }
         else if (gap <= STOP) ms += gap;
         else if (measured > 0) ms += Math.min(measured, gap);
         else if (moving(meters, gap)) ms += gap;   // sin escáner
