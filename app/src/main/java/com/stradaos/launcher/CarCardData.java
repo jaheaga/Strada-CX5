@@ -11,10 +11,10 @@ import java.util.List;
  * Fork: qué se muestra en la tarjeta del carro del tema Aauto: el renglón de arriba, los datos de los cuadros y cuándo se refrescan.
  * El dibujo está en CarCard. Vive con la pantalla: `Main` arma la tarjeta y arranca o para el refresco.
  */
-final class Cx5Card {
+final class CarCardData {
     private final Main m;
 
-    Cx5Card(Main m) { this.m = m; }
+    CarCardData(Main m) { this.m = m; }
 
     CarCard aaCarCard;
     private long aaCx5Asked, aaTurnAt;
@@ -37,7 +37,7 @@ final class Cx5Card {
     }
 
     void aaCx5Paint() {
-        m.cx5Settings.cx5LivePaint();
+        m.carInfo.cx5LivePaint();
         if (aaCarCard == null) return;
         boolean rotate = m.prefs.getBoolean("cx5_rotate", true);
         long now = SystemClock.elapsedRealtime();
@@ -49,23 +49,23 @@ final class Cx5Card {
         // los que ya casi vencen avisan arriba; si ahí hay algo mal, se turnan en los cuadros
         if (!aaHeadBusy) for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).key.startsWith("maint!")) all.remove(i);
         // con pocos datos (sin escáner) quedaría un cuadro vacío
-        if (all.size() < CarCard.TILES && Cx5Car.live(0x02) && Cx5Car.doors >= 0) aaAdd(all, "doors", "Puertas", (Cx5Car.doors & Cx5Car.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
+        if (all.size() < CarCard.TILES && MazdaCar.live(0x02) && MazdaCar.doors >= 0) aaAdd(all, "doors", "Puertas", (MazdaCar.doors & MazdaCar.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
         aaCarCard.show(all, turn && (rotate || aaHeadBusy));   // con algo mal arriba, los vencimientos solo caben por turnos abajo
     }
 
     /** El renglón de arriba: lo que está mal se queda hasta que se resuelva; si no, se turnan «Todo en orden» y lo que está por vencer; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
     private CarCard.Item aaHead(List<CarCard.Item> all, int turn) {
-        int d = Cx5Car.live(0x02) ? Cx5Car.doors : -1, level = 0;
-        String st = I18n.t(d >= 0 && Cx5Car.live(0x11) && !Float.isNaN(Cx5Car.coolant) ? "Todo en orden" : "Esperando los datos del carro");
+        int d = MazdaCar.live(0x02) ? MazdaCar.doors : -1, level = 0;
+        String st = I18n.t(d >= 0 && MazdaCar.live(0x11) && !Float.isNaN(MazdaCar.coolant) ? "Todo en orden" : "Esperando los datos del carro");
         CarCard.Item worst = null, used = null;
         List<CarCard.Item> soon = new ArrayList<CarCard.Item>();
         for (CarCard.Item i : all) {
             if (i.key.startsWith("maint!")) soon.add(i);
             else if (i.level > (worst == null ? 0 : worst.level)) worst = i;
         }
-        boolean open = d >= 0 && (d & Cx5Car.ANY) != 0;
+        boolean open = d >= 0 && (d & MazdaCar.ANY) != 0;
         int dl = !open ? 0 : m.currentKmh() > 5 ? 2 : 1;
-        if (open && (worst == null || worst.level <= dl)) { st = ((d & Cx5Car.DRIVER) != 0 && (Cx5Car.flags & Cx5Car.LIGHTS) != 0 && dl == 1 ? I18n.t("Luces encendidas") + " · " : "") + aaDoorsText(d); level = dl; }
+        if (open && (worst == null || worst.level <= dl)) { st = ((d & MazdaCar.DRIVER) != 0 && (MazdaCar.flags & MazdaCar.LIGHTS) != 0 && dl == 1 ? I18n.t("Luces encendidas") + " · " : "") + aaDoorsText(d); level = dl; }
         else if (worst != null) { st = worst.head != null ? worst.head : worst.label + ": " + worst.value; level = worst.level; used = worst; }
         else if (!soon.isEmpty() && turn % (soon.size() + 1) > 0) {
             CarCard.Item o = soon.get(turn % (soon.size() + 1) - 1);
@@ -82,8 +82,8 @@ final class Cx5Card {
     }
 
     private static String aaDoorsText(int d) {
-        if ((d & Cx5Car.ANY) == Cx5Car.TRUNK) return I18n.t("Baúl abierto");
-        String t = Cx5Car.doorsText();
+        if ((d & MazdaCar.ANY) == MazdaCar.TRUNK) return I18n.t("Baúl abierto");
+        String t = MazdaCar.doorsText();
         int i = t.indexOf(": ");
         if (i < 0) return I18n.t("Alguna puerta abierta");
         return I18n.t(t.indexOf(',') > 0 ? "Puertas abiertas" : "Puerta abierta") + t.substring(i);
@@ -103,21 +103,21 @@ final class Cx5Card {
     private List<CarCard.Item> aaItems() {
         List<CarCard.Item> l = new ArrayList<CarCard.Item>();
         // desde 105 °C, en ámbar: más de lo normal en este motor (medido: 88 a 100 °C)
-        boolean hot = Cx5Car.coolant >= 105 && Cx5Car.live(0x11);   // se pregunta cada minuto; NaN da falso
+        boolean hot = MazdaCar.coolant >= 105 && MazdaCar.live(0x11);   // se pregunta cada minuto; NaN da falso
         int ml = aaFresh(Obd.COOLANT) && Obd.COOLANT.level == Obd.CRIT ? 2 : hot ? 1 : 0;
-        String c = Cx5Car.coolantText();
+        String c = MazdaCar.coolantText();
         aaAdd(l, "motor", "Motor", c.startsWith("Sin") ? "—" : c, ml);
         // el del viaje, solo después de compararlo con el tablero; mientras tanto, el acumulado que informa el carro
-        String trip = m.prefs.contains("cx5_trip_cal") ? m.cx5Settings.tripFuelText() : "Sin", avg = Cx5Car.fuelText(m.prefs.getInt("cx5_fuel", 0));
+        String trip = m.prefs.contains("cx5_trip_cal") ? m.carInfo.tripFuelText() : "Sin", avg = MazdaCar.fuelText(m.prefs.getInt("cx5_fuel", 0));
         if (!trip.startsWith("Sin")) aaAdd(l, "viaje", "Consumo del viaje", trip, 0);
         else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
         boolean fuel = aaFresh(Obd.FUEL);
         // aproximada, con el consumo acumulado: se redondea a 10 para no prometer más de lo que se sabe
-        if (fuel && Cx5Car.live(0x0B) && Cx5Car.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(), 0);
+        if (fuel && MazdaCar.live(0x0B) && MazdaCar.avgFuel > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(), 0);
         try { aaMaint(l); } catch (Throwable ignored) { }
-        float box = Obd.running() ? Cx5Gearbox.celsius() : Float.NaN;
+        float box = Obd.running() ? MazdaGearbox.celsius() : Float.NaN;
         if (!Float.isNaN(box)) aaAdd(l, "box", "Caja automática", Math.round(box) + " °C", 0);
-        if (Cx5Car.live(0x02) && Cx5Car.flags >= 0) aaAdd(l, "lights", "Luces", (Cx5Car.flags & Cx5Car.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
+        if (MazdaCar.live(0x02) && MazdaCar.flags >= 0) aaAdd(l, "lights", "Luces", (MazdaCar.flags & MazdaCar.LIGHTS) != 0 ? "Encendidas" : "Apagadas", 0);
         if (aaFresh(Obd.INTAKE)) aaAdd(l, Obd.INTAKE.key, Obd.INTAKE.label, Obd.INTAKE.full(), Obd.INTAKE.level);
         if (fuel) aaAdd(l, "fuel", Obd.FUEL.label, Obd.FUEL.full(), Obd.FUEL.level);
         if (aaFresh(Obd.VOLT) && Obd.VOLT.value >= 6) aaAdd(l, "volt", Obd.VOLT.label, Obd.VOLT.full(), Obd.VOLT.level);
@@ -150,7 +150,7 @@ final class Cx5Card {
     private int aaRangeShown;
     /** Aproximada: se redondea a 10 y no cambia por el vaivén de la gasolina en el tanque. */
     private String aaRange() {
-        float v = m.toUnit(Obd.FUEL.value * TANK_L / Cx5Car.avgFuel);
+        float v = m.toUnit(Obd.FUEL.value * TANK_L / MazdaCar.avgFuel);
         if (v < 50) aaRangeShown = (int) (v / 10) * 10;   // con poca gasolina, siempre hacia abajo y sin margen
         else if (Math.abs(v - aaRangeShown) > 12) aaRangeShown = Math.round(v / 10) * 10;
         return I18n.integer(aaRangeShown) + " " + m.unit();
@@ -189,8 +189,8 @@ final class Cx5Card {
         if (aaCarCard == null || !m.resumed || m.isFinishing() || !(m.premium && Prem.aauto())) return;
         long now = SystemClock.elapsedRealtime();
         boolean ask = now - aaCx5Asked > 60000;
-        if (ask) { aaCx5Asked = now; Cx5Car.ask(); }
-        if (!ask || Cx5Car.live(0x02) || Cx5Car.doors < 0) aaCx5Paint();   // vencido y recién preguntado: esperar la respuesta, no vaciar la tarjeta
+        if (ask) { aaCx5Asked = now; MazdaCar.ask(); }
+        if (!ask || MazdaCar.live(0x02) || MazdaCar.doors < 0) aaCx5Paint();   // vencido y recién preguntado: esperar la respuesta, no vaciar la tarjeta
         m.h.postDelayed(this, ask ? 1200 : 4000);   // lo recién contestado, sin esperar 4 s: al volver de otra app lo de antes ya venció
     }};
 }

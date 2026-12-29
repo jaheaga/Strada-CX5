@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Fork: la tarjeta del carro del tema Aauto con la foto y el velocímetro; con los datos del CX-5 va Cx5Card. Parte del tema de vickoc911 (PR #142). */
+/** Fork: la tarjeta del carro del tema Aauto con la foto y el velocímetro; con los datos del CX-5 va CarCardData. Parte del tema de vickoc911 (PR #142). */
 final class AautoCar {
     private final Main m;
 

@@ -17,10 +17,10 @@ import java.util.Locale;
  * La caja CAN le cuenta al sistema de la pantalla lo que pasa en el carro y {@code android.tw.john.TWUtil} (parte del
  * Android de Topway) lo reparte a quien se suscriba: mensaje 0x501, arg1 = código, obj = byte[]. El significado sale de
  * los archivos CarServiceConfig.xml y CarSettingConfig.xml del perfil. Aparte de
- * preguntar el estado (ver {@link #ask}), solo se envían las órdenes de Bose y las de comodidad de {@link Cx5Options#allowed}, y solo
+ * preguntar el estado (ver {@link #ask}), solo se envían las órdenes de Bose y las de comodidad de {@link MazdaOptions#allowed}, y solo
  * cuando el usuario las toca. Nada de frenado, carril, punto ciego ni límite de velocidad. En cualquier otra pantalla no hace nada.
  */
-final class Cx5Car {
+final class MazdaCar {
     private static final String TAG = "Cx5Car", NAME = "stradacx5";
     private static final int MSG = 0x501;
 
@@ -43,7 +43,7 @@ final class Cx5Car {
         }
     };
 
-    private Cx5Car() { }
+    private MazdaCar() { }
 
     private static boolean told;
 
@@ -225,7 +225,7 @@ final class Cx5Car {
 
     /** Cambia una opción de comodidad. Lo que no esté en la lista se rechaza. Quien llama comprueba que el carro esté detenido. */
     static boolean set(int code, int value) {
-        if (!Cx5Options.allowed(code, value)) { Log.w(TAG, "opción no permitida: " + code); return false; }
+        if (!MazdaOptions.allowed(code, value)) { Log.w(TAG, "opción no permitida: " + code); return false; }
         boolean ok = send(0x84, code, value);
         Log.i(TAG, String.format(Locale.US, "opción 0x%02X = %d -> %b", code, value, ok));
         return ok;

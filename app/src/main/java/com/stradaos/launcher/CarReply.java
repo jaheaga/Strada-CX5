@@ -1,8 +1,8 @@
 package com.stradaos.launcher;
 
 /** Una respuesta ELM sin cabeceras. Nunca usar texto de error ni relleno como datos. */
-final class Cx5Reply {
-    private Cx5Reply() { }
+final class CarReply {
+    private CarReply() { }
 
     static String payload(String reply) {
         if (reply == null) return null;

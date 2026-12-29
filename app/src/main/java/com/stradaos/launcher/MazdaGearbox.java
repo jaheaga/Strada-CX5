@@ -10,8 +10,8 @@ import java.io.IOException;
  * caja (7E1) con una lectura UDS 22, una vez por minuto; no se escribe nada. Contestó el 8 dic. 2026 («04 D4» = 77 °C con el motor
  * a 89 °C). La cuenta, entre 16, es la más creíble pero falta confirmarla: por eso se muestra y no da alertas.
  */
-final class Cx5Gearbox {
-    private Cx5Gearbox() { }
+final class MazdaGearbox {
+    private MazdaGearbox() { }
 
     private static final int DID = 0x1E1C;
     /** La primera pregunta espera: un corte en los primeros 90 s haría que Obd le echara la culpa a la lectura agrupada. */
@@ -33,13 +33,13 @@ final class Cx5Gearbox {
         if (elm != last) { last = elm; silent = 0; nextAt = now + FIRST; }
         if (broke || silent >= 3 || now < nextAt) return;
         nextAt = now + EVERY;
-        if (!Cx5Car.present(c)) return;
+        if (!MazdaCar.present(c)) return;
         broke = true;
         String h = elm.cmd("ATSH7E1", 1500);
         boolean moved = h.contains("OK");
         if (moved) {
             String r = elm.cmd("221E1C", 2000);
-            int a = Cx5Tires.value(r, DID, 0), b = Cx5Tires.value(r, DID, 1);
+            int a = MazdaTires.value(r, DID, 0), b = MazdaTires.value(r, DID, 1);
             float v = (a * 256 + b) / 16f;
             if (a < 0 || b < 0 || v < 1 || v > 180) silent++;
             else { silent = 0; temp = v; at = now; }

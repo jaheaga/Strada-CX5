@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Fork: la tarjeta del carro del tema Aauto. Arriba, un renglón con el estado del carro y el viaje; abajo, la velocidad y cuatro
- * cuadros con el nombre a la izquierda (en dos líneas si es largo) y el dato a la derecha. Solo dibuja: qué se muestra lo decide Cx5Card.
+ * cuadros con el nombre a la izquierda (en dos líneas si es largo) y el dato a la derecha. Solo dibuja: qué se muestra lo decide CarCardData.
  * El color es únicamente para avisar: ámbar, poner atención; rojo, grave. Lo demás va en los grises del tema.
  */
 final class CarCard {

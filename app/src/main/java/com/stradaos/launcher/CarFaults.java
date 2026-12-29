@@ -36,7 +36,7 @@ final class CarFaults {
     };
 
     /** En el hilo del escáner. */
-    static void read(android.content.Context c, Elm elm, Cx5Scan job) throws IOException {
+    static void read(android.content.Context c, Elm elm, CarScan job) throws IOException {
         StringBuilder bad = new StringBuilder(), raw = new StringBuilder();
         List<String> clean = new ArrayList<String>(), mute = new ArrayList<String>(), other = new ArrayList<String>();
         boolean stopped = false;
@@ -84,7 +84,7 @@ final class CarFaults {
             job.result = o.toString().trim();
         } finally {
             // el motor otra vez, y comprobado: si el escáner no lo confirma, se reconecta desde cero
-            if (!Cx5Tires.engine(elm) && !Cx5Tires.engine(elm)) throw new IOException("El escáner no volvió a leer el motor");
+            if (!MazdaTires.engine(elm) && !MazdaTires.engine(elm)) throw new IOException("El escáner no volvió a leer el motor");
         }
     }
 
@@ -96,7 +96,7 @@ final class CarFaults {
      * Los computadores que no están en la lista: el del freno de parqueo no aparece en ninguna parte con su dirección. A cada una se le
      * pregunta solo si está («3E 00»), que no lee ni cambia nada. Se hace una vez y se recuerda. null = se interrumpió.
      */
-    private static String search(Elm elm, Cx5Scan job) throws IOException {
+    private static String search(Elm elm, CarScan job) throws IOException {
         StringBuilder o = new StringBuilder();
         elm.cmd("ATST19", 1500);   // 100 ms por respuesta: el que está contesta mucho antes
         try {
@@ -131,7 +131,7 @@ final class CarFaults {
      * están activas (bit 0) o confirmadas (bit 3): las demás son pruebas que aún no han corrido.
      */
     static List<String> parse(String reply) {
-        String s = Cx5Reply.payload(reply);
+        String s = CarReply.payload(reply);
         if (s == null || !s.startsWith("5902") || s.length() < 6 || (s.length() - 6) % 8 != 0) return null;
         List<String> l = new ArrayList<String>();
         for (int i = 6; i + 8 <= s.length(); i += 8) {

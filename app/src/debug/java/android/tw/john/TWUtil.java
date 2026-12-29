@@ -166,7 +166,7 @@ public class TWUtil {
     /** Cambia los bits de esa opción según la tabla de la app y contesta, como el carro. */
     private static void option(int code, int v) {
         try {
-            java.lang.reflect.Field f = Class.forName("com.stradaos.launcher.Cx5Options").getDeclaredField("T");
+            java.lang.reflect.Field f = Class.forName("com.stradaos.launcher.MazdaOptions").getDeclaredField("T");
             f.setAccessible(true);
             for (String[] g : (String[][]) f.get(null)) for (String l : g) {
                 String[] p = l.split("\\|");

@@ -20,8 +20,8 @@ import android.widget.TextView;
  * Fork: el Bose del CX-5, dos botones grandes. Muestran lo que contesta el carro, no lo que se pidió: la app de fábrica lee esos dos
  * datos corridos un lugar y enseña uno por otro (medido el 22 dic. 2026). Mientras el carro no confirme, lo dicen.
  */
-final class BoseTiles {
-    private static final int[] ITEM = {Cx5Car.CENTERPOINT, Cx5Car.AUDIOPILOT};
+final class MazdaBose {
+    private static final int[] ITEM = {MazdaCar.CENTERPOINT, MazdaCar.AUDIOPILOT};
     private static final String[] NAME = {"CenterPoint", "AudioPilot"}, WHAT = {"Sonido envolvente", "Compensa el ruido de la vía"};
     private static final long WAIT = 3000;
 
@@ -41,7 +41,7 @@ final class BoseTiles {
     private final String[] told = new String[2];
     final LinearLayout view;
 
-    BoseTiles(Context c, float s, float font, int card, int text, int soft, int accent) {
+    MazdaBose(Context c, float s, float font, int card, int text, int soft, int accent) {
         this.c = c; this.s = s; this.font = font; this.text = text; this.soft = soft; this.accent = accent; off = card;
         view = new LinearLayout(c);
         for (int i = 0; i < 2; i++) {
@@ -50,15 +50,15 @@ final class BoseTiles {
             view.addView(tile(i), lp);
         }
         view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override public void onViewAttachedToWindow(View v) { attached = true; Cx5Car.onBose = heard; Cx5Car.ask(); h.postDelayed(paint, WAIT); }
-            @Override public void onViewDetachedFromWindow(View v) { attached = false; if (Cx5Car.onBose == heard) Cx5Car.onBose = null; h.removeCallbacksAndMessages(null); }
+            @Override public void onViewAttachedToWindow(View v) { attached = true; MazdaCar.onBose = heard; MazdaCar.ask(); h.postDelayed(paint, WAIT); }
+            @Override public void onViewDetachedFromWindow(View v) { attached = false; if (MazdaCar.onBose == heard) MazdaCar.onBose = null; h.removeCallbacksAndMessages(null); }
         });
         paint();
     }
 
     private final Runnable paint = new Runnable() { public void run() { paint(); } };
-    /** Contestó: Cx5Car avisa una sola vez, así que se vuelve a pedir. */
-    private final Runnable heard = new Runnable() { public void run() { if (!attached) return; Cx5Car.onBose = heard; paint(); } };
+    /** Contestó: MazdaCar avisa una sola vez, así que se vuelve a pedir. */
+    private final Runnable heard = new Runnable() { public void run() { if (!attached) return; MazdaCar.onBose = heard; paint(); } };
 
     private LinearLayout tile(final int i) {
         LinearLayout b = new LinearLayout(c);
@@ -80,26 +80,26 @@ final class BoseTiles {
 
     private void press(int i) {
         if (want[i] >= 0) return;   // ya va una orden en camino
-        int now = Cx5Car.boseState(ITEM[i]);
+        int now = MazdaCar.boseState(ITEM[i]);
         asked[i] = want[i] = now == 1 ? 0 : 1;   // sin saber cómo está, se enciende: así venía de fábrica
         since[i] = SystemClock.elapsedRealtime();
         noAnswer[i] = false;
-        if (!Cx5Car.bose(ITEM[i], want[i] == 1)) { want[i] = -1; noAnswer[i] = true; paint(); return; }
-        Cx5Car.onBose = heard;
-        Cx5Car.askLater();
+        if (!MazdaCar.bose(ITEM[i], want[i] == 1)) { want[i] = -1; noAnswer[i] = true; paint(); return; }
+        MazdaCar.onBose = heard;
+        MazdaCar.askLater();
         paint();
         h.postDelayed(paint, WAIT);
     }
 
     private void paint() {
         for (int i = 0; i < 2; i++) {
-            int now = Cx5Car.boseState(ITEM[i]);
+            int now = MazdaCar.boseState(ITEM[i]);
             if (want[i] >= 0) {
-                boolean fresh = Cx5Car.boseAt() >= since[i];
+                boolean fresh = MazdaCar.boseAt() >= since[i];
                 if (fresh && now == want[i]) want[i] = -1;
                 else if (SystemClock.elapsedRealtime() - since[i] >= WAIT - 50) { want[i] = -1; noAnswer[i] = true; }
             }
-            if (noAnswer[i] && now == asked[i] && Cx5Car.boseAt() >= since[i]) noAnswer[i] = false;   // contestó tarde
+            if (noAnswer[i] && now == asked[i] && MazdaCar.boseAt() >= since[i]) noAnswer[i] = false;   // contestó tarde
             boolean on = now == 1;
             String t = want[i] >= 0 ? "Esperando al carro…" : noAnswer[i] ? "El carro no lo confirmó" : now < 0 ? "Sin confirmar" : on ? "Encendido" : "Apagado";
             int bg = on ? accent : off, ink = on ? Color.WHITE : text;

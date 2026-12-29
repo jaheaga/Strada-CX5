@@ -679,7 +679,7 @@ public class Obd {
             long t0 = System.currentTimeMillis();
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }
-            Cx5Scan.poll(app, elm);   // fork
+            CarScan.poll(app, elm);   // fork
             int got = 0;
             boolean grouped = elm.multi;
             if (grouped) got = readGrouped(round);
@@ -715,7 +715,7 @@ public class Obd {
             }
             if (empty >= 3) { status = LIVE; statusMsg = "Conectado"; }
             empty = 0;
-            if (app != null) Cx5Gearbox.poll(app, elm);   // fork
+            if (app != null) MazdaGearbox.poll(app, elm);   // fork
             evaluate();
             if (clearRequested) {
                 clearRequested = false;
@@ -776,7 +776,7 @@ public class Obd {
 
     /** El viaje que iba (si el auto se apagó hace menos de {@link #TRIP_GAP_MS}, sigue; si no, empieza de cero). */
     private static void tripLoad() {
-        try { if (Cx5Car.present(app)) tripGap = 3 * 60000L; } catch (Throwable ignored) { }
+        try { if (MazdaCar.present(app)) tripGap = 3 * 60000L; } catch (Throwable ignored) { }
         synchronized (TRIP) {
             SharedPreferences p = prefs(app);
             long t = p.getLong("obd_trip_t", 0), now = System.currentTimeMillis();

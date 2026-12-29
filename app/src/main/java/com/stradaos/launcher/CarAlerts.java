@@ -13,7 +13,7 @@ import java.util.HashMap;
  * Fork StradaAuto: avisos por voz con lo que informa el carro (puertas, luces, freno de mano). Son una ayuda extra: no
  * reemplazan los del tablero y solo funcionan mientras StradaAuto está leyendo el GPS (en pantalla).
  */
-final class Cx5Alerts {
+final class CarAlerts {
     static final String DOOR = "cx5_al_door", BRAKE = "cx5_al_brake", BELT = "cx5_al_belt", LIGHTS = "cx5_al_lights";
     /** Desde esta velocidad se considera que el carro va andando (el GPS detenido puede marcar 2 o 3 km/h). */
     private static final float MOVING = 10;
@@ -31,42 +31,42 @@ final class Cx5Alerts {
     private static final HashMap<String, Long> said = new HashMap<String, Long>();
     private static final HashMap<String, Integer> times = new HashMap<String, Integer>();
 
-    private Cx5Alerts() { }
+    private CarAlerts() { }
 
     static boolean on(SharedPreferences p, String key) { return p.getBoolean(key, DOOR.equals(key)); }   // los demás, apagados: sus bits son probables, no comprobados
 
     /** Con cada velocidad del GPS y con cada cambio de puertas. kmh = NaN si no se sabe. Siempre en el hilo principal. */
     static void check(Context c, SharedPreferences p, float kmh) {
-        if (Cx5Car.doors < 0) return;
-        if (!Cx5Car.live(0x02)) {
+        if (MazdaCar.doors < 0) return;
+        if (!MazdaCar.live(0x02)) {
             // cada 3 s hasta que conteste: si se pierde una respuesta, el aviso de puerta abierta no puede tardar medio minuto
             if (kmh >= MOVING && SystemClock.elapsedRealtime() - lastQuery >= 3000) {
                 lastQuery = SystemClock.elapsedRealtime();
-                Cx5Car.askDoors();
+                MazdaCar.askDoors();
             }
             return;
         }
-        int d = Cx5Car.doors & Cx5Car.ANY, f = Cx5Car.flags;
+        int d = MazdaCar.doors & MazdaCar.ANY, f = MazdaCar.flags;
         if (d != lastDoors) times.remove(DOOR);
-        if (((f ^ lastFlags) & Cx5Car.BRAKE) != 0) times.remove(BRAKE);
-        if (((f ^ lastFlags) & Cx5Car.BELTS) != 0) times.remove(BELT);
+        if (((f ^ lastFlags) & MazdaCar.BRAKE) != 0) times.remove(BRAKE);
+        if (((f ^ lastFlags) & MazdaCar.BELTS) != 0) times.remove(BELT);
         lastFlags = f;
-        boolean opened = lastDoors >= 0 && (d & Cx5Car.DRIVER) != 0 && (lastDoors & Cx5Car.DRIVER) == 0;
+        boolean opened = lastDoors >= 0 && (d & MazdaCar.DRIVER) != 0 && (lastDoors & MazdaCar.DRIVER) == 0;
         if (opened) times.remove(LIGHTS);
         lastDoors = d;
         if (kmh >= MOVING) {
             // uno por vez: si el primero ya sonó hace poco o se agotó, sigue el siguiente
             if (d != 0 && on(p, DOOR) && say(c, DOOR, doorText(d))) return;
-            if ((f & Cx5Car.BRAKE) != 0 && on(p, BRAKE) && say(c, BRAKE, "Revisa el freno de mano")) return;
-            if ((f & Cx5Car.BELTS) != 0 && on(p, BELT)) say(c, BELT, "Revisa los cinturones");
-        } else if (opened && (f & Cx5Car.LIGHTS) != 0 && on(p, LIGHTS)) say(c, LIGHTS, "Las luces están encendidas");
+            if ((f & MazdaCar.BRAKE) != 0 && on(p, BRAKE) && say(c, BRAKE, "Revisa el freno de mano")) return;
+            if ((f & MazdaCar.BELTS) != 0 && on(p, BELT)) say(c, BELT, "Revisa los cinturones");
+        } else if (opened && (f & MazdaCar.LIGHTS) != 0 && on(p, LIGHTS)) say(c, LIGHTS, "Las luces están encendidas");
     }
 
     private static String doorText(int d) {
-        if (d == Cx5Car.TRUNK) return "El baúl está abierto";
-        if (d == Cx5Car.DRIVER) return "La puerta del conductor está abierta";
-        if (d == Cx5Car.PASSENGER) return "La puerta del pasajero está abierta";
-        if ((d & ~Cx5Car.REAR) == 0) return "Hay una puerta de atrás abierta";
+        if (d == MazdaCar.TRUNK) return "El baúl está abierto";
+        if (d == MazdaCar.DRIVER) return "La puerta del conductor está abierta";
+        if (d == MazdaCar.PASSENGER) return "La puerta del pasajero está abierta";
+        if ((d & ~MazdaCar.REAR) == 0) return "Hay una puerta de atrás abierta";
         return "Hay puertas abiertas";
     }
 
@@ -80,7 +80,7 @@ final class Cx5Alerts {
         lastSay = now;
         said.put(key, now);
         times.put(key, n == null ? 1 : n + 1);
-        Cx5Car.askDoors();   // para la próxima vez, el estado fresco
+        MazdaCar.askDoors();   // para la próxima vez, el estado fresco
         speak(c, text);
         return true;
     }

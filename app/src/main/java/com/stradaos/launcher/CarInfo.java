@@ -8,28 +8,28 @@ import android.widget.TextView;
  * Fork: lo que traen las páginas del carro (CarPages): el estado, el consumo del viaje, las fallas, las llantas y los avisos por voz.
  * Se crea una vez con la pantalla (`Main`); aquí solo están sus filas, sus diálogos y sus preferencias.
  */
-final class Cx5Settings {
+final class CarInfo {
     private final Main m;
 
-    Cx5Settings(Main m) { this.m = m; }
+    CarInfo(Main m) { this.m = m; }
 
     void statePage(LinearLayout body) {
         LinearLayout a = m.section(body, "Estado");
-        m.row(a, "Consumo promedio", "El del tablero: acumulado, no es de cada viaje", Cx5Car.fuelText(m.prefs.getInt("cx5_fuel", 0)), null);
+        m.row(a, "Consumo promedio", "El del tablero: acumulado, no es de cada viaje", MazdaCar.fuelText(m.prefs.getInt("cx5_fuel", 0)), null);
         cx5FuelTv = lastValue(a);
         m.row(a, "Consumo de este viaje", "Desde que se enciende el carro, con el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca",
             cx5TripRow(), new Runnable() { public void run() { cx5TripCal(); } });
         cx5TripTv = valueOf(a);
-        m.segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, m.prefs.getInt("cx5_fuel", 0), new Main.IntCb() { public void on(int i) {
+        m.segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", MazdaCar.FUEL_UNITS, m.prefs.getInt("cx5_fuel", 0), new Main.IntCb() { public void on(int i) {
             m.prefs.edit().putInt("cx5_fuel", i).apply(); m.showSettings(m.settingsCat);
         }});
         m.toggle(a, "Rotar los datos de la tarjeta", "El último cuadro va pasando por los vencimientos, la batería, el combustible y lo demás que informe el carro. Si algo está mal, se queda a la vista",
             m.prefs.getBoolean("cx5_rotate", true), new Main.IntCb() { public void on(int i) { m.prefs.edit().putBoolean("cx5_rotate", i == 1).apply(); }});
-        m.row(a, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
+        m.row(a, "Temperatura del motor", "Lo informa el carro", MazdaCar.coolantText(), null);
         cx5TempTv = lastValue(a);
-        m.row(a, "Puertas y baúl", null, Cx5Car.doorsText(), null);
+        m.row(a, "Puertas y baúl", null, MazdaCar.doorsText(), null);
         cx5DoorsTv = lastValue(a);
-        m.row(a, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { Cx5Car.ask(); cx5Later(2700); } });
+        m.row(a, "Conexión con el carro", MazdaCar.report(), "Actualizar", new Runnable() { public void run() { MazdaCar.ask(); cx5Later(2700); } });
     }
 
     void scanPage(LinearLayout body) {
@@ -43,15 +43,15 @@ final class Cx5Settings {
 
     void voicePage(LinearLayout body) {
         LinearLayout v = m.section(body, "Avisos por voz");
-        cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras StradaAuto está en pantalla", Cx5Alerts.DOOR);
-        cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", Cx5Alerts.BRAKE);
-        cx5Alert(v, "Cinturones", "Al andar · sin comprobar todavía", Cx5Alerts.BELT);
-        cx5Alert(v, "Luces encendidas", "Al abrir la puerta del conductor, aunque el motor siga encendido", Cx5Alerts.LIGHTS);
-        m.row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { if (!Cx5Alerts.speak(m, "Los avisos por voz están listos")) m.toast("Falta un motor de voz en la pantalla"); } });
+        cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras StradaAuto está en pantalla", CarAlerts.DOOR);
+        cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", CarAlerts.BRAKE);
+        cx5Alert(v, "Cinturones", "Al andar · sin comprobar todavía", CarAlerts.BELT);
+        cx5Alert(v, "Luces encendidas", "Al abrir la puerta del conductor, aunque el motor siga encendido", CarAlerts.LIGHTS);
+        m.row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { if (!CarAlerts.speak(m, "Los avisos por voz están listos")) m.toast("Falta un motor de voz en la pantalla"); } });
     }
 
     private void cx5Alert(LinearLayout card, String title, String sub, final String key) {
-        m.toggle(card, title, sub, Cx5Alerts.on(m.prefs, key), new Main.IntCb() { public void on(int i) { m.prefs.edit().putBoolean(key, i == 1).apply(); m.showSettings(m.settingsCat); } });
+        m.toggle(card, title, sub, CarAlerts.on(m.prefs, key), new Main.IntCb() { public void on(int i) { m.prefs.edit().putBoolean(key, i == 1).apply(); m.showSettings(m.settingsCat); } });
     }
 
     /**
@@ -60,7 +60,7 @@ final class Cx5Settings {
      */
     String tripFuelText() {
         float v = Obd.running() && Obd.AVG.has() && Obd.tripFresh() ? Obd.AVG.value * m.prefs.getFloat("cx5_trip_cal", 1f) : Float.NaN;
-        return Cx5Car.fuelText(v, m.prefs.getInt("cx5_fuel", 0));
+        return MazdaCar.fuelText(v, m.prefs.getInt("cx5_fuel", 0));
     }
 
     private String cx5TripRow() { return tripFuelText() + (m.prefs.contains("cx5_trip_cal") || !Obd.AVG.has() ? "" : " · sin ajustar"); }
@@ -70,10 +70,10 @@ final class Cx5Settings {
         if (!m.cx5Stopped()) { m.toast("Con el carro detenido"); return; }
         final int u = m.prefs.getInt("cx5_fuel", 0);
         final float raw = Obd.AVG.value;
-        m.askText(I18n.t("Promedio de este mismo viaje según el tablero") + " (" + Cx5Car.FUEL_UNITS[u] + ")", "", new Main.TextCb() { public void on(String x) {
+        m.askText(I18n.t("Promedio de este mismo viaje según el tablero") + " (" + MazdaCar.FUEL_UNITS[u] + ")", "", new Main.TextCb() { public void on(String x) {
             float v;
             try { v = Float.parseFloat(x.trim().replace(',', '.')); } catch (Throwable e) { m.toast("Escribe un número válido"); return; }
-            float k = Cx5Car.toL100(v, u) / raw;
+            float k = MazdaCar.toL100(v, u) / raw;
             if (Float.isNaN(k) || k < 0.4f || k > 2.5f) { m.toast("Ese número no cuadra con este viaje. Revísalo"); return; }
             m.prefs.edit().putFloat("cx5_trip_cal", k).apply();
             m.toast("Listo");
@@ -82,7 +82,7 @@ final class Cx5Settings {
         }});
     }
 
-    private Cx5Scan scan;
+    private CarScan scan;
 
     void cancelScan() {
         if (scan != null) scan.cancel();
@@ -99,7 +99,7 @@ final class Cx5Settings {
         }
         if (!m.cx5Stopped()) { m.toast("Con el carro detenido"); return; }
         if (scan != null) return;
-        final Cx5Scan job = Cx5Scan.request(tires);
+        final CarScan job = CarScan.request(tires);
         if (job == null) { m.toast("Esperando al carro…"); return; }
         scan = job;
         m.toast(tires ? "Preguntando al carro…" : "Preguntando a los computadores del carro. La primera vez tarda hasta dos minutos…");
@@ -129,10 +129,10 @@ final class Cx5Settings {
 
     void cx5LivePaint() {
         if (!CarPages.showing(m, CarPages.STATE)) return;
-        if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(Cx5Car.fuelText(m.prefs.getInt("cx5_fuel", 0))));
-        if (cx5TempTv != null) cx5TempTv.setText(I18n.t(Cx5Car.coolantText()));
+        if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(MazdaCar.fuelText(m.prefs.getInt("cx5_fuel", 0))));
+        if (cx5TempTv != null) cx5TempTv.setText(I18n.t(MazdaCar.coolantText()));
         if (cx5TripTv != null) cx5TripTv.setText(I18n.t(cx5TripRow()));
-        if (cx5DoorsTv != null) cx5DoorsTv.setText(I18n.t(Cx5Car.doorsText()));
+        if (cx5DoorsTv != null) cx5DoorsTv.setText(I18n.t(MazdaCar.doorsText()));
     }
 
     /** El texto del valor de la última fila de la tarjeta, o null. */

@@ -9,8 +9,8 @@ import java.util.Locale;
  * de OBDb (https://github.com/OBDb, CC BY-SA 4.0). Está confirmada en Mazda3 2019+, CX-30 y CX-50; en la CX-5 2019 es una
  * prueba. Al terminar, el escáner vuelve a hablarle al motor.
  */
-final class Cx5Tires {
-    private Cx5Tires() { }
+final class MazdaTires {
+    private MazdaTires() { }
 
     private static final int[] PRESSURE = {0xD922, 0xD923, 0xD924, 0xD925}, TEMP = {0xD926, 0xD927, 0xD928, 0xD929};
     /** Delantera izquierda, delantera derecha, trasera izquierda, trasera derecha. */
@@ -18,7 +18,7 @@ final class Cx5Tires {
     static final String[] WHEELS = {"Delantera izquierda", "Delantera derecha", "Trasera izquierda", "Trasera derecha"};
 
     /** En el hilo del escáner. */
-    static void read(Elm elm, Cx5Scan job) throws IOException {
+    static void read(Elm elm, CarScan job) throws IOException {
         StringBuilder raw = new StringBuilder(), out = new StringBuilder();
         int answers = 0, values = 0;
         try {
@@ -95,7 +95,7 @@ final class Cx5Tires {
 
     /** El byte número «n» (desde 0) después del código. */
     static int value(String reply, int did, int n) {
-        String s = Cx5Reply.payload(reply);
+        String s = CarReply.payload(reply);
         int at = 6 + 2 * n;
         if (s == null || !s.startsWith(String.format(Locale.US, "62%04X", did)) || at + 2 > s.length()) return -1;
         try { return Integer.parseInt(s.substring(at, at + 2), 16); } catch (NumberFormatException e) { return -1; }

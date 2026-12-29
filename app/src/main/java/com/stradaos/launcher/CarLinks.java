@@ -10,9 +10,9 @@ final class CarLinks {
     CarLinks(Main m) { this.m = m; }
 
     void start() {
-        Cx5Car.start(m);   // fork: datos del carro por la caja CAN
-        cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(m, m.prefs, m.currentKmh()); m.cx5Card.aaCx5Paint(); } };
-        Cx5Car.onDoors = cx5Doors;
+        MazdaCar.start(m);   // fork: datos del carro por la caja CAN
+        cx5Doors = new Runnable() { public void run() { CarAlerts.check(m, m.prefs, m.currentKmh()); m.carCardData.aaCx5Paint(); } };
+        MazdaCar.onDoors = cx5Doors;
         twReverse = new Runnable() { public void run() { m.winLater(TwSource.reverse() ? 0 : 400); } };
         TwSource.onReverse = twReverse;
         twSrc = new Runnable() { public void run() { if (m.isFinishing()) return; m.sourcePicker.aaSrcLook(); m.playIconLook(); } };
@@ -29,6 +29,6 @@ final class CarLinks {
         if (TwSource.onSource == twSrc) TwSource.onSource = null;
         if (Main.SDK >= 21 && MediaWatcher.onApp == twSrc) MediaWatcher.onApp = null;
         if (TwRadio.listener == twRadio) TwRadio.listener = null;
-        if (Cx5Car.onDoors == cx5Doors) { Cx5Car.onDoors = null; Cx5Alerts.stop(); }   // si ya hay otra pantalla, es de ella
+        if (MazdaCar.onDoors == cx5Doors) { MazdaCar.onDoors = null; CarAlerts.stop(); }   // si ya hay otra pantalla, es de ella
     }
 }

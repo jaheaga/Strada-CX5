@@ -10,8 +10,8 @@ import java.util.List;
  * Comparado con la app de fábrica el 22-dic-2026: limpiaparabrisas, bloqueo, desbloqueo, volumen de punto ciego y tablero
  * proyectado. Lo demás sale del archivo, que se equivoca al menos en Bose. Lo del mensaje 0x0E no está: el carro no responde.
  */
-final class Cx5Options {
-    private Cx5Options() { }
+final class MazdaOptions {
+    private MazdaOptions() { }
 
     static final String[] GROUPS = {"Seguros y puertas", "Luces", "Tablero", "Frenado y punto ciego", "Carril", "Límite de velocidad"};
 
@@ -83,7 +83,7 @@ final class Cx5Options {
     static String text(int group, int i) {
         String[] p = T[group][i].split("\\|");
         int v = value(p);
-        if (v < 0 || Cx5Car.old(message(group, i))) return "Sin confirmar";
+        if (v < 0 || MazdaCar.old(message(group, i))) return "Sin confirmar";
         String[] o = p[5].split(",");
         String t = p[5].startsWith("=") ? String.valueOf(v - Integer.parseInt(p[5].substring(1))) : v < o.length ? o[v] : "Valor desconocido (" + v + ")";
         return CHECKED.contains(p[0]) ? t : t + " · sin comprobar";
@@ -123,7 +123,7 @@ final class Cx5Options {
     }
 
     private static int value(String[] p) {
-        byte[] d = Cx5Car.settings(Integer.parseInt(p[1], 16));
+        byte[] d = MazdaCar.settings(Integer.parseInt(p[1], 16));
         int n = Integer.parseInt(p[2]), lo = Integer.parseInt(p[3]), hi = Integer.parseInt(p[4]);
         return d == null || n >= d.length ? -1 : (d[n] & 0xFF) >> lo & (1 << hi - lo + 1) - 1;
     }
