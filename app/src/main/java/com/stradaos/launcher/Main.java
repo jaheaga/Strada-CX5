@@ -649,10 +649,10 @@ public class Main extends Activity {
             v.getLocationInWindow(p);
             board.getLocationInWindow(b);
             float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
-            int col = v == aaWinBack ? 1 : !noDock && x >= aaRailX && x <= aaRailX + aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
+            int col = v == aaWinBack ? 1 : !noDock && x >= aautoLayout.aaRailX && x <= aautoLayout.aaRailX + aautoLayout.aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
             if (aautoDock.aaRailList != null && v.getParent() == aautoDock.aaRailList) return 10000000L + v.getTop();
             if (radioCard.aaRadio != null && v.getParent() == radioCard.aaRadioFavs) return 200000000L + (long) Math.max(0, y / 16) * 10000 + v.getLeft() / 10;   // también las que quedaron fuera de la fila
-            if (col == 0 && y > aaRailY + aaRailH / 2) return 20000000L + (long) y;
+            if (col == 0 && y > aautoLayout.aaRailY + aautoLayout.aaRailH / 2) return 20000000L + (long) y;
             return col * 100000000L + (long) Math.max(0, y / 16) * 10000 + (long) Math.max(0, x);
         }
         public int compare(View a, View b) { long d = at(a) - at(b); return d < 0 ? -1 : d > 0 ? 1 : 0; }
@@ -3748,7 +3748,7 @@ public class Main extends Activity {
                     place(board, videoBig, cdBodyX, cdBodyY, cdBodyW, cdBodyH);
                 } else if (premium && Prem.aauto()) {
                     // Aauto: mapa + columna derecha (la fila mínima de arriba se queda libre)
-                    float vx0 = Math.min(mapX, aaPlX), vx1 = Math.max(mapX + mapW, aaPlX + aaPlW);   // la columna puede ir a cualquier lado
+                    float vx0 = Math.min(mapX, aautoLayout.aaPlX), vx1 = Math.max(mapX + mapW, aautoLayout.aaPlX + aautoLayout.aaPlW);   // la columna puede ir a cualquier lado
                     place(board, videoBig, vx0, mapY, vx1 - vx0, boardH - 10 - mapY);
                 } else if (premium && Prem.carb()) {
                     // Carbono: tarjeta del vehículo + mapa (debajo de su barra de arriba y sin tapar la barra de apps)
@@ -7667,7 +7667,7 @@ public class Main extends Activity {
     private android.graphics.RectF winArea() {
         // fork, Aauto: la tarjeta del mapa a lo ancho y la pantalla entera a lo alto (arriba y abajo no hay nada que tocar)
         if (Prem.aauto()) return vertical ? new android.graphics.RectF(mapX, mapY, mapX + mapW, mapY + mapH)
-            : new android.graphics.RectF(aaMapX, 0, aaMapX + aaMapW, boardH);
+            : new android.graphics.RectF(aautoLayout.aaMapX, 0, aautoLayout.aaMapX + aautoLayout.aaMapW, boardH);
         float[] p = crPlaces(crRight(), crHid);
         if (vertical) return new android.graphics.RectF(0, 0, premW(), (crHid ? p[4] : p[1]) - CR_M);
         boolean rt = crRight();
@@ -7691,8 +7691,8 @@ public class Main extends Activity {
         b -= b >= o[1] + H - 1 ? edge : in;
         if (Prem.aauto() && !vertical) {
             // fork: más ancha que en Cristal
-            l = o[0] + a.left * s + aaMapPad(true) * d;
-            r = o[0] + a.right * s - aaMapPad(false) * d;
+            l = o[0] + a.left * s + aautoLayout.aaMapPad(true) * d;
+            r = o[0] + a.right * s - aautoLayout.aaMapPad(false) * d;
         }
         android.graphics.Point z = new android.graphics.Point();
         getWindowManager().getDefaultDisplay().getRealSize(z);
@@ -7749,7 +7749,7 @@ public class Main extends Activity {
     private void aaWinLook(boolean on) {
         if (aaWinBack == null) return;
         aaWinBack.setVisibility(on ? View.VISIBLE : View.GONE);
-        aaWxTop.setVisibility(on || aaMapCard ? View.VISIBLE : View.GONE);
+        aaWxTop.setVisibility(on || aautoLayout.aaMapCard ? View.VISIBLE : View.GONE);
         aaWxTop.getChildAt(0).setClickable(!on);
         aaWxLook();
         if (mapCardView != null) mapCardView.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
@@ -7905,9 +7905,9 @@ public class Main extends Activity {
             float x, y;
             if (q == null) {
                 // fork, Aauto: en la franja entre el mapa y la columna de tarjetas, a la altura de la unión de las dos tarjetas
-                boolean colLeft = aaPlX < mapX;
+                boolean colLeft = aautoLayout.aaPlX < mapX;
                 x = vertical ? mapX + 30 : colLeft ? mapX - 4 : mapX + mapW + 4;
-                y = vertical ? mapY + mapH + 4 : aaSpH > 0 ? aaSpY - 2 : boardH - 34;
+                y = vertical ? mapY + mapH + 4 : aautoLayout.aaSpH > 0 ? aautoLayout.aaSpY - 2 : boardH - 34;
             } else if (vertical) { x = crHid ? crEdgeL + 30 : q[0] + 380; y = crHid ? q[4] + crHH / 2 : q[1] + 41; }
             else { x = crHid ? q[3] + crHW / 2 : q[0] + 33; y = crHid ? q[4] - 34 : q[1] + crPH - 44; }
             fx = (board.getLeft() + x * s) / root.getWidth();
@@ -13388,117 +13388,11 @@ public class Main extends Activity {
     // el velocímetro digital, analógico o mixto a la derecha. Vertical: mapa arriba, fila de música + carro.
     // Reusa las piezas de Faro (buscador del mapa, carátula, botones de trazo) con los colores de Aauto.
 
-    private boolean aaRailLeft;
-    float aaRailX, aaRailY, aaRailW, aaRailH;
-    float aaRailTop, aaRailEnd;   // la tarjeta de la barra: de dónde a dónde va
-    private float aaTopX, aaTopY, aaTopW, aaPlX, aaPlY, aaPlW, aaPlH, aaSpX, aaSpY, aaSpW, aaSpH;
-
-    /** Alto de la barra de estado de Android, en píxeles; 0 = no se sabe. */
-    private int statusBarPx() {
-        try {
-            int id = getResources().getIdentifier("status_bar_height", "dimen", "android");
-            return id != 0 ? getResources().getDimensionPixelSize(id) : 0;
-        } catch (Throwable e) { return 0; }
-    }
-
-    boolean aaMapCard;       // el mapa propio mide lo mismo que la ventana de Waze o Maps
-    private float aaMapX, aaMapW;    // el espacio entre la barra de apps y las tarjetas; adentro va la ventana
-
-    /**
-     * Aire a cada lado de la ventana del mapa, en dp. Android se queda con los toques a unos 30 dp de la ventana, y ahí solo hay
-     * bordes de tarjetas; del lado de la barra de apps se deja más, para que sus íconos respondan (medido en el carro: 16 dp).
-     */
-    private int aaMapPad(boolean left) {
-        boolean rail = !noDock && aaRailLeft == left, col = showPlayer && playerLeft == left;
-        return rail && !col ? 16 : 5;
-    }
-
-    /** Aauto: margen de 10, barra lateral al costado (izquierda por defecto) y el resto para el mapa y la columna. */
+    /** Aauto: las medidas salen de AautoLayout; las que StradaOS usa para todos los temas se copian aquí. */
     private void aautoMetrics() {
-        aaMapCard = false;
-        float W0 = premW(), H = boardH, m = 4, gap = 4;
-
-        // Márgenes exclusivos para el dock vertical:
-        float dockEdgePad = 2; // Espacio entre el borde de la pantalla y el dock (antes usaba 'm')
-        float dockMapGap = 4;  // Espacio entre el dock y el mapa (antes usaba 'gap')
-        float aaDockW = RAIL * 0.6f;
-
-        premHeadH = 0;
-        premWide = false;
-        premPillH = 0;
-        dockTop = H;
-        cbTopH = 38;
-
-        aaRailLeft = !"right".equals(prefs.getString("rail_side", "auto"));
-        float railW = noDock ? 0 : aaDockW;
-        float cx0 = aaRailLeft ? dockEdgePad + railW + (noDock ? 0 : dockMapGap) : m;
-        float cx1 = aaRailLeft ? W0 - m : W0 - dockEdgePad - railW - (noDock ? 0 : dockMapGap);
-
-        boolean topRow = noDock || !showPlayer;
-        if (vertical) {
-            aaTopX = cx0; aaTopY = 8; aaTopW = cx1 - cx0;
-            float rowH = shortVertical ? 236 : 296;
-            float rowY = H - m - rowH;
-            aaPlX = cx0; aaPlY = rowY; aaPlH = rowH;
-            if (showCar) {
-                // La música va al lado elegido y el carro al contrario
-                float plW = (cx1 - cx0 - gap) * 0.58f;
-                if (playerLeft) {
-                    aaPlX = cx0; aaPlW = plW;
-                    aaSpX = cx0 + plW + gap; aaSpW = cx1 - cx0 - plW - gap;
-                } else {
-                    aaSpX = cx0; aaSpW = cx1 - cx0 - plW - gap;
-                    aaPlX = cx0 + aaSpW + gap; aaPlW = plW;
-                }
-                aaSpY = rowY; aaSpH = rowH;
-            } else {
-                aaPlW = cx1 - cx0;
-                aaSpX = cx0; aaSpY = rowY; aaSpW = 0; aaSpH = 0;
-            }
-            mapX = cx0; mapY = topRow ? aaTopY + cbTopH + gap : m; mapW = cx1 - cx0;
-            mapH = Math.max(120, rowY - gap - mapY);
-        } else {
-            // La columna de tarjetas (fila de arriba + música + carro abajo) va al lado elegido en
-            // «Reproductor de música» (player_side); el mapa ocupa el resto.
-            float rcW = (cx1 - cx0 - gap) * (2f / 6f), rcH = H - 2 * m;
-            float rcX = playerLeft ? cx0 : cx1 - rcW;
-            aaTopX = rcX; aaTopY = m; aaTopW = rcW;
-            float carH = showCar ? (rcH - gap) / 4f : 0;
-            float mediaY = topRow ? m + cbTopH + gap : m;
-            // fork (idea del dueño): con Waze o Maps en el inicio, la música empieza a la misma altura que esa ventana y la
-            // franja de arriba queda para la hora y los avisos de Android, que si no caen encima de la carátula
-            if (!topRow && winPkg() != null && MapWin.possible()) mediaY = Math.max(m, statusBarPx() / s);
-            aaSpX = rcX; aaSpY = H - m - carH; aaSpW = rcW; aaSpH = carH;
-            aaPlX = rcX; aaPlY = mediaY; aaPlW = rcW;
-            aaPlH = rcH - (mediaY - m) - (showCar ? gap + carH : 0);
-            float mapL = playerLeft ? rcX + rcW + gap : cx0;
-            float mapR = playerLeft ? cx1 : rcX - gap;
-            mapX = aaMapX = mapL; mapY = m; mapW = aaMapW = mapR - mapL; mapH = rcH;
-            // fork (idea del dueño): con Waze o Maps elegido, el mapa propio es una tarjeta del mismo tamaño y en el mismo lugar
-            // que esa ventana (winHole): al cambiar de uno a otro no se mueve nada, y los íconos de Android no caen encima del buscador
-            aaMapCard = !topRow && winPkg() != null && MapWin.possible();
-            if (aaMapCard) {
-                float d = getResources().getDisplayMetrics().density / s;
-                mapX += aaMapPad(true) * d;
-                mapW -= (aaMapPad(true) + aaMapPad(false)) * d;
-                mapY = Math.max(8 * d, statusBarPx() / s);
-                mapH = Math.max(120, H - 8 * d - mapY);
-            }
-        }
-        if (!noDock) {
-            aaRailX = aaRailLeft ? dockEdgePad : W0 - dockEdgePad - aaDockW;
-            aaRailY = m; aaRailW = aaDockW; aaRailH = H - 2 * m;
-            aaRailTop = aaRailY; aaRailEnd = aaRailY + aaRailH;
-            if (aaMapCard) {
-                // fork (idea del dueño): la barra es otra tarjeta, a la altura del mapa; la hora queda afuera, en la franja de los
-                // íconos de Android. Un poco más ancha, con parte del aire que se le deja a la ventana del mapa
-                aaRailTop = mapY; aaRailEnd = mapY + mapH;
-                if (aaMapPad(aaRailLeft) > 5) {   // con las otras tarjetas al lado no hay de dónde
-                    aaRailW = aaDockW + 6;
-                    aaRailX = aaRailLeft ? 3 : W0 - 3 - aaRailW;
-                }
-            }
-        }
+        aautoLayout.aautoMetrics(premW(), boardH, shortVertical);
+        premHeadH = 0; premWide = false; premPillH = 0; dockTop = boardH; cbTopH = AautoLayout.cbTopH;
+        mapX = aautoLayout.mapX; mapY = aautoLayout.mapY; mapW = aautoLayout.mapW; mapH = aautoLayout.mapH;
         cardH = mapH; rowY = mapY; insL = insR = 0;
         carX = audX = 16; audW = 248;
     }
@@ -13533,14 +13427,14 @@ public class Main extends Activity {
         wb.addView(aaWx2Tv);
         // en el renglón de la hora de Android y pegado al borde derecho de la ventana del mapa: a la izquierda van sus botones.
         // Con la app del mapa es solo para mirarlo (la barra se queda con los toques de esa franja), por eso no parece un botón
-        float wy = 4, wh = Math.max(36, statusBarPx() / s - wy);
+        float wy = 4, wh = Math.max(36, aautoLayout.statusBarPx() / s - wy);
         aaWxTop = new FrameLayout(this);
         placeWrap(aaWxTop, wb, 0, 0);
         FrameLayout.LayoutParams wl = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, (int) (wh * s), (playerLeft ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP);
         wl.leftMargin = wl.rightMargin = (int) (12 * s);   // con la música a la izquierda, el borde derecho es el de la hora de Android
         wb.setLayoutParams(wl);
         wb.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
-        float bx = vertical ? mapX : aaMapX, bw = vertical ? mapW : aaMapW, by = vertical ? mapY : wy, bh = vertical ? mapH : boardH - 2 * wy;
+        float bx = vertical ? mapX : aautoLayout.aaMapX, bw = vertical ? mapW : aautoLayout.aaMapW, by = vertical ? mapY : wy, bh = vertical ? mapH : boardH - 2 * wy;
         aaWinBack = new FrameLayout(this);
         place(board, aaWinBack, bx, by, bw, bh);
         place(board, aaWxTop, bx, by, bw, wh);
@@ -13552,59 +13446,14 @@ public class Main extends Activity {
         if (!noDock) aautoDock.buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
         if (noDock || !showPlayer) buildAautoTop();
-        if (showPlayer) aautoMedia.buildAautoMedia(aaPlX, aaPlY, aaPlW, aaPlH);
+        if (showPlayer) aautoMedia.buildAautoMedia(aautoLayout.aaPlX, aautoLayout.aaPlY, aautoLayout.aaPlW, aautoLayout.aaPlH);
         else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
-        if (showCar && aaSpW > 0) {
-            if (Cx5Car.present(this) && !vertical) cx5Card.buildAautoCx5(aaSpX, aaSpY, aaSpW, aaSpH);   // fork: los datos del carro
-            else buildAautoCar(aaSpX, aaSpY, aaSpW, aaSpH);
+        if (showCar && aautoLayout.aaSpW > 0) {
+            if (Cx5Car.present(this) && !vertical) cx5Card.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
+            else buildAautoCar(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);
         }
         aaWxLook();
         updateOilBadge();
-    }
-
-    /** Tarjeta de Aauto: redondeado translúcido con un borde fino y sombra suave como la de Faro (en claro y oscuro). */
-    FrameLayout aautoCard(float x, float y, float w, float hh) {
-        float m = 8; // margen alrededor de la tarjeta: ahí se dibuja la sombra
-        FrameLayout outer = new FrameLayout(this);
-        outer.setBackground(new AautoCardShadow(LIGHT, m * s, s));
-        place(board, outer, x - m, y - m, w + 2 * m, hh + 2 * m);
-        FrameLayout card = new FrameLayout(this);
-        GradientDrawable d = round(Aauto.glass(LIGHT), 18);
-        d.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
-        card.setBackground(d);
-        place(outer, card, m, m, w, hh);
-        return card;
-    }
-
-    /** Sombra suave de la tarjeta de Aauto: 6 capas redondeadas muy tenues (como la de Faro, en modo claro
-     *  y también en oscuro, con negro más presente). */
-    private static final class AautoCardShadow extends Drawable {
-        private final boolean light;
-        private final float m, k;
-        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.RectF b = new android.graphics.RectF();
-
-        AautoCardShadow(boolean light, float marginPx, float scale) {
-            this.light = light;
-            this.m = marginPx;
-            this.k = scale;
-        }
-
-        @Override public void draw(android.graphics.Canvas c) {
-            android.graphics.Rect bd = getBounds();
-            int col = light ? 0xFF1C2230 : 0xFF000000;
-            float a0 = light ? 0.018f : 0.03f, da = light ? 0.004f : 0.01f;
-            for (int i = 5; i >= 0; i--) {
-                float g = (i + 1) * 1.1f * k;
-                p.setColor(Aurora.a(col, a0 + (5 - i) * da));
-                b.set(bd.left + m - g, bd.top + m - g * 0.5f + 2.5f * k, bd.right - m + g, bd.bottom - m + g + 2.5f * k);
-                c.drawRoundRect(b, 18 * k + g, 18 * k + g, p);
-            }
-        }
-
-        @Override public void setAlpha(int a) { }
-        @Override public void setColorFilter(android.graphics.ColorFilter cf) { }
-        @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
     }
 
     /**
@@ -13639,7 +13488,7 @@ public class Main extends Activity {
             row.addView(gear, glp);
             gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
         }
-        place(board, row, aaTopX, aaTopY, aaTopW, cbTopH);
+        place(board, row, aautoLayout.aaTopX, aautoLayout.aaTopY, aautoLayout.aaTopW, cbTopH);
         premTopRow = row;
     }
 
@@ -13649,7 +13498,7 @@ public class Main extends Activity {
      * con el velocímetro que se elige en Ajustes → Tarjetas (digital, analógico o mixto).
      */
     private void buildAautoCar(float x, float y, float w, float hh) {
-        FrameLayout card = aautoCard(x, y, w, hh);
+        FrameLayout card = AautoCard.aautoCard(this, x, y, w, hh);
         // Fondo de la tarjeta: foto a todo lo ancho (tema oscuro: fondo_carro_b, claro: fondo_carro)
         Bitmap bgCar = asset(LIGHT ? "aauto/fondo_carro.jpg" : "aauto/fondo_carro_b.jpg");
         if (bgCar != null && bgCar.getWidth() > 1) {
@@ -15988,7 +15837,7 @@ public class Main extends Activity {
         if (aaRailClock != null) {
             String rc = I18n.sdf(h24 ? "HH:mm" : "h:mm").format(now);
             // que quepa siempre en la barra: con 24 horas y letra grande salía «18:…»
-            float full = 20 * s, room = aaRailW * s - 4 * s;
+            float full = 20 * s, room = aautoLayout.aaRailW * s - 4 * s;
             aaRailClock.setPadding(0, 0, 0, 0);
             aaRailClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, full);
             float wide = aaRailClock.getPaint().measureText(rc);
@@ -18991,8 +18840,12 @@ public class Main extends Activity {
     final RadioCard radioCard = new RadioCard(this);
     final SourcePicker sourcePicker = new SourcePicker(this);
     final DockList dockList = new DockList(this);
+    final AautoLayout aautoLayout = new AautoLayout(this);
     final AautoDock aautoDock = new AautoDock(this);
     final AautoMedia aautoMedia = new AautoMedia(this);
+
+    // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
+    boolean mapAppSet() { return winPkg() != null; }
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {

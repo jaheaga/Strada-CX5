@@ -23,7 +23,7 @@ final class AautoMedia {
      * Deslizar a los lados cambia de canción; presión larga = diagnóstico.
      */
     void buildAautoMedia(float x, float y, float w, float hh) {
-        final FrameLayout card = m.aautoCard(x, y, w, hh);
+        final FrameLayout card = AautoCard.aautoCard(m, x, y, w, hh);
         final int style = m.prefs.getInt("aa_media_style", 0);
         final boolean full = style == 0;
         // con el disco y en modo claro, lo de encima se lee sobre el cristal de la tarjeta y no sobre la carátula: va con los colores del tema

@@ -22,7 +22,7 @@ final class Cx5Card {
     private boolean aaHeadBusy;   // el renglón de arriba lo ocupa algo que está mal
 
     void buildAautoCx5(float x, float y, float w, float hh) {
-        FrameLayout card = m.aautoCard(x, y, w, hh);
+        FrameLayout card = AautoCard.aautoCard(m, x, y, w, hh);
         m.gpsTv = null; m.carGauge = null;
         m.carTv = m.tv("", 14, Main.TEXT, true);   // sin título; otros temas sí lo usan
         aaCarCard = new CarCard(card, w, hh, m.s, Main.FONT, Main.LIGHT, Main.TEXT, Main.SOFT, m.useMph() ? "mph" : "km/h");
