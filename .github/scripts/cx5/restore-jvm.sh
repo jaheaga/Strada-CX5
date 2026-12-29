@@ -28,7 +28,7 @@ package com.stradaos.launcher;
 import java.util.*;
 import java.nio.file.*;
 import android.content.*;
-class Guard {static void log(String s){}}
+class Guard {static void log(String s){System.out.println("  log: "+s);}}
 public class Restore {
  static Map<String,Object> store=new HashMap<>();
  static Object mock(Class<?> type){
@@ -37,6 +37,7 @@ public class Restore {
    String a=m.getName();
    if(a.equals("edit"))return mock(SharedPreferences.Editor.class);
    if(a.equals("getAll"))return new HashMap<>(store);
+   if(a.startsWith("get"))return store.getOrDefault(args[0],args[1]);
    if(a.startsWith("put"))changes.put((String)args[0],args[1]);
    if(a.equals("remove"))changes.put((String)args[0],null);
    if(a.equals("commit")){changes.forEach((k,v)->{if(v==null)store.remove(k);else store.put(k,v);});if(rejectCommit){rejectCommit=false;return false;}return true;}
