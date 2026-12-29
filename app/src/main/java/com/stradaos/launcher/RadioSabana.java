@@ -50,7 +50,7 @@ final class RadioSabana {
         {"10590", "Olímpica Stereo", "olimp", "olimpica.png", "4.65", "-74.08", "70"},
         {"10690", "HJUT", "hjut", "hjut.png", "4.65", "-74.08", "70"},
         {"10790", "Minuto de Dios Radio", "minut", "minutodedios.png", "4.65", "-74.08", "70"},
-        {"9630", "La Más Buena", "buena", "masbuena.jpg", "5.02", "-74.00", "35"},
+        {"9630", "Radio Esperanza", "espera", "esperanza.png", "5.02", "-74.00", "35"},
         {"10740", "Catedral Stereo", "cated", "catedral.jpg", "5.02", "-74.00", "15"},
         {"10340", "La Joya", "joya", "lajoya.jpg", "4.92", "-74.03", "35"},
         {"10640", "Luna Estéreo", "luna", "luna.png", "4.86", "-74.06", "22"},
