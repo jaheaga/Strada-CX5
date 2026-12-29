@@ -21,8 +21,8 @@ final class EqLink {
     static final int PROFILE = 0, FRONT_REAR = 42, LEFT_RIGHT = 43;
     private static final String TAG = "TwEq";
     private static final int MSG = 0x0101, ASK = 0xFF;
-    /** Cuánto se espera a que la unidad lo confirme, y lo mínimo entre una orden y la siguiente. */
-    static final long WAIT = 2000, GAP = 400;
+    /** Cuánto se espera a que la unidad lo confirme, y lo mínimo entre una orden y la siguiente. Medido en la TS10S: confirma en unos 20 ms. */
+    static final long WAIT = 2000, GAP = 80;
 
     private static TwLink link;
     private static boolean failed;
@@ -96,7 +96,7 @@ final class EqLink {
         write(a, value);
         h.removeCallbacks(again);
         h.removeCallbacks(late);
-        h.postDelayed(again, GAP);
+        h.postDelayed(again, 400);
         h.postDelayed(again, 1200);
         h.postDelayed(late, WAIT);
         page.run();

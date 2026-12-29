@@ -2633,7 +2633,7 @@ La pantalla no lo confirmó	لم تؤكد الشاشة ذلك
 La pantalla no contestó	لم ترد الشاشة
 Este chip de sonido no se maneja desde aquí	لا يمكن التحكم في شريحة الصوت هذه من هنا
 Curva aproximada	منحنى تقريبي
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	تسري التغييرات على الشاشة كلها، وليس على StradaAuto فقط. لم يُختبر في السيارة بعد.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	تسري التغييرات على الشاشة كلها، وليس على StradaAuto فقط.
 Graves	الجهير
 Medios	المتوسط
 Agudos	الحاد

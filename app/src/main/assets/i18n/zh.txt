@@ -2633,7 +2633,7 @@ La pantalla no lo confirmó	车机未确认
 La pantalla no contestó	车机没有回应
 Este chip de sonido no se maneja desde aquí	无法在此控制这种音频芯片
 Curva aproximada	近似曲线
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	更改对整个车机生效，不只是 StradaAuto。尚未在车上测试。
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	更改对整个车机生效，不只是 StradaAuto。
 Graves	低音
 Medios	中音
 Agudos	高音

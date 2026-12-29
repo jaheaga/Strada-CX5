@@ -2612,7 +2612,7 @@ La pantalla no lo confirmó	Ekran tego nie potwierdził
 La pantalla no contestó	Ekran nie odpowiedział
 Este chip de sonido no se maneja desde aquí	Tym układem dźwięku nie da się sterować stąd
 Curva aproximada	Krzywa przybliżona
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Zmiany dotyczą całego ekranu, nie tylko StradaAuto. Jeszcze nie sprawdzono w aucie.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Zmiany dotyczą całego ekranu, nie tylko StradaAuto.
 Graves	Basy
 Medios	Średnie
 Agudos	Wysokie

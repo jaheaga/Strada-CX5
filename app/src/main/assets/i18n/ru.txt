@@ -2634,7 +2634,7 @@ La pantalla no lo confirmó	Магнитола не подтвердила
 La pantalla no contestó	Магнитола не ответила
 Este chip de sonido no se maneja desde aquí	Этим звуковым чипом нельзя управлять отсюда
 Curva aproximada	Примерная кривая
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Изменения действуют на всю магнитолу, а не только на StradaAuto. В машине ещё не проверено.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Изменения действуют на всю магнитолу, а не только на StradaAuto.
 Graves	Низкие
 Medios	Средние
 Agudos	Высокие

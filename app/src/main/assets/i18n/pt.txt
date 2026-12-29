@@ -2636,7 +2636,7 @@ La pantalla no lo confirmó	A tela não confirmou
 La pantalla no contestó	A tela não respondeu
 Este chip de sonido no se maneja desde aquí	Este chip de som não é controlado por aqui
 Curva aproximada	Curva aproximada
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	As mudanças valem para toda a tela, não só para o StradaAuto. Ainda não testado no carro.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	As mudanças valem para toda a tela, não só para o StradaAuto.
 Graves	Graves
 Medios	Médios
 Agudos	Agudos

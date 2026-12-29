@@ -2633,7 +2633,7 @@ La pantalla no lo confirmó	Lo schermo non ha confermato
 La pantalla no contestó	Lo schermo non ha risposto
 Este chip de sonido no se maneja desde aquí	Questo chip audio non si gestisce da qui
 Curva aproximada	Curva approssimativa
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	Le modifiche valgono per tutto lo schermo, non solo per StradaAuto. Non ancora provato in auto.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	Le modifiche valgono per tutto lo schermo, non solo per StradaAuto.
 Graves	Bassi
 Medios	Medi
 Agudos	Alti

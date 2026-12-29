@@ -2618,7 +2618,7 @@ La pantalla no lo confirmó	A kijelző nem erősítette meg
 La pantalla no contestó	A kijelző nem válaszolt
 Este chip de sonido no se maneja desde aquí	Ez a hangchip innen nem vezérelhető
 Curva aproximada	Közelítő görbe
-Los cambios valen para toda la pantalla, no solo para StradaAuto. Sin comprobar todavía en el carro.	A módosítások az egész kijelzőre érvényesek, nem csak a StradaAutóra. Autóban még nincs kipróbálva.
+Los cambios valen para toda la pantalla, no solo para StradaAuto.	A módosítások az egész kijelzőre érvényesek, nem csak a StradaAutóra.
 Graves	Mély
 Medios	Közép
 Agudos	Magas
