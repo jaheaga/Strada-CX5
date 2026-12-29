@@ -2597,7 +2597,9 @@ La puerta del conductor está abierta	A porta do motorista está aberta
 La puerta del pasajero está abierta	A porta do passageiro está aberta
 Hay una puerta de atrás abierta	Uma porta traseira está aberta
 Hay puertas abiertas	Há portas abertas
-Los avisos de Mi CX-5 están listos	Os avisos do Meu CX-5 estão prontos
+Los avisos por voz están listos	Os avisos por voz estão prontos
+Nueva versión de StradaAuto	Nova versão do StradaAuto
+Descargando StradaAuto {}…	Baixando StradaAuto {}…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	Abriu em tela cheia, mesmo com as janelas livres ativadas. Tente nesta ordem:\n\n1. Desligue e ligue a tela. É necessário uma vez depois de ativar as janelas livres.\n2. Feche o app em Recentes e abra de novo pelo StradaOS.\n3. Tente com outro app: alguns não aceitam janelas.\n\nSe nenhum abrir em janela, sua tela não permite. Isso depende do fabricante e o StradaOS não pode mudar.
 ¿Se ven las barras de Android?	As barras do Android estão aparecendo?
 Al tener otra app en una ventana	Com outro app em uma janela

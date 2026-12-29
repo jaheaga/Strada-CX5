@@ -1,4 +1,4 @@
-# Reglas de Strada CX-5
+# Reglas de StradaAuto
 
 Complementan [CONTRIBUTING.md](../CONTRIBUTING.md) y [ramas.md](ramas.md). Valen para lo que agrega este fork.
 

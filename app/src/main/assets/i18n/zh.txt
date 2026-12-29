@@ -2594,7 +2594,9 @@ La puerta del conductor está abierta	驾驶员侧车门未关
 La puerta del pasajero está abierta	副驾驶侧车门未关
 Hay una puerta de atrás abierta	有后排车门未关
 Hay puertas abiertas	有多个车门未关
-Los avisos de Mi CX-5 están listos	我的CX-5语音提醒已就绪
+Los avisos por voz están listos	语音警报已就绪
+Nueva versión de StradaAuto	StradaAuto 新版本
+Descargando StradaAuto {}…	正在下载 StradaAuto {}…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	自由窗口已开启，但应用仍以全屏打开。请按以下顺序尝试：\n\n1. 关闭并重新开启屏幕。开启自由窗口后需要重启一次。\n2. 在“最近”中关闭该应用，再从 StradaOS 重新打开。\n3. 换一个应用试试：有些应用不支持窗口。\n\n如果都无法以窗口打开，说明您的屏幕不允许。这取决于制造商，StradaOS 无法更改。
 ¿Se ven las barras de Android?	看到 Android 的系统栏了吗？
 Al tener otra app en una ventana	当另一个应用在窗口中时

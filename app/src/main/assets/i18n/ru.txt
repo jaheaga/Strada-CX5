@@ -2595,7 +2595,9 @@ La puerta del conductor está abierta	Дверь водителя открыта
 La puerta del pasajero está abierta	Дверь пассажира открыта
 Hay una puerta de atrás abierta	Одна из задних дверей открыта
 Hay puertas abiertas	Открыто несколько дверей
-Los avisos de Mi CX-5 están listos	Оповещения моего CX-5 готовы
+Los avisos por voz están listos	Голосовые оповещения готовы
+Nueva versión de StradaAuto	Новая версия StradaAuto
+Descargando StradaAuto {}…	Загрузка StradaAuto {}…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	Приложение открылось на весь экран, хотя свободные окна включены. Попробуйте по порядку:\n\n1. Выключите и включите экран. После включения свободных окон это нужно сделать один раз.\n2. Закройте приложение в «Недавних» и снова откройте его из StradaOS.\n3. Попробуйте другое приложение: некоторые не поддерживают окна.\n\nЕсли ни одно не открывается в окне, ваш экран этого не позволяет. Это зависит от производителя, и StradaOS не может это изменить.
 ¿Se ven las barras de Android?	Видны панели Android?
 Al tener otra app en una ventana	Когда другое приложение открыто в окне

@@ -21063,7 +21063,7 @@ public class Main extends Activity {
             new Runnable() { public void run() { linkDialog("Descarga oficial", "Las únicas fuentes oficiales de StradaOS son Google Play, GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página. Esta es StradaOS en Google Play:", Updates.PLAY_URL); } });
         else row(c, "Descarga oficial", "StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página", null,
             new Runnable() { public void run() { linkDialog("Descarga oficial", "StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:", Updates.SITE_URL); } });
-        row(c, "Versión", "Strada CX-5, fork no oficial basado en StradaOS " + Updates.BASE, Updates.currentVersion(this), null);
+        row(c, "Versión", "StradaAuto, fork no oficial basado en StradaOS " + Updates.BASE, Updates.currentVersion(this), null);
         row(c, "Android de la pantalla", "Real: " + androidName(SDK) + " · ver qué funciona aquí", android.os.Build.VERSION.RELEASE + " (API " + SDK + ")", new Runnable() { public void run() { showCompat(); } });
         row(c, "ID de esta pantalla", "Te lo pedimos si escribes por un tema que ya tenías", Lic.shown(this), null);   // 2.60: también en Google Play
         row(c, "Registro de fallos", "Cierres inesperados o bloqueos de StradaOS en esta pantalla", Guard.read(this) == null ? "Sin fallos" : "Ver",
@@ -21189,7 +21189,7 @@ public class Main extends Activity {
         // con el aviso contra estafas las notas quedan un poco más bajas, para que la ventana quepa en 600 px
         box.addView(sc, new LinearLayout.LayoutParams(-1, (int) ((Updates.scamNotice(r.notes) ? 150 : 200) * s)));
         AlertDialog.Builder b = new TB(this, dlg())
-            .setTitle("Nueva versión de Strada CX-5")
+            .setTitle("Nueva versión de StradaAuto")
             .setView(box);
         if (Updates.fromFdroid(this) && !prefs.getBoolean("auto_update", false)) {
             // instalada desde una tienda: se actualiza por ahí; GitHub queda como opción explícita
@@ -21251,7 +21251,7 @@ public class Main extends Activity {
     /** Descarga el APK y abre el instalador; si esta pantalla no puede conectarse, muestra el código QR. */
     private void downloadUpdate(final Updates.Release r) {
         if (Canal.PLAY || !unknownSourcesOk()) return;   // en Play actualiza la tienda
-        final ProgressDialogLite pd = new ProgressDialogLite("Descargando Strada CX-5 " + r.version + "…");
+        final ProgressDialogLite pd = new ProgressDialogLite("Descargando StradaAuto " + r.version + "…");
         new Thread(new Runnable() { public void run() {
             File out = null;
             try {
@@ -21260,7 +21260,7 @@ public class Main extends Activity {
                 File dir = getExternalFilesDir(null);
                 if (dir == null) dir = getFilesDir();
                 dir.mkdirs();
-                out = new File(dir, "Strada-CX5-" + r.version + ".apk");
+                out = new File(dir, "StradaAuto-" + r.version + ".apk");
                 java.io.FileOutputStream os = new java.io.FileOutputStream(out);
                 os.write(data);
                 os.close();
@@ -21274,7 +21274,7 @@ public class Main extends Activity {
             final File f = out;
             runOnUiThread(new Runnable() { public void run() {
                 pd.dismiss();
-                if (f != null) installFile(f, "Strada CX-5 " + r.version);
+                if (f != null) installFile(f, "StradaAuto " + r.version);
                 else linkDialog("Descárgala desde tu celular", "Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.", r.pageUrl);
             }});
         }}).start();

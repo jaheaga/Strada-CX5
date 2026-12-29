@@ -12,7 +12,7 @@ import java.lang.reflect.Method;
 import java.util.Locale;
 
 /**
- * Fork Strada CX-5: datos del carro en pantallas Topway (TS10S) con el perfil CAN 558 (Mazda CX-5).
+ * Fork StradaAuto: datos del carro en pantallas Topway (TS10S) con el perfil CAN 558 (Mazda CX-5).
  *
  * La caja CAN le cuenta al sistema de la pantalla lo que pasa en el carro y {@code android.tw.john.TWUtil} (parte del
  * Android de Topway) lo reparte a quien se suscriba: mensaje 0x501, arg1 = código, obj = byte[]. El significado sale de

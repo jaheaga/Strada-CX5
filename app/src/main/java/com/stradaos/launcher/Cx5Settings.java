@@ -38,11 +38,11 @@ final class Cx5Settings {
         m.row(a, "Presión de llantas", "Prueba: le pregunta al carro con el escáner. Solo lee", null, new Runnable() { public void run() { cx5Tires(); } });
 
         LinearLayout v = m.section(body, "Avisos por voz");
-        cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras Strada CX-5 está en pantalla", Cx5Alerts.DOOR);
+        cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras StradaAuto está en pantalla", Cx5Alerts.DOOR);
         cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", Cx5Alerts.BRAKE);
         cx5Alert(v, "Cinturones", "Al andar · sin comprobar todavía", Cx5Alerts.BELT);
         cx5Alert(v, "Luces encendidas", "Al abrir la puerta del conductor, aunque el motor siga encendido", Cx5Alerts.LIGHTS);
-        m.row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { if (!Cx5Alerts.speak(m, "Los avisos de Mi CX-5 están listos")) m.toast("Falta un motor de voz en la pantalla"); } });
+        m.row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { if (!Cx5Alerts.speak(m, "Los avisos por voz están listos")) m.toast("Falta un motor de voz en la pantalla"); } });
     }
 
     private void cx5Alert(LinearLayout card, String title, String sub, final String key) {

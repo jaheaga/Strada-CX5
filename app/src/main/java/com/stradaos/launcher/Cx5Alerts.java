@@ -10,8 +10,8 @@ import android.util.Log;
 import java.util.HashMap;
 
 /**
- * Fork Strada CX-5: avisos por voz con lo que informa el carro (puertas, luces, freno de mano). Son una ayuda extra: no
- * reemplazan los del tablero y solo funcionan mientras Strada CX-5 está leyendo el GPS (en pantalla).
+ * Fork StradaAuto: avisos por voz con lo que informa el carro (puertas, luces, freno de mano). Son una ayuda extra: no
+ * reemplazan los del tablero y solo funcionan mientras StradaAuto está leyendo el GPS (en pantalla).
  */
 final class Cx5Alerts {
     static final String DOOR = "cx5_al_door", BRAKE = "cx5_al_brake", BELT = "cx5_al_belt", LIGHTS = "cx5_al_lights";

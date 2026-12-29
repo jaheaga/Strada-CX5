@@ -1,5 +1,5 @@
 #!/bin/bash
-# Recorre Strada CX-5 en un emulador puesto como la TS10S (1920x720, 240 ppp, Android 12) y guarda capturas y comprobaciones.
+# Recorre StradaAuto en un emulador puesto como la TS10S (1920x720, 240 ppp, Android 12) y guarda capturas y comprobaciones.
 # Uso: recorrido.sh APK CARPETA_DE_APPS SALIDA
 APK=$1; APPS=$2; OUT=$3; mkdir -p "$OUT"; R=$OUT/resumen.txt; : > "$R"
 P=com.stradacx5.launcher.debug; A=$P/com.stradaos.launcher.Main; N=0

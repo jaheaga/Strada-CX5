@@ -2594,7 +2594,9 @@ La puerta del conductor está abierta	Pintu pemandu terbuka
 La puerta del pasajero está abierta	Pintu penumpang terbuka
 Hay una puerta de atrás abierta	Salah satu pintu belakang terbuka
 Hay puertas abiertas	Beberapa pintu terbuka
-Los avisos de Mi CX-5 están listos	Makluman CX-5 saya sudah sedia
+Los avisos por voz están listos	Amaran suara sudah sedia
+Nueva versión de StradaAuto	Versi baharu StradaAuto
+Descargando StradaAuto {}…	Memuat turun StradaAuto {}…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	Ia dibuka dalam skrin penuh walaupun tetingkap bebas sudah dihidupkan. Cuba mengikut urutan ini:\n\n1. Matikan dan hidupkan skrin. Ini perlu sekali selepas menghidupkan tetingkap bebas.\n2. Tutup aplikasi dalam Terkini dan buka semula dari StradaOS.\n3. Cuba aplikasi lain: ada yang tidak menerima tetingkap.\n\nJika tiada yang dibuka dalam tetingkap, skrin anda tidak membenarkannya. Ia bergantung pada pengeluar dan StradaOS tidak boleh mengubahnya.
 ¿Se ven las barras de Android?	Bar Android kelihatan?
 Al tener otra app en una ventana	Apabila aplikasi lain berada dalam tetingkap

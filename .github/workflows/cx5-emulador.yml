@@ -1,4 +1,4 @@
-name: Emulador Strada CX-5
+name: Emulador StradaAuto
 
 # Capturas y comprobaciones en un emulador puesto como la TS10S. Corre en cada PR a cx5 y, para probar antes de abrirlo, subiendo una
 # rama desechable «emulador/…» (herramientas/emulador.sh la borra al terminar).

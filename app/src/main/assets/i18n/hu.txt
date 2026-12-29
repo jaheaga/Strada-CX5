@@ -2579,7 +2579,9 @@ La puerta del conductor está abierta	A vezetőoldali ajtó nyitva van
 La puerta del pasajero está abierta	Az utasoldali ajtó nyitva van
 Hay una puerta de atrás abierta	Az egyik hátsó ajtó nyitva van
 Hay puertas abiertas	Több ajtó nyitva van
-Los avisos de Mi CX-5 están listos	A CX-5 figyelmeztetései készen állnak
+Los avisos por voz están listos	A hangos riasztások készen állnak
+Nueva versión de StradaAuto	Új StradaAuto-verzió
+Descargando StradaAuto {}…	StradaAuto {} letöltése…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	Teljes képernyőn nyílt meg, pedig a szabad ablakok be vannak kapcsolva. Próbáld ebben a sorrendben:\n\n1. Kapcsold ki, majd be a képernyőt. A szabad ablakok bekapcsolása után egyszer szükséges.\n2. Zárd be az alkalmazást a Legutóbbiak között, és nyisd meg újra a StradaOS-ből.\n3. Próbálj másik alkalmazást: némelyik nem fogad el ablakot.\n\nHa egyik sem nyílik ablakban, a képernyőd nem engedi. Ez a gyártótól függ, a StradaOS nem tudja megváltoztatni.
 ¿Se ven las barras de Android?	Látszanak az Android sávjai?
 Al tener otra app en una ventana	Ha egy másik alkalmazás ablakban van

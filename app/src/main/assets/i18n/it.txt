@@ -2594,7 +2594,9 @@ La puerta del conductor está abierta	La portiera del conducente è aperta
 La puerta del pasajero está abierta	La portiera del passeggero è aperta
 Hay una puerta de atrás abierta	Una portiera posteriore è aperta
 Hay puertas abiertas	Ci sono portiere aperte
-Los avisos de Mi CX-5 están listos	Gli avvisi di La mia CX-5 sono pronti
+Los avisos por voz están listos	Gli avvisi vocali sono pronti
+Nueva versión de StradaAuto	Nuova versione di StradaAuto
+Descargando StradaAuto {}…	Download di StradaAuto {}…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	Si è aperta a schermo intero anche se le finestre libere sono attive. Prova in quest'ordine:\n\n1. Spegni e riaccendi lo schermo. Serve una volta dopo aver attivato le finestre libere.\n2. Chiudi l'app in Recenti e riaprila da StradaOS.\n3. Prova con un'altra app: alcune non accettano le finestre.\n\nSe nessuna si apre in finestra, il tuo schermo non lo permette. Dipende dal produttore e StradaOS non può cambiarlo.
 ¿Se ven las barras de Android?	Si vedono le barre di Android?
 Al tener otra app en una ventana	Con un'altra app in una finestra

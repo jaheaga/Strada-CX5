@@ -19,11 +19,11 @@ public class Updates {
     public static final String REPO = "StradaOS";
     public static final String REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
     /**
-     * Fork Strada CX-5: las versiones salen de nuestro repositorio. OWNER y REPO siguen siendo los de StradaOS (créditos,
+     * Fork StradaAuto: las versiones salen de nuestro repositorio. OWNER y REPO siguen siendo los de StradaOS (créditos,
      * estrella y donaciones son para su autor).
      */
     public static final String BASE = "2.60.0";   // versión de StradaOS de la que parte
-    public static final String FORK = "jaheaga/Strada-CX5", FORK_URL = "https://github.com/" + FORK;
+    public static final String FORK = "jaheaga/StradaAuto", FORK_URL = "https://github.com/" + FORK;
     public static final String RELEASES_URL = FORK_URL + "/releases/latest";
     /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */
     public static final String SITE_URL = "https://stradaos.org/";   // dominio propio desde la 2.51 (antes OWNER.github.io/REPO, que redirige)
@@ -179,7 +179,7 @@ public class Updates {
     /** Página y APK de la versión, siempre en nuestro repositorio. */
     static void links(Release r) {
         r.pageUrl = FORK_URL + "/releases/tag/v" + r.version;
-        r.apkUrl = APK_PREFIX + r.version + "/Strada-CX5-" + r.version + ".apk";
+        r.apkUrl = APK_PREFIX + r.version + "/StradaAuto-" + r.version + ".apk";
     }
 
     static boolean trustedDonate(String u) {
