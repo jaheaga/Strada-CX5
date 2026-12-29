@@ -5,24 +5,28 @@ package com.stradaos.launcher;
  * solo avisa los cambios, así que al arrancar no se sabe. Se sabe cuando:
  * - llega 0x9F1C, el aviso visto en esta unidad: manda sobre lo demás;
  * - el 0x020B dice «puesta» (si dice «quitada» no basta);
- * - sin ningún aviso, el carro lleva 3 s a más de 15 km/h: no está puesta.
- * No se olvida al dormir la pantalla: mientras StradaAuto siga abierta, el siguiente cambio llega. Con el proceso nuevo, se empieza de cero.
+ * - sin ningún aviso, el carro lleva 5 s a más de 30 km/h, con lecturas nuevas y seguidas: no está puesta.
+ * Al apagarse la pantalla se olvida: no está comprobado que los cambios lleguen mientras la unidad duerme o despierta. El ajuste
+ * REVERSE_STATUS_FOR_PROTOCOL no sirve para saberlo: solo dice si com.tw.reverse tiene puesta la ventana de la cámara, y nadie
+ * lo pone al día al arrancar.
  */
 final class ReversaSabida {
     private ReversaSabida() { }
 
-    private static final float FAST = 15;
-    private static final long FOR = 3000, GAP = 4000;
+    static final int UNKNOWN = 0, OFF = 1, ON = 2;
+    private static final float FAST = 30;
+    private static final long FOR = 5000, FRESH = 2000, GAP = 3500;
+    private static final int READINGS = 3;
     private static boolean heard, said, other, moved;
     private static long fastAt, lastAt;
-    /** Las lee TemaProvider desde otro hilo: 0 = no se sabe, 1 = quitada, 2 = puesta. */
+    private static int readings;
     private static volatile int state;
 
     /** Se llama en el hilo principal cuando cambia lo que se sabe. */
     static Runnable onChange;
 
-    static boolean known() { return state != 0; }
-    static boolean on() { return state == 2; }
+    /** UNKNOWN, OFF u ON. Se puede leer desde cualquier hilo; quien use más de un dato, que lo lea una sola vez. */
+    static int state() { return state; }
 
     /** Aviso de la unidad; «real» = 0x9F1C. */
     static void message(boolean real, boolean reverse) {
@@ -31,16 +35,25 @@ final class ReversaSabida {
         settle();
     }
 
-    /** Velocidad de ahora (NaN = sin dato), cada segundo y medio mientras no se sepa. */
-    static void speed(float kmh, long now) {
-        if (!(kmh > FAST)) { fastAt = 0; return; }
-        if (fastAt == 0 || now - lastAt > GAP) fastAt = now;
-        lastAt = now;
-        if (now - fastAt >= FOR && !moved) { moved = true; settle(); }
+    /** La última lectura de velocidad y cuándo llegó. Repetir la misma no cuenta: una sola lectura mala no puede valer por varias. */
+    static void speed(float kmh, long readAt, long now) {
+        if (readAt <= 0 || now - readAt >= FRESH || readAt == lastAt) return;
+        boolean follows = readings > 0 && readAt > lastAt && readAt - lastAt <= GAP;
+        lastAt = readAt;
+        if (!(kmh > FAST)) { readings = 0; return; }
+        if (!follows) { readings = 0; fastAt = readAt; }
+        if (++readings >= READINGS && readAt - fastAt >= FOR && !moved) { moved = true; settle(); }
+    }
+
+    /** La pantalla se apagó: hay que volver a saberlo. */
+    static void forget() {
+        heard = said = other = moved = false;
+        readings = 0;
+        settle();
     }
 
     private static void settle() {
-        int v = said || other ? 2 : heard || moved ? 1 : 0;
+        int v = said || other ? ON : heard || moved ? OFF : UNKNOWN;
         if (v == state) return;
         state = v;
         if (onChange != null) onChange.run();
