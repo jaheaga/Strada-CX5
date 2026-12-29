@@ -16561,7 +16561,7 @@ public class Main extends Activity {
 
     void showPlayerDiag() {
         String msg = "Fuente: " + (curOrigin != null ? curOrigin : "—") + " / " + (curSource != null ? curSource : "—")
-                + (SDK >= 21 && MediaWatcher.fixed != null ? "\nFuente elegida: " + MediaWatcher.fixed + (MediaWatcher.holds() ? " · con canción" : " · sin canción (automática)") : "")
+                + (SDK >= 21 && !Tw.present && MediaWatcher.fixed != null ? "\nFuente elegida: " + MediaWatcher.fixed + (MediaWatcher.holds() ? " · con canción" : " · sin canción (automática)") : "")
                 + "\nPista: " + curTitle + " — " + curArtist
                 + "\nCarátula: " + (curArt != null ? curArt.getWidth() + "x" + curArt.getHeight() : "no")
                 + "\nCarátula de internet: " + (prefs.getBoolean("cover_online", false) ? CoverFetch.lastInfo
