@@ -153,14 +153,14 @@ public class Main extends Activity {
     private LinearLayout panelWx, panelWxHours;
     private ImageView panelWxIc;
     private TextView panelWxTemp, panelWxDesc, panelWxHiLo;
-    private ImageView aaWxIc;   // Aauto: el clima va en el botón del reproductor (sustituye a la hora)
-    private TextView aaWxTemp, aaWxDesc;
+    ImageView aaWxIc;   // Aauto: el clima va en el botón del reproductor (sustituye a la hora)
+    TextView aaWxTemp, aaWxDesc;
     FrameLayout settingsView;
     int settingsCat = -1;
     TextView timeTv, dateTv, greetTv, speedTv, gpsTv, aaBtnTv, aaSubTv, trackTv, artistTv, carTv, chipTv;
     NowPlaying nowPlaying;
     private Boolean playingState;
-    private TextView sourceTv, timePosTv, mapTagTv, cpSubTv;
+    TextView sourceTv, timePosTv, mapTagTv, cpSubTv;
     private View mapTagBox, navSearchBtn, navHud, navLaneBox, topNavPill;
     private Nav.ManeuverView navTurnIc, topNavIc;
     private Nav.LaneStripView navLaneView;
@@ -171,7 +171,7 @@ public class Main extends Activity {
     private Hcn hcn;   // pantallas HCN / Hengchen (issue #5)
     private boolean askedPerms;
     static final int SDK = android.os.Build.VERSION.SDK_INT;
-    private PlayerArt playerArt;
+    PlayerArt playerArt;
     // estado de la pista
     private String curTitle, curArtist, curSource;
     Bitmap curArt;
@@ -193,7 +193,7 @@ public class Main extends Activity {
     static int btSameSkips;   // Diagnóstico del reproductor   // 2.50 (#103): última pista aceptada de una fuente que no es Bluetooth
     private BtBridge bt;
     View gpsDot;
-    private ImageView playIc;
+    ImageView playIc;
 
     private LocationManager lm;
     private long lastFix, lastFixAny, gpsStartAt;
@@ -4300,7 +4300,7 @@ public class Main extends Activity {
     }
 
     /** Detalle del clima: ahora, próximas horas y los próximos días (tocando el clima de arriba o el del panel). */
-    private void showWeatherDetail() {
+    void showWeatherDetail() {
         final Weather.Now n = weatherNow;
         if (!prefs.getBoolean("weather_on", true)) { toast("El clima está apagado en Ajustes → Mapa y clima"); return; }
         if (n == null) { toast(Double.isNaN(wLat) ? "Esperando la ubicación para el clima…" : "Cargando el clima…"); refreshWeatherNow(); return; }
@@ -11623,7 +11623,7 @@ public class Main extends Activity {
     }
 
     /** Aauto: el botón de clima del reproductor (ícono, temperatura y estado). */
-    private void renderAautoWx() {
+    void renderAautoWx() {
         Weather.Now n = weatherNow;
         if (aaWx2Tv != null) {
             // sin datos todavía (sin internet al prender): la nube y «--°», que también se puede tocar
@@ -13549,7 +13549,7 @@ public class Main extends Activity {
         if (!noDock) aautoDock.buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
         if (noDock || !showPlayer) buildAautoTop();
-        if (showPlayer) buildAautoMedia(aaPlX, aaPlY, aaPlW, aaPlH);
+        if (showPlayer) aautoMedia.buildAautoMedia(aaPlX, aaPlY, aaPlW, aaPlH);
         else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
         if (showCar && aaSpW > 0) {
             if (Cx5Car.present(this) && !vertical) cx5Card.buildAautoCx5(aaSpX, aaSpY, aaSpW, aaSpH);   // fork: los datos del carro
@@ -13652,571 +13652,6 @@ public class Main extends Activity {
         place(board, row, aaTopX, aaTopY, aaTopW, cbTopH);
         premTopRow = row;
     }
-
-    /**
-     * Tarjeta de música: la carátula ocupa toda la tarjeta (al fondo), la hora arriba a la izquierda, la canción y
-     * el artista sobre el degradado inferior y los botones anterior / reproducir / siguiente del tema clásico
-     * (mismos tamaños; el play, del color de acento). El avance va en la barra ondulada de la tarjeta.
-     * Deslizar a los lados cambia de canción; presión larga = diagnóstico.
-     */
-    private void buildAautoMedia(float x, float y, float w, float hh) {
-    final FrameLayout card = aautoCard(x, y, w, hh);
-    // Asegura que el cover y el degradado respeten las esquinas redondeadas de la tarjeta (18dp)
-    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
-        card.setClipToOutline(true);
-    }
-
-    // Estilo 2 + modo claro: la tarjeta usa el fondo del tema (sin cristal ni borde) para integrarse con el resto
-    if (LIGHT && prefs.getInt("aa_media_style", 0) == 1) {
-        card.setBackground(round(Aauto.base(LIGHT), 18));
-    }
-
-    float p = 16;
-    if (prefs.getInt("aa_media_style", 0) == 0) {
-    // ── Estilo actual: carátula a todo lo ancho de la tarjeta ──
-    playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
-    playerArt.setFill(LIGHT ? 0xFF3A3F47 : 0x26FFFFFF, 18 * s);   // en claro iba de gris claro a negro de golpe
-    place(card, playerArt, 0, 0, w, hh);
-
-    // Degradado inferior sobre el cover con esquinas inferiores redondeadas (18 * s)
-    View scrim = new View(this);
-    GradientDrawable scrimBg = new GradientDrawable(
-        GradientDrawable.Orientation.TOP_BOTTOM,
-        new int[]{0x00000000, 0xB3000000, 0xD9000000}   // fork: se lee también sobre carátulas claras
-    );
-    float rPx = 18 * s;
-    scrimBg.setCornerRadii(new float[]{0, 0, 0, 0, rPx, rPx, rPx, rPx});
-    scrim.setBackground(scrimBg);
-    place(card, scrim, 0, hh * 0.42f, w, hh * 0.58f);
-
-    if (!noDock) {
-        timeTv = tv("", 15, 0xFFF2F3F5, true);   // no se muestra: updateClock la necesita no-null (la hora la sustituye el clima)
-        // Clima en la esquina superior izquierda (sustituye a la hora): mismo estilo que el botón play
-        // (aro exterior + interior con degradado) pero sin el glow de acento y como botón normal con las
-        // esquinas redondeadas al máximo (radio = mitad de la altura, NO elipse). El ícono, la temperatura
-        // y el estado van en horizontal y el botón crece según los datos. Al tocarlo, todo el clima
-        // (como en Sport Cockpit)
-        float wxH = 48;
-        int wxInset = 2;   // grosor del aro exterior: 2 px
-        FrameLayout wxBtn = new FrameLayout(this);
-        GradientDrawable wxBg = round(0x66181A1E, wxH / 2f);
-        wxBtn.setBackground(wxBg);
-        FrameLayout wxIn = new FrameLayout(this);
-        GradientDrawable wxInBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            new int[]{0xAA767e8f, 0x883A3E44});
-        wxInBg.setCornerRadius((wxH * s) / 2f - wxInset);
-        wxInBg.setStroke(Math.max(1, (int) s), 0x33FFFFFF);
-        wxIn.setBackground(wxInBg);
-        LinearLayout wxc = new LinearLayout(this);
-        wxc.setOrientation(LinearLayout.HORIZONTAL);
-        wxc.setGravity(Gravity.CENTER_VERTICAL);
-        wxc.setPadding((int) (14 * s), 0, (int) (14 * s), 0);
-        aaWxIc = icon("cloud", 22);
-        aaWxIc.clearColorFilter();   // siempre con su aspecto de tema oscuro (sin el tint del tema claro)
-        wxc.addView(aaWxIc, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
-        aaWxTemp = tv("--°", 15, 0xFFF2F3F5, true);
-        aaWxTemp.setSingleLine(true);
-        LinearLayout.LayoutParams wxtLp = new LinearLayout.LayoutParams(-2, -2);
-        wxtLp.leftMargin = (int) (8 * s);
-        wxc.addView(aaWxTemp, wxtLp);
-        aaWxDesc = tv(I18n.t("Clima"), 12, 0xFFE6E8EC, false);
-        aaWxDesc.setSingleLine(true);
-        aaWxDesc.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams wxdLp = new LinearLayout.LayoutParams(-2, -2);
-        wxdLp.leftMargin = (int) (8 * s);
-        wxc.addView(aaWxDesc, wxdLp);
-        FrameLayout.LayoutParams wxInLp = new FrameLayout.LayoutParams(-2, (int) (wxH * s) - wxInset * 2);
-        wxInLp.gravity = Gravity.CENTER;
-        wxInLp.setMargins(wxInset, wxInset, wxInset, wxInset);   // deja ver el aro oscuro (como el play)
-        wxBtn.addView(wxIn, wxInLp);
-        FrameLayout.LayoutParams wxcLp = new FrameLayout.LayoutParams(-2, -2);
-        wxcLp.gravity = Gravity.CENTER;
-        wxIn.addView(wxc, wxcLp);
-        placeWrap(card, wxBtn, p, 8);
-        aaWxBtn = wxBtn;
-        if (winShown) wxBtn.setVisibility(View.GONE);
-        wxBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
-        renderAautoWx();
-    }
-
-    // ── Medidas y posiciones verticales desde abajo ──
-    float ps = 76;            // Diámetro total del botón Play central (incluyendo aro)
-    float bsW = 66, bsH = 60; // Botones cuadrados redondeados Prev/Next
-    float by = hh - 16 - ps;
-    float seekY = by - 36;
-    float artistY = seekY - 22;
-    float trackY = artistY - 24;
-
-    // ── Textos de canción y artista ──
-    trackTv = tv("Nada sonando", 16, 0xFFF2F3F5, true);
-    trackTv.setShadowLayer(3 * s, 0, 1 * s, 0xCC000000);
-    trackTv.setSingleLine(true);
-    trackTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
-    place(card, trackTv, p, trackY, w - 2 * p, 22);
-
-    artistTv = tv("Radio, Bluetooth o USB", 13, 0xFFE6E8EC, false);
-    artistTv.setShadowLayer(3 * s, 0, 1 * s, 0xCC000000);
-    artistTv.setSingleLine(true);
-    artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
-    place(card, artistTv, p, artistY, w - 2 * p, 18);
-
-    sourceTv = tv("", 10, MUTED, true);
-
-    // ── Barra de progreso ondulada con el color de acento (RED) ──
-    final float[] progressRef = new float[]{0f};
-    final View squigglyBar = new View(this) {
-        private final android.graphics.Paint pActive = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.Paint pTrack = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.Paint pThumb = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.Path wavePath = new android.graphics.Path();
-        private float phase = 0f;
-
-        {
-            pActive.setStyle(android.graphics.Paint.Style.STROKE);
-            pActive.setStrokeWidth(3.2f * s);
-            pActive.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-            pActive.setColor(RED); // Usa el color de acento dinámico
-
-            pTrack.setStyle(android.graphics.Paint.Style.STROKE);
-            pTrack.setStrokeWidth(2.5f * s);
-            pTrack.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-            pTrack.setColor(0x55FFFFFF);
-
-            pThumb.setStyle(android.graphics.Paint.Style.FILL);
-            pThumb.setColor(RED); // Punto indicador con el color de acento dinámico
-        }
-
-        @Override
-        protected void onDraw(android.graphics.Canvas canvas) {
-            super.onDraw(canvas);
-            float pad = 6 * s;
-            float left = pad, right = getWidth() - pad;
-            float cy = getHeight() / 2f;
-            float splitX = left + (right - left) * Math.max(0f, Math.min(1f, progressRef[0]));
-
-            if (splitX < right) {
-                canvas.drawLine(splitX, cy, right, cy, pTrack);
-            }
-
-            wavePath.reset();
-            float amp = 3.2f * s;
-            float freq = (float) (2 * Math.PI / (26f * s));
-            for (float xx = left; xx <= splitX; xx += 2f) {
-                float yy = cy + (float) Math.sin((xx - left) * freq + phase) * amp;
-                if (xx == left) wavePath.moveTo(xx, yy);
-                else wavePath.lineTo(xx, yy);
-            }
-            canvas.drawPath(wavePath, pActive);
-            canvas.drawCircle(splitX, cy, 4.8f * s, pThumb);
-
-            if (playIc != null && playIc.getTag() != null && "pause".equals(playIc.getTag())) {
-                // fork: andando se queda quieta, para no llamar la atención
-                if (!(currentKmh() >= 5)) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
-            }
-        }
-    };
-    place(card, squigglyBar, p - 4, seekY, w - 2 * (p - 4), 16);
-
-    if (prefs.getInt("aa_media_style", 0) == 0) radioCard.aaRadioBuild(card, w, hh, p, by, ps, bsW * 2 + ps + 32);   // fork: encima de la carátula y debajo de los botones
-
-    // Tiempo transcurrido y duración debajo de la barra
-    timePosTv = tv("", 12, 0xFFC9CDD4, false);
-    timePosTv.setGravity(Gravity.START);
-    place(card, timePosTv, p, seekY + 14, w - 2 * p, 18);
-
-    final TextView timeDurTv = tv("", 12, 0xFFC9CDD4, false);
-    timeDurTv.setGravity(Gravity.END);
-    place(card, timeDurTv, p, seekY + 14, w - 2 * p, 18);
-
-    timePosTv.addTextChangedListener(new android.text.TextWatcher() {
-        private boolean self = false;
-        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-        @Override public void afterTextChanged(android.text.Editable e) {
-            if (self) return;
-            String txt = e.toString().trim();
-            boolean known = txt.contains("/");
-            squigglyBar.setVisibility(known ? View.VISIBLE : View.INVISIBLE);   // fork: sin tiempo (la radio) no se dibuja un avance inventado
-            if (!known) timeDurTv.setText("");
-            if (known) {
-                String[] parts = txt.split("/");
-                String curStr = parts[0].trim();
-                String durStr = parts[1].trim();
-                timeDurTv.setText(durStr);
-                self = true;
-                e.replace(0, e.length(), curStr);
-                self = false;
-
-                long curSec = parseSec(curStr), durSec = parseSec(durStr);
-                if (durSec > 0) progressRef[0] = (float) curSec / durSec;
-                squigglyBar.invalidate();
-            }
-        }
-        private long parseSec(String t) {
-            try {
-                String[] p = t.split(":");
-                return p.length == 2 ? Long.parseLong(p[0]) * 60 + Long.parseLong(p[1]) : 0;
-            } catch (Exception ex) { return 0; }
-        }
-    });
-
-    // ── Controles inferiores semitransparentes ──
-    float gap = 16;
-    float rowW = bsW * 2 + ps + gap * 2;
-    float x0 = (w - rowW) / 2f;
-
-    // 1. Botón Anterior
-    FrameLayout prev = new FrameLayout(this);
-    GradientDrawable prevBg = round(0x52767e8f, 14);
-    prevBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
-    prev.setBackground(prevBg);
-    ImageView prevIv = icon("skip_previous", 30);
-    prevIv.setColorFilter(0xFFE0E2E6);
-    FrameLayout.LayoutParams prevLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
-    prevLp.gravity = Gravity.CENTER;
-    prev.addView(prevIv, prevLp);
-    place(card, prev, x0, by + (ps - bsH) / 2f, bsW, bsH);
-
-    // 2. Botón Play/Pause central con aro dinámico según el color de acento (RED)
-    // fork: sólido, lo que más resalta de la tarjeta
-    int playBg = LIGHT && prefs.getInt("aa_media_style", 0) == 1 ? 0xFF14161B : 0xFFFFFFFF;
-    FrameLayout play = new FrameLayout(this);
-    GradientDrawable outerRing = new GradientDrawable();
-    outerRing.setShape(GradientDrawable.OVAL);
-    outerRing.setColor(playBg);
-    play.setBackground(outerRing);
-
-    FrameLayout innerCircle = new FrameLayout(this);
-    GradientDrawable innerBg = new GradientDrawable(
-        GradientDrawable.Orientation.TOP_BOTTOM,
-        new int[]{playBg, playBg}
-    );
-    innerBg.setShape(GradientDrawable.OVAL);
-    innerCircle.setBackground(innerBg);
-    int inset = (int) (6.5f * s);
-    FrameLayout.LayoutParams innerLp = new FrameLayout.LayoutParams(
-        (int) (ps * s) - inset * 2, (int) (ps * s) - inset * 2
-    );
-    innerLp.gravity = Gravity.CENTER;
-    play.addView(innerCircle, innerLp);
-
-    playIc = icon("play_arrow", 40);
-    playIc.setColorFilter(playBg == 0xFFFFFFFF ? 0xFF14161B : 0xFFFFFFFF);
-    FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (40 * s), (int) (40 * s));
-    playIvLp.gravity = Gravity.CENTER;
-    innerCircle.addView(playIc, playIvLp);
-    place(card, play, x0 + bsW + gap, by, ps, ps);
-
-    // 3. Botón Siguiente
-    FrameLayout next = new FrameLayout(this);
-    GradientDrawable nextBg = round(0x52767e8f, 14);
-    nextBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
-    next.setBackground(nextBg);
-    ImageView nextIv = icon("skip_next", 30);
-    nextIv.setColorFilter(0xFFE0E2E6);
-    FrameLayout.LayoutParams nextLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
-    nextLp.gravity = Gravity.CENTER;
-    next.addView(nextIv, nextLp);
-    place(card, next, x0 + bsW + gap + ps + gap, by + (ps - bsH) / 2f, bsW, bsH);
-
-    // ── Eventos de clic y gestos ──
-    final View.OnClickListener goPrev = mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
-    final View.OnClickListener goNext = mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT);
-    prev.setContentDescription(I18n.t("Anterior"));
-    play.setContentDescription(I18n.t("Reproducir o pausar"));
-    next.setContentDescription(I18n.t("Siguiente"));
-    prev.setOnClickListener(goPrev);
-    play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
-    next.setOnClickListener(goNext);
-
-    card.setOnTouchListener(new View.OnTouchListener() {
-        float x0t, y0t;
-        public boolean onTouch(View v, MotionEvent e) {
-            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x0t = e.getX(); y0t = e.getY(); return false; }
-            if (e.getActionMasked() != MotionEvent.ACTION_UP) return false;
-            float dx = e.getX() - x0t, dy = e.getY() - y0t;
-            if (Math.abs(dx) < 50 * s || Math.abs(dx) < 2 * Math.abs(dy)) return false;
-            MotionEvent c = MotionEvent.obtain(e);
-            c.setAction(MotionEvent.ACTION_CANCEL);
-            v.onTouchEvent(c);
-            c.recycle();
-            (dx < 0 ? goNext : goPrev).onClick(v);
-            return true;
-        }
-    });
-    card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
-    card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
-    } else {
-    // ── Estilo 2: carátula en disco (como Sport Cockpit) en vez de a todo lo ancho;
-    // textos, barra ondulada y botones, en las mismas posiciones que el estilo actual ──
-    // ── Medidas y posiciones verticales desde abajo (idénticas al estilo actual) ──
-    float ps = 76;            // Diámetro total del botón Play central (incluyendo aro)
-    float bsW = 66, bsH = 60; // Botones cuadrados redondeados Prev/Next
-    float by = hh - 16 - ps;
-    float seekY = by - 36;
-    float artistY = seekY - 22;
-    float trackY = artistY - 24;
-
-    // Disco de carátula: anclado abajo a la línea de los textos y crece hacia arriba y hacia los
-    // lados (no hacia abajo); el borde superior se detiene justo debajo del botón de clima, casi
-    // tocándolo. Se añade antes que el clima y el botón de estilo para que esos queden sobre él
-    float d = Math.max(0, Math.min(w - 16, trackY - (noDock ? 8 : 8 + 48 + 8)));
-    playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
-    playerArt.setDisc(LIGHT ? 0xFFE3E5E9 : 0xFF2A2B32, RED);
-    place(card, playerArt, (w - d) / 2f, trackY - d, d, d);
-
-    if (!noDock) {
-        timeTv = tv("", 15, 0xFFF2F3F5, true);   // no se muestra: updateClock la necesita no-null (la hora la sustituye el clima)
-        // Clima en la esquina superior izquierda: el mismo botón que el estilo actual
-        float wxH = 48;
-        int wxInset = 2;   // grosor del aro exterior: 2 px
-        FrameLayout wxBtn = new FrameLayout(this);
-        GradientDrawable wxBg = round(0x66181A1E, wxH / 2f);
-        wxBtn.setBackground(wxBg);
-        FrameLayout wxIn = new FrameLayout(this);
-        GradientDrawable wxInBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            new int[]{0xAA767e8f, 0x883A3E44});
-        wxInBg.setCornerRadius((wxH * s) / 2f - wxInset);
-        wxInBg.setStroke(Math.max(1, (int) s), 0x33FFFFFF);
-        wxIn.setBackground(wxInBg);
-        LinearLayout wxc = new LinearLayout(this);
-        wxc.setOrientation(LinearLayout.HORIZONTAL);
-        wxc.setGravity(Gravity.CENTER_VERTICAL);
-        wxc.setPadding((int) (14 * s), 0, (int) (14 * s), 0);
-        aaWxIc = icon("cloud", 22);
-        aaWxIc.clearColorFilter();   // siempre con su aspecto de tema oscuro (sin el tint del tema claro)
-        wxc.addView(aaWxIc, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
-        aaWxTemp = tv("--°", 15, 0xFFF2F3F5, true);
-        aaWxTemp.setSingleLine(true);
-        LinearLayout.LayoutParams wxtLp = new LinearLayout.LayoutParams(-2, -2);
-        wxtLp.leftMargin = (int) (8 * s);
-        wxc.addView(aaWxTemp, wxtLp);
-        aaWxDesc = tv(I18n.t("Clima"), 12, 0xFFE6E8EC, false);
-        aaWxDesc.setSingleLine(true);
-        aaWxDesc.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams wxdLp = new LinearLayout.LayoutParams(-2, -2);
-        wxdLp.leftMargin = (int) (8 * s);
-        wxc.addView(aaWxDesc, wxdLp);
-        FrameLayout.LayoutParams wxInLp = new FrameLayout.LayoutParams(-2, (int) (wxH * s) - wxInset * 2);
-        wxInLp.gravity = Gravity.CENTER;
-        wxInLp.setMargins(wxInset, wxInset, wxInset, wxInset);   // deja ver el aro oscuro (como el play)
-        wxBtn.addView(wxIn, wxInLp);
-        FrameLayout.LayoutParams wxcLp = new FrameLayout.LayoutParams(-2, -2);
-        wxcLp.gravity = Gravity.CENTER;
-        wxIn.addView(wxc, wxcLp);
-        placeWrap(card, wxBtn, p, 8);
-        aaWxBtn = wxBtn;
-        if (winShown) wxBtn.setVisibility(View.GONE);
-        wxBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
-        renderAautoWx();
-    }
-
-    // Textos (mismas posiciones que el estilo actual); en modo claro van con los colores del tema,
-    // porque aquí se leen sobre el cristal de la tarjeta y no sobre la carátula
-    trackTv = tv("Nada sonando", 16, LIGHT ? TEXT : 0xFFF2F3F5, true);
-    if (!LIGHT) trackTv.setShadowLayer(3 * s, 0, 1 * s, 0xCC000000);
-    trackTv.setSingleLine(true);
-    trackTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
-    place(card, trackTv, p, trackY, w - 2 * p, 22);
-
-    artistTv = tv("Radio, Bluetooth o USB", 12, LIGHT ? MUTED : 0xFFB0B5BC, false);
-    if (!LIGHT) artistTv.setShadowLayer(3 * s, 0, 1 * s, 0xCC000000);
-    artistTv.setSingleLine(true);
-    artistTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
-    place(card, artistTv, p, artistY, w - 2 * p, 18);
-
-    sourceTv = tv("", 10, MUTED, true);
-
-    // ── Barra de progreso ondulada con el color de acento (RED) ──
-    final float[] progressRef = new float[]{0f};
-    final View squigglyBar = new View(this) {
-        private final android.graphics.Paint pActive = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.Paint pTrack = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.Paint pThumb = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        private final android.graphics.Path wavePath = new android.graphics.Path();
-        private float phase = 0f;
-
-        {
-            pActive.setStyle(android.graphics.Paint.Style.STROKE);
-            pActive.setStrokeWidth(3.2f * s);
-            pActive.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-            pActive.setColor(RED); // Usa el color de acento dinámico
-
-            pTrack.setStyle(android.graphics.Paint.Style.STROKE);
-            pTrack.setStrokeWidth(2.5f * s);
-            pTrack.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-            pTrack.setColor(LIGHT ? 0x55000000 : 0x55FFFFFF);
-
-            pThumb.setStyle(android.graphics.Paint.Style.FILL);
-            pThumb.setColor(RED); // Punto indicador con el color de acento dinámico
-        }
-
-        @Override
-        protected void onDraw(android.graphics.Canvas canvas) {
-            super.onDraw(canvas);
-            float pad = 6 * s;
-            float left = pad, right = getWidth() - pad;
-            float cy = getHeight() / 2f;
-            float splitX = left + (right - left) * Math.max(0f, Math.min(1f, progressRef[0]));
-
-            if (splitX < right) {
-                canvas.drawLine(splitX, cy, right, cy, pTrack);
-            }
-
-            wavePath.reset();
-            float amp = 3.2f * s;
-            float freq = (float) (2 * Math.PI / (26f * s));
-            for (float xx = left; xx <= splitX; xx += 2f) {
-                float yy = cy + (float) Math.sin((xx - left) * freq + phase) * amp;
-                if (xx == left) wavePath.moveTo(xx, yy);
-                else wavePath.lineTo(xx, yy);
-            }
-            canvas.drawPath(wavePath, pActive);
-            canvas.drawCircle(splitX, cy, 4.8f * s, pThumb);
-
-            if (playIc != null && playIc.getTag() != null && "pause".equals(playIc.getTag())) {
-                // fork: andando se queda quieta, para no llamar la atención
-                if (!(currentKmh() >= 5)) { phase -= 0.12f; postInvalidateDelayed(40); } else postInvalidateDelayed(1000);
-            }
-        }
-    };
-
-    place(card, squigglyBar, p - 4, seekY, w - 2 * (p - 4), 16);
-
-    // Tiempo transcurrido y duración debajo de la barra (colores del tema en modo claro: se leen
-    // sobre el cristal, no sobre la carátula)
-    timePosTv = tv("", 12, LIGHT ? MUTED : 0xFFC9CDD4, false);
-    timePosTv.setGravity(Gravity.START);
-    place(card, timePosTv, p, seekY + 14, w - 2 * p, 18);
-
-    final TextView timeDurTv = tv("", 12, LIGHT ? MUTED : 0xFFC9CDD4, false);
-    timeDurTv.setGravity(Gravity.END);
-    place(card, timeDurTv, p, seekY + 14, w - 2 * p, 18);
-
-    timePosTv.addTextChangedListener(new android.text.TextWatcher() {
-        private boolean self = false;
-        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-        @Override public void afterTextChanged(android.text.Editable e) {
-            if (self) return;
-            String txt = e.toString().trim();
-            boolean known = txt.contains("/");
-            squigglyBar.setVisibility(known ? View.VISIBLE : View.INVISIBLE);   // fork: sin tiempo (la radio) no se dibuja un avance inventado
-            if (!known) timeDurTv.setText("");
-            if (known) {
-                String[] parts = txt.split("/");
-                String curStr = parts[0].trim();
-                String durStr = parts[1].trim();
-                timeDurTv.setText(durStr);
-                self = true;
-                e.replace(0, e.length(), curStr);
-                self = false;
-
-                long curSec = parseSec(curStr), durSec = parseSec(durStr);
-                if (durSec > 0) progressRef[0] = (float) curSec / durSec;
-                squigglyBar.invalidate();
-            }
-        }
-        private long parseSec(String t) {
-            try {
-                String[] p = t.split(":");
-                return p.length == 2 ? Long.parseLong(p[0]) * 60 + Long.parseLong(p[1]) : 0;
-            } catch (Exception ex) { return 0; }
-        }
-    });
-
-    // ── Controles inferiores semitransparentes (los mismos que el estilo actual); en modo claro
-    // los iconos van con el color del tema porque los botones se leen sobre el cristal ──
-    float gap = 16;
-    float rowW = bsW * 2 + ps + gap * 2;
-    float x0 = (w - rowW) / 2f;
-
-    // 1. Botón Anterior
-    FrameLayout prev = new FrameLayout(this);
-    GradientDrawable prevBg = round(0x52767e8f, 14);
-    prevBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
-    prev.setBackground(prevBg);
-    ImageView prevIv = icon("skip_previous", 30);
-    prevIv.setColorFilter(LIGHT ? ICON : 0xFFE0E2E6);
-    FrameLayout.LayoutParams prevLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
-    prevLp.gravity = Gravity.CENTER;
-    prev.addView(prevIv, prevLp);
-    place(card, prev, x0, by + (ps - bsH) / 2f, bsW, bsH);
-
-    // 2. Botón Play/Pause central con aro dinámico según el color de acento (RED)
-    // fork: sólido, lo que más resalta de la tarjeta
-    int playBg = LIGHT && prefs.getInt("aa_media_style", 0) == 1 ? 0xFF14161B : 0xFFFFFFFF;
-    FrameLayout play = new FrameLayout(this);
-    GradientDrawable outerRing = new GradientDrawable();
-    outerRing.setShape(GradientDrawable.OVAL);
-    outerRing.setColor(playBg);
-    play.setBackground(outerRing);
-
-    FrameLayout innerCircle = new FrameLayout(this);
-    GradientDrawable innerBg = new GradientDrawable(
-        GradientDrawable.Orientation.TOP_BOTTOM,
-        new int[]{playBg, playBg}
-    );
-    innerBg.setShape(GradientDrawable.OVAL);
-    innerCircle.setBackground(innerBg);
-    int inset = (int) (6.5f * s);
-    FrameLayout.LayoutParams innerLp = new FrameLayout.LayoutParams(
-        (int) (ps * s) - inset * 2, (int) (ps * s) - inset * 2
-    );
-    innerLp.gravity = Gravity.CENTER;
-    play.addView(innerCircle, innerLp);
-
-    playIc = icon("play_arrow", 40);
-    playIc.setColorFilter(playBg == 0xFFFFFFFF ? 0xFF14161B : 0xFFFFFFFF);
-    FrameLayout.LayoutParams playIvLp = new FrameLayout.LayoutParams((int) (40 * s), (int) (40 * s));
-    playIvLp.gravity = Gravity.CENTER;
-    innerCircle.addView(playIc, playIvLp);
-    place(card, play, x0 + bsW + gap, by, ps, ps);
-
-    // 3. Botón Siguiente
-    FrameLayout next = new FrameLayout(this);
-    GradientDrawable nextBg = round(0x52767e8f, 14);
-    nextBg.setStroke(Math.max(1, (int) s), 0x26FFFFFF);
-    next.setBackground(nextBg);
-    ImageView nextIv = icon("skip_next", 30);
-    nextIv.setColorFilter(LIGHT ? ICON : 0xFFE0E2E6);
-    FrameLayout.LayoutParams nextLp = new FrameLayout.LayoutParams((int) (30 * s), (int) (30 * s));
-    nextLp.gravity = Gravity.CENTER;
-    next.addView(nextIv, nextLp);
-    place(card, next, x0 + bsW + gap + ps + gap, by + (ps - bsH) / 2f, bsW, bsH);
-
-    // ── Eventos de clic y gestos ──
-    final View.OnClickListener goPrev = mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
-    final View.OnClickListener goNext = mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT);
-    prev.setContentDescription(I18n.t("Anterior"));
-    play.setContentDescription(I18n.t("Reproducir o pausar"));
-    next.setContentDescription(I18n.t("Siguiente"));
-    prev.setOnClickListener(goPrev);
-    play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
-    next.setOnClickListener(goNext);
-
-    card.setOnTouchListener(new View.OnTouchListener() {
-        float x0t, y0t;
-        public boolean onTouch(View v, MotionEvent e) {
-            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { x0t = e.getX(); y0t = e.getY(); return false; }
-            if (e.getActionMasked() != MotionEvent.ACTION_UP) return false;
-            float dx = e.getX() - x0t, dy = e.getY() - y0t;
-            if (Math.abs(dx) < 50 * s || Math.abs(dx) < 2 * Math.abs(dy)) return false;
-            MotionEvent c = MotionEvent.obtain(e);
-            c.setAction(MotionEvent.ACTION_CANCEL);
-            v.onTouchEvent(c);
-            c.recycle();
-            (dx < 0 ? goNext : goPrev).onClick(v);
-            return true;
-        }
-    });
-    card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } });
-    card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
-    }
-
-    sourcePicker.aaSrcBuild(card, p);
-    renderTrack();
-}
 
     /**
      * Tarjeta del carro: la foto de Ajustes → Tu vehículo a la izquierda (como en el tema clásico: marcador con el
@@ -15755,7 +15190,7 @@ public class Main extends Activity {
             .show();
     }
 
-    private void openMusicApp() {
+    void openMusicApp() {
         if (notifHint && wantsNotifAccess()) { askNotifAccess(); return; }
         if (launchSaved("music_app")) return;
         if (NwdMusic.present && NwdMusic.ORIGIN.equals(curOrigin) && launchPkg(NwdMusic.PKG)) return;   // 2.56.1: solo NWD
@@ -16975,7 +16410,7 @@ public class Main extends Activity {
         updateMapTag();
     }
 
-    private View.OnClickListener mediaClick(final int code) {
+    View.OnClickListener mediaClick(final int code) {
         return new View.OnClickListener() {
             public void onClick(View v) {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
@@ -17489,7 +16924,7 @@ public class Main extends Activity {
         return NotifArt.lastPosMs + (Boolean.FALSE.equals(NotifArt.lastPlaying) ? 0 : age);
     }
 
-    private void showPlayerDiag() {
+    void showPlayerDiag() {
         String msg = "Fuente: " + (curOrigin != null ? curOrigin : "—") + " / " + (curSource != null ? curSource : "—")
                 + "\nPista: " + curTitle + " — " + curArtist
                 + "\nCarátula: " + (curArt != null ? curArt.getWidth() + "x" + curArt.getHeight() : "no")
@@ -17716,7 +17151,7 @@ public class Main extends Activity {
         return (sec / 60) + ":" + (sec % 60 < 10 ? "0" : "") + (sec % 60);
     }
 
-    private void renderTrack() {
+    void renderTrack() {
         if (trackTv == null) return;
         if (curTitle == null && curArtist == null) {
             notifHint = wantsNotifAccess();
@@ -19594,6 +19029,7 @@ public class Main extends Activity {
     final SourcePicker sourcePicker = new SourcePicker(this);
     final DockList dockList = new DockList(this);
     final AautoDock aautoDock = new AautoDock(this);
+    final AautoMedia aautoMedia = new AautoMedia(this);
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {
