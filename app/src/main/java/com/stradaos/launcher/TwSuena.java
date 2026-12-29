@@ -10,25 +10,29 @@ import android.os.SystemClock;
  * mandar el tiempo aunque el audio siga.
  *
  * Lo primero lo dice el tiempo, si avanza después de la supuesta pausa. Para lo segundo se le pregunta a Android si hay música
- * sonando. Medido en el carro: sonando, siempre «sí»; en pausa, «no», pero tarda hasta 8 s en decirlo. Como la voz del mapa u otra
- * app también la hacen sonar, solo vale con el celular como fuente, sin llamada, sin otra app sonando y si se mantiene un rato.
+ * sonando. Medido en el carro: sonando, siempre «sí»; callada, «no», pero tarda entre 2 y 12 s en decirlo. Como la voz del mapa u
+ * otra app también la hacen sonar, solo vale con el celular como fuente, sin llamada, sin otra app sonando y si se mantiene 20 s:
+ * más que una frase corta y lo que tarda en callarse. La llamada la dice com.tw.bt: el modo de audio de Android no cambia (29 dic.).
  */
 final class TwSuena {
     private TwSuena() { }
 
-    private static final long MOVES = 3000, SURE = 10000, TAP = 15000, GAP = 5000;
-    private static long movedAt, pausedAt, tapAt, since, lookedAt;
+    private static final long MOVES = 3000, SURE = 20000, GAP = 5000;
+    private static long movedAt, pausedAt, since, lookedAt;
     private static int quiet;
-    private static boolean on, news;
+    private static boolean on, news, call;
 
     /** Avanzó el tiempo de la canción: eso sí es seguro. */
-    static void moved(long now) { movedAt = now; since = 0; on = false; }
+    static void moved(long now) { movedAt = now; since = 0; on = call = false; }
 
     /** Se tocó la pausa en la tarjeta: se le cree al dedo mientras el audio termina de callarse. */
-    static void tapped(long now) { tapAt = now; since = 0; if (on) { on = false; news = true; } }
+    static void tapped(long now) { since = now; lookedAt = now; if (on) { on = false; news = true; } }
 
     /** Se desconectó el celular. */
-    static void gone() { movedAt = pausedAt = since = 0; on = news = false; }
+    static void gone() { movedAt = pausedAt = since = 0; on = news = call = false; }
+
+    /** Aviso de llamada de com.tw.bt: 0 = libre; lo demás, timbra, marca o se habla. */
+    static void call(int state) { call = state != 0; since = 0; }
 
     /** Suena aunque com.tw.bt diga que no y ya no mande el tiempo. */
     static boolean on() { return on; }
@@ -45,11 +49,13 @@ final class TwSuena {
     static boolean tick(boolean ready, boolean active, long now) {
         boolean was = on, tell = news;
         news = false;
+        // con el inicio tapado no se mira: lo que se sabía solo sigue valiendo si todavía hay audio
+        if (now - lookedAt > GAP) { since = 0; if (!active) on = false; }
         if (!ready || movedAt > 0 && now - movedAt < MOVES) { since = 0; if (!ready) on = false; }
         else if (active) {
-            if (since == 0 || now - lookedAt > GAP) since = now;
+            if (since == 0) since = now;
             quiet = 0;
-            if (now - since >= SURE && now - movedAt >= MOVES + SURE && (tapAt == 0 || now - tapAt >= TAP)) on = true;
+            if (now - since >= SURE && now - movedAt >= MOVES + SURE) on = true;
         } else { since = 0; if (++quiet >= 2) on = false; }   // entre dos canciones hay un instante callado
         lookedAt = now;
         return tell || on != was;
@@ -59,7 +65,7 @@ final class TwSuena {
         if (!Tw.present || Main.SDK < 21) return false;
         try {
             AudioManager a = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
-            boolean ready = TwSource.isBt() && a.getMode() == AudioManager.MODE_NORMAL && !MediaWatcher.otherPlaying(Tw.PKG);
+            boolean ready = TwSource.isBt() && !call && a.getMode() == AudioManager.MODE_NORMAL && !MediaWatcher.otherPlaying(Tw.PKG);
             boolean changed = tick(ready, ready && a.isMusicActive(), SystemClock.elapsedRealtime());
             if (changed) android.util.Log.i("TwSuena", on ? "com.tw.bt dice pausa, pero la música suena" : "ya no suena");
             return changed;
