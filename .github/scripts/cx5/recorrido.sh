@@ -197,7 +197,10 @@ for MODO in oscuro claro; do
   adb shell input keyevent BACK; sleep 3
   toca $ANDROID 3; sleep 2; foto $MODO-boton-android 0
   arriba | grep -q settings && echo "BIEN  | $MODO: el botón Android abre los ajustes de Android" >> "$R" || echo "FALLA | $MODO: el botón Android abrió $(arriba)" >> "$R"
-  adb shell input keyevent HOME; sleep 6
+  # al volver de otra app: las fotos son del momento en que la hora propia se encimaba con el botón Atrás; ya quieto, queda una sola
+  adb shell input keyevent HOME; for i in 1 2 3 4; do foto $MODO-volviendo-$i 0; done; sleep 4
+  adb logcat -c; hook ventana:info 3; H=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'horas=[0-9]' | tail -1)
+  [ "$H" = horas=1 ] && echo "BIEN  | $MODO: una sola hora al volver de otra app" | tee -a "$R" || echo "FALLA | $MODO: al volver de otra app, $H" | tee -a "$R"
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
