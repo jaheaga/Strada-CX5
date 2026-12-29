@@ -106,6 +106,13 @@ public class Check {
   ok("demo multiframe with padding",CarFaults.parse("00B\r0:5902FF512A77\r1:09C0010008AAAA").size()==2);
   String[] broken={"5902","007\r0:5902FF1234","00B\r0:5902FF12340009","00B\r0:5902FF512A77\r2:09C0010008AAAA","5902FF12","5902FF\rNODATA","7F1931","5902FF\r5902FF"};
   for(String r:broken)ok("reject "+r.replace('\r',' '),CarFaults.parse(r)==null);
+  // tal como contestaron en el carro el 28 dic. 2026
+  ok("737 pide esperar y luego contesta",CarFaults.parse("7F1978\r00F\r0:5902CAF00049\r1:40942900409A55\r2:00400000000000").isEmpty());
+  ok("esperar y luego una falla",CarFaults.parse("7F1978\r7F1978\r59027B4023622B").size()==1);
+  ok("solo pide esperar",CarFaults.parse("7F1978")==null);
+  ok("760 real",CarFaults.parse("59027B4023622B").get(0).startsWith("C0023-62"));
+  ok("756 real",CarFaults.parse("5902CB50206808").get(0).startsWith("C1020-68"));
+  ok("726 real, seis tramas",CarFaults.parse("02F\r0:59024A908788\r1:40908888409092\r2:1140909A124090\r3:A8124093D21240\r4:9C841240C00188\r5:40C1646840C298\r6:6840F000564000").isEmpty());
   ok("gearbox valid",Cx5Tires.value("621E1C04D4",0x1e1c,1)==212);
   ok("no fabricated byte",Cx5Tires.value("621E1C04\rNO DATA",0x1e1c,1)==-1);
   ok("correct fourth tire",Cx5Tires.value("62C901ABACADAE",0xc901,3)==174);
