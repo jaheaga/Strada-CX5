@@ -82,6 +82,7 @@ public class TWUtil {
             int c = ((byte[]) o)[0], v = ((byte[]) o)[1], bit = c == 0x50 ? 2 : c == 0x51 ? 1 : 0, was = bose;
             bose = v != 0 ? bose | bit : bose & ~bit;
             if (bose != was) can(0x0D);
+            if (bit == 0) option(c & 0xFF, v);
         }
         else if (what == 0x010A && a == 0xFF) send(0x010A, 0, 0, "Ts10.2.1-100-10-A7E99D-260101");
         else if (what == 0x0101 && a == 0xFF) send(0x0101, 0, 0, new byte[60]);
@@ -140,9 +141,28 @@ public class TWUtil {
         ui.postDelayed(this, 3000);
     } };
 
+    /** Lo que informa el carro de sus opciones, como el 22 dic. 2026; el tercer byte de 0x0D es el Bose. */
+    private static final byte[] set9 = {(byte) 0xB4, 0x65, 0x34, (byte) 0x92, 13, 20, 2, 0}, setD = {(byte) 0x8C, 8, 0};
+
+    /** Cambia los bits de esa opción según la tabla de la app y contesta, como el carro. */
+    private static void option(int code, int v) {
+        try {
+            java.lang.reflect.Field f = Class.forName("com.stradaos.launcher.Cx5Options").getDeclaredField("T");
+            f.setAccessible(true);
+            for (String[] g : (String[][]) f.get(null)) for (String l : g) {
+                String[] p = l.split("\\|");
+                if (p.length < 7 || Integer.parseInt(p[6], 16) != code) continue;
+                byte[] d = "09".equals(p[1]) ? set9 : setD;
+                int n = Integer.parseInt(p[2]), lo = Integer.parseInt(p[3]), hi = Integer.parseInt(p[4]), m = (1 << hi - lo + 1) - 1 << lo;
+                d[n] = (byte) (d[n] & ~m | v << lo & m);
+                can(Integer.parseInt(p[1], 16));
+            }
+        } catch (Exception e) { Log.w("TWSIM", "opción: " + e); }
+    }
+
     private static void can(int code) {
         byte[] d = code == 0x02 ? new byte[]{(byte) doors, (byte) flags} : code == 0x0B ? new byte[]{0, 95} : code == 0x11 ? new byte[]{(byte) 128}
-            : code == 0x10 ? new byte[]{1, 0, 0x0A, 0x2A} : code == 0x0D ? new byte[]{0, 0, (byte) bose} : null;
+            : code == 0x10 ? new byte[]{1, 0, 0x0A, 0x2A} : code == 0x0D ? new byte[]{setD[0], setD[1], (byte) bose} : code == 0x09 ? set9.clone() : null;
         if (d != null) send(CAN, code, d.length, d);
     }
 

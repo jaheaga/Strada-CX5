@@ -183,6 +183,9 @@ final class Cx5Car {
         return t != null && SystemClock.elapsedRealtime() - t < ms;
     }
 
+    /** Cuándo llegó ese mensaje por última vez (elapsedRealtime); 0 = nunca. */
+    static long heardAt(int code) { Long t = seen.get(code); return t == null ? 0 : t; }
+
     /** Se preguntó por ese mensaje y no llegó ninguna respuesta. */
     static boolean old(int code) {
         Long t = seen.get(code);
