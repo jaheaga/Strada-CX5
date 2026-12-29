@@ -11,6 +11,8 @@ final class Cx5Reply {
         for (String row : reply.split("[\\r\\n]+")) {
             String s = row.trim().replace(" ", "");
             if (s.length() == 0) continue;
+            // «7F xx 78» = «espera, ya te contesto»: la respuesta viene en los renglones de abajo (el 737 de este carro, 28 dic. 2026)
+            if (size < 0 && data.length() == 0 && s.matches("7F[0-9A-F]{2}78")) continue;
             if (size < 0 && data.length() == 0 && s.matches("[0-9A-F]{3}")) {
                 size = Integer.parseInt(s, 16) * 2;
                 continue;
