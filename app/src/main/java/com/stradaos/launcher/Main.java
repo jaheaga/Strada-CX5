@@ -103,7 +103,7 @@ public class Main extends Activity {
     private final HashMap<String, Bitmap> iconCache = new HashMap<String, Bitmap>();
 
     private FrameLayout root;
-    private FrameLayout board;
+    FrameLayout board;
     private FrameLayout drawer;
     float s = 1f;
     private int builtW, builtH;
@@ -112,7 +112,7 @@ public class Main extends Activity {
     // ── diseño del inicio (Bloque 2) ──
     /** Ancho de la barra lateral de botones (modo «Lateral»). */
     static final float RAIL = 96;
-    private boolean sideDock, compactDock, playerLeft, showCar, showMap, railLeft, dockLabels, showPlayer, carSpeed, oilHome, noDock;
+    boolean sideDock, compactDock, playerLeft, showCar, showMap, railLeft, dockLabels, showPlayer, carSpeed, oilHome, noDock;
     int dockCount = 7;
     /** Tamaño de la letra (2.19, Tinoyevski #18): multiplica todos los textos. 1 = el de siempre. */
     static float FONT = 1f;
@@ -123,7 +123,7 @@ public class Main extends Activity {
      * tenga la pantalla: arriba el mapa grande, debajo la tarjeta del vehículo y el reproductor, y abajo la barra.
      * En horizontal mapY = rowY = 64 y mapH = cardH, o sea, todo queda como siempre.
      */
-    private boolean vertical;
+    boolean vertical;
     private float mapY = 64, mapH = 380, rowY = 64;
     /** Vertical con solo la tarjeta del vehículo: flota sobre una esquina del mapa y los botones del mapa le dejan sitio. */
     private float insL, insR;
@@ -133,7 +133,7 @@ public class Main extends Activity {
     private TextView topSpeedTv, topOilTv;
     Gauge carGauge, mapGauge;
     private View mapGaugeBox;   // velocímetro del mapa en una esquina de abajo: baja junto con el panel
-    private ImageView wifiIc, btIc;
+    ImageView wifiIc, btIc;
     /** Reproductor vertical (tarjeta alta, p. ej. con la barra lateral): carátula y botones más grandes. */
     private boolean tallPlayer;
     /** Escala de 1024x600 para Ajustes, el cajón y sus ventanas: con la barra lateral el inicio se agranda, pero
@@ -372,7 +372,7 @@ public class Main extends Activity {
 
     // ───────────────────────── audio Bluetooth ─────────────────────────
 
-    private boolean clwBt;
+    boolean clwBt;
     /** true cuando «Audio Bluetooth» fue la última app de fuente al frente (el sistema le dio el sonido). */
     private boolean btRouted;
     private long lastBtConnect, lastBtOpen;
@@ -649,7 +649,7 @@ public class Main extends Activity {
             board.getLocationInWindow(b);
             float x = (p[0] - b[0] + v.getWidth() / 2f) / s, y = (p[1] - b[1] + v.getHeight() / 2f) / s;
             int col = v == aaWinBack ? 1 : !noDock && x >= aaRailX && x <= aaRailX + aaRailW ? 0 : x >= mapX && x <= mapX + mapW ? 1 : 2;
-            if (aaRailList != null && v.getParent() == aaRailList) return 10000000L + v.getTop();
+            if (aautoDock.aaRailList != null && v.getParent() == aautoDock.aaRailList) return 10000000L + v.getTop();
             if (radioCard.aaRadio != null && v.getParent() == radioCard.aaRadioFavs) return 200000000L + (long) Math.max(0, y / 16) * 10000 + v.getLeft() / 10;   // también las que quedaron fuera de la fila
             if (col == 0 && y > aaRailY + aaRailH / 2) return 20000000L + (long) y;
             return col * 100000000L + (long) Math.max(0, y / 16) * 10000 + (long) Math.max(0, x);
@@ -2463,7 +2463,7 @@ public class Main extends Activity {
         } catch (Throwable ignored) { }
     }
 
-    private ImageView statusIcon(LinearLayout parent, String name, final Runnable tap, final Runnable hold) {
+    ImageView statusIcon(LinearLayout parent, String name, final Runnable tap, final Runnable hold) {
         FrameLayout f = new FrameLayout(this);
         ImageView iv = icon(name, 20);
         iv.setTag(name);
@@ -2539,7 +2539,7 @@ public class Main extends Activity {
         } catch (Throwable e) { return -1; }
     }
 
-    private void toggleWifi() {
+    void toggleWifi() {
         final android.net.wifi.WifiManager wm = wifiMgr();
         if (wm == null) return;
         final boolean on = wm.isWifiEnabled();
@@ -2576,7 +2576,7 @@ public class Main extends Activity {
         catch (Throwable e) { return false; }
     }
 
-    private void toggleBt() {
+    void toggleBt() {
         if (clwBt) { openSlot(1); return; }
         if (FactoryBt.serial() && Boolean.TRUE.equals(FactoryBt.connected)) { openSlot(1); return; }   // 2.58: su Bluetooth no es el de Android
         final android.bluetooth.BluetoothAdapter ad;
@@ -2606,7 +2606,7 @@ public class Main extends Activity {
      * Abre una pantalla de los Ajustes de Android (Wi-Fi, Bluetooth). En Android 10+, si el launcher de fábrica no
      * muestra los Ajustes de Android, no se abren (lección de la TS10: quedaba todo en negro) y se usa la alternativa.
      */
-    private void openSettingsPage(String action, Runnable fallback) {
+    void openSettingsPage(String action, Runnable fallback) {
         if (SDK >= 29) {
             boolean aospVisible = false;
             for (ResolveInfo r : apps) if ("com.android.settings".equals(r.activityInfo.packageName)) { aospVisible = true; break; }
@@ -4905,7 +4905,7 @@ public class Main extends Activity {
         return extra[Math.min(extra.length - 1, i - 6)];
     }
 
-    private String[] dockFn(String id) {
+    String[] dockFn(String id) {
         for (String[] f : DOCK_FNS) if (f[0].equals(id)) return f;
         return DOCK_FNS[DOCK_FNS.length - 1];
     }
@@ -5010,7 +5010,7 @@ public class Main extends Activity {
      * Con «Íconos de las apps» (2.19, Reinaldo, Lucas Cacciola): la app que abre cada función (radio, Bluetooth,
      * cámara, archivos, navegación, música) con su propio ícono. null = se queda el ícono redondo de StradaOS.
      */
-    private Drawable fnAppIcon(String id) {
+    Drawable fnAppIcon(String id) {
         try {
             String saved = null;
             int slot = -1;
@@ -5032,7 +5032,7 @@ public class Main extends Activity {
         } catch (Throwable e) { return null; }
     }
 
-    private Drawable appIcon(String component) {
+    Drawable appIcon(String component) {
         Drawable own = customIcon(AppIcons.key(component));
         if (own != null) return own;
         if (component != null && component.startsWith(Accesos.PKG + "/")) return accIcon(component);
@@ -5409,7 +5409,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        cx5Card.aaCarCard = null; aaMapIv = null; aaMapTv = null; aaMapHit = null; aaRailList = null; sourcePicker.aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
+        cx5Card.aaCarCard = null; aautoDock.aaMapIv = null; aautoDock.aaMapTv = null; aautoDock.aaMapHit = null; aautoDock.aaRailList = null; sourcePicker.aaSrc = null; aaRailClock = null; aaWinBack = null; aaWxTop = null; aaWxBtn = null; aaWx2Ic = null; aaWx2Tv = null;   // fork
         aaWxIc = null; aaWxTemp = null; aaWxDesc = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
@@ -7240,7 +7240,7 @@ public class Main extends Activity {
     /** Temas con la app de mapas en el lugar del mapa: Cristal y, en el fork, Aauto (ahí ocupa la tarjeta del mapa). */
     private boolean winTheme() { return premium && (Prem.cristal() || Prem.aauto()); }
 
-    private boolean winReady() {
+    boolean winReady() {
         if (!winTheme()) return false;
         if (winPkg() == null || !winOk() || board == null || root == null || !prefs.getBoolean("setup_done", false)) return false;
         if (getPackageName().endsWith(".debug") && prefs.getInt("sim_screen", 0) > 0) return false;
@@ -7481,7 +7481,7 @@ public class Main extends Activity {
     private final Runnable winAgain = new Runnable() { public void run() { if (winShown && !winBusy() && winSent != null) winPut(winSent); } };
 
     /** El botón redondo: cambia entre nuestro mapa y la app. */
-    private void winToggle() {
+    void winToggle() {
         if (!winWant && SystemClock.elapsedRealtime() - winStillAt < 700) return;   // este mismo toque ya la escondió
         winWant = !winWant;
         winFails = 0;
@@ -7757,13 +7757,13 @@ public class Main extends Activity {
     private Runnable twReverse, twSrc;   // cambió la reversa; cambió la fuente de sonido
     private ImageView aaWx2Ic;
     private TextView aaWx2Tv;
-    private TextView aaRailClock;   // la hora de la barra de apps
+    TextView aaRailClock;   // la hora de la barra de apps
 
-    private Drawable winIcon() {
+    Drawable winIcon() {
         try { return getPackageManager().getApplicationIcon(winPkg()); } catch (Throwable e) { return null; }
     }
 
-    private String winLabel() {
+    String winLabel() {
         try { return getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(winPkg(), 0)).toString(); }
         catch (Throwable e) { return String.valueOf(winPkg()); }
     }
@@ -7775,7 +7775,7 @@ public class Main extends Activity {
 
     private void winBtnLook(boolean ready, boolean on) {
         boolean rail = premium && Prem.aauto() && !noDock && !vertical;   // con barra, el botón va ahí (o la persona lo quitó)
-        if (rail) aaMapLook(on);
+        if (rail) aautoDock.aaMapLook(on);
         if (!ready || rail) {
             if (winBtn != null && winBtn.getParent() instanceof ViewGroup) ((ViewGroup) winBtn.getParent()).removeView(winBtn);
             winBtn = null;
@@ -7998,7 +7998,7 @@ public class Main extends Activity {
     // ── elegir la app ──
 
     /** «Mapa del inicio»: el de StradaOS, Waze, Google Maps u otra app. */
-    private void winPick() {
+    void winPick() {
         final String[] pk = {"", "com.waze", "com.google.android.apps.maps", null};
         final List<String> names = new ArrayList<String>(), vals = new ArrayList<String>();
         names.add(I18n.t("Mapa de StradaOS")); vals.add("");
@@ -13386,8 +13386,8 @@ public class Main extends Activity {
     // Reusa las piezas de Faro (buscador del mapa, carátula, botones de trazo) con los colores de Aauto.
 
     private boolean aaRailLeft;
-    private float aaRailX, aaRailY, aaRailW, aaRailH;
-    private float aaRailTop, aaRailEnd;   // la tarjeta de la barra: de dónde a dónde va
+    float aaRailX, aaRailY, aaRailW, aaRailH;
+    float aaRailTop, aaRailEnd;   // la tarjeta de la barra: de dónde a dónde va
     private float aaTopX, aaTopY, aaTopW, aaPlX, aaPlY, aaPlW, aaPlH, aaSpX, aaSpY, aaSpW, aaSpH;
 
     /** Alto de la barra de estado de Android, en píxeles; 0 = no se sabe. */
@@ -13398,7 +13398,7 @@ public class Main extends Activity {
         } catch (Throwable e) { return 0; }
     }
 
-    private boolean aaMapCard;       // el mapa propio mide lo mismo que la ventana de Waze o Maps
+    boolean aaMapCard;       // el mapa propio mide lo mismo que la ventana de Waze o Maps
     private float aaMapX, aaMapW;    // el espacio entre la barra de apps y las tarjetas; adentro va la ventana
 
     /**
@@ -13546,7 +13546,7 @@ public class Main extends Activity {
         aaWinBack.setContentDescription(I18n.t("Mapa"));
         aaWinBack.setFocusable(false);   // la perilla no usa el foco de Android, que le pintaba un recuadro gris
         aaWinLook(winShown);
-        if (!noDock) buildAautoDock();
+        if (!noDock) aautoDock.buildAautoDock();
         // Con barra y música no hay fila de arriba: la hora la crea buildAautoMedia sobre la carátula
         if (noDock || !showPlayer) buildAautoTop();
         if (showPlayer) buildAautoMedia(aaPlX, aaPlY, aaPlW, aaPlH);
@@ -13558,42 +13558,6 @@ public class Main extends Activity {
         aaWxLook();
         updateOilBadge();
     }
-
-    /** Fork: el botón del mapa, en la barra: va y vuelve entre nuestro mapa y Waze o Maps; sostenido, se elige cuál. */
-    private ImageView aaMapIv;
-    private TextView aaMapTv;
-    private FrameLayout aaMapHit;
-    private LinearLayout aaRailList;
-
-    private FrameLayout aaMapBtn(float size) {
-        FrameLayout f = aaMapHit = new FrameLayout(this), tile = new FrameLayout(this);
-        GradientDrawable d = round(Aauto.soft(LIGHT), size / 2f);
-        d.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
-        tile.setBackground(d);
-        aaMapIv = new ImageView(this);
-        aaMapIv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams((int) (size * 0.72f * s), (int) (size * 0.72f * s));
-        ip.gravity = Gravity.CENTER;
-        tile.addView(aaMapIv, ip);
-        aaMapTv = dockLabels ? tv("", RailNames.SIZE, SOFT, true) : null;
-        RailNames.put(f, tile, (int) (size * s), aaMapTv);
-        f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (winReady()) winToggle(); else winPick(); } });
-        f.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { winPick(); return true; } });
-        aaMapLook(winReady() && winWant);
-        return f;
-    }
-
-    /** Muestra a dónde lleva: el mapa de StradaOS o el ícono de la otra app. */
-    private void aaMapLook(boolean on) {
-        if (aaMapIv == null) return;
-        Drawable app = on || !winReady() ? null : winIcon();
-        if (app != null) { aaMapIv.clearColorFilter(); aaMapIv.setImageDrawable(app); }
-        else { aaMapIv.setImageBitmap(asset("ic/map.png")); aaMapIv.setColorFilter(Faro.pillIcon(LIGHT)); }
-        aaMapHit.setContentDescription(app != null ? winLabel() : I18n.t("Mapa de StradaOS"));
-        if (aaMapTv != null) aaRailName(aaMapTv, app != null ? RailNames.app(winLabel()) : I18n.t("Mapa"));
-    }
-
-    private void aaRailName(TextView t, String name) { RailNames.fit(t, name, RailNames.SIZE * s * FONT, (aaRailW - 2) * s); }
 
     /** Tarjeta de Aauto: redondeado translúcido con un borde fino y sombra suave como la de Faro (en claro y oscuro). */
     FrameLayout aautoCard(float x, float y, float w, float hh) {
@@ -13639,218 +13603,6 @@ public class Main extends Activity {
         @Override public void setColorFilter(android.graphics.ColorFilter cf) { }
         @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
     }
-
-    /** Un botón fijo de abajo con su nombre; se toca en todo el espacio. */
-    private View aaSetBtn(View icon, float size, String name, String desc, float x, float y, float w, float hh) {
-        LinearLayout b = new LinearLayout(this);
-        b.setOrientation(LinearLayout.VERTICAL);
-        b.setGravity(Gravity.CENTER);
-        b.addView(icon, new LinearLayout.LayoutParams((int) (size * s), (int) (size * s)));
-        TextView t = tv(name, RailNames.SIZE, SOFT, true);
-        t.setGravity(Gravity.CENTER);
-        t.setSingleLine(true);
-        aaRailName(t, I18n.t(name));
-        b.addView(t, new LinearLayout.LayoutParams(-1, -2));
-        b.setContentDescription(I18n.t(desc));
-        place(board, b, x, y, w, hh);
-        return b;
-    }
-
-    /**
-     * Barra de apps de Aauto: rail lateral (izquierda por defecto; Ajustes → Barra de apps → «Lado de la barra
-     * lateral» la mueve). Arriba, como Android Auto: la fecha (día en letras y debajo día / mes) y, en una línea,
-     * Wi-Fi y Bluetooth. Abajo: los ajustes de Strada, los de Android y el cajón de apps. Entre medias, los botones de la barra de
-     * siempre (dock_count, dock_icon_size, dock_style).
-     */
-    private void buildAautoDock() {
-    aaMapIv = null;
-    aaMapTv = null;
-    aaRailList = null;
-    float rw = aaRailW;
-    float x = aaRailX;
-    float y = aaRailY;
-    aautoCard(x, aaRailTop, rw, aaRailEnd - aaRailTop);
-    final float dateY = aaMapCard ? aaRailTop + 7 : y + 38;   // lo primero dentro de la tarjeta; sin la app del mapa, la hora también va adentro
-
-    // ── 1. ARRIBA: Hora (estilo Android Auto), fecha en 2 líneas e iconos de estado ──
-    // fork: un texto normal que pone updateClock (TextClock es de Android 4.2 y no seguía el ajuste de 12 o 24 horas)
-    TextView clock = aaRailClock = tv("", 20, TEXT, true);
-    clock.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-    clock.setGravity(Gravity.CENTER);
-    clock.setSingleLine(true);
-    place(board, clock, x, aaMapCard ? Math.min(y + 8, Math.max(0, aaRailTop - 28)) : y + 8, rw, 28);   // con la tarjeta a la altura del mapa, encima de ella
-
-    dateTv = tv("", 11.5f, SOFT, true);
-    dateTv.setSingleLine(false);
-    dateTv.setMaxLines(2);
-    dateTv.setEllipsize(null);
-    dateTv.setGravity(Gravity.CENTER);
-    dateTv.setLineSpacing(0f, 1.05f);
-
-    dateTv.addTextChangedListener(new android.text.TextWatcher() {
-        private boolean selfChange = false;
-        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-        @Override public void afterTextChanged(android.text.Editable e) {
-            if (selfChange) return;
-            String raw = e.toString().trim();
-            if (raw.contains("/")) {
-                String[] parts = raw.split("/");
-                String left = parts[0].trim();
-                String right = parts[1].trim();
-                String[] dw = left.split("\\s+");
-                if (dw.length >= 2) {
-                    String dayName = dw[0];
-                    String dayNum = dw[1];
-                    dayName = dayName.substring(0, 1).toUpperCase() + dayName.substring(1);
-                    if (right.length() > 3) right = right.substring(0, 3);
-                    selfChange = true;
-                    e.replace(0, e.length(), dayName + "\n" + dayNum + " " + right);
-                    selfChange = false;
-                }
-            }
-        }
-    });
-    place(board, dateTv, x, dateY, rw, 34);
-
-    float topBound = dateY + 38;
-    if (prefs.getBoolean("status_icons", true)) {
-        LinearLayout sr = new LinearLayout(this);
-        sr.setGravity(Gravity.CENTER);
-        sr.setBaselineAligned(false);
-        wifiIc = statusIcon(sr, "wifi", new Runnable() { public void run() { toggleWifi(); } },
-            new Runnable() { public void run() { openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } }); } });
-        btIc = statusIcon(sr, "bluetooth", new Runnable() { public void run() { toggleBt(); } },
-            new Runnable() { public void run() {
-                if (clwBt) openSlot(1);
-                else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
-            } });
-        // Ajustes finos (solo Aauto): la celda de statusIcon mide 36dp con icono de 20dp;
-        // bluetooth un poco más junto y la fila entera un toque a la derecha
-        View wxBox = (View) wifiIc.getParent();
-        LinearLayout.LayoutParams wxp = (LinearLayout.LayoutParams) wxBox.getLayoutParams();
-        wxp.leftMargin = (int) (6 * s);
-        wxBox.setLayoutParams(wxp);
-        View btBox = (View) btIc.getParent();
-        LinearLayout.LayoutParams btp = (LinearLayout.LayoutParams) btBox.getLayoutParams();
-        btp.leftMargin = -(int) (5 * s);
-        btBox.setLayoutParams(btp);
-        place(board, sr, x, dateY + 36, rw, 26);
-        topBound = dateY + 66;
-    } else {
-        wifiIc = null;
-        btIc = null;
-    }
-
-    // ── Cálculo global de tamaño según configuración (dock_icon_size) ──
-    // fork: «Apps» y «Ajustes» ya tienen su botón fijo abajo; los de la barra no se repiten (si la persona puso otra app, sí va)
-    final List<Integer> slots = new ArrayList<Integer>();
-    final List<String[]> dock = dockList.aaDock();
-    for (int i = 0; i < dock.size(); i++) if (dockList.aaDockOk(dock.get(i))) slots.add(i);
-    if (MapWin.possible() && !vertical && prefs.getBoolean("aa_map_btn", true)) slots.add(Math.min(2, slots.size()), -1);   // el botón del mapa (antes flotaba sobre la carátula)
-    final int n = slots.size();
-    int isz = prefs.getInt("dock_icon_size", 1);
-    float ik = isz == 0 ? 0.86f : isz == 2 ? 1.12f : 1f;
-    final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
-
-    // Un solo tamaño para todos: el que deja caber los de la lista y los tres fijos sin deslizar. Si ni apretados caben, la lista se desliza.
-    final float cap = RailNames.cap(FONT);       // el nombre bajo los tres botones fijos
-    final float end = aaMapCard ? aaRailEnd - 2 : aaRailEnd, slim = Math.min(rw, RAIL * 0.6f);   // la tarjeta más ancha da aire, no íconos más grandes
-    final float nameH = dockLabels ? cap : 0;    // y bajo los demás, si están puestos en Ajustes
-    final float space = end - topBound, want = Math.min((slim - 12) * ik, slim - 6), least = Math.min(want, dockLabels ? 33 : 38);
-    float gap = 10, air = dockLabels ? 4 : 10;
-    float tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3);
-    if (tsz < 40) { gap = 4; air = dockLabels ? 1 : 10; tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3); }
-    if (tsz < least) { gap = 10; air = 10; tsz = 40; }
-    tsz = Math.min(tsz, want);
-
-    // ── 2. ABAJO: ajustes de Strada, ajustes de Android y cajón de apps respetando el tamaño (tsz / ik) ──
-    // fork: antes un solo engranaje abría unos con un toque y los otros sostenido, y eso no se adivina (27 dic. 2026). Se distinguen
-    // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. El nombre de estos tres va siempre.
-    final float btnSz = tsz;
-    final float bottomBound = end - (btnSz * 3 + cap * 3 + gap * 2 + 12), availH = Math.max(0, bottomBound - topBound);
-    final float item = Math.max(tsz + nameH + air, Math.min(dockLabels ? tsz + nameH + 10 : 66, availH / Math.max(1, n)));
-
-    float setH = btnSz + cap + gap, setY = bottomBound + 4 - gap / 2;
-    ImageView strada = new ImageView(this);
-    strada.setImageBitmap(asset("logo.png"));
-    int edge = (int) (btnSz * 0.06f * s);   // el cuadrado pesa más que el círculo: un poco más chico se ven iguales
-    strada.setPadding(edge, edge, edge, edge);
-    aaSetBtn(strada, btnSz, "Strada", "Ajustes de Strada", x, setY, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
-    FrameLayout gear = circleIcon("settings", btnSz, btnSz * 0.72f, 0);
-    GradientDrawable gd = round(Aauto.soft(LIGHT), btnSz / 2f);
-    gd.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
-    gear.setBackground(gd);
-    aaSetBtn(gear, btnSz, "Android", "Ajustes de Android", x, setY + setH, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSlot(4); } });
-
-    FrameLayout apps = circleIcon("apps", btnSz, btnSz * 0.82f, 0);
-    GradientDrawable ad = round(Aauto.soft(LIGHT), btnSz / 2f);
-    ad.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
-    apps.setBackground(ad);
-    aaSetBtn(apps, btnSz, "Apps", "Apps", x, setY + setH * 2, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
-
-    // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
-    if (n <= 0) return;
-
-    LinearLayout list = aaRailList = new LinearLayout(this);
-    list.setOrientation(LinearLayout.VERTICAL);
-    list.setGravity(Gravity.CENTER);
-
-    for (int i = 0; i < n; i++) {
-        final int idx = slots.get(i);
-        if (idx < 0) { list.addView(aaMapBtn(tsz), new LinearLayout.LayoutParams((int) (rw * s), (int) (item * s))); continue; }
-        final String[] slot = dock.get(idx);
-        String t = slot[0];
-        Drawable appIc = t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
-        FrameLayout b = new FrameLayout(this);
-        View inner;
-        if (appIc != null) {
-            ImageView iv = new ImageView(this);
-            iv.setImageDrawable(appIc);
-            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            inner = iv;
-        } else {
-            String id = t.substring(t.indexOf(':') + 1);
-            FrameLayout tile = new FrameLayout(this);
-            // fork: el mismo círculo y el mismo tamaño de ícono que el engranaje de abajo
-            GradientDrawable td = round(Aauto.soft(LIGHT), tsz / 2f);
-            td.setStroke(Math.max(1, (int) s), Aauto.glassEdge(LIGHT));
-            tile.setBackground(td);
-            View g;
-            float gs;
-            if ("apps".equals(id)) {
-                g = new Faro.Icon(this, Faro.I_APPS, Faro.pillIcon(LIGHT));
-                gs = tsz * 0.72f;
-            } else {
-                ImageView iv = icon(dockFn(id)[2], tsz * 0.72f);
-                iv.setColorFilter(Faro.pillIcon(LIGHT));
-                g = iv;
-                gs = tsz * 0.72f;
-            }
-            FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams((int) (gs * s), (int) (gs * s));
-            glp.gravity = Gravity.CENTER;
-            tile.addView(g, glp);
-            inner = tile;
-        }
-        TextView nm = dockLabels ? tv("", RailNames.SIZE, SOFT, true) : null;
-        if (nm != null) aaRailName(nm, RailNames.of(slot[0], slot[1], dockList.aaDockName(slot)));
-        RailNames.put(b, inner, (int) (tsz * s), nm);
-        b.setContentDescription(dockList.aaDockName(slot));
-        list.addView(b, new LinearLayout.LayoutParams((int) (rw * s), (int) (item * s)));
-        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runTarget(slot[0], dockList.aaDockName(slot)); } });
-        b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { dockList.aaDockMenu(idx, null); return true; } });
-    }
-
-    float listH = item * n;
-    float startY = topBound + Math.max(0, (availH - listH) / 2f);
-    if (listH <= availH + 0.5f) { place(board, list, x, startY, rw, listH); return; }
-    android.widget.ScrollView sc = new android.widget.ScrollView(this);
-    sc.setVerticalScrollBarEnabled(false);
-    sc.setVerticalFadingEdgeEnabled(true);   // se desvanece en el borde: se nota que hay más
-    sc.setFadingEdgeLength((int) (24 * s));
-    sc.addView(list, new FrameLayout.LayoutParams(-1, (int) (listH * s)));
-    place(board, sc, x, topBound, rw, availH);
-}
 
     /**
      * Fila mínima de arriba, solo cuando toca: sin barra lateral (hora, fecha, cajón de apps, estado y Ajustes)
@@ -15768,7 +15520,7 @@ public class Main extends Activity {
 
     private void runDock(int i) { runTarget(dockTarget(i), dockName(i)); }
 
-    private void runTarget(String t, String name) {
+    void runTarget(String t, String name) {
         if (t.startsWith("app:")) {
             try {
                 Intent it = new Intent(Intent.ACTION_MAIN);
@@ -16764,7 +16516,7 @@ public class Main extends Activity {
         return v;
     }
 
-    private FrameLayout circleIcon(String name, float d, float ic, int color) {
+    FrameLayout circleIcon(String name, float d, float ic, int color) {
         FrameLayout f = new FrameLayout(this);
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
@@ -18108,7 +17860,7 @@ public class Main extends Activity {
 
     // ───────────────────────── configuración ─────────────────────────
 
-    private void openSettings() { showSettings(C_VEHICLE); }
+    void openSettings() { showSettings(C_VEHICLE); }
 
     private void usbHelp() {
         new TB(this, dlg())
@@ -19841,6 +19593,7 @@ public class Main extends Activity {
     final RadioCard radioCard = new RadioCard(this);
     final SourcePicker sourcePicker = new SourcePicker(this);
     final DockList dockList = new DockList(this);
+    final AautoDock aautoDock = new AautoDock(this);
 
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
     boolean cx5Stopped() {
@@ -22769,7 +22522,7 @@ public class Main extends Activity {
      * pantallas se abre la app de ajustes de la marca; los Ajustes de Android solo si el launcher de fábrica los
      * muestra. En Android 4–9 se mantiene como siempre.
      */
-    private void openSystemSettings() {
+    void openSystemSettings() {
         PackageManager pm = getPackageManager();
         ResolveInfo vendor = null;
         int best = 0;
@@ -23258,7 +23011,7 @@ public class Main extends Activity {
 
     // ───────────────────────── cajón de apps ─────────────────────────
 
-    private void openDrawer() {
+    void openDrawer() {
         float keep = s;
         s = uiS;
         try { openDrawer0(); } finally { s = keep; }
