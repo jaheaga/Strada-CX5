@@ -1,0 +1,54 @@
+<!--title: Is your car screen really Android? How to tell which version it runs-->
+<!--desc: Many Chinese head units say “Android 10” on the box and run Android 4.2 inside. How to find your screen's real version, what the API level means and how to spot an MP5 screen.-->
+<!--date: 2026-12-21-->
+<h1>Is your car screen really Android? How to tell which version it runs</h1>
+<p class="muted">Guide · 6-minute read</p>
+
+<p>It's the question StradaOS gets most: “my head unit says Android 10, but it barely installs anything.” The explanation is almost always the same. Many cheap car screens <b>show an Android version that isn't the one they actually run</b>. The maker changes the text in “About device” so the unit looks newer, but the system is still Android 4.2 or 4.4. Here's how to find the truth in five minutes and what to expect from your screen.</p>
+
+<h2>Signs of a fake version</h2>
+<ul>
+<li><b>The Play Store won't open</b> or shows “Server error”. Google dropped store support for Android 4.x years ago.</li>
+<li><b>Installing an APK gives “Parse error”.</b> It almost always means the app needs a newer Android than the screen really has.</li>
+<li><b>The menu looks like it's from 2012</b>: glossy icons, tiny text and slow transitions.</li>
+<li><b>It claims 4 GB of RAM or more, but everything is slow.</b> Some head units also inflate the memory they report.</li>
+</ul>
+<p>If you recognize two or more of these, your head unit very likely runs Android 4.x inside.</p>
+
+<h2>The number that doesn't lie: the API level</h2>
+<p>Every Android version has an internal number called the <b>API level</b>. Apps read it directly from the system to know what they can use, so it's much harder to fake than the text in the settings. This table tells you which version each number means:</p>
+<table class="tbl">
+<thead><tr><th>API</th><th>Real version</th><th>Typical in head units</th></tr></thead>
+<tbody>
+<tr><td>16 · 17 · 18</td><td>Android 4.1 · 4.2 · 4.3</td><td>Budget units with an Autochips (AC8227) or older MediaTek chip. Very common.</td></tr>
+<tr><td>19</td><td>Android 4.4</td><td>Units from a few years ago with Allwinner T3 or RK3188.</td></tr>
+<tr><td>21 · 22 · 23</td><td>Android 5.0 · 5.1 · 6.0</td><td>Few head units; more common in tablets used in the car.</td></tr>
+<tr><td>25 · 27 · 28</td><td>Android 7.1 · 8.1 · 9</td><td>Mid-range units from a few years ago (PX5, PX6, MTK).</td></tr>
+<tr><td>29 · 30 · 31 · 33 · 34</td><td>Android 10 · 11 · 12 · 13 · 14</td><td>Modern units with Unisoc (UIS7862, UIS8581) or Qualcomm chips.</td></tr>
+</tbody>
+</table>
+
+<h2>How to see your screen's API level</h2>
+<ol class="steps">
+<li>Install StradaOS (it works from Android 4.1, so it installs even if the version is fake). The steps are in the <a href="@/guia.html">install guide</a>.</li>
+<li>Open <b>StradaOS → Settings → About</b>.</li>
+<li>Look for the API number. For example, “API 17” means Android 4.2, whatever the box says.</li>
+</ol>
+<p>If you'd rather not install anything, on some models you can tap “Build number” several times in the screen's settings to unlock developer options, which sometimes show real data. It isn't reliable on every brand: some units change that text too.</p>
+
+<!--ad-->
+
+<h2>What if it won't install any APK? MP5 screens</h2>
+<p>Some head units look like an Android screen but <b>don't run Android</b>. They're known as “MP5” or “Linux” units. They have their own menu with radio, Bluetooth, video and sometimes phone “mirroring”, but there's no file manager, no app store and tapping an APK does nothing. Neither StradaOS nor any Android app can work on them. If you're not sure which one you have, look on the box or in the manual for the word “Android” next to an amount of RAM (1 GB, 2 GB…). If it isn't there, it's probably an MP5.</p>
+
+<h2>What the real version means for you</h2>
+<ul>
+<li><b>Android 4.1 to 4.4:</b> most new apps won't install, but StradaOS will, and it was designed for exactly this case. For Waze, Google Maps or Spotify, the way is Android Auto with your phone (read <a href="@/guias/android-auto-carplay.html">Android Auto and CarPlay on Android head units</a>) or StradaOS Link. What can't be fixed is the Play Store: no app can bring it back. More in <a href="@/guias/android-4.html">StradaOS on Android 4.x</a>.</li>
+<li><b>Android 5 to 9:</b> plenty of apps install and StradaOS works with all its features, including music from any app.</li>
+<li><b>Genuine Android 10 or newer:</b> you have a modern head unit. With StradaOS you can also open Waze or Google Maps in a window inside the Cristal theme, on screens that support free-form windows.</li>
+</ul>
+
+<h2>Other details worth writing down</h2>
+<p>If you ever need help, along with the API number write down the head unit's brand, its resolution (for example 1024×600 or 1280×720) and, if it appears in the screen's settings, the chip (AC8227, T3, UIS7862…). With that we can tell which family your unit belongs to and which settings suit it. The <a href="@/guias/tipos-de-pantalla.html">screen types guide</a> explains the most common families.</p>
+
+<div class="note">In short: the box and the settings can lie, the API number doesn't. With that number you'll know which apps you can use and which StradaOS settings suit you.</div>

@@ -117,8 +117,11 @@ def main():
             return int(open(touch_file).read().strip() or "1") if touch_file else 1
         except (OSError, ValueError):
             return 1
-    videos = {"v": load(os.path.join(HERE, "link-vertical.h264")), "h": load(os.path.join(HERE, "link-horizontal.h264"))}
-    sizes = {"v": (352, 768), "h": (768, 352)}
+    # LINK_V / LINK_H / LINK_TAM / LINK_NOMBRE: otro video y otro nombre de celular (capturas de la ficha de Link en Play)
+    videos = {"v": load(os.environ.get("LINK_V") or os.path.join(HERE, "link-vertical.h264")),
+              "h": load(os.environ.get("LINK_H") or os.path.join(HERE, "link-horizontal.h264"))}
+    vw, vh = [int(x) for x in os.environ.get("LINK_TAM", "352x768").split("x")]
+    sizes = {"v": (vw, vh), "h": (vh, vw)}
     sock = None
     for _ in range(30):
         try:
@@ -142,7 +145,7 @@ def main():
     end = 39 + name_len
     caps = struct.unpack(">I", d[end:end + 4])[0] if len(d) >= end + 4 else 0
     print("link-falso: pantalla", d[39:end].decode("utf-8"), w, "x", h, "capacidades", caps)
-    device = "Celular de prueba"
+    device = os.environ.get("LINK_NOMBRE") or "Celular de prueba"
     sig = sign(b"SOSL1" + nonce + device.encode("utf-8"))
     send(sock, lock, AUTH, bytes([1]) + utf("prueba") + utf(device) + struct.pack(">H", len(sig)) + sig + struct.pack(">I", CAP_TOUCH | CAP_ROTATE))
     t, d = read_msg(sock)

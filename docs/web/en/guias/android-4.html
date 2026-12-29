@@ -1,0 +1,53 @@
+<!--title: StradaOS on head units with Android 4.1, 4.2 and 4.4-->
+<!--desc: What works and what doesn't on a car head unit with Android 4.x, why maps or weather fail on some, how to make it faster and how to install and update without the Play Store.-->
+<!--date: 2026-12-21-->
+<h1>StradaOS on head units with Android 4.1, 4.2 and 4.4</h1>
+<p class="muted">Guide · 7-minute read</p>
+
+<p>StradaOS was born on a head unit with Android 4.2 (API 17) and an Autochips AC8227 chip, the same one found in thousands of cars with generic screens. That's why every version is tested on Android 4.1 and 4.2 first. But these versions have limits that no app can get around, and it's worth knowing them so you don't waste time. If you don't know which version your unit runs yet, start with <a href="@/guias/pantalla-android-real.html">how to tell which Android your screen really runs</a>.</p>
+
+<h2>What does work</h2>
+<ul>
+<li>All of StradaOS: home screen, themes, live and offline maps, voice navigation, speedometer, weather, player, OBD-II scanner, maintenance and backups.</li>
+<li>Music from the factory apps (radio, Bluetooth, USB) in the home screen player, with its buttons.</li>
+<li>Wired Android Auto with Open Headunit, if the unit's processor can handle the video.</li>
+<li>StradaOS Link to see your phone's screen.</li>
+</ul>
+
+<h2>What can't be fixed</h2>
+<ul>
+<li><b>The Play Store.</b> Google dropped support for Android 4.x and the store no longer downloads apps. No app, StradaOS included, can bring it back.</li>
+<li><b>Modern apps.</b> Current Waze, Google Maps, Spotify or YouTube require Android 5, 6 or newer. Old versions floating around the internet tend to stop working because their services changed. The practical way to use them is from your phone: with Android Auto or with StradaOS Link.</li>
+<li><b>CarPlay without hardware.</b> It needs an Apple chip in the head unit or a USB adapter, on any Android version.</li>
+</ul>
+
+<h2>Why maps or weather may fail (and what StradaOS does)</h2>
+<p>Almost every internet service now requires modern encrypted connections (TLS 1.2 with recent certificates). Android 4.1 to 4.4 ships with that technology turned off or with expired certificates, so many old apps simply load nothing. StradaOS solves it on its own: it turns on TLS 1.2, carries its own root certificates and, if a map server rejects the connection, it automatically tries another. Still, check two things:</p>
+<ul>
+<li><b>The head unit's date and time.</b> If the screen boots with an old date, secure connections fail because certificates look like they're “from the future”. Turn on automatic time from the network or GPS in the screen's settings.</li>
+<li><b>Real internet.</b> Your phone's hotspot works well. Long-press the StradaOS map to see its diagnostics: it tells you which server answered and which didn't.</li>
+</ul>
+<p>If your unit rarely has internet, <a href="@/guias/mapa-sin-conexion.html">download the offline map</a>: it doesn't depend on any server and it uses less processor too.</p>
+
+<!--ad-->
+
+<h2>Music on Android 4.x</h2>
+<p>Since Android 5, apps announce what they're playing through a standard system (“media sessions”). On Android 4.1 and 4.2 that system doesn't exist, so StradaOS uses other paths: Android's old remote control, which many factory apps still use, and the head unit makers' own broadcasts (for example Clinkway on Autochips screens). That's why, on these units, the title and buttons work with the factory radio, Bluetooth and USB. What plays in Android Auto shows up if you turn on the album art option in Settings → Music. More in <a href="@/guias/musica-bluetooth.html">Bluetooth music and player buttons</a>.</p>
+
+<h2>How to make it faster</h2>
+<p>Head units with Android 4.x usually have 1 GB of RAM and a simple quad-core processor. StradaOS is about 3.5 MB and written in pure Java, with no heavy libraries, but the live map is what works the unit hardest. If it feels slow:</p>
+<ol class="steps">
+<li>Use the <b>Classic</b> theme, the lightest one.</li>
+<li>In Settings → Map &amp; weather, turn off the live map under <b>Performance</b>: the home screen gets much lighter and the speedometer keeps working.</li>
+<li>If you want a map, use the <b>offline map</b> instead of the internet one.</li>
+<li>Turn off animations and the names of the streets you cross.</li>
+<li>Close the factory phone “mirroring” app if you don't use it: on many units it stays open, taking up memory.</li>
+</ol>
+
+<h2>Installing and updating without the Play Store</h2>
+<p>You install it with a USB drive (the steps are in the <a href="@/guia.html">install guide</a>). Two details specific to these units: copy the APK to internal storage before tapping it, because many won't install from USB, and turn on <i>Unknown sources</i> under Security. To update you don't need to repeat anything: StradaOS checks for new versions and, if the unit's browser can't download it, shows a QR code so you can get it with your phone and copy it over USB. It installs over the old one without losing your settings.</p>
+
+<h2>If the factory menu comes back at startup</h2>
+<p>Many Android 4.x head units open their own menu at boot even if you chose another home screen. Turn on <b>Settings → System → Open StradaOS at startup</b> and StradaOS will come to the front as soon as the unit finishes booting.</p>
+
+<div class="note">In short: on Android 4.x StradaOS gives you a modern home screen and all its features, but new apps have to come from your phone. Keep the unit's date right and use the offline map if you want speed.</div>

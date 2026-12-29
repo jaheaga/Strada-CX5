@@ -1,0 +1,55 @@
+<!--title: Offline map and voice navigation on your car head unit-->
+<!--desc: How to download your country's map to use StradaOS without internet, how turn-by-turn navigation works, what it does with no signal and how it coexists with Waze and Google Maps.-->
+<!--date: 2026-12-21-->
+<h1>Offline map and voice navigation on your car head unit</h1>
+<p class="muted">Guide · 6-minute read</p>
+
+<p>Most Android head units have no data chip, so the home screen map depends on connecting the unit to your phone's hotspot. StradaOS solves that with an <b>offline map</b>: you download your country's map once and the streets show up anywhere, with or without signal. The unit also works less, because it doesn't have to fetch images from the internet all the time.</p>
+
+<h2>Where the map comes from</h2>
+<p>The maps come from <b>OpenStreetMap</b>, the free map built by millions of volunteers, in the <b>mapsforge</b> format (<code>.map</code> files). They're free and updated often. One file holds the streets, names, rivers and places of a whole country or region, and StradaOS draws it on the screen with its own day and night style.</p>
+
+<h2>How to download it</h2>
+<h3>From the app (the easiest)</h3>
+<ol class="steps">
+<li>Connect the head unit to the internet (for example your phone's hotspot) and, if you can, to Wi-Fi: files weigh several hundred MB for large countries.</li>
+<li>Go to <b>Settings → Map &amp; weather → Offline map</b>.</li>
+<li>Choose your country or region and wait for it to finish. When it's done you'll see “Offline map ready”.</li>
+</ol>
+<h3>With a USB drive</h3>
+<p>If the unit's internet is poor, download it on a computer from <code>download.mapsforge.org/maps/v5</code> (for example <code>europe/poland.map</code>), copy it to a USB drive or the screen's Download folder and, in <b>Settings → Map &amp; weather → Offline map</b>, tap <b>Map file</b> and choose it.</p>
+<p>When there's a file, StradaOS always uses it on the home screen, even with internet. To update it, download a new one and replace the old file.</p>
+
+<!--ad-->
+
+<h2>Turn-by-turn navigation</h2>
+<p>With the map downloaded you can tap <b>Go to…</b>, search for a place and let StradaOS guide you by voice. It's off by default: turn it on in Settings → Map &amp; weather. It includes:</p>
+<ul>
+<li>Several routes to choose from, stops along the way and options to avoid tolls or highways.</li>
+<li>Saved home, work and favorites.</li>
+<li>Voice instructions that lower the music volume and your arrival time always in view.</li>
+<li>Rerouting if you go off course and a 3D view that follows your heading.</li>
+<li>The next turn on the home screen too, even while you're looking at the music.</li>
+</ul>
+
+<h2>What happens with no signal?</h2>
+<p>Streets always show, because they come from the file. Routes are calculated better with internet, using the free OSRM service; without signal, StradaOS calculates an approximate route with the downloaded map so you're never left without guidance. As soon as the connection returns, the route refines itself.</p>
+
+<h2>What about Waze or Google Maps?</h2>
+<p>They don't compete: you choose. Until you turn on StradaOS navigation, the map button keeps opening Waze, Google Maps or whatever app you have. Many people use the StradaOS map as a calm view on the home screen and Waze for trips with traffic. If your head unit is modern (Android 9 or newer), the Cristal theme can show Waze or Maps in a window inside the home screen, and with <a href="@/guias/stradaos-link.html">StradaOS Link</a> you can see your phone's Waze on the car screen.</p>
+
+<h2>Other map settings</h2>
+<ul>
+<li><b>Day and night style</b>, designed to look good even on cheap screens with poor contrast.</li>
+<li><b>Car position</b> at the bottom or in the center of the map.</li>
+<li><b>Speed alert</b> and the road's limit, when the map knows it.</li>
+<li><b>The name of the street you're on</b> and the ones you cross, like in Waze.</li>
+</ul>
+
+<h2>If something doesn't look right</h2>
+<ul>
+<li><b>“No GPS signal”:</b> check that the unit's GPS antenna is connected and has a clear view of the sky; there's no signal inside a garage.</li>
+<li><b>The map looks gray or has no streets:</b> on low-contrast screens, try another map style or dark mode.</li>
+<li><b>It's slow:</b> turn off the names of the streets you cross; on Android 4.x units read <a href="@/guias/android-4.html">this guide</a>.</li>
+<li><b>Diagnostics:</b> long-press the map to see which file and which servers it's using.</li>
+</ul>

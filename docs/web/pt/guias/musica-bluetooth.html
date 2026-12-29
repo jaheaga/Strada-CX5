@@ -1,0 +1,51 @@
+<!--title: Música por Bluetooth na central do carro: título, capa e botões-->
+<!--desc: Por que a música Bluetooth corta ao sair do app, por que a capa não chega, como os botões do player funcionam em centrais diferentes e como usar o diagnóstico do player do StradaOS.-->
+<!--date: 2026-12-21-->
+<h1>Música por Bluetooth na central do carro: título, capa e botões</h1>
+<p class="muted">Guia · 7 minutos de leitura</p>
+
+<p>Ver na tela inicial o que está tocando e passar a música sem abrir outro app parece a coisa mais simples do mundo, mas nas centrais Android é uma das mais complicadas. Cada fabricante monta o Bluetooth do seu jeito. Este guia explica o que acontece por dentro, para você entender o que vê na tela e saber o que tocar quando algo falha.</p>
+
+<h2>Como a música chega à central</h2>
+<p>Quando você conecta o celular por Bluetooth para ouvir música, dois «perfis» são usados ao mesmo tempo: o <b>A2DP</b> leva o som e o <b>AVRCP</b> leva os dados (título, artista, duração) e os comandos (play, pausa, próxima). Na central, tudo isso é recebido pelo app Bluetooth do fabricante, não pelo Android. O StradaOS precisa pedir esses dados a esse app ou escutar os avisos que ele publica, e cada marca publica de um jeito. Por isso em algumas centrais tudo funciona de primeira e outras precisam de um ajuste.</p>
+
+<h2>«A música corta quando saio do app Bluetooth»</h2>
+<p>Saia do app Bluetooth com o botão <b>Início</b> (a casinha), não com <b>Voltar</b>. Em muitas centrais, o Voltar fecha o app de fábrica e o áudio junto. Se na sua tela a música não toca até abrir o app Bluetooth, ative no StradaOS <b>Configurações → Música → Áudio Bluetooth → Abrir o app de música Bluetooth quando o celular conectar</b>. Nas centrais com chip Autochips (apps Clinkway) não precisa: o StradaOS troca o áudio para o Bluetooth sozinho assim que o celular começa a tocar.</p>
+
+<h2>«Por que a capa não aparece?»</h2>
+<p>Porque quase nenhum celular a envia por Bluetooth: na maioria das centrais o AVRCP só transporta texto. Você tem três formas de vê-la:</p>
+<ul>
+<li><b>Android Auto:</b> a música e a capa do que toca no Android Auto aparecem na tela inicial.</li>
+<li><b>Apps de música instalados na tela</b> (Poweramp, Spotify nas centrais modernas etc.): no Android 5 ou mais novo, ative <b>Configurações → Música → Música de qualquer app</b> e dê ao StradaOS o acesso às notificações.</li>
+<li><b>Buscar na internet:</b> em <b>Configurações → Música</b> você pode ativar a busca de capas. Se uma música chega sem imagem, o StradaOS envia o título e o artista ao MusicBrainz e, se não encontrar, ao iTunes e ao Deezer. Vem desligado e só é usado se você ativar.</li>
+</ul>
+
+<!--ad-->
+
+<h2>Os botões do player</h2>
+<p>Quando você toca em anterior, pausa ou próxima no StradaOS, o comando precisa chegar a quem está tocando. O StradaOS tenta nesta ordem:</p>
+<ol class="steps">
+<li><b>O app que está tocando, se for uma sessão de mídia</b> (Android 5 ou mais novo): Spotify, YouTube Music, Poweramp, Apple Music ou o app de conexão do celular.</li>
+<li><b>O serviço Bluetooth do fabricante</b>, nas centrais que conhecemos: Clinkway (Autochips) e, desde a 2.55.1, as NWD com Allwinner T3 cujo app de música Bluetooth ignora as teclas padrão.</li>
+<li><b>A tecla de mídia padrão do Android</b>, que a maioria das centrais repassa ao seu app de música.</li>
+</ol>
+<p>Se na sua central os botões não fazem nada, quase sempre é porque o comando vai pelo caminho 3 e o app de fábrica não o escuta. Isso tem conserto, mas precisamos ver o que acontece na sua tela.</p>
+
+<h2>O diagnóstico do player</h2>
+<p>Em <b>Configurações → Música → Diagnóstico do player</b>, o StradaOS mostra tudo o que recebe: a fonte atual, as sessões de música abertas, os avisos do Bluetooth da central e, depois de tocar nos botões, por onde cada comando foi enviado. Para um relato útil:</p>
+<ol class="steps">
+<li>Coloque música para tocar no celular.</li>
+<li>No StradaOS, toque uma vez em anterior, pausa e próxima.</li>
+<li>Abra o diagnóstico do player e tire fotos da lista inteira, incluindo a parte de «Eventos do Bluetooth».</li>
+<li>Envie as fotos num relato no GitHub com a marca da sua central (passos em <a href="@/contacto.html">Contato</a>).</li>
+</ol>
+<p>Com essas fotos quase sempre dá para ver qual app recebe a música e que caminho usar. A correção é ativada só para a família da sua central (leia <a href="@/guias/tipos-de-pantalla.html">tipos de tela</a>), para não mudar nada nas outras.</p>
+
+<h2>Outros problemas comuns</h2>
+<ul>
+<li><b>Aparece a música de outro app, não a que está tocando.</b> Acontece quando um app deixa a sessão aberta em pausa. Feche-o pelos apps recentes; o StradaOS sempre mostra o que está tocando.</li>
+<li><b>O celular conecta, mas não sai som.</b> Confira se, no celular, o dispositivo Bluetooth da central está com «Áudio de mídia» ativado, não só «Chamadas».</li>
+<li><b>Android 4.1 e 4.2:</b> não existem sessões de mídia; o StradaOS usa o controle remoto antigo do Android e os avisos do fabricante. Mais em <a href="@/guias/android-4.html">StradaOS no Android 4.x</a>.</li>
+</ul>
+
+<div class="note">Lembre-se: o cabo USB do celular é só para o Android Auto. Para ouvir música por Bluetooth não precisa conectá-lo.</div>

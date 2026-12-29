@@ -2,6 +2,22 @@
 
 ¡Gracias por querer mejorar StradaOS! 🚗
 
+## Antes de aportar · Before contributing
+
+**Español.** Los aportes a StradaOS (código, traducciones, diseños, ideas o pruebas) son **voluntarios y sin pago**. Al abrir un pull request confirmas que:
+- el aporte es tuyo, o tienes permiso para compartirlo, y dices de dónde sale si usaste algo de otra persona;
+- lo entregas bajo la misma licencia del proyecto, la [GPL-3.0](LICENSE), y puede publicarse en cualquier versión de StradaOS, también en Google Play;
+- no esperas un pago ni una parte de las donaciones o de los temas de pago.
+
+Sigues siendo el autor de tu aporte, y tu nombre queda en el historial y en los contribuidores del README. Un pago solo existe si se acordó antes y por escrito.
+
+**English.** Contributions to StradaOS (code, translations, designs, ideas or testing) are **voluntary and unpaid**. By opening a pull request you confirm that:
+- the contribution is yours, or you have permission to share it, and you say where it comes from if you used someone else's work;
+- you provide it under the project's own license, [GPL-3.0](LICENSE), and it may ship in any StradaOS release, including Google Play;
+- you don't expect payment or a share of donations or paid themes.
+
+You remain the author of your contribution, and your name stays in the history and in the README contributors. Payment only exists if it was agreed beforehand and in writing.
+
 ## Reportar problemas
 Usa la plantilla de [issues](../../issues/new/choose). Lo más útil:
 - La versión de StradaOS y el **Android real** de la pantalla (en *Ajustes → Acerca de*).

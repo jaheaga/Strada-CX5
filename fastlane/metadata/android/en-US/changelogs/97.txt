@@ -1,0 +1,3 @@
+Multitasking comes to StradaOS! New paid theme Halo: a centered speedometer and two cards for the map, your videos or, on Android 9 or newer, two apps at once (if the screen allows free-form windows). The background changes with the time of day and maintenance sits on a wheel.
+
+Factory USB music on NWD units, and a fix for the old Bluetooth song on TW / Topway units.

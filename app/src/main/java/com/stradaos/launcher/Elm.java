@@ -152,7 +152,15 @@ public class Elm {
         android.hardware.usb.UsbDevice d = UsbSerial.byAddr(c, addr);
         if (d == null) throw new IOException("No veo el cable USB del escáner: revisa que esté conectado");
         if (!UsbSerial.waitPermission(c, d)) throw new IOException("Falta el permiso para usar el cable USB: acéptalo en la pantalla");
-        usb = UsbSerial.open(c, d);
+        // 2.56 (#158): «usb» puede quedar en null desde otro hilo (close); aquí se usa siempre el mismo cable
+        final UsbSerial u;
+        try { u = UsbSerial.open(c, d); }
+        catch (IOException e) {
+            // el cable ya no está (se soltó o el hub se apagó): eso, y no «otra app lo usa» ni «no responde»
+            if (UsbSerial.byAddr(c, addr) == null) throw new IOException(UsbSerial.GONE);
+            throw e;
+        }
+        usb = u;
         android.content.SharedPreferences p = Obd.prefs(c);
         int saved = p.getInt("obd_usb_baud", 0);
         List<Integer> order = new ArrayList<Integer>();
@@ -161,23 +169,24 @@ public class Elm {
         for (int b : order) {
             Obd.beat();
             try {
-                usb.setBaud(b);
-                usb.drain();
-                usb.out.write("\rATI\r".getBytes("US-ASCII"));
-                String r = usb.readFor(1500).toUpperCase(Locale.US);
+                u.setBaud(b);
+                u.drain();
+                u.out.write("\rATI\r".getBytes("US-ASCII"));
+                String r = u.readFor(1500).toUpperCase(Locale.US);
                 if (r.contains("ELM") || r.contains("OBD") || r.contains(">")) {
                     if (b != saved) p.edit().putInt("obd_usb_baud", b).apply();
-                    in = usb.in;
-                    out = usb.out;
+                    in = u.in;
+                    out = u.out;
                     return;
                 }
             } catch (IOException e) {
-                usb.close();
+                u.close();
                 usb = null;
+                if (UsbSerial.byAddr(c, addr) == null) throw new IOException(UsbSerial.GONE);
                 throw e;
             }
         }
-        usb.close();
+        u.close();
         usb = null;
         throw new IOException("El cable USB no responde como un escáner ELM327");
     }

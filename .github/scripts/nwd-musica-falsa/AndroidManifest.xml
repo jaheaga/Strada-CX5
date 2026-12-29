@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.nwd.android.music.ui" android:versionCode="1000" android:versionName="1.0.0.0">
+<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="25"/>
+<application android:label="MusicaNWD">
+<receiver android:name="com.visualframe.nwdmusic.SLMusicWidegtButtonReveiver" android:exported="true">
+<intent-filter><action android:name="com.nwd.action.music.on_widget_button_click"/></intent-filter>
+</receiver>
+<receiver android:name="com.visualframe.nwdmusic.Mando" android:exported="true"/>
+</application></manifest>

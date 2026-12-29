@@ -1,0 +1,54 @@
+<!--title: ¿Tu pantalla es Android de verdad? Cómo saber qué versión tiene-->
+<!--desc: Muchas radios chinas dicen «Android 10» en la caja y por dentro corren Android 4.2. Cómo descubrir la versión real de tu pantalla, qué significa el número de API y cómo reconocer una pantalla MP5.-->
+<!--date: 2026-12-21-->
+<h1>¿Tu pantalla es Android de verdad? Cómo saber qué versión tiene</h1>
+<p class="muted">Guía · 6 minutos de lectura</p>
+
+<p>Es la duda que más llega a StradaOS: «mi radio dice Android 10, pero no instala casi nada». La explicación casi siempre es la misma. Muchas pantallas baratas para carro <b>muestran una versión de Android que no es la que tienen por dentro</b>. El fabricante cambia el texto de «Acerca del dispositivo» para que la radio parezca más nueva, pero el sistema sigue siendo Android 4.2 o 4.4. Aquí te explicamos cómo saber la verdad en cinco minutos y qué puedes esperar de tu pantalla.</p>
+
+<h2>Las señales de una versión falsa</h2>
+<ul>
+<li><b>La Play Store no abre</b> o muestra «Error del servidor». Google dejó de dar soporte a la tienda en Android 4.x hace años.</li>
+<li><b>Al instalar un APK sale «Error de análisis»</b> (en inglés, <i>Parse error</i>). Casi siempre significa que la app pide un Android más nuevo que el que la pantalla tiene de verdad.</li>
+<li><b>El menú se ve como de 2012</b>: íconos brillantes, letras pequeñas y transiciones lentas.</li>
+<li><b>Dice tener 4 GB de RAM o más, pero todo va lento.</b> Algunas radios también inflan la memoria que muestran.</li>
+</ul>
+<p>Si reconoces dos o más de estas señales, es muy probable que tu radio tenga Android 4.x por dentro.</p>
+
+<h2>El dato que no miente: el número de API</h2>
+<p>Cada versión de Android tiene un número interno llamado <b>nivel de API</b>. Las apps lo leen directamente del sistema para saber qué pueden usar, así que es mucho más difícil de falsificar que el texto de los ajustes. Esta tabla te dice a qué versión corresponde cada número:</p>
+<table class="tbl">
+<thead><tr><th>API</th><th>Versión real</th><th>Lo típico en radios</th></tr></thead>
+<tbody>
+<tr><td>16 · 17 · 18</td><td>Android 4.1 · 4.2 · 4.3</td><td>Radios económicas con chip Autochips (AC8227) o MediaTek antiguo. Muy comunes.</td></tr>
+<tr><td>19</td><td>Android 4.4</td><td>Radios con Allwinner T3 o RK3188 de hace algunos años.</td></tr>
+<tr><td>21 · 22 · 23</td><td>Android 5.0 · 5.1 · 6.0</td><td>Pocas radios; más comunes en tablets usadas en el carro.</td></tr>
+<tr><td>25 · 27 · 28</td><td>Android 7.1 · 8.1 · 9</td><td>Radios de gama media de hace unos años (PX5, PX6, MTK).</td></tr>
+<tr><td>29 · 30 · 31 · 33 · 34</td><td>Android 10 · 11 · 12 · 13 · 14</td><td>Radios modernas con chips Unisoc (UIS7862, UIS8581) o Qualcomm.</td></tr>
+</tbody>
+</table>
+
+<h2>Cómo ver el número de API de tu pantalla</h2>
+<ol class="steps">
+<li>Instala StradaOS (funciona desde Android 4.1, así que se instala aunque la versión sea falsa). Los pasos están en la <a href="@/guia.html">guía de instalación</a>.</li>
+<li>Abre <b>StradaOS → Ajustes → Acerca de</b>.</li>
+<li>Busca el número de API. Por ejemplo, «API 17» quiere decir Android 4.2, diga lo que diga la caja.</li>
+</ol>
+<p>Si prefieres no instalar nada, en algunos modelos puedes tocar varias veces «Número de compilación» en los ajustes de la pantalla para activar las opciones de desarrollador, que a veces muestran datos reales. No es fiable en todas las marcas: hay radios que también cambian ese texto.</p>
+
+<!--ad-->
+
+<h2>¿Y si no instala ningún APK? Las pantallas MP5</h2>
+<p>Hay radios que se parecen a una pantalla Android pero <b>no tienen Android</b>. Se las conoce como «MP5» o «Linux». Tienen un menú propio con radio, Bluetooth, video y a veces «espejo» del celular, pero no hay administrador de archivos, no hay tienda de apps y tocar un APK no hace nada. En ellas no puede funcionar StradaOS ni ninguna app de Android. Si no sabes cuál tienes, busca en la caja o en el manual la palabra «Android» junto a una cantidad de RAM (1 GB, 2 GB…). Si no aparece, probablemente sea MP5.</p>
+
+<h2>Qué significa la versión real para ti</h2>
+<ul>
+<li><b>Android 4.1 a 4.4:</b> la mayoría de apps nuevas ya no se instalan, pero StradaOS sí, y fue diseñado justo para este caso. Para Waze, Google Maps o Spotify el camino es Android Auto con el celular (lee <a href="@/guias/android-auto-carplay.html">Android Auto y CarPlay en radios Android</a>) o StradaOS Link. Lo que no tiene arreglo es la Play Store: ninguna app puede devolverla. Más detalles en <a href="@/guias/android-4.html">StradaOS en Android 4.x</a>.</li>
+<li><b>Android 5 a 9:</b> se instalan bastantes apps y StradaOS funciona con todas sus funciones, incluida la música de cualquier app.</li>
+<li><b>Android 10 o más nuevo de verdad:</b> tienes una radio moderna. Con StradaOS además puedes abrir Waze o Google Maps en una ventana dentro del tema Cristal, en las pantallas que admiten ventanas libres.</li>
+</ul>
+
+<h2>Otros datos que conviene anotar</h2>
+<p>Si algún día necesitas ayuda, junto al número de API anota la marca de la radio, la resolución (por ejemplo 1024×600 o 1280×720) y, si aparece en Ajustes de la pantalla, el chip (AC8227, T3, UIS7862…). Con eso podemos saber de qué familia es tu radio y qué ajustes le sirven. En la guía de <a href="@/guias/tipos-de-pantalla.html">tipos de pantalla</a> explicamos las familias más comunes.</p>
+
+<div class="note">En resumen: la caja y los ajustes pueden mentir, el número de API no. Con ese número sabes qué apps vas a poder usar y qué ajustes de StradaOS te convienen.</div>

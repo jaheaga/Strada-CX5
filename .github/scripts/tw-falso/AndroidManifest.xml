@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tw.service.xt" android:versionCode="1" android:versionName="1">
+<uses-sdk android:minSdkVersion="21" android:targetSdkVersion="28"/>
+<application android:label="TWXT">
+<service android:name="com.tw.service.xt.CommandService" android:exported="true">
+<intent-filter><action android:name="com.tw.service.xt.CommandService.Bind"/></intent-filter>
+</service>
+</application></manifest>

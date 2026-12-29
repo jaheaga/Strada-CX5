@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>Mapa offline e navegação por voz na central do carro · StradaOS</title>
+<meta content="Como baixar o mapa do seu país para usar o StradaOS sem internet, como funciona a navegação curva a curva, o que ela faz sem sinal e como convive com Waze e Google Maps." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Mapa offline e navegação por voz na central do carro · StradaOS" property="og:title"/>
+<meta content="Como baixar o mapa do seu país para usar o StradaOS sem internet, como funciona a navegação curva a curva, o que ela faz sem sinal e como convive com Waze e Google Maps." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/pt/guias/mapa-sin-conexion.html" property="og:url"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/pt/guias/mapa-sin-conexion.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/mapa-sin-conexion.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/mapa-sin-conexion.html"/>
+<link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/mapa-sin-conexion.html"/>
+<link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/mapa-sin-conexion.html"/>
+<link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/mapa-sin-conexion.html"/>
+<link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/mapa-sin-conexion.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/mapa-sin-conexion.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mapa offline e navegação por voz na central do carro", "description": "Como baixar o mapa do seu país para usar o StradaOS sem internet, como funciona a navegação curva a curva, o que ela faz sem sinal e como convive com Waze e Google Maps.", "inLanguage": "pt-BR", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/pt/guias/mapa-sin-conexion.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=pt"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=pt">Início</a></li><li><a href="/pt/guias/" class="on" aria-current="page">Guias</a></li><li><a href="/en/preguntas.html">Perguntas</a></li><li><a href="/en/novedades.html">Novidades</a></li><li><a href="/pt/acerca.html">Sobre</a></li><li><a href="/pt/donar.html">Doar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>PT</button><div class="lang-menu"><a href="/guias/mapa-sin-conexion.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guias/mapa-sin-conexion.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/fr/guias/mapa-sin-conexion.html" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="/it/guias/mapa-sin-conexion.html" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="/pt/guias/mapa-sin-conexion.html" hreflang="pt" lang="pt-BR" class="on"><b>PT</b>Português</a><a href="/ar/guias/mapa-sin-conexion.html" hreflang="ar" lang="ar"><b>AR</b>العربية</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Alternar entre modo claro e escuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/pt/descargar.html" aria-label="Baixar"><i data-ico="download" data-s="20"></i><span>Baixar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menu"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/pt/guias/">Guias</a><h1>Mapa offline e navegação por voz na central do carro</h1><p class="muted">Guia · 6 minutos de leitura</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><div data-vivo="aurora" data-escena="solomapa"></div></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>Nesta página</b><ol><li><a href="#s1">De onde vem o mapa</a></li><li><a href="#s2">Como baixar</a></li><li><a href="#s3">A navegação curva a curva</a></li><li><a href="#s4">O que acontece sem sinal?</a></li><li><a href="#s5">E o Waze ou o Google Maps?</a></li><li><a href="#s6">Outros ajustes do mapa</a></li><li><a href="#s7">Se algo não aparece direito</a></li></ol></aside><article class="doc"><p>A maioria das centrais Android não tem chip de dados, então o mapa da tela inicial depende de conectar a central ao roteador do celular. O StradaOS resolve isso com um <b>mapa offline</b>: você baixa uma vez o mapa do seu país e as ruas aparecem em qualquer lugar, com ou sem sinal. Além disso, a central trabalha menos, porque não precisa baixar imagens da internet o tempo todo.</p>
+
+<h2 id="s1">De onde vem o mapa</h2>
+<p>Os mapas são do <b>OpenStreetMap</b>, o mapa livre construído por milhões de voluntários, no formato <b>mapsforge</b> (arquivos <code>.map</code>). São gratuitos e atualizados com frequência. Um arquivo traz as ruas, os nomes, os rios e os lugares de um país ou região inteira, e o StradaOS o desenha na tela com seu próprio estilo de dia e de noite.</p>
+
+<h2 id="s2">Como baixar</h2>
+<h3>Pelo app (o mais fácil)</h3>
+<ol class="steps">
+<li>Conecte a central à internet (por exemplo, o roteador do celular) e, se puder, a um Wi-Fi: os arquivos têm várias centenas de MB nos países grandes.</li>
+<li>Vá em <b>Configurações → Mapa e clima → Mapa offline</b>.</li>
+<li>Escolha seu país ou região e espere terminar. No fim aparecerá «Mapa offline pronto».</li>
+</ol>
+<h3>Com um pendrive</h3>
+<p>Se a central não tem boa internet, baixe num computador em <code>download.mapsforge.org/maps/v5</code> (por exemplo <code>south-america/brazil.map</code>), copie para um pendrive ou para a pasta Download da tela e, em <b>Configurações → Mapa e clima → Mapa offline</b>, toque em <b>Arquivo do mapa</b> e escolha-o.</p>
+<p>Quando há um arquivo, o StradaOS sempre o usa na tela inicial, mesmo com internet. Para atualizar, baixe um novo e substitua o anterior.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s3">A navegação curva a curva</h2>
+<p>Com o mapa baixado você pode tocar em <b>Ir para…</b>, buscar um lugar e deixar o StradaOS guiar você por voz. Ela vem desligada: ative em Configurações → Mapa e clima. Inclui:</p>
+<ul>
+<li>Várias rotas para escolher, paradas no caminho e opções para evitar pedágios ou rodovias.</li>
+<li>Casa, trabalho e favoritos salvos.</li>
+<li>Instruções por voz que abaixam o volume da música e a hora de chegada sempre à vista.</li>
+<li>Recálculo se você sair da rota e visão em 3D que acompanha sua direção.</li>
+<li>A próxima manobra também na tela inicial, mesmo enquanto você olha a música.</li>
+</ul>
+
+<h2 id="s4">O que acontece sem sinal?</h2>
+<p>As ruas sempre aparecem, porque vêm do arquivo. A rota é calculada melhor com internet, usando o serviço livre OSRM; sem sinal, o StradaOS calcula uma rota aproximada com o mapa baixado para você nunca ficar sem orientação. Assim que a conexão volta, a rota se ajusta sozinha.</p>
+
+<h2 id="s5">E o Waze ou o Google Maps?</h2>
+<p>Eles não competem: você escolhe. Enquanto você não ativar a navegação do StradaOS, o botão do mapa continua abrindo o Waze, o Google Maps ou o app que você tiver. Muita gente usa o mapa do StradaOS como uma vista tranquila na tela inicial e o Waze para viagens com trânsito. Se sua central for moderna (Android 9 ou mais), o tema Cristal pode mostrar o Waze ou o Maps numa janela dentro da tela inicial, e com o <a href="/pt/guias/stradaos-link.html">StradaOS Link</a> você vê o Waze do celular na tela do carro.</p>
+
+<h2 id="s6">Outros ajustes do mapa</h2>
+<ul>
+<li><b>Estilo de dia e de noite</b>, pensado para ficar bom até em telas baratas com pouco contraste.</li>
+<li><b>Posição do carro</b> embaixo ou no centro do mapa.</li>
+<li><b>Alerta de velocidade</b> e limite da via, quando o mapa conhece.</li>
+<li><b>Nome da rua em que você está</b> e das que cruza, como no Waze.</li>
+</ul>
+
+<h2 id="s7">Se algo não aparece direito</h2>
+<ul>
+<li><b>«Sem sinal de GPS»:</b> confira se a antena GPS da central está conectada e com o céu livre; dentro de uma garagem não há sinal.</li>
+<li><b>O mapa aparece cinza ou sem ruas:</b> em telas com pouco contraste, teste outro estilo de mapa ou o modo escuro.</li>
+<li><b>Está lento:</b> desligue os nomes das ruas que cruza; em centrais com Android 4.x leia <a href="/pt/guias/android-4.html">este guia</a>.</li>
+<li><b>Diagnóstico:</b> mantenha o mapa pressionado para ver qual arquivo e quais servidores ele está usando.</li>
+</ul></article></div><nav class="wrap more"><h2>Mais guias</h2><div class="carril"><a class="gcard" href="/pt/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Sua central multimídia é Android de verdade? Como saber qual versão ela tem</b></a><a class="gcard" href="/pt/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS em centrais com Android 4.1, 4.2 e 4.4</b></a><a class="gcard" href="/pt/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Centrais multimídia Android: as famílias mais comuns e o que esperar de cada uma</b></a><a class="gcard" href="/pt/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Música por Bluetooth na central do carro: título, capa e botões</b></a><a class="gcard" href="/pt/guias/escaner-obd2.html"><i class="mn"><img src="/img/guias/escaner-obd2-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Qual scanner OBD-II comprar e como conectá-lo à central do carro</b></a><a class="gcard" href="/pt/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá</b></a><a class="gcard" href="/pt/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link: a tela do celular na central do carro, sem cabos</b></a><a class="gcard" href="/pt/guias/temas.html"><i class="mn"><img src="/img/guias/temas-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Temas do StradaOS: grátis, pagos e como testar antes de comprar</b></a><a class="gcard" href="/pt/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Experimente na sua tela</h2><p>Grátis, sem contas e a partir do Android 4.1. Se não gostar, é só remover e tudo fica como estava.</p></div><div class="fila"><a class="btn btn-a" href="/pt/descargar.html"><i data-ico="download" data-s="22"></i>Baixar</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=pt"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>O StradaOS é gratuito, de código aberto (GPL-3.0) e não é vendido. Baixe-o só em stradaos.org ou no GitHub. Feito na Colômbia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Produto</b><a href="/pt/descargar.html">Baixar</a><a href="/pt/guias/">Guias</a><a href="/en/guia.html">Guia de instalação</a><a href="/en/novedades.html">Novidades</a></div><div><b>Projeto</b><a href="/pt/acerca.html">Sobre</a><a href="/pt/donar.html">Doar</a><a href="/pt/contacto.html">Contato</a><a href="/en/preguntas.html">Perguntas</a></div><div><b>Comunidade</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Relatar um problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/en/privacidad.html">Privacidade</a><a href="/pt/terminos.html">Termos de uso</a></div></div>
+<p class="legal">Projeto independente, sem vínculo com Google, Apple ou qualquer fabricante de veículos ou de telas. Android Auto é marca da Google LLC e CarPlay, da Apple Inc. Não mexa na tela enquanto dirige.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Voltar ao início"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
+<script>
+(function(){
+  var O={"es": "/guias/mapa-sin-conexion.html", "en": "/en/guias/mapa-sin-conexion.html", "fr": "/fr/guias/mapa-sin-conexion.html", "it": "/it/guias/mapa-sin-conexion.html", "ar": "/ar/guias/mapa-sin-conexion.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='pt';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

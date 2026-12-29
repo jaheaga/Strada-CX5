@@ -1,0 +1,52 @@
+<!--title: Which OBD-II scanner to buy and how to connect it to your car head unit-->
+<!--desc: Classic Bluetooth, BLE, Wi-Fi or USB: which ELM327 scanner works with an Android head unit, how to pair it, what data and alerts StradaOS shows and how to read trouble codes offline.-->
+<!--date: 2026-12-21-->
+<h1>Which OBD-II scanner to buy and how to connect it to your car head unit</h1>
+<p class="muted">Guide · 8-minute read</p>
+
+<p>Almost every car built since the mid-2000s has a diagnostic port called <b>OBD-II</b>, usually under the steering wheel. With a small scanner that costs a few dollars, the head unit can read engine temperature, battery voltage, RPM and trouble codes, and warn you out loud if something is wrong. This guide helps you choose one that actually works with an Android head unit, which is where most people go wrong.</p>
+
+<h2>First: the connection type</h2>
+<table class="tbl">
+<thead><tr><th>Type</th><th>Works?</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>Classic Bluetooth (SPP, “2.0”, “3.0”)</td><td>Yes, the most recommended</td><td>Pairs like headphones, with code 1234 or 0000. Works from Android 4.1.</td></tr>
+<tr><td>Wi-Fi</td><td>Yes</td><td>The head unit joins the scanner's network (almost always 192.168.0.10, port 35000). Meanwhile the unit has no internet over Wi-Fi.</td></tr>
+<tr><td>USB cable</td><td>Yes</td><td>Ideal if your unit's Bluetooth can't see the scanner (common on FYT units). Look for one with a CH340, FTDI, PL2303 or CP2102 chip.</td></tr>
+<tr><td>Bluetooth 4.0 / BLE only, or “iPhone only”</td><td>No</td><td>They're made to work only with their own phone app.</td></tr>
+</tbody>
+</table>
+<p>Models the community uses with good results: Vgate iCar Pro Bluetooth 3.0, Veepeak Mini Bluetooth and OBDLink LX or MX+. Very cheap clones labeled “ELM327 v2.1” sometimes work and sometimes don't: some don't understand every command or disconnect on their own. If you're buying a new one, it's worth spending a little more.</p>
+
+<h2>How to connect it step by step</h2>
+<ol class="steps">
+<li>Plug the scanner into the OBD-II port (under the steering wheel, sometimes behind a cover) and turn the ignition on or start the engine.</li>
+<li><b>Bluetooth:</b> pair it from the screen's Bluetooth settings with code 1234 or 0000. <b>Wi-Fi:</b> connect the screen to the scanner's network. <b>USB:</b> plug it in and accept the permission.</li>
+<li>In StradaOS go to <b>Settings → Your vehicle → OBD-II scanner</b>, turn on the engine monitor and choose your scanner.</li>
+<li>Open the vehicle panel with the tab on the edge of the screen. The three large gauges (coolant, battery and RPM) should start moving within a few seconds.</li>
+</ol>
+<p>No scanner yet? The same section has a <b>simulated car</b> so you can see how everything works before buying.</p>
+
+<!--ad-->
+
+<h2>What StradaOS shows you</h2>
+<ul>
+<li><b>A panel over any theme</b> with coolant, battery and RPM in green, amber or red, plus other data your car reports: speed, engine load, fuel consumption, fuel level, intake air or oil.</li>
+<li><b>Data in the top bar</b>, if you turn it on, to keep the ones you choose in view without opening the panel.</li>
+<li><b>Charts</b> of up to three values at once, from 1 to 30 minutes.</li>
+<li><b>Tone and voice alerts</b> even while you're in Waze or playing music: hot engine (from 100 °C), a battery that isn't charging (12.6 V or less with the engine running), very high RPM or a new trouble code. An alert only fires if the value stays out of range for a while, so a one-second spike won't scare you. Every alert and threshold can be changed.</li>
+</ul>
+
+<h2>Trouble codes, offline</h2>
+<p>When the check engine light comes on, the car's computer stores a code like <code>P0420</code>. StradaOS reads them (confirmed and pending) and explains each one offline: about 80 common codes with their severity and what to do in Spanish, and over 2,000 generic codes with their description in English. If you want an explanation for your specific model, you can set up an AI with your own key (Groq has a free option; Claude or OpenAI too). The answer is saved on the screen for next time.</p>
+<p>You can clear codes from StradaOS, but only with the engine off and after confirming. Clearing a code doesn't fix the cause: if the problem is still there, the light will come back on.</p>
+
+<h2>If it disconnects or won't connect</h2>
+<ul>
+<li><b>It doesn't show up in the list:</b> on many units Bluetooth only searches for phones. Try pairing it from the factory Bluetooth app or use a USB scanner.</li>
+<li><b>It connects but there's no data:</b> the engine or ignition must be on. In Settings → OBD-II scanner → Advanced you can pick the protocol by hand if automatic detection fails.</li>
+<li><b>The connection drops over time:</b> since version 2.54 StradaOS reconnects by itself when the screen turns on, when Bluetooth comes back or after 45 seconds without data.</li>
+<li><b>The car battery:</b> some scanners draw power even with the car off. If the car will sit for several days, unplug it.</li>
+</ul>
+
+<div class="note">The scanner informs you; it doesn't repair your car. With a serious alert (engine very hot or battery not charging), stop somewhere safe and see a mechanic.</div>

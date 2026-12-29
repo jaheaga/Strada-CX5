@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>StradaOS en pantallas con Android 4.1, 4.2 y 4.4 · StradaOS</title>
+<meta content="Qué funciona y qué no en una radio de carro con Android 4.x, por qué fallan el mapa o el clima en algunas, cómo hacerla más rápida y cómo instalar y actualizar sin Play Store." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="StradaOS en pantallas con Android 4.1, 4.2 y 4.4 · StradaOS" property="og:title"/>
+<meta content="Qué funciona y qué no en una radio de carro con Android 4.x, por qué fallan el mapa o el clima en algunas, cómo hacerla más rápida y cómo instalar y actualizar sin Play Store." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/guias/android-4.html" property="og:url"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/guias/android-4.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/android-4.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/android-4.html"/>
+<link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/android-4.html"/>
+<link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/android-4.html"/>
+<link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/android-4.html"/>
+<link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/android-4.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/android-4.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "StradaOS en pantallas con Android 4.1, 4.2 y 4.4", "description": "Qué funciona y qué no en una radio de carro con Android 4.x, por qué fallan el mapa o el clima en algunas, cómo hacerla más rápida y cómo instalar y actualizar sin Play Store.", "inLanguage": "es", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/guias/android-4.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/">Inicio</a></li><li><a href="/guias/" class="on" aria-current="page">Guías</a></li><li><a href="/preguntas.html">Preguntas</a></li><li><a href="/novedades.html">Novedades</a></li><li><a href="/acerca.html">Acerca de</a></li><li><a href="/donar.html">Donar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>ES</button><div class="lang-menu"><a href="/guias/android-4.html" hreflang="es" lang="es" class="on"><b>ES</b>Español</a><a href="/en/guias/android-4.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/fr/guias/android-4.html" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="/it/guias/android-4.html" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="/pt/guias/android-4.html" hreflang="pt" lang="pt-BR"><b>PT</b>Português</a><a href="/ar/guias/android-4.html" hreflang="ar" lang="ar"><b>AR</b>العربية</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Cambiar entre modo claro y oscuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/descargar.html" aria-label="Descargar"><i data-ico="download" data-s="20"></i><span>Descargar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menú"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/guias/">Guías</a><h1>StradaOS en pantallas con Android 4.1, 4.2 y 4.4</h1><p class="muted">Guía · 7 minutos de lectura</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><div data-vivo="cards" data-escena="inicio"></div></div><i class="brillo"></i></div></div><div class="chapa" dir="ltr" data-px="-.12"><b>Android 4.1 · 4.2 · 4.4</b></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>En esta página</b><ol><li><a href="#s1">Lo que sí funciona</a></li><li><a href="#s2">Lo que no tiene arreglo</a></li><li><a href="#s3">Por qué el mapa o el clima pueden fallar (y qué hace StradaOS)</a></li><li><a href="#s4">La música en Android 4.x</a></li><li><a href="#s5">Cómo hacer que vaya más rápido</a></li><li><a href="#s6">Instalar y actualizar sin Play Store</a></li><li><a href="#s7">Si al encender vuelve el menú de fábrica</a></li></ol></aside><article class="doc"><p>StradaOS nació en una radio con Android 4.2 (API 17) y chip Autochips AC8227, la misma que traen miles de carros con pantallas genéricas. Por eso cada versión se prueba primero en Android 4.1 y 4.2. Pero estas versiones tienen límites que ninguna app puede saltarse, y conviene conocerlos para no perder tiempo. Si todavía no sabes qué versión tiene tu radio, empieza por <a href="/guias/pantalla-android-real.html">cómo saber qué Android tiene de verdad tu pantalla</a>.</p>
+
+<h2 id="s1">Lo que sí funciona</h2>
+<ul>
+<li>Todo StradaOS: inicio, temas, mapa en vivo y sin conexión, navegación por voz, velocímetro, clima, reproductor, escáner OBD-II, mantenimientos y copias de seguridad.</li>
+<li>La música de las apps de fábrica (radio, Bluetooth, USB) en el reproductor del inicio, con sus botones.</li>
+<li>Android Auto por cable con Open Headunit, si el procesador de la radio aguanta el video.</li>
+<li>StradaOS Link para ver la pantalla del celular.</li>
+</ul>
+
+<h2 id="s2">Lo que no tiene arreglo</h2>
+<ul>
+<li><b>La Play Store.</b> Google dejó de darle soporte a Android 4.x y la tienda ya no descarga apps. Ninguna app, tampoco StradaOS, puede devolverla.</li>
+<li><b>Apps modernas.</b> Waze, Google Maps, Spotify o YouTube nuevos exigen Android 5, 6 o más. Las versiones viejas que circulan por internet suelen dejar de funcionar porque sus servicios cambiaron. La forma práctica de usarlas es desde el celular: con Android Auto o con StradaOS Link.</li>
+<li><b>CarPlay sin hardware.</b> Requiere un chip de Apple en la radio o un adaptador USB, en cualquier versión de Android.</li>
+</ul>
+
+<h2 id="s3">Por qué el mapa o el clima pueden fallar (y qué hace StradaOS)</h2>
+<p>Casi todos los servicios de internet exigen hoy conexiones cifradas modernas (TLS 1.2 con certificados recientes). Android 4.1 a 4.4 trae esa tecnología apagada o con certificados vencidos, así que muchas apps viejas simplemente no cargan nada. StradaOS lo resuelve por su cuenta: activa TLS 1.2, lleva sus propios certificados raíz y, si un servidor de mapas rechaza la conexión, prueba otro de forma automática. Aun así, revisa dos cosas:</p>
+<ul>
+<li><b>La fecha y la hora de la radio.</b> Si la pantalla arranca con una fecha vieja, las conexiones seguras fallan porque los certificados parecen «del futuro». Activa la hora automática de la red o del GPS en los ajustes de la pantalla.</li>
+<li><b>Internet de verdad.</b> El punto de acceso del celular funciona bien. Mantén presionado el mapa de StradaOS para ver su diagnóstico: dice qué servidor respondió y cuál no.</li>
+</ul>
+<p>Si tu radio casi nunca tiene internet, <a href="/guias/mapa-sin-conexion.html">descarga el mapa sin conexión</a>: no depende de ningún servidor y además gasta menos procesador.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s4">La música en Android 4.x</h2>
+<p>Desde Android 5 las apps avisan qué están reproduciendo con un sistema estándar (las «sesiones multimedia»). En Android 4.1 y 4.2 ese sistema no existe, así que StradaOS usa otros caminos: el control remoto antiguo de Android, que todavía usan muchas apps de fábrica, y los avisos propios de los fabricantes de radios (por ejemplo, Clinkway en las pantallas con chip Autochips). Por eso en estas radios el título y los botones funcionan con la radio, el Bluetooth y la USB de fábrica. Lo que suena en Android Auto aparece si activas la opción de la carátula en Ajustes → Música. Más detalles en <a href="/guias/musica-bluetooth.html">música por Bluetooth y botones del reproductor</a>.</p>
+
+<h2 id="s5">Cómo hacer que vaya más rápido</h2>
+<p>Las radios con Android 4.x suelen tener 1 GB de RAM y un procesador de cuatro núcleos sencillos. StradaOS pesa alrededor de 3,5 MB y está escrito en Java puro, sin librerías pesadas, pero el mapa en vivo es lo que más trabajo le da a la radio. Si notas lentitud:</p>
+<ol class="steps">
+<li>Usa el tema <b>Clásico</b>, que es el más liviano.</li>
+<li>En Ajustes → Mapa y clima, apaga el mapa en vivo en <b>Rendimiento</b>: el inicio se vuelve mucho más ligero y el velocímetro sigue funcionando.</li>
+<li>Si quieres mapa, usa el <b>mapa sin conexión</b> en vez del de internet.</li>
+<li>Apaga las animaciones y los nombres de las calles que cruzas.</li>
+<li>Cierra la app de «espejo» del celular de fábrica si no la usas: en muchas radios se queda abierta ocupando memoria.</li>
+</ol>
+
+<h2 id="s6">Instalar y actualizar sin Play Store</h2>
+<p>Se instala con una memoria USB (los pasos están en la <a href="/guia.html">guía de instalación</a>). Dos detalles propios de estas radios: copia el APK a la memoria interna antes de tocarlo, porque muchas no instalan desde la USB, y activa <i>Orígenes desconocidos</i> en Seguridad. Para actualizar no hace falta repetir nada: StradaOS revisa si hay versión nueva y, si el navegador de la radio no puede descargarla, muestra un código QR para bajarla con el celular y pasarla por USB. Se instala encima sin perder la configuración.</p>
+
+<h2 id="s7">Si al encender vuelve el menú de fábrica</h2>
+<p>Muchas radios con Android 4.x abren su propio menú al arrancar aunque hayas elegido otro inicio. Activa <b>Ajustes → Sistema → Abrir StradaOS al encender</b> y StradaOS se pondrá al frente en cuanto la radio termine de arrancar.</p>
+
+<div class="note">En resumen: en Android 4.x StradaOS te da un inicio moderno y todas sus funciones, pero las apps nuevas tienen que venir del celular. Cuida la fecha de la radio y usa el mapa sin conexión si quieres velocidad.</div></article></div><nav class="wrap more"><h2>Más guías</h2><div class="carril"><a class="gcard" href="/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>¿Tu pantalla es Android de verdad? Cómo saber qué versión tiene</b></a><a class="gcard" href="/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Radios Android de carro: las familias más comunes y qué esperar de cada una</b></a><a class="gcard" href="/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Música por Bluetooth en la radio del carro: título, carátula y botones</b></a><a class="gcard" href="/guias/escaner-obd2.html"><i class="mn"><img src="/img/guias/escaner-obd2-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Qué escáner OBD-II comprar y cómo conectarlo a la radio del carro</b></a><a class="gcard" href="/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android Auto y CarPlay en radios Android chinas: qué sí se puede y qué no</b></a><a class="gcard" href="/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Mapa sin conexión y navegación por voz en la radio del carro</b></a><a class="gcard" href="/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link: la pantalla de tu celular en la radio del carro, sin cables</b></a><a class="gcard" href="/guias/temas.html"><i class="mn"><img src="/img/guias/temas-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Temas de StradaOS: gratis, de pago y cómo probarlos antes de comprar</b></a><a class="gcard" href="/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-es.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Mantenimientos del carro en la pantalla: aceite, frenos, SOAT y más sin olvidar nada</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Pruébala en tu pantalla</h2><p>Gratis, sin cuentas y desde Android 4.1. Si no te convence, la quitas y todo queda como estaba.</p></div><div class="fila"><a class="btn btn-a" href="/descargar.html"><i data-ico="download" data-s="22"></i>Descargar</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde stradaos.org o desde GitHub. Hecho en Colombia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Producto</b><a href="/descargar.html">Descargar</a><a href="/guias/">Guías</a><a href="/guia.html">Guía de instalación</a><a href="/novedades.html">Novedades</a></div><div><b>Proyecto</b><a href="/acerca.html">Acerca de</a><a href="/donar.html">Donar</a><a href="/contacto.html">Contacto</a><a href="/preguntas.html">Preguntas</a></div><div><b>Comunidad</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Reportar un problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos de uso</a></div></div>
+<p class="legal">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante de vehículos o pantallas. Android Auto es marca de Google LLC y CarPlay, de Apple Inc. No manipules la pantalla mientras conduces.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Volver al principio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
+<script>
+(function(){
+  var O={"en": "/en/guias/android-4.html", "fr": "/fr/guias/android-4.html", "it": "/it/guias/android-4.html", "pt": "/pt/guias/android-4.html", "ar": "/ar/guias/android-4.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='es';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

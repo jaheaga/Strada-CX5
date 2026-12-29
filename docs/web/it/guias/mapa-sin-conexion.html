@@ -1,0 +1,55 @@
+<!--title: Mappa offline e navigazione vocale sull'autoradio-->
+<!--desc: Come scaricare la mappa del tuo paese per usare StradaOS senza internet, come funziona la navigazione passo per passo, cosa fa senza segnale e come convive con Waze e Google Maps.-->
+<!--date: 2026-12-21-->
+<h1>Mappa offline e navigazione vocale sull'autoradio</h1>
+<p class="muted">Guida · 6 minuti di lettura</p>
+
+<p>La maggior parte delle autoradio Android non ha un chip dati, quindi la mappa della schermata iniziale dipende dall'hotspot del telefono. StradaOS risolve con una <b>mappa offline</b>: scarichi una volta la mappa del tuo paese e le strade si vedono ovunque, con o senza segnale. In più l'autoradio lavora meno, perché non deve scaricare immagini da internet di continuo.</p>
+
+<h2>Da dove viene la mappa</h2>
+<p>Le mappe sono di <b>OpenStreetMap</b>, la mappa libera costruita da milioni di volontari, nel formato <b>mapsforge</b> (file <code>.map</code>). Sono gratuite e aggiornate spesso. Un file contiene strade, nomi, fiumi e luoghi di un intero paese o regione, e StradaOS lo disegna con il suo stile diurno e notturno.</p>
+
+<h2>Come scaricarla</h2>
+<h3>Dall'app (il modo più facile)</h3>
+<ol class="steps">
+<li>Collega l'autoradio a internet (ad esempio l'hotspot del telefono) e, se puoi, a una rete Wi-Fi: per i paesi grandi i file pesano diverse centinaia di MB.</li>
+<li>Vai in <b>Impostazioni → Mappa e meteo → Mappa offline</b>.</li>
+<li>Scegli il tuo paese o la tua regione e aspetta la fine. Vedrai «Mappa offline pronta».</li>
+</ol>
+<h3>Con una chiavetta USB</h3>
+<p>Se l'autoradio ha poca connessione, scaricala su un computer da <code>download.mapsforge.org/maps/v5</code> (ad esempio <code>europe/italy.map</code>), copiala su una chiavetta USB o nella cartella Download dello schermo e, in <b>Impostazioni → Mappa e meteo → Mappa offline</b>, tocca <b>File della mappa</b> e sceglila.</p>
+<p>Quando c'è un file, StradaOS lo usa sempre nella schermata iniziale, anche con internet. Per aggiornarla, scaricane una nuova e sostituisci la precedente.</p>
+
+<!--ad-->
+
+<h2>La navigazione passo per passo</h2>
+<p>Con la mappa scaricata puoi toccare <b>Vai a…</b>, cercare un luogo e lasciarti guidare a voce da StradaOS. È disattivata di serie: attivala in Impostazioni → Mappa e meteo. Include:</p>
+<ul>
+<li>Più percorsi tra cui scegliere, tappe intermedie e opzioni per evitare pedaggi o autostrade.</li>
+<li>Casa, lavoro e preferiti salvati.</li>
+<li>Indicazioni vocali che abbassano il volume della musica e l'orario di arrivo sempre in vista.</li>
+<li>Ricalcolo se esci dal percorso e vista 3D che segue la tua direzione.</li>
+<li>La prossima svolta anche nella schermata iniziale, mentre guardi la musica.</li>
+</ul>
+
+<h2>Cosa succede senza segnale?</h2>
+<p>Le strade si vedono sempre, perché arrivano dal file. Il percorso si calcola meglio con internet, grazie al servizio libero OSRM; senza segnale, StradaOS calcola un percorso approssimativo con la mappa scaricata perché tu non resti mai senza guida. Appena torna la connessione, il percorso si affina da solo.</p>
+
+<h2>E Waze o Google Maps?</h2>
+<p>Non sono in competizione: scegli tu. Finché non attivi la navigazione di StradaOS, il pulsante della mappa continua ad aprire Waze, Google Maps o l'app che hai. Molti usano la mappa di StradaOS come vista tranquilla nella schermata iniziale e Waze per i viaggi nel traffico. Se la tua autoradio è recente (Android 9 o superiore), il tema Cristal può mostrare Waze o Maps in una finestra nella schermata iniziale, e con <a href="@/guias/stradaos-link.html">StradaOS Link</a> vedi il Waze del telefono sullo schermo dell'auto.</p>
+
+<h2>Altre impostazioni della mappa</h2>
+<ul>
+<li><b>Stile diurno e notturno</b>, pensato per vedersi bene anche su schermi economici con poco contrasto.</li>
+<li><b>Posizione dell'auto</b> in basso o al centro della mappa.</li>
+<li><b>Avviso di velocità</b> e limite della strada, quando la mappa lo conosce.</li>
+<li><b>Nome della via in cui ti trovi</b> e di quelle che incroci, come in Waze.</li>
+</ul>
+
+<h2>Se qualcosa non si vede bene</h2>
+<ul>
+<li><b>«Nessun segnale GPS»:</b> controlla che l'antenna GPS dell'autoradio sia collegata e libera; in un garage non c'è segnale.</li>
+<li><b>La mappa è grigia o senza strade:</b> sugli schermi con poco contrasto, prova un altro stile di mappa o la modalità scura.</li>
+<li><b>È lenta:</b> disattiva i nomi delle vie incrociate; sulle autoradio con Android 4.x leggi <a href="@/guias/android-4.html">questa guida</a>.</li>
+<li><b>Diagnostica:</b> tieni premuta la mappa per vedere quale file e quali server sta usando.</li>
+</ul>

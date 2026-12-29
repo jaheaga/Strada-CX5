@@ -1,0 +1,150 @@
+name: "Limpieza del repo"
+
+# Se lanza SOLO a mano (Actions → Limpieza del repo → Run workflow). «ver» muestra qué haría sin borrar nada; «BORRAR» borra.
+#
+# 1) RAMAS: borra únicamente las de la lista de abajo (26 dic. 2026), y solo si siguen en el mismo commit: si alguien subió
+#    algo después, esa rama se deja quieta. Las de tipo «codigo» se comparan con main: si tienen commits que main no tiene,
+#    primero se guardan como etiqueta «archivo/<rama>»; si no se pueden guardar, no se borran.
+# 2) ARTEFACTOS: resultados de las pruebas automáticas con más de 7 días (los más pesados primero, hasta 800 por corrida).
+#
+# NUNCA toca: main · licencias (códigos de los temas comprados: la app los baja de ahí) · pruebas (docs/PRUEBAS.md) ·
+# capturas-halo-promo y capturas-halo-promo-video (anuncio de fin de año, sin publicar) · Releases y sus APK · etiquetas ·
+# issues · pull requests · ramas que no estén en la lista.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "ver = solo mostrar · BORRAR = borrar de verdad"
+        type: choice
+        options: [ ver, BORRAR ]
+        default: ver
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: read
+
+concurrency:
+  group: limpieza
+
+jobs:
+  limpieza:
+    runs-on: ubuntu-latest
+    if: github.repository == 'lordnordic-debug/StradaOS'
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      MODO: ${{ inputs.modo }}
+    steps:
+      - name: Ramas viejas
+        run: |
+          set -u
+          di() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          cat > lista.txt <<'LISTA'
+          bloque21-capturas 546352f14d0bab6d8b9db1af3262f744f3b8743d fotos
+          bloque52-capturas dad6482448fd555eabf15aab128cf22ae6446dfb fotos
+          capturas-cristal-253 292531ceba9354e0b0d76182889297770f53b529 fotos
+          capturas-halo-257 950ab2b32e4e4bf7d602b7427afa67280e644e1f fotos
+          capturas-link f2f189778f3b6b1cabe9bd2586777c6ddaaa1d80 fotos
+          capturas-link-app 513dc3c7bbf0b23e3a157be2d0a316de5f320b8f fotos
+          capturas-play 088ebf32c08ee23128c48f24e26d8aa95371d75a fotos
+          capturas-play-src 1405de4d380c79f8359979ee1ac91db72c671e23 codigo
+          cristal-capturas ebed3fa3723f9e2bc01a818a755147f19051213d fotos
+          dos-capturas 4e6004c45ffb8bb969ac78105e008d59d0cd4ab0 fotos
+          esconder-capturas 90adb5a7bf0cdbdab3bb7c7a9ed43e9396a44b12 fotos
+          estres-resultados ff5e20172b8e46f72828f6c82f2ca6bda451af74 fotos
+          halo-capturas d1fadbdd04cd6e40500c2aca30696c3ba19c5656 fotos
+          halo-capturas-estres 8de9f9dfcf7645bb1719edbe212dd311a9151af8 fotos
+          readme-nuevo 6633cf31a4e34998e9c9314d2eead718973fc1d0 codigo
+          regresion-capturas-wip-2.51 d74b72986a7bb5cc8218221360de5029c4b35e97 fotos
+          regresion-capturas-wip-2.52 3bb550598095c86c60d1360f0d890d920052b7ff fotos
+          regresion-capturas-wip-2.54 dc2a3989095d135082998c0b517284f6e98d3545 fotos
+          regresion-capturas-wip-2.54.1 9f37c423d11f18753ba186f222657b8278c834fa fotos
+          regresion-capturas-wip-2.55 99c6a4fcd4fe1128ff8ee422fe21167dda94f0f4 fotos
+          regresion-capturas-wip-2.55.1 d3e7cec6398e754cf2611a91ee6f8d0f5b801010 fotos
+          regresion-capturas-wip-2.55.2 4fa3e3492542bc320d89821c4dc198034b029592 fotos
+          regresion-capturas-wip-2.56 92bf6f5792c6f68a473fe7077452e16c6a565bbd fotos
+          regresion-capturas-wip-2.56.1 9768aa1c8ea8575a0de34b27cac28d8d58aec2cf fotos
+          regresion-capturas-wip-2.57 abe8033447521b24fabcd30c24bdfa63f389b1bc fotos
+          regresion-capturas-wip-cristal 614d6e5d4236bef25b32b1ed013128422cdb149e fotos
+          soporte-capturas 5e3435bb2b64459c56fc6a70c2bc5132bb2ba327 fotos
+          titila-capturas ef43bba7e562ce2812193d15740c5fa52da4d9aa fotos
+          ventana-capturas 1ac46fb64056c187410b16a74740becf4a07da55 fotos
+          vista-previa 0067bff179b26a120f02cbbfb60e148c7f58fcc5 fotos
+          wip-2.51 24c7948f552d6d5ba5e4e19bde8776fea6d7d454 codigo
+          wip-2.52 4221947af69b468fa7dc0c2deee70c6becefb7c4 codigo
+          wip-2.54 a34e960732874dea149ab69fa6ff04911f0cceff codigo
+          wip-2.54.1 79ebc1bb7af58d48404ddf4428efc608530c88fb codigo
+          wip-2.55 02b32eed2295b7e6c9bb03a87020f87420ba919c codigo
+          wip-2.55.1 da5a18aa58c457836ea178aff6afa5ff58e126c2 codigo
+          wip-2.55.2 c4bb913b205e9a3a6259f741a9b8600db17a6a73 codigo
+          wip-2.56 1d3da1356c3afd05056647544bfaf58229d7c5cb codigo
+          wip-2.56.1 46cdec2f92deadd7933bfb80b4724baae6ab9c84 codigo
+          wip-2.57 dc1c8fc49634f4d37f3730234859dffd47b886e3 codigo
+          wip-cristal 3ba32a9228f623a3ad5479ae3644bd00b57056a0 codigo
+          wip-ficha-link 31c2136092d83e3f1e135f62ef88539b75af2529 codigo
+          wip-halo14 8462c58010916fd26a8a1d54dafaa78ccc767c29 codigo
+          wip-web e7791091ad2f3fee52bcbeee8291d2e64a8fa4cb codigo
+          LISTA
+          PROTEGIDAS=" main licencias pruebas capturas-halo-promo capturas-halo-promo-video "
+          # ramas de este repo con un pull request abierto: tampoco se tocan
+          gh api --paginate "repos/$R/pulls?state=open&per_page=100" --jq '.[]|select(.head.repo.full_name=="'"$R"'")|.head.ref' > con-pr.txt || { echo "::error::No se pudo leer la lista de pull requests; no se borra nada"; exit 1; }
+          di "## Ramas (modo: $MODO)"
+          n=0; archivadas=0; quietas=0; fallos=0
+          while read -r b sha tipo; do
+            [ -n "$b" ] || continue
+            case "$PROTEGIDAS" in *" $b "*) di "- 🔒 protegida, no se toca: \`$b\`"; continue;; esac
+            if grep -qxF "$b" con-pr.txt; then quietas=$((quietas+1)); di "- ✋ tiene un pull request abierto, se deja: \`$b\`"; continue; fi
+            ahora=$(gh api "repos/$R/git/ref/heads/$b" --jq '.object.sha' 2>/dev/null) || { di "- ya no existe: \`$b\`"; continue; }
+            if [ "$ahora" != "$sha" ]; then quietas=$((quietas+1)); di "- ✋ cambió desde la lista, se deja: \`$b\`"; continue; fi
+            fuera=0
+            if [ "$tipo" = codigo ]; then
+              fuera=$(gh api "repos/$R/compare/main...$sha" --jq '.ahead_by' 2>/dev/null) || fuera="?"
+              case "$fuera" in ''|*[!0-9]*) fallos=$((fallos+1)); di "- ⚠️ no se pudo comparar con main, se deja: \`$b\`"; continue;; esac
+            fi
+            if [ "$MODO" != BORRAR ]; then
+              n=$((n+1))
+              if [ "$fuera" != 0 ]; then di "- se guardaría como etiqueta \`archivo/$b\` ($fuera commits que no están en main) y se borraría: \`$b\`"
+              elif [ "$tipo" = codigo ]; then di "- se borraría (todo su código ya está en main): \`$b\`"
+              else di "- se borraría (solo resultados de pruebas): \`$b\`"; fi
+              continue
+            fi
+            if [ "$fuera" != 0 ]; then
+              gh api -X POST "repos/$R/git/refs" -f ref="refs/tags/archivo/$b" -f sha="$sha" >/dev/null 2>&1 || true
+              if [ "$(gh api "repos/$R/git/ref/tags/archivo/$b" --jq '.object.sha' 2>/dev/null)" = "$sha" ]; then
+                archivadas=$((archivadas+1)); di "- 📦 guardada como etiqueta \`archivo/$b\`"
+              else fallos=$((fallos+1)); di "- ⚠️ no se pudo guardar, se deja sin borrar: \`$b\`"; continue; fi
+            fi
+            if gh api -X DELETE "repos/$R/git/refs/heads/$b" >/dev/null 2>&1; then n=$((n+1)); di "- 🗑️ borrada: \`$b\`"
+            else fallos=$((fallos+1)); di "- ⚠️ no se pudo borrar: \`$b\`"; fi
+          done < lista.txt
+          di ""
+          if [ "$MODO" = BORRAR ]; then di "**Ramas borradas: $n · guardadas como archivo: $archivadas · dejadas quietas: $quietas · fallos: $fallos**"
+          else di "**Ramas que se borrarían: $n · se dejan quietas: $quietas · fallos: $fallos. No se borró nada.**"; fi
+          di "Ramas que hay ahora: $(gh api "repos/$R/branches?per_page=100" --paginate --jq '.[].name' | tr '\n' ' ')"
+
+      - name: Artefactos de pruebas con más de 7 días
+        run: |
+          set -u
+          di() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          CORTE=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/$R/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|select(.created_at<"'"$CORTE"'")|[.size_in_bytes,.id,.name]|@tsv' > todos.tsv || { echo "::error::No se pudo leer la lista de artefactos; no se borra nada"; exit 1; }
+          sort -rn todos.tsv > orden.tsv
+          gb() { awk -F'\t' '{s+=$1} END {printf "%.1f GB", s/1e9}' "$1"; }
+          head -n 800 orden.tsv > tanda.tsv
+          di ""; di "## Artefactos de pruebas anteriores a $CORTE"
+          di "Hay $(wc -l < orden.tsv) ($(gb orden.tsv)). En esta tanda: $(wc -l < tanda.tsv) ($(gb tanda.tsv))."
+          if [ "$MODO" != BORRAR ]; then di "**No se borró nada.**"; exit 0; fi
+          n=0; : > hechos.tsv
+          while IFS=$'\t' read -r s id nombre; do
+            if [ $((n % 50)) = 0 ]; then
+              q=$(gh api rate_limit --jq '.resources.core.remaining' 2>/dev/null || echo 0)
+              [ "$q" -ge 80 ] || { di "GitHub pide una pausa: vuelve a lanzarlo en una hora para seguir."; break; }
+            fi
+            if gh api -X DELETE "repos/$R/actions/artifacts/$id" >/dev/null 2>&1; then n=$((n+1)); printf '%s\t%s\n' "$s" "$id" >> hechos.tsv
+            else f=$((${f:-0}+1)); [ "$f" -lt 10 ] || { di "Varios fallos seguidos: vuelve a lanzarlo más tarde para seguir."; break; }; fi
+            sleep 0.4
+          done < tanda.tsv
+          di "**Artefactos borrados: $n ($(gb hechos.tsv)). Quedan $(( $(wc -l < orden.tsv) - n )) viejos: si no es 0, lánzalo otra vez dentro de una hora.**"

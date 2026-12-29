@@ -1,0 +1,55 @@
+<!--title: Mapa sin conexión y navegación por voz en la radio del carro-->
+<!--desc: Cómo descargar el mapa de tu país para usar StradaOS sin internet, cómo funciona la navegación giro a giro, qué hace sin señal y cómo convive con Waze y Google Maps.-->
+<!--date: 2026-12-21-->
+<h1>Mapa sin conexión y navegación por voz en la radio del carro</h1>
+<p class="muted">Guía · 6 minutos de lectura</p>
+
+<p>La mayoría de radios Android no tienen chip de datos, así que el mapa del inicio depende de que conectes la radio al punto de acceso del celular. StradaOS resuelve eso con un <b>mapa sin conexión</b>: descargas una sola vez el mapa de tu país y las calles se ven en cualquier parte, con o sin señal. Además, la radio trabaja menos, porque no tiene que bajar imágenes de internet todo el tiempo.</p>
+
+<h2>De dónde sale el mapa</h2>
+<p>Los mapas son de <b>OpenStreetMap</b>, el mapa libre que construyen millones de voluntarios, en el formato <b>mapsforge</b> (archivos <code>.map</code>). Son gratuitos y se actualizan seguido. Un archivo trae las calles, los nombres, los ríos y los lugares de todo un país o región, y StradaOS lo dibuja en la pantalla con su propio estilo de día y de noche.</p>
+
+<h2>Cómo descargarlo</h2>
+<h3>Desde la app (lo más fácil)</h3>
+<ol class="steps">
+<li>Conecta la radio a internet (por ejemplo, el punto de acceso del celular) y, si puedes, a Wi-Fi: los archivos pesan varios cientos de MB en países grandes.</li>
+<li>Ve a <b>Ajustes → Mapa y clima → Mapa sin conexión</b>.</li>
+<li>Elige tu país o región y espera a que termine. Al acabar verás «Mapa sin conexión listo».</li>
+</ol>
+<h3>Con una memoria USB</h3>
+<p>Si la radio no tiene buen internet, descárgalo en un computador desde <code>download.mapsforge.org/maps/v5</code> (por ejemplo, <code>south-america/colombia.map</code>), cópialo a una USB o a la carpeta Download de la pantalla y, en <b>Ajustes → Mapa y clima → Mapa sin conexión</b>, toca <b>Archivo del mapa</b> y elígelo.</p>
+<p>Cuando hay un archivo, StradaOS lo usa siempre en el inicio, incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el anterior.</p>
+
+<!--ad-->
+
+<h2>La navegación giro a giro</h2>
+<p>Con el mapa descargado puedes tocar <b>Ir a…</b>, buscar un lugar y dejar que StradaOS te guíe con voz. Viene apagada: actívala en Ajustes → Mapa y clima. Lo que incluye:</p>
+<ul>
+<li>Varias rutas para elegir, paradas en el camino y opciones para evitar peajes o autopistas.</li>
+<li>Casa, trabajo y favoritos guardados.</li>
+<li>Indicaciones por voz que bajan el volumen de la música y la hora de llegada siempre a la vista.</li>
+<li>Recálculo si te sales de la ruta y vista en 3D que sigue tu dirección.</li>
+<li>La siguiente maniobra también en el inicio, aunque estés mirando la música.</li>
+</ul>
+
+<h2>¿Qué pasa sin señal?</h2>
+<p>Las calles se ven siempre, porque vienen del archivo. La ruta se calcula mejor con internet, usando el servicio libre OSRM; sin señal, StradaOS calcula una ruta aproximada con el mapa descargado para que no te quedes sin guía. En cuanto vuelve la conexión, la ruta se afina sola.</p>
+
+<h2>¿Y Waze o Google Maps?</h2>
+<p>No compiten: tú eliges. Mientras no actives la navegación de StradaOS, el botón del mapa sigue abriendo Waze, Google Maps o la app que tengas. Muchos usan el mapa de StradaOS como vista tranquila en el inicio y Waze para los viajes con tráfico. Si tu radio es moderna (Android 9 o más), el tema Cristal puede mostrar Waze o Maps en una ventana dentro del inicio, y con <a href="@/guias/stradaos-link.html">StradaOS Link</a> puedes ver el Waze del celular en la pantalla del carro.</p>
+
+<h2>Otros ajustes del mapa</h2>
+<ul>
+<li><b>Estilo de día y de noche</b>, pensado para verse bien incluso en pantallas baratas con poco contraste.</li>
+<li><b>Posición del carro</b> abajo o en el centro del mapa.</li>
+<li><b>Alerta de velocidad</b> y límite de la vía, cuando el mapa lo conoce.</li>
+<li><b>Nombre de la calle por la que vas</b> y de las que cruzas, como en Waze.</li>
+</ul>
+
+<h2>Si algo no se ve bien</h2>
+<ul>
+<li><b>«Sin señal GPS»:</b> revisa que la antena GPS de la radio esté conectada y despejada; dentro de un garaje no hay señal.</li>
+<li><b>El mapa se ve gris o sin calles:</b> en pantallas de poco contraste, prueba otro estilo de mapa o el modo oscuro.</li>
+<li><b>Va lento:</b> apaga los nombres de las calles que cruzas; en radios con Android 4.x lee <a href="@/guias/android-4.html">esta guía</a>.</li>
+<li><b>Diagnóstico:</b> mantén presionado el mapa para ver qué archivo y qué servidores está usando.</li>
+</ul>

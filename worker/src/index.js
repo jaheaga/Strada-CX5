@@ -51,7 +51,7 @@ async function code(env, id, theme, nonce) {
   return b32(sig, 8);
 }
 
-function themes(env) { return String(env.THEMES || 'faro,carbono,cards,cockpit,mirage,cristal').split(',').map(s => s.trim()).filter(Boolean); }
+function themes(env) { return String(env.THEMES || 'faro,carbono,cards,cockpit,mirage,cristal,halo').split(',').map(s => s.trim()).filter(Boolean); }
 
 export default {
   async fetch(req, env) {

@@ -1,0 +1,110 @@
+#!/bin/bash
+# Recorre Strada CX-5 en un emulador puesto como la TS10S (1920x720, 240 ppp, Android 12) y guarda capturas y comprobaciones.
+# Uso: recorrido.sh APK CARPETA_DE_APPS SALIDA
+APK=$1; APPS=$2; OUT=$3; mkdir -p "$OUT"; R=$OUT/resumen.txt; : > "$R"
+P=com.stradacx5.launcher.debug; A=$P/com.stradaos.launcher.Main; N=0
+espera() { adb wait-for-device; for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 8; }
+foto() { sleep "${2:-1}"; N=$((N+1)); adb exec-out screencap -p > "$OUT/$(printf %02d $N)-$1.png"; echo "== $1"; }
+hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-3}"; }
+toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
+sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
+# los dos botones de ajustes de la barra (uiautomator no los ve: el foco lo tiene la ventana del mapa)
+STRADA="36 510"; ANDROID="36 595"
+arriba() { adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus; }
+pista() { adb logcat -c; adb shell am start -n $A --es prueba pista-visible >/dev/null 2>&1; sleep 2; adb logcat -d -s StradaPista:I | tr -d '\r' | grep -o '«.*' | tail -1; }
+ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 | $p"; else echo "FALLA | $2 | $p (se esperaba $1)"; fi | tee -a "$R"; }
+vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
+
+espera; adb root; sleep 4; adb wait-for-device
+adb shell setprop persist.sys.locale es-CO; adb shell setprop persist.sys.timezone America/Bogota
+adb shell setprop qemu.hw.mainkeys 1; adb shell setprop persist.sys.language es
+# la densidad de fábrica: con «wm density» sola, Android sigue calculando la altura de su barra con la de antes
+adb shell setprop qemu.sf.lcd_density 240
+adb shell stop; sleep 2; adb shell setprop sys.boot_completed 0; adb shell start; espera
+adb shell setprop qemu.hw.mainkeys 1
+adb shell wm size 1920x720; adb shell wm density 240; sleep 2
+# después de reiniciar Android: lo que se cambia justo antes se pierde
+# la barra de estado de la TS10S mide 39 dp (59 px)
+for m in status_bar_height status_bar_height_portrait status_bar_height_landscape; do
+  adb shell cmd overlay fabricate --target android --name $m android:dimen/$m 0x05 0x2701 && adb shell cmd overlay enable --user 0 com.android.shell:$m
+done
+adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1
+adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell pkill -f com.android.systemui; sleep 10   # que la barra tome su altura
+echo "pantalla: $(adb shell dumpsys window displays | tr -d '\r' | grep -oE 'cur=[0-9x]+ app=[0-9x]+' | head -1) · barra: $(adb shell cmd overlay lookup android android:dimen/status_bar_height | tail -1) · franja: $(adb shell dumpsys window | tr -d '\r' | grep -m1 -oE 'type=ITYPE_STATUS_BAR frame=[^ ]+') · ventanas libres: $(adb shell settings get global enable_freeform_support)" | tee -a "$R"
+adb shell dumpsys window displays | grep -q 'cur=1920x720' || { echo "FALLA | la pantalla no quedó en 1920x720" | tee -a "$R"; exit 1; }
+adb shell dumpsys window | grep -q 'ITYPE_STATUS_BAR frame=\[0,0\]\[1920,59\]' && echo 'BIEN  | la barra mide 59 px, como en el carro' >> "$R" || echo 'FALLA | la barra no mide 59 px: el clima y el mapa no se pueden juzgar' >> "$R"
+for f in "$APPS"/*.apk; do echo "$(basename $f): $(adb install -r -g $f | tail -1)"; done
+adb install -r -g "$APK" | tail -1
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb shell cmd notification allow_listener $P/com.stradaos.launcher.MediaListener
+adb shell settings put system MCUID 558
+adb shell cmd package set-home-activity $A >/dev/null
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="setup_done" value="true"/><boolean name="cover_online" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><int name="cx5_fuel" value="1"/></map>\n' > /tmp/launcher.xml
+adb push /tmp/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
+adb shell run-as $P sh -c "'mkdir -p shared_prefs; cp /data/local/tmp/launcher.xml shared_prefs/launcher.xml'"
+echo "-74.08 4.65" > /tmp/lugar
+( while true; do adb emu geo fix $(cat /tmp/lugar) >/dev/null 2>&1; sleep 3; done ) & GEO=$!
+adb logcat -v time -s StradaVentana:I StradaMusica:I TwSource:V TwRadio:V RadioLogo:V Cx5Car:V TWSIM:I AndroidRuntime:E > "$OUT/registro.txt" & LOG=$!
+
+adb shell am start -n com.google.android.apps.youtube.music/falso.A >/dev/null; sleep 2
+adb shell am start -n com.tw.bt/falso.A >/dev/null; sleep 2
+adb shell am start -n $A >/dev/null; sleep 14
+sim fuente 8 2
+hook ventana:info 3
+adb logcat -d -s StradaVentana:I | grep -q 'estado .*abierta=true' && echo 'BIEN  | el mapa simulado abrió en su ventana' >> "$R" || echo 'FALLA | el mapa simulado no abrió en su ventana' >> "$R"
+for MODO in oscuro claro; do
+  hook tema:$MODO 7
+  foto $MODO-inicio; ve "Rikarena|LiSA|larguísimo.* suena" "$MODO: canción del celular"
+  toca 1608 468; ve "pausa" "$MODO: pausa del celular"; toca 1608 468; ve "suena" "$MODO: reanuda el celular"
+  toca 1712 468; toca 1712 468; foto $MODO-titulo-largo; toca 1712 468
+  toca 1433 94 6; foto $MODO-radio; ve "FM.*twr / Radio.*suena" "$MODO: la tarjeta es de la radio"
+  # favoritas: en oscuro se guardan las cinco; en claro ya están
+  [ $MODO = oscuro ] && toca 1831 467 1
+  for i in 1 2 3 4 5; do
+    toca 1712 468 8; [ $MODO = oscuro ] && [ $i -lt 5 ] && toca 1831 467 1; foto $MODO-emisora-$i 0
+    pista | grep -q '102.9 FM' && ve 'Tropicana' "$MODO: Tropicana con su nombre completo"
+  done
+  toca 1491 303 4; ve '101.9 FM' "$MODO: la segunda favorita va a su dial"; foto $MODO-favorita 0
+  toca 1418 467 4; ve '810 AM' "$MODO: cambia a AM"; foto $MODO-am 0
+  toca 1375 303 5; ve '100.9 FM' "$MODO: de AM a una favorita de FM"
+  [ $MODO = claro ] && { toca 1831 467 2; foto $MODO-quitada 0; toca 1831 467 1; }
+  toca 1608 468; ve "twr / Radio · pausa" "$MODO: radio en pausa"; toca 1608 468; ve "twr / Radio · suena" "$MODO: radio reanudada"
+  adb shell am start -n com.navimods.radio/falso.A >/dev/null; sleep 3; adb shell input keyevent HOME; sleep 6
+  foto $MODO-con-navradio; ve "FM.*twr / Radio" "$MODO: con NavRadio+ sigue siendo la emisora"
+  toca 1712 468 7; ve "FM.*twr / Radio" "$MODO: siguiente con NavRadio+"
+  adb shell am force-stop com.navimods.radio
+  # una emisora que no manda su nombre: el logo sale por el dial y el lugar (Blu Radio Bogotá)
+  sim dial 8990 16; foto $MODO-sin-nombre 0; ve '89.9 FM.*carátula sí' "$MODO: logo sin nombre, por dial y ubicación"
+  sim dial 10390 6; foto $MODO-la-x 0; ve '103.9 FM.*La X.*carátula sí' "$MODO: nombre y logo de Bogotá solo con el dial"
+  if [ $MODO = oscuro ]; then
+    # todas las de Bogotá, para mirar logos y colores; y las de Zipaquirá estando allá (la app mira dónde está cada minuto)
+    for d in 8890 8990 9040 9090 9190 9240 9290 9340 9390 9490 9590 9690 9740 9790 9850 9910 9990 10040 10090 10190 10290 10390 10440 10490 10540 10590 10690 10790; do sim dial $d 2; foto logo-$d 0; done
+    ve '107.9 FM.*Minuto de Dios.*carátula sí' "la lista de Bogotá pone nombre y logo"
+    echo "-74.00 5.02" > /tmp/lugar; sleep 66
+    for d in 10740 9630 10340 10640 9950 8830; do sim dial $d 2; foto zipa-$d 0; done; sim dial 10740 2; ve '107.4 FM.*Catedral.*carátula sí' "en Zipaquirá, 107.4 es Catedral Stereo"
+    echo "-74.22 4.58" > /tmp/lugar; sleep 66; sim dial 9000 2; sim dial 10740 2; ve '107.4 FM.*Radio Rumbo' "en Soacha, 107.4 es Radio Rumbo"
+    echo "-74.08 4.65" > /tmp/lugar
+  fi
+  # la tercera fuente: una app de la pantalla
+  adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 4; foto $MODO-app 0; ve 'Vale la Pena.*suena' "$MODO: la app de la pantalla en la tarjeta"
+  adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
+  ve 'twr / Radio.*suena' "$MODO: de la app a la radio"
+  toca 1507 94 4; ve 'Vale la Pena.*suena' "$MODO: de la radio a la app con el selector"; foto $MODO-app-otra-vez 0
+  toca 1358 94 5; foto $MODO-vuelve-bt; ve "Bluetooth" "$MODO: vuelve la canción del celular"
+  sim puertas 128; foto $MODO-puerta; sim puertas 0
+  toca $STRADA 3; foto $MODO-boton-strada 0
+  adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb shell cat /data/local/tmp/ui.xml | grep -q 'Volver al inicio' && echo "BIEN  | $MODO: el botón Strada abre los ajustes de Strada" >> "$R" || echo "FALLA | $MODO: el botón Strada no abrió sus ajustes" >> "$R"
+  adb shell input keyevent BACK; sleep 3
+  toca $ANDROID 3; sleep 2; foto $MODO-boton-android 0
+  arriba | grep -q settings && echo "BIEN  | $MODO: el botón Android abre los ajustes de Android" >> "$R" || echo "FALLA | $MODO: el botón Android abrió $(arriba)" >> "$R"
+  adb shell input keyevent HOME; sleep 6
+  for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
+  for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
+  adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
+  hook ventana:cambiar 6; foto $MODO-mapa-propio; hook ventana:cambiar 6
+  vivo "$MODO: final"
+done
+adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
+kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
+echo; cat "$R"; exit 0

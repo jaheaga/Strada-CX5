@@ -1,0 +1,52 @@
+<!--title: Quale scanner OBD-II comprare e come collegarlo all'autoradio-->
+<!--desc: Bluetooth classico, BLE, Wi-Fi o USB: quale scanner ELM327 funziona con un'autoradio Android, come abbinarlo, quali dati e avvisi mostra StradaOS e come leggere i codici di errore senza internet.-->
+<!--date: 2026-12-21-->
+<h1>Quale scanner OBD-II comprare e come collegarlo all'autoradio</h1>
+<p class="muted">Guida · 8 minuti di lettura</p>
+
+<p>Quasi tutte le auto prodotte dalla metà degli anni 2000 hanno una presa diagnostica chiamata <b>OBD-II</b>, di solito sotto il volante. Con un piccolo scanner da pochi euro, l'autoradio può leggere la temperatura del motore, la tensione della batteria, i giri e i codici di errore, e avvisarti a voce se qualcosa non va. Questa guida ti aiuta a sceglierne uno che funzioni davvero con un'autoradio Android, dove sbagliano in tanti.</p>
+
+<h2>Prima di tutto: il tipo di connessione</h2>
+<table class="tbl">
+<thead><tr><th>Tipo</th><th>Funziona?</th><th>Dettagli</th></tr></thead>
+<tbody>
+<tr><td>Bluetooth classico (SPP, «2.0», «3.0»)</td><td>Sì, il più consigliato</td><td>Si abbina come un paio di cuffie, con il codice 1234 o 0000. Funziona da Android 4.1.</td></tr>
+<tr><td>Wi-Fi</td><td>Sì</td><td>L'autoradio si collega alla rete dello scanner (quasi sempre 192.168.0.10, porta 35000). Nel frattempo l'autoradio non ha internet via Wi-Fi.</td></tr>
+<tr><td>Cavo USB</td><td>Sì</td><td>Ideale se il Bluetooth dell'autoradio non vede lo scanner (succede su molte FYT). Cercane uno con chip CH340, FTDI, PL2303 o CP2102.</td></tr>
+<tr><td>Solo Bluetooth 4.0 / BLE, o «solo iPhone»</td><td>No</td><td>Funzionano solo con la propria app per telefono.</td></tr>
+</tbody>
+</table>
+<p>Modelli che la comunità usa con buoni risultati: Vgate iCar Pro Bluetooth 3.0, Veepeak Mini Bluetooth e OBDLink LX o MX+. I cloni molto economici con la scritta «ELM327 v2.1» a volte funzionano e a volte no: alcuni non capiscono tutti i comandi o si scollegano da soli. Se ne compri uno nuovo, vale la pena spendere un po' di più.</p>
+
+<h2>Come collegarlo passo per passo</h2>
+<ol class="steps">
+<li>Inserisci lo scanner nella presa OBD-II (sotto il volante, a volte dietro uno sportellino) e metti il quadro o avvia il motore.</li>
+<li><b>Bluetooth:</b> abbinalo dalle impostazioni Bluetooth dello schermo con il codice 1234 o 0000. <b>Wi-Fi:</b> collega lo schermo alla rete dello scanner. <b>USB:</b> collegalo e accetta l'autorizzazione.</li>
+<li>In StradaOS vai in <b>Impostazioni → Il tuo veicolo → Scanner OBD-II</b>, attiva il monitor del motore e scegli il tuo scanner.</li>
+<li>Apri il pannello del veicolo con la linguetta sul bordo dello schermo. I tre grandi indicatori (liquido di raffreddamento, batteria e giri) devono muoversi in pochi secondi.</li>
+</ol>
+<p>Non hai ancora uno scanner? Nella stessa sezione c'è un'<b>auto simulata</b> per vedere tutto prima di comprare.</p>
+
+<!--ad-->
+
+<h2>Cosa ti mostra StradaOS</h2>
+<ul>
+<li><b>Un pannello sopra qualsiasi tema</b> con liquido di raffreddamento, batteria e giri in verde, ambra o rosso, più altri dati che la tua auto fornisce: velocità, carico motore, consumo, carburante, aria di aspirazione o olio.</li>
+<li><b>Dati nella barra in alto</b>, se lo attivi, per avere sempre in vista quelli che scegli senza aprire il pannello.</li>
+<li><b>Grafici</b> fino a tre dati insieme, da 1 a 30 minuti.</li>
+<li><b>Avvisi con suono e voce</b> anche mentre usi Waze o ascolti musica: motore caldo (da 100 °C), batteria che non si ricarica (12,6 V o meno a motore acceso), giri molto alti o un nuovo codice di errore. Un avviso scatta solo se il valore resta fuori limite per un po', così un picco di un secondo non ti allarma. Ogni avviso e ogni soglia si possono cambiare.</li>
+</ul>
+
+<h2>I codici di errore, senza internet</h2>
+<p>Quando si accende la spia motore, la centralina salva un codice come <code>P0420</code>. StradaOS li legge (confermati e in sospeso) e spiega ognuno senza connessione: circa 80 codici comuni con gravità e cosa fare in spagnolo, e più di 2.000 codici generici con descrizione in inglese. Se vuoi una spiegazione per il tuo modello, puoi configurare un'intelligenza artificiale con la tua chiave (Groq ha un'opzione gratuita; anche Claude o OpenAI). La risposta resta salvata sullo schermo per la volta successiva.</p>
+<p>Puoi cancellare i codici da StradaOS, ma solo a motore spento e dopo una conferma. Cancellare un codice non risolve la causa: se il problema resta, la spia si riaccenderà.</p>
+
+<h2>Se si scollega o non si collega</h2>
+<ul>
+<li><b>Non compare nell'elenco:</b> su molte autoradio il Bluetooth cerca solo telefoni. Prova ad abbinarlo dall'app Bluetooth di fabbrica o usa uno scanner USB.</li>
+<li><b>Si collega ma non ci sono dati:</b> motore o quadro devono essere accesi. In Impostazioni → Scanner OBD-II → Avanzate puoi scegliere il protocollo a mano se il rilevamento automatico fallisce.</li>
+<li><b>La connessione si perde col tempo:</b> dalla versione 2.54 StradaOS si ricollega da solo quando lo schermo si accende, quando torna il Bluetooth o dopo 45 secondi senza dati.</li>
+<li><b>La batteria dell'auto:</b> alcuni scanner consumano anche ad auto spenta. Se l'auto resta ferma diversi giorni, scollegalo.</li>
+</ul>
+
+<div class="note">Lo scanner ti informa, non ripara l'auto. Con un avviso grave (motore molto caldo o batteria che non si ricarica), fermati in un posto sicuro e rivolgiti a un meccanico.</div>

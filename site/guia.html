@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
 <title>Guía de instalación y uso · StradaOS</title>
 <meta content="Cómo instalar StradaOS en la pantalla Android de tu carro con una USB, fijarlo como inicio y configurar mapa, música, Android Auto, temas y escáner OBD-II." name="description"/>
 <meta content="#0A0B0E" name="theme-color"/>
@@ -11,30 +12,38 @@
 <meta content="Cómo instalar StradaOS en la pantalla Android de tu carro con una USB, fijarlo como inicio y configurar mapa, música, Android Auto, temas y escáner OBD-II." property="og:description"/>
 <meta content="https://stradaos.org/img/og.png" property="og:image"/>
 <meta content="https://stradaos.org/guia.html" property="og:url"/>
-<link href="img/favicon.png" rel="icon"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
 <link href="https://stradaos.org/guia.html" rel="canonical"/>
-<link href="doc.css" rel="stylesheet"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guia.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guia.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guia.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
 <meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
 </head>
 <body>
-<div class="wrap">
-<div class="top">
-<a class="home" href="./"><img alt="" src="img/logo-192.png"/><b>StradaOS</b></a>
-<div class="lang"><button data-set="es" type="button">Español</button><button data-set="en" type="button">English</button></div>
-</div>
-<nav class="nav"><a href="./"><span data-l="es">Inicio</span><span data-l="en">Home</span></a><a href="guia.html" class="on"><span data-l="es">Guía</span><span data-l="en">Guide</span></a><a href="preguntas.html"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a><a href="novedades.html"><span data-l="es">Novedades</span><span data-l="en">What's new</span></a><a href="acerca.html"><span data-l="es">Acerca de</span><span data-l="en">About</span></a><a href="privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a></nav>
-
-<!-- ───────────────────────── ESPAÑOL ───────────────────────── -->
-<main data-l="es">
-<h1>Guía de instalación y uso</h1>
-<p class="muted">Todo lo que necesitas para pasar de la pantalla de fábrica a StradaOS en unos 10 minutos, sin flashear nada.</p>
-
-<div class="box">
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li><a href="/preguntas.html">Preguntas</a></li><li><a href="/novedades.html">Novedades</a></li><li><a href="/acerca.html">Acerca de</a></li><li><a href="/donar.html">Donar</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idiomas"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>ES</button><div class="lang-menu"><a href="/guia.html" hreflang="es" lang="es" class="on"><b>ES</b>Español</a><a href="/en/guia.html" hreflang="en" lang="en"><b>EN</b>English</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Cambiar entre modo claro y oscuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/descargar.html" aria-label="Descargar"><i data-ico="download" data-s="20"></i><span>Descargar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menú"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><h1>Guía de instalación y uso</h1><p class="muted">Todo lo que necesitas para pasar de la pantalla de fábrica a StradaOS en unos 10 minutos, sin flashear nada.</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><div data-vivo="faro"></div></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>En esta página</b><ol><li><a href="#s1">1. Antes de empezar: ¿sirve en mi pantalla?</a></li><li><a href="#s2">2. Descargar StradaOS</a></li><li><a href="#s3">3. Instalarlo con una memoria USB</a></li><li><a href="#s4">4. Dejarlo como pantalla de inicio</a></li><li><a href="#s5">5. El asistente de la primera vez</a></li><li><a href="#s6">6. Android Auto y CarPlay</a></li><li><a href="#s7">7. Música por Bluetooth</a></li><li><a href="#s8">8. Mapa sin conexión y navegación</a></li><li><a href="#s9">9. Temas y personalización</a></li><li><a href="#s10">10. Escáner OBD-II (opcional)</a></li><li><a href="#s11">11. La pantalla de tu celular con StradaOS Link</a></li><li><a href="#s12">12. Copia de seguridad y actualizaciones</a></li><li><a href="#s13">13. Si algo no funciona</a></li><li><a href="#s14">14. Dejar de usar StradaOS</a></li></ol></aside><article class="doc"><div class="box">
 <p><b>En resumen:</b> descargas un archivo de unos 3,5 MB, lo pasas a la pantalla con una memoria USB, lo instalas como cualquier app y eliges StradaOS como pantalla de inicio. Si no te gusta, lo quitas y la pantalla queda como estaba.</p>
 </div>
 
-<h2>1. Antes de empezar: ¿sirve en mi pantalla?</h2>
+<h2 id="s1">1. Antes de empezar: ¿sirve en mi pantalla?</h2>
 <p>StradaOS funciona en pantallas de carro con <b>Android 4.1 o más nuevo</b>. Muchas radios chinas dicen «Android 6», «Android 10» o más en la caja, pero por dentro corren Android 4.2 o 4.4; no importa: StradaOS fue hecho justo para ellas y también funciona en pantallas modernas.</p>
 <ul>
 <li>Para saber qué versión tiene la tuya, entra a los ajustes de la pantalla y busca <i>Acerca del dispositivo</i> o <i>Información</i>.</li>
@@ -42,12 +51,12 @@
 <li>Necesitas una memoria USB, o internet en la pantalla (por ejemplo, el punto de acceso de tu celular).</li>
 </ul>
 
-<h2>2. Descargar StradaOS</h2>
+<h2 id="s2">2. Descargar StradaOS</h2>
 <p>Descárgalo solo de <b>stradaos.org</b> o de la página de <a href="https://github.com/lordnordic-debug/StradaOS/releases/latest" rel="noopener">versiones en GitHub</a>. El archivo se llama <code>StradaOS-x.y.z.apk</code>. StradaOS es gratis y no se vende: si una página te cobra por él, no es nuestra.</p>
-<a class="btn" href="./#instalar">Ir a la descarga</a>
+<a class="btn" href="/#instalar">Ir a la descarga</a>
 <p>Si abres esta página desde Facebook o Instagram y la descarga no arranca, es el navegador interno de esa app: toca <b>⋯</b> o <b>⋮</b> y elige <b>«Abrir en el navegador»</b>.</p>
 
-<h2>3. Instalarlo con una memoria USB</h2>
+<h2 id="s3">3. Instalarlo con una memoria USB</h2>
 <ol class="steps">
 <li>Copia el archivo <code>StradaOS-x.y.z.apk</code> en la memoria USB, desde el computador o desde el celular.</li>
 <li>Conecta la memoria a la pantalla del carro y abre su app de <b>Archivos</b> (a veces se llama «Explorador» o «Administrador de archivos»).</li>
@@ -59,7 +68,7 @@
 
 <div class="ad-slot" aria-hidden="true"></div>
 
-<h2>4. Dejarlo como pantalla de inicio</h2>
+<h2 id="s4">4. Dejarlo como pantalla de inicio</h2>
 <ol class="steps">
 <li>Toca el botón <b>Inicio</b> (la casita) de la pantalla.</li>
 <li>Cuando pregunte qué app usar, elige <b>StradaOS</b> y luego <b>Siempre</b>.</li>
@@ -67,10 +76,10 @@
 </ol>
 <p>Si al encender el carro vuelve a salir el menú de fábrica, abre StradaOS y activa <b>Ajustes → Sistema → Abrir StradaOS al encender</b>. En Android 10 o más nuevo, no elijas StradaOS desde el «modo fábrica» de la pantalla (Launcher, Interfaz o UI): en algunas marcas eso deja las demás apps sin poder abrirse.</p>
 
-<h2>5. El asistente de la primera vez</h2>
+<h2 id="s5">5. El asistente de la primera vez</h2>
 <p>La primera vez, StradaOS te guía con unas pocas preguntas: idioma (hay 13), kilómetros o millas, tu vehículo, con qué app conectas el celular y si quieres el mapa sin conexión. Todo se puede cambiar después en <b>Ajustes</b>, que está ordenado en tres grupos: Pantalla, Tu carro y StradaOS.</p>
 
-<h2>6. Android Auto y CarPlay</h2>
+<h2 id="s6">6. Android Auto y CarPlay</h2>
 <p>StradaOS no impone ninguna app: el botón de Android Auto abre la que tú elijas.</p>
 <ul>
 <li><b>Si tu pantalla ya trae Android Auto o CarPlay</b> (por ejemplo, con la app de fábrica o con EasyConnection), elígela en <i>Ajustes → Conexión</i>.</li>
@@ -78,7 +87,7 @@
 <li><b>CarPlay</b> necesita un chip de Apple dentro de la pantalla o un adaptador. Ninguna app puede darlo sin ese hardware.</li>
 </ul>
 
-<h2>7. Música por Bluetooth</h2>
+<h2 id="s7">7. Música por Bluetooth</h2>
 <p>Empareja el celular como siempre, desde la app Bluetooth de la pantalla. StradaOS muestra el título, el artista y el tiempo, con botones grandes. Dos consejos:</p>
 <ul>
 <li>Sal de la app Bluetooth con <b>Inicio</b>, no con Atrás: en algunas pantallas, «Atrás» corta la música.</li>
@@ -87,14 +96,14 @@
 
 <div class="ad-slot" aria-hidden="true"></div>
 
-<h2>8. Mapa sin conexión y navegación</h2>
+<h2 id="s8">8. Mapa sin conexión y navegación</h2>
 <p>El mapa en vivo necesita internet. Para usarlo sin datos, descarga el mapa de tu país en <b>Ajustes → Mapa y clima → Mapa sin conexión</b> (es gratis, de OpenStreetMap). Con el mapa descargado también puedes buscar un lugar y dejar que StradaOS te guíe giro a giro con voz; esa navegación viene apagada y el botón del mapa sigue abriendo Waze o Maps hasta que la elijas.</p>
 <p>En <i>Mapa y clima</i> también eliges el estilo del mapa de día y de noche, si el carro va abajo o en el centro, la alerta de velocidad y los nombres de las calles que cruzas.</p>
 
-<h2>9. Temas y personalización</h2>
-<p>En <b>Ajustes → Personalización</b> eliges el tema. Clásico (con 10 colores), Aurora y Cobalto son gratis. Los demás (Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass y Cristal) son de pago y sirven para apoyar el proyecto; ninguna función depende de ellos. En <i>Apariencia</i>, <i>Pantalla de inicio</i> y <i>Barra de apps</i> cambias el modo claro u oscuro, el color de acento, la foto de tu vehículo y qué abre cada botón.</p>
+<h2 id="s9">9. Temas y personalización</h2>
+<p>En <b>Ajustes → Personalización</b> eliges el tema. Clásico (con 10 colores), Aurora, Cobalto y Arco son gratis. Los demás (Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass y Cristal) son de pago y sirven para apoyar el proyecto; ninguna función depende de ellos. En <i>Apariencia</i>, <i>Pantalla de inicio</i> y <i>Barra de apps</i> cambias el modo claro u oscuro, el color de acento, la foto de tu vehículo y qué abre cada botón.</p>
 
-<h2>10. Escáner OBD-II (opcional)</h2>
+<h2 id="s10">10. Escáner OBD-II (opcional)</h2>
 <p>Con un escáner ELM327 (Bluetooth clásico, Wi-Fi o cable USB) StradaOS muestra temperatura, batería y RPM, avisa por voz y explica los códigos de falla sin internet. Viene apagado. Para usarlo:</p>
 <ol class="steps">
 <li>Enchufa el escáner en el conector OBD (debajo del volante) y pon el contacto.</li>
@@ -103,146 +112,46 @@
 </ol>
 <p>Los escáneres «Bluetooth 4.0 / BLE» que solo funcionan con su propia app no son compatibles.</p>
 
-<h2>11. La pantalla de tu celular con StradaOS Link</h2>
+<h2 id="s11">11. La pantalla de tu celular con StradaOS Link</h2>
 <p>StradaOS Link es una app gratis para tu celular Android que muestra su pantalla en la del carro por Wi-Fi, para usar Google Maps, Waze u otra app. Activa <b>Ajustes → Conexión → Pantalla del celular</b>, conecta el celular y la pantalla a la misma red (por ejemplo, el punto de acceso del celular) y sigue los pasos de la app. No pases tiempo mirando el celular mientras manejas.</p>
 
 <div class="ad-slot" aria-hidden="true"></div>
 
-<h2>12. Copia de seguridad y actualizaciones</h2>
+<h2 id="s12">12. Copia de seguridad y actualizaciones</h2>
 <ul>
 <li><b>Copia de seguridad:</b> en <i>Ajustes → Sistema → Copia de seguridad</i> guardas toda tu configuración en un archivo, en la pantalla o en una USB. Nada se sube a internet.</li>
-<li><b>Actualizaciones:</b> cuando sale una versión nueva, StradaOS te avisa con un código QR y sus novedades. Se instala encima, sin perder la configuración. Mira <a href="novedades.html">todas las novedades</a>.</li>
+<li><b>Actualizaciones:</b> cuando sale una versión nueva, StradaOS te avisa con un código QR y sus novedades. Se instala encima, sin perder la configuración. Mira <a href="/novedades.html">todas las novedades</a>.</li>
 </ul>
 
-<h2>13. Si algo no funciona</h2>
+<h2 id="s13">13. Si algo no funciona</h2>
 <ol class="steps">
-<li>Mira las <a href="preguntas.html">preguntas frecuentes</a>: ahí está lo más común.</li>
+<li>Mira las <a href="/preguntas.html">preguntas frecuentes</a>: ahí está lo más común.</li>
 <li>En <b>Ajustes → Acerca de</b> anota la versión de StradaOS y el número de API de tu pantalla.</li>
 <li>En <b>Ajustes → Sistema → Exportar diagnóstico</b> se crea la carpeta <code>StradaDiag</code>. Cópiala a una USB.</li>
 <li>Cuéntanos qué pasa en un <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">reporte en GitHub</a>, con el modelo de tu pantalla y, si puedes, la carpeta y una foto.</li>
 </ol>
 
-<h2>14. Dejar de usar StradaOS</h2>
-<p>En <b>Ajustes → Sistema</b> puedes volver al menú de fábrica o desinstalarlo. Si alguna vez la pantalla quedara en negro, reiníciala (botón <b>RES</b>, o apaga y enciende el carro). StradaOS nunca modifica el sistema de la pantalla.</p>
+<h2 id="s14">14. Dejar de usar StradaOS</h2>
+<p>En <b>Ajustes → Sistema</b> puedes volver al menú de fábrica o desinstalarlo. Si alguna vez la pantalla quedara en negro, reiníciala (botón <b>RES</b>, o apaga y enciende el carro). StradaOS nunca modifica el sistema de la pantalla.</p></article></div><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Pruébala en tu pantalla</h2><p>Gratis, sin cuentas y desde Android 4.1. Si no te convence, la quitas y todo queda como estaba.</p></div><div class="fila"><a class="btn btn-a" href="/descargar.html"><i data-ico="download" data-s="22"></i>Descargar</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
 </main>
-
-<!-- ───────────────────────── ENGLISH ───────────────────────── -->
-<main data-l="en">
-<h1>Install and user guide</h1>
-<p class="muted">Everything you need to go from the factory screen to StradaOS in about 10 minutes, without flashing anything.</p>
-
-<div class="box">
-<p><b>In short:</b> you download a file of about 3.5 MB, copy it to the screen with a USB stick, install it like any app and choose StradaOS as the home screen. If you don't like it, you remove it and the screen stays as it was.</p>
-</div>
-
-<h2>1. Before you start: will it work on my screen?</h2>
-<p>StradaOS works on car screens running <b>Android 4.1 or newer</b>. Many Chinese head units say "Android 6", "Android 10" or more on the box but actually run Android 4.2 or 4.4 inside. That's fine: StradaOS was made for them, and it also works on modern screens.</p>
-<ul>
-<li>To check your version, open the screen's settings and look for <i>About device</i> or <i>Information</i>.</li>
-<li>If your screen can't install apps (the so-called "MP5" units), it isn't Android and StradaOS can't run on it.</li>
-<li>You need a USB stick, or internet on the screen (for example, your phone's hotspot).</li>
-</ul>
-
-<h2>2. Download StradaOS</h2>
-<p>Only download it from <b>stradaos.org</b> or from the <a href="https://github.com/lordnordic-debug/StradaOS/releases/latest" rel="noopener">releases page on GitHub</a>. The file is called <code>StradaOS-x.y.z.apk</code>. StradaOS is free and not for sale: if a site charges you for it, it isn't ours.</p>
-<a class="btn" href="./#instalar">Go to the download</a>
-<p>If you opened this page from Facebook or Instagram and the download doesn't start, it's that app's built-in browser: tap <b>⋯</b> or <b>⋮</b> and choose <b>"Open in browser"</b>.</p>
-
-<h2>3. Install it with a USB stick</h2>
-<ol class="steps">
-<li>Copy <code>StradaOS-x.y.z.apk</code> to the USB stick from your computer or phone.</li>
-<li>Plug the stick into the car screen and open its <b>Files</b> app (sometimes called "Explorer" or "File manager").</li>
-<li>Copy the file to the screen's <b>internal storage</b>. Some screens won't install straight from USB.</li>
-<li>Tap it. If a security warning appears, go to <i>Settings → Security</i> and turn on <b>Unknown sources</b> (on Android 8 or newer, allow the Files app to install apps).</li>
-<li>Tap <b>Install</b> and then <b>Open</b>.</li>
-</ol>
-<p><b>No USB:</b> if the screen has internet, open its browser, go to <b>stradaos.org</b> and tap Download. You can also scan the page's QR code with your phone.</p>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2>4. Set it as the home screen</h2>
-<ol class="steps">
-<li>Tap the screen's <b>Home</b> button (the little house).</li>
-<li>When it asks which app to use, choose <b>StradaOS</b> and then <b>Always</b>.</li>
-<li>If it doesn't ask, look in the screen's settings for <i>Apps → Default apps → Home app</i> and choose StradaOS.</li>
-</ol>
-<p>If the factory menu still shows up when you start the car, open StradaOS and turn on <b>Settings → System → Open StradaOS at startup</b>. On Android 10 or newer, don't choose StradaOS from the screen's "factory mode" (Launcher, Interface or UI): on some brands that leaves other apps unable to open.</p>
-
-<h2>5. The first-run assistant</h2>
-<p>The first time, StradaOS guides you with a few questions: language (there are 13), kilometers or miles, your vehicle, which app connects your phone, and whether you want the offline map. You can change everything later in <b>Settings</b>, which is organized in three groups: Screen, Your car and StradaOS.</p>
-
-<h2>6. Android Auto and CarPlay</h2>
-<p>StradaOS doesn't force any app on you: the Android Auto button opens the one you choose.</p>
-<ul>
-<li><b>If your screen already has Android Auto or CarPlay</b> (for example with its factory app or EasyConnection), choose it in <i>Settings → Connection</i>.</li>
-<li><b>If it doesn't:</b> install <a href="https://github.com/andreknieriem/headunit-revived/releases" rel="noopener">Open Headunit</a> (free), connect your phone with a USB data cable and tap <b>Android Auto</b>. In <i>Settings → Music</i> you can turn on the cover art of what's playing.</li>
-<li><b>CarPlay</b> needs an Apple chip inside the screen or an adapter. No app can provide it without that hardware.</li>
-</ul>
-
-<h2>7. Bluetooth music</h2>
-<p>Pair your phone as usual from the screen's Bluetooth app. StradaOS shows the title, artist and time, with big buttons. Two tips:</p>
-<ul>
-<li>Leave the Bluetooth app with <b>Home</b>, not Back: on some screens, Back stops the music.</li>
-<li>Over Bluetooth the phone doesn't send the cover art; you get it with Android Auto, with music apps installed on the screen or, if you turn it on, by looking it up online (<i>Settings → Music</i>).</li>
-</ul>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2>8. Offline map and navigation</h2>
-<p>The live map needs internet. To use it without data, download your country's map in <b>Settings → Map &amp; weather → Offline map</b> (free, from OpenStreetMap). With the map downloaded you can also search for a place and let StradaOS guide you turn by turn with voice; that navigation comes off, and the map button keeps opening Waze or Maps until you choose it.</p>
-<p>In <i>Map &amp; weather</i> you also choose the day and night map style, whether the car sits at the bottom or in the center, the speed alert and the names of the streets you cross.</p>
-
-<h2>9. Themes and personalization</h2>
-<p>In <b>Settings → Personalization</b> you choose the theme. Classic (with 10 colors), Aurora and Cobalto are free. The others (Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass and Cristal) are paid and help support the project; no feature depends on them. In <i>Appearance</i>, <i>Home screen</i> and <i>App bar</i> you change light or dark mode, the accent color, your vehicle photo and what each button opens.</p>
-
-<h2>10. OBD-II scanner (optional)</h2>
-<p>With an ELM327 scanner (classic Bluetooth, Wi-Fi or USB cable) StradaOS shows coolant temperature, battery and RPM, gives voice alerts and explains fault codes without internet. It comes off. To use it:</p>
-<ol class="steps">
-<li>Plug the scanner into the OBD port (under the steering wheel) and turn the ignition on.</li>
-<li>Bluetooth: pair it with PIN 1234 or 0000. Wi-Fi: connect the screen to the scanner's network (usually 192.168.0.10, port 35000). USB: plug it in and accept the permission.</li>
-<li>Choose it in <b>Settings → Your vehicle → OBD-II scanner</b>.</li>
-</ol>
-<p>"Bluetooth 4.0 / BLE" scanners that only work with their own app are not compatible.</p>
-
-<h2>11. Your phone's screen with StradaOS Link</h2>
-<p>StradaOS Link is a free app for your Android phone that shows its screen on the car's over Wi-Fi, so you can use Google Maps, Waze or another app. Turn on <b>Settings → Connection → Phone screen</b>, connect the phone and the screen to the same network (for example, the phone's hotspot) and follow the app's steps. Don't spend time looking at the phone while you drive.</p>
-
-<div class="ad-slot" aria-hidden="true"></div>
-
-<h2>12. Backup and updates</h2>
-<ul>
-<li><b>Backup:</b> in <i>Settings → System → Backup</i> you save all your settings to a file, on the screen or on a USB stick. Nothing is uploaded to the internet.</li>
-<li><b>Updates:</b> when a new version comes out, StradaOS tells you with a QR code and its release notes. It installs on top, keeping your settings. See <a href="novedades.html">everything that's new</a>.</li>
-</ul>
-
-<h2>13. If something doesn't work</h2>
-<ol class="steps">
-<li>Check the <a href="preguntas.html">frequently asked questions</a>: the most common issues are there.</li>
-<li>In <b>Settings → About</b>, note the StradaOS version and your screen's API number.</li>
-<li><b>Settings → System → Export diagnostics</b> creates the <code>StradaDiag</code> folder. Copy it to a USB stick.</li>
-<li>Tell us what happens in a <a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">report on GitHub</a>, with your screen's model and, if you can, the folder and a photo.</li>
-</ol>
-
-<h2>14. Stop using StradaOS</h2>
-<p>In <b>Settings → System</b> you can go back to the factory menu or uninstall it. If the screen ever went black, restart it (the <b>RES</b> button, or turn the car off and on). StradaOS never modifies the screen's system.</p>
-</main>
-
-<div class="foot">
-<p><span data-l="es">StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde esta página o desde <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Hecho en Colombia 🇨🇴.</span><span data-l="en">StradaOS is free, open source (GPL-3.0) and not for sale. Only download it from this site or from <a href="https://github.com/lordnordic-debug/StradaOS/releases">GitHub</a>. Made in Colombia 🇨🇴.</span></p>
-<p><span data-l="es">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante. Android Auto es marca de Google LLC y CarPlay, de Apple Inc.</span><span data-l="en">Independent project, not affiliated with Google, Apple or any manufacturer. Android Auto is a trademark of Google LLC and CarPlay of Apple Inc.</span></p>
-</div>
-</div>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS es gratis, de código abierto (GPL-3.0) y no se vende. Descárgalo solo desde stradaos.org o desde GitHub. Hecho en Colombia 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Producto</b><a href="/descargar.html">Descargar</a><a href="/guias/">Guías</a><a href="/guia.html">Guía de instalación</a><a href="/novedades.html">Novedades</a></div><div><b>Proyecto</b><a href="/acerca.html">Acerca de</a><a href="/donar.html">Donar</a><a href="/contacto.html">Contacto</a><a href="/preguntas.html">Preguntas</a></div><div><b>Comunidad</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Reportar un problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos de uso</a></div></div>
+<p class="legal">Proyecto independiente, no afiliado a Google, Apple ni a ningún fabricante de vehículos o pantallas. Android Auto es marca de Google LLC y CarPlay, de Apple Inc. No manipules la pantalla mientras conduces.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Volver al principio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
 <script>
 (function(){
-  var T={"es": "Guía de instalación y uso · StradaOS", "en": "Install and user guide · StradaOS"};
-  var q=(location.search.match(/[?&]lang=(es|en)/)||[])[1];
-  var l=q||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');
-  function set(x){document.documentElement.lang=x;document.title=T[x];
-    var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-set')===x?'on':'';}
-  set(l);
-  var b=document.querySelectorAll('.lang button');for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.getAttribute('data-set'));};
+  var O={"en": "/en/guia.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='es';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
 })();
 </script>
-<script defer src="ads.js"></script>
+<script defer src="/ads.js"></script>
 </body>
 </html>

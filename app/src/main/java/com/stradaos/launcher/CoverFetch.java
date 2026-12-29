@@ -221,7 +221,7 @@ public class CoverFetch {
     }
 
     /** Para comparar nombres: minúsculas, sin tildes ni signos («ROSALÍA» = «Rosalía»). */
-    private static String norm(String s) {
+    static String norm(String s) {
         if (s == null) return "";
         s = java.text.Normalizer.normalize(s.toLowerCase(Locale.US), java.text.Normalizer.Form.NFD);
         return s.replaceAll("\\p{M}+", "").replaceAll("[^\\p{L}\\p{N}]+", " ").trim();

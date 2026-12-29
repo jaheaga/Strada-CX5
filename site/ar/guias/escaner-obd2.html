@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>أي ماسح OBD-II تشتري وكيف توصله بشاشة السيارة · StradaOS</title>
+<meta content="بلوتوث كلاسيكي أم BLE أم Wi-Fi أم USB: أي ماسح ELM327 يعمل مع شاشة أندرويد، وكيف تقرنه، وما البيانات والتنبيهات التي يعرضها StradaOS، وكيف تقرأ رموز الأعطال دون إنترنت." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="أي ماسح OBD-II تشتري وكيف توصله بشاشة السيارة · StradaOS" property="og:title"/>
+<meta content="بلوتوث كلاسيكي أم BLE أم Wi-Fi أم USB: أي ماسح ELM327 يعمل مع شاشة أندرويد، وكيف تقرنه، وما البيانات والتنبيهات التي يعرضها StradaOS، وكيف تقرأ رموز الأعطال دون إنترنت." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/ar/guias/escaner-obd2.html" property="og:url"/>
+<meta content="ar_AR" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/ar/guias/escaner-obd2.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/escaner-obd2.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/escaner-obd2.html"/>
+<link href="/web.css" rel="stylesheet"/>
+
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "أي ماسح OBD-II تشتري وكيف توصله بشاشة السيارة", "description": "بلوتوث كلاسيكي أم BLE أم Wi-Fi أم USB: أي ماسح ELM327 يعمل مع شاشة أندرويد، وكيف تقرنه، وما البيانات والتنبيهات التي يعرضها StradaOS، وكيف تقرأ رموز الأعطال دون إنترنت.", "inLanguage": "ar", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/ar/guias/escaner-obd2.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/">الرئيسية</a></li><li><a href="/ar/guias/" class="on" aria-current="page">الأدلة</a></li><li><a href="/en/preguntas.html">الأسئلة الشائعة</a></li><li><a href="/en/novedades.html">الجديد</a></li><li><a href="/ar/acerca.html">حول</a></li><li><a href="/ar/donar.html">تبرّع</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="اللغات"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>AR</button><div class="lang-menu"><a href="/guias/escaner-obd2.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guias/escaner-obd2.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/fr/guias/escaner-obd2.html" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="/it/guias/escaner-obd2.html" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="/pt/guias/escaner-obd2.html" hreflang="pt" lang="pt-BR"><b>PT</b>Português</a><a href="/ar/guias/escaner-obd2.html" hreflang="ar" lang="ar" class="on"><b>AR</b>العربية</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="التبديل بين الوضع الفاتح والداكن"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/ar/descargar.html" aria-label="تنزيل"><i data-ico="download" data-s="20"></i><span>تنزيل</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="القائمة"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="القائمة"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/ar/guias/">الأدلة</a><h1>أي ماسح <span class="nb">OBD-II</span> تشتري وكيف توصله بشاشة السيارة</h1><p class="muted">دليل · 8 دقائق قراءة</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><img src="/img/obd-panel-en.webp" alt="" width="1536" height="900"/></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>في هذه الصفحة</b><ol><li><a href="#s1">أولاً: نوع الاتصال</a></li><li><a href="#s2">كيف توصله خطوة بخطوة</a></li><li><a href="#s3">ما الذي يعرضه StradaOS</a></li><li><a href="#s4">رموز الأعطال دون إنترنت</a></li><li><a href="#s5">إذا انفصل أو لم يتصل</a></li></ol></aside><article class="doc"><p>تقريباً كل السيارات المصنوعة منذ منتصف العقد الأول من الألفية فيها منفذ تشخيص يسمى <b>OBD-II</b>، يكون عادةً تحت المقود. بماسح صغير ببضعة دولارات تستطيع الشاشة قراءة حرارة المحرك وجهد البطارية وعدد الدورات ورموز الأعطال، وتنبيهك بالصوت إذا حدث خلل. يساعدك هذا الدليل على اختيار ماسح يعمل فعلاً مع شاشة أندرويد، وهنا يخطئ كثيرون.</p>
+
+<h2 id="s1">أولاً: نوع الاتصال</h2>
+<table class="tbl">
+<thead><tr><th>النوع</th><th>هل يعمل؟</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td>بلوتوث كلاسيكي (SPP، «2.0»، «3.0»)</td><td>نعم، وهو الأفضل</td><td>يُقرن مثل السماعات برمز 1234 أو 0000. يعمل بدءاً من أندرويد 4.1.</td></tr>
+<tr><td>Wi-Fi</td><td>نعم</td><td>تتصل الشاشة بشبكة الماسح (غالباً 192.168.0.10، المنفذ 35000). وخلال ذلك لا يكون للشاشة إنترنت عبر Wi-Fi.</td></tr>
+<tr><td>كابل USB</td><td>نعم</td><td>مثالي إذا كان بلوتوث الشاشة لا يرى الماسح (شائع في شاشات FYT). اختر واحداً بشريحة CH340 أو FTDI أو PL2303 أو CP2102.</td></tr>
+<tr><td>بلوتوث 4.0 / BLE فقط، أو «لـ iPhone فقط»</td><td>لا</td><td>مصمَّمة لتعمل مع تطبيق الهاتف الخاص بها فقط.</td></tr>
+</tbody>
+</table>
+<p>طرازات يستخدمها المجتمع بنتائج جيدة: Vgate iCar Pro Bluetooth 3.0 وVeepeak Mini Bluetooth وOBDLink LX أو MX+. أما النسخ الرخيصة جداً المكتوب عليها «ELM327 v2.1» فتعمل أحياناً ولا تعمل أحياناً: بعضها لا يفهم كل الأوامر أو ينفصل من تلقاء نفسه. إن كنت ستشتري جديداً فيستحق الأمر أن تدفع أكثر قليلاً.</p>
+
+<h2 id="s2">كيف توصله خطوة بخطوة</h2>
+<ol class="steps">
+<li>ركّب الماسح في منفذ OBD-II (تحت المقود، وأحياناً خلف غطاء) وشغّل مفتاح التشغيل أو المحرك.</li>
+<li><b>بلوتوث:</b> اقرنه من إعدادات البلوتوث في الشاشة برمز 1234 أو 0000. <b>Wi-Fi:</b> صِل الشاشة بشبكة الماسح. <b>USB:</b> وصّله واقبل الصلاحية.</li>
+<li>في StradaOS اذهب إلى <b>الإعدادات ← مركبتك ← ماسح OBD-II</b>، وفعّل مراقبة المحرك واختر ماسحك.</li>
+<li>افتح لوحة المركبة من اللسان الموجود على حافة الشاشة. يجب أن تبدأ العدادات الثلاثة الكبيرة (سائل التبريد والبطارية والدورات) بالتحرك خلال ثوانٍ.</li>
+</ol>
+<p>ليس لديك ماسح بعد؟ في القسم نفسه <b>سيارة محاكاة</b> لترى كيف يعمل كل شيء قبل الشراء.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s3">ما الذي يعرضه StradaOS</h2>
+<ul>
+<li><b>لوحة فوق أي سمة</b> تعرض سائل التبريد والبطارية والدورات بالأخضر أو الكهرماني أو الأحمر، إضافة إلى بيانات أخرى تقدّمها سيارتك: السرعة، وحِمل المحرك، والاستهلاك، والوقود، وهواء السحب، أو الزيت.</li>
+<li><b>بيانات في الشريط العلوي</b> إذا فعّلتها، لتبقى البيانات التي تختارها أمامك دون فتح اللوحة.</li>
+<li><b>رسوم بيانية</b> حتى ثلاث قيم معاً، من دقيقة إلى 30 دقيقة.</li>
+<li><b>تنبيهات بالنغمة والصوت</b> حتى وأنت في Waze أو تستمع إلى الموسيقى: محرك ساخن (من 100 درجة مئوية)، وبطارية لا تشحن (12.6 فولت أو أقل والمحرك يعمل)، ودورات مرتفعة جداً، أو رمز عطل جديد. لا ينطلق التنبيه إلا إذا بقيت القيمة خارج الحدود مدة من الوقت، حتى لا تفزعك قفزة لثانية واحدة. ويمكن تغيير كل تنبيه وكل حدّ.</li>
+</ul>
+
+<h2 id="s4">رموز الأعطال دون إنترنت</h2>
+<p>عندما يضيء مصباح المحرك يحفظ حاسوب السيارة رمزاً مثل <code>P0420</code>. يقرأ StradaOS هذه الرموز (المؤكدة والمعلّقة) ويشرح كل واحد منها دون اتصال: نحو 80 رمزاً شائعاً مع خطورته وما يجب فعله بالإسبانية، وأكثر من 2000 رمز عام مع وصفه بالإنجليزية. وإن أردت شرحاً خاصاً بطراز سيارتك، يمكنك إعداد ذكاء اصطناعي بمفتاحك الخاص (لدى Groq خيار مجاني، وكذلك Claude أو OpenAI). وتُحفظ الإجابة في الشاشة للمرة القادمة.</p>
+<p>يمكنك مسح الرموز من StradaOS، لكن فقط والمحرك متوقف وبعد التأكيد. مسح الرمز لا يصلح السبب: إذا بقيت المشكلة فسيضيء المصباح من جديد.</p>
+
+<h2 id="s5">إذا انفصل أو لم يتصل</h2>
+<ul>
+<li><b>لا يظهر في القائمة:</b> في كثير من الشاشات يبحث البلوتوث عن الهواتف فقط. جرّب اقترانه من تطبيق البلوتوث الخاص بالمصنع أو استخدم ماسحاً بكابل USB.</li>
+<li><b>يتصل لكن دون بيانات:</b> يجب أن يكون المحرك أو مفتاح التشغيل في وضع التشغيل. ومن الإعدادات ← ماسح OBD-II ← متقدم يمكنك اختيار البروتوكول يدوياً إذا فشل الاكتشاف التلقائي.</li>
+<li><b>ينقطع الاتصال مع الوقت:</b> منذ الإصدار 2.54 يعيد StradaOS الاتصال تلقائياً عند تشغيل الشاشة، أو عند عودة البلوتوث، أو بعد 45 ثانية دون بيانات.</li>
+<li><b>بطارية السيارة:</b> بعض الماسحات تستهلك التيار حتى والسيارة مطفأة. إذا كانت السيارة ستبقى متوقفة عدة أيام فافصله.</li>
+</ul>
+
+<div class="note">الماسح يُعلمك ولا يصلح سيارتك. عند تنبيه خطير (محرك ساخن جداً أو بطارية لا تشحن) توقّف في مكان آمن واستشر ميكانيكياً.</div></article></div><nav class="wrap more"><h2>أدلة أخرى</h2><div class="carril"><a class="gcard" href="/ar/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>هل شاشة سيارتك أندرويد حقاً؟ كيف تعرف إصدارها الحقيقي</b></a><a class="gcard" href="/ar/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS على شاشات السيارات بأندرويد 4.1 و4.2 و4.4</b></a><a class="gcard" href="/ar/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>شاشات أندرويد في السيارات: العائلات الأكثر شيوعاً وما تتوقعه من كل منها</b></a><a class="gcard" href="/ar/guias/musica-bluetooth.html"><i class="mn"><img src="/img/guias/musica-bluetooth-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>الموسيقى عبر البلوتوث في شاشة السيارة: العنوان وصورة الألبوم والأزرار</b></a><a class="gcard" href="/ar/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android Auto وCarPlay على شاشات أندرويد الصينية: ما الممكن وما المستحيل</b></a><a class="gcard" href="/ar/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>الخريطة دون اتصال والملاحة الصوتية في شاشة السيارة</b></a><a class="gcard" href="/ar/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link: شاشة هاتفك على شاشة السيارة دون كابلات</b></a><a class="gcard" href="/ar/guias/temas.html"><i class="mn"><img src="/img/guias/temas-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>سمات StradaOS: المجانية والمدفوعة وكيف تجرّبها قبل الشراء</b></a><a class="gcard" href="/ar/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>صيانة السيارة على الشاشة: الزيت والمكابح والتأمين وغيرها دون نسيان</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>جرّبه على شاشتك</h2><p>مجاني وبلا حسابات ومن أندرويد 4.1. إن لم يعجبك احذفه ويبقى كل شيء كما كان.</p></div><div class="fila"><a class="btn btn-a" href="/ar/descargar.html"><i data-ico="download" data-s="22"></i>تنزيل</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS مجاني ومفتوح المصدر (GPL-3.0) ولا يُباع. نزّله فقط من stradaos.org أو من GitHub. صُنع في كولومبيا 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>المنتج</b><a href="/ar/descargar.html">تنزيل</a><a href="/ar/guias/">الأدلة</a><a href="/en/guia.html">دليل التثبيت</a><a href="/en/novedades.html">الجديد</a></div><div><b>المشروع</b><a href="/ar/acerca.html">حول</a><a href="/ar/donar.html">تبرّع</a><a href="/ar/contacto.html">اتصل بنا</a><a href="/en/preguntas.html">الأسئلة الشائعة</a></div><div><b>المجتمع</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">الإبلاغ عن مشكلة</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>قانوني</b><a href="/en/privacidad.html">الخصوصية</a><a href="/ar/terminos.html">شروط الاستخدام</a></div></div>
+<p class="legal">مشروع مستقل، غير تابع لـ Google أو Apple أو أي مصنّع سيارات أو شاشات. Android Auto علامة تجارية لـ Google LLC وCarPlay لـ Apple Inc. لا تستخدم الشاشة أثناء القيادة.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="العودة إلى الأعلى"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+
+<script src="/web.js"></script>
+
+<script>
+(function(){
+  var O={"es": "/guias/escaner-obd2.html", "en": "/en/guias/escaner-obd2.html", "fr": "/fr/guias/escaner-obd2.html", "it": "/it/guias/escaner-obd2.html", "pt": "/pt/guias/escaner-obd2.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='ar';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

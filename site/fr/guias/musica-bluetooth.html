@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>La musique Bluetooth sur l&#x27;autoradio : titre, pochette et boutons · StradaOS</title>
+<meta content="Pourquoi la musique Bluetooth se coupe en quittant l&#x27;application, pourquoi la pochette n&#x27;arrive pas, comment fonctionnent les boutons du lecteur selon les autoradios et comment utiliser le diagnostic du lecteur de StradaOS." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="La musique Bluetooth sur l&#x27;autoradio : titre, pochette et boutons · StradaOS" property="og:title"/>
+<meta content="Pourquoi la musique Bluetooth se coupe en quittant l&#x27;application, pourquoi la pochette n&#x27;arrive pas, comment fonctionnent les boutons du lecteur selon les autoradios et comment utiliser le diagnostic du lecteur de StradaOS." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/fr/guias/musica-bluetooth.html" property="og:url"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/fr/guias/musica-bluetooth.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/musica-bluetooth.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/musica-bluetooth.html"/>
+<link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/musica-bluetooth.html"/>
+<link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/musica-bluetooth.html"/>
+<link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/musica-bluetooth.html"/>
+<link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/musica-bluetooth.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/musica-bluetooth.html"/>
+<link href="/web.css" rel="stylesheet"/>
+<link href="/vivo.css" rel="stylesheet"/>
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "La musique Bluetooth sur l'autoradio : titre, pochette et boutons", "description": "Pourquoi la musique Bluetooth se coupe en quittant l'application, pourquoi la pochette n'arrive pas, comment fonctionnent les boutons du lecteur selon les autoradios et comment utiliser le diagnostic du lecteur de StradaOS.", "inLanguage": "fr", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/fr/guias/musica-bluetooth.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="lee" aria-hidden="true"><i data-lee></i></div>
+<header class="cab"><div class="wrap nav">
+<a class="brand" href="/?lang=fr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a>
+<ul><li><a href="/?lang=fr">Accueil</a></li><li><a href="/fr/guias/" class="on" aria-current="page">Guides</a></li><li><a href="/en/preguntas.html">FAQ</a></li><li><a href="/en/novedades.html">Nouveautés</a></li><li><a href="/fr/acerca.html">À propos</a></li><li><a href="/fr/donar.html">Faire un don</a></li></ul>
+<div class="lang" data-enlaces><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Langues"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>FR</button><div class="lang-menu"><a href="/guias/musica-bluetooth.html" hreflang="es" lang="es"><b>ES</b>Español</a><a href="/en/guias/musica-bluetooth.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="/fr/guias/musica-bluetooth.html" hreflang="fr" lang="fr" class="on"><b>FR</b>Français</a><a href="/it/guias/musica-bluetooth.html" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="/pt/guias/musica-bluetooth.html" hreflang="pt" lang="pt-BR"><b>PT</b>Português</a><a href="/ar/guias/musica-bluetooth.html" hreflang="ar" lang="ar"><b>AR</b>العربية</a></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Basculer entre mode clair et sombre"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" href="/fr/descargar.html" aria-label="Télécharger"><i data-ico="download" data-s="20"></i><span>Télécharger</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menu"></nav>
+<main>
+<div class="wrap"><div class="also" id="also" hidden></div></div>
+<div class="dh con"><div class="luz" aria-hidden="true"><i></i><i></i></div><div class="wrap dh-t"><a class="mig" href="/fr/guias/">Guides</a><h1>La musique Bluetooth sur l'autoradio : titre, pochette et boutons</h1><p class="muted">Guide · 7 minutes de lecture</p></div><div class="wrap dh-v"><div data-incl="30"><div class="unidad"><div class="unidad-p"><div data-vivo="cristal" data-escena="musica"></div></div><i class="brillo"></i></div></div></div></div><div class="wrap cuerpo"><aside class="toc"><b>Sur cette page</b><ol><li><a href="#s1">Comment la musique arrive à l'autoradio</a></li><li><a href="#s2">« La musique se coupe quand je quitte l'application Bluetooth »</a></li><li><a href="#s3">« Pourquoi la pochette n'apparaît pas ? »</a></li><li><a href="#s4">Les boutons du lecteur</a></li><li><a href="#s5">Le diagnostic du lecteur</a></li><li><a href="#s6">Autres problèmes fréquents</a></li></ol></aside><article class="doc"><p>Voir sur l'accueil ce qui joue et passer au morceau suivant sans ouvrir une autre application semble tout simple, mais sur les autoradios Android c'est l'une des choses les plus compliquées. Chaque fabricant construit son Bluetooth à sa façon. Ce guide explique ce qui se passe à l'intérieur, pour que vous compreniez ce que vous voyez et sachiez quoi toucher quand quelque chose ne va pas.</p>
+
+<h2 id="s1">Comment la musique arrive à l'autoradio</h2>
+<p>Quand vous connectez le téléphone en Bluetooth pour écouter de la musique, deux « profils » sont utilisés en même temps : <b>A2DP</b> transporte le son et <b>AVRCP</b> transporte les données (titre, artiste, durée) et les commandes (lecture, pause, suivant). Dans l'autoradio, tout cela est reçu par l'application Bluetooth du fabricant, pas par Android. StradaOS doit demander ces données à cette application ou écouter les annonces qu'elle publie, et chaque marque les publie différemment. C'est pourquoi tout fonctionne du premier coup sur certains appareils et qu'il faut un réglage sur d'autres.</p>
+
+<h2 id="s2">« La musique se coupe quand je quitte l'application Bluetooth »</h2>
+<p>Quittez l'application Bluetooth avec le bouton <b>Accueil</b> (la maison), pas avec <b>Retour</b>. Sur beaucoup d'autoradios, Retour ferme l'application d'usine et le son avec elle. Si chez vous la musique ne joue pas tant que l'application Bluetooth n'est pas ouverte, activez dans StradaOS <b>Paramètres → Musique → Audio Bluetooth → Ouvrir l'application de musique Bluetooth quand le téléphone se connecte</b>. Sur les autoradios à puce Autochips (applications Clinkway), ce n'est pas nécessaire : StradaOS bascule l'audio sur le Bluetooth dès que le téléphone commence à jouer.</p>
+
+<h2 id="s3">« Pourquoi la pochette n'apparaît pas ? »</h2>
+<p>Parce que presque aucun téléphone ne l'envoie par Bluetooth : sur la plupart des autoradios, AVRCP ne transporte que du texte. Vous avez trois façons de la voir :</p>
+<ul>
+<li><b>Android Auto :</b> le morceau et la pochette de ce qui joue dans Android Auto apparaissent sur l'accueil.</li>
+<li><b>Les applications musicales installées sur l'écran</b> (Poweramp, Spotify sur les modèles récents, etc.) : sous Android 5 ou plus récent, activez <b>Paramètres → Musique → Musique de n'importe quelle application</b> et donnez à StradaOS l'accès aux notifications.</li>
+<li><b>La chercher sur internet :</b> dans <b>Paramètres → Musique</b>, vous pouvez activer la recherche de pochettes. Si un morceau arrive sans image, StradaOS envoie son titre et son artiste à MusicBrainz puis, s'il ne la trouve pas, à iTunes et Deezer. C'est désactivé par défaut et utilisé seulement si vous l'activez.</li>
+</ul>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2 id="s4">Les boutons du lecteur</h2>
+<p>Quand vous touchez précédent, pause ou suivant dans StradaOS, la commande doit arriver à ce qui joue. StradaOS essaie dans cet ordre :</p>
+<ol class="steps">
+<li><b>L'application qui joue, si c'est une session multimédia</b> (Android 5 ou plus récent) : Spotify, YouTube Music, Poweramp, Apple Music ou l'application de connexion du téléphone.</li>
+<li><b>Le service Bluetooth du fabricant</b>, sur les autoradios que nous connaissons : Clinkway (Autochips) et, depuis la 2.55.1, les NWD avec Allwinner T3 dont l'application musique Bluetooth ignore les touches standard.</li>
+<li><b>La touche multimédia standard d'Android</b>, que la plupart des autoradios transmettent à leur application de musique.</li>
+</ol>
+<p>Si les boutons ne font rien chez vous, c'est presque toujours parce que la commande passe par le chemin 3 et que l'application d'usine ne l'écoute pas. Cela peut se corriger, mais nous devons voir ce qui se passe sur votre écran.</p>
+
+<h2 id="s5">Le diagnostic du lecteur</h2>
+<p>Dans <b>Paramètres → Musique → Diagnostic du lecteur</b>, StradaOS affiche tout ce qu'il reçoit : la source actuelle, les sessions musicales ouvertes, les annonces Bluetooth de l'autoradio et, après avoir touché les boutons, le chemin pris par chaque commande. Pour un signalement utile :</p>
+<ol class="steps">
+<li>Lancez de la musique depuis le téléphone.</li>
+<li>Dans StradaOS, touchez une fois précédent, pause et suivant.</li>
+<li>Ouvrez le diagnostic du lecteur et photographiez toute la liste, y compris la partie « Événements Bluetooth ».</li>
+<li>Envoyez les photos dans un signalement GitHub avec la marque de votre autoradio (étapes dans <a href="/fr/contacto.html">Contact</a>).</li>
+</ol>
+<p>Avec ces photos, on voit presque toujours quelle application reçoit la musique et quel chemin utiliser. La correction ne s'active que pour la famille de votre autoradio (lisez <a href="/fr/guias/tipos-de-pantalla.html">types d'écran</a>), pour ne rien changer ailleurs.</p>
+
+<h2 id="s6">Autres problèmes fréquents</h2>
+<ul>
+<li><b>Le morceau d'une autre application s'affiche.</b> Cela arrive quand une application laisse sa session ouverte en pause. Fermez-la depuis les applications récentes ; StradaOS affiche toujours celle qui joue.</li>
+<li><b>Le téléphone se connecte mais il n'y a pas de son.</b> Vérifiez que, sur le téléphone, l'appareil Bluetooth de l'autoradio a « Audio multimédia » activé, pas seulement « Appels ».</li>
+<li><b>Android 4.1 et 4.2 :</b> il n'y a pas de sessions multimédia ; StradaOS utilise l'ancienne télécommande d'Android et les annonces du fabricant. Plus de détails dans <a href="/fr/guias/android-4.html">StradaOS sous Android 4.x</a>.</li>
+</ul>
+
+<div class="note">Rappel : le câble USB du téléphone ne sert qu'à Android Auto. Pour écouter de la musique en Bluetooth, inutile de le brancher.</div></article></div><nav class="wrap more"><h2>Plus de guides</h2><div class="carril"><a class="gcard" href="/fr/guias/pantalla-android-real.html"><i class="mn"><img src="/img/guias/pantalla-android-real-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Votre autoradio est-il vraiment sous Android ? Comment connaître sa version</b></a><a class="gcard" href="/fr/guias/android-4.html"><i class="mn"><img src="/img/guias/android-4-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS sur les autoradios sous Android 4.1, 4.2 et 4.4</b></a><a class="gcard" href="/fr/guias/tipos-de-pantalla.html"><i class="mn"><img src="/img/comunidad/carro-tata-nexon.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Autoradios Android : les familles les plus courantes et ce qu&#x27;on peut en attendre</b></a><a class="gcard" href="/fr/guias/escaner-obd2.html"><i class="mn"><img src="/img/guias/escaner-obd2-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Quel scanner OBD-II acheter et comment le connecter à l&#x27;autoradio</b></a><a class="gcard" href="/fr/guias/android-auto-carplay.html"><i class="mn"><img src="/img/guias/android-auto-carplay-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Android Auto et CarPlay sur les autoradios Android chinois : ce qui est possible et ce qui ne l&#x27;est pas</b></a><a class="gcard" href="/fr/guias/mapa-sin-conexion.html"><i class="mn"><img src="/img/guias/mapa-sin-conexion-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Carte hors ligne et navigation vocale sur l&#x27;autoradio</b></a><a class="gcard" href="/fr/guias/stradaos-link.html"><i class="mn"><img src="/img/guias/stradaos-link-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>StradaOS Link : l&#x27;écran de votre téléphone sur l&#x27;autoradio, sans câble</b></a><a class="gcard" href="/fr/guias/temas.html"><i class="mn"><img src="/img/guias/temas-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>Les thèmes de StradaOS : gratuits, payants et comment les essayer avant d&#x27;acheter</b></a><a class="gcard" href="/fr/guias/mantenimientos.html"><i class="mn"><img src="/img/guias/mantenimientos-en.webp" alt="" loading="lazy" width="720" height="422"/></i><b>L&#x27;entretien de la voiture à l&#x27;écran : vidange, freins, assurance et plus, sans rien oublier</b></a></div></nav><div class="wrap"><div class="cierre rv"><img src="/img/logo-192.png" alt="" width="84" height="84" loading="lazy"/><div><h2>Essayez-le sur votre écran</h2><p>Gratuit, sans compte, dès Android 4.1. S'il ne vous convient pas, désinstallez-le et tout reste comme avant.</p></div><div class="fila"><a class="btn btn-a" href="/fr/descargar.html"><i data-ico="download" data-s="22"></i>Télécharger</a><a class="btn btn-g" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="24"></i>Ko-fi</a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="20"></i><span data-gh="estrellas">GitHub</span></a></div></div></div>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols"><div><a class="brand" href="/?lang=fr"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>StradaOS est gratuit, open source (GPL-3.0) et n&#x27;est pas à vendre. Téléchargez-le uniquement sur stradaos.org ou GitHub. Fait en Colombie 🇨🇴.</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div><div><b>Produit</b><a href="/fr/descargar.html">Télécharger</a><a href="/fr/guias/">Guides</a><a href="/en/guia.html">Guide d&#x27;installation</a><a href="/en/novedades.html">Nouveautés</a></div><div><b>Projet</b><a href="/fr/acerca.html">À propos</a><a href="/fr/donar.html">Faire un don</a><a href="/fr/contacto.html">Contact</a><a href="/en/preguntas.html">FAQ</a></div><div><b>Communauté</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Signaler un problème</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Mentions légales</b><a href="/en/privacidad.html">Confidentialité</a><a href="/fr/terminos.html">Conditions d&#x27;utilisation</a></div></div>
+<p class="legal">Projet indépendant, non affilié à Google, Apple ni à aucun fabricant de véhicules ou d&#x27;écrans. Android Auto est une marque de Google LLC et CarPlay, d&#x27;Apple Inc. Ne manipulez pas l&#x27;écran en conduisant.</p>
+</div></footer>
+<button type="button" class="arriba" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
+<script src="/iconos.js"></script>
+<script src="/vivo-textos.js"></script>
+<script src="/web.js"></script>
+<script defer src="/vivo.js"></script>
+<script>
+(function(){
+  var O={"es": "/guias/musica-bluetooth.html", "en": "/en/guias/musica-bluetooth.html", "it": "/it/guias/musica-bluetooth.html", "pt": "/pt/guias/musica-bluetooth.html", "ar": "/ar/guias/musica-bluetooth.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='fr';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>

@@ -164,11 +164,18 @@ final class MapWin {
      * Último recurso para esconderla donde flota siempre encima y no acepta pasar a pantalla completa: se saca por la esquina de
      * abajo a la derecha. Mover la ventana con su número sí funciona en Samsung. Android deja a la vista una puntica (48 x 32 dp).
      */
-    static String corner(Activity a, String pkg, int form) {
+    static String corner(Activity a, String pkg, int form) { return corner(a, pkg, form, null); }
+
+    /**
+     * was (fork): donde estaba. Sale con el mismo tamaño: encogerla y agrandarla hacía que Waze a veces no volviera a dibujar
+     * (hueco negro; TS10S, 27 dic. 2026: dos idas y vueltas a Ajustes seguidas bastaban).
+     */
+    static String corner(Activity a, String pkg, int form, Rect was) {
         if (!known(a, pkg)) return "sin número";
         android.graphics.Point z = new android.graphics.Point();
         a.getWindowManager().getDefaultDisplay().getRealSize(z);
-        return place(a, pkg, new Rect(z.x - 1, z.y - 1, z.x - 1 + z.x / 2, z.y - 1 + z.y / 2), form);
+        int w = was != null && was.width() > 0 ? was.width() : z.x / 2, h = was != null && was.height() > 0 ? was.height() : z.y / 2;
+        return place(a, pkg, new Rect(z.x - 1, z.y - 1, z.x - 1 + w, z.y - 1 + h), form);
     }
 
     private static String place(Context c, String pkg, Rect r, int form) {
@@ -202,12 +209,19 @@ final class MapWin {
     }
 
     /** Abre la app en ese hueco de la pantalla, o la acomoda ahí si ya estaba abierta. Devuelve null o el error. */
-    static String open(Context c, String pkg, Rect r, int form) {
+    static String open(Context c, String pkg, Rect r, int form) { return open(c, pkg, r, form, false); }
+
+    /**
+     * fresh (fork): empieza la pantalla de la app desde cero en vez de retomar la que estaba. En la TS10S, Waze a veces vuelve
+     * de estar detenido sin dibujar nada (DRAW_PENDING, 25 y 26 dic. 2026) y queda un hueco negro hasta cerrarlo.
+     */
+    static String open(Context c, String pkg, Rect r, int form, boolean fresh) {
         try {
             PackageManager pm = c.getPackageManager();
             Intent i = pm.getLaunchIntentForPackage(pkg);
             if (i == null) return "no instalada";
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            if (fresh) i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             c.startActivity(i, options(form, r));
             // Si ya estaba abierta (quizá a pantalla completa), startActivity no la pasa a ventana: se hace con su número
             return known(c, pkg) ? place(c, pkg, r, form) : null;

@@ -1,0 +1,55 @@
+<!--title: Mapa offline e navegação por voz na central do carro-->
+<!--desc: Como baixar o mapa do seu país para usar o StradaOS sem internet, como funciona a navegação curva a curva, o que ela faz sem sinal e como convive com Waze e Google Maps.-->
+<!--date: 2026-12-21-->
+<h1>Mapa offline e navegação por voz na central do carro</h1>
+<p class="muted">Guia · 6 minutos de leitura</p>
+
+<p>A maioria das centrais Android não tem chip de dados, então o mapa da tela inicial depende de conectar a central ao roteador do celular. O StradaOS resolve isso com um <b>mapa offline</b>: você baixa uma vez o mapa do seu país e as ruas aparecem em qualquer lugar, com ou sem sinal. Além disso, a central trabalha menos, porque não precisa baixar imagens da internet o tempo todo.</p>
+
+<h2>De onde vem o mapa</h2>
+<p>Os mapas são do <b>OpenStreetMap</b>, o mapa livre construído por milhões de voluntários, no formato <b>mapsforge</b> (arquivos <code>.map</code>). São gratuitos e atualizados com frequência. Um arquivo traz as ruas, os nomes, os rios e os lugares de um país ou região inteira, e o StradaOS o desenha na tela com seu próprio estilo de dia e de noite.</p>
+
+<h2>Como baixar</h2>
+<h3>Pelo app (o mais fácil)</h3>
+<ol class="steps">
+<li>Conecte a central à internet (por exemplo, o roteador do celular) e, se puder, a um Wi-Fi: os arquivos têm várias centenas de MB nos países grandes.</li>
+<li>Vá em <b>Configurações → Mapa e clima → Mapa offline</b>.</li>
+<li>Escolha seu país ou região e espere terminar. No fim aparecerá «Mapa offline pronto».</li>
+</ol>
+<h3>Com um pendrive</h3>
+<p>Se a central não tem boa internet, baixe num computador em <code>download.mapsforge.org/maps/v5</code> (por exemplo <code>south-america/brazil.map</code>), copie para um pendrive ou para a pasta Download da tela e, em <b>Configurações → Mapa e clima → Mapa offline</b>, toque em <b>Arquivo do mapa</b> e escolha-o.</p>
+<p>Quando há um arquivo, o StradaOS sempre o usa na tela inicial, mesmo com internet. Para atualizar, baixe um novo e substitua o anterior.</p>
+
+<!--ad-->
+
+<h2>A navegação curva a curva</h2>
+<p>Com o mapa baixado você pode tocar em <b>Ir para…</b>, buscar um lugar e deixar o StradaOS guiar você por voz. Ela vem desligada: ative em Configurações → Mapa e clima. Inclui:</p>
+<ul>
+<li>Várias rotas para escolher, paradas no caminho e opções para evitar pedágios ou rodovias.</li>
+<li>Casa, trabalho e favoritos salvos.</li>
+<li>Instruções por voz que abaixam o volume da música e a hora de chegada sempre à vista.</li>
+<li>Recálculo se você sair da rota e visão em 3D que acompanha sua direção.</li>
+<li>A próxima manobra também na tela inicial, mesmo enquanto você olha a música.</li>
+</ul>
+
+<h2>O que acontece sem sinal?</h2>
+<p>As ruas sempre aparecem, porque vêm do arquivo. A rota é calculada melhor com internet, usando o serviço livre OSRM; sem sinal, o StradaOS calcula uma rota aproximada com o mapa baixado para você nunca ficar sem orientação. Assim que a conexão volta, a rota se ajusta sozinha.</p>
+
+<h2>E o Waze ou o Google Maps?</h2>
+<p>Eles não competem: você escolhe. Enquanto você não ativar a navegação do StradaOS, o botão do mapa continua abrindo o Waze, o Google Maps ou o app que você tiver. Muita gente usa o mapa do StradaOS como uma vista tranquila na tela inicial e o Waze para viagens com trânsito. Se sua central for moderna (Android 9 ou mais), o tema Cristal pode mostrar o Waze ou o Maps numa janela dentro da tela inicial, e com o <a href="@/guias/stradaos-link.html">StradaOS Link</a> você vê o Waze do celular na tela do carro.</p>
+
+<h2>Outros ajustes do mapa</h2>
+<ul>
+<li><b>Estilo de dia e de noite</b>, pensado para ficar bom até em telas baratas com pouco contraste.</li>
+<li><b>Posição do carro</b> embaixo ou no centro do mapa.</li>
+<li><b>Alerta de velocidade</b> e limite da via, quando o mapa conhece.</li>
+<li><b>Nome da rua em que você está</b> e das que cruza, como no Waze.</li>
+</ul>
+
+<h2>Se algo não aparece direito</h2>
+<ul>
+<li><b>«Sem sinal de GPS»:</b> confira se a antena GPS da central está conectada e com o céu livre; dentro de uma garagem não há sinal.</li>
+<li><b>O mapa aparece cinza ou sem ruas:</b> em telas com pouco contraste, teste outro estilo de mapa ou o modo escuro.</li>
+<li><b>Está lento:</b> desligue os nomes das ruas que cruza; em centrais com Android 4.x leia <a href="@/guias/android-4.html">este guia</a>.</li>
+<li><b>Diagnóstico:</b> mantenha o mapa pressionado para ver qual arquivo e quais servidores ele está usando.</li>
+</ul>

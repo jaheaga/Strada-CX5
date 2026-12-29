@@ -517,6 +517,12 @@ public class LiveMapView extends View {
     static boolean roadLabel = true;
     private final Paint roadBg = new Paint(Paint.ANTI_ALIAS_FLAG), roadTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF roadR = new RectF();
+    // Anti-parpadeo: texto elidido y ancho medidos una sola vez; se recalculan solo si cambia la calle,
+    // el tamaño de letra o el ancho disponible (evita medir y elidir en cada onDraw).
+    private String roadCacheN;
+    private float roadCacheFs, roadCacheMaxW;
+    private String roadCacheT;
+    private float roadCacheW;
 
     /**
      * Etiqueta con el nombre de la vía, centrada debajo del carro (x, y). Si abajo no cabe (panel de Android Auto,
@@ -585,10 +591,16 @@ public class LiveMapView extends View {
         }
         float maxW = Math.min(r - l, Math.min(380 * s, (w - leftInset - rightInset - padL - padR) * 0.7f));
         if (maxW < 90 * s) return;
-        roadTxt.setTextSize(14 * s);
-        String t = android.text.TextUtils.ellipsize(n, new android.text.TextPaint(roadTxt), maxW - 2 * padX, android.text.TextUtils.TruncateAt.END).toString();
+        float fs = 14 * s;
+        roadTxt.setTextSize(fs);
+        if (!n.equals(roadCacheN) || fs != roadCacheFs || Math.abs(maxW - roadCacheMaxW) >= 1f) {
+            roadCacheT = android.text.TextUtils.ellipsize(n, new android.text.TextPaint(roadTxt), maxW - 2 * padX, android.text.TextUtils.TruncateAt.END).toString();
+            roadCacheW = roadTxt.measureText(roadCacheT);
+            roadCacheN = n; roadCacheFs = fs; roadCacheMaxW = maxW;
+        }
+        String t = roadCacheT;
         if (t.length() == 0) return;
-        float tw = roadTxt.measureText(t), pw = tw + 2 * padX;
+        float tw = roadCacheW, pw = tw + 2 * padX;
         float px = Math.max(l, Math.min(r - pw, x - pw / 2f));
         roadR.set(px, py, px + pw, py + ph);
         boolean light = Main.MAP_LIGHT;
@@ -1913,14 +1925,20 @@ public class LiveMapView extends View {
     private static final class RoadDrawRef { OfflineMap.RoadLabel rl; float left, top; }
     private static final class PlaceDrawRef { OfflineMap.PlaceLabel pl; float sx, sy; }
 
-    private static final java.util.Comparator<PlaceDrawRef> PLACE_CMP = new java.util.Comparator<PlaceDrawRef>() {
+    private final java.util.Comparator<PlaceDrawRef> PLACE_CMP = new java.util.Comparator<PlaceDrawRef>() {
         public int compare(PlaceDrawRef a, PlaceDrawRef b) {
             if (a.pl.isPoi != b.pl.isPoi) return a.pl.isPoi ? 1 : -1;
-            return b.pl.rank - a.pl.rank;
+            if (a.pl.rank != b.pl.rank) return b.pl.rank - a.pl.rank;
+            boolean aVis = lblVisPrev.contains(a.pl.name), bVis = lblVisPrev.contains(b.pl.name);
+            return aVis == bVis ? 0 : aVis ? -1 : 1;   // anti-parpadeo: igual rank, gana la que ya se veía
         }
     };
-    private static final java.util.Comparator<RoadDrawRef> ROAD_CMP = new java.util.Comparator<RoadDrawRef>() {
-        public int compare(RoadDrawRef a, RoadDrawRef b) { return b.rl.roadClass - a.rl.roadClass; }
+    private final java.util.Comparator<RoadDrawRef> ROAD_CMP = new java.util.Comparator<RoadDrawRef>() {
+        public int compare(RoadDrawRef a, RoadDrawRef b) {
+            if (a.rl.roadClass != b.rl.roadClass) return b.rl.roadClass - a.rl.roadClass;
+            boolean aVis = lblVisPrev.contains(a.rl.name), bVis = lblVisPrev.contains(b.rl.name);
+            return aVis == bVis ? 0 : aVis ? -1 : 1;
+        }
     };
 
     private final Paint lblTxt = new Paint(Paint.ANTI_ALIAS_FLAG), lblHalo = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -1935,6 +1953,9 @@ public class LiveMapView extends View {
     private int lblRoadPoolIdx;
     private final java.util.ArrayList<PlaceDrawRef> lblPlaces = new java.util.ArrayList<PlaceDrawRef>(64), lblPlacePool = new java.util.ArrayList<PlaceDrawRef>(64);
     private int lblPlacePoolIdx;
+    // Anti-parpadeo: quién se veía en el frame anterior (las visibles ganan la colisión; una nueva pide margen 4*s)
+    private java.util.HashSet<String> lblVisPrev = new java.util.HashSet<String>(32);
+    private java.util.HashSet<String> lblVisNow = new java.util.HashSet<String>(32);
     private float[] lblPts = new float[256];
     private final float[] lblP2 = new float[2];
     private final float[] lblPosA = new float[2], lblPosM = new float[2], lblPosB = new float[2];
@@ -1965,6 +1986,10 @@ public class LiveMapView extends View {
         lblUsed.clear(); lblRoadDone.clear(); lblPlaceDone.clear(); lblRoads.clear(); lblPlaces.clear();
         lblNames.clear(); lblNameX.clear(); lblNameY.clear();
         lblPlacePoolIdx = 0; lblRoadPoolIdx = 0; lblUsedPoolIdx = 0;
+        java.util.HashSet<String> tmp = lblVisPrev;   // anti-parpadeo: quién se veía en el frame anterior
+        lblVisPrev = lblVisNow;
+        lblVisNow = tmp;
+        lblVisNow.clear();
         // lo que ya ocupa la pantalla: la flecha del carro
         if (!exploring) lblUsed.add(obtainUsedRect(cx - 24 * s, cy - 28 * s, cx + 24 * s, cy + 24 * s));
 
@@ -2013,10 +2038,11 @@ public class LiveMapView extends View {
             float tw = lblTxt.measureText(pl.name);
             lblTempBox.set(ref.sx - tw * 0.5f - 3 * s, ref.sy - textSize, ref.sx + tw * 0.5f + 3 * s, ref.sy + textSize * 0.35f);
             if (lblTempBox.left < minX || lblTempBox.top < minY || lblTempBox.right > maxX || lblTempBox.bottom > maxY) continue;
-            if (intersectsUsed(lblTempBox)) continue;
+            if (intersectsUsed(lblTempBox, lblVisPrev.contains(pl.name) ? 0f : 4 * s)) continue;
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblHalo);
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblTxt);
             lblUsed.add(obtainUsedRect(lblTempBox.left, lblTempBox.top, lblTempBox.right, lblTempBox.bottom));
+            lblVisNow.add(pl.name);
         }
 
         // 2. calles siguiendo el trazo en pantalla, siempre al derecho.
@@ -2086,11 +2112,12 @@ public class LiveMapView extends View {
                 float bMinY = Math.min(lblPosA[1], Math.min(lblPosM[1], lblPosB[1])) - 7 * s;
                 float bMaxY = Math.max(lblPosA[1], Math.max(lblPosM[1], lblPosB[1])) + 7 * s;
                 lblTempBox.set(bMinX, bMinY, bMaxX, bMaxY);
-                if (intersectsUsed(lblTempBox)) continue;
+                if (intersectsUsed(lblTempBox, lblVisPrev.contains(rl.name) ? 0f : 4 * s)) continue;
                 c.drawTextOnPath(rl.name, lblPath, off, vo, lblHalo);
                 c.drawTextOnPath(rl.name, lblPath, off, vo, lblTxt);
                 lblUsed.add(obtainUsedRect(bMinX, bMinY, bMaxX, bMaxY));
                 lblNames.add(rl.name); lblNameX.add(lblPosM[0]); lblNameY.add(lblPosM[1]);
+                lblVisNow.add(rl.name);
             }
         }
 
@@ -2109,10 +2136,11 @@ public class LiveMapView extends View {
             float tw = lblTxt.measureText(pl.name);
             lblTempBox.set(ref.sx - tw * 0.5f - 4 * s, ref.sy - poiTs - 2 * s, ref.sx + tw * 0.5f + 4 * s, ref.sy + poiTs * 0.35f + 2 * s);
             if (lblTempBox.left < minX || lblTempBox.top < minY || lblTempBox.right > maxX || lblTempBox.bottom > maxY) continue;
-            if (intersectsUsed(lblTempBox)) continue;
+            if (intersectsUsed(lblTempBox, lblVisPrev.contains(pl.name) ? 0f : 4 * s)) continue;
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblHalo);
             c.drawText(pl.name, ref.sx - tw * 0.5f, ref.sy, lblTxt);
             lblUsed.add(obtainUsedRect(lblTempBox.left, lblTempBox.top, lblTempBox.right, lblTempBox.bottom));
+            lblVisNow.add(pl.name);
         }
     }
 
@@ -2168,8 +2196,14 @@ public class LiveMapView extends View {
         return false;
     }
 
-    private boolean intersectsUsed(RectF box) {
-        for (int i = 0; i < lblUsed.size(); i++) if (RectF.intersects(lblUsed.get(i), box)) return true;
+    /** Anti-parpadeo: si la etiqueta no se veía en el frame anterior, debe dejar `margin` libre alrededor
+     *  de cada caja usada para desplazarla (una etiqueta nueva no le gana la colisión a una estable). */
+    private boolean intersectsUsed(RectF box, float margin) {
+        for (int i = 0; i < lblUsed.size(); i++) {
+            RectF u = lblUsed.get(i);
+            if (u.left - margin < box.right && u.right + margin > box.left
+                    && u.top - margin < box.bottom && u.bottom + margin > box.top) return true;
+        }
         return false;
     }
 
