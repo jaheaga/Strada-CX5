@@ -18557,6 +18557,7 @@ public class Main extends Activity {
     final AautoCar aautoCar = new AautoCar(this);
     final AautoWx aautoWx = new AautoWx(this);
     final AautoPerilla aautoPerilla = new AautoPerilla(this);
+    private final UpdTick updTick = new UpdTick(this);
     private final BarWatch barWatch = new BarWatch(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
@@ -18565,6 +18566,8 @@ public class Main extends Activity {
     FrameLayout strokeBtn(int type, float box, float ic, int bg) { return faroIconBtn(type, box, ic, bg); }
     boolean barsHidden() { return !hlOpen && !noImmersive; }
     void hideBars() { immersive(); }
+    boolean updBlocked() { return updBusy || welcome != null || settingsView != null || drawer != null; }
+    void checkNow() { checkUpdates(false); }
     boolean homeBusy() { return winBusy(); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
@@ -20962,23 +20965,6 @@ public class Main extends Activity {
     private boolean updBusy, promptShown;
 
     /** Al volver al inicio: busca versión nueva (1 vez al día) o, si toca, el recuadro «¿Te gusta StradaOS?». */
-    /**
-     * Fork: busca versiones nuevas una vez al día. El GPS tarda en fijar y el carro casi siempre arranca andando, así que
-     * se mira cada 30 s mientras la pantalla está a la vista, y solo se busca con el carro detenido y sin nada abierto.
-     */
-    private final Runnable updTick = new Runnable() { public void run() {
-        h.removeCallbacks(this);
-        h.postDelayed(this, 30000);
-        if (Canal.PLAY || getPackageName().endsWith(".debug") || !prefs.getBoolean("auto_update", !Updates.fromFdroid(Main.this))) return;
-        if (System.currentTimeMillis() - prefs.getLong("upd_last", 0) <= 20L * 3600 * 1000) return;
-        long now = SystemClock.elapsedRealtime();
-        if (updTried > 0 && now - updTried < 30 * 60000L) return;      // sin internet: no insistir
-        if (updBusy || welcome != null || settingsView != null || drawer != null || Dlg.open > 0 || !hasWindowFocus() || !cx5Stopped()) return;
-        updTried = now;
-        checkUpdates(false);
-    }};
-    private long updTried;
-
     private void autoChecks() {
         if (welcome != null) { h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, welcome.remaining() + 800); return; }
         if (!hasWindowFocus() || settingsView != null || drawer != null) return;
@@ -21008,7 +20994,7 @@ public class Main extends Activity {
                 h.post(new Runnable() { public void run() {
                     updBusy = false;
                     if (settingsView != null && settingsCat == C_ABOUT) showSettings(C_ABOUT);
-                    if (r != null && !manual && !cx5Stopped()) { prefs.edit().remove("upd_last").apply(); updTried = 0; }   // arrancó mientras buscaba: al volver a detenerse
+                    if (r != null && !manual && !cx5Stopped()) { prefs.edit().remove("upd_last").apply(); updTick.updTried = 0; }   // arrancó mientras buscaba: al volver a detenerse
                     else if (r != null) {
                         if (manual || !r.version.equals(prefs.getString("upd_skip", ""))) updateDialog(r);
                     } else if (manual) {
