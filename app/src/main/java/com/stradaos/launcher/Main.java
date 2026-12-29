@@ -902,7 +902,7 @@ public class Main extends Activity {
                 // 2.38: bienvenida completa («bienvenida») o quieta en un instante («bienvenida:3500», en ms)
                 else if ("bienvenida".equals(v)) showWelcome(-1);
                 else if (v.startsWith("bienvenida:")) showWelcome(Long.parseLong(v.substring(11)));
-                // 2.47: avisos de «Abrir StradaOS al encender» (Android 10+) y de «Volver a StradaOS al tocar Inicio»
+                // 2.47: avisos de «Abrir StradaOS al encender» (Android 10+) y de «Volver a StradaAuto al tocar Inicio»
                 else if ("aviso-superponer".equals(v)) askOverlay();
                 else if ("aviso-inicio".equals(v)) askGuardAccess();
                 // 2.38 (#79): lista de apps para exportar, y exportar todas a la memoria de la pantalla
@@ -16761,7 +16761,7 @@ public class Main extends Activity {
 
     /** La vuelta a StradaOS usa el servicio de Accesibilidad de StradaOS (el mismo de la carátula de Open Headunit). */
     private void askGuardAccess() {
-        new TB(this, dlg()).setTitle("Volver a StradaOS al tocar Inicio")
+        new TB(this, dlg()).setTitle("Volver a StradaAuto al tocar Inicio")
             .setMessage("Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.")
             .setPositiveButton("Abrir Accesibilidad", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { openAccessibility(); } })
             .setNegativeButton("Ahora no", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
@@ -17112,7 +17112,7 @@ public class Main extends Activity {
 
     private void wizardWelcome() {
         new TB(this, dlg())
-            .setTitle("Bienvenido a StradaOS")
+            .setTitle("Bienvenido a StradaAuto")
             .setMessage("Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.")
             .setPositiveButton("Empezar", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
@@ -18231,7 +18231,7 @@ public class Main extends Activity {
     // fork: la 12 no está en la lista; abre «Estado y consumo» dentro de «Tu vehículo» (CarPages)
     static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CAR, C_SOUND, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
     /** Título del grupo que empieza en esta categoría (barra lateral de Ajustes), o null. */
-    static String catGroup(int c) { return c == C_STYLE ? "Pantalla" : c == C_VEHICLE ? "Tu carro" : c == C_SYS ? "StradaOS" : null; }
+    static String catGroup(int c) { return c == C_STYLE ? "Pantalla" : c == C_VEHICLE ? "Tu carro" : c == C_SYS ? "StradaAuto" : null; }
 
     private android.widget.ScrollView settingsScroll;
     private int settingsScrollCat = -1;
@@ -18312,7 +18312,7 @@ public class Main extends Activity {
             String grp = catGroup(i);
             if (grp != null) {
                 TextView gt = tv("", 10.5f, MUTED, true);
-                gt.setText("StradaOS".equals(grp) ? "STRADAOS" : I18n.t(grp).toUpperCase(I18n.loc));
+                gt.setText("StradaAuto".equals(grp) ? "STRADAAUTO" : I18n.t(grp).toUpperCase(I18n.loc));
                 gt.setPadding((int) (12 * s), (int) (6 * s), 0, (int) (3 * s));
                 side.addView(gt);
             }
@@ -20506,7 +20506,7 @@ public class Main extends Activity {
             }});
         if (!Canal.PLAY) {
             final boolean gOn = prefs.getBoolean("home_guard", false);
-            toggle(hm, "Volver a StradaOS al tocar Inicio", gOn && !NotifArt.running
+            toggle(hm, "Volver a StradaAuto al tocar Inicio", gOn && !NotifArt.running
                     ? "Falta activar la Accesibilidad de StradaOS: toca para abrirla"
                     : "Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS",
                 gOn, new IntCb() { public void on(int i) {
@@ -21606,7 +21606,7 @@ public class Main extends Activity {
         });
     }
 
-    // 2.47: con «Volver a StradaOS al tocar Inicio», abrir el launcher de fábrica desde StradaOS sí se respeta
+    // 2.47: con «Volver a StradaAuto al tocar Inicio», abrir el launcher de fábrica desde StradaOS sí se respeta
     @Override public void startActivity(Intent intent) {
         ComponentName acn = intent != null ? intent.getComponent() : null;
         if (Accesos.is(acn)) {   // 2.56: un acceso propio se cambia por su destino real
@@ -23347,7 +23347,7 @@ public class Main extends Activity {
 
     private String linkName() {
         String car = prefs.getString("car_name", "");
-        return car == null || car.trim().length() == 0 || "Mi vehículo".equals(car) ? "StradaOS" : "StradaOS · " + car.trim();
+        return car == null || car.trim().length() == 0 || "Mi vehículo".equals(car) ? "StradaAuto" : "StradaAuto · " + car.trim();
     }
 
     /** Enciende, apaga o renombra el receptor según el ajuste. */

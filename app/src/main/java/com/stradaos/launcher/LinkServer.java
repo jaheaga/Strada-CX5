@@ -50,7 +50,7 @@ final class LinkServer {
     private Socket sock;
     private OutputStream out;
     private WifiManager.MulticastLock mlock;
-    private String name = "StradaOS";
+    private String name = "StradaAuto";
     private final String id = Long.toHexString(new SecureRandom().nextLong());
 
     // estado (se lee desde el hilo principal)

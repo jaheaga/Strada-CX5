@@ -32,7 +32,7 @@ public class FytMusicService extends Service {
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         if (Build.VERSION.SDK_INT >= 26 && !Main.isFront()) {
             try {
-                Notification n = FgNote.build(this, "StradaOS", I18n.t("Música de la pantalla"));
+                Notification n = FgNote.build(this, "StradaAuto", I18n.t("Música de la pantalla"));
                 startForeground(ID, n);
                 fg = true;
             } catch (Throwable e) { Guard.log("FYT música: " + e); }

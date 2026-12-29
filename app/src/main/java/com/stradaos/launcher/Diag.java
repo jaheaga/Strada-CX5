@@ -90,7 +90,7 @@ public class Diag {
             bw.println();
             bw.println(Hcn.report());
             bw.println(Tw.report());
-            bw.println("Volver a StradaOS al tocar Inicio: " + (NotifArt.guardOn(c) ? "activado" : "apagado")
+            bw.println("Volver a StradaAuto al tocar Inicio: " + (NotifArt.guardOn(c) ? "activado" : "apagado")
                 + " · accesibilidad " + (NotifArt.running ? "activa" : "apagada") + " · veces " + NotifArt.guardCount
                 + " · launchers de fábrica " + NotifArt.otherHomes(c));
             bw.println("Bluetooth del sistema (AVRCP): " + NowPlaying.avrcpCount + " avisos · último: " + NowPlaying.avrcpLast);
