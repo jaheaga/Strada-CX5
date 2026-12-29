@@ -886,7 +886,7 @@ public class Main extends Activity {
         if ("pista-visible".equals(v)) {
             // 2.56.1: qué muestra la tarjeta en este instante (antes de que volver al frente la refresque), para la regresión
             android.util.Log.i("StradaPista", "«" + curTitle + "» — «" + curArtist + "» · " + curOrigin + " / " + curSource
-                + " · " + (Boolean.TRUE.equals(playingState) ? "suena" : "pausa") + " · carátula " + (curArt != null ? "sí" : "no"));
+                + " · " + (Boolean.TRUE.equals(playingState) ? "suena" : "pausa") + " · carátula " + (curArt != null ? "sí" : "no") + " · tiempo [" + (timePosTv == null ? "" : timePosTv.getText()) + "]");
             return;
         }
         if ("saltar".equals(v)) {
@@ -16929,7 +16929,7 @@ public class Main extends Activity {
             if (crWave != null) crWave.set(p / (float) durMs);
         } else if (durMs > 0) {
             playerArt.setProgress(-1);
-            timePosTv.setText(fmt(durMs));
+            timePosTv.setText(Tw.present ? "" : fmt(durMs));   // fork: en Topway el total solo parecía el tiempo que va
             if (faroBar != null) faroBar.set(-1);
         } else {
             playerArt.setProgress(-1);
