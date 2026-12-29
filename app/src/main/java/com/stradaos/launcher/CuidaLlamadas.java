@@ -38,9 +38,15 @@ final class CuidaLlamadas implements Runnable {
             send(app, ReversaSabida.state() != ReversaSabida.UNKNOWN);   // al olvidarla (pantalla apagada) no se abre a nadie, solo se cuenta
         } };
         try {
+            IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+            f.addAction(Intent.ACTION_SCREEN_ON);
             app.registerReceiver(new BroadcastReceiver() {
-                @Override public void onReceive(Context x, Intent i) { told = false; ReversaSabida.forget(); }
-            }, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+                @Override public void onReceive(Context x, Intent i) {
+                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(); return; }
+                    told = false;
+                    ReversaSabida.forget();
+                }
+            }, f);
         } catch (Throwable ignored) { }
     }
 
@@ -59,13 +65,10 @@ final class CuidaLlamadas implements Runnable {
         m.h.postDelayed(this, 1000);
     } };
 
-    /** Con escáner y GPS frescos vale la menor de las dos: tienen que estar de acuerdo. Con el escáner de demostración, ninguna. */
+    /** Con el escáner de demostración, ninguna. */
     private void look(long now) {
         if (Obd.running() && "demo".equals(m.prefs.getString("obd_addr", "demo"))) return;
-        long gps = m.gpsAt(), obd = Obd.SPEED.has() ? Obd.SPEED.at : 0;
-        boolean g = gps > 0 && now - gps < 2000, o = obd > 0 && now - obd < 2000;
-        if (o) ReversaSabida.speed(g ? Math.min(m.gpsKmh(), Obd.SPEED.value) : Obd.SPEED.value, obd, now);
-        else if (g) ReversaSabida.speed(m.gpsKmh(), gps, now);
+        ReversaSabida.speeds(m.gpsKmh(), m.gpsAt(), Obd.SPEED.value, Obd.SPEED.has() ? Obd.SPEED.at : 0, now);
     }
 
     void start() {
