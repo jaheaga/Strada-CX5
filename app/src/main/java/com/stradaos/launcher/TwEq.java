@@ -35,12 +35,16 @@ final class TwEq {
         link.write(MSG_VOLUME, ASK);
     }
 
-    /** «AK7604» o «código N»; null = no se sabe. En la TS18 es la cuarta letra del cuarto grupo de la versión. */
-    static String chip(String v) {
+    /** El código del chip: la cuarta letra del cuarto grupo de la versión, como la lee la app de fábrica (com.tw.eq); 0 = no se sabe. */
+    static char chipCode(String v) {
         String[] p = v.split("-");
-        if (p.length < 4 || p[3].length() < 4) return null;
-        char k = p[3].charAt(3);
-        return k == '8' ? "AK7604" : "código " + k;
+        return p.length < 4 || p[3].length() < 4 ? 0 : p[3].charAt(3);
+    }
+
+    /** «ROHM», «AK7604» o «código N»; null = no se sabe. */
+    static String chip(String v) {
+        char k = chipCode(v);
+        return k == 0 ? null : k == '6' ? "ROHM" : k == '8' ? "AK7604" : "código " + k;
     }
 
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
@@ -51,9 +55,10 @@ final class TwEq {
                 if (m.arg1 != 0 || v.equals(version)) return;
                 version = v;
             } else if (m.what == MSG_VOLUME) {
-                if (m.arg1 == volume && m.arg2 == volumeMax) return;
+                int max = m.arg2 & 0x7FFFFFFF;   // el bit más alto es otra señal: 0x8000001E es un máximo de 30
+                if (m.arg1 == volume && max == volumeMax) return;
                 volume = m.arg1;
-                volumeMax = m.arg2;
+                volumeMax = max;
                 Log.i("TwEq", "volumen " + volume + " de " + volumeMax);
             } else if (m.what == MSG_EQ && m.obj instanceof byte[]) {
                 StringBuilder o = new StringBuilder();

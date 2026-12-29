@@ -84,9 +84,9 @@ public class TWUtil {
             if (bose != was) can(0x0D);
             if (bit == 0) option(c & 0xFF, v);
         }
-        else if (what == 0x010A && a == 0xFF) send(0x010A, 0, 0, "Ts10.2.1-100-10-A7E99D-260101");
+        else if (what == 0x010A && a == 0xFF) send(0x010A, 0, 0, "Ts10.1.1-100-558-A7C69D-260130");
         else if (what == 0x0101 && a == 0xFF) send(0x0101, 0, 0, new byte[60]);
-        else if (what == 0x0203 && a == 0xFF) send(0x0203, 12, 30, null);
+        else if (what == 0x0203 && a == 0xFF) send(0x0203, 12, 0x8000001E, null);
         return 1;
     }
 
