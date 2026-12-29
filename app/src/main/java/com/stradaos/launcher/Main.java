@@ -97,8 +97,8 @@ public class Main extends Activity {
     };
     static final String[] SLOT_ICONS = {"radio", "bluetooth", "photo_camera", "folder", "settings"};
 
-    private SharedPreferences prefs;
-    private final Handler h = new Handler();
+    SharedPreferences prefs;
+    final Handler h = new Handler();
     private final List<ResolveInfo> apps = new ArrayList<ResolveInfo>();
     private final HashMap<String, Bitmap> iconCache = new HashMap<String, Bitmap>();
 
@@ -155,8 +155,8 @@ public class Main extends Activity {
     private TextView panelWxTemp, panelWxDesc, panelWxHiLo;
     private ImageView aaWxIc;   // Aauto: el clima va en el botón del reproductor (sustituye a la hora)
     private TextView aaWxTemp, aaWxDesc;
-    private FrameLayout settingsView;
-    private int settingsCat = -1;
+    FrameLayout settingsView;
+    int settingsCat = -1;
     private TextView timeTv, dateTv, greetTv, speedTv, gpsTv, aaBtnTv, aaSubTv, trackTv, artistTv, carTv, chipTv;
     private NowPlaying nowPlaying;
     private Boolean playingState;
@@ -1457,7 +1457,7 @@ public class Main extends Activity {
                 else if (v.startsWith("bt-probar:")) { prefs.edit().putString("btaudio", v.substring(10)).apply(); openBtAudioApp(true); }
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
-                else if ("fallas".equals(v)) { showSettings(C_CX5); carFaults(); }
+                else if ("fallas".equals(v)) { showSettings(C_CX5); cx5Settings.carFaults(); }
                 else if (v.startsWith("carro:")) { String[] q = v.substring(6).split(","); carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
                 else if (v.startsWith("carro-ver:")) {   // lo que dice la página de esa opción
                     String[] q = v.substring(10).split(",");
@@ -3687,7 +3687,7 @@ public class Main extends Activity {
      * Velocidad de ahora para la tarjeta de video y el regreso de «Explorar»: la del GPS (de hace menos de 5 s) o la
      * del escáner, la mayor. NaN si no hay ninguna (el video lo cuenta como en movimiento).
      */
-    private float currentKmh() {
+    float currentKmh() {
         if (testKmhOn) return testKmh;
         long now = SystemClock.elapsedRealtime();
         float v = lastOk && now - lastFix < 5000 ? lastKmh : Float.NaN;
@@ -14493,7 +14493,7 @@ public class Main extends Activity {
     }
 
     private void aaCx5Paint() {
-        cx5LivePaint();
+        cx5Settings.cx5LivePaint();
         if (aaCarCard == null) return;
         boolean rotate = prefs.getBoolean("cx5_rotate", true);
         long now = SystemClock.elapsedRealtime();
@@ -14564,7 +14564,7 @@ public class Main extends Activity {
         String c = Cx5Car.coolantText();
         aaAdd(l, "motor", "Motor", c.startsWith("Sin") ? "—" : c, ml);
         // el del viaje, solo después de compararlo con el tablero; mientras tanto, el acumulado que informa el carro
-        String trip = prefs.contains("cx5_trip_cal") ? tripFuelText() : "Sin", avg = Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0));
+        String trip = prefs.contains("cx5_trip_cal") ? cx5Settings.tripFuelText() : "Sin", avg = Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0));
         if (!trip.startsWith("Sin")) aaAdd(l, "viaje", "Consumo del viaje", trip, 0);
         else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
         boolean fuel = aaFresh(Obd.FUEL);
@@ -17062,7 +17062,7 @@ public class Main extends Activity {
         return b;
     }
 
-    private void toast(String m) {
+    void toast(String m) {
         Toast.makeText(this, I18n.t(m), Toast.LENGTH_LONG).show();
     }
 
@@ -18702,7 +18702,7 @@ public class Main extends Activity {
     interface TextCb { void on(String v); }
 
     /** Texto libre en una ventana (nombre de un mantenimiento, etc.). */
-    private void askText(String title, String def, final TextCb cb) {
+    void askText(String title, String def, final TextCb cb) {
         final android.widget.EditText et = field();
         et.setSingleLine(true);
         et.setText(def);
@@ -18764,7 +18764,7 @@ public class Main extends Activity {
     static final String[] CARPLAY_PKGS = {"com.zjinnova.zlink", "com.zjinnova.zlink5", "com.autokit", "cn.manstep.phonemirrorBox",
             "cn.manstep.phonemirrorBox.nomap", "com.suding.speedplay", "com.tlink.carplay", "com.syu.carlink", "com.carlinkit.autokit"};
 
-    private void rebuild() {
+    void rebuild() {
         builtW = 0;
         if (root.getWidth() > 0) build(root.getWidth(), root.getHeight());
     }
@@ -19988,7 +19988,7 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.VISIBLE);
     }
 
-    private void showSettings(int cat) {
+    void showSettings(int cat) {
         float keep = s;
         s = uiS;
         try { showSettings0(cat); } finally { s = keep; }
@@ -20115,7 +20115,7 @@ public class Main extends Activity {
         switch (cat) {
             case C_VEHICLE: if (settingsSub != null) obdPage(body, settingsSub); else catVehicle(body); break;
             case C_MAINT: catMaint(body); break;
-            case C_CX5: catCx5(body); break;
+            case C_CX5: cx5Settings.catCx5(body); break;
             case C_SOUND: catSound(body); break;
             case C_CAR: catCar(body); break;
             case C_HOME: catHome(body); break;
@@ -20370,40 +20370,9 @@ public class Main extends Activity {
         v.setEllipsize(null);
     }
 
-    // ── fork: «Mi CX-5» ──
+    // ── fork: lo del carro y del tema Aauto, cada cosa en su archivo ──
     private Runnable cx5Doors;
-
-    private void catCx5(LinearLayout body) {
-        LinearLayout a = section(body, "Estado");
-        row(a, "Consumo promedio", "El del tablero: acumulado, no es de cada viaje", Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0)), null);
-        cx5FuelTv = lastValue(a);
-        row(a, "Consumo de este viaje", "Desde que se enciende el carro, con el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca",
-            cx5TripRow(), new Runnable() { public void run() { cx5TripCal(); } });
-        cx5TripTv = valueOf(a);
-        segmented(a, "Unidad de consumo", "Galón de 3,785 litros, el de Colombia", Cx5Car.FUEL_UNITS, prefs.getInt("cx5_fuel", 0), new IntCb() { public void on(int i) {
-            prefs.edit().putInt("cx5_fuel", i).apply(); showSettings(settingsCat);
-        }});
-        toggle(a, "Rotar los datos de la tarjeta", "El último cuadro va pasando por los vencimientos, la batería, el combustible y lo demás que informe el carro. Si algo está mal, se queda a la vista",
-            prefs.getBoolean("cx5_rotate", true), new IntCb() { public void on(int i) { prefs.edit().putBoolean("cx5_rotate", i == 1).apply(); }});
-        row(a, "Temperatura del motor", "Lo informa el carro", Cx5Car.coolantText(), null);
-        cx5TempTv = lastValue(a);
-        row(a, "Puertas y baúl", null, Cx5Car.doorsText(), null);
-        cx5DoorsTv = lastValue(a);
-        row(a, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { Cx5Car.ask(); cx5Later(2700); } });
-
-        row(a, "Fallas de todo el carro", "Frenos, carrocería, dirección y demás, con el escáner y el carro detenido. Solo lee, no borra nada", null, new Runnable() { public void run() { carFaults(); } });
-        final String lastFaults = prefs.getString("car_faults", "");
-        if (lastFaults.length() > 0) row(a, "Última lectura de fallas", lastFaults.substring(0, Math.max(0, lastFaults.indexOf('\n'))), "Ver", new Runnable() { public void run() {
-            new TB(Main.this, dlg()).setTitle("Fallas de todo el carro").setMessage(lastFaults).setPositiveButton("OK", null).show(); } });
-        row(a, "Presión de llantas", "Prueba: le pregunta al carro con el escáner. Solo lee", null, new Runnable() { public void run() { cx5Tires(); } });
-
-        LinearLayout v = section(body, "Avisos por voz");
-        cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras Strada CX-5 está en pantalla", Cx5Alerts.DOOR);
-        cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", Cx5Alerts.BRAKE);
-        cx5Alert(v, "Cinturones", "Al andar · sin comprobar todavía", Cx5Alerts.BELT);
-        cx5Alert(v, "Luces encendidas", "Al abrir la puerta del conductor, aunque el motor siga encendido", Cx5Alerts.LIGHTS);
-        row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { if (!Cx5Alerts.speak(Main.this, "Los avisos de Mi CX-5 están listos")) toast("Falta un motor de voz en la pantalla"); } });
-    }
+    final Cx5Settings cx5Settings = new Cx5Settings(this);
 
     private long carAskedAt = -60000;
 
@@ -20450,123 +20419,8 @@ public class Main extends Activity {
         cx5Wait(Cx5Options.message(g, k) == 0x0D);
     }
 
-    private void cx5Alert(LinearLayout card, String title, String sub, final String key) {
-        toggle(card, title, sub, Cx5Alerts.on(prefs, key), new IntCb() { public void on(int i) { prefs.edit().putBoolean(key, i == 1).apply(); showSettings(settingsCat); } });
-    }
-
-    /**
-     * Consumo desde que se encendió el carro. El carro no lo informa por el CAN: lo calcula el escáner con el motor, y se
-     * corrige con el factor «cx5_trip_cal» que sale de comparar un viaje con el tablero.
-     */
-    private String tripFuelText() {
-        float v = Obd.running() && Obd.AVG.has() && Obd.tripFresh() ? Obd.AVG.value * prefs.getFloat("cx5_trip_cal", 1f) : Float.NaN;
-        return Cx5Car.fuelText(v, prefs.getInt("cx5_fuel", 0));
-    }
-
-    private String cx5TripRow() { return tripFuelText() + (prefs.contains("cx5_trip_cal") || !Obd.AVG.has() ? "" : " · sin ajustar"); }
-
-    private void cx5TripCal() {
-        if (!Obd.running() || !Obd.AVG.has() || Obd.tripKm() < 10) { toast("Hace falta un viaje de al menos 10 km con el escáner conectado"); return; }
-        if (!cx5Stopped()) { toast("Con el carro detenido"); return; }
-        final int u = prefs.getInt("cx5_fuel", 0);
-        final float raw = Obd.AVG.value;
-        askText(I18n.t("Promedio de este mismo viaje según el tablero") + " (" + Cx5Car.FUEL_UNITS[u] + ")", "", new TextCb() { public void on(String x) {
-            float v;
-            try { v = Float.parseFloat(x.trim().replace(',', '.')); } catch (Throwable e) { toast("Escribe un número válido"); return; }
-            float k = Cx5Car.toL100(v, u) / raw;
-            if (Float.isNaN(k) || k < 0.4f || k > 2.5f) { toast("Ese número no cuadra con este viaje. Revísalo"); return; }
-            prefs.edit().putFloat("cx5_trip_cal", k).apply();
-            toast("Listo");
-            rebuild();
-            if (settingsView != null) showSettings(settingsCat);
-        }});
-    }
-
-    private boolean carFaultsAsking;
-
-    /** Las fallas de todos los computadores del carro (CarFaults). */
-    private void carFaults() {
-        if (!Obd.running() || !Obd.RPM.has()) { toast("Hace falta el escáner conectado y el carro encendido"); return; }
-        if (!cx5Stopped()) { toast("Con el carro detenido"); return; }
-        if (carFaultsAsking) return;
-        carFaultsAsking = true;
-        CarFaults.request();
-        toast("Preguntando a los computadores del carro. La primera vez tarda hasta dos minutos…");
-        final long t0 = SystemClock.elapsedRealtime();
-        h.postDelayed(new Runnable() { public void run() {
-            String r = CarFaults.result;
-            float kmh = currentKmh();
-            if (!Float.isNaN(kmh) && kmh >= 5) CarFaults.moving = true;   // sin GPS (un sótano) no se sabe, y no es lo mismo que andar
-            if (r == null && SystemClock.elapsedRealtime() - t0 < 180000) { h.postDelayed(this, 700); return; }
-            CarFaults.requested = false;
-            carFaultsAsking = false;
-            if (r != null) prefs.edit().putString("car_faults", new java.text.SimpleDateFormat("d/MM/yyyy HH:mm", java.util.Locale.US).format(new java.util.Date()) + "\n\n" + r).apply();
-            if (isFinishing() || settingsView == null || settingsCat != C_CX5) return;
-            showSettings(settingsCat);   // la fila de la última lectura
-            new TB(Main.this, dlg()).setTitle("Fallas de todo el carro").setMessage(r != null ? r : I18n.t("El escáner no terminó de responder. Inténtalo otra vez.")).setPositiveButton("OK", null).show();
-        } }, 1500);
-    }
-
-    private boolean cx5TiresAsking;
-
-    private void cx5Tires() {
-        if (!Obd.running() || !Obd.SPEED.has()) { toast("Hace falta el escáner conectado y el motor encendido"); return; }
-        if (!cx5Stopped()) { toast("Con el carro detenido"); return; }
-        if (cx5TiresAsking) return;
-        cx5TiresAsking = true;
-        Cx5Tires.request();
-        toast("Preguntando al carro…");
-        final long t0 = SystemClock.elapsedRealtime();
-        h.postDelayed(new Runnable() { public void run() {
-            String r = Cx5Tires.result;
-            if (r == null && SystemClock.elapsedRealtime() - t0 < 45000) { h.postDelayed(this, 700); return; }
-            Cx5Tires.requested = false;
-            cx5TiresAsking = false;
-            if (isFinishing() || settingsView == null || settingsCat != C_CX5) return;
-            new TB(Main.this, dlg()).setTitle("Presión de llantas").setMessage(r != null ? r : I18n.t("El escáner no respondió. Inténtalo otra vez."))
-                .setPositiveButton("OK", null).show();
-        } }, 1500);
-    }
-
-    /** Estado que se actualiza solo mientras se ve Mi CX-5 (antes quedaba como estaba al abrir la página). */
-    private TextView cx5FuelTv, cx5TempTv, cx5DoorsTv, cx5TripTv;
-
-    private void cx5LivePaint() {
-        if (settingsView == null || settingsCat != C_CX5) return;
-        if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(Cx5Car.fuelText(prefs.getInt("cx5_fuel", 0))));
-        if (cx5TempTv != null) cx5TempTv.setText(I18n.t(Cx5Car.coolantText()));
-        if (cx5TripTv != null) cx5TripTv.setText(I18n.t(cx5TripRow()));
-        if (cx5DoorsTv != null) cx5DoorsTv.setText(I18n.t(Cx5Car.doorsText()));
-    }
-
-    /** El texto del valor de la última fila de la tarjeta, o null. */
-    private static TextView lastValue(LinearLayout card) {
-        for (int i = card.getChildCount() - 1; i >= 0; i--) {
-            if (!(card.getChildAt(i) instanceof LinearLayout)) continue;
-            LinearLayout r = (LinearLayout) card.getChildAt(i);
-            View v = r.getChildAt(r.getChildCount() - 1);
-            return v instanceof TextView ? (TextView) v : null;
-        }
-        return null;
-    }
-
-    /** Lo mismo cuando la fila se toca: el valor va antes de la flecha. */
-    private static TextView valueOf(LinearLayout card) {
-        for (int i = card.getChildCount() - 1; i >= 0; i--) {
-            if (!(card.getChildAt(i) instanceof LinearLayout)) continue;
-            LinearLayout r = (LinearLayout) card.getChildAt(i);
-            View v = r.getChildCount() > 2 ? r.getChildAt(r.getChildCount() - 2) : null;
-            return v instanceof TextView ? (TextView) v : null;
-        }
-        return null;
-    }
-
-    private void cx5Later(long ms) {
-        h.postDelayed(new Runnable() { public void run() { if (settingsView != null && settingsCat == C_CX5) showSettings(C_CX5); } }, ms);
-    }
-
     /** Detenido: lo tiene que decir el GPS o el escáner. Sin velocidad conocida no se cambia nada. */
-    private boolean cx5Stopped() {
+    boolean cx5Stopped() {
         float v = currentKmh();
         return !Float.isNaN(v) && v < 5;   // detenido, el GPS puede marcar 2 o 3 km/h
     }
@@ -20612,11 +20466,11 @@ public class Main extends Activity {
 
         LinearLayout q = section(body, "Sonido de la pantalla");
         row(q, "Volumen", null, TwEq.volume < 0 ? "—" : TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume, null);
-        final TextView vol = lastValue(q);
+        final TextView vol = Cx5Settings.lastValue(q);
         final Intent eq = getPackageManager().getLaunchIntentForPackage("com.tw.eq");
         if (eq != null) row(q, "Ecualizador de fábrica", "Graves, agudos y balance", null, new Runnable() { public void run() { try { startActivity(eq); } catch (Exception e) { toast("No se pudo abrir"); } } });
         row(q, "Chip de sonido", "Solo para saber qué ecualizador se puede hacer", TwEq.chip(TwEq.version) == null ? "—" : I18n.t(TwEq.chip(TwEq.version)), null);
-        final TextView chip = lastValue(q);
+        final TextView chip = Cx5Settings.lastValue(q);
         TwEq.onChange = new Runnable() { public void run() {
             if (settingsView == null || settingsCat != C_SOUND) { TwEq.onChange = null; return; }
             if (TwEq.volume >= 0) vol.setText(TwEq.volumeMax > 0 ? TwEq.volume + " de " + TwEq.volumeMax : "" + TwEq.volume);
@@ -20625,7 +20479,7 @@ public class Main extends Activity {
         TwEq.ask();
     }
 
-    private LinearLayout section(LinearLayout body, String name) {
+    LinearLayout section(LinearLayout body, String name) {
         TextView h2 = tv(I18n.t(name), 14, SOFT, true);
         h2.setPadding((int) (6 * s), (int) (10 * s), 0, (int) (8 * s));
         body.addView(h2);
@@ -20666,7 +20520,7 @@ public class Main extends Activity {
         return r;
     }
 
-    private void row(LinearLayout card, String title, String sub, String value, final Runnable onClick) {
+    void row(LinearLayout card, String title, String sub, String value, final Runnable onClick) {
         LinearLayout r = rowBase(card, title, sub);
         if (value != null) {
             TextView v = tv(value, 14, MUTED, false);
@@ -20697,7 +20551,7 @@ public class Main extends Activity {
         }});
     }
 
-    private void segmented(LinearLayout card, String title, String sub, String[] opts, int sel, final IntCb cb) {
+    void segmented(LinearLayout card, String title, String sub, String[] opts, int sel, final IntCb cb) {
         LinearLayout r = rowBase(card, title, sub);
         LinearLayout g = new LinearLayout(this);
         g.setBackground(round(BTN, 18));
@@ -20718,7 +20572,7 @@ public class Main extends Activity {
         r.addView(g);
     }
 
-    private void toggle(LinearLayout card, String title, String sub, final boolean on, final IntCb cb) {
+    void toggle(LinearLayout card, String title, String sub, final boolean on, final IntCb cb) {
         LinearLayout r = rowBase(card, title, sub);
         FrameLayout sw = new FrameLayout(this);
         sw.setBackground(round(on ? accentFill() : LIGHT ? 0xFF8A93A1 : 0xFF6A7180, 14));   // fork: apagado también se ve
