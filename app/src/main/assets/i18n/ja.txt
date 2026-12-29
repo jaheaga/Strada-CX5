@@ -2599,6 +2599,11 @@ La puerta del pasajero está abierta	助手席のドアが開いています
 Hay una puerta de atrás abierta	後部座席のドアが開いています
 Hay puertas abiertas	複数のドアが開いています
 Los avisos por voz están listos	音声通知の準備ができました
+Estado y consumo	状態と燃費
+Puertas, temperatura del motor y consumo del viaje	ドア、エンジン温度、今回の走行の燃費
+Revisión con escáner	スキャナーで点検
+Fallas de todo el carro y presión de llantas	車全体の故障とタイヤ空気圧
+Puertas, freno de mano, cinturones y luces	ドア、パーキングブレーキ、シートベルト、ライト
 Nueva versión de StradaAuto	StradaAutoの新しいバージョン
 Descargando StradaAuto {}…	StradaAuto {}をダウンロード中…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	フリーフォームウィンドウはオンですが、全画面で開きました。次の順にお試しください：\n\n1. 画面の電源を切って入れ直します。フリーフォームウィンドウをオンにした後、一度必要です。\n2. 「最近使ったアプリ」でアプリを閉じ、StradaOS から開き直します。\n3. 別のアプリで試します。ウィンドウに対応しないアプリもあります。\n\nどのアプリもウィンドウで開かない場合、お使いの画面では使えません。これはメーカーによるもので、StradaOS では変更できません。

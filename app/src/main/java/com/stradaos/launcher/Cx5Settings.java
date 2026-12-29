@@ -5,7 +5,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * Fork: la página «Mi CX-5» de los ajustes: el estado del carro, el consumo del viaje, las fallas, las llantas y los avisos por voz.
+ * Fork: lo que traen las páginas del carro (CarPages): el estado, el consumo del viaje, las fallas, las llantas y los avisos por voz.
  * Se crea una vez con la pantalla (`Main`); aquí solo están sus filas, sus diálogos y sus preferencias.
  */
 final class Cx5Settings {
@@ -13,7 +13,7 @@ final class Cx5Settings {
 
     Cx5Settings(Main m) { this.m = m; }
 
-    void catCx5(LinearLayout body) {
+    void statePage(LinearLayout body) {
         LinearLayout a = m.section(body, "Estado");
         m.row(a, "Consumo promedio", "El del tablero: acumulado, no es de cada viaje", Cx5Car.fuelText(m.prefs.getInt("cx5_fuel", 0)), null);
         cx5FuelTv = lastValue(a);
@@ -30,13 +30,18 @@ final class Cx5Settings {
         m.row(a, "Puertas y baúl", null, Cx5Car.doorsText(), null);
         cx5DoorsTv = lastValue(a);
         m.row(a, "Conexión con el carro", Cx5Car.report(), "Actualizar", new Runnable() { public void run() { Cx5Car.ask(); cx5Later(2700); } });
+    }
 
+    void scanPage(LinearLayout body) {
+        LinearLayout a = m.section(body, "Escáner");
         m.row(a, "Fallas de todo el carro", "Frenos, carrocería, dirección y demás, con el escáner y el carro detenido. Solo lee, no borra nada", null, new Runnable() { public void run() { carFaults(); } });
         final String lastFaults = m.prefs.getString("car_faults", "");
         if (lastFaults.length() > 0) m.row(a, "Última lectura de fallas", lastFaults.substring(0, Math.max(0, lastFaults.indexOf('\n'))), "Ver", new Runnable() { public void run() {
             new TB(m, Main.dlg()).setTitle("Fallas de todo el carro").setMessage(lastFaults).setPositiveButton("OK", null).show(); } });
         m.row(a, "Presión de llantas", "Prueba: le pregunta al carro con el escáner. Solo lee", null, new Runnable() { public void run() { cx5Tires(); } });
+    }
 
+    void voicePage(LinearLayout body) {
         LinearLayout v = m.section(body, "Avisos por voz");
         cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras StradaAuto está en pantalla", Cx5Alerts.DOOR);
         cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", Cx5Alerts.BRAKE);
@@ -111,7 +116,7 @@ final class Cx5Settings {
                 String date = new java.text.SimpleDateFormat("d/MM/yyyy HH:mm", java.util.Locale.US).format(new java.util.Date());
                 m.prefs.edit().putString("car_faults", date + "\n\n" + r).apply();
             }
-            if (m.isFinishing() || m.settingsView == null || m.settingsCat != Main.C_CX5) return;
+            if (m.isFinishing() || !CarPages.showing(m, CarPages.SCAN)) return;
             if (!tires) m.showSettings(m.settingsCat);
             if (r == null && job.moving) r = I18n.t("Se detuvo porque el carro empezó a andar.");
             if (r == null) r = I18n.t(tires ? "El escáner no respondió. Inténtalo otra vez." : "El escáner no terminó de responder. Inténtalo otra vez.");
@@ -119,11 +124,11 @@ final class Cx5Settings {
         } }, 700);
     }
 
-    /** Estado que se actualiza solo mientras se ve Mi CX-5 (antes quedaba como estaba al abrir la página). */
+    /** Estado que se actualiza solo mientras se ve «Estado y consumo» (antes quedaba como estaba al abrir la página). */
     private TextView cx5FuelTv, cx5TempTv, cx5DoorsTv, cx5TripTv;
 
     void cx5LivePaint() {
-        if (m.settingsView == null || m.settingsCat != Main.C_CX5) return;
+        if (!CarPages.showing(m, CarPages.STATE)) return;
         if (cx5FuelTv != null) cx5FuelTv.setText(I18n.t(Cx5Car.fuelText(m.prefs.getInt("cx5_fuel", 0))));
         if (cx5TempTv != null) cx5TempTv.setText(I18n.t(Cx5Car.coolantText()));
         if (cx5TripTv != null) cx5TripTv.setText(I18n.t(cx5TripRow()));
@@ -150,6 +155,6 @@ final class Cx5Settings {
     }
 
     private void cx5Later(long ms) {
-        m.h.postDelayed(new Runnable() { public void run() { if (m.settingsView != null && m.settingsCat == Main.C_CX5) m.showSettings(Main.C_CX5); } }, ms);
+        m.h.postDelayed(new Runnable() { public void run() { if (CarPages.showing(m, CarPages.STATE)) m.showSettings(m.settingsCat); } }, ms);
     }
 }

@@ -2599,6 +2599,11 @@ La puerta del pasajero está abierta	The passenger door is open
 Hay una puerta de atrás abierta	A rear door is open
 Hay puertas abiertas	Doors are open
 Los avisos por voz están listos	Voice alerts are ready
+Estado y consumo	Status and consumption
+Puertas, temperatura del motor y consumo del viaje	Doors, engine temperature and trip consumption
+Revisión con escáner	Scanner check
+Fallas de todo el carro y presión de llantas	Faults in the whole car and tire pressure
+Puertas, freno de mano, cinturones y luces	Doors, parking brake, seat belts and lights
 Nueva versión de StradaAuto	New StradaAuto version
 Descargando StradaAuto {}…	Downloading StradaAuto {}…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	It opened full screen even though free-form windows are on. Try this, in order:\n\n1. Turn the screen off and on. It is needed once after turning on free-form windows.\n2. Close the app in Recents and open it again from StradaOS.\n3. Try another app: some do not accept windows.\n\nIf none of them opens in a window, your screen does not allow it. That depends on the manufacturer and StradaOS cannot change it.

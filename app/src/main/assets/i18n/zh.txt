@@ -2595,6 +2595,11 @@ La puerta del pasajero está abierta	副驾驶侧车门未关
 Hay una puerta de atrás abierta	有后排车门未关
 Hay puertas abiertas	有多个车门未关
 Los avisos por voz están listos	语音警报已就绪
+Estado y consumo	状态与油耗
+Puertas, temperatura del motor y consumo del viaje	车门、发动机温度和本次行程油耗
+Revisión con escáner	诊断仪检查
+Fallas de todo el carro y presión de llantas	全车故障和胎压
+Puertas, freno de mano, cinturones y luces	车门、手刹、安全带和车灯
 Nueva versión de StradaAuto	StradaAuto 新版本
 Descargando StradaAuto {}…	正在下载 StradaAuto {}…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	自由窗口已开启，但应用仍以全屏打开。请按以下顺序尝试：\n\n1. 关闭并重新开启屏幕。开启自由窗口后需要重启一次。\n2. 在“最近”中关闭该应用，再从 StradaOS 重新打开。\n3. 换一个应用试试：有些应用不支持窗口。\n\n如果都无法以窗口打开，说明您的屏幕不允许。这取决于制造商，StradaOS 无法更改。

@@ -28,7 +28,7 @@ final class Cx5Card {
         aaCarCard = new CarCard(card, w, hh, m.s, Main.FONT, Main.LIGHT, Main.TEXT, Main.SOFT, m.useMph() ? "mph" : "km/h");
         m.gpsDot = new View(m); m.gpsTv = m.tv("GPS", 10, Main.MUTED, false);   // no se ven, pero showSpeed los usa junto con speedTv
         m.speedTv = aaCarCard.speed;   // la velocidad la pone showSpeed, como en los demás temas
-        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.showSettings(Main.C_CX5); } });
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { CarPages.open(m, CarPages.STATE); } });
         CarTrip.load(m.prefs);
         m.startOdo();   // el viaje también lo necesita
         aaCx5Paint();

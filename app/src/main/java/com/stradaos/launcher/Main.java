@@ -1448,7 +1448,7 @@ public class Main extends Activity {
                 else if (v.startsWith("bt-probar:")) { prefs.edit().putString("btaudio", v.substring(10)).apply(); openBtAudioApp(true); }
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
-                else if ("fallas".equals(v)) { showSettings(C_CX5); cx5Settings.carFaults(); }
+                else if ("fallas".equals(v)) { CarPages.open(Main.this, CarPages.SCAN); cx5Settings.carFaults(); }
                 else if (v.matches("carro:[0-9]+,[0-9]+,[0-9]+")) { String[] q = v.substring(6).split(","); carSettings.carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
                 else if (v.startsWith("carro-ver:")) {   // lo que dice la página de esa opción
                     String[] q = v.substring(10).split(",");
@@ -18222,13 +18222,14 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Mi CX-5", "Sonido", "Ajustes del carro"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Estado y consumo", "Sonido", "Ajustes del carro"};
     static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "speed", "tune", "build"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11, C_CX5 = 12, C_SOUND = 13, C_CAR = 14;
+        C_STYLE = 11, C_STATE = 12, C_SOUND = 13, C_CAR = 14;
     /** Orden en pantalla (los números de categoría no cambian: los usan los ganchos de prueba «ajustes:N»). */
     // 2.42 (Bloque 28): en tres grupos: Pantalla · Tu carro · StradaOS
-    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CX5, C_CAR, C_SOUND, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
+    // fork: la 12 no está en la lista; abre «Estado y consumo» dentro de «Tu vehículo» (CarPages)
+    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CAR, C_SOUND, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
     /** Título del grupo que empieza en esta categoría (barra lateral de Ajustes), o null. */
     static String catGroup(int c) { return c == C_STYLE ? "Pantalla" : c == C_VEHICLE ? "Tu carro" : c == C_SYS ? "StradaOS" : null; }
 
@@ -18256,6 +18257,7 @@ public class Main extends Activity {
 
     private void showSettings0(int cat) {
         if (cat == 0) { closeSettings(); return; }
+        if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
         if (cat != C_VEHICLE) settingsSub = null;
         Obd.removeListener(obdSettingsL);
         obdLive.clear();
@@ -18304,7 +18306,7 @@ public class Main extends Activity {
         side.addView(brand);
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if ((i == C_CX5 || i == C_SOUND || i == C_CAR) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
+            if ((i == C_SOUND || i == C_CAR) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
             final int idx = i;
             boolean sel = i == cat;
             String grp = catGroup(i);
@@ -18373,9 +18375,8 @@ public class Main extends Activity {
         }
 
         switch (cat) {
-            case C_VEHICLE: if (settingsSub != null) obdPage(body, settingsSub); else catVehicle(body); break;
+            case C_VEHICLE: if (settingsSub == null) catVehicle(body); else if (!CarPages.draw(this, body, settingsSub)) obdPage(body, settingsSub); break;
             case C_MAINT: catMaint(body); break;
-            case C_CX5: cx5Settings.catCx5(body); break;
             case C_SOUND: soundSettings.catSound(body); break;
             case C_CAR: carSettings.catCar(body); break;
             case C_HOME: catHome(body); break;
@@ -18397,7 +18398,7 @@ public class Main extends Activity {
         final View[] chosen = new View[1];
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if ((i == C_CX5 || i == C_SOUND || i == C_CAR) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
+            if ((i == C_SOUND || i == C_CAR) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
             final int idx = i;
             boolean sel = i == cat;
             LinearLayout it = new LinearLayout(this);
@@ -18919,6 +18920,7 @@ public class Main extends Activity {
     // ── categorías ──
 
     private void catVehicle(LinearLayout body) {
+        CarPages.rows(this, body);
         LinearLayout c = section(body, "Datos");
         row(c, "Tu nombre", "Aparece en el saludo de la pantalla de inicio", prefs.getString("user_name", ""), edit("user_name", "Tu nombre", ""));
         row(c, "Nombre del vehículo", null, prefs.getString("car_name", "Mi vehículo"), edit("car_name", "Nombre del vehículo", "Mi vehículo"));
@@ -23556,8 +23558,8 @@ public class Main extends Activity {
     private VehiclePanel vpanel;
     private VehiclePanel.Handle vhandle;
     private ObdDialogs obdDlg;
-    /** Subpágina de «Tu vehículo» (null = la categoría): obd, obd_conn, obd_alerts, obd_codes, obd_live, obd_ai, obd_adv. */
-    private String settingsSub;
+    /** Subpágina de «Tu vehículo» (null = la categoría): obd, obd_conn, obd_alerts, obd_codes, obd_live, obd_ai, obd_adv; las del carro, en CarPages. */
+    String settingsSub;
     private final java.util.HashMap<String, TextView> obdLive = new java.util.HashMap<String, TextView>();
     private String obdPageKey = "";
     private final java.util.HashSet<String> critShown = new java.util.HashSet<String>();
@@ -23834,7 +23836,7 @@ public class Main extends Activity {
     private void settingsBack() {
         if (settingsSub != null && settingsSub.startsWith("obd_guide:")) settingsSub = "obd_guide";
         else if ("obd_guide".equals(settingsSub)) settingsSub = obdOn() ? "obd" : null;
-        else settingsSub = "obd".equals(settingsSub) ? null : "obd";
+        else settingsSub = "obd".equals(settingsSub) || CarPages.title(settingsSub) != null ? null : "obd";
         showSettings(C_VEHICLE);
     }
 
@@ -23842,7 +23844,8 @@ public class Main extends Activity {
     private void obdHeader(LinearLayout body) {
         String title = "", back = "Tu vehículo";
         for (String[] pg : OBD_PAGES) if (pg[0].equals(settingsSub)) title = pg[1];
-        if (!"obd".equals(settingsSub)) back = "Escáner OBD-II";
+        if (CarPages.title(settingsSub) != null) title = CarPages.title(settingsSub);
+        else if (!"obd".equals(settingsSub)) back = "Escáner OBD-II";
         boolean raw = false;
         if ("obd_guide".equals(settingsSub)) { title = "Guía del escáner"; back = obdOn() ? "Escáner OBD-II" : "Tu vehículo"; }
         else if (settingsSub != null && settingsSub.startsWith("obd_guide:")) {

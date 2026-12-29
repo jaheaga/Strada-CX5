@@ -22,6 +22,20 @@ import re,sys
 t=sys.stdin.read(); q=[[int(x) for x in re.findall(r"\d+",m)] for m in re.findall(r"(?:mapa|hueco)=(\[\S+)",t)]
 ok=len(q)==2 and len(q[0])==4 and all(abs(a-b)<=1 for a,b in zip(*q))
 print(("BIEN " if ok else "FALLA")+" | '"$1"' | mapa y ventana: "+str(q))' | tee -a "$R"; }
+# lo que se lee en la pantalla. pagina: qué se comprueba, qué debe verse (separado por |) y qué no
+ui() { adb shell rm -f /data/local/tmp/ui.xml; adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb exec-out cat /data/local/tmp/ui.xml 2>/dev/null; }
+pagina() { ui | python3 -c '
+import re,sys
+t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in sys.argv[2:4]]
+mal=["falta «%s»"%x for x in si if not any(x in y for y in t)]+["sobra «%s»"%x for x in no if any(x in y for y in t)]
+print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" | tee -a "$R"; }
+# toca el renglón que dice exactamente eso
+texto() { local c; c=$(ui | python3 -c '
+import re,sys
+for n in re.findall(r"<node [^>]+>",sys.stdin.read()):
+    b=re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"",n)
+    if " text=\"%s\""%sys.argv[1] in n and b:
+        x,y,z,w=map(int,b.groups()); print((x+z)//2,(y+w)//2); break' "$1"); [ -n "$c" ] && toca $c "${2:-3}" || echo "FALLA | no se encontró «$1» para tocarlo" | tee -a "$R"; }
 vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
 
 espera; adb root; sleep 4; adb wait-for-device
@@ -160,7 +174,19 @@ for MODO in oscuro claro; do
   adb shell input keyevent HOME; sleep 6
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
-  adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
+  # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
+  FILAS="Estado y consumo|Revisión con escáner|Avisos por voz"; VOLVER="‹  Tu vehículo"
+  hook ajustes:1 4; foto $MODO-vehiculo 0; pagina "$MODO: «Tu vehículo» trae las tres páginas del carro" "$FILAS" "CX-5|‹"
+  texto "Estado y consumo"; foto $MODO-vehiculo-estado 0; pagina "$MODO: Estado y consumo" "$VOLVER|Consumo promedio|Unidad de consumo" "Escáner OBD-II|Monitor del motor|Probar la voz"
+  adb shell input keyevent BACK; sleep 3; foto $MODO-vehiculo-atras 0; pagina "$MODO: Atrás vuelve a «Tu vehículo»" "$FILAS" "‹"
+  texto "Revisión con escáner"; foto $MODO-vehiculo-escaner 0; pagina "$MODO: Revisión con escáner" "$VOLVER|Fallas de todo el carro|Presión de llantas" "Escáner OBD-II|Monitor del motor|Unidad de consumo"
+  texto "$VOLVER"; pagina "$MODO: «‹ Tu vehículo» vuelve" "$FILAS" "‹"
+  texto "Avisos por voz"; foto $MODO-vehiculo-voz 0; pagina "$MODO: Avisos por voz" "$VOLVER|Puerta o baúl abierto|Freno de mano puesto" "Escáner OBD-II|Monitor del motor|Unidad de consumo"
+  adb shell input keyevent BACK; sleep 3; pagina "$MODO: de los avisos también se vuelve" "$FILAS" "‹"
+  hook ajustes:12 4; pagina "$MODO: el gancho 12 abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
+  hook fallas 4; pagina "$MODO: el gancho de fallas abre la revisión" "$VOLVER|Fallas de todo el carro" "Escáner OBD-II"
+  hook ajustes:0 3; toca 1607 630 3; foto $MODO-tarjeta-carro 0; pagina "$MODO: la tarjeta del inicio abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
+  hook ajustes:0 3; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
   hora "$MODO: una sola hora con el mapa propio"; tarjeta "$MODO: el mapa propio mide lo mismo que la app del mapa"; foto $MODO-mapa-propio; hook ventana:cambiar 6
   vivo "$MODO: final"
 done

@@ -2597,6 +2597,11 @@ La puerta del pasajero está abierta	Yolcu kapısı açık
 Hay una puerta de atrás abierta	Arka kapılardan biri açık
 Hay puertas abiertas	Açık kapılar var
 Los avisos por voz están listos	Sesli uyarılar hazır
+Estado y consumo	Durum ve tüketim
+Puertas, temperatura del motor y consumo del viaje	Kapılar, motor sıcaklığı ve yolculuk tüketimi
+Revisión con escáner	Tarayıcıyla kontrol
+Fallas de todo el carro y presión de llantas	Tüm aracın arızaları ve lastik basıncı
+Puertas, freno de mano, cinturones y luces	Kapılar, el freni, emniyet kemerleri ve ışıklar
 Nueva versión de StradaAuto	Yeni StradaAuto sürümü
 Descargando StradaAuto {}…	StradaAuto {} indiriliyor…
 Se abrió a pantalla completa, aunque las ventanas libres están encendidas. Prueba en este orden:\n\n1. Apaga y enciende la pantalla. Después de encender las ventanas libres hace falta una vez.\n2. Cierra la app en Recientes y vuelve a abrirla desde StradaOS.\n3. Prueba con otra app: algunas no aceptan ventanas.\n\nSi ninguna se abre en ventana, tu pantalla no las permite. Eso depende del fabricante y StradaOS no lo puede cambiar.	Serbest pencereler açık olduğu hâlde tam ekran açıldı. Şu sırayla deneyin:\n\n1. Ekranı kapatıp açın. Serbest pencereleri açtıktan sonra bir kez gerekir.\n2. Uygulamayı Son uygulamalar’dan kapatıp StradaOS’tan yeniden açın.\n3. Başka bir uygulama deneyin: bazıları pencere kabul etmez.\n\nHiçbiri pencerede açılmıyorsa ekranınız buna izin vermiyordur. Bu üreticiye bağlıdır ve StradaOS değiştiremez.
