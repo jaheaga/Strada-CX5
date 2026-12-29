@@ -7,9 +7,15 @@ final class CarLinks {
     private Runnable cx5Doors;
     private NowPlaying.Listener twRadio;   // la emisora que informa la unidad
 
-    CarLinks(Main m) { this.m = m; }
+    private final CuidaLlamadas llamadas;
+
+    CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); }
+
+    /** StradaAuto vuelve a estar a la vista. */
+    void back() { llamadas.now(); }
 
     void start() {
+        llamadas.start();
         Cx5Car.start(m);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(m, m.prefs, m.currentKmh()); m.cx5Card.aaCx5Paint(); } };
         Cx5Car.onDoors = cx5Doors;
@@ -25,6 +31,7 @@ final class CarLinks {
     }
 
     void stop() {
+        llamadas.stop();
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
         if (TwSource.onSource == twSrc) TwSource.onSource = null;
         if (Main.SDK >= 21 && MediaWatcher.onApp == twSrc) MediaWatcher.onApp = null;

@@ -569,6 +569,7 @@ public class Main extends Activity {
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
         immersive();
+        carLinks.back();   // fork
         if (SDK >= 23 && !askedPerms) {
             askedPerms = true;
             try { Modern.ensurePermissions(this, 77); } catch (Throwable ignored) { }
