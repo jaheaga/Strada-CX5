@@ -28,8 +28,10 @@ final class Cx5Tires {
         StringBuilder raw = new StringBuilder(), out = new StringBuilder();
         int answers = 0, values = 0;
         try {
-            elm.cmd("ATSH726", 1500);
-            elm.cmd("ATCRA72E", 1500);
+            if (!elm.cmd("ATSH726", 1500).contains("OK") || !elm.cmd("ATCRA72E", 1500).contains("OK")) {
+                result = I18n.t("El escáner no terminó de responder. Inténtalo otra vez.");
+                return;
+            }
             for (int i = 0; i < 4; i++) {
                 String p = elm.cmd(String.format(Locale.US, "22%04X", PRESSURE[i]), 2000);
                 String t = elm.cmd(String.format(Locale.US, "22%04X", TEMP[i]), 2000);
@@ -44,8 +46,10 @@ final class Cx5Tires {
             // Segundo grupo de códigos de la CX-5 en OBDb, en otro módulo. En esta CX-5 2019 el primero contestó «7F 22 31»: no
             // tiene ese dato (27 dic. 2026).
             if (values == 0) {
-                elm.cmd("ATSH720", 1500);
-                elm.cmd("ATCRA728", 1500);
+                if (!elm.cmd("ATSH720", 1500).contains("OK") || !elm.cmd("ATCRA728", 1500).contains("OK")) {
+                    result = I18n.t("El escáner no terminó de responder. Inténtalo otra vez.");
+                    return;
+                }
                 StringBuilder o2 = new StringBuilder();
                 String all = elm.cmd("22C901", 2000);
                 raw.append("| 720: ").append(all.replaceAll("[\\r\\n]+", "/")).append(' ');
@@ -92,10 +96,9 @@ final class Cx5Tires {
 
     /** El byte número «n» (desde 0) después del código. */
     static int value(String reply, int did, int n) {
-        String k = String.format(Locale.US, "62%04X", did), s = reply.replaceAll("[0-9A-F]:", "").replaceAll("[^0-9A-F]", "");   // sin el número de trama «1:»
-        int i = s.indexOf(k);
-        int at = i + 6 + 2 * n;
-        if (i < 0 || at + 2 > s.length()) return -1;
+        String s = Cx5Reply.payload(reply);
+        int at = 6 + 2 * n;
+        if (s == null || !s.startsWith(String.format(Locale.US, "62%04X", did)) || at + 2 > s.length()) return -1;
         try { return Integer.parseInt(s.substring(at, at + 2), 16); } catch (NumberFormatException e) { return -1; }
     }
 }

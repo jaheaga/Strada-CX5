@@ -134,19 +134,10 @@ final class CarFaults {
      * están activas (bit 0) o confirmadas (bit 3): las demás son pruebas que aún no han corrido.
      */
     static List<String> parse(String reply) {
-        StringBuilder b = new StringBuilder();
-        int len = -1;
-        for (String t : reply.split("[\\r\\n]+")) {
-            int k = t.indexOf(':');
-            if (k < 0 && t.matches("[0-9A-F]{3}")) { len = Integer.parseInt(t, 16); continue; }   // el largo del mensaje, antes de las tramas
-            b.append(t.substring(k + 1).replaceAll("[^0-9A-F]", ""));
-        }
-        String s = b.toString();
-        int i = s.indexOf("5902");
-        if (i < 0) return null;
-        if (len > 0) s = s.substring(0, Math.min(s.length(), i + 2 * len));   // lo que sobra de la última trama es relleno
+        String s = Cx5Reply.payload(reply);
+        if (s == null || !s.startsWith("5902") || s.length() < 6 || (s.length() - 6) % 8 != 0) return null;
         List<String> l = new ArrayList<String>();
-        for (i += 6; i + 8 <= s.length(); i += 8) {
+        for (int i = 6; i + 8 <= s.length(); i += 8) {
             int code = Integer.parseInt(s.substring(i, i + 4), 16), st = Integer.parseInt(s.substring(i + 6, i + 8), 16);
             if (code == 0 || (st & 0x09) == 0) continue;
             l.add("PCBU".charAt(code >> 14) + String.format(Locale.US, "%04X-", code & 0x3FFF) + s.substring(i + 4, i + 6) + " " + I18n.t((st & 1) != 0 ? "(activa)" : "(guardada)"));

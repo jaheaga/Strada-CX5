@@ -642,7 +642,7 @@ public class Elm {
     /** Lee hasta el «>»; null si no llega a tiempo. */
     private String readPrompt(int timeoutMs) throws IOException {
         StringBuilder b = new StringBuilder();
-        long end = System.currentTimeMillis() + timeoutMs;
+        long end = android.os.SystemClock.elapsedRealtime() + timeoutMs;
         if (tcp != null) tcp.setSoTimeout(Math.max(200, timeoutMs));
         while (true) {
             if (in.available() > 0 || tcp != null) {
@@ -651,9 +651,9 @@ public class Elm {
                 if (ch < 0) throw new IOException("El escáner cerró la conexión");
                 if (ch == '>') return b.toString();
                 b.append((char) ch);
-                if (System.currentTimeMillis() > end + 2000) return null;     // habla sin terminar nunca
+                if (android.os.SystemClock.elapsedRealtime() > end + 2000) return null;     // habla sin terminar nunca
             } else {
-                if (System.currentTimeMillis() > end) return null;
+                if (android.os.SystemClock.elapsedRealtime() > end) return null;
                 try { Thread.sleep(8); } catch (InterruptedException e) { throw new IOException("Interrumpido"); }
             }
         }
