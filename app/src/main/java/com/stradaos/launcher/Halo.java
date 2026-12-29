@@ -871,7 +871,7 @@ final class Halo {
             }
             RectF m = u.player;
             say(c, "Night Drive", m.left + u.pad, m.centerY() - 14, u.fTitle * 1.12f, reg, 0xFFFFFFFF, m.width() * 0.5f);
-            say(c, "StradaOS", m.left + u.pad, m.centerY() + 20, 20, reg, 0xE6FFFFFF, m.width() * 0.5f);
+            say(c, "StradaAuto", m.left + u.pad, m.centerY() + 20, 20, reg, 0xE6FFFFFF, m.width() * 0.5f);
             float bx = m.right - 40, by = m.centerY();
             icon(c, "skip_next", bx, by, 32, 0xFFFFFFFF); icon(c, "skip_previous", bx - 108, by, 32, 0xFFFFFFFF);
             p.setColor(0x47FFFFFF); c.drawCircle(bx - 54, by, 27, p);

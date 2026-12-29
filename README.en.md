@@ -1,3 +1,5 @@
+<img src="app/src/main/res/drawable-xxxhdpi/ic_launcher.png" width="96" height="96" alt="StradaAuto">
+
 # StradaAuto
 
 [Español](README.md) · **English**

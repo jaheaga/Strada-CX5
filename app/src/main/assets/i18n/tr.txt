@@ -76,7 +76,7 @@ Azul	Mavi
 Morado	Mor
 Rosa	Pembe
 Plata	Gümüş
-Bienvenido a StradaOS	StradaOS'a hoş geldiniz
+Bienvenido a StradaAuto	StradaAuto'ya hoş geldiniz
 Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Başlatıcıyı size göre ayarlayalım: adınız, aracınız, renk ve fotoğraf. Bir dakikadan kısa sürer ve sonra dişli ⚙ simgesinden değiştirebilirsiniz.
 Empezar	Başla
 ¿Cómo te llamas?	Adınız nedir?
@@ -2229,7 +2229,7 @@ caja automática	otomatik şanzıman
 Falta el permiso «Mostrar sobre otras apps»: toca para darlo	«Diğer uygulamaların üzerinde göster» izni eksik: vermek için dokun
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Her zaman fabrika menüsüyle açılan ekranlar için. Android 10 veya üzerinde «Diğer uygulamaların üzerinde göster» izni ister
 Para pantallas que siempre arrancan en su menú de fábrica	Her zaman fabrika menüsüyle açılan ekranlar için
-Volver a StradaOS al tocar Inicio	Ana ekranda StradaOS'a dön
+Volver a StradaAuto al tocar Inicio	Ana ekranda StradaAuto'ya dön
 Falta activar la Accesibilidad de StradaOS: toca para abrirla	StradaOS Erişilebilirlik henüz açık değil: açmak için dokun
 Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	StradaOS başlatıcı olsa bile fabrika menüsüne dönen ekranlar için. StradaOS Erişilebilirlik özelliğini kullanır
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10'dan beri bir uygulama açılışta kendiliğinden ancak «Diğer uygulamaların üzerinde göster» izni varsa açılabilir. StradaOS bunu yalnızca bunun için kullanır.\n\nAçılan pencerede StradaOS'u bul ve etkinleştir.

@@ -76,7 +76,7 @@ Azul	青
 Morado	紫
 Rosa	ピンク
 Plata	シルバー
-Bienvenido a StradaOS	StradaOSへようこそ
+Bienvenido a StradaAuto	StradaAutoへようこそ
 Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	ランチャーを好みに合わせて設定しましょう。名前、車両、色、写真を設定します。1分もかからず、後から歯車アイコン ⚙ で変更できます。
 Empezar	始める
 ¿Cómo te llamas?	お名前は？
@@ -2231,7 +2231,7 @@ caja automática	オートマチックトランスミッション
 Falta el permiso «Mostrar sobre otras apps»: toca para darlo	「他のアプリの上に表示」権限がありません：タップして許可
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	常に純正メニューで起動する車載機向け。Android 10以降では「他のアプリの上に表示」が必要です
 Para pantallas que siempre arrancan en su menú de fábrica	常に純正メニューで起動する車載機向け
-Volver a StradaOS al tocar Inicio	ホームをタップしたらStradaOSに戻る
+Volver a StradaAuto al tocar Inicio	ホームをタップしたらStradaAutoに戻る
 Falta activar la Accesibilidad de StradaOS: toca para abrirla	StradaOSのユーザー補助が未有効です：タップして開く
 Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	StradaOSがランチャーでも純正メニューに戻る車載機向け。StradaOSのユーザー補助を使用します
 Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10以降、アプリが起動時に自動で開くには「他のアプリの上に表示」権限が必要です。StradaOSはその目的にのみ使用します。\n\n開いた画面でStradaOSを探してオンにしてください。
