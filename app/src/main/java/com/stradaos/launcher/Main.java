@@ -17582,6 +17582,7 @@ public class Main extends Activity {
     private void applyTheme() {
         String mode = prefs.getString("theme", "dark");
         LIGHT = !themeDark(mode);
+        TemaProvider.shown(this, LIGHT);   // fork: StradaCaller usa el mismo
         MAP_LIGHT = mapLight();
         MAP_STYLE = MAP_LIGHT ? MapStyle.day(prefs) : MapStyle.night(prefs);
         if (LIGHT) {
