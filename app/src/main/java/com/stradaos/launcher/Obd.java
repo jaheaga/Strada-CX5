@@ -268,6 +268,7 @@ public class Obd {
         boolean pending;
         int level;
         long at;
+        long first, last;             // fork: cuándo empezó y la última vez que siguió (elapsedRealtime: la hora de la pantalla puede saltar)
 
         String title() {
             if (code != null) return I18n.t((pending ? "Código pendiente " : "Código de falla ") + code);
@@ -699,13 +700,12 @@ public class Obd {
         if (quiet.check(android.os.SystemClock.elapsedRealtime())) {
             log((quiet.on() ? "el escáner repite lo mismo, sin datos nuevos: " + quiet.raws() : "vuelven a llegar datos nuevos: " + raws));
             if (quiet.on()) {
-                long from = System.currentTimeMillis() - ObdQuieto.FOR;
                 for (Sensor s : ALL) if (s != AVG) { s.value = Float.NaN; s.level = OK; s.badSince = 0; s.pushes++; }
-                // los avisos que salieron de esas lecturas repetidas
+                // los avisos que empezaron con esas lecturas repetidas; los de antes eran de verdad y se quedan
                 synchronized (alerts) {
                     for (int i = alerts.size() - 1; i >= 0; i--) {
                         Alert a = alerts.get(i);
-                        if (a.at >= from && !a.key.startsWith("dtc_")) alerts.remove(i);
+                        if (a.first >= quiet.from() && !a.key.startsWith("dtc_")) alerts.remove(i);
                     }
                 }
                 quietStatus();
@@ -1193,6 +1193,9 @@ public class Obd {
         synchronized (alerts) {
             for (Alert x : alerts) if (x.key.equals(key)) a = x;
             if (a == null) { a = new Alert(); a.key = key; alerts.add(0, a); while (alerts.size() > 30) alerts.remove(alerts.size() - 1); }
+            long el = android.os.SystemClock.elapsedRealtime();   // fork: nueva, o volvió después de quitarse
+            if (a.last == 0 || el - a.last > 60000) a.first = el;
+            a.last = el;
             a.level = level;                       // la gravedad de ahora (el título también es el de ahora)
             a.titleEs = titleEs;
             a.adviceEs = adviceEs;
