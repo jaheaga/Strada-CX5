@@ -1818,30 +1818,6 @@ public class Main extends Activity {
     private int stormCount;
     private boolean noImmersive;
 
-    /**
-     * Fork: con otra app en ventana, Android 12 fuerza su barra cada vez que cambia el foco, y StradaOS no la puede esconder.
-     * Esconder y volver a mostrar la ventana la quitaba, pero hecho dos veces seguidas dejó a Waze sin dibujar (hueco negro,
-     * TS10S, 27 dic. 2026). Ahora no se toca la ventana: mientras la barra está a la vista, la hora propia, que quedaba debajo de
-     * sus botones, no se muestra (la barra trae la suya). Con el mapa propio igual: la otra app queda escondida en la esquina,
-     * no cerrada, y mientras siga ahí Android no quita su barra (28 dic. 2026: la hora salía dos veces, encimada).
-     */
-    private final Runnable barWatch = new Runnable() { public void run() {
-        h.removeCallbacks(this);
-        boolean over = SDK >= 30 && MapWin.possible() && premium && Prem.aauto() && !hlOpen && !noImmersive;
-        // cambió el modo claro u oscuro
-        if (((getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) immersive();
-        // se sigue mirando mientras StradaOS esté a la vista: al despertar la unidad o cerrar un aviso, la barra vuelve sin avisar
-        if (over && winStarted && !isFinishing()) h.postDelayed(this, 1500);
-        try { over = over && Bars.statusShown(getWindow()); } catch (Throwable e) { over = false; }
-        int v = over ? View.INVISIBLE : View.VISIBLE;
-        if (aautoDock.aaRailClock != null && aautoDock.aaRailClock.getVisibility() != v) aautoDock.aaRailClock.setVisibility(v);
-    } };
-
-    private static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
-
-    /** Fork: en Aauto la barra de Android queda sobre nuestro fondo: en modo claro, la hora y los íconos blancos no se leían. */
-    private boolean barDarkIcons() { return LIGHT && SDK >= 23 && premium && Prem.aauto(); }
-
     private void immersive() {
         if (noImmersive) return;
         // 2.21.1 (PR #26 de wsx79): «Ocultar la barra del sistema» esconde también la barra de navegación (abajo o
@@ -1854,13 +1830,13 @@ public class Main extends Activity {
         } catch (Throwable ignored) { }
         int nav = SDK >= 19 && prefs != null && prefs.getBoolean("hide_navbar", false)
                 ? View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION : 0;
-        boolean darkIcons = barDarkIcons();
+        boolean darkIcons = barWatch.barDarkIcons();
         if (darkIcons) try {   // sin esta bandera Android no hace caso del color de los íconos
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
             getWindow().setStatusBarColor(0);
         } catch (Throwable ignored) { }
         try {
-            getWindow().getDecorView().setSystemUiVisibility((darkIcons ? LIGHT_BAR : 0) |
+            getWindow().getDecorView().setSystemUiVisibility((darkIcons ? BarWatch.LIGHT_BAR : 0) |
                 View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 | (hlOpen ? 0 : View.SYSTEM_UI_FLAG_FULLSCREEN) | nav | 0x00001000 /* IMMERSIVE_STICKY, API 19 */);
         } catch (Exception ignored) { }
@@ -18581,11 +18557,14 @@ public class Main extends Activity {
     final AautoCar aautoCar = new AautoCar(this);
     final AautoWx aautoWx = new AautoWx(this);
     final AautoPerilla aautoPerilla = new AautoPerilla(this);
+    private final BarWatch barWatch = new BarWatch(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     void renderAautoWx() { aautoWx.renderAautoWx(weatherNow, weatherNow != null ? deg(weatherNow.temp) : null); }
     boolean mapAppSet() { return winPkg() != null; }
     FrameLayout strokeBtn(int type, float box, float ic, int bg) { return faroIconBtn(type, box, ic, bg); }
+    boolean barsHidden() { return !hlOpen && !noImmersive; }
+    void hideBars() { immersive(); }
     boolean homeBusy() { return winBusy(); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
