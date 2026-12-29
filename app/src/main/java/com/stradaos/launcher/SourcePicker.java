@@ -68,7 +68,7 @@ final class SourcePicker {
     void aaSrcLook() {
         if (aaSrc == null) return;
         aaSrc.setVisibility(TwSource.known() ? View.VISIBLE : View.GONE);
-        aaSrc.setTranslationY(m.aaWxBtn != null && m.aaWxBtn.getVisibility() == View.VISIBLE ? 56 * m.s : 0);   // debajo del clima
+        aaSrc.setTranslationY(m.aautoWx.aaWxBtn != null && m.aautoWx.aaWxBtn.getVisibility() == View.VISIBLE ? 56 * m.s : 0);   // debajo del clima
         aaSrcMark(aaSrcBt, TwSource.isBt());
         aaSrcMark(aaSrcRadio, TwSource.isRadio());
         // la app de música de la pantalla, con su ícono: siempre, aunque esté cerrada (pedido del dueño)

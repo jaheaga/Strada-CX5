@@ -50,6 +50,8 @@ public class TWUtil {
                 if (i.hasExtra("luces")) { flags = i.getIntExtra("luces", 0) != 0 ? 4 : 0; can(0x02); }
                 if (i.hasExtra("puertas")) { doors = i.getIntExtra("puertas", 0); can(0x02); }
                 if (i.hasExtra("mudo")) mute = i.getIntExtra("mudo", 0) != 0;   // el carro no contesta las órdenes del Bose
+                if (i.hasExtra("eqmudo")) eqMute = i.getIntExtra("eqmudo", 0) != 0;   // el ecualizador no hace caso, pero sigue diciendo cómo está
+                if (i.hasExtra("eqperfil")) profile(i.getIntExtra("eqperfil", 10));   // como si se cambiara en la app de fábrica
                 if (i.hasExtra("dial")) go(i.getIntExtra("dial", 0));
                 if (i.hasExtra("reversa")) send(REVERSE, i.getIntExtra("reversa", 0), 0, null);
             } }, new IntentFilter("cx5.sim"));
@@ -84,10 +86,27 @@ public class TWUtil {
             if (bose != was) can(0x0D);
             if (bit == 0) option(c & 0xFF, v);
         }
-        else if (what == 0x010A && a == 0xFF) send(0x010A, 0, 0, "Ts10.2.1-100-10-A7E99D-260101");
-        else if (what == 0x0101 && a == 0xFF) send(0x0101, 0, 0, new byte[60]);
-        else if (what == 0x0203 && a == 0xFF) send(0x0203, 12, 30, null);
+        else if (what == 0x010A && a == 0xFF) send(0x010A, 0, 0, "Ts10.1.1-100-558-A7C69D-260130");
+        else if (what == 0x0101 && a == 0xFF) send(0x0101, 0, 0, eq.clone());
+        else if (what == 0x0101 && !eqMute) {
+            if (a == 0) profile(b);
+            else if (a == 42 || a == 43) eq[a] = (byte) b;
+            else Log.e("TWSIM", "ORDEN PELIGROSA al ecualizador: " + a + " " + b);
+        }
+        else if (what == 0x0203 && a == 0xFF) send(0x0203, 12, 0x8000001E, null);
         return 1;
+    }
+
+    /** Los 52 bytes de 0x0101 que contestó la unidad de verdad el 29 dic. 2026: Rock y un paso adelante. */
+    private static final byte[] eq = {10, 20, 18, 18, 20, 16, 10, 12, 14, 15, 16, 14, 16, 16, 18, 22, 13, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22,
+        1, 7, 0x1B, 0, 5, 0, 5, 0, 0, 8, 9, 0, 0, 0, 0, 0, 0, 0, 7};
+    private static final byte[] ROCK = eq.clone();
+    private static boolean eqMute;
+
+    /** Solo la curva de Rock es la medida; Plano se supone en cero y las demás son inventadas. */
+    private static void profile(int id) {
+        eq[0] = (byte) id;
+        for (int i = 1; i <= 16; i++) eq[i] = id == 10 ? ROCK[i] : (byte) (id == 6 ? 14 : 14 + (i * id) % 7 - 3);
     }
 
     private static void source(int s) {

@@ -679,8 +679,7 @@ public class Obd {
             long t0 = System.currentTimeMillis();
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }
-            if (Cx5Tires.requested) { Cx5Tires.requested = false; Cx5Tires.read(elm); }   // fork
-            if (CarFaults.requested) { CarFaults.requested = false; CarFaults.read(app, elm); }   // fork
+            Cx5Scan.poll(app, elm);   // fork
             int got = 0;
             boolean grouped = elm.multi;
             if (grouped) got = readGrouped(round);

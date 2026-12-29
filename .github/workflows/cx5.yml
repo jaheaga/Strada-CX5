@@ -1,4 +1,4 @@
-name: Compilar Strada CX-5
+name: Compilar StradaAuto
 
 on:
   push:
@@ -26,5 +26,5 @@ jobs:
       - run: bash ./gradlew --no-daemon assembleRelease
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: strada-cx5
+          name: stradaauto
           path: app/build/outputs/apk/release/*.apk

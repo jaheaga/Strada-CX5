@@ -136,7 +136,7 @@ final class RadioCard {
         if (m.trackTv.getVisibility() != other) {
             m.trackTv.setVisibility(other);
             m.artistTv.setVisibility(other);
-            m.aaWxLook();
+            m.aautoWx.aaWxLook();
         }
         if (!on) return;
         int f = TwRadio.freq();

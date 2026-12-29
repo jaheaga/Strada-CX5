@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Fork Strada CX-5: manejo con la perilla central del carro. Las pantallas Topway la entregan como teclas de flecha
+ * Fork StradaAuto: manejo con la perilla central del carro. Las pantallas Topway la entregan como teclas de flecha
  * (girar = izquierda/derecha) y Enter (presionar). Girar recorre todo lo que se puede tocar en la ventana, el elegido
  * se marca con un borde y presionar lo toca. El borde se quita solo o al tocar la pantalla.
  *

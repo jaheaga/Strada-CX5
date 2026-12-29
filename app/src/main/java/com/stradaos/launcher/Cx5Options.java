@@ -3,7 +3,7 @@ package com.stradaos.launcher;
 import java.util.List;
 
 /**
- * Fork Strada CX-5: qué significa cada opción del carro (perfil CAN 558, archivo CarSettingConfig.xml). Cada línea:
+ * Fork StradaAuto: qué significa cada opción del carro (perfil CAN 558, archivo CarSettingConfig.xml). Cada línea:
  * título | mensaje | byte | bit bajo | bit alto | valores separados por coma (o «=N» para un número centrado) | código de envío.
  * Solo las que llevan código de envío se pueden cambiar; son de comodidad. Frenado, punto ciego, carril, límite y luces altas
  * no lo llevan a propósito. El 0x14 no se debe usar nunca: en el archivo es a la vez luz ambiental y frenado en ciudad.

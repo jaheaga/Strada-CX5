@@ -11,7 +11,7 @@ import android.graphics.Shader;
 import android.view.View;
 
 /**
- * Tema «Aauto», de vickoc911 (PR #142 de StradaOS), traído al fork Strada CX-5 sobre la 2.55.1; en oscuro, con los
+ * Tema «Aauto», de vickoc911 (PR #142 de StradaOS), traído al fork StradaAuto sobre la 2.55.1; en oscuro, con los
  * colores neutros del boceto del fork. Gratis para todos (Prem.free, sin código ni donación).
  *
  * Diseño al estilo Android Auto: fondo azul noche con una luz que sube de abajo a la izquierda hasta arriba a la

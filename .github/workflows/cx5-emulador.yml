@@ -1,4 +1,4 @@
-name: Emulador Strada CX-5
+name: Emulador StradaAuto
 
 # Capturas y comprobaciones en un emulador puesto como la TS10S. Corre en cada PR a cx5 y, para probar antes de abrirlo, subiendo una
 # rama desechable «emulador/…» (herramientas/emulador.sh la borra al terminar).
@@ -28,6 +28,8 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - run: bash ./gradlew --no-daemon assembleDebug
+      - run: bash .github/scripts/cx5/regression-jvm.sh
+      - run: bash .github/scripts/cx5/restore-jvm.sh
       - run: bash .github/scripts/cx5/build.sh /tmp/apps
       - name: Activar KVM
         run: |

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Recorre Strada CX-5 en un emulador puesto como la TS10S (1920x720, 240 ppp, Android 12) y guarda capturas y comprobaciones.
+# Recorre StradaAuto en un emulador puesto como la TS10S (1920x720, 240 ppp, Android 12) y guarda capturas y comprobaciones.
 # Uso: recorrido.sh APK CARPETA_DE_APPS SALIDA
 APK=$1; APPS=$2; OUT=$3; mkdir -p "$OUT"; R=$OUT/resumen.txt; : > "$R"
 P=com.stradacx5.launcher.debug; A=$P/com.stradaos.launcher.Main; N=0
@@ -22,6 +22,20 @@ import re,sys
 t=sys.stdin.read(); q=[[int(x) for x in re.findall(r"\d+",m)] for m in re.findall(r"(?:mapa|hueco)=(\[\S+)",t)]
 ok=len(q)==2 and len(q[0])==4 and all(abs(a-b)<=1 for a,b in zip(*q))
 print(("BIEN " if ok else "FALLA")+" | '"$1"' | mapa y ventana: "+str(q))' | tee -a "$R"; }
+# lo que se lee en la pantalla. pagina: qué se comprueba, qué debe verse (separado por |) y qué no
+ui() { adb shell rm -f /data/local/tmp/ui.xml; adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb exec-out cat /data/local/tmp/ui.xml 2>/dev/null; }
+pagina() { ui | python3 -c '
+import re,sys
+t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in sys.argv[2:4]]
+mal=["falta «%s»"%x for x in si if not any(x in y for y in t)]+["sobra «%s»"%x for x in no if any(x in y for y in t)]
+print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" | tee -a "$R"; }
+# toca el renglón que dice exactamente eso
+texto() { local c; c=$(ui | python3 -c '
+import re,sys
+for n in re.findall(r"<node [^>]+>",sys.stdin.read()):
+    b=re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"",n)
+    if " text=\"%s\""%sys.argv[1] in n and b:
+        x,y,z,w=map(int,b.groups()); print((x+z)//2,(y+w)//2); break' "$1"); [ -n "$c" ] && toca $c "${2:-3}" || echo "FALLA | no se encontró «$1» para tocarlo" | tee -a "$R"; }
 vivo() { adb shell pidof $P >/dev/null && echo "BIEN  | sigue abierta: $1" >> "$R" || echo "FALLA | SE CERRÓ: $1" | tee -a "$R"; }
 
 espera; adb root; sleep 4; adb wait-for-device
@@ -85,17 +99,52 @@ for MODO in oscuro claro; do
     pista | grep -q '102.9 FM' && ve 'Tropicana' "$MODO: Tropicana con su nombre completo"
   done
   O=$(adb shell cat /sdcard/Android/data/$P/files/emisoras-oidas.txt 2>/dev/null | tr -d '\r'); echo "$O" | grep -q 'CARACOL' && echo "BIEN  | $MODO: anota lo que mandan las emisoras | $(echo "$O" | tr '\t\n' ' ;' | cut -c1-140)" | tee -a "$R" || echo "FALLA | $MODO: no anotó las emisoras | $O" | tee -a "$R"
+  # Ecualizador: la unidad simulada empieza como la de verdad, en Rock y un paso adelante. «eq» compara lo que dice la página;
+  # «ordenes», todo lo que salió hacia el ecualizador sin contar las preguntas (255)
+  eq() { local e; e=$(adb logcat -d -s TwEq:I | tr -d '\r' | grep 'en pantalla: ' | tail -1 | sed 's/.*en pantalla: //'); [ "$e" = "$1" ] && echo "BIEN  | $MODO: $2 | $e" || echo "FALLA | $MODO: $2 | $e (se esperaba $1)"; }
+  ordenes() { local e; e=$(adb logcat -d -s TWSIM:V | tr -d '\r' | grep -o 'orden 0x101 .*' | grep -v '0x101 255 0' | sed 's/orden 0x101 //' | tr '\n' ';'); [ "$e" = "$1" ] && echo "BIEN  | $MODO: $2 | órdenes: ${e:-ninguna}" || echo "FALLA | $MODO: $2 | órdenes: $e (se esperaba ${1:-ninguna})"; }
+  hook video-vel:0 2; sim eqperfil 10; adb logcat -c; hook ajustes:13 5; foto $MODO-ecualizador 0
+  { eq 'Rock|Centrado|Delante 1|' "el ecualizador sale como lo dice la unidad"; ordenes '' "abrir la página no manda nada"; } | tee -a "$R"
+  adb logcat -d -s TWSIM:V | grep -q 'orden 0x101 255 0' && echo "BIEN  | $MODO: la página sí preguntó cómo está" >> "$R" || echo "FALLA | $MODO: la página no preguntó cómo está" >> "$R"
+  pagina "$MODO: perfiles y aviso" "Ecualizador|Plano|Metal|Suena: Rock|StradaAuto" "Personalizado"
+  texto Plano 3; foto $MODO-ecualizador-plano 0; { eq 'Plano|Centrado|Delante 1|' "cambia a Plano y la unidad lo confirma"; ordenes '0 6;' "un toque, una orden"; } | tee -a "$R"
+  sim eqmudo 1; adb logcat -c; texto Rock 0; foto $MODO-ecualizador-mudo 3; { eq 'Plano|Centrado|Delante 1|La pantalla no lo confirmó' "avisa si la unidad no lo confirma"; ordenes '0 10;' "no insiste con la orden"; } | tee -a "$R"
+  sim eqmudo 0; texto Rock 3; eq 'Rock|Centrado|Delante 1|' "vuelve a Rock" | tee -a "$R"
+  # el balance queda más abajo
+  adb logcat -c; adb shell input swipe 1100 600 1100 250 600; sleep 2; texto Derecha 3; { eq 'Rock|Derecha 1|Delante 1|' "balance: un paso a la derecha"; ordenes '43 10;' "un paso, una orden"; } | tee -a "$R"; foto $MODO-balance 0
+  texto Izquierda 3; eq 'Rock|Centrado|Delante 1|' "balance: un paso de vuelta" | tee -a "$R"
+  texto Detrás 3; eq 'Rock|Centrado|Centrado|' "balance: un paso atrás" | tee -a "$R"
+  adb logcat -c; texto Centrar 3; ordenes '' "ya centrado no manda nada" | tee -a "$R"; texto Delante 3; ordenes '42 8;' "balance: un paso adelante" | tee -a "$R"
+  # andando, y sin saber la velocidad, no se cambia
+  for v in 30 nan; do hook video-vel:$v 2; hook ajustes:13 4; adb logcat -c; texto Plano 3; ordenes '' "velocidad $v: no manda nada" | tee -a "$R"; done
+  # el perfil hecho en la app de fábrica: se avisa antes de dejarlo
+  hook video-vel:0 2; sim eqperfil 1; adb logcat -c; hook ajustes:13 4; eq 'Personalizado|Centrado|Delante 1|Curva aproximada' "perfil propio de fábrica" | tee -a "$R"
+  texto Rock 2; foto $MODO-ecualizador-propio 0; pagina "$MODO: avisa antes de dejar el perfil propio" "¿Salir de «Personalizado»?|no puede volver a ponerlo" ""; ordenes '' "sin aceptar no manda nada" | tee -a "$R"
+  texto Cancelar 2; ordenes '' "cancelar no manda nada" | tee -a "$R"; texto Rock 2; texto Cambiar 3; { eq 'Rock|Centrado|Delante 1|' "al aceptar, cambia"; ordenes '0 10;' "y manda una sola orden"; } | tee -a "$R"
+  adb logcat -d -s TWSIM:V | grep -q 'ORDEN PELIGROSA' && echo "FALLA | $MODO: salió una orden peligrosa al ecualizador" | tee -a "$R"
+  # con la letra más grande no se corta ningún nombre (se mira en la captura)
+  hook diseno:letra-3 6; hook ajustes:13 4; foto $MODO-ecualizador-letra 0; adb shell input swipe 1100 600 1100 250 600; foto $MODO-balance-letra 2; hook diseno:letra-1 6
+  hook ajustes:0 2; hook video-vel:x 2
   # Sonido: el Bose muestra lo que contesta el carro, y lo dice cuando no contesta
   bose() { local e; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep "Bose en pantalla, $1" | tail -1 | sed 's/.*: //'); [ "$e" = "$2" ] && echo "BIEN  | $3 | $1: $e" || echo "FALLA | $3 | $1: $e (se esperaba $2)"; }
-  adb logcat -c; hook ajustes:13 5; foto $MODO-sonido 0; { bose CenterPoint Encendido "$MODO: el Bose sale como lo dice el carro"; bose AudioPilot Encendido "$MODO: el Bose sale como lo dice el carro"; } | tee -a "$R"
-  toca 895 225 3; foto $MODO-sonido-centerpoint 0; { bose CenterPoint Apagado "$MODO: apaga CenterPoint"; bose AudioPilot Encendido "$MODO: sin tocar AudioPilot"; } | tee -a "$R"
-  sim mudo 1; toca 895 225 5; foto $MODO-sonido-mudo 0; bose CenterPoint 'El carro no lo confirmó' "$MODO: avisa si el carro no contesta" | tee -a "$R"
-  sim mudo 0; toca 895 225 4; bose CenterPoint Encendido "$MODO: vuelve a encender CenterPoint" | tee -a "$R"; hook ajustes:0 3
+  adb logcat -c; hook ajustes:13 5; adb shell input swipe 1100 600 1100 100 400; adb shell input swipe 1100 600 1100 100 400; foto $MODO-sonido 2; { bose CenterPoint Encendido "$MODO: el Bose sale como lo dice el carro"; bose AudioPilot Encendido "$MODO: el Bose sale como lo dice el carro"; } | tee -a "$R"
+  texto CenterPoint 3; foto $MODO-sonido-centerpoint 0; { bose CenterPoint Apagado "$MODO: apaga CenterPoint"; bose AudioPilot Encendido "$MODO: sin tocar AudioPilot"; } | tee -a "$R"
+  sim mudo 1; texto CenterPoint 5; foto $MODO-sonido-mudo 0; bose CenterPoint 'El carro no lo confirmó' "$MODO: avisa si el carro no contesta" | tee -a "$R"
+  sim mudo 0; texto CenterPoint 4; bose CenterPoint Encendido "$MODO: vuelve a encender CenterPoint" | tee -a "$R"; hook ajustes:0 3
   # Ajustes del carro: «Bloqueo al alejarse» (0,3) se enciende, se apaga y, si el carro no contesta, lo dice y no cambia; andando no se puede
   opc() { local e; adb logcat -c; hook carro-ver:$1 2; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep 'opción en pantalla' | tail -1 | sed 's/.*pantalla: //'); [ "$e" = "$2" ] && echo "BIEN  | $MODO: $3 | $e" || echo "FALLA | $MODO: $3 | $e (se esperaba $2)"; }
   hook video-vel:0 2; hook ajustes:14 5; foto $MODO-carro 0; opc 0,3 'Encendido|null' "el carro dice cómo está" | tee -a "$R"
   hook carro:0,3,0 4; opc 0,3 'Apagado|null' "cambia una opción y el carro la confirma" | tee -a "$R"
   sim mudo 1; hook carro:0,3,1 1; opc 0,3 'Apagado|Esperando al carro…' "no la da por hecha" | tee -a "$R"; sleep 3; foto $MODO-carro-mudo 0; opc 0,3 'Apagado|El carro no lo confirmó' "avisa si el carro no contesta" | tee -a "$R"
+  # Comprobar el aviso que se dibujó, además del estado interno del carro.
+  adb shell rm -f /data/local/tmp/cx5-aviso.xml
+  adb shell uiautomator dump /data/local/tmp/cx5-aviso.xml >/dev/null
+  adb exec-out cat /data/local/tmp/cx5-aviso.xml > "$OUT/$MODO-aviso.xml"
+  if grep -q "Bloqueo al alejarse" "$OUT/$MODO-aviso.xml" && grep -q "El carro no lo confirmó" "$OUT/$MODO-aviso.xml"; then
+    echo "BIEN  | $MODO: aviso de falta de confirmación visible" >> "$R"
+  else
+    echo "FALLA | $MODO: aviso ausente en la página del carro" >> "$R"
+  fi
   sim mudo 0; hook carro:0,3,1 4; opc 0,3 'Encendido|null' "vuelve a encenderla" | tee -a "$R"
   hook video-vel:30 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "andando no la cambia" | tee -a "$R"
   hook video-vel:nan 2; hook carro:0,3,0 4; opc 0,3 'Encendido|null' "sin saber la velocidad tampoco" | tee -a "$R"; hook video-vel:x 2
@@ -128,6 +177,11 @@ for MODO in oscuro claro; do
   adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 4; foto $MODO-app 0; ve 'Vale la Pena.*suena' "$MODO: la app de la pantalla en la tarjeta"
   adb logcat -c; toca 1433 94 4; adb logcat -d -s TWSIM:I | grep -q 'app de música: pausa' && echo "BIEN  | $MODO: al pasar a la radio se pausa la app" >> "$R" || echo "FALLA | $MODO: la app siguió sonando debajo de la radio" >> "$R"
   ve 'twr / Radio.*suena' "$MODO: de la app a la radio"
+  # un aviso de la app con la radio ya puesta: la tarjeta no se puede quedar en la app en pausa (falló una vez, 29 dic. 2026)
+  adb shell am broadcast -a falso.app --ei tarde 1 >/dev/null; sleep 2; adb shell am broadcast -a falso.app --ei tarde 0 >/dev/null; sleep 3; ve 'twr / Radio.*suena' "$MODO: tras un aviso de la app, vuelve la radio"
+  # StradaOS 2.60 deja fijar una app en la tarjeta: en Topway no puede ganarle a la fuente que se escogió
+  hook fuente:com.google.android.apps.youtube.music 6; ve 'twr / Radio.*suena' "$MODO: con una app fijada, la radio escogida se queda"
+  toca 1359 94 6; ve 'Te Voy hacer Falta.*Bluetooth' "$MODO: con una app fijada, el celular escogido se queda"; hook fuente: 4; toca 1433 94 5
   toca 1507 94 4; ve 'Vale la Pena.*suena' "$MODO: de la radio a la app con el selector"; foto $MODO-app-otra-vez 0
   # cerrada del todo: el botón sigue ahí, la abre, la hace sonar y vuelve a Strada
   toca 1358 94 4; adb shell am force-stop com.google.android.apps.youtube.music; sleep 4; foto $MODO-app-cerrada 0
@@ -146,7 +200,19 @@ for MODO in oscuro claro; do
   adb shell input keyevent HOME; sleep 6
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
-  adb shell input keyevent BACK; sleep 2; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
+  # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
+  FILAS="Estado y consumo|Revisión con escáner|Avisos por voz"; VOLVER="‹  Tu vehículo"
+  hook ajustes:1 4; foto $MODO-vehiculo 0; pagina "$MODO: «Tu vehículo» trae las tres páginas del carro" "$FILAS" "CX-5|‹"
+  texto "Estado y consumo"; foto $MODO-vehiculo-estado 0; pagina "$MODO: Estado y consumo" "$VOLVER|Consumo promedio|Unidad de consumo" "Escáner OBD-II|Monitor del motor|Probar la voz"
+  adb shell input keyevent BACK; sleep 3; foto $MODO-vehiculo-atras 0; pagina "$MODO: Atrás vuelve a «Tu vehículo»" "$FILAS" "‹"
+  texto "Revisión con escáner"; foto $MODO-vehiculo-escaner 0; pagina "$MODO: Revisión con escáner" "$VOLVER|Fallas de todo el carro|Presión de llantas" "Escáner OBD-II|Monitor del motor|Unidad de consumo"
+  texto "$VOLVER"; pagina "$MODO: «‹ Tu vehículo» vuelve" "$FILAS" "‹"
+  texto "Avisos por voz"; foto $MODO-vehiculo-voz 0; pagina "$MODO: Avisos por voz" "$VOLVER|Puerta o baúl abierto|Freno de mano puesto" "Escáner OBD-II|Monitor del motor|Unidad de consumo"
+  adb shell input keyevent BACK; sleep 3; pagina "$MODO: de los avisos también se vuelve" "$FILAS" "‹"
+  hook ajustes:12 4; pagina "$MODO: el gancho 12 abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
+  hook fallas 4; pagina "$MODO: el gancho de fallas abre la revisión" "$VOLVER|Fallas de todo el carro" "Escáner OBD-II"
+  hook ajustes:0 3; toca 1607 630 3; foto $MODO-tarjeta-carro 0; pagina "$MODO: la tarjeta del inicio abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
+  hook ajustes:0 3; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
   hora "$MODO: una sola hora con el mapa propio"; tarjeta "$MODO: el mapa propio mide lo mismo que la app del mapa"; foto $MODO-mapa-propio; hook ventana:cambiar 6
   vivo "$MODO: final"
 done
@@ -166,7 +232,16 @@ done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
 hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
-adb logcat -d -s AndroidRuntime:E | grep -A12 FATAL > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
+# Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
+hook copia-prueba 7
+adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"
+if grep -q 'PRUEBA copia: ok=true' "$OUT/copia.txt"; then
+  echo "BIEN  | copia: guardar y restaurar las preferencias" >> "$R"
+else
+  echo "FALLA | copia: no se verificó la restauración" >> "$R"
+fi
+kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
+grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
 echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"
 # en rojo si algo falló o si no llegó a comprobar nada: antes salía en verde siempre

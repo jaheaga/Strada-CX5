@@ -38,7 +38,7 @@ public class Backup {
     /** Datos que no se copian ni se restauran: son de este equipo o de este momento (descargas, cachés, pruebas). */
     static final String[] SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen", "city_key", "city_name",
         "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo",
-        "map_win_proved", "map_win_failed", "cx5_win_259"};   // lo que se sabe de ESTA pantalla
+        "map_win_proved", "map_win_failed", "map_win_ok", "map_win_tip", "cx5_win_259"};   // lo que se sabe de ESTA pantalla
 
     static boolean skip(String k) {
         for (String p : SKIP) if (k.startsWith(p)) return true;
@@ -60,7 +60,7 @@ public class Backup {
     private static long photoStamp = -1;
 
     /** El texto de la copia (JSON). */
-    static String build(Context c) throws Exception {
+    static synchronized String build(Context c) throws Exception {
         SharedPreferences p = c.getSharedPreferences("launcher", 0);
         JSONObject root = new JSONObject();
         root.put("app", "StradaOS");
@@ -218,7 +218,10 @@ public class Backup {
         throw first;
     }
 
-    private static File writeFile(File dir, String name, String json) throws Exception {
+    /** 2.60: quedó en la carpeta propia de StradaOS (Android/data/…), que Android borra al desinstalar. */
+    static boolean fragile(String path) { return path != null && path.contains("/Android/data/"); }
+
+    private static synchronized File writeFile(File dir, String name, String json) throws Exception {
         if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new java.io.IOException("no se pudo crear " + dir);
         File tmp = new File(dir, name + ".tmp"), f = new File(dir, name);
         byte[] data = json.getBytes("UTF-8");
@@ -231,7 +234,7 @@ public class Backup {
             os.close();
         }
         if (tmp.length() != data.length) { tmp.delete(); throw new java.io.IOException("la memoria no guardó el archivo completo"); }
-        if (f.exists()) f.delete();
+        // Reemplazo en el mismo directorio. Si falla, conservar la copia anterior.
         if (!tmp.renameTo(f)) { tmp.delete(); throw new java.io.IOException("no se pudo guardar " + f); }
         return f;
     }
@@ -240,20 +243,29 @@ public class Backup {
         try { os.write(json.getBytes("UTF-8")); os.flush(); } finally { os.close(); }
     }
 
+    /** 2.60: la última copia automática solo quedó donde Android la borra al desinstalar (Android 10+ sin USB, o sin permiso). */
+    static volatile boolean autoFragile;
+
     /**
      * Copia automática: un solo archivo (siempre el mismo nombre) en la memoria de la pantalla y en cada USB conectada.
      * Devuelve cuántas se guardaron.
      */
     static int auto(Context c) {
         int ok = 0;
+        boolean safe = false;
         try {
             String json = build(c);
             ArrayList<File> roots = new ArrayList<File>();
             roots.add(primary());
             roots.addAll(removable(c));
             for (File r : roots) {
-                try { save(c, r, AUTO, json); ok++; } catch (Throwable ignored) { }
+                try {
+                    File f = save(c, r, AUTO, json);
+                    ok++;
+                    safe |= !fragile(f.getAbsolutePath());
+                } catch (Throwable ignored) { }
             }
+            autoFragile = ok > 0 && !safe;
         } catch (Throwable e) {
             Guard.log("Copia automática: " + e);
         }
@@ -344,7 +356,7 @@ public class Backup {
      * Reemplaza la configuración por la de la copia. Devuelve null si salió bien, o el motivo (en español, se
      * traduce al mostrarlo). No toca nada si el archivo no sirve.
      */
-    static String apply(Context c, String json) {
+    static synchronized String apply(Context c, String json) {
         JSONObject root, pr;
         try {
             root = new JSONObject(json);
@@ -356,26 +368,41 @@ public class Backup {
             SharedPreferences p = c.getSharedPreferences("launcher", 0);
             SharedPreferences.Editor e = p.edit();
             // se quita lo actual (menos lo propio de este equipo) y se pone lo de la copia
-            for (String k : p.getAll().keySet()) if (!skip(k)) e.remove(k);
+            Map<String, ?> before = p.getAll();
+            for (String k : before.keySet()) if (!skip(k)) e.remove(k);
             Iterator<String> it = pr.keys();
             while (it.hasNext()) {
                 String k = it.next();
                 if (skip(k)) continue;
                 JSONObject o = pr.optJSONObject(k);
-                if (o == null) continue;
+                if (o == null) return "La copia está dañada o incompleta";
                 String t = o.optString("t");
+                Object old = before.get(k);
+                if (("lang".equals(k) || old instanceof String) && !"s".equals(t)
+                        || ("map_heading".equals(k) || old instanceof Boolean) && !"b".equals(t)
+                        || ("map_car_pos".equals(k) || old instanceof Integer) && !"i".equals(t)
+                        || old instanceof Long && !"l".equals(t) || old instanceof Float && !"f".equals(t)
+                        || old instanceof Set && !"ss".equals(t)) return "La copia está dañada o incompleta";
                 if ("s".equals(t)) e.putString(k, o.getString("v"));
                 else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
                 else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
                 else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
-                else if ("f".equals(t)) e.putFloat(k, Float.parseFloat(o.getString("v")));
+                else if ("f".equals(t)) {
+                    float value = Float.parseFloat(o.getString("v"));
+                    if (Float.isNaN(value) || Float.isInfinite(value)) return "La copia está dañada o incompleta";
+                    e.putFloat(k, value);
+                }
                 else if ("ss".equals(t)) {
                     JSONArray a = o.getJSONArray("v");
                     HashSet<String> set = new HashSet<String>();
                     for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
                     e.putStringSet(k, set);
-                }
+                } else return "La copia está dañada o incompleta";
             }
+            // 2.60: las licencias que ya tenía esta pantalla se quedan (antes, restaurar una copia sin ellas quitaba los temas)
+            JSONObject lr = pr.optJSONObject("lic_records");
+            String lic = Lic.merge(lr != null ? lr.optString("v", "") : "", p.getString("lic_records", ""));
+            if (lic.length() > 0) e.putString("lic_records", lic);
             e.putBoolean("setup_done", true);   // quien restaura ya configuró: no se repite el asistente
             String photo = root.optString("photo", "");
             byte[] data = photo.length() > 0 ? Base64.decode(photo, Base64.DEFAULT) : null;   // antes de guardar: si está dañada, no se cambia nada
@@ -387,12 +414,8 @@ public class Backup {
                 Iterator<String> ik = ic.keys();
                 while (ik.hasNext()) { String n = ik.next(); icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT)); }
             }
-            if (!e.commit()) return "No se pudo guardar la configuración";
-            if (data != null && data.length > 0) {
-                FileOutputStream os = new FileOutputStream(new File(c.getFilesDir(), CarPhoto.FILE));
-                try { os.write(data); } finally { os.close(); }
-            }
-            if (icons != null) AppIcons.replaceAll(c, icons);
+            if (!RestoreFiles.save(c, data, icons, p, e, before)) return "No se pudo guardar la configuración";
+            if (data != null) photoCache = null;
             return null;
         } catch (Throwable ex) {
             Guard.log("Restaurar copia: " + ex);

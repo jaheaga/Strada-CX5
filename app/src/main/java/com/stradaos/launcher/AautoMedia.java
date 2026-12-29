@@ -23,7 +23,7 @@ final class AautoMedia {
      * Deslizar a los lados cambia de canción; presión larga = diagnóstico.
      */
     void buildAautoMedia(float x, float y, float w, float hh) {
-        final FrameLayout card = m.aautoCard(x, y, w, hh);
+        final FrameLayout card = AautoCard.aautoCard(m, x, y, w, hh);
         final int style = m.prefs.getInt("aa_media_style", 0);
         final boolean full = style == 0;
         // con el disco y en modo claro, lo de encima se lee sobre el cristal de la tarjeta y no sobre la carátula: va con los colores del tema
@@ -300,20 +300,20 @@ final class AautoMedia {
         wxc.setOrientation(LinearLayout.HORIZONTAL);
         wxc.setGravity(Gravity.CENTER_VERTICAL);
         wxc.setPadding((int) (14 * m.s), 0, (int) (14 * m.s), 0);
-        m.aaWxIc = m.icon("cloud", 22);
-        m.aaWxIc.clearColorFilter();   // siempre con su aspecto de tema oscuro (sin el tint del tema claro)
-        wxc.addView(m.aaWxIc, new LinearLayout.LayoutParams((int) (22 * m.s), (int) (22 * m.s)));
-        m.aaWxTemp = m.tv("--°", 15, 0xFFF2F3F5, true);
-        m.aaWxTemp.setSingleLine(true);
+        m.aautoWx.aaWxIc = m.icon("cloud", 22);
+        m.aautoWx.aaWxIc.clearColorFilter();   // siempre con su aspecto de tema oscuro (sin el tint del tema claro)
+        wxc.addView(m.aautoWx.aaWxIc, new LinearLayout.LayoutParams((int) (22 * m.s), (int) (22 * m.s)));
+        m.aautoWx.aaWxTemp = m.tv("--°", 15, 0xFFF2F3F5, true);
+        m.aautoWx.aaWxTemp.setSingleLine(true);
         LinearLayout.LayoutParams wxtLp = new LinearLayout.LayoutParams(-2, -2);
         wxtLp.leftMargin = (int) (8 * m.s);
-        wxc.addView(m.aaWxTemp, wxtLp);
-        m.aaWxDesc = m.tv(I18n.t("Clima"), 12, 0xFFE6E8EC, false);
-        m.aaWxDesc.setSingleLine(true);
-        m.aaWxDesc.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        wxc.addView(m.aautoWx.aaWxTemp, wxtLp);
+        m.aautoWx.aaWxDesc = m.tv(I18n.t("Clima"), 12, 0xFFE6E8EC, false);
+        m.aautoWx.aaWxDesc.setSingleLine(true);
+        m.aautoWx.aaWxDesc.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams wxdLp = new LinearLayout.LayoutParams(-2, -2);
         wxdLp.leftMargin = (int) (8 * m.s);
-        wxc.addView(m.aaWxDesc, wxdLp);
+        wxc.addView(m.aautoWx.aaWxDesc, wxdLp);
         FrameLayout.LayoutParams wxInLp = new FrameLayout.LayoutParams(-2, (int) (wxH * m.s) - wxInset * 2);
         wxInLp.gravity = Gravity.CENTER;
         wxInLp.setMargins(wxInset, wxInset, wxInset, wxInset);   // deja ver el aro oscuro (como el play)
@@ -322,7 +322,7 @@ final class AautoMedia {
         wxcLp.gravity = Gravity.CENTER;
         wxIn.addView(wxc, wxcLp);
         m.placeWrap(card, wxBtn, p, 8);
-        m.aaWxBtn = wxBtn;
+        m.aautoWx.aaWxBtn = wxBtn;
         if (m.winShown) wxBtn.setVisibility(View.GONE);
         wxBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.showWeatherDetail(); } });
         m.renderAautoWx();

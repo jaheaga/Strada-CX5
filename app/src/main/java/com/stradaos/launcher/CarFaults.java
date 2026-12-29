@@ -35,13 +35,8 @@ final class CarFaults {
         {"C0039", "▸ sensor de velocidad, rueda trasera derecha"}, {"C003A", "▸ sensor de velocidad, rueda trasera derecha"},
     };
 
-    static volatile boolean requested, moving;   // moving: lo pone la pantalla, con la velocidad de ahora
-    static volatile String result, step = "";
-
-    static void request() { result = null; step = ""; moving = false; requested = true; }
-
     /** En el hilo del escáner. */
-    static void read(android.content.Context c, Elm elm) throws IOException {
+    static void read(android.content.Context c, Elm elm, Cx5Scan job) throws IOException {
         StringBuilder bad = new StringBuilder(), raw = new StringBuilder();
         List<String> clean = new ArrayList<String>(), mute = new ArrayList<String>(), other = new ArrayList<String>();
         boolean stopped = false;
@@ -52,8 +47,8 @@ final class CarFaults {
             boolean searched = found != null;
             if (searched) more(all, found);
             for (int i = 0; ; i++) {
-                if (i == all.size() && !searched && !moving) {   // al final: si el carro arranca, lo conocido ya se leyó
-                    try { found = search(elm); }
+                if (i == all.size() && !searched && !job.stop()) {   // al final: si el carro arranca, lo conocido ya se leyó
+                    try { found = search(elm, job); }
                     catch (IOException e) { android.util.Log.w("Cx5Car", "búsqueda cortada: " + e.getMessage()); break; }   // lo ya leído se muestra
                     if (found == null) { stopped = true; break; }   // arrancó a la mitad
                     searched = true;
@@ -61,11 +56,12 @@ final class CarFaults {
                     more(all, found);
                 }
                 if (i == all.size() && searched) break;
-                if (moving) { stopped = true; break; }
+                if (job.stop()) { stopped = true; break; }
                 String id = all.get(i)[0], name = I18n.t(all.get(i)[1]);
-                step = (i + 1) + "/" + all.size();
+
                 if (!elm.cmd("ATSH" + id, 1500).contains("OK")) { mute.add(name); continue; }
-                elm.cmd(String.format(Locale.US, "ATCRA%03X", Integer.parseInt(id, 16) + 8), 1500);
+                if (!elm.cmd(String.format(Locale.US, "ATCRA%03X", Integer.parseInt(id, 16) + 8), 1500).contains("OK")) { mute.add(name); continue; }
+                if (job.stop()) { stopped = true; break; }
                 String r = elm.cmd("1902FF", 5000);
                 raw.append(id).append('=').append(r.replaceAll("[\\r\\n]+", "/")).append(' ');
                 List<String> l = parse(r);
@@ -85,7 +81,7 @@ final class CarFaults {
             line(o, "No contestaron (no se sabe si tienen fallas)", mute);
             if (bad.indexOf("▸") >= 0) o.append(I18n.t("▸ Puede dejar sin AUTO HOLD.")).append("\n\n");
             if (bad.length() > 0) o.append(I18n.t("«Activa» es de ahora; «guardada» ya pasó alguna vez. Muéstrale los códigos al taller. Aquí no se borra nada."));
-            result = o.toString().trim();
+            job.result = o.toString().trim();
         } finally {
             // el motor otra vez, y comprobado: si el escáner no lo confirma, se reconecta desde cero
             if (!Cx5Tires.engine(elm) && !Cx5Tires.engine(elm)) throw new IOException("El escáner no volvió a leer el motor");
@@ -100,20 +96,21 @@ final class CarFaults {
      * Los computadores que no están en la lista: el del freno de parqueo no aparece en ninguna parte con su dirección. A cada una se le
      * pregunta solo si está («3E 00»), que no lee ni cambia nada. Se hace una vez y se recuerda. null = se interrumpió.
      */
-    private static String search(Elm elm) throws IOException {
+    private static String search(Elm elm, Cx5Scan job) throws IOException {
         StringBuilder o = new StringBuilder();
         elm.cmd("ATST19", 1500);   // 100 ms por respuesta: el que está contesta mucho antes
         try {
             for (int a = 0x700; a < 0x7C0; a++) {
-                if (moving) return null;
+                if (job.stop()) return null;
                 String id = String.format(Locale.US, "%03X", a);
                 boolean known = false;
                 for (String[] m : MODULES) if (m[0].equals(id) || Integer.parseInt(m[0], 16) + 8 == a) known = true;   // ni donde contesta otro
                 if (o.indexOf(String.format(Locale.US, "%03X ", a - 8)) >= 0) known = true;
                 if (known) continue;
-                step = id;
+
                 if (!elm.cmd("ATSH" + id, 1500).contains("OK")) continue;
-                elm.cmd(String.format(Locale.US, "ATCRA%03X", a + 8), 1500);
+                if (!elm.cmd(String.format(Locale.US, "ATCRA%03X", a + 8), 1500).contains("OK")) continue;
+                if (job.stop()) return null;
                 String r = elm.cmd("3E00", 1500);
                 if (r.contains("7E00") || r.contains("7F3E")) o.append(id).append(' ');
             }
@@ -134,19 +131,10 @@ final class CarFaults {
      * están activas (bit 0) o confirmadas (bit 3): las demás son pruebas que aún no han corrido.
      */
     static List<String> parse(String reply) {
-        StringBuilder b = new StringBuilder();
-        int len = -1;
-        for (String t : reply.split("[\\r\\n]+")) {
-            int k = t.indexOf(':');
-            if (k < 0 && t.matches("[0-9A-F]{3}")) { len = Integer.parseInt(t, 16); continue; }   // el largo del mensaje, antes de las tramas
-            b.append(t.substring(k + 1).replaceAll("[^0-9A-F]", ""));
-        }
-        String s = b.toString();
-        int i = s.indexOf("5902");
-        if (i < 0) return null;
-        if (len > 0) s = s.substring(0, Math.min(s.length(), i + 2 * len));   // lo que sobra de la última trama es relleno
+        String s = Cx5Reply.payload(reply);
+        if (s == null || !s.startsWith("5902") || s.length() < 6 || (s.length() - 6) % 8 != 0) return null;
         List<String> l = new ArrayList<String>();
-        for (i += 6; i + 8 <= s.length(); i += 8) {
+        for (int i = 6; i + 8 <= s.length(); i += 8) {
             int code = Integer.parseInt(s.substring(i, i + 4), 16), st = Integer.parseInt(s.substring(i + 6, i + 8), 16);
             if (code == 0 || (st & 0x09) == 0) continue;
             l.add("PCBU".charAt(code >> 14) + String.format(Locale.US, "%04X-", code & 0x3FFF) + s.substring(i + 4, i + 6) + " " + I18n.t((st & 1) != 0 ? "(activa)" : "(guardada)"));

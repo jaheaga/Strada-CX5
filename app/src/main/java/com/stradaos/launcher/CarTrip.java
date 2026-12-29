@@ -12,14 +12,14 @@ final class CarTrip {
 
     private static final long NEW = 30 * 60000L, STOP = 3 * 60000L;   // una parada más larga que STOP no suma tiempo
     private static double m;
-    private static long ms, movedAt, savedAt;   // movedAt: del reloj que no se puede cambiar; 0 = no se ha movido
+    private static long ms, movedAt = Long.MIN_VALUE, savedAt;   // Puede ser negativo tras reiniciar.
     private static boolean loaded;
 
     static void add(SharedPreferences p, float meters) {
         load(p);
         long now = SystemClock.elapsedRealtime();
-        if (!fresh()) { m = 0; ms = 0; movedAt = 0; }
-        if (movedAt > 0 && now - movedAt <= STOP) ms += now - movedAt;
+        if (!fresh()) { m = 0; ms = 0; movedAt = Long.MIN_VALUE; }
+        if (movedAt != Long.MIN_VALUE && now - movedAt <= STOP) ms += now - movedAt;
         movedAt = now;
         m += meters;
         if (now - savedAt < 20000) return;
@@ -35,10 +35,10 @@ final class CarTrip {
         if (ago < 0 || ago >= NEW) return;   // negativo: la fecha de la pantalla está mal y no se sabe de cuándo es
         m = p.getFloat("car_trip_m", 0);
         ms = p.getLong("car_trip_ms", 0);
-        movedAt = Math.max(1, SystemClock.elapsedRealtime() - ago);
+        movedAt = SystemClock.elapsedRealtime() - ago;
     }
 
-    static boolean fresh() { return movedAt > 0 && SystemClock.elapsedRealtime() - movedAt < NEW; }
+    static boolean fresh() { return movedAt != Long.MIN_VALUE && SystemClock.elapsedRealtime() - movedAt < NEW; }
 
     static float km() { return fresh() ? (float) (m / 1000) : 0; }
     static int minutes() { return (int) (ms / 60000); }

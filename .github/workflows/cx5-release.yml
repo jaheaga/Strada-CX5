@@ -1,4 +1,4 @@
-name: Publicar Strada CX-5
+name: Publicar StradaAuto
 
 # Al subir una etiqueta v1.Y.Z (numeración propia; las v2.* son de StradaOS): compila sin secretos, espera la aprobación del dueño (entorno «release»), firma con
 # apksigner y publica. La llave solo existe en el segundo trabajo, que no ejecuta Gradle ni código del repositorio.
@@ -79,15 +79,15 @@ jobs:
           umask 077
           KS="$RUNNER_TEMP/k.p12"; trap 'rm -f "$KS"' EXIT
           printf '%s' "$CX5_KEYSTORE_B64" | base64 -d > "$KS"
-          "$BT/apksigner" sign --ks "$KS" --ks-key-alias strada-cx5 --ks-pass env:CX5_KEYSTORE_PASSWORD --min-sdk-version 16 --out "Strada-CX5-$V.apk" unsigned.apk
-          "$BT/apksigner" verify --print-certs "Strada-CX5-$V.apk" > certs.txt 2>/dev/null
-          grep -q "SHA-256 digest: $CERT" certs.txt || { echo "::error::la firma no es la de Strada CX-5"; exit 1; }
-          "$BT/aapt" dump badging "Strada-CX5-$V.apk" | grep -q "^package: name='com.stradacx5.launcher' versionCode='[0-9]*' versionName='$V'" || { echo "::error::paquete o versión inesperados"; exit 1; }
-          sha256sum "Strada-CX5-$V.apk" | tee "Strada-CX5-$V.apk.sha256"
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias strada-cx5 --ks-pass env:CX5_KEYSTORE_PASSWORD --min-sdk-version 16 --out "StradaAuto-$V.apk" unsigned.apk
+          "$BT/apksigner" verify --print-certs "StradaAuto-$V.apk" > certs.txt 2>/dev/null
+          grep -q "SHA-256 digest: $CERT" certs.txt || { echo "::error::la firma no es la de StradaAuto"; exit 1; }
+          "$BT/aapt" dump badging "StradaAuto-$V.apk" | grep -q "^package: name='com.stradacx5.launcher' versionCode='[0-9]*' versionName='$V'" || { echo "::error::paquete o versión inesperados"; exit 1; }
+          sha256sum "StradaAuto-$V.apk" | tee "StradaAuto-$V.apk.sha256"
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh release create "v$V" "Strada-CX5-$V.apk" "Strada-CX5-$V.apk.sha256" --verify-tag --latest --title "Strada CX-5 $V" --notes-file notes.md
+          gh release create "v$V" "StradaAuto-$V.apk" "StradaAuto-$V.apk.sha256" --verify-tag --latest --title "StradaAuto $V" --notes-file notes.md

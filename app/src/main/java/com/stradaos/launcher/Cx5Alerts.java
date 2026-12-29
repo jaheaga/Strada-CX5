@@ -10,8 +10,8 @@ import android.util.Log;
 import java.util.HashMap;
 
 /**
- * Fork Strada CX-5: avisos por voz con lo que informa el carro (puertas, luces, freno de mano). Son una ayuda extra: no
- * reemplazan los del tablero y solo funcionan mientras Strada CX-5 está leyendo el GPS (en pantalla).
+ * Fork StradaAuto: avisos por voz con lo que informa el carro (puertas, luces, freno de mano). Son una ayuda extra: no
+ * reemplazan los del tablero y solo funcionan mientras StradaAuto está leyendo el GPS (en pantalla).
  */
 final class Cx5Alerts {
     static final String DOOR = "cx5_al_door", BRAKE = "cx5_al_brake", BELT = "cx5_al_belt", LIGHTS = "cx5_al_lights";
@@ -21,7 +21,7 @@ final class Cx5Alerts {
     /** Veces que se repite cada aviso mientras no cambie nada: insistir más distrae. */
     private static final int TIMES = 3;
     private static final long GAP_MS = 8000;
-    private static long lastSay;
+    private static long lastSay, lastQuery;
 
     private static TextToSpeech tts;
     private static boolean ready;
@@ -38,6 +38,14 @@ final class Cx5Alerts {
     /** Con cada velocidad del GPS y con cada cambio de puertas. kmh = NaN si no se sabe. Siempre en el hilo principal. */
     static void check(Context c, SharedPreferences p, float kmh) {
         if (Cx5Car.doors < 0) return;
+        if (!Cx5Car.live(0x02)) {
+            // cada 3 s hasta que conteste: si se pierde una respuesta, el aviso de puerta abierta no puede tardar medio minuto
+            if (kmh >= MOVING && SystemClock.elapsedRealtime() - lastQuery >= 3000) {
+                lastQuery = SystemClock.elapsedRealtime();
+                Cx5Car.askDoors();
+            }
+            return;
+        }
         int d = Cx5Car.doors & Cx5Car.ANY, f = Cx5Car.flags;
         if (d != lastDoors) times.remove(DOOR);
         if (((f ^ lastFlags) & Cx5Car.BRAKE) != 0) times.remove(BRAKE);
@@ -104,7 +112,6 @@ final class Cx5Alerts {
     private static final Runnable release = new Runnable() { public void run() { try { if (am != null) am.abandonAudioFocus(focus); } catch (Throwable ignored) { } } };
 
     private static void begin() {
-        try { tts.setLanguage(I18n.loc); } catch (Throwable ignored) { }
         String w = waiting; waiting = null;
         if (w != null) out(w);
     }
@@ -114,10 +121,11 @@ final class Cx5Alerts {
         HashMap<String, String> p = new HashMap<String, String>();
         p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
         try {
+            tts.setLanguage(I18n.loc);
             am.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);   // baja la música un momento
             ui.removeCallbacks(release);
             ui.postDelayed(release, 4000);
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
+            tts.speak(I18n.t(text), TextToSpeech.QUEUE_FLUSH, p);
         } catch (Throwable e) { Log.w("Cx5Car", "voz: " + e); }
     }
 

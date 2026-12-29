@@ -11,6 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /** Fork: la barra de apps del tema Aauto: la hora, la fecha, el estado, los botones de la persona, el del mapa y los tres fijos de abajo. Parte del tema de vickoc911 (PR #142). */
@@ -24,6 +25,7 @@ final class AautoDock {
     TextView aaMapTv;
     FrameLayout aaMapHit;
     LinearLayout aaRailList;
+    TextView aaRailClock;   // la hora de la barra de apps
 
     private FrameLayout aaMapBtn(float size) {
         FrameLayout f = aaMapHit = new FrameLayout(m), tile = new FrameLayout(m);
@@ -51,7 +53,7 @@ final class AautoDock {
         if (aaMapTv != null) aaRailName(aaMapTv, app != null ? RailNames.app(m.winLabel()) : I18n.t("Mapa"));
     }
 
-    private void aaRailName(TextView t, String name) { RailNames.fit(t, name, RailNames.SIZE * m.s * Main.FONT, (m.aaRailW - 2) * m.s); }
+    private void aaRailName(TextView t, String name) { RailNames.fit(t, name, RailNames.SIZE * m.s * Main.FONT, (m.aautoLayout.aaRailW - 2) * m.s); }
 
     /** El círculo de los botones de la barra, con su borde. */
     private GradientDrawable circle(float size) {
@@ -60,7 +62,7 @@ final class AautoDock {
         return d;
     }
 
-    /** Wi-Fi y Bluetooth, en la barra o en la fila de arriba (`Main`, sin barra). Un poco más juntos: la celda de statusIcon mide 36dp con icono de 20dp. */
+    /** Wi-Fi y Bluetooth, en la barra o en la fila de arriba (buildAautoTop, sin barra). Un poco más juntos: la celda de statusIcon mide 36dp con icono de 20dp. */
     void status(LinearLayout row) {
         m.wifiIc = m.statusIcon(row, "wifi", new Runnable() { public void run() { m.toggleWifi(); } },
             new Runnable() { public void run() { m.openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { m.openSystemSettings(); } }); } });
@@ -101,19 +103,19 @@ final class AautoDock {
         aaMapIv = null;
         aaMapTv = null;
         aaRailList = null;
-        float rw = m.aaRailW;
-        float x = m.aaRailX;
-        float y = m.aaRailY;
-        m.aautoCard(x, m.aaRailTop, rw, m.aaRailEnd - m.aaRailTop);
-        final float dateY = m.aaMapCard ? m.aaRailTop + 7 : y + 38;   // lo primero dentro de la tarjeta; sin la app del mapa, la hora también va adentro
+        float rw = m.aautoLayout.aaRailW;
+        float x = m.aautoLayout.aaRailX;
+        float y = m.aautoLayout.aaRailY;
+        AautoCard.aautoCard(m, x, m.aautoLayout.aaRailTop, rw, m.aautoLayout.aaRailEnd - m.aautoLayout.aaRailTop);
+        final float dateY = m.aautoLayout.aaMapCard ? m.aautoLayout.aaRailTop + 7 : y + 38;   // lo primero dentro de la tarjeta; sin la app del mapa, la hora también va adentro
 
         // ── 1. ARRIBA: Hora (estilo Android Auto), fecha en 2 líneas e iconos de estado ──
         // fork: un texto normal que pone updateClock (TextClock es de Android 4.2 y no seguía el ajuste de 12 o 24 horas)
-        TextView clock = m.aaRailClock = m.tv("", 20, Main.TEXT, true);
+        TextView clock = aaRailClock = m.tv("", 20, Main.TEXT, true);
         clock.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         clock.setGravity(Gravity.CENTER);
         clock.setSingleLine(true);
-        m.place(m.board, clock, x, m.aaMapCard ? Math.min(y + 8, Math.max(0, m.aaRailTop - 28)) : y + 8, rw, 28);   // con la tarjeta a la altura del mapa, encima de ella
+        m.place(m.board, clock, x, m.aautoLayout.aaMapCard ? Math.min(y + 8, Math.max(0, m.aautoLayout.aaRailTop - 28)) : y + 8, rw, 28);   // con la tarjeta a la altura del mapa, encima de ella
 
         m.dateTv = m.tv("", 11.5f, Main.SOFT, true);
         m.dateTv.setSingleLine(false);
@@ -179,7 +181,7 @@ final class AautoDock {
 
         // Un solo tamaño para todos: el que deja caber los de la lista y los tres fijos sin deslizar. Si ni apretados caben, la lista se desliza.
         final float cap = RailNames.cap(Main.FONT);       // el nombre bajo los tres botones fijos
-        final float end = m.aaMapCard ? m.aaRailEnd - 2 : m.aaRailEnd, slim = Math.min(rw, Main.RAIL * 0.6f);   // la tarjeta más ancha da aire, no íconos más grandes
+        final float end = m.aautoLayout.aaMapCard ? m.aautoLayout.aaRailEnd - 2 : m.aautoLayout.aaRailEnd, slim = Math.min(rw, Main.RAIL * 0.6f);   // la tarjeta más ancha da aire, no íconos más grandes
         final float nameH = m.dockLabels ? cap : 0;    // y bajo los demás, si están puestos en Ajustes
         final float space = end - topBound, want = Math.min((slim - 12) * ik, slim - 6), least = Math.min(want, m.dockLabels ? 33 : 38);
         float gap = 10, air = m.dockLabels ? 4 : 10;
@@ -268,5 +270,56 @@ final class AautoDock {
         sc.setFadingEdgeLength((int) (24 * m.s));
         sc.addView(list, new FrameLayout.LayoutParams(-1, (int) (listH * m.s)));
         m.place(m.board, sc, x, topBound, rw, availH);
+    }
+
+    /** La hora de la barra. */
+    void aaClock(boolean h24, Date now) {
+        // Aauto: sin «A. M. / P. M.», como en Android Auto
+        if (aaRailClock != null) {
+            String rc = I18n.sdf(h24 ? "HH:mm" : "h:mm").format(now);
+            // que quepa siempre en la barra: con 24 horas y letra grande salía «18:…»
+            float full = 20 * m.s, room = m.aautoLayout.aaRailW * m.s - 4 * m.s;
+            aaRailClock.setPadding(0, 0, 0, 0);
+            aaRailClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, full);
+            float wide = aaRailClock.getPaint().measureText(rc);
+            if (wide > room && room > 0) aaRailClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, full * room / wide * 0.98f);
+            aaRailClock.setText(rc);
+        }
+    }
+
+    /**
+     * Fila mínima de arriba, solo cuando toca: sin barra lateral (hora, fecha, cajón de apps, estado y Ajustes)
+     * o con barra pero sin la tarjeta de música (solo la hora: el estado y la fecha ya van en el rail). Con barra
+     * y música no hay fila: la hora va sobre la carátula (buildAautoMedia).
+     */
+    LinearLayout buildAautoTop() {
+        LinearLayout row = new LinearLayout(m);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBaselineAligned(false);
+        m.timeTv = m.tv("", m.vertical ? 20 : 17, Main.TEXT, true);
+        row.addView(m.timeTv);
+        if (m.noDock) {
+            m.dateTv = m.tv("", 12, Main.MUTED, false);
+            m.dateTv.setPadding((int) (10 * m.s), 0, 0, 0);
+            row.addView(m.dateTv);
+            row.addView(new View(m), new LinearLayout.LayoutParams(0, 1, 1f));
+            // Sin barra lateral: el cajón se abre desde aquí y el estado (Wi-Fi y Bluetooth) vuelve a la fila
+            FrameLayout apps = m.strokeBtn(Faro.I_APPS, 34, 18, Aauto.tile(Main.LIGHT));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (34 * m.s), (int) (34 * m.s));
+            alp.leftMargin = (int) (10 * m.s);
+            row.addView(apps, alp);
+            apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openDrawer(); } });
+            if (m.prefs.getBoolean("status_icons", true)) status(row);
+            FrameLayout gear = m.circleIcon("settings", 34, 18, 0);
+            GradientDrawable gd = m.round(Aauto.tile(Main.LIGHT), 17);
+            gd.setStroke(Math.max(1, (int) m.s), Aauto.glassEdge(Main.LIGHT));
+            gear.setBackground(gd);
+            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (34 * m.s), (int) (34 * m.s));
+            glp.leftMargin = (int) (10 * m.s);
+            row.addView(gear, glp);
+            gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openSettings(); } });
+        }
+        m.place(m.board, row, m.aautoLayout.aaTopX, m.aautoLayout.aaTopY, m.aautoLayout.aaTopW, AautoLayout.cbTopH);
+        return row;
     }
 }

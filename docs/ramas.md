@@ -1,4 +1,4 @@
-# Ramas de Strada CX-5
+# Ramas de StradaAuto
 
 - `cx5`: la principal. Solo recibe pull requests revisados y con la compilación y el emulador en verde.
 - `feat/<área>-…`, `fix/<área>-…`, `refactor/…`, `chore/…`: una sola cosa por rama; se borran al unirlas. Áreas: carro, radio, sonido, tema, mapa, perilla.
