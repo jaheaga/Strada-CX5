@@ -18,6 +18,7 @@ for V in "x264 H.264" "x265 H.265"; do set -- $V; prende $1 "-c:v lib$1 -preset 
 V=mpeg4; {
   prende $V "-c:v mpeg4"; adb logcat -c; hook camara 1; for i in $(seq 1 45); do [ -n "$(cam 'primera imagen.*')" ] && break; sleep 1; done; sleep 3; foto camara-$V 0
   L=$(cam 'primera imagen.*'); [ -n "$L" ] && echo "BIEN  | cámara $V: la encontró sola y se ve | $L" | tee -a "$R" || echo "FALLA | cámara $V: sin imagen | $(cam 'sin imagen.*|contesta.*')" | tee -a "$R"
+  adb logcat -d -v time | grep -iE 'NuPlayer|RTSP|ARTP|ASessionDesc|PacketSource|MediaCodec|CCodec|c2\.|mediaserver|media.codec|Camara' | tail -600 > "$OUT/camara-registro-$V.txt"
   [ -z "$(cam cerrada)" ] || echo "FALLA | cámara: se cerró sola estando quieto" | tee -a "$R"
   adb logcat -c
   hook video-vel:12 3; foto camara-andando 0; cerrada() { cam 'se cierra: .*|no abre: .*' | grep -q "$1"; }
@@ -33,7 +34,7 @@ V=mpeg4; {
 adb logcat -c; hook camara 3; hook camara-cae 3; foto camara-cae-1 0; pagina "se cayó el reproductor: lo dice y se cierra" "La cámara tumbó el reproductor de Android|no se vuelve a abrir sola"; [ "$(adb logcat -d -s StradaCamara:I | grep -c abierta)" = 1 ] && echo "BIEN  | cámara: no se reabre sola" | tee -a "$R" || echo "FALLA | cámara: se reabrió" | tee -a "$R"; texto Entendido 2
 hook camara 3; hook camara-cae 3; foto camara-cae-2 0; pagina "a la segunda queda apagada" "La cámara queda apagada"; texto Entendido 2
 adb logcat -c; hook camara 3; cerrada "no abre: La cámara está apagada" && echo "BIEN  | cámara apagada: el botón no la abre" | tee -a "$R" || echo "FALLA | cámara: abrió estando apagada" | tee -a "$R"
-hook ajustes:6 3; adb shell input swipe 1100 600 1100 200 600; sleep 2; foto camara-apagada 0; pagina "Ajustes dice por qué se apagó" "Se apagó sola" "Ver la cámara"; texto "Usar la cámara frontal" 1; toca 1495 $(ui | grep -oE 'text="Usar la cámara frontal"[^>]*bounds="\[[0-9]+,[0-9]+' | grep -oE '[0-9]+$' | head -1) 3; pagina "el dueño la vuelve a encender" "Ver la cámara" "Se apagó sola"
+hook ajustes:6 3; adb shell input swipe 1100 600 1100 200 600; sleep 2; foto camara-apagada 0; pagina "Ajustes dice por qué se apagó" "Se apagó sola" "Ver la cámara"; texto "Usar la cámara frontal" 3; pagina "el dueño la vuelve a encender" "Ver la cámara" "Se apagó sola"
 hook camara 14; foto camara-se-fue 0; pagina "si ya no está, la vuelve a buscar y lo dice" "No encuentro la cámara"; adb shell input keyevent BACK; sleep 2
 hook tema:claro 7; hook diseno:letra-3 6; hook camara 14; foto camara-claro-letra 0; adb shell input keyevent BACK; sleep 1; hook diseno:letra-1 6; hook tema:oscuro 7
 hook video-vel:x 2; for k in camara_ip camara_path camara_last; do hook pref:$k= 2; done; vivo "cámara frontal"
