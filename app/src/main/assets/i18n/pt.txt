@@ -2679,3 +2679,4 @@ Celular emparejado	Celular emparelhado
 El código se venció. Pide otro	O código venceu. Peça outro
 Sirve por {}	Vale por {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Atualize o StradaMobile no celular e leia o código de novo.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Olhe o celular: leia o código e, se ele pedir, permita esta rede.

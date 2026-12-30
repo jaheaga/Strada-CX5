@@ -2676,3 +2676,4 @@ Celular emparejado	手机已配对
 El código se venció. Pide otro	代码已过期，请重新获取
 Sirve por {}	有效时间 {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	请在手机上更新 StradaMobile，然后重新扫描代码。
+Mira el celular: lee el código y, si lo pide, permite esta red.	请看手机：扫描代码，如有提示，请允许此网络。

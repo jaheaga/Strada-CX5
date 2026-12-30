@@ -2677,3 +2677,4 @@ Celular emparejado	Телефон сопряжён
 El código se venció. Pide otro	Код истёк. Запросите новый
 Sirve por {}	Действует {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Обновите StradaMobile на телефоне и считайте код ещё раз.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Посмотрите на телефон: считайте код и, если он спросит, разрешите эту сеть.

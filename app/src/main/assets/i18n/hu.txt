@@ -2661,3 +2661,4 @@ Celular emparejado	Telefon párosítva
 El código se venció. Pide otro	A kód lejárt. Kérj másikat
 Sirve por {}	Érvényes: {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Frissítsd a StradaMobile-t a telefonon, és olvasd be újra a kódot.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Nézd a telefont: olvasd be a kódot, és ha kéri, engedélyezd ezt a hálózatot.

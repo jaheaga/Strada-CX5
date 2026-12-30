@@ -2655,3 +2655,4 @@ Celular emparejado	Telefon sparowany
 El código se venció. Pide otro	Kod wygasł. Poproś o nowy
 Sirve por {}	Ważny przez {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Zaktualizuj StradaMobile w telefonie i odczytaj kod ponownie.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Spójrz na telefon: odczytaj kod i, jeśli zapyta, zezwól na tę sieć.

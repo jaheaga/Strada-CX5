@@ -2680,3 +2680,4 @@ Celular emparejado	Phone paired
 El código se venció. Pide otro	The code expired. Ask for another one
 Sirve por {}	Valid for {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Update StradaMobile on the phone and scan the code again.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Look at the phone: scan the code and, if it asks, allow this network.

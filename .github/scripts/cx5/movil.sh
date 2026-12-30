@@ -18,4 +18,7 @@ hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; texto "C
 hook tema:claro 7; hook diseno:letra-3 6; hook ajustes:6 3; hook movil-qr 3; foto movil-qr-claro-letra 0; adb shell input keyevent BACK; hook diseno:letra-1 6; hook tema:oscuro 7
 hook ajustes:6 3; hook movil-qr 3; foto movil-qr-viejo 0; QR=$(zbarimg -q --raw "$(ls "$OUT"/*-movil-qr-viejo.png | tail -1)" | head -1); pkill -f movil-falso.py; python3 "$(dirname "$0")/movil-falso.py" "$QR" "Celular viejo" --sin-ec < /dev/null > "$OUT/movil-viejo.txt" 2>&1 & sleep 9
 foto movil-actualiza 0; pagina "a un StradaMobile viejo le pide actualizarse" "Actualiza StradaMobile en el celular"; adb shell input keyevent BACK; sleep 1
+hook ajustes:6 3; hook movil-qr 2; pkill -f movil-falso.py; python3 -c 'import socket
+s=socket.socket(); s.setsockopt(1,2,1); s.bind(("0.0.0.0",47630)); s.listen(5)
+while True: s.accept()[0].close()' & CIERRA=$!; sleep 8; foto movil-mira 0; pagina "si el celular cuelga sin saludar, dice que lo miren" "Mira el celular"; kill $CIERRA; adb shell input keyevent BACK; sleep 1
 pkill -f movil-falso.py; exec 7>&-; vivo "StradaMobile"

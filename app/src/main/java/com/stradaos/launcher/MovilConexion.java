@@ -25,8 +25,9 @@ final class MovilConexion {
     static final int PORT = 47630;
     static final int VERSION = 1;
     private static final int HELLO_MAX = 1024, CONNECT = 3000, ANSWER = 6000, QUIET = 65000, ALIVE = 20000;
-    /** Buscar cada vez más despacio: 5 s, 10, 20, 40 y 60. Con el QR a la vista, cada 1,5 s. */
-    private static final long FIRST = 5000, SLOWEST = 60000, PAIRING = 1500;
+    /** Buscar cada vez más despacio: 5 s, 10, 20, 40 y 60. Con el QR a la vista, cada 1,5 s. Si hay un celular que
+     *  contesta y cuelga (pide permitir esta red, o tiene la app cerrándose), nunca más de 10. */
+    private static final long FIRST = 5000, SLOWEST = 60000, NEAR = 10000, PAIRING = 1500;
 
     /** Lo que llega de un celular ya identificado, en el hilo de la conexión. Un tipo que no se conoce se ignora aquí mismo. */
     interface Oyente {
@@ -41,6 +42,11 @@ final class MovilConexion {
     static volatile Oyente oyente;
     /** El celular que leyó el código tiene un StradaMobile viejo, que no sabe emparejarse con esta pantalla. */
     static volatile boolean outdated;
+    /** Con el código a la vista, el celular está pero cuelga sin saludar: no lo ha leído, o pide permitir esta red. */
+    static volatile boolean knocked;
+
+    /** Cuánto esperar después de no lograrlo. near: había un celular. */
+    static long after(long pause, boolean near) { return Math.min(near ? NEAR : SLOWEST, pause * 2); }
 
     private static Worker worker;
     private static final ExecutorService MAIL = Executors.newSingleThreadExecutor();
@@ -108,16 +114,18 @@ final class MovilConexion {
                         return;
                     }
                     String at = red.puerta();
+                    boolean near = false;
                     if (at != null) for (MovilClaves.Phone f : l) {
                         if (!running) break;
                         int r = talk(at, f, f == o);
                         if (r == MET) { pause = FIRST; break; }
+                        near |= r == NOT_IT;
                         if (r == NOBODY) break;                 // no hay quien conteste: con las otras claves tampoco
                     }
                     synchronized (bell) {
                         if (!running) break;
-                        long w = MovilClaves.offered() != null ? PAIRING : pause;
-                        pause = Math.min(SLOWEST, pause * 2);
+                        long w = MovilClaves.offered() != null ? PAIRING : near ? Math.min(NEAR, pause) : pause;
+                        pause = after(pause, near);
                         try { bell.wait(w); } catch (InterruptedException e) { break; }
                     }
                 }
@@ -129,7 +137,7 @@ final class MovilConexion {
         /** Una sesión entera con ese celular. No se sabe cuál es hasta que contesta: si no es él, corta y se prueba con el siguiente. */
         private int talk(String at, MovilClaves.Phone f, boolean pairing) {
             Socket s = null;
-            boolean reached = false, met = false;
+            boolean reached = false, greeted = false, met = false;
             try {
                 s = sock = red.enchufe();
                 s.connect(new InetSocketAddress(at, red.puerto()), CONNECT);
@@ -144,6 +152,8 @@ final class MovilConexion {
                 MovilCifra.write(out, new JSONObject().put("v", VERSION).put("id", f.id).put("azar", MovilCifra.b64(mine))
                     .put("ec", ec == null ? null : MovilCifra.b64(MovilCifra.spki(ec))).toString().getBytes("UTF-8"));
                 JSONObject h = new JSONObject(new String(MovilCifra.read(in, HELLO_MAX), "UTF-8"));
+                greeted = true;
+                if (pairing) knocked = false;
                 byte[] theirs = MovilCifra.unb64(h.optString("azar", null), 32);
                 if (h.optInt("v") != VERSION || !f.id.equals(h.optString("id")) || theirs == null) return NOT_IT;
                 if (pairing) outdated = !h.has("ec");             // leyó el QR con una versión de antes: se dice en la ventana del código
@@ -173,6 +183,7 @@ final class MovilConexion {
                 finally { pulse.interrupt(); }
                 return MET;
             } catch (Throwable e) {                             // también lo que haga reventar al lector de JSON
+                if (pairing && reached && !greeted) knocked = true;
                 return met ? MET : reached ? NOT_IT : NOBODY;
             } finally {
                 with = null;

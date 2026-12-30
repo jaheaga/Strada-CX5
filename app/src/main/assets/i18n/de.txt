@@ -2676,3 +2676,4 @@ Celular emparejado	Handy gekoppelt
 El código se venció. Pide otro	Der Code ist abgelaufen. Fordere einen neuen an
 Sirve por {}	Gültig für {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Aktualisiere StradaMobile auf dem Handy und scanne den Code erneut.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Schau aufs Handy: Scanne den Code und erlaube dieses Netz, falls es fragt.

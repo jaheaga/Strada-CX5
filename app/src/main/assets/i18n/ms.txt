@@ -2676,3 +2676,4 @@ Celular emparejado	Telefon digandingkan
 El código se venció. Pide otro	Kod telah tamat. Minta yang lain
 Sirve por {}	Sah selama {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Kemas kini StradaMobile pada telefon dan baca kod sekali lagi.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Lihat telefon: baca kod dan, jika diminta, benarkan rangkaian ini.
