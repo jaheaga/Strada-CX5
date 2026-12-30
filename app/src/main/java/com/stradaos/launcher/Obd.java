@@ -1070,7 +1070,8 @@ public class Obd {
                 if (now - voltOffSaid < 30 * 60000L && now >= voltOffSaid) { s.level = WARN; continue; }
                 voltOffSaid = now;
                 s.level = WARN;
-                raise(s.key, WARN, "Batería baja con el motor apagado: " + s.full(), "Enciende el motor o apaga la pantalla para no descargarla.");
+                // con su propia clave: si «Voltaje bajo» acababa de sonar, este aviso no se decía y quedaba callado 30 minutos
+                raise("volt_off", WARN, "Batería baja con el motor apagado: " + s.full(), "Enciende el motor o apaga la pantalla para no descargarla.");
                 continue;
             }
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
