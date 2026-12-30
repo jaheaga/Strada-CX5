@@ -23,12 +23,21 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
     private Movil(Context c) { this.c = c; }
 
     /** Antes de Android 5 no se toca MovilCifra: le faltan clases y la app se cerraría. */
-    static boolean can() { return Main.SDK >= 21 && MovilCifra.available(); }
+    static boolean can() { return Main.SDK >= 21 && !Boolean.FALSE.equals(MovilCifra.known()); }
+
+    /** Al abrir la página: la prueba tarda y va aparte. Si esta pantalla no puede, la página se vuelve a dibujar. */
+    static void check() {
+        if (Main.SDK < 21 || MovilCifra.known() != null) return;
+        new Thread("stradamobile-cifra") { @Override public void run() {
+            if (!MovilCifra.available()) new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { if (onChange != null) onChange.run(); } });
+        } }.start();
+    }
 
     /** Al volver al inicio, al emparejar y al cambiar algo. Sin celulares no hace nada. */
     static void start(Context c) {
         if (!can()) return;
         Context app = c.getApplicationContext();
+        if (MovilClaves.offered() == null && MovilClaves.all(app).isEmpty()) return;
         if (one == null) one = new Movil(app);
         MovilConexion.oyente = one;
         String v = "";
