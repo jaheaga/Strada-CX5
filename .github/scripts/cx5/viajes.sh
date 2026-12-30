@@ -21,10 +21,13 @@ celular() { rm -f "$FIFO"; mkfifo "$FIFO"; python3 "$HERE/movil-falso.py" "$QR" 
 apaga() { adb logcat -c; adb shell "am broadcast -a com.unisound.intent.action.DO_SHUTDOWN >/dev/null; am broadcast -a com.unisound.intent.action.ACC_OFF >/dev/null; sleep 0.4; am force-stop $P; ${1:-true}; sleep 9.6; am broadcast -a com.unisound.intent.action.DO_SLEEP >/dev/null; sleep 0.4; am force-stop $P; input keyevent KEYCODE_SLEEP"; }
 prende() { adb shell "input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; am start -n $A" >/dev/null; sleep "${1:-12}"; }
 
+# otro ensayo puede tener ocupado el puerto del celular: con MOVIL_PUERTO=47631 este usa el suyo, desviándolo dentro del emulador
+if [ -n "$MOVIL_PUERTO" ]; then adb root >/dev/null; sleep 4; adb wait-for-device; adb shell "iptables -t nat -F OUTPUT; iptables -t nat -A OUTPUT -p tcp --dport 47630 -j DNAT --to-destination 10.0.2.2:$MOVIL_PUERTO" || { echo "FALLA | no se pudo desviar el puerto" | tee -a "$R"; exit 1; }; fi
 adb uninstall "$P" >/dev/null 2>&1; adb install -r -g "$APK" | tail -1; adb shell cmd package set-home-activity "$A" >/dev/null
 adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 12; hook idioma:es 5; hook tema:cristal 8
-hook ajustes:6 3; hook movil-qr 3; adb exec-out screencap -p > "$OUT/qr.png"; QR=$(zbarimg -q --raw "$OUT/qr.png" | head -1); adb shell input keyevent BACK
+hook ajustes:6 3; hook movil-qr 3; adb exec-out screencap -p > "$OUT/qr.png"; QR=$(zbarimg -q --raw "$OUT/qr.png" | head -1)
 celular; espera_por 'oye hola' "$CEL"; mira $? "el celular de mentira queda conectado"
+adb shell input keyevent BACK; sleep 2   # después: cerrar la ventana antes cancela el emparejamiento
 hook pref:obd_speed_demo=true 2; hook obd-demo 25; hook ajustes:0 10
 
 adb shell input keyevent HOME; sleep 25; M0=$(dato launcher car_trip_m); mayor "$M0" 0; mira $? "a la vista, el viaje se va sumando" "$M0 m"
