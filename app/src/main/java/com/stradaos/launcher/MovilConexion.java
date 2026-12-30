@@ -24,7 +24,7 @@ import java.util.concurrent.Executors;
 final class MovilConexion {
     static final int PORT = 47630;
     static final int VERSION = 1;
-    private static final int HELLO_MAX = 4096, CONNECT = 3000, ANSWER = 6000, QUIET = 65000, ALIVE = 20000;
+    private static final int HELLO_MAX = 1024, CONNECT = 3000, ANSWER = 6000, QUIET = 65000, ALIVE = 20000;
     /** Buscar cada vez más despacio: 5 s, 10, 20, 40 y 60. Con el QR a la vista, cada 1,5 s. */
     private static final long FIRST = 5000, SLOWEST = 60000, PAIRING = 1500;
 
@@ -139,7 +139,7 @@ final class MovilConexion {
                 JSONObject h = new JSONObject(new String(MovilCifra.read(in, HELLO_MAX), "UTF-8"));
                 byte[] theirs = MovilCifra.unb64(h.optString("azar", null), 32);
                 if (h.optInt("v") != VERSION || !f.id.equals(h.optString("id")) || theirs == null) return NOT_IT;
-                synchronized (this) { cifra = new MovilCifra(f.key, theirs, mine, true); n = 0; }
+                synchronized (this) { cifra = new MovilCifra(f.key, mine, theirs, true); n = 0; }
                 Oyente o = oyente;
                 JSONArray does = new JSONArray();
                 if (o != null) for (String x : o.funciones()) does.put(x);
@@ -153,9 +153,7 @@ final class MovilConexion {
                 if (!pairing) MovilClaves.seen(c, f.id, name.length() > 0 ? name : null);
                 met = true;
                 with = f.id;
-                boolean beats = d != null && String.valueOf(d.optJSONArray("funciones")).contains("\"vivo\"");
-                s.setSoTimeout(beats ? QUIET : 0);
-                s.setKeepAlive(true);
+                s.setSoTimeout(QUIET);
                 tell();
                 Thread pulse = pulse(s);
                 try { while (running) hear(f.id, new JSONObject(new String(cifra.open(MovilCifra.read(in, MovilCifra.MAX)), "UTF-8"))); }

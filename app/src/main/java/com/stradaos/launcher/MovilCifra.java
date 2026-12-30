@@ -12,18 +12,18 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * Fork: el cifrado de StradaMobile (docs/PROTOCOLO.md de ese repositorio, v1): HKDF-SHA256 y tramas AES-256-GCM con un contador por
+ * Fork: el cifrado de StradaMobile (docs/PROTOCOLO.md de ese repositorio, v1 con sus precisiones): HKDF-SHA256 y tramas AES-256-GCM con un contador por
  * dirección. No importa nada de Android, para probarlo en la JVM. AES-GCM viene en Android desde la 5.0: antes, la función no está.
  */
 final class MovilCifra {
     static final int MAX = 1 << 20;            // una trama, cifrada y con su sello
     static final int TAG = 16;
-    static final String TO_CAR = "stradamobile v1 a>c", TO_PHONE = "stradamobile v1 c>a";
+    static final String TO_PHONE = "stradamobile v1 a>c", TO_CAR = "stradamobile v1 c>a";
 
     private final SecretKeySpec out, in;
     private long sent, got;
 
-    /** a: el azar del celular (la app); c: el del carro. */
+    /** a: el azar de la pantalla, que es la que llama; c: el del celular. */
     MovilCifra(byte[] k, byte[] a, byte[] c, boolean car) throws GeneralSecurityException {
         byte[] salt = new byte[a.length + c.length];
         System.arraycopy(a, 0, salt, 0, a.length);
