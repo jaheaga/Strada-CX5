@@ -11,7 +11,7 @@ import android.widget.TextView;
 /** Fork: la ventana para escribir un PIN con teclas grandes, sin el teclado de Android. También se usa con la perilla. */
 final class PinPad {
     interface Done {
-        /** Llega con todos los números. Devuelve null para cerrar la ventana, o lo que hay que decir para volver a pedirlo. */
+        /** Al tocar OK, con 4 a 8 números. Devuelve null para cerrar la ventana, o lo que hay que decir para volver a pedirlo. */
         String pin(String pin);
     }
 
@@ -52,13 +52,12 @@ final class PinPad {
         LinearLayout keys = new LinearLayout(m);
         keys.setOrientation(LinearLayout.VERTICAL);
         final AlertDialog[] d = new AlertDialog[1];
-        String[][] rows = {{"1", "2", "3"}, {"4", "5", "6"}, {"7", "8", "9"}, {"", "0", "⌫"}};
+        String[][] rows = {{"1", "2", "3"}, {"4", "5", "6"}, {"7", "8", "9"}, {"OK", "0", "⌫"}};
         for (String[] r : rows) {
             LinearLayout line = new LinearLayout(m);
             for (final String k : r) {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(74), px(58));
                 lp.setMargins(px(4), px(4), px(4), px(4));
-                if (k.length() == 0) { line.addView(new View(m), lp); continue; }
                 TextView b = m.tv("", 23, Main.TEXT, true);
                 b.setText(k);
                 b.setGravity(Gravity.CENTER);
@@ -79,9 +78,9 @@ final class PinPad {
 
     private void key(String k, Done done, AlertDialog d) {
         if ("⌫".equals(k)) { if (typed.length() > 0) typed.setLength(typed.length() - 1); }
-        else if (typed.length() < Prestado.PIN) typed.append(k);
+        else if (!"OK".equals(k)) { if (typed.length() < Prestado.LONG) typed.append(k); }
         paint();
-        if (typed.length() < Prestado.PIN) return;
+        if (!"OK".equals(k) || typed.length() < Prestado.SHORT) return;
         String again = done.pin(typed.toString());
         if (again == null) { try { d.dismiss(); } catch (Throwable ignored) { } return; }
         typed.setLength(0);
@@ -93,7 +92,7 @@ final class PinPad {
     /** Los puntos no dicen los números: quien va al lado no los lee. */
     private void paint() {
         StringBuilder o = new StringBuilder();
-        for (int i = 0; i < Prestado.PIN; i++) o.append(i > 0 ? "  " : "").append(i < typed.length() ? "●" : "○");
+        for (int i = 0; i < Math.max(Prestado.SHORT, typed.length()); i++) o.append(i > 0 ? " " : "").append(i < typed.length() ? "●" : "○");
         dots.setText(o);
     }
 }

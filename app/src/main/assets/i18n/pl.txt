@@ -2645,20 +2645,16 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	Pożycz auto
 Presté el carro	Pożyczyłem auto
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Ukrywa cele, imię, dokumenty i ustawienia, dopóki nie wpiszesz PIN-u
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Twoje cele, imię, etykieta, dokumenty i ustawienia StradaAuto zostaną ukryte. Trasa się zatrzyma, a przejazdy innej osoby nie będą zapisywane.\n\nWaze, muzyka i inne aplikacje się nie zmieniają: jeśli mają twoje konto, nadal je widać.\n\nKończy się PIN-em, który teraz wybierzesz. Jeśli go zapomnisz, trzeba usunąć dane StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Twoje cele, imię, etykieta, dokumenty i ustawienia StradaAuto zostaną ukryte. Trasa się zatrzyma, a przejazdy innej osoby nie będą zapisywane.\n\nWaze, muzyka i inne aplikacje się nie zmieniają: jeśli mają twoje konto, nadal je widać.\n\nKończy się PIN-em z 4 do 8 cyfr. Jeśli go zapomnisz, trzeba usunąć dane StradaAuto.
 Escoger el PIN	Wybierz PIN
 PIN para terminar	PIN do zakończenia
-Escoge cuatro números	Wybierz cztery cyfry
 Escríbelo otra vez	Wpisz jeszcze raz
-No coinciden. Escoge cuatro números	Nie pasują. Wybierz cztery cyfry
 No se pudo empezar	Nie udało się rozpocząć
 El carro quedó prestado	Auto jest teraz pożyczone
 El carro está prestado	Auto jest pożyczone
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	Ustawienia i dane właściciela są ukryte. Kończy się z jego telefonu.
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Ustawienia i dane właściciela są ukryte. Kończy się jego PIN-em.
 Terminar con el PIN	Zakończ PIN-em
 PIN del dueño	PIN właściciela
-Escribe los cuatro números	Wpisz cztery cyfry
 Ese no es	To nie ten
 Demasiados intentos. Prueba otra vez en {} min	Za dużo prób. Spróbuj ponownie za {} min
 Mientras estuvo prestado	Gdy było pożyczone
@@ -2666,3 +2662,8 @@ No se registró ningún recorrido.	Nie zapisano żadnej jazdy.
 Andando	Jazda
 Viajes	Przejazdy
 Carro prestado	Auto pożyczone
+Escoge de 4 a 8 números y toca OK	Wybierz od 4 do 8 cyfr i dotknij OK
+No coinciden. Escoge de 4 a 8 números y toca OK	Nie pasują. Wybierz od 4 do 8 cyfr i dotknij OK
+Escríbelo y toca OK	Wpisz go i dotknij OK
+Prestarlo	Pożycz
+Cambiar el PIN	Zmień PIN

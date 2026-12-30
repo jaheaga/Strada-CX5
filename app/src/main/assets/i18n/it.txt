@@ -2666,20 +2666,16 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	Prestare l'auto
 Presté el carro	Ho prestato l'auto
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Nasconde destinazioni, nome, documenti e impostazioni finché non inserisci il PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Destinazioni, nome, etichetta, documenti e impostazioni di StradaAuto vengono nascosti. Il percorso si ferma e non si salva dove va chi la usa.\n\nWaze, la musica e le altre app non cambiano: se hanno il tuo account, resta visibile.\n\nTermina con un PIN che scegli ora. Se lo dimentichi, bisogna cancellare i dati di StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Destinazioni, nome, etichetta, documenti e impostazioni di StradaAuto vengono nascosti. Il percorso si ferma e non si salva dove va chi la usa.\n\nWaze, la musica e le altre app non cambiano: se hanno il tuo account, resta visibile.\n\nTermina con un PIN da 4 a 8 cifre. Se lo dimentichi, bisogna cancellare i dati di StradaAuto.
 Escoger el PIN	Scegli il PIN
 PIN para terminar	PIN per terminare
-Escoge cuatro números	Scegli quattro cifre
 Escríbelo otra vez	Inseriscilo di nuovo
-No coinciden. Escoge cuatro números	Non coincidono. Scegli quattro cifre
 No se pudo empezar	Impossibile iniziare
 El carro quedó prestado	L'auto ora è in prestito
 El carro está prestado	L'auto è in prestito
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	Le impostazioni e i dati del proprietario sono nascosti. Termina dal suo telefono.
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Le impostazioni e i dati del proprietario sono nascosti. Termina con il suo PIN.
 Terminar con el PIN	Termina con il PIN
 PIN del dueño	PIN del proprietario
-Escribe los cuatro números	Inserisci le quattro cifre
 Ese no es	Non è quello
 Demasiados intentos. Prueba otra vez en {} min	Troppi tentativi. Riprova tra {} min
 Mientras estuvo prestado	Durante il prestito
@@ -2687,3 +2683,8 @@ No se registró ningún recorrido.	Nessun percorso registrato.
 Andando	In marcia
 Viajes	Viaggi
 Carro prestado	Auto in prestito
+Escoge de 4 a 8 números y toca OK	Scegli da 4 a 8 cifre e tocca OK
+No coinciden. Escoge de 4 a 8 números y toca OK	Non coincidono. Scegli da 4 a 8 cifre e tocca OK
+Escríbelo y toca OK	Inseriscilo e tocca OK
+Prestarlo	Prestala
+Cambiar el PIN	Cambia il PIN

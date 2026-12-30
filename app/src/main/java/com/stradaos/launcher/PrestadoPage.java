@@ -30,14 +30,14 @@ final class PrestadoPage {
         }
     }
 
-    /** Solo la versión de pruebas: prestado:1234 empieza, prestado:fin=1234 prueba el PIN, prestado:fila abre la ventana de empezar. */
+    /** Solo la versión de pruebas: prestado:1234 empieza, prestado:otra empieza con el PIN guardado, prestado:fin=1234 prueba el PIN, prestado:fila abre la ventana de empezar. */
     static void test(Main m, String v) {
         if ("fila".equals(v)) start(m);
         else if ("pin".equals(v)) finish(m);
         else if ("escoger".equals(v)) choose(m);
         else if ("andar".equals(v)) for (int i = 0; i < 3; i++) Prestado.rode(4200, 11 * 60000L, i == 1);
         else if (v.startsWith("fin=")) { if (Prestado.tryPin(m, v.substring(4)) == Prestado.OK) { changed(m); summary(m); } }
-        else if (Prestado.start(m, v)) changed(m);
+        else if (Prestado.start(m, "otra".equals(v) ? null : v)) changed(m);
         android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m).length() + " etiqueta=" + Prestado.tag(m).length()
             + " recientes=" + Nav.recents(m).size() + " favoritos=" + Nav.favorites(m).size() + " casa=" + (Nav.savedPlace(m, "nav_home") != null) + " ruta=" + (Nav.active != null)
             + " espera=" + (Prestado.holdMs(m) + 999) / 1000);
@@ -46,20 +46,29 @@ final class PrestadoPage {
     // ── empezar ──
 
     private static void start(final Main m) {
-        new TB(m, Main.dlg()).setTitle("Presté el carro")
-            .setMessage("Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.")
-            .setPositiveButton("Escoger el PIN", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { choose(m); } })
-            .setNegativeButton("Cancelar", null).show();
+        boolean has = Prestado.hasPin(m);
+        TB b = new TB(m, Main.dlg());
+        b.setTitle("Presté el carro").setMessage(ABOUT).setNegativeButton("Cancelar", null);
+        DialogInterface.OnClickListener other = new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { choose(m); } };
+        if (has) b.setPositiveButton("Prestarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { go(m, null); } }).setNeutralButton("Cambiar el PIN", other);
+        else b.setPositiveButton("Escoger el PIN", other);
+        b.show();
+    }
+
+    private static final String ABOUT = "Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.";
+
+    private static void go(Main m, String pin) {
+        if (!Prestado.start(m, pin)) { m.toast("No se pudo empezar"); return; }
+        changed(m);
+        m.toast("El carro quedó prestado");
     }
 
     private static void choose(final Main m) {
         final String[] first = {null};
-        PinPad.ask(m, "PIN para terminar", "Escoge cuatro números", new PinPad.Done() { public String pin(String pin) {
+        PinPad.ask(m, "PIN para terminar", "Escoge de 4 a 8 números y toca OK", new PinPad.Done() { public String pin(String pin) {
             if (first[0] == null) { first[0] = pin; return I18n.t("Escríbelo otra vez"); }
-            if (!first[0].equals(pin)) { first[0] = null; return I18n.t("No coinciden. Escoge cuatro números"); }
-            if (!Prestado.start(m, pin)) { m.toast("No se pudo empezar"); return null; }
-            changed(m);
-            m.toast("El carro quedó prestado");
+            if (!first[0].equals(pin)) { first[0] = null; return I18n.t("No coinciden. Escoge de 4 a 8 números y toca OK"); }
+            go(m, pin);
             return null;
         } });
     }
@@ -75,12 +84,10 @@ final class PrestadoPage {
         m.settingsView.setClickable(true);
         m.settingsCat = Main.C_VEHICLE;
         m.board.setVisibility(View.INVISIBLE);
-        boolean phone = Prestado.byPhone(m);
         Aviso a = new Aviso(m);
-        a.say("El carro está prestado", phone ? "Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular."
-            : "Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.", true);
+        a.say("El carro está prestado", "Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.", true);
         a.button("Volver al inicio", true, new Runnable() { public void run() { m.closeSettings(); } });
-        if (!phone) a.button("Terminar con el PIN", false, new Runnable() { public void run() { finish(m); } });
+        a.button("Terminar con el PIN", false, new Runnable() { public void run() { finish(m); } });
         a.in(m.settingsView);
         m.root.addView(m.settingsView, new FrameLayout.LayoutParams(-1, -1));
         return true;
@@ -100,7 +107,7 @@ final class PrestadoPage {
 
     private static void finish(final Main m) {
         String wait = hold(m);
-        PinPad.ask(m, "PIN del dueño", wait != null ? wait : I18n.t("Escribe los cuatro números"), new PinPad.Done() { public String pin(String pin) {
+        PinPad.ask(m, "PIN del dueño", wait != null ? wait : I18n.t("Escríbelo y toca OK"), new PinPad.Done() { public String pin(String pin) {
             int r = Prestado.tryPin(m, pin);
             if (r == Prestado.OK) { changed(m); summary(m); return null; }
             String w = hold(m);

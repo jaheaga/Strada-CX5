@@ -53,7 +53,7 @@ public class Check {
   Context c=new Context();SharedPreferences main=c.getSharedPreferences("launcher",0);
   main.edit().putString("user_name","Prueba").putString("car_tag","ABC").apply();
   ok("starts off",!Prestado.on(c)&&Prestado.takeSummary(c)==null);
-  ok("bad PINs refused",!Prestado.start(c,"")&&!Prestado.start(c,"123")&&!Prestado.start(c,"12345")&&!Prestado.start(c,"12a4")&&!Prestado.start(c,"١٢٣٤")&&!Prestado.on(c));
+  ok("bad PINs refused",!Prestado.start(c,"")&&!Prestado.start(c,"123")&&!Prestado.start(c,"123456789")&&!Prestado.start(c,null)&&!Prestado.start(c,"12a4")&&!Prestado.start(c,"١٢٣٤")&&!Prestado.on(c));
   ok("starts and tells",Prestado.start(c,"4071")&&Prestado.on(c)&&TemaProvider.told==1);
   ok("deletes nothing",main.getString("user_name","").equals("Prueba"));
   ok("the PIN is not written anywhere",!c.files.toString().contains("4071"));
@@ -77,10 +77,11 @@ public class Check {
   Prestado.Summary s=Prestado.takeSummary(c);
   ok("summary: 2 trips, 13,8 km, 15 min",s.trips==2&&Math.abs(s.km-13.751f)<0.01&&s.ms/60000==15);
   ok("told only once",Prestado.takeSummary(c)==null);
-  ok("the PIN is gone",!c.files.get("prestado").containsKey("pin"));
+  ok("the PIN is kept for next time, only its hash",Prestado.hasPin(c)&&!c.files.toString().contains("4071"));
+  ok("lend again with the same PIN",Prestado.start(c,null)&&Prestado.tryPin(c,"4072")==Prestado.WRONG&&Prestado.tryPin(c,"4071")==Prestado.OK&&Prestado.takeSummary(c)!=null);
+  ok("another PIN, eight digits",Prestado.start(c,"12345678")&&Prestado.tryPin(c,"4071")==Prestado.WRONG&&Prestado.tryPin(c,"1234567")==Prestado.WRONG&&Prestado.tryPin(c,"12345678")==Prestado.OK);
   CarTrip.add(main,500);ok("driving afterwards is not counted",!c.files.get("prestado").containsKey("m"));
-  ok("from the phone there is no PIN to guess",Prestado.start(c,null)&&Prestado.byPhone(c)&&Prestado.tryPin(c,"0000")==Prestado.WRONG&&Prestado.on(c));
-  Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
+  Prestado.start(c,null);Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
  }
 }
 JAVA

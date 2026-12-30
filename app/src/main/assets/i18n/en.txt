@@ -2670,20 +2670,16 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	Lend the car
 Presté el carro	I lent the car
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Hides your destinations, your name, the paperwork and the settings until you enter your PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Your destinations, name, tag, paperwork and StradaAuto's settings are hidden. The route stops, and where the other driver goes isn't saved.\n\nWaze, music and other apps don't change: if they have your account, it can still be seen.\n\nIt ends with a PIN you choose now. If you forget it, the only way out is to clear StradaAuto's data.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Your destinations, name, tag, paperwork and StradaAuto's settings are hidden. The route stops, and where the other driver goes isn't saved.\n\nWaze, music and other apps don't change: if they have your account, it can still be seen.\n\nIt ends with a PIN of 4 to 8 digits. If you forget it, the only way out is to clear StradaAuto's data.
 Escoger el PIN	Choose the PIN
 PIN para terminar	PIN to end it
-Escoge cuatro números	Choose four digits
 Escríbelo otra vez	Enter it again
-No coinciden. Escoge cuatro números	They don't match. Choose four digits
 No se pudo empezar	Couldn't start
 El carro quedó prestado	The car is now on loan
 El carro está prestado	The car is on loan
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	The owner's settings and personal data are hidden. It ends from their phone.
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	The owner's settings and personal data are hidden. It ends with their PIN.
 Terminar con el PIN	End with the PIN
 PIN del dueño	Owner's PIN
-Escribe los cuatro números	Enter the four digits
 Ese no es	That's not it
 Demasiados intentos. Prueba otra vez en {} min	Too many tries. Try again in {} min
 Mientras estuvo prestado	While it was on loan
@@ -2691,3 +2687,8 @@ No se registró ningún recorrido.	No driving was recorded.
 Andando	Driving
 Viajes	Trips
 Carro prestado	Car on loan
+Escoge de 4 a 8 números y toca OK	Choose 4 to 8 digits and tap OK
+No coinciden. Escoge de 4 a 8 números y toca OK	They don't match. Choose 4 to 8 digits and tap OK
+Escríbelo y toca OK	Enter it and tap OK
+Prestarlo	Lend it
+Cambiar el PIN	Change the PIN

@@ -2666,20 +2666,16 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	Prêter la voiture
 Presté el carro	J'ai prêté la voiture
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Masque tes destinations, ton nom, les papiers et les réglages jusqu'à ce que tu saisisses ton PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Tes destinations, ton nom, l'étiquette, les papiers et les réglages de StradaAuto sont masqués. L'itinéraire s'arrête et les trajets de l'autre conducteur ne sont pas enregistrés.\n\nWaze, la musique et les autres applis ne changent pas : si ton compte y est, il reste visible.\n\nCela se termine avec un PIN que tu choisis maintenant. Si tu l'oublies, il faut effacer les données de StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Tes destinations, ton nom, l'étiquette, les papiers et les réglages de StradaAuto sont masqués. L'itinéraire s'arrête et les trajets de l'autre conducteur ne sont pas enregistrés.\n\nWaze, la musique et les autres applis ne changent pas : si ton compte y est, il reste visible.\n\nCela se termine avec un PIN de 4 à 8 chiffres. Si tu l'oublies, il faut effacer les données de StradaAuto.
 Escoger el PIN	Choisir le PIN
 PIN para terminar	PIN pour terminer
-Escoge cuatro números	Choisis quatre chiffres
 Escríbelo otra vez	Saisis-le à nouveau
-No coinciden. Escoge cuatro números	Ils ne correspondent pas. Choisis quatre chiffres
 No se pudo empezar	Impossible de commencer
 El carro quedó prestado	La voiture est maintenant prêtée
 El carro está prestado	La voiture est prêtée
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	Les réglages et les données du propriétaire sont masqués. Cela se termine depuis son téléphone.
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Les réglages et les données du propriétaire sont masqués. Cela se termine avec son PIN.
 Terminar con el PIN	Terminer avec le PIN
 PIN del dueño	PIN du propriétaire
-Escribe los cuatro números	Saisis les quatre chiffres
 Ese no es	Ce n'est pas le bon
 Demasiados intentos. Prueba otra vez en {} min	Trop d'essais. Réessaie dans {} min
 Mientras estuvo prestado	Pendant le prêt
@@ -2687,3 +2683,8 @@ No se registró ningún recorrido.	Aucun trajet enregistré.
 Andando	En route
 Viajes	Trajets
 Carro prestado	Voiture prêtée
+Escoge de 4 a 8 números y toca OK	Choisis 4 à 8 chiffres et touche OK
+No coinciden. Escoge de 4 a 8 números y toca OK	Ils ne correspondent pas. Choisis 4 à 8 chiffres et touche OK
+Escríbelo y toca OK	Saisis-le et touche OK
+Prestarlo	La prêter
+Cambiar el PIN	Changer le PIN
