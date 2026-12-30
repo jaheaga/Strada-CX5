@@ -218,15 +218,11 @@ for MODO in oscuro claro; do
   hook ajustes:12 4; pagina "$MODO: el gancho 12 abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
   hook fallas 4; pagina "$MODO: el gancho de fallas abre la revisión" "$VOLVER|Fallas de todo el carro" "Escáner OBD-II"
   hook ajustes:0 3; toca 1607 630 3; foto $MODO-tarjeta-carro 0; pagina "$MODO: la tarjeta del inicio abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
-  hook ajustes:0 3; hook cajon 3; foto $MODO-cajon
-  # el título y «Cerrar» empiezan debajo de los 59 px de la barra de Android
-  ui | python3 -c '
-import re,sys
-t=sys.stdin.read(); y={}
-for n in re.findall(r"<node [^>]+>",t):
-    b=re.search(r" bounds=\"\[\d+,(\d+)\]",n); x=re.search(r" text=\"([^\"]*)\"",n)
-    if b and x and (x.group(1)=="Aplicaciones" or x.group(1).startswith("Cerrar")): y[x.group(1)[:12]]=int(b.group(1))
-ok=len(y)==2 and all(v>=59 for v in y.values()); print(("BIEN " if ok else "FALLA")+" | '"$MODO"': el cajón no queda debajo de la barra | "+str(y))' | tee -a "$R"
+  hook ajustes:0 3; adb logcat -c; hook cajon 4; foto $MODO-cajon
+  # el título y los botones empiezan debajo de los 59 px de la barra de Android; lo dice la app: con la canción moviéndose detrás, uiautomator no ve el cajón
+  C=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'cajon=[0-9]+/[0-9]+' | tail -1); Y=${C#cajon=}
+  if [ -n "$C" ] && [ "${Y%/*}" -ge 59 ] && [ "${Y#*/}" -ge 59 ]; then echo "BIEN  | $MODO: el cajón no queda debajo de la barra | $C" | tee -a "$R"
+  else echo "FALLA | $MODO: el cajón no queda debajo de la barra | ${C:-no se vio el cajón}" | tee -a "$R"; fi
   adb shell input keyevent BACK; sleep 2
   hora "$MODO: una sola hora con el mapa propio"; tarjeta "$MODO: el mapa propio mide lo mismo que la app del mapa"; foto $MODO-mapa-propio; hook ventana:cambiar 6
   vivo "$MODO: final"

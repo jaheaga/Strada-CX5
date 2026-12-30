@@ -73,6 +73,16 @@ final class BarWatch implements Runnable {
         if (m.drawer.getPaddingTop() != r) m.drawer.setPadding(0, r, 0, 0);
     }
 
+    /** Para las pruebas: dónde quedan en la pantalla el título del cajón y sus botones, ya abierto. */
+    void drawerTop() {
+        m.h.postDelayed(new Runnable() { public void run() {
+            if (m.drawer == null || m.drawer.getChildCount() < 2) return;
+            int[] a = new int[2], b = new int[2];
+            m.drawer.getChildAt(0).getLocationOnScreen(a); m.drawer.getChildAt(1).getLocationOnScreen(b);
+            android.util.Log.i("StradaVentana", "cajon=" + a[1] + "/" + b[1]);
+        } }, 1500);
+    }
+
     private void clock(int v) {
         if (m.aautoDock.aaRailClock == null || m.aautoDock.aaRailClock.getVisibility() == v) return;
         m.aautoDock.aaRailClock.setVisibility(v);
