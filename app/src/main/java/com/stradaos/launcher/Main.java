@@ -104,7 +104,7 @@ public class Main extends Activity {
 
     private FrameLayout root;
     FrameLayout board;
-    private FrameLayout drawer;
+    FrameLayout drawer;
     float s = 1f;
     private int builtW, builtH;
     /** Ancho extra (en unidades de 1024x600) en pantallas más anchas. */
@@ -913,7 +913,7 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
-                else if ("cajon".equals(v)) openDrawer();
+                else if ("cajon".equals(v)) { openDrawer(); barWatch.drawerTop(); }
                 // 2.56 (#141, #155): accesos propios. acceso-apps | acceso-pantallas:PAQUETE | acceso-nuevo | acceso-ajustes | acceso-borrar |
                 // acceso-crear:NOMBRE:PAQUETE/ACTIVIDAD (con su ícono) | acceso-otra:PAQUETE/ACTIVIDAD (se lo pide a la app) |
                 // acceso-abrir:NOMBRE | acceso-barra:N:NOMBRE | acceso-editar:NOMBRE | acceso-menu:NOMBRE
@@ -7180,7 +7180,7 @@ public class Main extends Activity {
     boolean winWant, winShown, winStarted, winHeld;
     private String winLast;                 // la app que está en la ventana
     private android.graphics.Rect winSent;
-    private long winAt, winOtherAt, winTouchAt;
+    long winAt; private long winOtherAt, winTouchAt;
     private int winFails, winOpens;
     private FrameLayout winBtn;
     private boolean winBtnApp;              // qué muestra el botón: la app (estamos en nuestro mapa) o el mapa
@@ -7476,7 +7476,7 @@ public class Main extends Activity {
         super.onStart();
         winStarted = true;
         AppSource.shown();
-        barWatch.run();
+        barWatch.back();
         if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         h.removeCallbacks(winExplain);
@@ -18647,7 +18647,7 @@ public class Main extends Activity {
     final AautoPerilla aautoPerilla = new AautoPerilla(this);
     private final UpdTick updTick = new UpdTick(this);
     private final CarLinks carLinks = new CarLinks(this);
-    private final BarWatch barWatch = new BarWatch(this);
+    final BarWatch barWatch = new BarWatch(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     void renderAautoWx() { aautoWx.renderAautoWx(weatherNow, weatherNow != null ? deg(weatherNow.temp) : null); }
@@ -22142,6 +22142,7 @@ public class Main extends Activity {
         drawer = new FrameLayout(this);
         drawer.setBackgroundColor((BG & 0x00FFFFFF) | 0xF5000000);
         drawer.setClickable(true);
+        drawer.setPadding(0, barWatch.room(), 0, 0);   // fork: con la barra de Android a la vista, el título y «Cerrar» quedaban debajo
 
         TextView title = tv("Aplicaciones", 20, TEXT, true);
         title.setSingleLine(false);

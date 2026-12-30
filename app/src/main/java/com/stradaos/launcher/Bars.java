@@ -33,6 +33,16 @@ class Bars {
         return in != null && in.isVisible(WindowInsets.Type.statusBars());
     }
 
+    /** Fork: «r» corre apenas Android muestra o quita una barra, antes de dibujar. No cambia el espacio que deja la ventana. */
+    static void watch(Window w, final Runnable r) {
+        w.getDecorView().setOnApplyWindowInsetsListener(new android.view.View.OnApplyWindowInsetsListener() {
+            public WindowInsets onApplyWindowInsets(android.view.View v, WindowInsets in) {
+                r.run();
+                return v.onApplyWindowInsets(in);
+            }
+        });
+    }
+
     static void navigation(Window w, boolean hide) {
         WindowInsetsController c = w.getInsetsController();
         if (c == null) return;
