@@ -47,7 +47,7 @@ public class ObdService extends Service implements Obd.Listener {
     @Override public IBinder onBind(Intent intent) { return null; }
 
     @Override public void onObd() {
-        long now = System.currentTimeMillis();
+        long now = android.os.SystemClock.elapsedRealtime();
         if (now - lastNotif < 3000) return;      // la notificación no necesita cada lectura
         lastNotif = now;
         try { ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).notify(ID, build()); } catch (Throwable ignored) { }

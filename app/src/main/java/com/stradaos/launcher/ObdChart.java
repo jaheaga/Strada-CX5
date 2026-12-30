@@ -87,7 +87,7 @@ public class ObdChart extends View implements Obd.Listener {
         bg.setColor(Main.CARD);
         r.set(0, 0, w, h);
         c.drawRoundRect(r, px(16), px(16), bg);
-        long now = System.currentTimeMillis();
+        long now = android.os.SystemClock.elapsedRealtime();
         int n = s.since(now - win, vs, ts);
         for (int i = 0; i < n; i++) vs[i] = s.disp(vs[i]);         // todo el gráfico, en la unidad que se ve
         float sMin = Math.min(s.disp(s.min), s.disp(s.max)), sMax = Math.max(s.disp(s.min), s.disp(s.max));
@@ -248,7 +248,7 @@ public class ObdChart extends View implements Obd.Listener {
                 c.drawLine(x, top, x, bottom, grid);
                 dot.setColor(Main.TEXT);
                 c.drawCircle(x, y, px(6), dot);
-                String a = fmt(vs[best]) + " " + unit, b = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(ts[best]))
+                String a = fmt(vs[best]) + " " + unit, b = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date(System.currentTimeMillis() - (now - ts[best])))
                     + " · " + I18n.t("hace") + " " + ((now - ts[best]) >= 60000 ? ((now - ts[best]) / 60000) + " min" : ((now - ts[best]) / 1000) + " s");
                 txt.setTypeface(Typeface.DEFAULT_BOLD); txt.setTextSize(px(16));
                 float bw = Math.max(txt.measureText(a), txt.measureText(b) * 0.85f) + px(20), bh = px(48);
