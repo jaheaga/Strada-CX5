@@ -56,7 +56,7 @@ def late():
         try: dame('vivo', {})
         except Exception: pass
 threading.Thread(target=teclas, daemon=True).start(); threading.Thread(target=late, daemon=True).start()
-srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('0.0.0.0', 47630)); srv.listen(5); dice('espera')
+srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(('0.0.0.0', int(os.environ.get('MOVIL_PUERTO', 47630)))); srv.listen(5); dice('espera')
 while True:
     s, _ = srv.accept()
     try: sirve(s)
