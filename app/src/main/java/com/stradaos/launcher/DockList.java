@@ -71,7 +71,7 @@ final class DockList {
             m.toast("Guardado: " + aaDockName(b));
         }};
         List<String[]> extra = new ArrayList<String[]>();
-        extra.add(new String[]{"fns", "★  Funciones de StradaOS (Música, Navegación, Android Auto…)", "apps"});
+        extra.add(new String[]{"fns", "★  Funciones de StradaAuto (Música, Navegación, Android Auto…)", "apps"});
         m.pickAppAcc(at < 0 ? "¿Qué abre el botón nuevo?" : "¿Qué abre este botón?", extra, new Main.TargetCb() { public void on(String target) {
             if ("fns".equals(target)) m.pickApp("Función del botón", aaFnRows(), null, false, save); else save.on(target);
         }});
