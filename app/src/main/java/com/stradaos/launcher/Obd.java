@@ -635,6 +635,7 @@ public class Obd {
                 changed();
                 String read = null;     // fork: si falla la lectura, no vale el del carro de antes
                 try { read = elm.vin(); } catch (Throwable ignored) { }
+                if (!alive(g)) break;   // fork: mientras leía empezó otro ciclo, quizá con otro carro
                 vin = read;
                 if (!"demo".equals(addr)) CarProfile.heard(app, read);   // fork: solo la marca
                 poll(g);
