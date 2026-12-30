@@ -40,7 +40,9 @@
     <application android:label="${appLabel}" android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
         android:hardwareAccelerated="true" android:largeHeap="true"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        android:fullBackupContent="@xml/copia"
+        android:dataExtractionRules="@xml/copia_android12">
         <activity android:name="com.stradaos.launcher.Main" android:label="${appLabel}"
             android:launchMode="singleTask" android:stateNotNeeded="true" android:clearTaskOnLaunch="true"
             android:excludeFromRecents="true" android:screenOrientation="unspecified"
