@@ -17,7 +17,8 @@ final class MovilEstado {
     private static final long LOOK = 2000;
 
     private final Main m;
-    private String to, state = "", song = "", broke;
+    private String to, state = "", song = "";
+    private final java.util.Set<String> broken = new java.util.HashSet<String>();
     private JSONArray due = new JSONArray();
     private long dueAt = Long.MIN_VALUE;
 
@@ -26,17 +27,24 @@ final class MovilEstado {
     private final Runnable tick = new Runnable() { public void run() {
         String id = MovilConexion.connected();
         if (id == null) { to = null; return; }            // sin celular no se sigue mirando
+        // cada cosa por su lado: un dato raro no puede cerrar la app ni dejar de contar lo demás
         try {
             if (!id.equals(to)) { to = id; state = song = ""; trips(false); loan(); }
-            JSONObject s = state(), t = song();
+            JSONObject s = state();
             if (!s.toString().equals(state)) { state = s.toString(); MovilConexion.send("estado", s.put("hora", System.currentTimeMillis()), null); }
+        } catch (Throwable e) { broke("estado", e); }
+        try {
+            JSONObject t = song();
             if (!t.toString().equals(song)) { song = t.toString(); MovilConexion.send("musica", t, null); }
-        } catch (Throwable e) {                           // un dato raro no puede cerrar la app ni dejar de contar lo demás
-            String s = String.valueOf(e);
-            if (!s.equals(broke)) Guard.log("StradaMobile, estado: " + (broke = s));
-        }
+        } catch (Throwable e) { broke("música", e); }
         m.h.postDelayed(this, LOOK);
     } };
+
+    /** Una vez por cada falla distinta, no cada dos segundos. */
+    private void broke(String what, Throwable e) {
+        String s = what + ": " + e;
+        if (broken.add(s) && broken.size() <= 20) Guard.log("StradaMobile, " + s);
+    }
 
     /** Se conectó o se fue. */
     void look() { m.h.removeCallbacks(tick); m.h.post(tick); }
