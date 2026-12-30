@@ -14,7 +14,7 @@ import android.net.Uri;
  * content://[paquete].tema/claro: una fila con «claro». content://[paquete].tema/reversa: una fila con «sabida» y «reversa»
  * (1 o 0; sin saberse, las dos en 0; ver ReversaSabida). content://[paquete].tema/prestado: una fila con «prestado» (1 = esconder
  * contactos, recientes y fotos) y «invitado» (1 = el celular que estaba conectado al prestar es de quien se llevó el carro; sin
- * préstamo, 0). Si se piden solo algunas columnas, se dan esas. No entrega nada más, no se puede escribir y solo la leen apps
+ * préstamo, 0) y «numero» (uno distinto en cada préstamo; sin préstamo, 0). Si se piden solo algunas columnas, se dan esas. No entrega nada más, no se puede escribir y solo la leen apps
  * firmadas con la misma llave (permiso [paquete].permission.TEMA). Avisa con notifyChange cuando cambia.
  */
 public class TemaProvider extends ContentProvider {
@@ -50,7 +50,7 @@ public class TemaProvider extends ContentProvider {
             int s = ReversaSabida.state();   // una sola lectura: puede cambiar entre una y otra
             r = row(columns, new String[]{"sabida", REVERSE}, new Object[]{s != ReversaSabida.UNKNOWN ? 1 : 0, s == ReversaSabida.ON ? 1 : 0});
         } else if (LENT.equals(u.getLastPathSegment())) {
-            r = row(columns, new String[]{LENT, "invitado"}, new Object[]{Prestado.on(getContext()) ? 1 : 0, Prestado.guest(getContext()) ? 1 : 0});
+            r = row(columns, new String[]{LENT, "invitado", "numero"}, Prestado.row(getContext()));
         } else return null;
         r.setNotificationUri(getContext().getContentResolver(), u);
         return r;

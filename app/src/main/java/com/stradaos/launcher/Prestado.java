@@ -41,6 +41,12 @@ final class Prestado {
 
     static boolean on(Context c) { open(c); return on; }
 
+    /** Cuál préstamo es: al azar y nunca 0; sin préstamo, 0. Así StradaCaller sabe si terminó uno y empezó otro mientras no estaba. */
+    static synchronized long number(Context c) { return on(c) ? p.getLong("number", 0) : 0; }
+
+    /** prestado, invitado y numero, leídos a la vez. */
+    static synchronized Object[] row(Context c) { return new Object[]{on(c) ? 1 : 0, guest(c) ? 1 : 0, number(c)}; }
+
     static synchronized boolean guest(Context c) { return on(c) && p.getBoolean("guest", false); }
 
     /** Para lo que solo tiene las preferencias a mano; Main lo carga al abrir. */
@@ -65,7 +71,7 @@ final class Prestado {
             if (h == null) return false;
         }
         meters = 0; ms = 0; trips = 0;
-        if (!p.edit().clear().putString("salt", salt).putString("pin", h).putBoolean("on", true).putBoolean("guest", guest).putLong("from", System.currentTimeMillis()).commit()) return false;
+        if (!p.edit().clear().putString("salt", salt).putString("pin", h).putBoolean("on", true).putBoolean("guest", guest).putLong("number", 1 + (new SecureRandom().nextLong() >>> 2)).putLong("from", System.currentTimeMillis()).commit()) return false;
         on = true;
         TemaProvider.lentChanged(c);
         return true;
