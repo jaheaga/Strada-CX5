@@ -2680,7 +2680,7 @@ Sirve por {}	Geçerlilik: {}
 Prestar el carro	Arabayı ödünç ver
 Presté el carro	Arabayı ödünç verdim
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PIN'ini girene kadar hedeflerini, adını, belgeleri ve ayarları gizler
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Hedeflerin, adın, etiket, belgeler ve StradaAuto ayarları gizlenir. Rota durur ve diğer sürücünün gittiği yerler kaydedilmez.\n\nWaze, müzik ve diğer uygulamalar değişmez: hesabın varsa görünmeye devam eder.\n\n4 ile 8 rakamlı bir PIN ile biter. Unutursan tek yol StradaAuto verilerini silmektir.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Hedeflerin, adın, etiket, belgeler ve StradaAuto ayarları gizlenir. Rota durur ve diğer sürücünün gittiği yerler kaydedilmez.\n\nStradaAuto, kişilerini saklayan fabrika Bluetooth uygulamasını da açmaz. Diğerleri değişmez: Waze veya müzik, varsa hesabını gösterir.\n\nStradaAuto dışında açılanları kapsamaz: Android ayarları, son uygulamalar veya bir aramada kendiliğinden çıkan Bluetooth uygulaması.\n\n4 ile 8 rakamlı bir PIN ile biter. Unutursan tek yol StradaAuto verilerini silmektir.
 Escoger el PIN	PIN seç
 PIN para terminar	Bitirme PIN'i
 Escríbelo otra vez	Tekrar gir
@@ -2705,3 +2705,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	Eşleşmiyor. 4 ile 8 arası ra
 Escríbelo y toca OK	Gir ve OK'a dokun
 Prestarlo	Ödünç ver
 Cambiar el PIN	PIN'i değiştir
+Oculto mientras el carro está prestado	Araba ödünçteyken gizli

@@ -2678,7 +2678,7 @@ Sirve por {}	Valable {}
 Prestar el carro	Prêter la voiture
 Presté el carro	J'ai prêté la voiture
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Masque tes destinations, ton nom, les papiers et les réglages jusqu'à ce que tu saisisses ton PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Tes destinations, ton nom, l'étiquette, les papiers et les réglages de StradaAuto sont masqués. L'itinéraire s'arrête et les trajets de l'autre conducteur ne sont pas enregistrés.\n\nWaze, la musique et les autres applis ne changent pas : si ton compte y est, il reste visible.\n\nCela se termine avec un PIN de 4 à 8 chiffres. Si tu l'oublies, il faut effacer les données de StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Tes destinations, ton nom, l'étiquette, les papiers et les réglages de StradaAuto sont masqués. L'itinéraire s'arrête et les trajets de l'autre conducteur ne sont pas enregistrés.\n\nStradaAuto n'ouvre pas non plus l'appli Bluetooth d'origine, qui garde tes contacts. Les autres ne changent pas : Waze ou la musique montrent ton compte s'il y est.\n\nCela ne couvre pas ce qu'on ouvre hors de StradaAuto : les réglages d'Android, les applis récentes ou l'appli Bluetooth si elle s'affiche seule pendant un appel.\n\nCela se termine avec un PIN de 4 à 8 chiffres. Si tu l'oublies, il faut effacer les données de StradaAuto.
 Escoger el PIN	Choisir le PIN
 PIN para terminar	PIN pour terminer
 Escríbelo otra vez	Saisis-le à nouveau
@@ -2703,3 +2703,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	Ils ne correspondent pas. Chois
 Escríbelo y toca OK	Saisis-le et touche OK
 Prestarlo	La prêter
 Cambiar el PIN	Changer le PIN
+Oculto mientras el carro está prestado	Masqué pendant le prêt de la voiture

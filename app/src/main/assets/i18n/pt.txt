@@ -2681,7 +2681,7 @@ Sirve por {}	Vale por {}
 Prestar el carro	Emprestar o carro
 Presté el carro	Emprestei o carro
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Esconde seus destinos, seu nome, os documentos e os ajustes até você digitar seu PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Ficam escondidos seus destinos, seu nome, a etiqueta, os documentos e os ajustes do StradaAuto. A rota para e não se salva aonde a pessoa vai.\n\nWaze, música e os outros apps não mudam: se têm sua conta, ela continua visível.\n\nTermina com um PIN de 4 a 8 números. Se esquecer, só sai apagando os dados do StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Ficam escondidos seus destinos, seu nome, a etiqueta, os documentos e os ajustes do StradaAuto. A rota para e não se salva aonde a pessoa vai.\n\nO StradaAuto também não abre o app de Bluetooth de fábrica, que guarda seus contatos. Os outros não mudam: Waze ou a música mostram sua conta se a tiverem.\n\nNão cobre o que se abrir fora do StradaAuto: os ajustes do Android, os apps recentes ou o app de Bluetooth se aparecer sozinho em uma chamada.\n\nTermina com um PIN de 4 a 8 números. Se esquecer, só sai apagando os dados do StradaAuto.
 Escoger el PIN	Escolher o PIN
 PIN para terminar	PIN para terminar
 Escríbelo otra vez	Digite de novo
@@ -2706,3 +2706,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	Não coincidem. Escolha de 4 a 
 Escríbelo y toca OK	Digite e toque em OK
 Prestarlo	Emprestar
 Cambiar el PIN	Mudar o PIN
+Oculto mientras el carro está prestado	Oculto enquanto o carro está emprestado

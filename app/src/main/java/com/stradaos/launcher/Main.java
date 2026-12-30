@@ -18686,6 +18686,7 @@ public class Main extends Activity {
     Boolean sounding() { return playingState; }
     String songTitle() { return curTitle; }
     String songArtist() { return curArtist; }
+    @Override public void startActivityForResult(Intent i, int code, Bundle o) { if (!PrestadoApps.stops(this, i)) super.startActivityForResult(i, code, o); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }

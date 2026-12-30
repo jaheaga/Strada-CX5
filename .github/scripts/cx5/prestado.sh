@@ -7,11 +7,15 @@ hook "'pref:nav_home=s:{\"n\":\"Casa inventada\",\"la\":4.5,\"lo\":-74.0}'" 2
 hook "'pref:nav_recents=s:[{\"n\":\"Sitio inventado\",\"la\":4.6,\"lo\":-74.1}]'" 2; hook "'pref:nav_favs=s:[{\"n\":\"Favorito inventado\",\"la\":4.7,\"lo\":-74.2}]'" 2
 es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "antes de prestar, todo a la vista"
 hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; foto prestado-fila 0; pagina "Tu vehículo ofrece «Presté el carro»" "Presté el carro" "El carro está prestado"
-texto "Presté el carro" 3; foto prestado-aviso 0; pagina "dice qué esconde y qué no" "Waze, la música y las demás apps no cambian|Si lo olvidas"
+texto "Presté el carro" 3; foto prestado-aviso 0; pagina "dice qué esconde y qué no" "No cubre lo que se abra por fuera de StradaAuto|Si lo olvidas"
 texto "Escoger el PIN" 3; foto prestado-pin 0; marca 4071 2; pagina "pide el PIN dos veces" "Escríbelo otra vez"; marca 4072 2; pagina "si no coinciden, empieza de nuevo" "No coinciden"
 marca 4071 2; marca 4071 6; foto prestado-inicio 0
 es 'prestado=true nombre=0 etiqueta=0 recientes=0 favoritos=0 casa=false ruta=false' "prestado: nada personal a la vista"
 hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador no trae los lugares del dueño" "" "inventad|Toca para guardar GPS"; adb shell input keyevent BACK; adb shell input keyevent HOME; sleep 4
+tapado() { adb logcat -d -s StradaPrestado:I | grep -q 'no se abre com.tw.bt' && arriba | grep -q "$P" && echo "BIEN  | prestado: $1 no abre la app de Bluetooth de fábrica" | tee -a "$R" || echo "FALLA | prestado: $1 | $(arriba)" | tee -a "$R"; }
+adb logcat -c; toca 41 289 1; foto prestado-bluetooth 0; tapado "el botón de la barra"
+hook cajon 4; adb logcat -c; toca 488 190 2; tapado "el cajón"; adb shell pidof com.tw.bt >/dev/null && echo "BIEN  | prestado: esa app sigue trabajando por detrás" >> "$R" || echo "FALLA | prestado: com.tw.bt ya no está" | tee -a "$R"
+hook cajon 4; adb logcat -c; toca 1114 448 4; adb logcat -d -s StradaVentana:I | grep -q 'abrir com.waze' && echo "BIEN  | prestado: Waze se abre igual" | tee -a "$R" || echo "FALLA | prestado: Waze no abrió | $(arriba)" | tee -a "$R"; adb shell input keyevent HOME; sleep 3
 toca $STRADA 4; foto prestado-ajustes 0; pagina "el botón Strada solo muestra el préstamo" "El carro está prestado|Terminar con el PIN" "Personalización|Tu nombre|Prueba|ABC123"
 for p in 1 2 6 9 10 13 14; do hook ajustes:$p 2; ui > /tmp/a.xml; grep -q 'El carro está prestado' /tmp/a.xml && ! grep -qE 'Personalización|Copia de seguridad|Tu nombre' /tmp/a.xml || echo "FALLA | prestado: la página $p de Ajustes se abrió" | tee -a "$R"; done; echo "BIEN  | prestado: ninguna página de Ajustes se abre por su gancho (las fallas van arriba)" >> "$R"
 adb shell am force-stop $P; sleep 1; hook ajustes:1 14; pagina "sigue prestado al volver a encender" "El carro está prestado" "Tu nombre"

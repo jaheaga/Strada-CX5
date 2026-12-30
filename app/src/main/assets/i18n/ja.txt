@@ -2682,7 +2682,7 @@ Sirve por {}	残り{}
 Prestar el carro	車を貸す
 Presté el carro	車を貸した
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PINを入力するまで、目的地・名前・書類・設定を隠します
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	目的地、名前、ラベル、書類、StradaAutoの設定を隠します。ルートは停止し、借りた人の行き先は保存されません。\n\nWazeや音楽などの他のアプリは変わりません。あなたのアカウントがあれば表示されたままです。\n\n4～8桁のPINで終了します。忘れた場合はStradaAutoのデータを消去するしかありません。
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	目的地、名前、ラベル、書類、StradaAutoの設定を隠します。ルートは停止し、借りた人の行き先は保存されません。\n\n連絡先を保存している純正のBluetoothアプリもStradaAutoからは開きません。他のアプリは変わりません。Wazeや音楽にアカウントがあれば表示されます。\n\nStradaAutoの外で開くもの（Androidの設定、最近使ったアプリ、着信時に自動で出るBluetoothアプリ）は対象外です。\n\n4～8桁のPINで終了します。忘れた場合はStradaAutoのデータを消去するしかありません。
 Escoger el PIN	PINを決める
 PIN para terminar	終了用のPIN
 Escríbelo otra vez	もう一度入力してください
@@ -2707,3 +2707,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	一致しません。4～8桁�
 Escríbelo y toca OK	入力してOKをタップ
 Prestarlo	貸す
 Cambiar el PIN	PINを変更
+Oculto mientras el carro está prestado	貸出中は非表示です
