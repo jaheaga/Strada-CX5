@@ -111,17 +111,20 @@ final class CopiaLimpia {
         m.showSettings(Main.C_SYS);
         new Thread(new Runnable() { public void run() {
             int n = 0;
+            boolean no = false;
             for (Backup.Info i : l) try {                  // otra vez, por si cambiaron la memoria USB: que siga siendo esa misma
                 Backup.Info now = Backup.peek(new String(Backup.readAll(new FileInputStream(i.file)), "UTF-8"));
-                if (now != null && now.kind.length() == 0 && now.settings == i.settings && (now.created <= 0 || now.created == i.created) && i.file.delete()) n++;
+                if (now == null || now.kind.length() > 0 || now.settings != i.settings || now.created > 0 && now.created != i.created) continue;
+                if (i.file.delete()) n++; else no = true;
             } catch (Throwable e) { Guard.log("Borrar copia vieja: " + e); }
             final int gone = n;
+            final boolean denied = no && Main.SDK >= 29;
             m.h.post(new Runnable() { public void run() {
                 if (m.isFinishing()) return;
                 if (gone == l.size()) m.toast(gone == 1 ? "Se borró 1 copia" : I18n.t("Se borraron {} copias").replace("{}", String.valueOf(gone)));
                 else new TB(m, Main.dlg()).setTitle("Quedaron copias sin borrar")     // desde Android 10 no deja borrar un archivo que esta instalación no hizo
                     .setMessage(I18n.t("Se borraron {} de {1}. Las demás siguen ahí").replace("{1}", String.valueOf(l.size())).replace("{}", String.valueOf(gone))
-                        + ".\n\n" + I18n.t("Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla."))
+                        + "." + (denied ? "\n\n" + I18n.t("Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.") : ""))
                     .setPositiveButton("OK", null).show();
                 m.carLinks.copia.look();
             } });

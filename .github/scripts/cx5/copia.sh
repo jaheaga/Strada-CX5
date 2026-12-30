@@ -84,7 +84,7 @@ trae PERSONA && trae PLACA99 && trae NOMBRETALLER && trae CIUDAD; mira $? "la co
 sistema; toca "Restaurar una copia" 5; toca "20 dic 2026" 4 || toca "20 dic" 4; toca Restaurar 8; trae VIEJA3; mira $? "una copia de antes se restaura como siempre"
 hook idioma:es 3; sistema; toca "Copias viejas sin protección" 5; foto 13-limpiar; B=$(donde Borrar); toca "Borrar" 1; hay "25 dic" && [ -n "$B" ] && [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "sin marcar nada no se borra"
 toca "(automática)" 1; toca "25 dic" 1; foto 14-marcadas; hay "Borrar 2 copias"; mira $? "dice cuántas"
-adb shell "input tap $B; input tap $B"; sleep 3; foto 15-doble; ! hay "Volver sin borrar" 1 && [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "un doble toque en Borrar no borra"
+adb shell "input tap $B; input tap $B"; sleep 3; foto 15-doble; ! hay "Volver sin borrar" 1 && ! hay "Quedaron copias sin borrar" 1 && [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "un doble toque en Borrar no borra"
 borra2() { sistema; toca "Copias viejas sin protección" 5; toca "(automática)" 1; toca "25 dic" 1; toca "Borrar 2 copias" 2; foto "$1"; toca "Sí, borrar" 4; }
 # desde Android 10 no se pueden borrar las que no hizo esta instalación: lo dice y siguen ahí
 borra2 16-seguro; foto 17-no-deja; hay "Quedaron copias sin borrar" && [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "si Android no deja borrarlas, lo dice y siguen ahí"; toca OK 2
