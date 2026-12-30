@@ -2677,3 +2677,5 @@ El código se venció. Pide otro	Le code a expiré. Demandes-en un autre
 Sirve por {}	Valable {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	Mets à jour StradaMobile sur le téléphone et lis le code à nouveau.
 Mira el celular: lee el código y, si lo pide, permite esta red.	Regarde le téléphone : lis le code et, s'il le demande, autorise ce réseau.
+El celular no aceptó esta pantalla	Le téléphone n'a pas accepté cet écran
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Ouvre StradaMobile. S'il demande d'autoriser ce réseau, touche-le. S'il demande d'associer à nouveau, retire le téléphone ici et ajoute-le de nouveau

@@ -19,6 +19,8 @@ final class MovilPage {
         LinearLayout c = m.section(body, "StradaMobile");
         if (!Movil.can()) { m.row(c, "No disponible en esta pantalla", "Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo", null, null); return; }
         String now = MovilConexion.connected();
+        if (now == null && MovilConexion.refused && !MovilClaves.all(m).isEmpty())
+            m.row(c, "El celular no aceptó esta pantalla", "Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo", null, null);
         for (final MovilClaves.Phone f : MovilClaves.all(m))
             m.row(c, name(f), f.id.equals(now) ? "Conectado" : I18n.t("La última vez:") + " " + DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, I18n.loc).format(new Date(f.last)), I18n.t("Quitar"),
                 new Runnable() { public void run() { remove(m, f); } });

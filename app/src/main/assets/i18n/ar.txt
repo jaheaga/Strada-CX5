@@ -2677,3 +2677,5 @@ El código se venció. Pide otro	انتهت صلاحية الرمز. اطلب ر
 Sirve por {}	صالح لمدة {}
 Actualiza StradaMobile en el celular y lee el código otra vez.	حدّث StradaMobile على الهاتف واقرأ الرمز مرة أخرى.
 Mira el celular: lee el código y, si lo pide, permite esta red.	انظر إلى الهاتف: اقرأ الرمز واسمح بهذه الشبكة إذا طلب ذلك.
+El celular no aceptó esta pantalla	لم يقبل الهاتف هذه الشاشة
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	افتح StradaMobile. إذا طلب السماح بهذه الشبكة فاضغط عليها. وإذا طلب الاقتران من جديد فأزل الهاتف من هنا وأضفه مرة أخرى

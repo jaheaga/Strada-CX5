@@ -42,7 +42,7 @@ import javax.crypto.*;import javax.crypto.spec.*;
 class Guard {static void log(String s){System.out.println("  "+s);}}
 public class Check {
  static int n;
- static void ok(String msg, boolean status){if(!status) throw new AssertionError(msg);System.out.println(++n+" PASS "+msg);}
+ static void ok(String msg, boolean status){if(!status){new AssertionError(msg).printStackTrace();System.exit(1);}System.out.println(++n+" PASS "+msg);}
  interface Ask {boolean yes() throws Exception;}
  static boolean soon(Ask a) throws Exception {for(int i=0;i<900;i++){if(a.yes())return true;Thread.sleep(20);}return false;}
  static byte[] hex(String s){byte[] b=new byte[s.length()/2];for(int i=0;i<b.length;i++)b[i]=(byte)Integer.parseInt(s.substring(2*i,2*i+2),16);return b;}
@@ -52,19 +52,21 @@ public class Check {
   final ServerSocket s=new ServerSocket(0,50,InetAddress.getByName("127.0.0.1"));
   final Map<String,byte[]> keys=new ConcurrentHashMap<String,byte[]>(),saved=new ConcurrentHashMap<String,byte[]>();volatile int renewed;
   final BlockingQueue<JSONObject> heard=new LinkedBlockingQueue<JSONObject>();
-  volatile String trick="",name="Celular de prueba",met; volatile Socket c; volatile int calls,photo; OutputStream o; SecretKeySpec out; long sent;
+  volatile String trick="",name="Celular de prueba",met; volatile Socket c; volatile int calls,photo;final List<String> greetings=new CopyOnWriteArrayList<String>(); OutputStream o; SecretKeySpec out; long sent;
   Phone() throws Exception {Thread t=new Thread(()->{while(true)try{final Socket x=s.accept();calls++;serve(x);x.close();}catch(Exception e){if(s.isClosed())return;}finally{met=null;}});t.setDaemon(true);t.start();}
   static byte[] mac(byte[] k,byte[]... d) throws Exception {Mac m=Mac.getInstance("HmacSHA256");m.init(new SecretKeySpec(k,"HmacSHA256"));for(byte[] x:d)m.update(x);return m.doFinal();}
   static byte[] gcm(int mode,SecretKeySpec k,long n,byte[] d) throws Exception {Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(mode,k,new GCMParameterSpec(128,java.nio.ByteBuffer.allocate(12).putInt(0).putLong(n).array()));return c.doFinal(d);}
   void frame(byte[] b) throws Exception {DataOutputStream d=new DataOutputStream(o);ByteArrayOutputStream x=new ByteArrayOutputStream();new DataOutputStream(x).writeInt(b.length);x.write(b);d.write(x.toByteArray());d.flush();}
   synchronized void say(String t,JSONObject d) throws Exception {frame(gcm(1,out,sent++,new JSONObject().put("t",t).put("n",sent).put("d",d).put("raro",true).toString().getBytes("UTF-8")));}
   void serve(Socket x) throws Exception {
+   final String trick=this.trick;                                             // una sola vez: si la prueba lo cambia a mitad del saludo, emparejaría de verdad
    c=x;x.setSoTimeout(20000);DataInputStream in=new DataInputStream(x.getInputStream());o=x.getOutputStream();
    if(trick.equals("mudo")){Thread.sleep(300);return;}
    if(trick.equals("enorme")){new DataOutputStream(o).writeInt(2000000000);o.flush();Thread.sleep(300);return;}
    if(trick.equals("basura")){frame("{\"v\":".getBytes());Thread.sleep(300);return;}
    byte[] b=new byte[in.readInt()];in.readFully(b);JSONObject h=new JSONObject(new String(b,"UTF-8"));
-   String id=h.getString("id");boolean ec=h.has("ec");byte[] k=(ec?keys:saved).get(id);
+   String id=h.getString("id");boolean ec=h.has("ec");byte[] k=(ec?keys:saved).get(id);greetings.add((ec?"ec ":"guardada ")+id);
+   if(trick.equals("cuelga-una")){this.trick="";return;}
    if(trick.equals("foto")){if(ec)photo++;k=keys.get(id);}                      // el de la foto: tiene la clave del QR, no la guardada
    if(k==null&&!trick.equals("impostor"))return;
    if(k==null)k=new byte[32];
@@ -82,7 +84,8 @@ public class Check {
    say("hola",new JSONObject().put("app","StradaMobile").put("version","0.1").put("nombre",name).put("funciones",new org.json.JSONArray().put("vivo")));
    if(trick.equals("allá-no-guarda")){Thread.sleep(200);return;}                // se corta antes de abrir nuestro «hola»
    met=id;
-   while(true){byte[] f=new byte[in.readInt()];in.readFully(f);JSONObject m=new JSONObject(new String(gcm(2,inn,got++,f),"UTF-8"));if(got==1&&ec){saved.put(id,keep);renewed++;}heard.add(m);}
+   while(true){byte[] f=new byte[in.readInt()];in.readFully(f);JSONObject m=new JSONObject(new String(gcm(2,inn,got++,f),"UTF-8"));if(got==1&&ec){saved.put(id,keep);renewed++;}heard.add(m);
+    if(ec&&got==2&&trick.startsWith("sin-mi-vivo")){this.trick=trick.substring(11);keys.remove(id);return;}}   // guardó, oyó nuestro «vivo», gastó el QR y se cortó antes de mandar el suyo
   }
  }
  static class Ear implements MovilConexion.Oyente {
@@ -111,7 +114,8 @@ public class Check {
   p.keys.put(o.id,new byte[32]);int k0=p.calls;ok("wrong key: not paired",soon(()->p.calls>=k0+2)&&MovilClaves.all(c).isEmpty());
   for(String t:new String[]{"mudo","enorme","basura","v2","sin-ec","fuera","otra-curva","cero"}){p.trick=t;int k=p.calls;if(!soon(()->p.calls>=k+2)||!MovilClaves.all(c).isEmpty())throw new AssertionError(t);}
   p.keys.put(o.id,Base64.getUrlDecoder().decode(q.replaceAll(".*&k=([^&]*).*","$1")));for(String t:new String[]{"sin-ec","fuera","otra-curva","cero"}){p.trick=t;int k=p.calls;if(!soon(()->p.calls>=k+2)||!MovilClaves.all(c).isEmpty())throw new AssertionError(t+" con la clave buena");if(MovilConexion.outdated!=t.equals("sin-ec"))throw new AssertionError("aviso de actualizar, con "+t);}
-  p.trick="mudo";MovilConexion.knocked=false;int kn=p.calls;final long t0=System.nanoTime();ok("closed before any greeting: it says to look at the phone, and tries again every second and a half",soon(()->MovilConexion.knocked&&p.calls>=kn+5)&&(System.nanoTime()-t0)/1e9<25);
+  p.trick="mudo";MovilConexion.knocked=false;int kn=p.calls;final long t0=System.nanoTime();boolean kk=soon(()->MovilConexion.knocked&&p.calls>=kn+5);double secs=(System.nanoTime()-t0)/1e9;String how=(p.calls-kn)+" tries in "+Math.round(secs*10)/10.0+" s, notice "+MovilConexion.knocked;
+  ok("closed before any greeting: it says to look at the phone, and tries again every second and a half ("+how+")",kk&&secs<25);
   long w1=5000,far=5000;for(int i=0;i<9;i++){w1=MovilConexion.after(w1,true);far=MovilConexion.after(far,false);}ok("afterwards, 10 s at most with a phone there; 60 with nobody",w1==10000&&far==60000);
   p.keys.put(o.id,new byte[32]);p.trick="";ok("silent, huge, broken or v2 greetings, or an «ec» missing, off the curve, zero or of another curve: not paired, it keeps trying, and only the missing one says «update the app»",true);
   p.name="Celular\u202E de\nprueba con un nombre larguísimo que no cabe en ninguna parte";p.keys.put(o.id,Base64.getUrlDecoder().decode(q.replaceAll(".*&k=([^&]*).*","$1")));
@@ -148,6 +152,14 @@ public class Check {
   ok("cut before we keep it: the phone kept it, here it is not",soon(()->p.saved.containsKey(o6.id))&&!MovilClaves.has(c,o6.id));final byte[] s6=p.saved.get(o6.id);p.trick="";
   ok("it is repeated too, and the new key replaces the phone's",soon(()->o6.id.equals(MovilConexion.connected())&&!Arrays.equals(s6,p.saved.get(o6.id)))&&Arrays.equals(p.saved.get(o6.id),MovilClaves.all(c).get(0).key));
   MovilConexion.delete(c,o6.id);ok("removed right after pairing: that QR does not bring it back",MovilClaves.offered()==null);p.keys.clear();p.saved.clear();
+  boolean every=true,forgot=true;long worst=0;for(int i=0;i<40;i++){boolean blip=i%4==3;p.trick="sin-mi-vivo"+(blip?"cuelga-una":"");final MovilClaves.Phone x=MovilClaves.offer();p.keys.put(x.id,x.key);p.greetings.clear();MovilConexion.start(c,red,"1.5.0");
+   every&=soon(()->!p.keys.containsKey(x.id));long t1=System.nanoTime();every&=soon(()->p.greetings.contains("guardada "+x.id)&&x.id.equals(p.met)&&x.id.equals(MovilConexion.connected()));worst=Math.max(worst,(System.nanoTime()-t1)/1000000);
+   forgot&=MovilClaves.offered()==null;List<String> g=new ArrayList<String>();for(String s:p.greetings)if(s.endsWith(x.id))g.add(s.substring(0,s.indexOf(' ')));
+   if(!g.toString().equals(blip?"[ec, guardada, ec, guardada]":"[ec, guardada]"))System.out.println("  corte "+i+": "+g);every&=g.toString().equals(blip?"[ec, guardada, ec, guardada]":"[ec, guardada]")&&Arrays.equals(p.saved.get(x.id),MovilClaves.all(c).get(0).key);MovilConexion.delete(c,x.id);soon(()->MovilConexion.connected()==null);}
+  ok("40 cuts after our «vivo» and before the phone's: first the key kept, then «ec», in turns, and it always gets in (slowest "+worst+" ms)",every&&worst<6000);
+  ok("getting in with the key kept forgets the one of the QR at once",forgot);p.keys.clear();p.saved.clear();
+  MovilClaves.withdraw();ok("a phone that no longer knows us (it erased the pairing): the page can say so",soon(()->{MovilConexion.start(c,red,"1.5.0");return MovilConexion.refused;})&&MovilConexion.connected()==null&&MovilClaves.has(c,o2.id));
+  p.saved.put(o2.id,MovilClaves.all(c).get(0).key);MovilConexion.outdated=true;ok("the notice about an old app does not stop the phones already paired",soon(()->{MovilConexion.start(c,red,"1.5.0");return o2.id.equals(MovilConexion.connected());}));ok("and that goes away when it gets in",!MovilConexion.refused);MovilConexion.outdated=false;p.saved.clear();p.c.close();
   final MovilClaves.Phone o7=MovilClaves.offer();p.keys.put(o7.id,o7.key);p.trick="allá-no-guarda";MovilConexion.start(c,red,"1.5.0");soon(()->MovilClaves.has(c,o7.id));SystemClock.now+=120000;p.trick="";int r7=p.renewed,k7=p.calls;
   ok("never repeated after the two minutes",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>=k7+4;})&&p.renewed==r7&&MovilConexion.connected()==null);MovilConexion.delete(c,o7.id);
   MovilClaves.Phone o3=MovilClaves.offer();SystemClock.now+=119000;ok("QR good for two minutes",MovilClaves.offered()!=null&&MovilClaves.offerLeft()==1000);
