@@ -2667,3 +2667,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	The
 Este es mi carro	This is my car
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	The scanner read a car of another make. If it is plugged into another car, disconnect it; if it is in this one, tap here
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculated by the scanner. To adjust it: reset the dashboard average when you leave and, on arrival, tap here and type what it shows
+No disponible en esta pantalla	Not available on this screen
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Its Android lacks the encryption this needs. Android 5 or newer is required
+La última vez:	Last time:
+Agregar un celular	Add a phone
+Muestra un código para leerlo con la app StradaMobile	Shows a code to scan with the StradaMobile app
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	If you remove it, it can no longer connect to this screen. To use it again you have to scan another code.
+Código para emparejar	Pairing code
+1. Conecta esta pantalla al punto de acceso del celular.	1. Connect this screen to the phone's hotspot.
+2. Abre StradaMobile y lee este código.	2. Open StradaMobile and scan this code.
+Celular emparejado	Phone paired
+El código se venció. Pide otro	The code expired. Ask for another one
+Sirve por {}	Valid for {}

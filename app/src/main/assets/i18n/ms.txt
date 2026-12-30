@@ -2663,3 +2663,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Kot
 Este es mi carro	Ini kereta saya
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Pengimbas membaca kereta jenama lain. Jika ia dipasang pada kereta lain, putuskan sambungannya; jika pada kereta ini, ketuk di sini
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Dikira oleh pengimbas. Untuk melaraskannya: sifarkan purata papan pemuka semasa bertolak dan, apabila tiba, ketik di sini dan tulis nilai yang dipaparkan
+No disponible en esta pantalla	Tidak tersedia pada skrin ini
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Androidnya tiada penyulitan yang diperlukan. Android 5 atau lebih baharu diperlukan
+La última vez:	Kali terakhir:
+Agregar un celular	Tambah telefon
+Muestra un código para leerlo con la app StradaMobile	Memaparkan kod untuk dibaca dengan aplikasi StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Jika dibuang, ia tidak lagi boleh menyambung ke skrin ini. Untuk menggunakannya semula, kod lain perlu dibaca.
+Código para emparejar	Kod gandingan
+1. Conecta esta pantalla al punto de acceso del celular.	1. Sambungkan skrin ini ke hotspot telefon.
+2. Abre StradaMobile y lee este código.	2. Buka StradaMobile dan baca kod ini.
+Celular emparejado	Telefon digandingkan
+El código se venció. Pide otro	Kod telah tamat. Minta yang lain
+Sirve por {}	Sah selama {}

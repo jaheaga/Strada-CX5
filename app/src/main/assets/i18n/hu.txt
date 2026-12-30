@@ -2648,3 +2648,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Az 
 Este es mi carro	Ez az én autóm
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Az olvasó más márkájú autót olvasott. Ha másik autóba van dugva, válaszd le; ha ebben van, koppints ide
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	A szkenner számolja. A beállításhoz: induláskor nullázd a műszerfal átlagát, érkezéskor pedig koppints ide, és írd be, amit mutat
+No disponible en esta pantalla	Ezen a képernyőn nem érhető el
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Az Androidjából hiányzik a szükséges titkosítás. Android 5 vagy újabb kell
+La última vez:	Utoljára:
+Agregar un celular	Telefon hozzáadása
+Muestra un código para leerlo con la app StradaMobile	Kódot mutat, amelyet a StradaMobile alkalmazás olvas be
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Ha eltávolítod, többé nem csatlakozhat ehhez a képernyőhöz. Az újbóli használathoz másik kódot kell beolvasni.
+Código para emparejar	Párosító kód
+1. Conecta esta pantalla al punto de acceso del celular.	1. Csatlakoztasd ezt a képernyőt a telefon hotspotjához.
+2. Abre StradaMobile y lee este código.	2. Nyisd meg a StradaMobile-t, és olvasd be ezt a kódot.
+Celular emparejado	Telefon párosítva
+El código se venció. Pide otro	A kód lejárt. Kérj másikat
+Sirve por {}	Érvényes: {}

@@ -2663,3 +2663,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	车
 Este es mi carro	这是我的车
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	扫描仪读到了其他品牌的车。如果它插在别的车上，请断开；如果在这辆车上，请点这里
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	由扫描仪计算。如需校准：出发时将仪表盘平均油耗清零，到达后点按此处并输入仪表盘显示的数值
+No disponible en esta pantalla	此屏幕不可用
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	其 Android 缺少所需的加密功能，需要 Android 5 或更高版本
+La última vez:	上次：
+Agregar un celular	添加手机
+Muestra un código para leerlo con la app StradaMobile	显示供 StradaMobile 应用扫描的代码
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	移除后，它将无法再连接此屏幕。再次使用需要扫描新的代码。
+Código para emparejar	配对代码
+1. Conecta esta pantalla al punto de acceso del celular.	1. 将此屏幕连接到手机热点。
+2. Abre StradaMobile y lee este código.	2. 打开 StradaMobile 并扫描此代码。
+Celular emparejado	手机已配对
+El código se venció. Pide otro	代码已过期，请重新获取
+Sirve por {}	有效时间 {}

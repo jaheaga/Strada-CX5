@@ -2666,3 +2666,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	A c
 Este es mi carro	Este é o meu carro
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	O scanner leu um carro de outra marca. Se estiver ligado em outro, desconecte-o; se estiver neste, toque aqui
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculado pelo scanner. Para ajustar: zere a média do painel ao sair e, ao chegar, toque aqui e escreva o que ele marca
+No disponible en esta pantalla	Indisponível nesta tela
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	O Android dela não tem a criptografia necessária. É preciso Android 5 ou mais novo
+La última vez:	Última vez:
+Agregar un celular	Adicionar um celular
+Muestra un código para leerlo con la app StradaMobile	Mostra um código para ler com o app StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Se remover, ele não poderá mais se conectar a esta tela. Para usar de novo é preciso ler outro código.
+Código para emparejar	Código para emparelhar
+1. Conecta esta pantalla al punto de acceso del celular.	1. Conecte esta tela ao ponto de acesso do celular.
+2. Abre StradaMobile y lee este código.	2. Abra o StradaMobile e leia este código.
+Celular emparejado	Celular emparelhado
+El código se venció. Pide otro	O código venceu. Peça outro
+Sirve por {}	Vale por {}

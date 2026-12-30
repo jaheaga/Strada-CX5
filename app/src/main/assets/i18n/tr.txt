@@ -2665,3 +2665,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Ara
 Este es mi carro	Bu benim arabam
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Tarayıcı başka marka bir araç okudu. Başka bir araca takılıysa bağlantısını kes; bu araçtaysa buraya dokun
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Tarayıcı hesaplar. Ayarlamak için: yola çıkarken gösterge ortalamasını sıfırla; varınca buraya dokun ve gösterdiği değeri yaz
+No disponible en esta pantalla	Bu ekranda kullanılamıyor
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Android'inde gereken şifreleme yok. Android 5 veya üstü gerekir
+La última vez:	Son kez:
+Agregar un celular	Telefon ekle
+Muestra un código para leerlo con la app StradaMobile	StradaMobile uygulamasıyla okutmak için kod gösterir
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Kaldırırsan bu ekrana artık bağlanamaz. Yeniden kullanmak için başka bir kod okutmak gerekir.
+Código para emparejar	Eşleştirme kodu
+1. Conecta esta pantalla al punto de acceso del celular.	1. Bu ekranı telefonun erişim noktasına bağla.
+2. Abre StradaMobile y lee este código.	2. StradaMobile'ı aç ve bu kodu okut.
+Celular emparejado	Telefon eşleştirildi
+El código se venció. Pide otro	Kodun süresi doldu. Yenisini iste
+Sirve por {}	Geçerlilik: {}

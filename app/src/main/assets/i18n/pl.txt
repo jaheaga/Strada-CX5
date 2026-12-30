@@ -2642,3 +2642,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Mod
 Este es mi carro	To mój samochód
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Skaner odczytał samochód innej marki. Jeśli jest podłączony do innego, odłącz go; jeśli do tego, dotknij tutaj
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Oblicza to skaner. Aby skorygować: wyzeruj średnią na desce rozdzielczej przy wyjeździe, a po przyjeździe dotknij tutaj i wpisz wskazaną wartość
+No disponible en esta pantalla	Niedostępne na tym ekranie
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Jego Android nie ma potrzebnego szyfrowania. Wymagany jest Android 5 lub nowszy
+La última vez:	Ostatnio:
+Agregar un celular	Dodaj telefon
+Muestra un código para leerlo con la app StradaMobile	Pokazuje kod do odczytania w aplikacji StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Po usunięciu nie połączy się już z tym ekranem. Aby użyć go ponownie, trzeba odczytać inny kod.
+Código para emparejar	Kod parowania
+1. Conecta esta pantalla al punto de acceso del celular.	1. Połącz ten ekran z hotspotem telefonu.
+2. Abre StradaMobile y lee este código.	2. Otwórz StradaMobile i odczytaj ten kod.
+Celular emparejado	Telefon sparowany
+El código se venció. Pide otro	Kod wygasł. Poproś o nowy
+Sirve por {}	Ważny przez {}

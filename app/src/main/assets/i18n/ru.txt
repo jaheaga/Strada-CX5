@@ -2664,3 +2664,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Б�
 Este es mi carro	Это моя машина
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Сканер считал машину другой марки. Если он подключён к другой машине, отключите его; если к этой, нажмите здесь
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Рассчитывает сканер. Чтобы настроить: при выезде сбросьте средний расход на приборной панели, а по прибытии нажмите здесь и введите её показание
+No disponible en esta pantalla	Недоступно на этом экране
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	В его Android нет нужного шифрования. Требуется Android 5 или новее
+La última vez:	Последний раз:
+Agregar un celular	Добавить телефон
+Muestra un código para leerlo con la app StradaMobile	Показывает код для приложения StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Если удалить, он больше не сможет подключиться к этому экрану. Чтобы снова его использовать, нужно считать другой код.
+Código para emparejar	Код сопряжения
+1. Conecta esta pantalla al punto de acceso del celular.	1. Подключите этот экран к точке доступа телефона.
+2. Abre StradaMobile y lee este código.	2. Откройте StradaMobile и считайте этот код.
+Celular emparejado	Телефон сопряжён
+El código se venció. Pide otro	Код истёк. Запросите новый
+Sirve por {}	Действует {}

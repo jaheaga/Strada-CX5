@@ -2667,3 +2667,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	車
 Este es mi carro	これは私の車です
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	スキャナーが別のメーカーの車を読み取りました。別の車に接続されている場合は切断し、この車の場合はここをタップしてください
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	スキャナーが計算します。調整するには、出発時にメーターの平均燃費をリセットし、到着したらここをタップして表示された値を入力してください
+No disponible en esta pantalla	この画面では使えません
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	必要な暗号化がAndroidにありません。Android 5以降が必要です
+La última vez:	前回：
+Agregar un celular	スマホを追加
+Muestra un código para leerlo con la app StradaMobile	StradaMobileアプリで読み取るコードを表示します
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	削除すると、この画面に接続できなくなります。もう一度使うには別のコードを読み取る必要があります。
+Código para emparejar	ペアリング用コード
+1. Conecta esta pantalla al punto de acceso del celular.	1. この画面をスマホのテザリングに接続します。
+2. Abre StradaMobile y lee este código.	2. StradaMobileを開いてこのコードを読み取ります。
+Celular emparejado	スマホをペアリングしました
+El código se venció. Pide otro	コードの期限が切れました。新しいコードを表示してください
+Sirve por {}	残り{}

@@ -138,7 +138,7 @@ public class Main extends Activity {
     private boolean tallPlayer;
     /** Escala de 1024x600 para Ajustes, el cajón y sus ventanas: con la barra lateral el inicio se agranda, pero
      *  esas pantallas deben conservar su tamaño (en un S23 con barra lateral Ajustes quedaba cortado arriba). */
-    private float uiS = 1f;
+    float uiS = 1f;
     static final int[] SIM_W = {0, 1024, 1280, 1920, 2000, 1280, 768, 1080, 768};
     static final int[] SIM_H = {0, 600, 720, 720, 1200, 480, 1024, 1920, 880};   // 8: tipo Tesla con barra de clima (casi cuadrada)
 
@@ -914,6 +914,7 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
+                else if ("movil-qr".equals(v)) MovilPage.pair(Main.this);   // fork
                 else if ("cajon".equals(v)) { openDrawer(); barWatch.drawerTop(); }
                 // 2.56 (#141, #155): accesos propios. acceso-apps | acceso-pantallas:PAQUETE | acceso-nuevo | acceso-ajustes | acceso-borrar |
                 // acceso-crear:NOMBRE:PAQUETE/ACTIVIDAD (con su ícono) | acceso-otra:PAQUETE/ACTIVIDAD (se lo pide a la app) |
@@ -19543,6 +19544,7 @@ public class Main extends Activity {
         }
         row(ph, "Descargar StradaOS Link", "La app gratis para el celular (Android 5 o más nuevo)", null,
             new Runnable() { public void run() { linkDialog("StradaOS Link", I18n.t("Instala StradaOS Link en tu celular Android para ver su pantalla aquí."), PhonePanel.DOWNLOAD_URL); } });
+        MovilPage.rows(this, body);
         LinearLayout hl = section(body, "Ayuda");
         row(hl, "El celular dice «Ninguna aplic. funciona…»", "Cómo evitar que EasyConnection tome el USB", null,
             new Runnable() { public void run() { usbHelp(); } });
@@ -21380,7 +21382,7 @@ public class Main extends Activity {
             .show();
     }
 
-    private static Bitmap qrBitmap(String text, int size) {
+    static Bitmap qrBitmap(String text, int size) {
         io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(text, io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
         int border = 2, n = q.size + border * 2;
         int scale = Math.max(1, size / n);
@@ -23368,7 +23370,7 @@ public class Main extends Activity {
 
     private boolean phoneOn() { return prefs.getBoolean("link_on", false); }
 
-    private String linkName() {
+    String linkName() {
         String car = prefs.getString("car_name", "");
         return car == null || car.trim().length() == 0 || "Mi vehículo".equals(car) ? "StradaAuto" : "StradaAuto · " + car.trim();
     }

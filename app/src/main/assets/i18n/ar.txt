@@ -2663,3 +2663,15 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	ص�
 Este es mi carro	هذه سيارتي
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	قرأ الماسح سيارة من ماركة أخرى. إذا كان موصولاً بسيارة أخرى فافصله، وإذا كان في هذه السيارة فاضغط هنا
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	يحسبه الماسح. لضبطه: صفّر متوسط لوحة العدادات عند الانطلاق، وعند الوصول المس هنا واكتب القيمة المعروضة
+No disponible en esta pantalla	غير متاح على هذه الشاشة
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	نظام Android فيها يفتقر إلى التشفير المطلوب. يلزم Android 5 أو أحدث
+La última vez:	آخر مرة:
+Agregar un celular	إضافة هاتف
+Muestra un código para leerlo con la app StradaMobile	يعرض رمزًا لقراءته بتطبيق StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	إذا أزلته فلن يتمكن من الاتصال بهذه الشاشة. لاستخدامه مجددًا يجب قراءة رمز آخر.
+Código para emparejar	رمز الاقتران
+1. Conecta esta pantalla al punto de acceso del celular.	1. صل هذه الشاشة بنقطة اتصال الهاتف.
+2. Abre StradaMobile y lee este código.	2. افتح StradaMobile واقرأ هذا الرمز.
+Celular emparejado	تم اقتران الهاتف
+El código se venció. Pide otro	انتهت صلاحية الرمز. اطلب رمزًا آخر
+Sirve por {}	صالح لمدة {}

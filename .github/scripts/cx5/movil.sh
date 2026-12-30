@@ -1,0 +1,19 @@
+# StradaMobile: emparejar leyendo el QR de la captura, como lo haría un celular, y soltarlo. Se carga desde recorrido.sh.
+sudo apt-get install -y -qq zbar-tools >/dev/null 2>&1; python3 -c 'import cryptography' 2>/dev/null || pip3 install -q --break-system-packages cryptography
+mira() { [ "$1" = 0 ] && echo "BIEN  | $2" | tee -a "$R" || echo "FALLA | $2 | $(tail -2 "$OUT/movil.txt" 2>/dev/null | tr '\n' ' ')" | tee -a "$R"; }
+espera_por() { local i; for i in $(seq 1 "${3:-30}"); do grep -qE "$1" "$2" 2>/dev/null && return 0; sleep 1; done; return 1; }
+# muestra el QR, lo lee de la foto y arranca el celular de mentira con lo leído
+empareja() { hook ajustes:6 3; hook movil-qr 3; foto "movil-qr-$1" 0; QR=$(zbarimg -q --raw "$(ls "$OUT"/*-movil-qr-"$1".png | tail -1)" | head -1)
+  echo "$QR" | grep -qE '^stradamobile://emparejar\?v=1&id=[0-9a-f]{16}&k=[A-Za-z0-9_-]{43}&n=.+'; mira $? "$1: el código se lee de la pantalla"
+  pkill -f movil-falso.py; rm -f /tmp/movil.fifo; mkfifo /tmp/movil.fifo; python3 "$(dirname "$0")/movil-falso.py" "$QR" "$2" < /tmp/movil.fifo > "$OUT/movil.txt" 2>&1 & exec 7> /tmp/movil.fifo
+  espera_por 'oye hola' "$OUT/movil.txt"; mira $? "$1: el celular queda conectado"; sleep 3; }
+hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; foto movil-vacio 0; pagina "Conexión trae StradaMobile" "Agregar un celular"
+empareja uno "Celular de prueba"
+adb shell input swipe 1100 600 1100 100 500; sleep 2; foto movil-conectado 0; pagina "el celular sale con su nombre y conectado" "Celular de prueba|Conectado|Quitar"
+pkill -f movil-falso.py; sleep 3; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; pagina "al irse deja de decir conectado" "Celular de prueba|La última vez" "Conectado"
+rm -f /tmp/movil.fifo; mkfifo /tmp/movil.fifo; python3 "$(dirname "$0")/movil-falso.py" "$QR" "Celular de prueba" < /tmp/movil.fifo > "$OUT/movil.txt" 2>&1 & exec 7> /tmp/movil.fifo
+espera_por 'oye hola' "$OUT/movil.txt" 70; mira $? "al volver se conecta solo, sin otro código"
+hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; texto "Celular de prueba" 3; foto movil-quitar 0; texto Quitar 4; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; pagina "quitado: ya no está" "Agregar un celular" "Celular de prueba"
+: > "$OUT/movil.txt"; hook ajustes:0 12; ! grep -q 'oye hola' "$OUT/movil.txt"; mira $? "quitado: no vuelve a conectarse"
+hook tema:claro 7; hook diseno:letra-3 6; hook ajustes:6 3; hook movil-qr 3; foto movil-qr-claro-letra 0; adb shell input keyevent BACK; hook diseno:letra-1 6; hook tema:oscuro 7
+pkill -f movil-falso.py; exec 7>&-; vivo "StradaMobile"
