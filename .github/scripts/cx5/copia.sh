@@ -96,7 +96,7 @@ antes=$(propias); borra2 18-seguro; foto 19-borradas
 # prestado
 hook prestado:4071 6; hook pref:backup_auto=true 1; n=$(propias; propias | while read -r f; do lee "$f" | md5sum; done); hook pref:map_theme=light 25; [ "$n" = "$(propias; propias | while read -r f; do lee "$f" | md5sum; done)" ]; mira $? "prestado no se copia"
 hook "copia-abrir:/sdcard/StradaOS/StradaOS-backup-ajustes-2026-12-29-aaaaaaaa.json" 4; trae '"map_theme">light'; mira $? "prestado no se restaura"
-sistema; ! hay "Copia de seguridad" 2; mira $? "prestado no se ven las copias"; hook prestado:fin=4071 5
+sistema; ! hay "Copia de seguridad" 2; mira $? "prestado no se ven las copias"; hook prestado:fin=4071 5; toca Listo 2
 
 # en otra carpeta, con el selector de Android, y desinstalar: esa se queda y la de la memoria de la pantalla se va
 completa() { sistema; toca "Hacer una copia completa" 5; escribe $CLAVE; toca "Escríbela otra vez" 1; escribe $CLAVE; toca "Guardar la copia" 1; hay "Dónde guardar" 40; }
