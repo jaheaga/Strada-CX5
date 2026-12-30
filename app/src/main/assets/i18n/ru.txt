@@ -2657,6 +2657,7 @@ Al día	В порядке
 Pronto	Скоро
 Consumo del viaje, con el escáner	Расход за поездку, со сканером
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Определён автоматически: {}. Ваш выбор здесь используется, когда определить не удаётся
+Se reconoció solo: {}. Si no es, escógelo aquí	Распознано автоматически: {}. Если это не она, выберите здесь
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Не определён автоматически. При выборе вручную команды автомобилю не отправляются
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Блок автомобиля и сканер не совпадают: команды автомобилю не отправляются
 Este es mi carro	Это моя машина

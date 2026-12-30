@@ -2656,6 +2656,7 @@ Al día	正常
 Pronto	即将到期
 Consumo del viaje, con el escáner	行程油耗（使用扫描仪）
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	已自动识别：{}。无法识别时才使用你在此处的选择
+Se reconoció solo: {}. Si no es, escógelo aquí	已自动识别：{}。如果不对，请在这里选择
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	未能自动识别。手动选择时，不会向车辆发送任何指令
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	车辆 CAN 盒与扫描仪不一致：不会向车辆发送任何指令
 Este es mi carro	这是我的车

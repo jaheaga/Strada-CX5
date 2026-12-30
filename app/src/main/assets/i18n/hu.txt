@@ -2641,6 +2641,7 @@ Al día	Rendben
 Pronto	Hamarosan
 Consumo del viaje, con el escáner	Az út fogyasztása, szkennerrel
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Automatikusan felismerve: {}. Az itteni választásod akkor számít, ha nem ismerhető fel
+Se reconoció solo: {}. Si no es, escógelo aquí	Automatikusan felismerve: {}. Ha nem ez az, válaszd ki itt
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Nem sikerült automatikusan felismerni. Kézi választásnál semmilyen parancs nem megy az autónak
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Az autó doboza és a szkenner nem egyezik: semmilyen parancs nem megy az autónak
 Este es mi carro	Ez az én autóm

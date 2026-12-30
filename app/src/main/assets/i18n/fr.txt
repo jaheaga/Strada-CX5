@@ -2656,6 +2656,7 @@ Al día	À jour
 Pronto	Bientôt
 Consumo del viaje, con el escáner	Consommation du trajet, avec le scanner
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Reconnu automatiquement : {}. Votre choix ici sert quand il n'est pas reconnu
+Se reconoció solo: {}. Si no es, escógelo aquí	Reconnu automatiquement : {}. Si ce n'est pas le bon, choisissez-le ici
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Non reconnu automatiquement. Choisi à la main, aucune commande n'est envoyée à la voiture
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Le boîtier de la voiture et le scanner ne concordent pas : aucune commande n'est envoyée à la voiture
 Este es mi carro	C'est ma voiture

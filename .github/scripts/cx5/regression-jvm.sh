@@ -217,7 +217,7 @@ public class Check {
    {"558",null,A,M,true},{"558",mz,A,M,true},{"558",null,L,M,true},{"558",null,O,M,true},
    {"558",rn,A,L,false},{"558",rn,M,L,false},{"558",fo,A,O,false},{"558",fo,M,M,false},
    {null,null,A,O,false},{null,null,M,M,false},{null,null,L,L,false},{null,null,O,O,false},
-   {null,mz,A,Z,false},{null,mz,L,Z,false},{null,mz,M,M,false},{null,null,Z,O,false},{"559",mz,A,Z,false},{null,rn,A,L,false},{null,rn,M,L,false},{null,fo,L,L,false},
+   {null,mz,A,Z,false},{null,mz,L,L,false},{null,mz,O,O,false},{"559",mz,L,L,false},{null,mz,9,Z,false},{null,mz,M,M,false},{null,null,Z,O,false},{"559",mz,A,Z,false},{null,rn,A,L,false},{null,rn,M,M,false},{null,fo,L,L,false},
    {"559",null,A,O,false},{"559",null,M,M,false},{"",mz,M,M,false},{"0558",mz,M,M,false},{"558 ",mz,M,M,false}};
   for(Object[] t:table)ok("profile "+Arrays.toString(t),CarProfile.which((String)t[0],(String)t[1],(Integer)t[2])==(Integer)t[3]
    &&CarProfile.orders((String)t[0],(String)t[1])==(Boolean)t[4]&&(CarProfile.caps((String)t[0],(String)t[1],(Integer)t[2])!=0)==(Boolean)t[4]);
@@ -267,11 +267,16 @@ public class Check {
   CarProfile.mine(c); ok("profile this is my car",!CarProfile.conflict(c)&&MazdaCar.set(code,1)&&told[0]==4);
   CarProfile.ended(c); CarProfile.heard(c,"WVWXX00X0X0000001"); ok("profile and stays after the scanner reconnects",!CarProfile.conflict(c));
   CarProfile.ended(c); CarProfile.heard(c,"9FBXX00X0X0000001"); ok("profile but not for a third make",CarProfile.conflict(c));
+  CarProfile.ended(c); CarProfile.heard(c,"KMHXX00X0X0000001"); ok("profile nor for another one of the same list",CarProfile.conflict(c)&&!MazdaCar.set(code,1));
+  CarProfile.ended(c); CarProfile.mine(c); CarProfile.heard(c,"WVWXX00X0X0000001"); ok("profile tapping it without scanner does not forget the first one",!CarProfile.conflict(c));
   sent.clear(); for(String id:new String[]{null,"559",""}){android.provider.Settings.System.id=id; CarProfile.mine(c); CarProfile.choose(c,M); ok("profile this is my car, box "+id+": nothing leaves",!CarProfile.orders(c)&&!CarProfile.has(c,-1)&&!MazdaCar.set(code,1)&&!MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.isEmpty());}
   CarProfile.ended(c); CarProfile.choose(c,A);
   // sin caja: un Mazda cualquiera no es un CX-5, y lo último que se supo sí queda
   android.provider.Settings.System.id=null; CarProfile.heard(c,"JM7XX00X0X0000001"); CarProfile.ended(c);
   ok("profile a Mazda without the box: no tank, only the brand kept",CarProfile.current(c)==Z&&CarProfile.tank(c)==0&&CarProfile.card(c)&&mz.equals(values.get("maker"))&&!values.toString().contains("0000001"));
+  // la unidad del Logan leyó un día el CX-5: escoger el Logan sirve
+  ok("profile a stored Mazda on automatic",CarProfile.found(c)&&!CarProfile.byBox(c)); CarProfile.choose(c,L);
+  ok("profile the choice wins over the stored make",CarProfile.current(c)==L&&!CarProfile.found(c)&&CarProfile.tank(c)==50&&!CarProfile.orders(c));
   CarProfile.choose(c,M); ok("profile picked as CX-5 it has its tank, still no orders",CarProfile.tank(c)==58&&!CarProfile.has(c,-1)&&!MazdaCar.set(code,1)); CarProfile.choose(c,A);
   CarProfile.onChange=null; android.provider.Settings.System.id="558"; values.clear();
  }

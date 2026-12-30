@@ -6,8 +6,8 @@ import android.os.Build;
 import android.util.Log;
 
 /**
- * Fork: qué carro es este y qué tiene. Se reconoce, en este orden, por el código de la caja CAN (558 = CX-5), por la marca que dice el
- * VIN leído con el escáner y, si nada de eso se sabe, por lo que se escogió en «Tu vehículo». Del VIN solo se guarda la marca.
+ * Fork: qué carro es este y qué tiene. Manda el código de la caja CAN (558 = CX-5). Sin ella, lo que se escogió en «Tu vehículo» y, en
+ * «Automático», la marca que dice el VIN leído con el escáner. Del VIN solo se guarda la marca.
  *
  * Lo que viene del carro o le llega al carro pide la caja 558 y que el VIN no diga con seguridad que es de otra marca. Escogerlo a mano
  * cambia el nombre y los datos generales, nunca eso. Va en un archivo aparte porque es de ESTA pantalla: no se copia a otra.
@@ -41,9 +41,11 @@ final class CarProfile {
 
     static int which(String box, String maker, int chosen) {
         if (orders(box, maker)) return CX5;
-        if (MAZDA.equals(maker)) return chosen == CX5 ? CX5 : MAZDA_ANY;   // sin la caja puede ser un 3 o un 2: otro tanque
-        if (RENAULT.equals(maker)) return LOGAN;
-        return chosen > OTHER && chosen <= LOGAN ? chosen : OTHER;
+        // sin la caja, el escáner pudo haber estado un día en otro carro: lo que escogió la persona manda
+        boolean picked = chosen >= OTHER && chosen <= LOGAN;
+        if (picked && !BOX_CX5.equals(box)) return chosen;
+        if (MAZDA.equals(maker)) return MAZDA_ANY;   // puede ser un 3 o un 2: otro tanque
+        return RENAULT.equals(maker) ? LOGAN : picked ? chosen : OTHER;
     }
 
     static int caps(String box, String maker, int chosen) { return orders(box, maker) ? HAS[which(box, maker, chosen)] : 0; }
@@ -87,13 +89,15 @@ final class CarProfile {
     }
 
     private static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, 0); }
-    /** La marca del escáner conectado ahora, y la que se dijo que no vale («Este es mi carro»). Solo mientras la app siga abierta. */
-    private static volatile String session, mine;
+    /** La marca del escáner conectado ahora y las tres letras de donde salió. Solo en memoria. */
+    private static volatile String session, letters;
+    /** Las letras de los VIN que se dijo que no valen («Este es mi carro»). Solo mientras la app siga abierta. */
+    private static final java.util.Set<String> mine = new java.util.concurrent.CopyOnWriteArraySet<String>();
 
     /** Con la caja, solo cuenta el escáner de ahora; sin ella, sirve también lo último que se supo. */
     private static String maker(Context c) {
         String s = session;
-        if (BOX_CX5.equals(box(c))) return s != null && s.equals(mine) ? null : s;
+        if (BOX_CX5.equals(box(c))) return s != null && mine.contains(String.valueOf(letters)) ? null : s;
         return s != null ? s : prefs(c).getString(MAKER, null);
     }
 
@@ -103,8 +107,10 @@ final class CarProfile {
     static int current(Context c) { return which(box(c), maker(c), chosen(c)); }
     static boolean has(Context c, int what) { return (caps(box(c), maker(c), chosen(c)) & what) != 0; }
     static boolean orders(Context c) { return orders(box(c), maker(c)); }
-    /** Se reconoció solo, sin escogerlo. */
-    static boolean found(Context c) { return which(box(c), maker(c), AUTO) != OTHER; }
+    /** Se reconoció solo y eso es lo que vale; sin la caja, solo en «Automático». */
+    static boolean found(Context c) { return byBox(c) || chosen(c) == AUTO && current(c) != OTHER; }
+    /** Lo dice la caja: escogerlo a mano no cambia nada. */
+    static boolean byBox(Context c) { return orders(c); }
     /** La caja dice CX-5 y el VIN dice otra marca. */
     static boolean conflict(Context c) { return BOX_CX5.equals(box(c)) && !orders(c); }
 
@@ -120,9 +126,12 @@ final class CarProfile {
     /** En el hilo del escáner, al conectar. Solo queda la marca; el VIN no se guarda ni se anota. */
     static void heard(Context c, String vin) {
         String m = maker(vin);
-        if (c == null || m == null || m.equals(session)) return;
+        if (c == null || m == null) return;
+        String w = vin.substring(0, 3);
+        if (w.equals(letters)) return;
         int was = current(c);
         boolean could = orders(c);
+        letters = w;
         session = m;
         if (!BOX_CX5.equals(box(c)) && !m.equals(prefs(c).getString(MAKER, null))) prefs(c).edit().putString(MAKER, m).apply();
         Log.i(TAG, "marca por el escáner: " + m);
@@ -134,7 +143,7 @@ final class CarProfile {
         if (c == null || session == null) return;
         int was = current(c);
         boolean could = orders(c);
-        session = null;
+        session = letters = null;
         tell(c, was, could);
     }
 
@@ -143,9 +152,11 @@ final class CarProfile {
      * se toque lo que se toque.
      */
     static void mine(Context c) {
+        String w = letters;
+        if (w == null) return;   // el escáner ya se fue: no hay nada que quitar, y lo dicho antes sigue valiendo
         int was = current(c);
         boolean could = orders(c);
-        mine = session;
+        mine.add(w);
         tell(c, was, could);
     }
 
