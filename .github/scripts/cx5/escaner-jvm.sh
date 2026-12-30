@@ -50,7 +50,7 @@ import android.content.*;
 class DtcInfo {static class Entry{String es,en,advice="";int severity;} static Entry get(Context c,String s){return new Entry();} static void autoExplain(Context c,String s){}}
 class Fyt {static boolean detect(Context c){return false;}}
 class FytSound {static void hold(long ms,Object o){}}
-class CarProfile {static final int CAN=1; static boolean has(Context c,int w){return true;} static void heard(Context c,String vin){}}
+class CarProfile {static final int CAN=1; static boolean has(Context c,int w){return true;} static void heard(Context c,String vin){} static void ended(Context c){}}
 class CarScan {static void poll(Context c,Elm e){}}
 class MazdaGearbox {static void poll(Context c,Elm e){}}
 public class Escaner {

@@ -2644,4 +2644,6 @@ Consumo del viaje, con el escáner	Az út fogyasztása, szkennerrel
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Automatikusan felismerve: {}. Az itteni választásod akkor számít, ha nem ismerhető fel
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Nem sikerült automatikusan felismerni. Kézi választásnál semmilyen parancs nem megy az autónak
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Az autó doboza és a szkenner nem egyezik: semmilyen parancs nem megy az autónak
+Este es mi carro	Ez az én autóm
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Az olvasó más márkájú autót olvasott. Ha másik autóba van dugva, válaszd le; ha ebben van, koppints ide
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	A szkenner számolja. A beállításhoz: induláskor nullázd a műszerfal átlagát, érkezéskor pedig koppints ide, és írd be, amit mutat

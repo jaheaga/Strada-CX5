@@ -2661,4 +2661,6 @@ Consumo del viaje, con el escáner	Tarayıcıyla yolculuk tüketimi
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Otomatik tanındı: {}. Buradaki seçimin, araç tanınmadığında kullanılır
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Otomatik tanınmadı. Elle seçilirse araca hiçbir komut gönderilmez
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Aracın kutusu ile tarayıcı uyuşmuyor: araca hiçbir komut gönderilmez
+Este es mi carro	Bu benim arabam
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Tarayıcı başka marka bir araç okudu. Başka bir araca takılıysa bağlantısını kes; bu araçtaysa buraya dokun
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Tarayıcı hesaplar. Ayarlamak için: yola çıkarken gösterge ortalamasını sıfırla; varınca buraya dokun ve gösterdiği değeri yaz

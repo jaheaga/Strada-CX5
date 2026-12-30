@@ -2662,4 +2662,6 @@ Consumo del viaje, con el escáner	Consumo da viagem, com o scanner
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Reconhecido automaticamente: {}. O que você escolher aqui é usado quando não for reconhecido
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Não foi reconhecido automaticamente. Escolhido à mão, nenhum comando é enviado ao carro
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	A caixa do carro e o scanner não coincidem: nenhum comando é enviado ao carro
+Este es mi carro	Este é o meu carro
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	O scanner leu um carro de outra marca. Se estiver ligado em outro, desconecte-o; se estiver neste, toque aqui
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculado pelo scanner. Para ajustar: zere a média do painel ao sair e, ao chegar, toque aqui e escreva o que ele marca

@@ -2659,4 +2659,6 @@ Consumo del viaje, con el escáner	Consumo del viaggio, con lo scanner
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Riconosciuto automaticamente: {}. Ciò che scegli qui si usa quando non viene riconosciuto
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Non riconosciuto automaticamente. Se lo scegli a mano, non si inviano comandi all'auto
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	La centralina dell'auto e lo scanner non coincidono: non si inviano comandi all'auto
+Este es mi carro	Questa è la mia auto
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Lo scanner ha letto un'auto di un'altra marca. Se è collegato a un'altra auto, scollegalo; se è in questa, tocca qui
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Lo calcola lo scanner. Per regolarlo: azzera la media del cruscotto alla partenza e, all'arrivo, tocca qui e scrivi il valore indicato

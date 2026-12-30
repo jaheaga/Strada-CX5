@@ -2659,4 +2659,6 @@ Consumo del viaje, con el escáner	行程油耗（使用扫描仪）
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	已自动识别：{}。无法识别时才使用你在此处的选择
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	未能自动识别。手动选择时，不会向车辆发送任何指令
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	车辆 CAN 盒与扫描仪不一致：不会向车辆发送任何指令
+Este es mi carro	这是我的车
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	扫描仪读到了其他品牌的车。如果它插在别的车上，请断开；如果在这辆车上，请点这里
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	由扫描仪计算。如需校准：出发时将仪表盘平均油耗清零，到达后点按此处并输入仪表盘显示的数值

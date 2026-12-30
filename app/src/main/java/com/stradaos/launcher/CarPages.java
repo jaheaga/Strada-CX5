@@ -59,6 +59,8 @@ final class CarPages {
             CarProfile.choose(m, cars[i]);
             m.carInfo.profileChanged();
         }});
+        if (CarProfile.conflict(m)) m.row(card, "Este es mi carro", "El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí", null,
+            new Runnable() { public void run() { CarProfile.mine(m); } });
     }
 
     static void open(Main m, String sub) {

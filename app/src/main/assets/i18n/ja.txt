@@ -2663,4 +2663,6 @@ Consumo del viaje, con el escáner	今回の燃費（スキャナー使用）
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	自動で認識しました：{}。ここでの選択は、認識できないときに使われます
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	自動で認識できませんでした。手動で選んだ場合、車に指令は送られません
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	車のボックスとスキャナーが一致しません：車に指令は送られません
+Este es mi carro	これは私の車です
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	スキャナーが別のメーカーの車を読み取りました。別の車に接続されている場合は切断し、この車の場合はここをタップしてください
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	スキャナーが計算します。調整するには、出発時にメーターの平均燃費をリセットし、到着したらここをタップして表示された値を入力してください

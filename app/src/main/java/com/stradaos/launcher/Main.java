@@ -949,6 +949,7 @@ public class Main extends Activity {
                 else if ("al-encender".equals(v)) runBootApp(300);
                 else if ("obd-demo".equals(v)) obdDialogs().choose("demo", I18n.t("Auto simulado"));
                 else if (v.startsWith("obd-repite:")) Elm.Demo.repeat = v.endsWith("1");   // fork: el escáner repite lo último
+                else if (v.startsWith("vin:")) CarProfile.heard(Main.this, v.substring(4));   // fork: uno inventado, como si lo leyera el escáner
                 else if ("obd-off".equals(v)) obdDialogs().turnOff();
                 else if ("obd-matar".equals(v)) ObdService.stop(Main.this);          // como la radio que cierra servicios
                 else if ("obd-colgar".equals(v)) { Obd.testHang = true; obdDialogs().reconnect(); }

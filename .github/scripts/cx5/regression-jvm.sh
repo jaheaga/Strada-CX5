@@ -212,12 +212,12 @@ public class Check {
  }
  // qué carro es: caja CAN, marca del VIN y lo escogido a mano. Los VIN son inventados
  static void profile()throws Exception{
-  int O=CarProfile.OTHER,M=CarProfile.CX5,L=CarProfile.LOGAN,A=CarProfile.AUTO; String mz=CarProfile.MAZDA,rn=CarProfile.RENAULT,fo=CarProfile.FOREIGN;
+  int O=CarProfile.OTHER,M=CarProfile.CX5,L=CarProfile.LOGAN,Z=CarProfile.MAZDA_ANY,A=CarProfile.AUTO; String mz=CarProfile.MAZDA,rn=CarProfile.RENAULT,fo=CarProfile.FOREIGN;
   Object[][] table={ // caja, marca, escogido -> carro, ¿órdenes?
    {"558",null,A,M,true},{"558",mz,A,M,true},{"558",null,L,M,true},{"558",null,O,M,true},
    {"558",rn,A,L,false},{"558",rn,M,L,false},{"558",fo,A,O,false},{"558",fo,M,M,false},
    {null,null,A,O,false},{null,null,M,M,false},{null,null,L,L,false},{null,null,O,O,false},
-   {null,mz,A,M,false},{null,mz,L,M,false},{null,rn,A,L,false},{null,rn,M,L,false},{null,fo,L,L,false},
+   {null,mz,A,Z,false},{null,mz,L,Z,false},{null,mz,M,M,false},{null,null,Z,O,false},{"559",mz,A,Z,false},{null,rn,A,L,false},{null,rn,M,L,false},{null,fo,L,L,false},
    {"559",null,A,O,false},{"559",null,M,M,false},{"",mz,M,M,false},{"0558",mz,M,M,false},{"558 ",mz,M,M,false}};
   for(Object[] t:table)ok("profile "+Arrays.toString(t),CarProfile.which((String)t[0],(String)t[1],(Integer)t[2])==(Integer)t[3]
    &&CarProfile.orders((String)t[0],(String)t[1])==(Boolean)t[4]&&(CarProfile.caps((String)t[0],(String)t[1],(Integer)t[2])!=0)==(Boolean)t[4]);
@@ -233,6 +233,8 @@ public class Check {
   boolean bad=true;
   for(String v:new String[]{null,"","JM7","JM7XX00X0X000000","JM7XX00X0X00000011","DEMOSTRADAOS00001","XX000000010000001","WVWXX00X0X00000A1","jm7XX00X0X0000001"})bad&=CarProfile.maker(v)==null;
   ok("profile broken or mixed VIN says nothing",bad);
+  bad=true;for(String w:new String[]{"ZZZ","LFV","5YJ","9XX","MM0","J1A"})bad&=CarProfile.maker(w+"XX00X0X0000001")==null;
+  ok("profile a make nobody listed says nothing",bad);
   // con la app: lo que de verdad sale hacia la unidad y hacia el escáner
   List<String> sent=android.tw.john.TWUtil.orders; sent.clear(); values.clear();
   Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class);
@@ -252,9 +254,25 @@ public class Check {
   CarProfile.heard(c,"9FBXX00X0X0000001"); MazdaCar.ask(); android.os.Handler.pass(5000);
   ok("profile Renault VIN stops everything",told[0]==1&&CarProfile.conflict(c)&&!MazdaCar.set(code,1)&&!MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.size()==3&&CarProfile.current(c)==L);
   int asked=android.tw.john.TWUtil.asked; EqLink.open(c,()->{}); ok("profile Renault VIN: nor the equalizer",android.tw.john.TWUtil.asked==asked);
-  CarProfile.heard(c,null); CarProfile.heard(c,"JM7"); ok("profile a bad reading keeps what was known",CarProfile.conflict(c));
-  ok("profile only the brand is kept",rn.equals(values.get("maker"))&&!values.toString().contains("9FBXX")&&!values.toString().contains("0000001"));
-  android.provider.Settings.System.id=null; CarProfile.heard(c,"JM7XX00X0X0000001"); ok("profile box gone: nothing leaves",!MazdaCar.set(code,1)&&sent.size()==3);
+  CarProfile.heard(c,null); CarProfile.heard(c,"JM7"); CarProfile.heard(c,"ZZZXX00X0X0000001"); ok("profile a bad reading keeps what was known",CarProfile.conflict(c));
+  ok("profile with the box, nothing is stored",!values.containsKey("maker")&&!values.toString().contains("9FBXX"));
+  // caso A: era el escáner del Logan de al lado; se desconecta y el CX-5 vuelve completo, y pregunta enseguida
+  asked=sent.size(); CarProfile.ended(c); ok("profile the other scanner left: the CX-5 is back",!CarProfile.conflict(c)&&told[0]==2&&CarProfile.has(c,CarProfile.BOSE)&&CarProfile.current(c)==M);
+  MazdaCar.forget(); MazdaCar.start(c); android.os.Handler.pass(900); ok("profile and asks the car at once",sent.size()>=asked+5);
+  sent.clear(); CarProfile.ended(c); ok("profile leaving twice says nothing",told[0]==2);
+  // caso B: una marca sin lista no frena nada
+  CarProfile.heard(c,"ZZZXX00X0X0000001"); ok("profile unknown make does not block",!CarProfile.conflict(c)&&MazdaCar.set(code,1)&&told[0]==2);
+  // «Este es mi carro»: quita el freno del VIN, nunca reemplaza a la caja
+  sent.clear(); CarProfile.heard(c,"WVWXX00X0X0000001"); ok("profile another make blocks",CarProfile.conflict(c)&&!MazdaCar.set(code,1)&&told[0]==3);
+  CarProfile.mine(c); ok("profile this is my car",!CarProfile.conflict(c)&&MazdaCar.set(code,1)&&told[0]==4);
+  CarProfile.ended(c); CarProfile.heard(c,"WVWXX00X0X0000001"); ok("profile and stays after the scanner reconnects",!CarProfile.conflict(c));
+  CarProfile.ended(c); CarProfile.heard(c,"9FBXX00X0X0000001"); ok("profile but not for a third make",CarProfile.conflict(c));
+  sent.clear(); for(String id:new String[]{null,"559",""}){android.provider.Settings.System.id=id; CarProfile.mine(c); CarProfile.choose(c,M); ok("profile this is my car, box "+id+": nothing leaves",!CarProfile.orders(c)&&!CarProfile.has(c,-1)&&!MazdaCar.set(code,1)&&!MazdaCar.bose(MazdaCar.CENTERPOINT,true)&&sent.isEmpty());}
+  CarProfile.ended(c); CarProfile.choose(c,A);
+  // sin caja: un Mazda cualquiera no es un CX-5, y lo último que se supo sí queda
+  android.provider.Settings.System.id=null; CarProfile.heard(c,"JM7XX00X0X0000001"); CarProfile.ended(c);
+  ok("profile a Mazda without the box: no tank, only the brand kept",CarProfile.current(c)==Z&&CarProfile.tank(c)==0&&CarProfile.card(c)&&mz.equals(values.get("maker"))&&!values.toString().contains("0000001"));
+  CarProfile.choose(c,M); ok("profile picked as CX-5 it has its tank, still no orders",CarProfile.tank(c)==58&&!CarProfile.has(c,-1)&&!MazdaCar.set(code,1)); CarProfile.choose(c,A);
   CarProfile.onChange=null; android.provider.Settings.System.id="558"; values.clear();
  }
  public static void main(String[] args)throws Exception{
