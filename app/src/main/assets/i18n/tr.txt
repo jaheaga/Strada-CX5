@@ -2720,3 +2720,64 @@ Qué se esconde	Neler gizlenir
 ¿El celular conectado es de quien se lleva el carro?	Bağlı telefon, arabayı alan kişinin mi?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	“Evet” dersen bu kişi StradaCaller'da o telefonun kişilerini ve aramalarını görür.\n\nTelefon seninse ya da bağlı telefon yoksa “Hayır”a dokun.
 Sí, es de esa persona	Evet, onun
+Hacer una copia completa	Tam yedek al
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Adın, yerlerin ve araç fotoğrafı da dahil. Parolayla korunur
+Después de restablecer la pantalla, o para pasar todo a otra	Ekranı sıfırladıktan sonra veya her şeyi başka birine taşımak için
+Copias viejas sin protección	Korumasız eski yedekler
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	Son seferinde kaydedilemedi. Bir sonraki değişiklikte yeniden denenecek
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Ad, yer ve anahtar içermez. StradaAuto kaldırılırsa silinir: önce tam yedek al
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Araç dururken ayarlarını kaydeder. Ad, yer, yolculuk ve anahtar içermez
+Guardada hoy a las {}	Bugün {} saatinde kaydedildi
+Guardada el {}	{} tarihinde kaydedildi
+No se encontró ninguna	Hiç bulunamadı
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Adın ve yerlerin açıkta olan 1 yedek var. Silip silmeyeceğine bak
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	Adın ve yerlerin açıkta olan {} yedek var. Hangilerini sileceğine bak
+Contraseña de la copia completa	Tam yedeğin parolası
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Güvenli bir yerde sakla. Unutursan yedeği kimse açamaz: ne sen ne de StradaAuto.
+Guardar la copia	Yedeği kaydet
+Protegiendo la copia…	Yedek korunuyor…
+No se pudo proteger la copia	Yedek korunamadı
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	Klasör seçerken uygulama yeniden başladı. Yedeği yeniden al
+¿Restaurar esta copia automática?	Bu otomatik yedek geri yüklensin mi?
+Vuelven como estaban	Eski haline döner
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Tema, uygulama çubuğu, favori istasyonlar, yağ, bakımlar ve kilometre
+No cambian	Değişmez
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Adın, yerlerin, yolculukların, anahtarların ve telefonların. Bu yedekte yoklar
+Mantenimientos sin su nombre	Adı olmayan bakımlar
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	Otomatik yedek, elle yazdığın adları saklamaz. Bu yüzden “Diğer bakım” görünür. Yeniden adlandırmak için Bakımlar bölümünde aç.
+Otro mantenimiento	Diğer bakım
+Contraseña de esta copia	Bu yedeğin parolası
+Es la que escogiste al hacerla.	Yedeği alırken seçtiğin parola.
+Abrir la copia	Yedeği aç
+Abriendo la copia…	Yedek açılıyor…
+Esa no es la contraseña, o el archivo está dañado	Parola bu değil veya dosya bozuk
+Contraseña, mínimo 10 letras o números	Parola, en az 10 harf veya rakam
+Escríbela otra vez	Yeniden yaz
+Contraseña	Parola
+Mostrar	Göster
+No coincide con la primera	İlkiyle uyuşmuyor
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Bu dosyaları açan herkes adını ve yerlerini görür. Silmek istediklerini işaretle.
+marcada	işaretli
+sin marcar	işaretli değil
+Borrar 1 copia	1 yedeği sil
+Borrar {} copias	{} yedeği sil
+Marca primero cuáles	Önce hangilerini işaretle
+Volver sin borrar	Silmeden dön
+En la pantalla	Ekranda
+En la memoria USB	USB bellekte
+carpeta	klasör:
+completa	tam
+¿Borrar 1 copia?	1 yedek silinsin mi?
+¿Borrar {} copias?	{} yedek silinsin mi?
+No se pueden recuperar.	Geri getirilemezler.
+No, conservarlas	Hayır, kalsın
+Sí, borrar	Evet, sil
+Se borró 1 copia	1 yedek silindi
+Se borraron {} copias	{} yedek silindi
+Se borraron {} de {1}. Las demás siguen ahí	{1} yedekten {} silindi. Diğerleri duruyor
+Necesita Android 5 o más nuevo	Android 5 veya üstü gerekir
+Quedaron copias sin borrar	Silinmeyen yedekler kaldı
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android bunları buradan silmeye izin vermiyor. Ekranın dosya uygulamasıyla sil.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Örneğin bir USB'ye. StradaAuto'yu kaldırsan da kalır
+Se puede borrar si desinstalas StradaAuto	StradaAuto'yu kaldırırsan silinebilir
+Se borra si desinstalas StradaAuto	StradaAuto'yu kaldırırsan silinir

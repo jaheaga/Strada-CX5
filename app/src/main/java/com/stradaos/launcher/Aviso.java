@@ -12,7 +12,7 @@ final class Aviso extends LinearLayout {
     private final Main m;
     private final float s;
     private final TextView title, text;
-    private final LinearLayout buttons;
+    private final LinearLayout buttons, box;
 
     Aviso(Main m) {
         super(m);
@@ -32,13 +32,28 @@ final class Aviso extends LinearLayout {
             text.setLineSpacing(0, 1.2f);
             text.setPadding(0, px(10), 0, px(18));
             ScrollView roll = new ScrollView(m);   // solo se mueve si no cabe: los botones nunca se salen
-            roll.addView(text);
+            box = new LinearLayout(m);
+            box.setOrientation(VERTICAL);
+            box.addView(text);
+            roll.addView(box);
             addView(roll, new LayoutParams(-1, -2, 1));
             addView(buttons = new LinearLayout(m));
         } finally { m.s = keep; }
     }
 
-    private int px(float v) { return (int) (v * s); }
+    int px(float v) { return (int) (v * s); }
+
+    float scale() { return s; }
+
+    /** Algo más entre la explicación y los botones; se mueve con ella si no cabe. */
+    void more(View v) { box.addView(v, new LayoutParams(-1, -2)); }
+
+    /** Un texto con la medida de la tarjeta, para lo que va en more. */
+    TextView text(String t, float size, int color, boolean bold) {
+        float keep = m.s;
+        m.s = s;
+        try { TextView v = m.tv(t, size, color, bold); v.setSingleLine(false); return v; } finally { m.s = keep; }
+    }
 
     /** more: null o vacío si no hay nada más que decir. */
     void say(String t, String more, boolean ways) {
@@ -50,7 +65,7 @@ final class Aviso extends LinearLayout {
     }
 
     /** main: el que va con el color del tema. */
-    void button(String name, boolean main, final Runnable run) {
+    TextView button(String name, boolean main, final Runnable run) {
         float keep = m.s;
         m.s = s;
         TextView b = m.tv(name, 16, main ? 0xFFFFFFFF : Main.TEXT, true);
@@ -61,6 +76,7 @@ final class Aviso extends LinearLayout {
         LayoutParams lp = new LayoutParams(0, px(56), 1);
         if (buttons.getChildCount() > 0) lp.leftMargin = px(12);
         buttons.addView(b, lp);
+        return b;
     }
 
     void in(FrameLayout page) { in(page, 660); }

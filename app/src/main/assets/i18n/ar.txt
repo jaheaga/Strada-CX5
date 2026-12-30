@@ -2718,3 +2718,64 @@ Qué se esconde	ما الذي يُخفى
 ¿El celular conectado es de quien se lleva el carro?	هل الهاتف المتصل لمن سيأخذ السيارة؟
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	عند اختيار «نعم» يرى هذا الشخص في StradaCaller جهات اتصال ذلك الهاتف ومكالماته.\n\nإذا كان هاتفك أو لم يكن أي هاتف متصلًا فاضغط «لا».
 Sí, es de esa persona	نعم، هو له
+Hacer una copia completa	إنشاء نسخة كاملة
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	تشمل أيضًا اسمك وأماكنك وصورة السيارة. محمية بكلمة مرور
+Después de restablecer la pantalla, o para pasar todo a otra	بعد إعادة ضبط الشاشة، أو لنقل كل شيء إلى شاشة أخرى
+Copias viejas sin protección	نسخ قديمة غير محمية
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	تعذّر الحفظ في المرة الأخيرة. ستُعاد المحاولة عند التغيير التالي
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	بلا أسماء أو أماكن أو مفاتيح. تُحذف عند إزالة StradaAuto: أنشئ نسخة كاملة أولًا
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	تحفظ إعداداتك والسيارة متوقفة. بلا أسماء أو أماكن أو رحلات أو مفاتيح
+Guardada hoy a las {}	حُفظت اليوم في {}
+Guardada el {}	حُفظت في {}
+No se encontró ninguna	لم يُعثر على أي نسخة
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	توجد نسخة واحدة يظهر فيها اسمك وأماكنك. قرّر إن كنت ستحذفها
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	توجد {} يظهر فيها اسمك وأماكنك. اختر ما تريد حذفه
+Contraseña de la copia completa	كلمة مرور النسخة الكاملة
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	احتفظ بها في مكان آمن. إن نسيتها فلن يستطيع أحد فتح النسخة: لا أنت ولا StradaAuto.
+Guardar la copia	حفظ النسخة
+Protegiendo la copia…	جارٍ حماية النسخة…
+No se pudo proteger la copia	تعذّرت حماية النسخة
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	أُعيد تشغيل التطبيق أثناء اختيار المجلد. أنشئ النسخة مرة أخرى
+¿Restaurar esta copia automática?	هل تريد استعادة هذه النسخة التلقائية؟
+Vuelven como estaban	تعود كما كانت
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	المظهر وشريط التطبيقات والمحطات المفضلة والزيت والصيانة والمسافة
+No cambian	لا تتغير
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	اسمك وأماكنك ورحلاتك ومفاتيحك وهواتفك. هذه النسخة لا تتضمنها
+Mantenimientos sin su nombre	أعمال صيانة بلا اسمها
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	النسخة التلقائية لا تحفظ الأسماء التي تكتبها بنفسك، ولذلك يظهر «صيانة أخرى». افتحها في الصيانة لتسميتها من جديد.
+Otro mantenimiento	صيانة أخرى
+Contraseña de esta copia	كلمة مرور هذه النسخة
+Es la que escogiste al hacerla.	هي التي اخترتها عند إنشائها.
+Abrir la copia	فتح النسخة
+Abriendo la copia…	جارٍ فتح النسخة…
+Esa no es la contraseña, o el archivo está dañado	كلمة المرور غير صحيحة، أو الملف تالف
+Contraseña, mínimo 10 letras o números	كلمة المرور، 10 أحرف أو أرقام على الأقل
+Escríbela otra vez	اكتبها مرة أخرى
+Contraseña	كلمة المرور
+Mostrar	إظهار
+No coincide con la primera	لا تطابق الأولى
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	من يفتح هذه الملفات يرى اسمك وأماكنك. حدّد ما تريد حذفه.
+marcada	محددة
+sin marcar	غير محددة
+Borrar 1 copia	حذف نسخة واحدة
+Borrar {} copias	حذف النسخ: {}
+Marca primero cuáles	حدّد أيها أولًا
+Volver sin borrar	رجوع دون حذف
+En la pantalla	على الشاشة
+En la memoria USB	على ذاكرة USB
+carpeta	مجلد
+completa	كاملة
+¿Borrar 1 copia?	هل تريد حذف نسخة واحدة؟
+¿Borrar {} copias?	هل تريد حذف النسخ ({})؟
+No se pueden recuperar.	لا يمكن استرجاعها.
+No, conservarlas	لا، احتفظ بها
+Sí, borrar	نعم، احذف
+Se borró 1 copia	حُذفت نسخة واحدة
+Se borraron {} copias	عدد النسخ المحذوفة: {}
+Se borraron {} de {1}. Las demás siguen ahí	حُذفت {} من {1}. البقية ما زالت موجودة
+Necesita Android 5 o más nuevo	يتطلب Android 5 أو أحدث
+Quedaron copias sin borrar	بقيت نسخ لم تُحذف
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	لا يسمح أندرويد بحذفها من هنا. احذفها من تطبيق الملفات في الشاشة.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	مثلاً على USB. تبقى إذا أزلت StradaAuto
+Se puede borrar si desinstalas StradaAuto	قد تُحذف إذا أزلت StradaAuto
+Se borra si desinstalas StradaAuto	تُحذف إذا أزلت StradaAuto

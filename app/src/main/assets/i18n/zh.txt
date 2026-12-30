@@ -2718,3 +2718,64 @@ Qué se esconde	隐藏的内容
 ¿El celular conectado es de quien se lleva el carro?	已连接的手机是借车人的吗？
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	选择“是”后，此人可在 StradaCaller 中看到该手机的联系人和通话。\n\n如果是你的手机，或没有连接手机，请点按“否”。
 Sí, es de esa persona	是，是他的手机
+Hacer una copia completa	创建完整备份
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	还包括你的名字、地点和车辆照片。用密码保护
+Después de restablecer la pantalla, o para pasar todo a otra	恢复出厂设置后使用，或将全部内容转移到另一台主机
+Copias viejas sin protección	未受保护的旧备份
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	上次未能保存。下次更改时会再试
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	不含名字、地点和密钥。卸载 StradaAuto 会删除它：请先创建完整备份
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	停车时保存你的设置。不含名字、地点、行程和密钥
+Guardada hoy a las {}	保存于今天 {}
+Guardada el {}	保存于 {}
+No se encontró ninguna	未找到
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	有 1 个备份明文显示你的名字和地点。请决定是否删除
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	有 {} 个备份明文显示你的名字和地点。请选择要删除的
+Contraseña de la copia completa	完整备份的密码
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	请妥善保管。如果忘记，谁都无法打开备份：你不行，StradaAuto 也不行。
+Guardar la copia	保存备份
+Protegiendo la copia…	正在保护备份…
+No se pudo proteger la copia	无法保护备份
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	选择文件夹时应用重启了。请重新备份
+¿Restaurar esta copia automática?	恢复此自动备份？
+Vuelven como estaban	恢复为原样
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	主题、应用栏、收藏电台、机油、保养和里程
+No cambian	保持不变
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	你的名字、地点、行程、密钥和手机。此备份不包含这些
+Mantenimientos sin su nombre	没有名称的保养项目
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	自动备份不保存你手动输入的名称，所以显示“其他保养”。请在保养中打开并重新命名。
+Otro mantenimiento	其他保养
+Contraseña de esta copia	此备份的密码
+Es la que escogiste al hacerla.	就是创建备份时你设置的密码。
+Abrir la copia	打开备份
+Abriendo la copia…	正在打开备份…
+Esa no es la contraseña, o el archivo está dañado	密码不对，或文件已损坏
+Contraseña, mínimo 10 letras o números	密码，至少 10 个字母或数字
+Escríbela otra vez	再输入一次
+Contraseña	密码
+Mostrar	显示
+No coincide con la primera	与第一次不一致
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	任何打开这些文件的人都能看到你的名字和地点。请勾选要删除的。
+marcada	已勾选
+sin marcar	未勾选
+Borrar 1 copia	删除 1 个备份
+Borrar {} copias	删除 {} 个备份
+Marca primero cuáles	请先勾选
+Volver sin borrar	返回，不删除
+En la pantalla	在主机上
+En la memoria USB	在 U 盘上
+carpeta	文件夹
+completa	完整
+¿Borrar 1 copia?	删除 1 个备份？
+¿Borrar {} copias?	删除 {} 个备份？
+No se pueden recuperar.	无法恢复。
+No, conservarlas	不，保留
+Sí, borrar	是，删除
+Se borró 1 copia	已删除 1 个备份
+Se borraron {} copias	已删除 {} 个备份
+Se borraron {} de {1}. Las demás siguen ahí	已删除 {1} 个中的 {} 个。其余仍在
+Necesita Android 5 o más nuevo	需要 Android 5 或更高版本
+Quedaron copias sin borrar	还有备份未删除
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android 不允许在此删除。请用屏幕的文件应用删除。
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	例如 U 盘。卸载 StradaAuto 后仍会保留
+Se puede borrar si desinstalas StradaAuto	卸载 StradaAuto 时可能会被删除
+Se borra si desinstalas StradaAuto	卸载 StradaAuto 时会被删除

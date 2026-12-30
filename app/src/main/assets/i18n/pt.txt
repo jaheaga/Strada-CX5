@@ -2721,3 +2721,64 @@ Qué se esconde	O que fica escondido
 ¿El celular conectado es de quien se lleva el carro?	O celular conectado é de quem vai levar o carro?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Com «Sim», essa pessoa vê no StradaCaller os contatos e as chamadas desse celular.\n\nSe é o seu, ou se não há nenhum conectado, toque em «Não».
 Sí, es de esa persona	Sim, é dessa pessoa
+Hacer una copia completa	Fazer um backup completo
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Também seu nome, seus lugares e a foto do carro. Protegido com uma senha
+Después de restablecer la pantalla, o para pasar todo a otra	Depois de restaurar a central, ou para passar tudo para outra
+Copias viejas sin protección	Backups antigos sem proteção
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	Da última vez não foi possível salvar. Tentará de novo na próxima mudança
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Sem nomes, lugares nem chaves. É apagado se você desinstalar o StradaAuto: antes, faça um completo
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Salva seus ajustes com o carro parado. Não leva nomes, lugares, viagens nem chaves
+Guardada hoy a las {}	Salvo hoje às {}
+Guardada el {}	Salvo em {}
+No se encontró ninguna	Nenhum encontrado
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Há 1 com seu nome e seus lugares à vista. Veja se quer apagar
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	Há {} com seu nome e seus lugares à vista. Veja quais apagar
+Contraseña de la copia completa	Senha do backup completo
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Guarde-a em um lugar seguro. Se você a esquecer, ninguém pode abrir o backup: nem você, nem o StradaAuto.
+Guardar la copia	Salvar o backup
+Protegiendo la copia…	Protegendo o backup…
+No se pudo proteger la copia	Não foi possível proteger o backup
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	O app reiniciou enquanto você escolhia a pasta. Faça o backup de novo
+¿Restaurar esta copia automática?	Restaurar este backup automático?
+Vuelven como estaban	Voltam como estavam
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Tema, barra de apps, rádios favoritas, óleo, manutenções e quilometragem
+No cambian	Não mudam
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Seu nome, lugares, viagens, chaves e celulares. Este backup não os traz
+Mantenimientos sin su nombre	Manutenções sem o nome
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	O backup automático não guarda os nomes que você escreve. Por isso aparece “Outra manutenção”. Abra em Manutenções para dar o nome de novo.
+Otro mantenimiento	Outra manutenção
+Contraseña de esta copia	Senha deste backup
+Es la que escogiste al hacerla.	É a que você escolheu ao fazê-lo.
+Abrir la copia	Abrir o backup
+Abriendo la copia…	Abrindo o backup…
+Esa no es la contraseña, o el archivo está dañado	Essa não é a senha, ou o arquivo está danificado
+Contraseña, mínimo 10 letras o números	Senha, no mínimo 10 letras ou números
+Escríbela otra vez	Escreva de novo
+Contraseña	Senha
+Mostrar	Mostrar
+No coincide con la primera	Não coincide com a primeira
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Quem abrir estes arquivos vê seu nome e seus lugares. Marque os que quiser apagar.
+marcada	marcado
+sin marcar	não marcado
+Borrar 1 copia	Apagar 1 backup
+Borrar {} copias	Apagar {} backups
+Marca primero cuáles	Marque primeiro quais
+Volver sin borrar	Voltar sem apagar
+En la pantalla	Na central
+En la memoria USB	No pen drive USB
+carpeta	pasta
+completa	completo
+¿Borrar 1 copia?	Apagar 1 backup?
+¿Borrar {} copias?	Apagar {} backups?
+No se pueden recuperar.	Não podem ser recuperados.
+No, conservarlas	Não, manter
+Sí, borrar	Sim, apagar
+Se borró 1 copia	1 backup apagado
+Se borraron {} copias	{} backups apagados
+Se borraron {} de {1}. Las demás siguen ahí	{} de {1} apagados. Os outros continuam lá
+Necesita Android 5 o más nuevo	Precisa do Android 5 ou mais novo
+Quedaron copias sin borrar	Ficaram backups por apagar
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	O Android não deixa apagá-los daqui. Apague-os com o app de arquivos da tela.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Por exemplo, em um USB. Continua lá se você desinstalar o StradaAuto
+Se puede borrar si desinstalas StradaAuto	Pode ser apagada se você desinstalar o StradaAuto
+Se borra si desinstalas StradaAuto	É apagada se você desinstalar o StradaAuto

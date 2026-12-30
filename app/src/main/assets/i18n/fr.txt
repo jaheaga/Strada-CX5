@@ -2718,3 +2718,64 @@ Qué se esconde	Ce qui est masqué
 ¿El celular conectado es de quien se lleva el carro?	Le téléphone connecté est-il à la personne qui prend la voiture ?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Avec « Oui », cette personne voit dans StradaCaller les contacts et les appels de ce téléphone.\n\nSi c'est le tien, ou si aucun n'est connecté, touche « Non ».
 Sí, es de esa persona	Oui, c'est le sien
+Hacer una copia completa	Faire une sauvegarde complète
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Aussi ton nom, tes lieux et la photo de la voiture. Protégée par un mot de passe
+Después de restablecer la pantalla, o para pasar todo a otra	Après avoir réinitialisé l'écran, ou pour tout passer sur un autre
+Copias viejas sin protección	Anciennes sauvegardes sans protection
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	La dernière n'a pas pu être enregistrée. Nouvel essai au prochain changement
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Sans noms, lieux ni clés. Effacée si tu désinstalles StradaAuto : fais-en d'abord une complète
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Enregistre tes réglages à l'arrêt. Ni noms, ni lieux, ni trajets, ni clés
+Guardada hoy a las {}	Enregistrée aujourd'hui à {}
+Guardada el {}	Enregistrée le {}
+No se encontró ninguna	Aucune trouvée
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Il y en a 1 avec ton nom et tes lieux visibles. Vois si tu l'effaces
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	Il y en a {} avec ton nom et tes lieux visibles. Vois lesquelles effacer
+Contraseña de la copia completa	Mot de passe de la sauvegarde complète
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Garde-le en lieu sûr. Si tu l'oublies, personne ne peut ouvrir la sauvegarde : ni toi, ni StradaAuto.
+Guardar la copia	Enregistrer la sauvegarde
+Protegiendo la copia…	Protection de la sauvegarde…
+No se pudo proteger la copia	Impossible de protéger la sauvegarde
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	L'appli a redémarré pendant le choix du dossier. Refais la sauvegarde
+¿Restaurar esta copia automática?	Restaurer cette sauvegarde automatique ?
+Vuelven como estaban	Reviennent comme avant
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Thème, barre d'applis, stations favorites, huile, entretiens et kilométrage
+No cambian	Ne changent pas
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Ton nom, tes lieux, trajets, clés et téléphones. Cette sauvegarde ne les contient pas
+Mantenimientos sin su nombre	Entretiens sans leur nom
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	La sauvegarde automatique ne garde pas les noms que tu écris. C'est pourquoi tu vois « Autre entretien ». Ouvre-le dans Entretiens pour le renommer.
+Otro mantenimiento	Autre entretien
+Contraseña de esta copia	Mot de passe de cette sauvegarde
+Es la que escogiste al hacerla.	C'est celui que tu as choisi en la faisant.
+Abrir la copia	Ouvrir la sauvegarde
+Abriendo la copia…	Ouverture de la sauvegarde…
+Esa no es la contraseña, o el archivo está dañado	Ce n'est pas le mot de passe, ou le fichier est abîmé
+Contraseña, mínimo 10 letras o números	Mot de passe, 10 lettres ou chiffres minimum
+Escríbela otra vez	Écris-le encore une fois
+Contraseña	Mot de passe
+Mostrar	Afficher
+No coincide con la primera	Différent du premier
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Quiconque ouvre ces fichiers voit ton nom et tes lieux. Coche celles que tu veux effacer.
+marcada	cochée
+sin marcar	non cochée
+Borrar 1 copia	Effacer 1 sauvegarde
+Borrar {} copias	Effacer {} sauvegardes
+Marca primero cuáles	Coche d'abord lesquelles
+Volver sin borrar	Retour sans effacer
+En la pantalla	Sur l'écran
+En la memoria USB	Sur la clé USB
+carpeta	dossier
+completa	complète
+¿Borrar 1 copia?	Effacer 1 sauvegarde ?
+¿Borrar {} copias?	Effacer {} sauvegardes ?
+No se pueden recuperar.	Impossible de les récupérer.
+No, conservarlas	Non, les garder
+Sí, borrar	Oui, effacer
+Se borró 1 copia	1 sauvegarde effacée
+Se borraron {} copias	{} sauvegardes effacées
+Se borraron {} de {1}. Las demás siguen ahí	{} sur {1} effacées. Les autres sont toujours là
+Necesita Android 5 o más nuevo	Nécessite Android 5 ou plus récent
+Quedaron copias sin borrar	Des sauvegardes n'ont pas été effacées
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android ne permet pas de les effacer d'ici. Effacez-les avec l'appli de fichiers de l'écran.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Par exemple, sur une clé USB. Elle reste si vous désinstallez StradaAuto
+Se puede borrar si desinstalas StradaAuto	Elle peut être effacée si vous désinstallez StradaAuto
+Se borra si desinstalas StradaAuto	Elle est effacée si vous désinstallez StradaAuto

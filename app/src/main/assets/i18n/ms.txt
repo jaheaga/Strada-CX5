@@ -2718,3 +2718,64 @@ Qué se esconde	Apa yang disembunyikan
 ¿El celular conectado es de quien se lleva el carro?	Adakah telefon yang disambungkan milik orang yang mengambil kereta?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Dengan “Ya”, orang itu melihat kenalan dan panggilan telefon tersebut dalam StradaCaller.\n\nJika itu telefon anda, atau tiada yang disambungkan, ketik “Tidak”.
 Sí, es de esa persona	Ya, miliknya
+Hacer una copia completa	Buat sandaran penuh
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Termasuk nama, tempat dan foto kereta anda. Dilindungi kata laluan
+Después de restablecer la pantalla, o para pasar todo a otra	Selepas set semula skrin, atau untuk memindahkan semuanya ke skrin lain
+Copias viejas sin protección	Sandaran lama tanpa perlindungan
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	Kali terakhir tidak dapat disimpan. Akan cuba lagi pada perubahan seterusnya
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Tanpa nama, tempat atau kunci. Dipadam jika StradaAuto dinyahpasang: buat sandaran penuh dahulu
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Menyimpan tetapan semasa kereta berhenti. Tanpa nama, tempat, perjalanan atau kunci
+Guardada hoy a las {}	Disimpan hari ini pada {}
+Guardada el {}	Disimpan pada {}
+No se encontró ninguna	Tiada dijumpai
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Ada 1 dengan nama dan tempat anda terdedah. Semak sama ada mahu dipadam
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	Ada {} dengan nama dan tempat anda terdedah. Semak mana yang mahu dipadam
+Contraseña de la copia completa	Kata laluan sandaran penuh
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Simpan di tempat selamat. Jika terlupa, tiada siapa boleh membuka sandaran: bukan anda, bukan StradaAuto.
+Guardar la copia	Simpan sandaran
+Protegiendo la copia…	Melindungi sandaran…
+No se pudo proteger la copia	Sandaran tidak dapat dilindungi
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	Aplikasi dimulakan semula semasa memilih folder. Buat sandaran sekali lagi
+¿Restaurar esta copia automática?	Pulihkan sandaran automatik ini?
+Vuelven como estaban	Kembali seperti asal
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Tema, bar aplikasi, stesen kegemaran, minyak, penyelenggaraan dan jarak
+No cambian	Tidak berubah
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Nama, tempat, perjalanan, kunci dan telefon anda. Sandaran ini tidak mengandunginya
+Mantenimientos sin su nombre	Penyelenggaraan tanpa nama
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	Sandaran automatik tidak menyimpan nama yang anda taip. Sebab itu muncul “Penyelenggaraan lain”. Buka dalam Penyelenggaraan untuk menamakannya semula.
+Otro mantenimiento	Penyelenggaraan lain
+Contraseña de esta copia	Kata laluan sandaran ini
+Es la que escogiste al hacerla.	Ia yang anda pilih semasa membuatnya.
+Abrir la copia	Buka sandaran
+Abriendo la copia…	Membuka sandaran…
+Esa no es la contraseña, o el archivo está dañado	Itu bukan kata laluannya, atau fail rosak
+Contraseña, mínimo 10 letras o números	Kata laluan, sekurang-kurangnya 10 huruf atau nombor
+Escríbela otra vez	Taip sekali lagi
+Contraseña	Kata laluan
+Mostrar	Tunjuk
+No coincide con la primera	Tidak sama dengan yang pertama
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Sesiapa yang membuka fail ini nampak nama dan tempat anda. Tandakan yang mahu dipadam.
+marcada	ditanda
+sin marcar	tidak ditanda
+Borrar 1 copia	Padam 1 sandaran
+Borrar {} copias	Padam {} sandaran
+Marca primero cuáles	Tandakan dahulu yang mana
+Volver sin borrar	Kembali tanpa memadam
+En la pantalla	Pada skrin
+En la memoria USB	Pada pemacu USB
+carpeta	folder
+completa	penuh
+¿Borrar 1 copia?	Padam 1 sandaran?
+¿Borrar {} copias?	Padam {} sandaran?
+No se pueden recuperar.	Ia tidak boleh dipulihkan.
+No, conservarlas	Tidak, simpan
+Sí, borrar	Ya, padam
+Se borró 1 copia	1 sandaran dipadam
+Se borraron {} copias	{} sandaran dipadam
+Se borraron {} de {1}. Las demás siguen ahí	{} daripada {1} dipadam. Yang lain masih ada
+Necesita Android 5 o más nuevo	Perlu Android 5 atau lebih baharu
+Quedaron copias sin borrar	Ada sandaran yang belum dipadam
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android tidak membenarkan ia dipadam dari sini. Padam dengan aplikasi fail skrin.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Contohnya pada USB. Kekal jika StradaAuto dinyahpasang
+Se puede borrar si desinstalas StradaAuto	Mungkin dipadam jika StradaAuto dinyahpasang
+Se borra si desinstalas StradaAuto	Dipadam jika StradaAuto dinyahpasang
