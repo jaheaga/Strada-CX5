@@ -81,6 +81,8 @@ public class Check {
   ok("lend again with the same PIN",Prestado.start(c,null)&&Prestado.tryPin(c,"4072")==Prestado.WRONG&&Prestado.tryPin(c,"4071")==Prestado.OK&&Prestado.takeSummary(c)!=null);
   ok("another PIN, eight digits",Prestado.start(c,"12345678")&&Prestado.tryPin(c,"4071")==Prestado.WRONG&&Prestado.tryPin(c,"1234567")==Prestado.WRONG&&Prestado.tryPin(c,"12345678")==Prestado.OK);
   CarTrip.add(main,500);ok("driving afterwards is not counted",!c.files.get("prestado").containsKey("m"));
+  ok("whose phone: no by default",Prestado.start(c,null)&&!Prestado.guest(c));Prestado.end(c);
+  ok("the borrower's phone: for this loan, also after a restart",Prestado.start(c,null,true)&&Prestado.guest(c));restart();ok("kept",Prestado.guest(c));Prestado.end(c);ok("over: back to no, and the next one starts with no",!Prestado.guest(c)&&Prestado.start(c,null)&&!Prestado.guest(c));Prestado.end(c);Prestado.takeSummary(c);
   Prestado.start(c,null);Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
  }
 }

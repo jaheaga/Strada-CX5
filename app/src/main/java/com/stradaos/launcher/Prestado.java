@@ -41,6 +41,8 @@ final class Prestado {
 
     static boolean on(Context c) { open(c); return on; }
 
+    static synchronized boolean guest(Context c) { return on(c) && p.getBoolean("guest", false); }
+
     /** Para lo que solo tiene las preferencias a mano; Main lo carga al abrir. */
     static boolean on() { return on; }
 
@@ -49,7 +51,10 @@ final class Prestado {
     static synchronized boolean hasPin(Context c) { open(c); return p.contains("pin") && p.contains("salt"); }
 
     /** pin: null = el que ya está guardado. Sin ninguno no empieza: no habría cómo terminar. */
-    static synchronized boolean start(Context c, String pin) {
+    static boolean start(Context c, String pin) { return start(c, pin, false); }
+
+    /** guest: el celular conectado ahora es de quien se lleva el carro; StradaCaller no lo esconde. Vale para todo este préstamo. */
+    static synchronized boolean start(Context c, String pin, boolean guest) {
         if (on(c) || (pin == null ? !hasPin(c) : !valid(pin))) return false;
         String salt = p.getString("salt", null), h = p.getString("pin", null);
         if (pin != null) {
@@ -60,7 +65,7 @@ final class Prestado {
             if (h == null) return false;
         }
         meters = 0; ms = 0; trips = 0;
-        if (!p.edit().clear().putString("salt", salt).putString("pin", h).putBoolean("on", true).putLong("from", System.currentTimeMillis()).commit()) return false;
+        if (!p.edit().clear().putString("salt", salt).putString("pin", h).putBoolean("on", true).putBoolean("guest", guest).putLong("from", System.currentTimeMillis()).commit()) return false;
         on = true;
         TemaProvider.lentChanged(c);
         return true;
