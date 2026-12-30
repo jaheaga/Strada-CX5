@@ -1726,6 +1726,14 @@ PY
   caso "#180 0,0 V no es batería baja" "propio viaje .*volt=0[.,]0 alertas=\[[^v]*\]" volt propio-viaje
   step c261-volt-bajo propio-volt:11.2 40
   caso "#180 normal: 11,2 V con el motor andando sí avisa" "propio viaje .*volt=11[.,]2 alertas=\[.*volt" volt-bajo propio-viaje 3 30
+  # con el motor apagado no se culpa al alternador: un solo aviso, y solo si la batería de verdad está baja
+  avisos() { adb logcat -d -s StradaOBD:I | tr -d '\r' | grep -cE "aviso: ($1)"; }
+  ALT="Voltaje bajo|Voltage low"; BAT="Batería baja con el motor|Battery low with the engine"
+  step c261-volt-off-1 propio-volt:11.5 3; step c261-volt-off-2 propio-motor:0 5; A0=$(avisos "$BAT"); A1=$(avisos "$ALT|$BAT"); sleep 30; A2=$(avisos "$ALT|$BAT")
+  [ "$A1" = "$A2" ] && bien "motor apagado con 11,5 V: no avisa" "$A1 → $A2" || mal "motor apagado con 11,5 V: no avisa" "$A1 → $A2"
+  step c261-volt-off-3 propio-volt:11.2 50; A3=$(avisos "$BAT"); A4=$(avisos "$ALT|$BAT")
+  [ "$((A3 - A0))" = 1 ] && [ "$((A4 - A2))" = 1 ] && bien "motor apagado con 11,2 V: un solo aviso, el de la batería" "$((A3 - A0))" || mal "motor apagado con 11,2 V: un solo aviso, el de la batería" "batería=$((A3 - A0)), todos=$((A4 - A2))"
+  step c261-volt-off-4 propio-motor:1 4
   step c261-volt-fin propio-volt: 2; step c261-apaga propio-motor:0 6
   litros() { local n=$(van "propio viaje"); adb shell am start -n $ACT --es prueba propio-viaje >/dev/null 2>&1; for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 2; [ "$(van "propio viaje")" != "$n" ] && break; done; tr -d '\r' < $CL | grep -oE "litros=[0-9.]+" | tail -1 | cut -d= -f2; }
   L1=$(litros); sleep 12; L2=$(litros); [ -n "$L1" ] && [ "$L1" = "$L2" ] && bien "#180 motor apagado: no suma gasolina" "$L1 → $L2" || mal "#180 motor apagado: no suma gasolina" "$L1 → $L2"

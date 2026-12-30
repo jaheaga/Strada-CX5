@@ -2693,3 +2693,5 @@ Cómo instalarla en mi pantalla	車の画面へのインストール方法
 Instalar StradaOS en la pantalla del carro	車の画面にStradaOSをインストールする
 1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. 車の画面でGoogle Playを開き、「StradaOS」を検索します。\n2. インストールして、ホーム画面に設定します。\n3. テーマを購入済みの場合は、同じGoogleアカウントでログインし、「購入を復元」をタップします。\n\n詳しいガイドはstradaos.orgにあります。
 1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. 車の画面でstradaos.orgを開き、StradaOSをダウンロードします。ここでダウンロードして、USBメモリでファイルを移すこともできます。\n2. ファイルを開いてインストールします。Android 4.1以降で動作します。\n3. ホーム画面にStradaOSを設定します。
+Batería baja con el motor apagado: {}	エンジン停止中のバッテリー低下: {}
+Enciende el motor o apaga la pantalla para no descargarla.	バッテリー上がりを防ぐため、エンジンをかけるか画面を消してください。

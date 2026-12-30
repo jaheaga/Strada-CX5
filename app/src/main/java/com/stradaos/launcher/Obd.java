@@ -1071,17 +1071,25 @@ public class Obd {
         return INTAKE.value >= l[1] ? CRIT : INTAKE.value >= l[0] ? WARN : OK;
     }
 
+    /**
+     * Con el motor apagado el alternador no tiene que cargar: solo se avisa si la batería de verdad está baja. El límite
+     * es más bajo que con el motor andando porque los ELM327 clon suelen medir casi 1 V de menos (ver {@link #read}).
+     */
+    private static final float VOLT_OFF = 11.3f;
+    private static final long VOLT_OFF_MS = 30 * 60000L;
+    private static long voltOffSaid;
+
     /** Decide las alertas con los valores actuales. */
     private static void evaluate() {
         long now = System.currentTimeMillis();
-        boolean engineOn = RPM.has() && RPM.value > 400;
+        boolean engineOn = RPM.has() && RPM.value > 400, engineOff = RPM.has() && !engineOn;
         boolean warm = COOLANT.has() && COOLANT.value > 70;
         for (Sensor s : all()) {
             int raw = s == INTAKE ? intakeLevel() : s.rawLevel();
             // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
             // con menos de 6 V el escáner ni prendería: es una lectura falsa (al poner el contacto decía «0,0 V» y avisaba cada 20 s)
             if (s == VOLT && s.value < 6f) raw = OK;
-            if (s == VOLT && !engineOn && s.value > 11.8f) raw = OK;
+            if (s == VOLT && !engineOn && s.value > (engineOff ? VOLT_OFF : 11.8f)) raw = OK;
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
             if (s == LOAD && !engineOn) raw = OK;
             if (!s.enabled) raw = OK;
@@ -1090,6 +1098,16 @@ public class Obd {
             // detenido o en un trancón la admisión sube unos segundos y vuelve a bajar: ahí se espera más (PR #166)
             int hold = s == INTAKE && SPEED.has() && SPEED.value < 10 ? Math.max(s.holdS, 45) : s.holdS;
             if (now - s.badSince < hold * 1000L) continue;
+            if (s == VOLT && engineOff) {      // una vez cada media hora, y sin culpar al alternador
+                s.level = WARN;
+                long t = android.os.SystemClock.elapsedRealtime();
+                if (voltOffSaid != 0 && t - voltOffSaid < VOLT_OFF_MS) continue;
+                voltOffSaid = t;
+                // con su propia clave: si «Voltaje bajo» acababa de sonar, este aviso no se decía
+                Alert a = raise("volt_off", WARN, "Batería baja con el motor apagado: " + s.full(), "Enciende el motor o apaga la pantalla para no descargarla.", s.own);
+                if (a != null) synchronized (alerts) { a.label = s.label; }
+                continue;
+            }
             s.level = raw;
             Alert a = raise(s.key, raw, title(s, raw), advice(s, raw), s.own);
             if (a != null) synchronized (alerts) { a.label = s.label; }
