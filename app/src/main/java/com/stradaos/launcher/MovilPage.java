@@ -41,6 +41,7 @@ final class MovilPage {
     static void pair(final Main m) {
         if (Prestado.on(m)) return;
         final MovilClaves.Phone o = MovilClaves.offer();
+        MovilConexion.outdated = false;
         LinearLayout row = new LinearLayout(m);
         row.setGravity(Gravity.CENTER_VERTICAL);
         int pad = (int) (22 * m.uiScale()), side = (int) (250 * m.uiScale());
@@ -76,7 +77,7 @@ final class MovilPage {
             }
             long ms = MovilClaves.offered() == o ? MovilClaves.offerLeft() : 0;
             if (ms <= 0) { d.dismiss(); m.toast("El código se venció. Pide otro"); return; }
-            left.setText(I18n.t("Sirve por {}").replace("{}", ms / 60000 + ":" + (ms / 1000 % 60 < 10 ? "0" : "") + ms / 1000 % 60));
+            left.setText((MovilConexion.outdated ? I18n.t("Actualiza StradaMobile en el celular y lee el código otra vez.") + "\n" : "") + I18n.t("Sirve por {}").replace("{}", ms / 60000 + ":" + (ms / 1000 % 60 < 10 ? "0" : "") + ms / 1000 % 60));
             m.h.postDelayed(this, 500);
         } });
     }

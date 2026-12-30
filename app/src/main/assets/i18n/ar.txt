@@ -2704,3 +2704,4 @@ Escríbelo y toca OK	أدخله ثم المس OK
 Prestarlo	إعارتها
 Cambiar el PIN	تغيير الرمز
 Oculto mientras el carro está prestado	مخفي أثناء إعارة السيارة
+Actualiza StradaMobile en el celular y lee el código otra vez.	حدّث StradaMobile على الهاتف واقرأ الرمز مرة أخرى.

@@ -42,6 +42,8 @@ final class MovilConexion {
     interface Done { void done(); }
 
     static volatile Oyente oyente;
+    /** El celular que leyó el código tiene un StradaMobile viejo, que no sabe emparejarse con esta pantalla. */
+    static volatile boolean outdated;
 
     private static Worker worker;
     private static final ExecutorService MAIL = Executors.newSingleThreadExecutor();
@@ -149,6 +151,8 @@ final class MovilConexion {
                 JSONObject h = new JSONObject(new String(MovilCifra.read(in, HELLO_MAX), "UTF-8"));
                 byte[] theirs = MovilCifra.unb64(h.optString("azar", null), 32);
                 if (h.optInt("v") != VERSION || !f.id.equals(h.optString("id")) || theirs == null) return NOT_IT;
+                if (pairing) outdated = !h.has("ec");             // leyó el QR con una versión de antes: se dice en la ventana del código
+                if (outdated) return NOT_IT;
                 byte[] k = f.key;
                 if (pairing) k = MovilCifra.join(k, MovilCifra.shared(ec, MovilCifra.unb64(h.optString("ec", null), MovilCifra.SPKI)));   // lanza si falta o no es de la curva
                 synchronized (this) { cifra = new MovilCifra(k, mine, theirs, true); n = 0; waiting.clear(); }

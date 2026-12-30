@@ -16,4 +16,6 @@ espera_por 'oye hola' "$OUT/movil.txt" 70; mira $? "al volver se conecta solo, s
 hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; texto "Celular de prueba" 3; foto movil-quitar 0; texto Quitar 4; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; pagina "quitado: ya no está" "Agregar un celular" "Celular de prueba"
 : > "$OUT/movil.txt"; hook ajustes:0 12; ! grep -q 'oye hola' "$OUT/movil.txt"; mira $? "quitado: no vuelve a conectarse"
 hook tema:claro 7; hook diseno:letra-3 6; hook ajustes:6 3; hook movil-qr 3; foto movil-qr-claro-letra 0; adb shell input keyevent BACK; hook diseno:letra-1 6; hook tema:oscuro 7
+hook ajustes:6 3; hook movil-qr 3; foto movil-qr-viejo 0; QR=$(zbarimg -q --raw "$(ls "$OUT"/*-movil-qr-viejo.png | tail -1)" | head -1); pkill -f movil-falso.py; python3 "$(dirname "$0")/movil-falso.py" "$QR" "Celular viejo" --sin-ec < /dev/null > "$OUT/movil-viejo.txt" 2>&1 & sleep 9
+foto movil-actualiza 0; pagina "a un StradaMobile viejo le pide actualizarse" "Actualiza StradaMobile en el celular"; adb shell input keyevent BACK; sleep 1
 pkill -f movil-falso.py; exec 7>&-; vivo "StradaMobile"

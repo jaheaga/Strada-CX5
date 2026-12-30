@@ -2705,3 +2705,4 @@ Escríbelo y toca OK	Введите его и нажмите OK
 Prestarlo	Одолжить
 Cambiar el PIN	Сменить PIN
 Oculto mientras el carro está prestado	Скрыто, пока машина одолжена
+Actualiza StradaMobile en el celular y lee el código otra vez.	Обновите StradaMobile на телефоне и считайте код ещё раз.

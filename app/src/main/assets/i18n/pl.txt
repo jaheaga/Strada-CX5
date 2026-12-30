@@ -2683,3 +2683,4 @@ Escríbelo y toca OK	Wpisz go i dotknij OK
 Prestarlo	Pożycz
 Cambiar el PIN	Zmień PIN
 Oculto mientras el carro está prestado	Ukryte, gdy auto jest pożyczone
+Actualiza StradaMobile en el celular y lee el código otra vez.	Zaktualizuj StradaMobile w telefonie i odczytaj kod ponownie.

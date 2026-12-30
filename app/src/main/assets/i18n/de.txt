@@ -2704,3 +2704,4 @@ Escríbelo y toca OK	Gib sie ein und tippe auf OK
 Prestarlo	Verleihen
 Cambiar el PIN	PIN ändern
 Oculto mientras el carro está prestado	Verborgen, solange das Auto verliehen ist
+Actualiza StradaMobile en el celular y lee el código otra vez.	Aktualisiere StradaMobile auf dem Handy und scanne den Code erneut.

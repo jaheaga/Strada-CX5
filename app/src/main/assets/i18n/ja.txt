@@ -2708,3 +2708,4 @@ Escríbelo y toca OK	入力してOKをタップ
 Prestarlo	貸す
 Cambiar el PIN	PINを変更
 Oculto mientras el carro está prestado	貸出中は非表示です
+Actualiza StradaMobile en el celular y lee el código otra vez.	スマホのStradaMobileを更新して、もう一度コードを読み取ってください。

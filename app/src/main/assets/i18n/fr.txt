@@ -2704,3 +2704,4 @@ Escríbelo y toca OK	Saisis-le et touche OK
 Prestarlo	La prêter
 Cambiar el PIN	Changer le PIN
 Oculto mientras el carro está prestado	Masqué pendant le prêt de la voiture
+Actualiza StradaMobile en el celular y lee el código otra vez.	Mets à jour StradaMobile sur le téléphone et lis le code à nouveau.

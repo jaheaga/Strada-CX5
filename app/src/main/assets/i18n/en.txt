@@ -2708,3 +2708,4 @@ Escríbelo y toca OK	Enter it and tap OK
 Prestarlo	Lend it
 Cambiar el PIN	Change the PIN
 Oculto mientras el carro está prestado	Hidden while the car is on loan
+Actualiza StradaMobile en el celular y lee el código otra vez.	Update StradaMobile on the phone and scan the code again.

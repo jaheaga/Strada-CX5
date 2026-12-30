@@ -2704,3 +2704,4 @@ Escríbelo y toca OK	Masukkan dan ketik OK
 Prestarlo	Pinjamkan
 Cambiar el PIN	Tukar PIN
 Oculto mientras el carro está prestado	Disembunyikan semasa kereta dipinjamkan
+Actualiza StradaMobile en el celular y lee el código otra vez.	Kemas kini StradaMobile pada telefon dan baca kod sekali lagi.

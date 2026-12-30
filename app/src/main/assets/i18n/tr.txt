@@ -2706,3 +2706,4 @@ Escríbelo y toca OK	Gir ve OK'a dokun
 Prestarlo	Ödünç ver
 Cambiar el PIN	PIN'i değiştir
 Oculto mientras el carro está prestado	Araba ödünçteyken gizli
+Actualiza StradaMobile en el celular y lee el código otra vez.	Telefondaki StradaMobile'ı güncelle ve kodu yeniden okut.
