@@ -9,7 +9,7 @@ final class BarWatch implements Runnable {
 
     BarWatch(Main m) { this.m = m; }
 
-    private static final long SETTLE = 700;
+    private static final long SETTLE = 700, SETTLE_MAP = 4000;
     private long backAt = -SETTLE;
     private boolean watching;
 
@@ -36,7 +36,9 @@ final class BarWatch implements Runnable {
      *
      * Al volver de otra app, la barra de Android llega un momento después que StradaOS, y mirando solo cada 1,5 s la hora propia
      * alcanzaba a salir encima del botón Atrás (29 dic. 2026). Por eso se espera {@link #SETTLE} antes de mostrarla y se esconde
-     * en el mismo instante en que Android avisa que puso su barra.
+     * en el mismo instante en que Android avisa que puso su barra. Si va a volver la ventana de Waze o Maps, la espera es
+     * {@link #SETTLE_MAP}: la barra de la otra app sigue pintada hasta que ese mapa abre, y mientras tanto Android dice que no está
+     * (en el emulador, 3 de 16 regresos salieron con las dos horas encimadas).
      */
     public void run() {
         m.h.removeCallbacks(this);
@@ -46,7 +48,7 @@ final class BarWatch implements Runnable {
         // se sigue mirando mientras StradaOS esté a la vista: al despertar la unidad o cerrar un aviso, la barra vuelve sin avisar
         if (over && m.winStarted && !m.isFinishing()) {
             if (!watching) try { Bars.watch(m.getWindow(), onBars); watching = true; } catch (Throwable ignored) { }
-            long wait = backAt + SETTLE - SystemClock.elapsedRealtime();
+            long wait = backAt + (m.winWant && m.winReady() ? SETTLE_MAP : SETTLE) - SystemClock.elapsedRealtime();
             m.h.postDelayed(this, wait > 0 ? wait : 1500);
             if (wait > 0) { clock(View.INVISIBLE); return; }
         }
@@ -55,6 +57,8 @@ final class BarWatch implements Runnable {
     }
 
     private void clock(int v) {
-        if (m.aautoDock.aaRailClock != null && m.aautoDock.aaRailClock.getVisibility() != v) m.aautoDock.aaRailClock.setVisibility(v);
+        if (m.aautoDock.aaRailClock == null || m.aautoDock.aaRailClock.getVisibility() == v) return;
+        m.aautoDock.aaRailClock.setVisibility(v);
+        android.util.Log.i("StradaVentana", "hora propia: " + (v == View.VISIBLE ? "se muestra" : "se esconde"));
     }
 }
