@@ -92,7 +92,12 @@ final class CopiaAuto {
      * De lo demás que haya en la carpeta no se borra nada.
      */
     static File save(Context c, File root, JSONObject copy, String day) throws Exception {
-        File dir = Backup.dir(c, root);
+        Exception first = null;
+        for (File d : Backup.dirs(c, root)) try { return saveIn(d, copy, day); } catch (Exception e) { if (first == null) first = e; }
+        throw first;
+    }
+
+    private static File saveIn(File dir, JSONObject copy, String day) throws Exception {
         List<File> old = mine(dir);
         File last = old.isEmpty() ? null : old.get(0);
         JSONObject before = last == null ? null : read(last);

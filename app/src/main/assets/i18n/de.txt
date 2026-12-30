@@ -2718,3 +2718,58 @@ Qué se esconde	Was verborgen wird
 ¿El celular conectado es de quien se lleva el carro?	Gehört das verbundene Handy der Person, die das Auto nimmt?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Bei „Ja“ sieht diese Person in StradaCaller die Kontakte und Anrufe dieses Handys.\n\nIst es deins oder keines verbunden, tippe auf „Nein“.
 Sí, es de esa persona	Ja, es gehört ihr
+Hacer una copia completa	Vollständige Sicherung erstellen
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Auch dein Name, deine Orte und das Autofoto. Mit einem Passwort geschützt
+Después de restablecer la pantalla, o para pasar todo a otra	Nach dem Zurücksetzen des Geräts oder um alles auf ein anderes zu übertragen
+Copias viejas sin protección	Alte Sicherungen ohne Schutz
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	Das letzte Mal konnte nicht gespeichert werden. Neuer Versuch bei der nächsten Änderung
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Ohne Namen, Orte und Schlüssel. Wird mit StradaAuto deinstalliert: vorher eine vollständige erstellen
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Sichert deine Einstellungen im Stand. Keine Namen, Orte, Fahrten oder Schlüssel
+Guardada hoy a las {}	Heute um {} gespeichert
+Guardada el {}	Gespeichert am {}
+No se encontró ninguna	Keine gefunden
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	1 zeigt deinen Namen und deine Orte offen. Prüfe, ob du sie löschst
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	{} zeigen deinen Namen und deine Orte offen. Prüfe, welche du löschst
+Contraseña de la copia completa	Passwort für die vollständige Sicherung
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Bewahre es sicher auf. Wenn du es vergisst, kann niemand die Sicherung öffnen: weder du noch StradaAuto.
+Guardar la copia	Sicherung speichern
+Protegiendo la copia…	Sicherung wird geschützt…
+No se pudo proteger la copia	Die Sicherung konnte nicht geschützt werden
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	Die App wurde bei der Ordnerauswahl neu gestartet. Erstelle die Sicherung erneut
+¿Restaurar esta copia automática?	Diese automatische Sicherung wiederherstellen?
+Vuelven como estaban	Wird wiederhergestellt
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Design, App-Leiste, Lieblingssender, Öl, Wartung und Kilometerstand
+No cambian	Bleibt unverändert
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Name, Orte, Fahrten, Schlüssel und Handys. Diese Sicherung enthält sie nicht
+Mantenimientos sin su nombre	Wartungen ohne ihren Namen
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	Die automatische Sicherung speichert selbst eingegebene Namen nicht. Deshalb steht dort „Andere Wartung“. Öffne sie unter Wartung, um sie neu zu benennen.
+Otro mantenimiento	Andere Wartung
+Contraseña de esta copia	Passwort dieser Sicherung
+Es la que escogiste al hacerla.	Es ist das, das du beim Erstellen gewählt hast.
+Abrir la copia	Sicherung öffnen
+Abriendo la copia…	Sicherung wird geöffnet…
+Esa no es la contraseña, o el archivo está dañado	Das ist nicht das Passwort, oder die Datei ist beschädigt
+Contraseña, mínimo 10 letras o números	Passwort, mindestens 10 Buchstaben oder Zahlen
+Escríbela otra vez	Noch einmal eingeben
+Contraseña	Passwort
+Mostrar	Zeigen
+No coincide con la primera	Stimmt nicht mit dem ersten überein
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Wer diese Dateien öffnet, sieht deinen Namen und deine Orte. Markiere, was du löschen willst.
+marcada	markiert
+sin marcar	nicht markiert
+Borrar 1 copia	1 Sicherung löschen
+Borrar {} copias	{} Sicherungen löschen
+Marca primero cuáles	Markiere zuerst, welche
+Volver sin borrar	Zurück, ohne zu löschen
+En la pantalla	Auf dem Gerät
+En la memoria USB	Auf dem USB-Stick
+carpeta	Ordner
+completa	vollständig
+¿Borrar 1 copia?	1 Sicherung löschen?
+¿Borrar {} copias?	{} Sicherungen löschen?
+No se pueden recuperar.	Sie lassen sich nicht wiederherstellen.
+No, conservarlas	Nein, behalten
+Sí, borrar	Ja, löschen
+Se borró 1 copia	1 Sicherung gelöscht
+Se borraron {} copias	{} Sicherungen gelöscht
+Se borraron {} de {1}. Las demás siguen ahí	{} von {1} gelöscht. Die übrigen sind noch da

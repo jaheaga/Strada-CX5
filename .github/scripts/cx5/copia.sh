@@ -1,0 +1,106 @@
+#!/bin/bash
+# La copia de seguridad en un emulador, con toques de verdad: la automática, la completa con contraseña, restaurar, limpiar y prestado.
+# Uso: copia.sh APK SALIDA [APK_VIEJO...]   Cada APK viejo tiene que rechazar las dos copias nuevas sin cambiar nada.
+# Con varios emuladores abiertos, ANDROID_SERIAL dice en cuál. Necesita uno «default» de 1920x720 (usa «su»). BORRA la app y /sdcard/StradaOS.
+APK=$1; OUT=$2; shift 2; mkdir -p "$OUT"; R=$OUT/copia.txt; : > "$R"; HERE=$(cd "$(dirname "$0")" && pwd)
+APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); pon() { P=$("$APT/aapt2" dump packagename "$1"); A=$P/com.stradaos.launcher.Main; }
+mira() { if [ "$1" = 0 ]; then echo "BIEN  | $2" | tee -a "$R"; else echo "FALLA | $2" | tee -a "$R"; foto "falla-$((++M))"; fi; }
+hook() { adb shell am start -n "$A" --es prueba "'$1'" >/dev/null 2>&1; sleep "${2:-3}"; }
+foto() { adb exec-out screencap -p > "$OUT/$1.png"; }
+arbol() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > "$OUT/u.xml"; }
+donde() { arbol; python3 -I - "$OUT/u.xml" "$1" <<'P'
+import re, sys, xml.etree.ElementTree as E
+t = sys.argv[2]; n = list(E.parse(sys.argv[1]).iter('node'))
+c = [x for x in n if x.get('text') == t] or [x for x in n if t in x.get('text') or t in x.get('content-desc')]
+if not c: sys.exit(1)
+a = list(map(int, re.findall(r'\d+', c[0].get('bounds')))); print((a[0] + a[2]) // 2, (a[1] + a[3]) // 2)
+P
+}
+toca() { local p i; for i in 1 2 3 4; do p=$(donde "$1") && break; sleep 1; done; [ -n "$p" ] || { echo "no está: $1" >> "$OUT/pasos.txt"; return 1; }; adb shell input tap $p; sleep "${2:-2}"; }
+hay() { local i; for i in $(seq "${2:-5}"); do donde "$1" >/dev/null 2>&1 && return 0; sleep 1; done; return 1; }
+prefs() { adb shell "su 0 cat /data/data/$P/shared_prefs/launcher.xml" | tr -d '\r'; }
+# lo que no se mueve solo: sin relojes, kilómetros ni lo que anota la copia
+quieto() { prefs | grep -vE 'name="(odo_gps_m|backup_|last_|sun_|city_|opens|upd_|app_used|obd_|vias|weather|map_dl|enjoy|first_use|bt_|car_trip|theme_last|map_win)' | sort; }
+trae() { prefs | grep -q "$1"; }
+propias() { adb shell "su 0 find /data/media/0 -name 'StradaOS-backup*'" 2>/dev/null | tr -d '\r' | sort; }
+lee() { adb shell "su 0 cat '$1'" | tr -d '\r'; }
+sistema() { hook ajustes:9 5; }
+instala() { pon "$1"; adb uninstall "$P" >/dev/null 2>&1; adb install -r -g "$1" 2>&1 | tail -1; adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 12; hook idioma:es 4; }
+escribe() { adb shell input text "$1"; sleep 1; }
+CLAVE=perro.azul.42
+
+adb shell "su 0 rm -rf /data/media/0/StradaOS /data/media/0/Download/StradaOS"; adb logcat -c
+instala "$APK"
+for k in user_name=PERSONA car_name=APODO car_tag=PLACA99 city_manual=CIUDAD tomtom_key=CLAVETT dock_1=app:com.android.settings/.Settings dock_1_name=NOMBREBOTON; do hook "pref:$k" 2; done
+hook 'pref:maint=[{"n":"NOMBRETALLER","km":10000,"mo":12,"ic":"build","ld":'$(date +%s)'000,"lkm":999999}]' 2
+hook video-vel:60 1; antes=$(propias | xargs -n1 basename 2>/dev/null; propias | while read -r f; do lee "$f" | md5sum; done)
+hook pref:accent_prueba=1 1; hook pref:map_theme=dark 2; hook video-vel:60 40
+[ "$antes" = "$(propias | xargs -n1 basename 2>/dev/null; propias | while read -r f; do lee "$f" | md5sum; done)" ]; mira $? "andando no se copia, aunque algo cambie"
+hook video-vel:0 25; F=$(propias | grep ajustes | tail -1); [ -n "$F" ] && lee "$F" > "$OUT/automatica.json"; grep -q '"map_theme":{"t":"s","v":"dark"}' "$OUT/automatica.json"; mira $? "al detenerse se copia sola"
+! grep -qE 'PERSONA|APODO|PLACA99|CIUDAD|CLAVETT|NOMBRE' "$OUT/automatica.json" && grep -q '"format":2' "$OUT/automatica.json"; mira $? "la automática no lleva nombres, placa, ciudad ni claves"
+[ "$(propias | wc -l)" = 1 ]; mira $? "hay una sola, y ya no se escribe la de antes, que llevaba todo"
+
+# las de antes, para limpiar
+python3 -I - "$OUT" <<'P'
+import json, sys
+for n, name, t in (('auto', 'VIEJA1', 1766850720000), ('2026-12-25-1854', 'VIEJA2', 1766706840000), ('2026-12-20-1630', 'VIEJA3', 1766266200000)):
+    json.dump({'app': 'StradaOS', 'format': 1, 'version': '1.2.0', 'created': t, 'prefs': {'user_name': {'t': 's', 'v': name}, 'lang': {'t': 's', 'v': 'es'}, 'nav_home': {'t': 's', 'v': 'x'}}}, open(f'{sys.argv[1]}/StradaOS-backup-{n}.json', 'w'))
+P
+adb shell mkdir -p /sdcard/StradaOS; for n in auto 2026-12-25-1854 2026-12-20-1630; do adb push "$OUT/StradaOS-backup-$n.json" /sdcard/StradaOS/ >/dev/null; done
+sistema; sleep 2; hay "Hay 3 con tu nombre"; mira $? "dice que hay 3 viejas a la vista"; foto 1-ajustes
+
+# la completa
+toca "Hacer una copia completa" 3; foto 2-contrasena
+hay "Guardar la copia"; mira $? "pide la contraseña y los botones se ven con el teclado abierto"
+escribe corta; toca "Guardar la copia" 1; hay "mínimo 10 letras"; mira $? "una corta no se acepta"
+escribe .azul.42; toca "Escríbela otra vez" 1; escribe otra; toca "Guardar la copia" 1; hay "No coincide"; mira $? "si no coinciden, lo dice"; foto 3-no-coincide
+toca Cancelar 2; toca "Hacer una copia completa" 3; escribe $CLAVE; toca "Mostrar" 1; hay "$CLAVE"; mira $? "«Mostrar» la deja ver"
+toca "Escríbela otra vez" 1; escribe $CLAVE; foto 4-lista; T0=$(date +%s%N); toca "Guardar la copia" 0
+hay "Dónde guardar" 40; mira $? "la protege y pregunta dónde guardarla"; echo "NOTA  | protegerla tardó menos de $((($(date +%s%N) - T0) / 1000000)) ms (con la búsqueda en pantalla)" | tee -a "$R"; foto 5-donde
+toca "Memoria de la pantalla" 4; foto 6-guardada; hay "Copia guardada"; mira $? "se guarda y dice dónde"; toca OK 2
+C=$(propias | grep completa | tail -1); lee "$C" > "$OUT/completa.json"; [ -s "$OUT/completa.json" ] && ! grep -qE 'PERSONA|APODO|PLACA99|CIUDAD|NOMBRE|user_name|'$CLAVE "$OUT/completa.json"; mira $? "la completa no deja ver nada por fuera"
+python3 -I "$HERE/copia-abre.py" "$OUT/completa.json" "$CLAVE" > "$OUT/completa-abierta.json"; grep -q PERSONA "$OUT/completa-abierta.json" && grep -q NOMBRETALLER "$OUT/completa-abierta.json"; mira $? "otro programa, con cifrado estándar y la contraseña, la abre y trae todo"
+! grep -qE '"(pin|salt|phone)"' "$OUT/completa-abierta.json"; mira $? "y no trae PIN ni celulares"
+
+# restaurar la automática en la misma pantalla
+hook pref:user_name=DESPUES 2; hook pref:map_theme=light 2; hook video-vel:60 1; sistema
+toca "Restaurar una copia" 2; hay "Solo con el carro detenido" 1; hay "Elige la copia" 2 && no=1 || no=0; mira $no "andando no se restaura"; hook video-vel:0 1; sistema
+toca "Restaurar una copia" 5; foto 7-lista; toca "automática" 4 ; foto 8-restaurar; hay "No cambian"; mira $? "dice qué vuelve y qué no cambia"
+toca Restaurar 8; prefs > "$OUT/despues.xml"; grep -q '"map_theme">dark' "$OUT/despues.xml" && grep -q DESPUES "$OUT/despues.xml" && grep -q NOMBRETALLER "$OUT/despues.xml" && grep -q NOMBREBOTON "$OUT/despues.xml"; mira $? "vuelven los ajustes; nombre, mantenimiento y botón siguen con el suyo"
+
+# en una restablecida
+adb push "$OUT/automatica.json" /sdcard/StradaOS/StradaOS-backup-ajustes-2026-12-29.json >/dev/null; adb push "$OUT/completa.json" /sdcard/StradaOS/StradaOS-backup-completa-2026-12-30-1000.json >/dev/null
+instala "$APK"; hook pref:setup_done=true 2; hook video-vel:0 1; hook pref:backup_auto=false 2; sistema; toca "Restaurar una copia" 5; toca "automática" 4; toca Restaurar 6; foto 9-sin-nombre
+hay "Otro mantenimiento"; mira $? "restablecida: dice por qué sale «Otro mantenimiento»"; toca OK 2; trae 'Otro mantenimiento' && ! trae PERSONA; mira $? "y vuelve sin el nombre"
+sistema; toca "Restaurar una copia" 5; toca completa 4; foto 10-abrir; antes=$(quieto); escribe noesesta.99; toca "Abrir la copia" 1; hay "Esa no es la contraseña" 20; mira $? "con otra contraseña no abre y lo dice"; foto 11-no-es
+[ "$antes" = "$(quieto)" ]; mira $? "y no cambió nada"
+escribe $CLAVE; toca "Abrir la copia" 1; hay "¿Restaurar esta copia?" 20; mira $? "con la buena abre"; foto 12-completa; toca Restaurar 8
+trae PERSONA && trae PLACA99 && trae NOMBRETALLER && trae CIUDAD; mira $? "la completa devuelve nombre, placa, ciudad y el mantenimiento con su nombre"
+
+# las viejas siguen sirviendo, y limpiar
+sistema; toca "Restaurar una copia" 5; toca "20 dic 2026" 4 || toca "20 dic" 4; toca Restaurar 8; trae VIEJA3; mira $? "una copia de antes se restaura como siempre"
+hook idioma:es 3; sistema; toca "Copias viejas sin protección" 5; foto 13-limpiar; B=$(donde Borrar); toca "Borrar" 1; [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "sin marcar nada no se borra"
+toca "(automática)" 1; toca "25 dic" 1; foto 14-marcadas; hay "Borrar 2 copias"; mira $? "dice cuántas"
+adb shell "input tap $B; input tap $B"; sleep 3; foto 15-doble; [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "un doble toque en Borrar no borra"
+sistema; toca "Copias viejas sin protección" 5; toca "(automática)" 1; toca "25 dic" 1; toca "Borrar 2 copias" 2; foto 16-seguro; toca "Sí, borrar" 4; foto 17-borradas
+[ "$(adb shell ls /sdcard/StradaOS | tr -d '\r' | sort | tr '\n' ' ')" = "StradaOS-backup-2026-12-20-1630.json StradaOS-backup-ajustes-2026-12-29.json StradaOS-backup-completa-2026-12-30-1000.json " ]; mira $? "se borran las dos marcadas y nada más"
+
+# prestado
+hook prestado:4071 6; hook pref:backup_auto=true 1; n=$(propias; propias | while read -r f; do lee "$f" | md5sum; done); hook pref:map_theme=light 25; [ "$n" = "$(propias; propias | while read -r f; do lee "$f" | md5sum; done)" ]; mira $? "prestado no se copia"
+hook "copia-abrir:/sdcard/StradaOS/StradaOS-backup-ajustes-2026-12-29.json" 4; trae '"map_theme">light'; mira $? "prestado no se restaura"
+sistema; ! hay "Copia de seguridad" 2; mira $? "prestado no se ven las copias"; hook prestado:fin=4071 5
+
+# las versiones viejas
+adb shell "su 0 rm -f /data/media/0/StradaOS/StradaOS-backup-2026-12-20-1630.json"
+for V in "$@"; do
+  N=$(basename "$V" .apk); instala "$V"; hook video-vel:0 1
+  for c in ajustes-2026-12-29 completa-2026-12-30-1000; do
+    python3 -I - "$OUT/$([ "${c%%-*}" = ajustes ] && echo automatica || echo completa).json" > "$OUT/una.json" <<'P'
+import sys; print(open(sys.argv[1]).read().strip(), end='')
+P
+    adb shell rm -f '/sdcard/StradaOS/*'; adb push "$OUT/una.json" "/sdcard/StradaOS/StradaOS-backup-$c.json" >/dev/null
+    BUSCA="$c" VIEJO="$N" . "$HERE/copia-vieja.sh"
+  done
+done
+adb logcat -d | grep -E 'FATAL EXCEPTION|ANR in' > "$OUT/caidas.txt"; [ ! -s "$OUT/caidas.txt" ]; mira $? "ninguna caída"
+echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"; ! grep -q '^FALLA' "$R"

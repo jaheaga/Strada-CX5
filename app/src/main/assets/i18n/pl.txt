@@ -2697,3 +2697,58 @@ Qué se esconde	Co zostanie ukryte
 ¿El celular conectado es de quien se lleva el carro?	Czy połączony telefon należy do osoby, która bierze auto?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Po wybraniu „Tak” ta osoba zobaczy w StradaCaller kontakty i połączenia z tego telefonu.\n\nJeśli to twój telefon albo żaden nie jest połączony, dotknij „Nie”.
 Sí, es de esa persona	Tak, to jej telefon
+Hacer una copia completa	Zrób pełną kopię
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Także twoje imię, miejsca i zdjęcie auta. Chroniona hasłem
+Después de restablecer la pantalla, o para pasar todo a otra	Po zresetowaniu ekranu albo by przenieść wszystko na inny
+Copias viejas sin protección	Stare kopie bez ochrony
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	Ostatnim razem nie udało się zapisać. Ponowi przy następnej zmianie
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Bez imion, miejsc i kluczy. Znika po odinstalowaniu StradaAuto: najpierw zrób pełną
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Zapisuje ustawienia na postoju. Bez imion, miejsc, tras i kluczy
+Guardada hoy a las {}	Zapisana dziś o {}
+Guardada el {}	Zapisana {}
+No se encontró ninguna	Nie znaleziono żadnej
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Jest 1 z widocznym imieniem i miejscami. Sprawdź, czy ją usunąć
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	Kopie z widocznym imieniem i miejscami: {}. Sprawdź, które usunąć
+Contraseña de la copia completa	Hasło pełnej kopii
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Trzymaj je w bezpiecznym miejscu. Jeśli je zapomnisz, nikt nie otworzy kopii: ani ty, ani StradaAuto.
+Guardar la copia	Zapisz kopię
+Protegiendo la copia…	Zabezpieczam kopię…
+No se pudo proteger la copia	Nie udało się zabezpieczyć kopii
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	Aplikacja uruchomiła się ponownie podczas wyboru folderu. Zrób kopię jeszcze raz
+¿Restaurar esta copia automática?	Przywrócić tę automatyczną kopię?
+Vuelven como estaban	Wróci do stanu z kopii
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Motyw, pasek aplikacji, ulubione stacje, olej, konserwacja i przebieg
+No cambian	Bez zmian
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Imię, miejsca, trasy, klucze i telefony. Ta kopia ich nie zawiera
+Mantenimientos sin su nombre	Konserwacje bez nazwy
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	Automatyczna kopia nie zapisuje nazw wpisanych ręcznie. Dlatego widzisz „Inna konserwacja”. Otwórz ją w Konserwacji, by nadać nazwę ponownie.
+Otro mantenimiento	Inna konserwacja
+Contraseña de esta copia	Hasło tej kopii
+Es la que escogiste al hacerla.	To hasło wybrane przy jej tworzeniu.
+Abrir la copia	Otwórz kopię
+Abriendo la copia…	Otwieram kopię…
+Esa no es la contraseña, o el archivo está dañado	To nie to hasło albo plik jest uszkodzony
+Contraseña, mínimo 10 letras o números	Hasło, co najmniej 10 liter lub cyfr
+Escríbela otra vez	Wpisz jeszcze raz
+Contraseña	Hasło
+Mostrar	Pokaż
+No coincide con la primera	Różni się od pierwszego
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Każdy, kto otworzy te pliki, zobaczy twoje imię i miejsca. Zaznacz, które usunąć.
+marcada	zaznaczona
+sin marcar	niezaznaczona
+Borrar 1 copia	Usuń 1 kopię
+Borrar {} copias	Usuń kopie: {}
+Marca primero cuáles	Najpierw zaznacz które
+Volver sin borrar	Wróć bez usuwania
+En la pantalla	W pamięci ekranu
+En la memoria USB	Na napędzie USB
+carpeta	folder
+completa	pełna
+¿Borrar 1 copia?	Usunąć 1 kopię?
+¿Borrar {} copias?	Usunąć kopie ({})?
+No se pueden recuperar.	Nie da się ich odzyskać.
+No, conservarlas	Nie, zachowaj
+Sí, borrar	Tak, usuń
+Se borró 1 copia	Usunięto 1 kopię
+Se borraron {} copias	Usunięte kopie: {}
+Se borraron {} de {1}. Las demás siguen ahí	Usunięto {} z {1}. Pozostałe nadal tam są

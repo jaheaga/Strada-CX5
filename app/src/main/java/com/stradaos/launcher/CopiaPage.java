@@ -48,7 +48,7 @@ final class CopiaPage {
 
     private String autoSays() {
         if (CopiaTurno.on(m.prefs) && m.prefs.getBoolean(CopiaTurno.BAD, false)) return "La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio";
-        if (CopiaTurno.on(m.prefs) && m.prefs.getBoolean("backup_fragile", false)) return "Ojo: Android borra esta copia si desinstalas StradaAuto. Para eso, haz una completa y elige otra carpeta";
+        if (CopiaTurno.on(m.prefs) && m.prefs.getBoolean("backup_fragile", false)) return "Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa";
         return "Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves";
     }
 

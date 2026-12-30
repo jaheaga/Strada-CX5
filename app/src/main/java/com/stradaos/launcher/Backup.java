@@ -208,31 +208,16 @@ public class Backup {
      */
     static File save(Context c, File root, String name, String json) throws Exception {
         Exception first = null;
-        try {
-            return writeFile(new File(root, "StradaOS"), name, json);
-        } catch (Exception e) { first = e; }
-        String rp = canon(root);
-        for (File d : appDirs(c)) {
-            if (d == null || !canon(d).startsWith(rp)) continue;
-            try { return writeFile(d, name, json); } catch (Exception ignored) { }
-        }
+        for (File d : dirs(c, root)) try { return writeFile(d, name, json); } catch (Exception e) { if (first == null) first = e; }
         throw first;
     }
 
-    /** Fork: la carpeta de esa memoria donde se puede escribir, con el mismo orden de save. */
-    static File dir(Context c, File root) throws Exception {
-        Exception first = null;
+    /** Fork: dónde se intenta guardar en esa memoria, en orden: la carpeta a la vista y la propia. */
+    static List<File> dirs(Context c, File root) {
         ArrayList<File> l = new ArrayList<File>();
         l.add(new File(root, "StradaOS"));
         for (File d : appDirs(c)) if (d != null && canon(d).startsWith(canon(root))) l.add(d);
-        for (File d : l) try {
-            if (!d.isDirectory() && !d.mkdirs() && !d.isDirectory()) throw new java.io.IOException("no se pudo crear " + d);
-            File t = new File(d, ".prueba-copia");
-            new FileOutputStream(t).close();
-            t.delete();
-            return d;
-        } catch (Exception e) { if (first == null) first = e; }
-        throw first;
+        return l;
     }
 
     /** 2.60: quedó en la carpeta propia de StradaOS (Android/data/…), que Android borra al desinstalar. */

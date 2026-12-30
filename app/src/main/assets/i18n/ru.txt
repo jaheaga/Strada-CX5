@@ -2719,3 +2719,58 @@ Qué se esconde	Что скрывается
 ¿El celular conectado es de quien se lleva el carro?	Подключённый телефон принадлежит тому, кто берёт машину?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Если «Да», этот человек увидит в StradaCaller контакты и звонки этого телефона.\n\nЕсли телефон ваш или ни один не подключён, нажмите «Нет».
 Sí, es de esa persona	Да, это его телефон
+Hacer una copia completa	Сделать полную копию
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Также ваше имя, места и фото машины. Защищена паролем
+Después de restablecer la pantalla, o para pasar todo a otra	После сброса устройства или чтобы перенести всё на другое
+Copias viejas sin protección	Старые копии без защиты
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	В прошлый раз сохранить не удалось. Повтор при следующем изменении
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Без имён, мест и ключей. Удалится вместе со StradaAuto: сначала сделайте полную
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Сохраняет настройки, когда машина стоит. Без имён, мест, поездок и ключей
+Guardada hoy a las {}	Сохранена сегодня в {}
+Guardada el {}	Сохранена {}
+No se encontró ninguna	Ничего не найдено
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Есть 1 с открытыми именем и местами. Решите, удалить ли её
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	С открытыми именем и местами: {}. Выберите, какие удалить
+Contraseña de la copia completa	Пароль полной копии
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Храните его в надёжном месте. Если забудете, копию не откроет никто: ни вы, ни StradaAuto.
+Guardar la copia	Сохранить копию
+Protegiendo la copia…	Защита копии…
+No se pudo proteger la copia	Не удалось защитить копию
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	Приложение перезапустилось при выборе папки. Сделайте копию ещё раз
+¿Restaurar esta copia automática?	Восстановить эту автоматическую копию?
+Vuelven como estaban	Вернётся как было
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Тема, панель приложений, любимые станции, масло, обслуживание и пробег
+No cambian	Не изменится
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Имя, места, поездки, ключи и телефоны. В этой копии их нет
+Mantenimientos sin su nombre	Обслуживание без названия
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	Автоматическая копия не хранит названия, введённые вручную. Поэтому видно «Другое обслуживание». Откройте его в разделе обслуживания, чтобы назвать снова.
+Otro mantenimiento	Другое обслуживание
+Contraseña de esta copia	Пароль этой копии
+Es la que escogiste al hacerla.	Тот, который вы выбрали при создании.
+Abrir la copia	Открыть копию
+Abriendo la copia…	Открытие копии…
+Esa no es la contraseña, o el archivo está dañado	Пароль не тот или файл повреждён
+Contraseña, mínimo 10 letras o números	Пароль, минимум 10 букв или цифр
+Escríbela otra vez	Введите ещё раз
+Contraseña	Пароль
+Mostrar	Показать
+No coincide con la primera	Не совпадает с первым
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Любой, кто откроет эти файлы, увидит ваше имя и места. Отметьте, какие удалить.
+marcada	отмечено
+sin marcar	не отмечено
+Borrar 1 copia	Удалить 1 копию
+Borrar {} copias	Удалить копии: {}
+Marca primero cuáles	Сначала отметьте какие
+Volver sin borrar	Назад без удаления
+En la pantalla	На устройстве
+En la memoria USB	На USB-накопителе
+carpeta	папка
+completa	полная
+¿Borrar 1 copia?	Удалить 1 копию?
+¿Borrar {} copias?	Удалить копии ({})?
+No se pueden recuperar.	Восстановить их нельзя.
+No, conservarlas	Нет, оставить
+Sí, borrar	Да, удалить
+Se borró 1 copia	Удалена 1 копия
+Se borraron {} copias	Удалено копий: {}
+Se borraron {} de {1}. Las demás siguen ahí	Удалено {} из {1}. Остальные на месте

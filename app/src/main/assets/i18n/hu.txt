@@ -2703,3 +2703,58 @@ Qué se esconde	Mi lesz elrejtve
 ¿El celular conectado es de quien se lleva el carro?	A csatlakoztatott telefon azé, aki elviszi az autót?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	„Igen” esetén ez a személy látja a StradaCallerben a telefon névjegyeit és hívásait.\n\nHa a tiéd, vagy nincs csatlakoztatva egy sem, koppints a „Nem” gombra.
 Sí, es de esa persona	Igen, az övé
+Hacer una copia completa	Teljes mentés készítése
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	A neved, a helyeid és az autó fotója is. Jelszóval védve
+Después de restablecer la pantalla, o para pasar todo a otra	A fejegység visszaállítása után, vagy ha mindent átvinnél egy másikra
+Copias viejas sin protección	Régi, védelem nélküli mentések
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	Legutóbb nem sikerült menteni. A következő változáskor újra próbálja
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Nevek, helyek és kulcsok nélkül. A StradaAuto eltávolításakor törlődik: előtte készíts teljeset
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Álló autónál menti a beállításokat. Nincs benne név, hely, út vagy kulcs
+Guardada hoy a las {}	Mentve ma, {}
+Guardada el {}	Mentve: {}
+No se encontró ninguna	Nincs találat
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	1 mentésben látszik a neved és a helyeid. Döntsd el, törlöd-e
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	{} mentésben látszik a neved és a helyeid. Nézd meg, melyiket törlöd
+Contraseña de la copia completa	A teljes mentés jelszava
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Tartsd biztos helyen. Ha elfelejted, senki sem tudja megnyitni a mentést: sem te, sem a StradaAuto.
+Guardar la copia	Mentés készítése
+Protegiendo la copia…	A mentés védelme…
+No se pudo proteger la copia	Nem sikerült védeni a mentést
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	Az app újraindult mappaválasztás közben. Készítsd el újra a mentést
+¿Restaurar esta copia automática?	Visszaállítod ezt az automatikus mentést?
+Vuelven como estaban	Visszaáll
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Téma, alkalmazássáv, kedvenc adók, olaj, karbantartások és kilométeróra
+No cambian	Nem változik
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Név, helyek, utak, kulcsok és telefonok. Ez a mentés nem tartalmazza őket
+Mantenimientos sin su nombre	Karbantartások név nélkül
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	Az automatikus mentés nem őrzi meg a kézzel írt neveket. Ezért látod az „Egyéb karbantartás” nevet. Nyisd meg a Karbantartásoknál, és nevezd el újra.
+Otro mantenimiento	Egyéb karbantartás
+Contraseña de esta copia	Ennek a mentésnek a jelszava
+Es la que escogiste al hacerla.	Az, amelyet a készítésekor választottál.
+Abrir la copia	Mentés megnyitása
+Abriendo la copia…	Mentés megnyitása…
+Esa no es la contraseña, o el archivo está dañado	Nem ez a jelszó, vagy a fájl sérült
+Contraseña, mínimo 10 letras o números	Jelszó, legalább 10 betű vagy szám
+Escríbela otra vez	Írd be újra
+Contraseña	Jelszó
+Mostrar	Mutat
+No coincide con la primera	Nem egyezik az elsővel
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Aki megnyitja ezeket a fájlokat, látja a neved és a helyeid. Jelöld meg, melyeket törlöd.
+marcada	megjelölve
+sin marcar	nincs megjelölve
+Borrar 1 copia	1 mentés törlése
+Borrar {} copias	{} mentés törlése
+Marca primero cuáles	Előbb jelöld meg, melyeket
+Volver sin borrar	Vissza törlés nélkül
+En la pantalla	A fejegységen
+En la memoria USB	Az USB-meghajtón
+carpeta	mappa:
+completa	teljes
+¿Borrar 1 copia?	Törölsz 1 mentést?
+¿Borrar {} copias?	Törölsz {} mentést?
+No se pueden recuperar.	Nem lehet visszaállítani őket.
+No, conservarlas	Nem, maradjanak
+Sí, borrar	Igen, törlés
+Se borró 1 copia	1 mentés törölve
+Se borraron {} copias	{} mentés törölve
+Se borraron {} de {1}. Las demás siguen ahí	{1} közül {} törölve. A többi megmaradt

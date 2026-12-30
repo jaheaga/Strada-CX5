@@ -2718,3 +2718,58 @@ Qué se esconde	Cosa si nasconde
 ¿El celular conectado es de quien se lleva el carro?	Il telefono connesso è di chi prende l'auto?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Con «Sì», quella persona vede in StradaCaller i contatti e le chiamate di quel telefono.\n\nSe è il tuo, o non ce n'è nessuno connesso, tocca «No».
 Sí, es de esa persona	Sì, è suo
+Hacer una copia completa	Crea una copia completa
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Anche il tuo nome, i tuoi luoghi e la foto dell'auto. Protetta da una password
+Después de restablecer la pantalla, o para pasar todo a otra	Dopo aver ripristinato l'autoradio, o per passare tutto a un'altra
+Copias viejas sin protección	Vecchie copie senza protezione
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	L'ultima volta non è stata salvata. Riproverà alla prossima modifica
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Senza nomi, luoghi né chiavi. Si cancella se disinstalli StradaAuto: prima creane una completa
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Salva le impostazioni ad auto ferma. Niente nomi, luoghi, viaggi né chiavi
+Guardada hoy a las {}	Salvata oggi alle {}
+Guardada el {}	Salvata il {}
+No se encontró ninguna	Nessuna trovata
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Ce n'è 1 con nome e luoghi in chiaro. Decidi se cancellarla
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	Ce ne sono {} con nome e luoghi in chiaro. Scegli quali cancellare
+Contraseña de la copia completa	Password della copia completa
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Conservala in un posto sicuro. Se la dimentichi, nessuno può aprire la copia: né tu, né StradaAuto.
+Guardar la copia	Salva la copia
+Protegiendo la copia…	Protezione della copia…
+No se pudo proteger la copia	Impossibile proteggere la copia
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	L'app si è riavviata mentre sceglievi la cartella. Rifai la copia
+¿Restaurar esta copia automática?	Ripristinare questa copia automatica?
+Vuelven como estaban	Tornano com'erano
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Tema, barra delle app, stazioni preferite, olio, manutenzioni e chilometraggio
+No cambian	Non cambiano
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Nome, luoghi, viaggi, chiavi e telefoni. Questa copia non li contiene
+Mantenimientos sin su nombre	Manutenzioni senza nome
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	La copia automatica non salva i nomi scritti a mano. Per questo vedi «Altra manutenzione». Aprila in Manutenzioni per ridarle il nome.
+Otro mantenimiento	Altra manutenzione
+Contraseña de esta copia	Password di questa copia
+Es la que escogiste al hacerla.	È quella che hai scelto quando l'hai creata.
+Abrir la copia	Apri la copia
+Abriendo la copia…	Apertura della copia…
+Esa no es la contraseña, o el archivo está dañado	La password non è quella, o il file è danneggiato
+Contraseña, mínimo 10 letras o números	Password, almeno 10 lettere o numeri
+Escríbela otra vez	Scrivila di nuovo
+Contraseña	Password
+Mostrar	Mostra
+No coincide con la primera	Non coincide con la prima
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Chiunque apra questi file vede il tuo nome e i tuoi luoghi. Seleziona quelli da cancellare.
+marcada	selezionata
+sin marcar	non selezionata
+Borrar 1 copia	Cancella 1 copia
+Borrar {} copias	Cancella {} copie
+Marca primero cuáles	Prima seleziona quali
+Volver sin borrar	Torna senza cancellare
+En la pantalla	Nell'autoradio
+En la memoria USB	Nella chiavetta USB
+carpeta	cartella
+completa	completa
+¿Borrar 1 copia?	Cancellare 1 copia?
+¿Borrar {} copias?	Cancellare {} copie?
+No se pueden recuperar.	Non si possono recuperare.
+No, conservarlas	No, conservale
+Sí, borrar	Sì, cancella
+Se borró 1 copia	1 copia cancellata
+Se borraron {} copias	{} copie cancellate
+Se borraron {} de {1}. Las demás siguen ahí	{} di {1} cancellate. Le altre sono ancora lì

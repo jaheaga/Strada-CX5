@@ -2722,3 +2722,58 @@ Qué se esconde	隠されるもの
 ¿El celular conectado es de quien se lleva el carro?	接続中のスマホは、車を借りる人のものですか？
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	「はい」にすると、その人はStradaCallerでそのスマホの連絡先と通話を見られます。\n\n自分のスマホの場合、または何も接続されていない場合は「いいえ」をタップしてください。
 Sí, es de esa persona	はい、その人のものです
+Hacer una copia completa	完全バックアップを作成
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	名前、場所、車の写真も含みます。パスワードで保護されます
+Después de restablecer la pantalla, o para pasar todo a otra	画面を初期化した後や、別の画面へ移すときに
+Copias viejas sin protección	保護されていない古いバックアップ
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	前回は保存できませんでした。次の変更時に再試行します
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	名前、場所、キーは含みません。StradaAutoを削除すると消えます。先に完全バックアップを
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	停車中に設定を保存します。名前、場所、走行記録、キーは含みません
+Guardada hoy a las {}	今日 {} に保存
+Guardada el {}	{} に保存
+No se encontró ninguna	見つかりませんでした
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	名前と場所が見えるものが1件あります。削除するか確認してください
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	名前と場所が見えるものが{}件あります。削除するものを選んでください
+Contraseña de la copia completa	完全バックアップのパスワード
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	安全な場所に保管してください。忘れると、あなたにもStradaAutoにも、誰にも開けません。
+Guardar la copia	バックアップを保存
+Protegiendo la copia…	バックアップを保護中…
+No se pudo proteger la copia	バックアップを保護できませんでした
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	フォルダ選択中にアプリが再起動しました。もう一度バックアップしてください
+¿Restaurar esta copia automática?	この自動バックアップを復元しますか？
+Vuelven como estaban	元に戻るもの
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	テーマ、アプリバー、お気に入りの放送局、オイル、メンテナンス、走行距離
+No cambian	変わらないもの
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	名前、場所、走行記録、キー、携帯電話。このバックアップには含まれません
+Mantenimientos sin su nombre	名前のないメンテナンス
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	自動バックアップは手入力の名前を保存しません。そのため「その他のメンテナンス」と表示されます。メンテナンスで開いて名前を付け直してください。
+Otro mantenimiento	その他のメンテナンス
+Contraseña de esta copia	このバックアップのパスワード
+Es la que escogiste al hacerla.	作成時に決めたものです。
+Abrir la copia	バックアップを開く
+Abriendo la copia…	バックアップを開いています…
+Esa no es la contraseña, o el archivo está dañado	パスワードが違うか、ファイルが壊れています
+Contraseña, mínimo 10 letras o números	パスワード（10文字以上）
+Escríbela otra vez	もう一度入力
+Contraseña	パスワード
+Mostrar	表示
+No coincide con la primera	最初のものと一致しません
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	これらのファイルを開くと、名前と場所が誰にでも見えます。削除するものを選んでください。
+marcada	選択済み
+sin marcar	未選択
+Borrar 1 copia	1件を削除
+Borrar {} copias	{}件を削除
+Marca primero cuáles	先に選んでください
+Volver sin borrar	削除せずに戻る
+En la pantalla	本体
+En la memoria USB	USBメモリ
+carpeta	フォルダ
+completa	完全
+¿Borrar 1 copia?	1件を削除しますか？
+¿Borrar {} copias?	{}件を削除しますか？
+No se pueden recuperar.	元に戻せません。
+No, conservarlas	いいえ、残す
+Sí, borrar	はい、削除
+Se borró 1 copia	1件を削除しました
+Se borraron {} copias	{}件を削除しました
+Se borraron {} de {1}. Las demás siguen ahí	{1}件中{}件を削除しました。残りはそのままです

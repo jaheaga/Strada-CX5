@@ -2722,3 +2722,58 @@ Qué se esconde	What is hidden
 ¿El celular conectado es de quien se lleva el carro?	Does the connected phone belong to the person taking the car?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	With “Yes”, that person sees that phone's contacts and calls in StradaCaller.\n\nIf it's yours, or none is connected, tap “No”.
 Sí, es de esa persona	Yes, it's theirs
+Hacer una copia completa	Make a full backup
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Also your name, your places and the car photo. Protected with a password
+Después de restablecer la pantalla, o para pasar todo a otra	After resetting the head unit, or to move everything to another one
+Copias viejas sin protección	Old unprotected backups
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	The last one could not be saved. It will try again with the next change
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	No names, places or keys. Deleted if you uninstall StradaAuto: make a full one first
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Saves your settings while the car is stopped. No names, places, trips or keys
+Guardada hoy a las {}	Saved today at {}
+Guardada el {}	Saved on {}
+No se encontró ninguna	None found
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	There is 1 with your name and places in plain view. Decide whether to delete it
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	There are {} with your name and places in plain view. Choose which to delete
+Contraseña de la copia completa	Password for the full backup
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Keep it somewhere safe. If you forget it, nobody can open the backup: not you, not StradaAuto.
+Guardar la copia	Save the backup
+Protegiendo la copia…	Protecting the backup…
+No se pudo proteger la copia	The backup could not be protected
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	The app restarted while you were choosing the folder. Make the backup again
+¿Restaurar esta copia automática?	Restore this automatic backup?
+Vuelven como estaban	These go back to how they were
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Theme, app bar, favourite stations, oil, maintenance and mileage
+No cambian	These do not change
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Your name, places, trips, keys and phones. This backup does not include them
+Mantenimientos sin su nombre	Maintenance items without their name
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	The automatic backup does not save names you type yourself. That is why you see “Other maintenance”. Open it in Maintenance to name it again.
+Otro mantenimiento	Other maintenance
+Contraseña de esta copia	Password for this backup
+Es la que escogiste al hacerla.	It is the one you chose when you made it.
+Abrir la copia	Open the backup
+Abriendo la copia…	Opening the backup…
+Esa no es la contraseña, o el archivo está dañado	That is not the password, or the file is damaged
+Contraseña, mínimo 10 letras o números	Password, at least 10 letters or numbers
+Escríbela otra vez	Type it again
+Contraseña	Password
+Mostrar	Show
+No coincide con la primera	It does not match the first one
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Anyone who opens these files sees your name and places. Tick the ones you want to delete.
+marcada	ticked
+sin marcar	not ticked
+Borrar 1 copia	Delete 1 backup
+Borrar {} copias	Delete {} backups
+Marca primero cuáles	Tick which ones first
+Volver sin borrar	Back without deleting
+En la pantalla	On the head unit
+En la memoria USB	On the USB drive
+carpeta	folder
+completa	full
+¿Borrar 1 copia?	Delete 1 backup?
+¿Borrar {} copias?	Delete {} backups?
+No se pueden recuperar.	They cannot be recovered.
+No, conservarlas	No, keep them
+Sí, borrar	Yes, delete
+Se borró 1 copia	1 backup deleted
+Se borraron {} copias	{} backups deleted
+Se borraron {} de {1}. Las demás siguen ahí	{} of {1} deleted. The rest are still there
