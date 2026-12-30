@@ -2776,3 +2776,4 @@ Sí, borrar	Sim, apagar
 Se borró 1 copia	1 backup apagado
 Se borraron {} copias	{} backups apagados
 Se borraron {} de {1}. Las demás siguen ahí	{} de {1} apagados. Os outros continuam lá
+Necesita Android 5 o más nuevo	Precisa do Android 5 ou mais novo

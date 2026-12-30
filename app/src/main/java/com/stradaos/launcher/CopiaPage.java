@@ -16,7 +16,7 @@ final class CopiaPage {
     private TextView autoNote, autoAt, oldNote;
     /** La completa, ya cerrada con su contraseña, mientras se escoge dónde guardarla. Así la contraseña no espera en la memoria. */
     private static String ready, readyName;
-    private static boolean looking;
+    private boolean looking;
 
     CopiaPage(Main m) { this.m = m; }
 
@@ -30,7 +30,8 @@ final class CopiaPage {
         autoAt = m.tv(at(), 14, Main.MUTED, false);
         autoAt.setPadding(0, 0, (int) (14 * m.s), 0);
         r.addView(autoAt, 1);
-        m.row(c, "Hacer una copia completa", "También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña", null, new Runnable() { public void run() { if (still()) complete(); } });
+        boolean can = Main.SDK >= 21;                     // antes, Android no trae el cifrado
+        m.row(c, "Hacer una copia completa", can ? "También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña" : "Necesita Android 5 o más nuevo", null, can ? new Runnable() { public void run() { if (still()) complete(); } } : null);
         m.row(c, "Restaurar una copia", "Después de restablecer la pantalla, o para pasar todo a otra", null, new Runnable() { public void run() { if (still()) m.backupRestore(); } });
         m.row(c, "Copias viejas sin protección", "Buscando…", null, new Runnable() { public void run() { if (still()) new CopiaLimpia(m).open(); } });
         r = (LinearLayout) c.getChildAt(c.getChildCount() - 1);
@@ -135,6 +136,9 @@ final class CopiaPage {
 
     String name() { return readyName != null ? readyName : Backup.name(); }
 
+    /** Ya quedó guardada. */
+    void done() { ready = readyName = null; }
+
     String text() throws Exception {
         if (ready == null) throw new Exception(I18n.t("La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez"));
         return ready;
@@ -159,6 +163,7 @@ final class CopiaPage {
         half(two, a, "No cambian", "Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae");
         a.more(two);
         a.button("Restaurar", true, new Runnable() { public void run() {
+            if (!still()) return;
             settings();
             m.applyBackup(json);
             if (CopiaAuto.unnamed > 0) unnamed();

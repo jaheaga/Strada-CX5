@@ -101,7 +101,7 @@ final class CopiaLimpia {
         for (Backup.Info i : marked) b.append(name(i)).append(". ").append(where(i.file)).append('\n');
         a.say(count("", "¿Borrar 1 copia?", "¿Borrar {} copias?"), b + "\n" + I18n.t("No se pueden recuperar."), true);
         a.button("No, conservarlas", false, new Runnable() { public void run() { m.showSettings(Main.C_SYS); } });
-        a.button("Sí, borrar", true, new Runnable() { public void run() { delete(); } });
+        a.button("Sí, borrar", true, new Runnable() { public void run() { if (m.carLinks.copia.still()) delete(); } });
         PrestadoPage.page(m, a, CopiaPage.WIDE, Main.C_SYS);
     }
 

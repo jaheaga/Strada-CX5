@@ -223,7 +223,13 @@ public class Backup {
     /** 2.60: quedó en la carpeta propia de StradaOS (Android/data/…), que Android borra al desinstalar. */
     static boolean fragile(String path) { return path != null && path.contains("/Android/data/"); }
 
-    static synchronized File writeFile(File dir, String name, String json) throws Exception {
+    static File writeFile(File dir, String name, String json) throws Exception {
+        synchronized (WRITING) { return write(dir, name, json); }   // fork: aparte de restaurar, que corre en el hilo de la pantalla
+    }
+
+    private static final Object WRITING = new Object(), AUTOMATIC = new Object();
+
+    private static File write(File dir, String name, String json) throws Exception {
         if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new java.io.IOException("no se pudo crear " + dir);
         File tmp = new File(dir, name + ".tmp"), f = new File(dir, name);
         byte[] data = json.getBytes("UTF-8");
@@ -252,7 +258,9 @@ public class Backup {
      * Copia automática: en la memoria de la pantalla y en cada USB conectada.
      * Devuelve cuántas se guardaron.
      */
-    static synchronized int auto(Context c) {
+    static int auto(Context c) { synchronized (AUTOMATIC) { return copyNow(c); } }
+
+    private static int copyNow(Context c) {
         int ok = 0;
         boolean safe = false;
         try {

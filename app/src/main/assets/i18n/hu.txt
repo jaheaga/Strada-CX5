@@ -2758,3 +2758,4 @@ Sí, borrar	Igen, törlés
 Se borró 1 copia	1 mentés törölve
 Se borraron {} copias	{} mentés törölve
 Se borraron {} de {1}. Las demás siguen ahí	{1} közül {} törölve. A többi megmaradt
+Necesita Android 5 o más nuevo	Android 5 vagy újabb kell hozzá

@@ -2773,3 +2773,4 @@ Sí, borrar	نعم، احذف
 Se borró 1 copia	حُذفت نسخة واحدة
 Se borraron {} copias	عدد النسخ المحذوفة: {}
 Se borraron {} de {1}. Las demás siguen ahí	حُذفت {} من {1}. البقية ما زالت موجودة
+Necesita Android 5 o más nuevo	يتطلب Android 5 أو أحدث

@@ -15774,7 +15774,7 @@ public class Main extends Activity {
         Sats.stop();
     }
 
-    private float lastKmh;
+    float lastKmh;
     private boolean lastOk;
     private float lastAccuracy;
     float gpsAccuracy() { return lastAccuracy; }       // fork: su error, en metros (0 = no lo dijo)
@@ -20676,7 +20676,7 @@ public class Main extends Activity {
                 .setPositiveButton("OK", null).show();
             return;
         }
-        prefs.edit().putLong("backup_last", System.currentTimeMillis()).apply();
+        carLinks.copia.done();
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("Copia guardada"))
             .setMessage(I18n.t("Se guardó en:") + "\n" + where + (Backup.fragile(where)
@@ -20703,7 +20703,7 @@ public class Main extends Activity {
                     new TB(Main.this, dlg()).raw().setTitle(I18n.t(create ? "No se pudo guardar la copia" : "No se pudo leer el archivo"))
                         .setMessage(fe).setPositiveButton("OK", null).show();
                 } else if (create) {
-                    prefs.edit().putLong("backup_last", System.currentTimeMillis()).apply();
+                    carLinks.copia.done();
                     toast("Copia guardada");
                     if (settingsView != null) showSettings(settingsCat);
                 } else confirmRestore(ft);

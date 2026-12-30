@@ -2752,3 +2752,4 @@ Sí, borrar	Tak, usuń
 Se borró 1 copia	Usunięto 1 kopię
 Se borraron {} copias	Usunięte kopie: {}
 Se borraron {} de {1}. Las demás siguen ahí	Usunięto {} z {1}. Pozostałe nadal tam są
+Necesita Android 5 o más nuevo	Wymaga Androida 5 lub nowszego

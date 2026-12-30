@@ -2773,3 +2773,4 @@ Sí, borrar	Oui, effacer
 Se borró 1 copia	1 sauvegarde effacée
 Se borraron {} copias	{} sauvegardes effacées
 Se borraron {} de {1}. Las demás siguen ahí	{} sur {1} effacées. Les autres sont toujours là
+Necesita Android 5 o más nuevo	Nécessite Android 5 ou plus récent

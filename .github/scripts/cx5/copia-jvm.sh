@@ -55,7 +55,7 @@ public class Copia {
   s.put("dock_0","fn:radio");s.put("dock_1","app:com.waze/.Main");s.put("dock_1_name","NOMBRE-BOTON");s.put("dock_2","app:stradaos.acceso/LUGAR-7");s.put("dock_2_name","NOMBRE-ACCESO");
   s.put("aa_dock","[[\"fn:radio\",\"\"],[\"app:com.waze/.Main\",\"NOMBRE-BARRA\"]]");s.put("cx5_radio_favs","[[99100,\"La X\"]]");
   s.put("maint","[{\"t\":\"air\",\"km\":15000,\"mo\":12,\"lkm\":31000,\"ld\":1700000000000,\"ic\":\"air\"},{\"n\":\"NOMBRE-TALLER\",\"km\":10000,\"mo\":12,\"ic\":\"build\",\"ld\":1700000000001},{\"t\":\"oil\",\"n\":\"NOMBRE-ACEITE\",\"km\":8000,\"mo\":6}]");
-  s.put("user_name","PERSONA");s.put("car_tag","PLACA");s.put("car_name","APODO");s.put("nav_home","{\"n\":\"CASA\"}");s.put("nav_favs","[\"LUGAR\"]");s.put("last_lat","4.6");s.put("city_manual","CIUDAD");
+  s.put("obd_thr_coolant_hi1",105f);s.put("obd_thr_volt_abs2",3f);s.put("obd_alert_cat1",false);s.put("obd_alert_o2_1",false);s.put("backup_id","aaaaaaaa");s.put("user_name","PERSONA");s.put("car_tag","PLACA");s.put("car_name","APODO");s.put("nav_home","{\"n\":\"CASA\"}");s.put("nav_favs","[\"LUGAR\"]");s.put("last_lat","4.6");s.put("city_manual","CIUDAD");
   s.put("tomtom_key","CLAVE");s.put("ai_key","CLAVE2");s.put("obd_addr","00:11:22");s.put("lic_records","LICENCIA");s.put("accesos","[ACCESO]");s.put("un_dato_nuevo","NUEVO");s.put("music_app","https://sitio/PRIVADO");
   return s;
  }
@@ -93,21 +93,28 @@ public class Copia {
   Map<String,Object> s=lleno();Context c=ctx(s);JSONObject o=CopiaAuto.build(c,1767100000000L);String j=o.toString();
   mira(limpio(j)==null,"la automática no lleva nada personal"+(limpio(j)==null?"":": "+limpio(j)));
   mira(j.contains("fn:radio")&&j.contains("com.waze")&&j.contains("La X")&&j.contains("48210.5")&&j.contains("own"),"lleva barra, emisoras, kilometraje y mantenimientos");
+  mira(j.contains("obd_thr_coolant_hi1")&&j.contains("obd_thr_volt_abs2")&&j.contains("obd_alert_cat1")&&j.contains("obd_alert_o2_1"),"lleva los avisos del escáner con sus límites");
   mira(o.getInt("format")==2,"formato 2");
   // guardar
   File m=new File("memoria");File d=new File(m,"StradaOS");d.mkdirs();
   Files.writeString(new File(d,"StradaOS-backup-auto.json").toPath(),"{\"app\":\"StradaOS\",\"format\":1,\"prefs\":{\"x\":1}}");
-  Files.writeString(new File(d,"StradaOS-backup-ajustes-2026-01-01.json").toPath(),"de otra cosa");
+  Files.writeString(new File(d,"StradaOS-backup-ajustes-2026-01-01-aaaaaaaa.json").toPath(),"de otra cosa");
   File f=CopiaAuto.save(c,m,o,"2026-12-01");long t0=1000000000000L;f.setLastModified(t0);
   CopiaAuto.save(c,m,CopiaAuto.build(c,5),"2026-12-02");
   mira(cuantos(d)==3&&f.lastModified()==t0,"sin cambios no se escribe otra");
   s.put("odo_gps_m",9000f);File g=CopiaAuto.save(c,m,CopiaAuto.build(c,6),"2026-12-02");
   mira(g.equals(f)&&cuantos(d)==3&&Files.readString(f.toPath()).contains("9000"),"si solo avanzó el kilometraje, se actualiza la misma");
   for(int i=2;i<=6;i++){s.put("accent",i);CopiaAuto.save(c,m,CopiaAuto.build(c,i),"2026-12-0"+i);}
-  String[] l=d.list();Arrays.sort(l);
-  mira(Arrays.asList(l).equals(Arrays.asList("StradaOS-backup-ajustes-2026-01-01.json","StradaOS-backup-ajustes-2026-12-04.json","StradaOS-backup-ajustes-2026-12-05.json","StradaOS-backup-ajustes-2026-12-06.json","StradaOS-backup-auto.json")),"quedan las 3 últimas y lo demás no se toca: "+Arrays.toString(l));
-  s.put("accent",77);File h=CopiaAuto.save(c,m,CopiaAuto.build(c,7),"2026-11-30");
-  mira(h.getName().contains("12-06")&&cuantos(d)==5,"con la fecha de la pantalla atrasada no se pierde la última");
+  String[] l=d.list();Arrays.sort(l);String P="StradaOS-backup-ajustes-2026-",Q="-aaaaaaaa.json";
+  mira(Arrays.asList(l).equals(Arrays.asList(P+"01-01"+Q,P+"12-04"+Q,P+"12-05"+Q,P+"12-06"+Q,"StradaOS-backup-auto.json")),"quedan las 3 últimas y lo demás no se toca: "+l.length);
+  s.put("accent",77);CopiaAuto.save(c,m,CopiaAuto.build(c,7),"2030-01-01");for(int i=1;i<=3;i++){s.put("accent",80+i);CopiaAuto.save(c,m,CopiaAuto.build(c,7+i),"2026-11-0"+i);}
+  l=d.list();Arrays.sort(l);mira(Arrays.asList(l).equals(Arrays.asList(P+"01-01"+Q,P+"11-01"+Q,P+"11-02"+Q,P+"11-03"+Q,"StradaOS-backup-auto.json")),"una fecha dañada no congela la rotación");
+  // la misma pantalla, restablecida el mismo día: otra instalación
+  Map<String,Object> f0=new HashMap<>();f0.put("theme","light");Context c0=ctx(f0);File n0=CopiaAuto.save(c0,m,CopiaAuto.build(c0,1),"2026-11-03");
+  mira(cuantos(d)==6&&!n0.getName().endsWith(Q)&&Files.readString(new File(d,P+"11-03"+Q).toPath()).contains("83"),"una recién restablecida no pisa la copia buena de ese día");
+  for(int i=1;i<=6;i++){f0.put("accent",i);CopiaAuto.save(c0,m,CopiaAuto.build(c0,i),"2026-11-1"+i);}
+  int mias=0,suyas=0;for(String x:d.list()){if(x.endsWith(Q))mias++;else if(x.contains("ajustes"))suyas++;}
+  mira(mias==4&&suyas==3,"ni la rotación se lleva las de antes ("+mias+", "+suyas+")");
   // restaurar en la misma pantalla
   JSONObject copia=CopiaAuto.build(ctx(lleno()),1);
   Map<String,Object> hoy=lleno();hoy.put("theme","light");hoy.put("map_tilt",true);hoy.put("user_name","PERSONA2");hoy.put("odo_base_km",50000f);c=ctx(hoy);
@@ -117,6 +124,8 @@ public class Copia {
   mira("NOMBRE-BOTON".equals(hoy.get("dock_1_name"))&&"app:stradaos.acceso/LUGAR-7".equals(hoy.get("dock_2"))&&"NOMBRE-ACCESO".equals(hoy.get("dock_2_name"))&&String.valueOf(hoy.get("aa_dock")).contains("NOMBRE-BARRA"),"los botones conservan su nombre y los accesos propios siguen");
   hoy=lleno();hoy.put("dock_1","fn:web");Backup.apply(ctx(hoy),copia.toString());
   mira(!hoy.containsKey("dock_1_name")&&"app:com.waze/.Main".equals(hoy.get("dock_1")),"si el botón era otro, no se le deja el nombre ajeno");
+  Map<String,Object> con=lleno();con.put("aa_dock","[[\"app:stradaos.acceso/X\",\"\"]]");JSONObject k2=CopiaAuto.build(ctx(con),1);hoy=lleno();hoy.put("dock_2","fn:web");Backup.apply(ctx(hoy),k2.toString());
+  mira("fn:web".equals(hoy.get("dock_2"))&&String.valueOf(hoy.get("aa_dock")).contains("NOMBRE-BARRA"),"lo que la copia no pudo llevar se queda como está hoy");
   // en una restablecida
   Map<String,Object> cero=new HashMap<>();
   mira(Backup.apply(ctx(cero),copia.toString())==null&&CopiaAuto.unnamed==2&&String.valueOf(cero.get("maint")).contains("Otro mantenimiento")&&Boolean.TRUE.equals(cero.get("setup_done")),"en una restablecida dice cuántos quedaron sin nombre");

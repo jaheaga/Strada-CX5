@@ -2777,3 +2777,4 @@ Sí, borrar	はい、削除
 Se borró 1 copia	1件を削除しました
 Se borraron {} copias	{}件を削除しました
 Se borraron {} de {1}. Las demás siguen ahí	{1}件中{}件を削除しました。残りはそのままです
+Necesita Android 5 o más nuevo	Android 5以降が必要です

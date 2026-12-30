@@ -2773,3 +2773,4 @@ Sí, borrar	Sì, cancella
 Se borró 1 copia	1 copia cancellata
 Se borraron {} copias	{} copie cancellate
 Se borraron {} de {1}. Las demás siguen ahí	{} di {1} cancellate. Le altre sono ancora lì
+Necesita Android 5 o más nuevo	Serve Android 5 o successivo

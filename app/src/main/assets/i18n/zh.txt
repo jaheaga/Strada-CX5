@@ -2773,3 +2773,4 @@ Sí, borrar	是，删除
 Se borró 1 copia	已删除 1 个备份
 Se borraron {} copias	已删除 {} 个备份
 Se borraron {} de {1}. Las demás siguen ahí	已删除 {1} 个中的 {} 个。其余仍在
+Necesita Android 5 o más nuevo	需要 Android 5 或更高版本

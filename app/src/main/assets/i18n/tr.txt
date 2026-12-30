@@ -2775,3 +2775,4 @@ Sí, borrar	Evet, sil
 Se borró 1 copia	1 yedek silindi
 Se borraron {} copias	{} yedek silindi
 Se borraron {} de {1}. Las demás siguen ahí	{1} yedekten {} silindi. Diğerleri duruyor
+Necesita Android 5 o más nuevo	Android 5 veya üstü gerekir

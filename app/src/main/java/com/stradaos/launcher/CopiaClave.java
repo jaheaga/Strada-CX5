@@ -42,6 +42,7 @@ final class CopiaClave {
         c.setOrientation(LinearLayout.VERTICAL);
         label[i] = a.text(name, 14, Main.MUTED, false);
         label[i].setPadding(a.px(3), 0, 0, a.px(6));
+        label[i].setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (field[i].requestFocus()) keys(i); } });
         c.addView(label[i]);
         FrameLayout f = new FrameLayout(m);
         final EditText e = field[i] = new EditText(m);
@@ -88,7 +89,7 @@ final class CopiaClave {
     void buttons(String name, final Done done, final Runnable cancel) {
         goName = name;
         go = a.button(name, true, new Runnable() { public void run() { send(done); } });
-        a.button("Cancelar", false, new Runnable() { public void run() { keys(false); wipe(); cancel.run(); } });
+        a.button("Cancelar", false, new Runnable() { public void run() { keys(-1); wipe(); cancel.run(); } });
         for (int i = 0; i < 2; i++) if (field[i] != null && (i == 1 || !twice))
             field[i].setOnEditorActionListener(new TextView.OnEditorActionListener() { public boolean onEditorAction(TextView v, int act, android.view.KeyEvent k) {
                 if (act != EditorInfo.IME_ACTION_DONE) return false;
@@ -105,7 +106,7 @@ final class CopiaClave {
         a.setLayoutParams(lp);
         mask();
         field[0].requestFocus();
-        keys(true);
+        keys(0);
     }
 
     boolean alive() { return !m.isFinishing() && a.getParent() != null && m.settingsView == a.getParent(); }
@@ -125,7 +126,7 @@ final class CopiaClave {
             if (!CopiaCifra.longEnough(p)) { say(0, LEAST, true); field[0].requestFocus(); return; }
             if (!java.util.Arrays.equals(p, typed(1))) { say(1, "No coincide con la primera", true); field[1].requestFocus(); return; }
         } else if (p.length == 0) return;
-        keys(false);
+        keys(-1);
         wipe();
         done.pass(p);
     }
@@ -145,13 +146,14 @@ final class CopiaClave {
         go.setText(I18n.t(goName));
         say(0, why, true);
         field[0].requestFocus();
-        keys(true);
+        keys(0);
     }
 
-    private void keys(final boolean on) {
+    /** Muestra el teclado para ese cuadro; con -1 lo esconde. */
+    private void keys(final int i) {
         final InputMethodManager im = (InputMethodManager) m.getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
         if (im == null) return;
-        if (!on) im.hideSoftInputFromWindow(a.getWindowToken(), 0);
-        else a.postDelayed(new Runnable() { public void run() { if (alive()) im.showSoftInput(field[0], 0); } }, 250);
+        if (i < 0) im.hideSoftInputFromWindow(a.getWindowToken(), 0);
+        else a.postDelayed(new Runnable() { public void run() { if (alive()) im.showSoftInput(field[i], 0); } }, 250);
     }
 }

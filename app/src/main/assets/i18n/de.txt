@@ -2773,3 +2773,4 @@ Sí, borrar	Ja, löschen
 Se borró 1 copia	1 Sicherung gelöscht
 Se borraron {} copias	{} Sicherungen gelöscht
 Se borraron {} de {1}. Las demás siguen ahí	{} von {1} gelöscht. Die übrigen sind noch da
+Necesita Android 5 o más nuevo	Benötigt Android 5 oder neuer

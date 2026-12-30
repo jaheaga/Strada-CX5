@@ -2774,3 +2774,4 @@ Sí, borrar	Да, удалить
 Se borró 1 copia	Удалена 1 копия
 Se borraron {} copias	Удалено копий: {}
 Se borraron {} de {1}. Las demás siguen ahí	Удалено {} из {1}. Остальные на месте
+Necesita Android 5 o más nuevo	Нужен Android 5 или новее

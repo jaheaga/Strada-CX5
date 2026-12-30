@@ -39,10 +39,10 @@ final class CopiaDatos {
         + "player_side premium_theme radio rail_side settings speed_offset speed_unit temp_unit theme video_moving");
     /** Los que llevan un número o el nombre de un dato al final. */
     private static final Pattern WORD_N = Pattern.compile("(dock|cards_app|cr_app|link_app)_\\d{1,2}|mapbtn_(aauto|cristal)_[hv]"),
-        YES_NO_N = Pattern.compile("obd_alert_[a-z_]{1,24}"), DECIMAL_N = Pattern.compile("obd_thr_[a-z_]{1,24}");
+        YES_NO_N = Pattern.compile("obd_alert_[a-z0-9_]{1,30}"), DECIMAL_N = Pattern.compile("obd_thr_[a-z0-9_]{1,30}");
     static final String MAINT = "maint", RADIO = "cx5_radio_favs", BAR = "aa_dock";
 
-    private static final Pattern SHAPE = Pattern.compile("[\\p{Alnum}_.,:;|/$#+\\-]{0,20000}");
+    private static final Pattern SHAPE = Pattern.compile("[A-Za-z0-9_.,:;|/$#+\\-]{0,20000}");
 
     /** Una app, un color, una opción. Los accesos propios llevan a lugares, páginas o contactos: no van. */
     private static boolean word(String v) {

@@ -2777,3 +2777,4 @@ Sí, borrar	Yes, delete
 Se borró 1 copia	1 backup deleted
 Se borraron {} copias	{} backups deleted
 Se borraron {} de {1}. Las demás siguen ahí	{} of {1} deleted. The rest are still there
+Necesita Android 5 o más nuevo	Needs Android 5 or newer

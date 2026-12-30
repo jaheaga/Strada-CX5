@@ -9,10 +9,11 @@ import android.os.SystemClock;
  */
 final class CopiaTurno implements Runnable, SharedPreferences.OnSharedPreferenceChangeListener {
     static final String ON = "backup_auto", AT = "backup_auto_at", BAD = "backup_auto_bad";
-    private static final long SOON = 8000, ODO = 30 * 60000L, WAIT = 15000;
+    private static final long SOON = 8000, ODO = 30 * 60000L, WAIT = 15000, BLIND = 2 * 60000L;
     private final Main m;
     private long due;
-    private static boolean busy;
+    private static volatile boolean busy;
+    private long blind;                                     // desde cuándo no se sabe la velocidad
 
     CopiaTurno(Main m) { this.m = m; }
 
@@ -39,9 +40,18 @@ final class CopiaTurno implements Runnable, SharedPreferences.OnSharedPreference
 
     @Override public void run() {
         due = 0;
-        if (m.isFinishing() || !on(m.prefs) || Prestado.on(m)) return;   // al terminar el préstamo la pantalla se arma otra vez y algo cambia
-        if (!m.cx5Stopped() || busy) { later(WAIT); return; }
+        if (m.isFinishing() || !on(m.prefs) || Prestado.on(m) || !m.prefs.getBoolean("setup_done", false)) return;   // recién restablecida no hay nada que copiar; al terminar el préstamo la pantalla se arma otra vez y algo cambia
+        if (busy || !quiet()) { later(WAIT); return; }
         now(null);
+    }
+
+    /** Quieto. Sin velocidad, como en un sótano, también vale si pasan dos minutos así y lo último que se supo no fue andando. */
+    private boolean quiet() {
+        float v = m.currentKmh();
+        if (!Float.isNaN(v)) { blind = 0; return m.cx5Stopped(); }
+        long now = SystemClock.elapsedRealtime();
+        if (blind == 0) blind = now;
+        return now - blind >= BLIND && !(m.lastKmh >= 5);
     }
 
     /** then: en el hilo de la pantalla, al terminar. */
