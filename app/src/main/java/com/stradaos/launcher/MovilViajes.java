@@ -21,11 +21,42 @@ final class MovilViajes {
     private static SharedPreferences p;
     private static JSONObject now;                    // el que está en curso
     private static long savedAt;
+    private static long shift = Long.MIN_VALUE;      // hora de la pantalla menos reloj de encendido: si cambia, corrigieron la hora
 
     static synchronized void open(Context c) {
         if (p != null) return;
         p = c.getSharedPreferences("movil_viajes", 0);
-        try { String s = p.getString("ahora", null); now = s == null ? null : new JSONObject(s); } catch (JSONException e) { now = null; }
+        shift = Long.MIN_VALUE;
+        String s = p.getString("ahora", null);
+        try { now = s == null ? null : new JSONObject(s); } catch (JSONException e) { now = null; }
+        if (s != null && !whole(now)) { now = null; aside(s); p.edit().remove("ahora").commit(); }
+        tidy();
+    }
+
+    /** Un renglón dañado no puede trancar a los demás: se aparta, sin borrarlo. */
+    private static void tidy() {
+        String s = p.getString("cola", null);
+        if (s == null) return;
+        JSONArray good = new JSONArray();
+        try {
+            JSONArray q = new JSONArray(s);
+            for (int i = 0; i < q.length(); i++) if (whole(q.optJSONObject(i))) good.put(q.get(i)); else aside(q.get(i));
+            if (good.length() == q.length()) return;
+        } catch (JSONException e) { good = new JSONArray(); aside(s); }
+        p.edit().putString("cola", good.toString()).commit();
+    }
+
+    private static boolean whole(JSONObject v) {
+        return v != null && v.optString("id").length() > 0 && v.optLong("inicio", -1) >= 0 && v.optLong("fin", -1) >= 0 && v.optDouble("m", -1) >= 0 && v.optLong("ms", -1) >= 0;
+    }
+
+    /** Los últimos veinte, por si algún día hay que mirarlos. */
+    private static void aside(Object bad) {
+        JSONArray old, l = new JSONArray();
+        try { old = new JSONArray(p.getString("aparte", "[]")); } catch (JSONException e) { old = new JSONArray(); }
+        for (int i = Math.max(0, old.length() - 19); i < old.length(); i++) l.put(old.opt(i));
+        p.edit().putString("aparte", l.put(String.valueOf(bad)).toString()).commit();
+        Guard.log("StradaMobile: se apartó un viaje dañado");
     }
 
     /** Al azar y no por la hora: la unidad puede encender siempre con la misma fecha equivocada, y el celular guarda uno por id. */
@@ -35,11 +66,15 @@ final class MovilViajes {
     static synchronized void rode(float m, long ms, boolean fresh, String phone, long wall) {
         if (p == null) return;
         try {
-            if (now != null && (fresh || wall < now.getLong("inicio"))) finish();
+            long t = SystemClock.elapsedRealtime(), was = shift;
+            shift = wall - t;
+            if (now != null && fresh) finish();
+            // la unidad puede encender con otra fecha y corregirla andando: es el mismo viaje, con las horas de ahora
+            if (now != null && was != Long.MIN_VALUE && Math.abs(shift - was) > 60000) now.put("inicio", now.getLong("inicio") + shift - was);
+            if (now != null && wall < now.getLong("inicio")) now.put("inicio", wall - now.getLong("ms"));   // se cerró la app en medio y no se sabe cuánto se corrigió
             if (now == null) now = new JSONObject().put("id", newId()).put("inicio", wall).put("m", 0).put("ms", 0);
             now.put("m", now.getDouble("m") + Math.max(0, m)).put("ms", now.getLong("ms") + Math.max(0, ms)).put("fin", wall);
             if (phone != null && !now.has("de")) now.put("de", phone);
-            long t = SystemClock.elapsedRealtime();
             if (!fresh && t - savedAt < 20000) return;
             savedAt = t;
             p.edit().putString("ahora", now.toString()).apply();

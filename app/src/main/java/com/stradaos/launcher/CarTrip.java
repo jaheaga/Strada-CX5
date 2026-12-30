@@ -42,7 +42,7 @@ final class CarTrip {
         load(p);
         long now = SystemClock.elapsedRealtime(), measured, still;
         double after;
-        boolean other;
+        boolean other, cold = movedAt == Long.MIN_VALUE;     // recién encendida, y lo último que anduvo fue hace más de NEW o no se sabe cuándo
         synchronized (RODE) {
             measured = rode; after = rodeM; other = split; still = now - rodeAt;
             rode = 0; rodeM = 0; split = false;
@@ -59,8 +59,9 @@ final class CarTrip {
         else if (moving(meters, gap)) ms += gap;   // sin escáner
         movedAt = now;
         m += meters;
-        Prestado.rode(meters, ms - before, fresh);
-        if (!Prestado.on()) MovilViajes.rode(meters, ms - before, fresh, MovilConexion.connected(), System.currentTimeMillis());
+        // para la tarjeta da igual: ya empieza en cero. Para lo que se guarda, es otro viaje
+        Prestado.rode(meters, ms - before, fresh || cold);
+        if (!Prestado.on()) MovilViajes.rode(meters, ms - before, fresh || cold, MovilConexion.connected(), System.currentTimeMillis());
         if (now - savedAt < 20000) return;
         savedAt = now;
         p.edit().putFloat("car_trip_m", (float) m).putLong("car_trip_ms", ms).putLong("car_trip_at", System.currentTimeMillis()).apply();
