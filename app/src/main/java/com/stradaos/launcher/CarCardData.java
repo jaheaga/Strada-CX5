@@ -57,7 +57,7 @@ final class CarCardData {
     private CarCard.Item aaHead(List<CarCard.Item> all, int turn) {
         int d = MazdaCar.live(0x02) ? MazdaCar.doors : -1, level = 0;
         boolean can = CarProfile.has(m, CarProfile.CAN);   // sin ella, arriba va el nombre del carro y el viaje, en los cuadros
-        String st = !can ? m.prefs.getString("car_name", CarProfile.NAMES[CarProfile.current(m)]) : I18n.t(d >= 0 && MazdaCar.live(0x11) && !Float.isNaN(MazdaCar.coolant) ? "Todo en orden" : "Esperando los datos del carro");
+        String st = Prestado.on(m) ? I18n.t("Carro prestado") : !can ? m.prefs.getString("car_name", CarProfile.NAMES[CarProfile.current(m)]) : I18n.t(d >= 0 && MazdaCar.live(0x11) && !Float.isNaN(MazdaCar.coolant) ? "Todo en orden" : "Esperando los datos del carro");
         CarCard.Item worst = null, used = null;
         List<CarCard.Item> soon = new ArrayList<CarCard.Item>();
         for (CarCard.Item i : all) {
@@ -188,6 +188,7 @@ final class CarCardData {
      * Devuelve cómo van en general; «—» = no hay ninguno.
      */
     private String aaMaint(List<CarCard.Item> l) {
+        if (Prestado.on(m)) return "—";   // los papeles y el servicio son cosa del dueño
         final List<Object[]> due = new ArrayList<Object[]>();   // {qué tan cerca, clave, nombre, lo que falta, ya casi}
         if (m.oilOn()) {
             float left = m.oilNextKm() - m.odoKm();

@@ -2576,11 +2576,11 @@ public class Main extends Activity {
         final float dy = cardH - 380 + (carSpeed ? 0 : 130) - gx;
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 20, TEXT, true);
         place(card, carTv, 20, 16, 260, 26);
-        TextView chip = tv(prefs.getString("car_tag", ""), 11, Color.WHITE, true);
+        TextView chip = tv(Prestado.tag(this), 11, Color.WHITE, true);
         chipTv = chip;
         chip.setPadding((int) (8 * s), (int) (3 * s), (int) (8 * s), (int) (3 * s));
         chip.setBackground(round(RED, 8));
-        chip.setVisibility(prefs.getString("car_tag", "").trim().length() == 0 ? View.GONE : View.VISIBLE);
+        chip.setVisibility(Prestado.tag(this).length() == 0 ? View.GONE : View.VISIBLE);
         placeWrap(card, chip, 20, 46);
 
         Bitmap photo = CarPhoto.load(this);
@@ -5541,7 +5541,7 @@ public class Main extends Activity {
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 12, MUTED, true);
         carTv.setMaxWidth((int) ((w - 2 * m - 80) * 0.6f * s));
         nameRow.addView(carTv);
-        String tag = prefs.getString("car_tag", "").trim();
+        String tag = Prestado.tag(this);
         TextView chip = tv(tag, 10, Color.WHITE, true);
         chip.setPadding((int) (7 * s), (int) (2 * s), (int) (7 * s), (int) (2 * s));
         chip.setBackground(round(RED, 7));
@@ -12640,7 +12640,7 @@ public class Main extends Activity {
         nameRow.setGravity(Gravity.CENTER_VERTICAL);
         carTv.setEllipsize(TextUtils.TruncateAt.END);
         nameRow.addView(carTv, new LinearLayout.LayoutParams(-2, -2, 0f));
-        String tag = prefs.getString("car_tag", "").trim();
+        String tag = Prestado.tag(this);
         TextView chip = tv(tag, 11, Arco.onAccent(RED), true);
         chip.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
         chip.setBackground(round(RED, 8));
@@ -14994,6 +14994,7 @@ public class Main extends Activity {
 
     private void addQuickSlot(LinearLayout parent, final String key, final String label, boolean leftMarginRight,
                               final android.app.AlertDialog[] dref, final boolean insertActive, final boolean[] addStopMode) {
+        if (Prestado.on(this)) return;   // fork: ni ver ni guardar la casa y el trabajo del dueño
         final Nav.Place saved = Nav.savedPlace(this, key);
         LinearLayout slot = new LinearLayout(this);
         slot.setOrientation(LinearLayout.VERTICAL);
@@ -15116,7 +15117,7 @@ public class Main extends Activity {
         };
         new TB(this, dlg()).raw()
             .setTitle(p.name)
-            .setItems(items, new DialogInterface.OnClickListener() {
+            .setItems(PrestadoPage.places(this, items), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) startInternalNav(p);
                     else if (w == 1) handlePickedPlace(p, false, true);
@@ -15474,6 +15475,7 @@ public class Main extends Activity {
         labels.add(I18n.t("Detener navegación"));
         actions.add(new Runnable() { public void run() { stopInternalNav(); } });
 
+        PrestadoPage.route(this, labels, actions);   // fork
         String title = r.destName != null && r.destName.length() > 0 ? r.destName : I18n.t("Navegación en el mapa");
         if ("cache".equals(r.source)) title = title + " (" + I18n.t("ruta guardada") + ")";
         else if (r.offline) title = title + " (" + I18n.t("sin conexión · aproximada") + ")";
@@ -15669,7 +15671,7 @@ public class Main extends Activity {
     private String greetingText() {
         int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String saludo = I18n.t(hr >= 5 && hr < 12 ? "Buenos días" : (hr >= 12 && hr < 19 ? "Buenas tardes" : "Buenas noches"));
-        String nombre = prefs.getString("user_name", "").trim();
+        String nombre = Prestado.name(this);
         return nombre.length() > 0 ? saludo + ", " + nombre : saludo;
     }
 
@@ -18262,6 +18264,7 @@ public class Main extends Activity {
 
     private void showSettings0(int cat) {
         if (cat == 0) { closeSettings(); return; }
+        if (PrestadoPage.instead(this)) return;   // fork
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
         if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;

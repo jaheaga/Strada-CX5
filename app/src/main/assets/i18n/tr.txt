@@ -2677,3 +2677,27 @@ Código para emparejar	Eşleştirme kodu
 Celular emparejado	Telefon eşleştirildi
 El código se venció. Pide otro	Kodun süresi doldu. Yenisini iste
 Sirve por {}	Geçerlilik: {}
+Prestar el carro	Arabayı ödünç ver
+Presté el carro	Arabayı ödünç verdim
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PIN'ini girene kadar hedeflerini, adını, belgeleri ve ayarları gizler
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Hedeflerin, adın, etiket, belgeler ve StradaAuto ayarları gizlenir. Rota durur ve diğer sürücünün gittiği yerler kaydedilmez.\n\nWaze, müzik ve diğer uygulamalar değişmez: hesabın varsa görünmeye devam eder.\n\nŞimdi seçeceğin PIN ile biter. Unutursan tek yol StradaAuto verilerini silmektir.
+Escoger el PIN	PIN seç
+PIN para terminar	Bitirme PIN'i
+Escoge cuatro números	Dört rakam seç
+Escríbelo otra vez	Tekrar gir
+No coinciden. Escoge cuatro números	Eşleşmiyor. Dört rakam seç
+No se pudo empezar	Başlatılamadı
+El carro quedó prestado	Araba ödünç verildi
+El carro está prestado	Araba ödünçte
+Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	Sahibinin ayarları ve kişisel verileri gizli. Onun telefonundan biter.
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Sahibinin ayarları ve kişisel verileri gizli. Onun PIN'iyle biter.
+Terminar con el PIN	PIN ile bitir
+PIN del dueño	Sahibinin PIN'i
+Escribe los cuatro números	Dört rakamı gir
+Ese no es	Bu değil
+Demasiados intentos. Prueba otra vez en {} min	Çok fazla deneme. {} dk sonra tekrar dene
+Mientras estuvo prestado	Ödünçteyken
+No se registró ningún recorrido.	Hiç sürüş kaydedilmedi.
+Andando	Sürüş
+Viajes	Yolculuklar
+Carro prestado	Araba ödünçte

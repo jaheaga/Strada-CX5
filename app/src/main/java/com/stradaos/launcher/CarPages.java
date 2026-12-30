@@ -41,6 +41,7 @@ final class CarPages {
         vehicle(m, c);
         boolean can = CarProfile.has(m, CarProfile.CAN);
         for (final String[] p : PAGES) if (available(m, p[0])) m.row(c, p[1], can ? p[2] : "Consumo del viaje, con el escáner", null, new Runnable() { public void run() { open(m, p[0]); } });
+        PrestadoPage.row(m, body);
     }
 
     /** Se reconoce solo; escogerlo a mano sirve cuando no se puede, y no permite darle órdenes al carro. */
