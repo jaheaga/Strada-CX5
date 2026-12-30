@@ -10,7 +10,7 @@ final class CamaraPage {
     static void rows(final Main m, LinearLayout body) {
         final SharedPreferences p = m.prefs;
         LinearLayout c = m.section(body, "Cámara frontal");
-        m.row(c, "Ver la cámara", "Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto", null, new Runnable() { public void run() { m.camara.show(); } });
+        m.row(c, "Ver la cámara", "Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto", null, new Runnable() { public void run() { m.carLinks.camara.show(); } });
         String typed = p.getString("camara_url", ""), ip = p.getString("camara_ip", "");
         m.row(c, "Dirección de la cámara", "La busca sola. Escríbela solo si no la encuentra", typed.length() > 0 ? typed : ip.length() > 0 ? ip : I18n.t("Automática"),
             new Runnable() { public void run() { address(m, new Runnable() { public void run() { m.showSettings(Main.C_CONN); } }); } });

@@ -9,7 +9,6 @@ import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.List;
@@ -27,8 +26,8 @@ final class CamaraFrontal {
     private final Main m;
     private FrameLayout page;
     private TextureView tex;
-    private LinearLayout box;
-    private TextView title, text, foot;
+    private Aviso box;
+    private TextView foot;
     private MediaPlayer player;
     private int turn;                  // cada intento tiene su número: lo que llegue de uno viejo se ignora
     private long since;
@@ -44,24 +43,28 @@ final class CamaraFrontal {
     void show() {
         if (page != null) return;
         String no = why();
-        if (no != null) { m.toast(no); return; }
+        if (no != null) { log("no abre: " + no); m.toast(no); return; }
         float keep = m.s;
         m.s = m.uiS;
         try { build(); } finally { m.s = keep; }
+        log("abierta");
         m.h.post(watch);
         find();
-        m.camaraChanged();
+        m.winLater(0);          // la ventana de Waze o Maps se pinta por encima: se esconde
     }
 
-    void close() {
+    void close() { if (page != null) m.closeSettings(); }
+
+    /** La página salió de la pantalla, por donde sea: Atrás, Inicio, otra página o el inicio que se arma de nuevo. */
+    private void ended() {
         if (page == null) return;
+        log("cerrada");
         turn++;
         m.h.removeCallbacks(watch);
         drop();
-        m.root.removeView(page);
         page = null;
         tex = null;
-        m.camaraChanged();
+        m.winLater(0);
     }
 
     /** Por qué no se puede ver ahora; null si se puede. Sin saber la velocidad cuenta como andando. */
@@ -75,7 +78,7 @@ final class CamaraFrontal {
     void check() {
         if (page == null) return;
         String no = why();
-        if (no != null) { close(); m.toast(no); }
+        if (no != null) { log("se cierra: " + no); close(); m.toast(no); }
     }
 
     private final Runnable watch = new Runnable() { public void run() {
@@ -84,7 +87,7 @@ final class CamaraFrontal {
         long t = SystemClock.elapsedRealtime() - since;
         if (player != null && !playing) {
             if (t > GIVE_UP) fail("tardó más de " + GIVE_UP / 1000 + " s");
-            else if (t > SLOW) text.setText(I18n.t("La cámara contestó y se está tardando. Puede llegar a medio minuto."));
+            else if (t > SLOW) box.say("Conectando con la cámara", "La cámara contestó y se está tardando. Puede llegar a medio minuto.", false);
         }
         m.h.postDelayed(this, 500);
     } };
@@ -94,11 +97,11 @@ final class CamaraFrontal {
     private void find() {
         final int mine = ++turn;
         drop();
-        say("Buscando la cámara", "", false);
+        box.say("Buscando la cámara", "", false);
         final String typed = m.prefs.getString("camara_url", ""), saved = m.prefs.getString("camara_ip", ""), path = m.prefs.getString("camara_path", null);
         final List<String> own = Link.localIps();
         if (typed.length() > 0) { cam = null; play(mine, typed); return; }
-        if (own.isEmpty()) { say("Sin Wi-Fi", "Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.", true); return; }
+        if (own.isEmpty()) { box.say("Sin Wi-Fi", "Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.", true); return; }
         new Thread(new Runnable() { public void run() {
             CamaraBusca.Found f = saved.length() > 0 ? CamaraBusca.look(saved, CamaraBusca.PORT, path, 1500) : null;
             for (int i = 0; f == null && i < own.size() && mine == turn; i++) {
@@ -110,7 +113,7 @@ final class CamaraFrontal {
                 if (mine != turn || page == null) return;
                 cam = got;
                 log(got == null ? "no contestó ninguna" : "contesta, camino " + got.path + ", " + got.codec);
-                if (got == null) say("No encuentro la cámara", "Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.", true);
+                if (got == null) box.say("No encuentro la cámara", "Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.", true);
                 else play(mine, got.url(CamaraBusca.PORT));
             } });
         } }, "camara-busca").start();
@@ -119,7 +122,7 @@ final class CamaraFrontal {
     // ── ver ──
 
     private void play(final int mine, String url) {
-        say("Conectando con la cámara", "", false);
+        box.say("Conectando con la cámara", "", false);
         since = SystemClock.elapsedRealtime();
         playing = false;
         try {
@@ -174,7 +177,7 @@ final class CamaraFrontal {
         log("sin imagen: " + why);
         turn++;
         drop();
-        say("La cámara no mandó imagen", I18n.t(cam != null ? "Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez." : "No contestó en la dirección que escribiste.") + "\n\n(" + why + ")", true);
+        box.say("La cámara no mandó imagen", I18n.t(cam != null ? "Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez." : "No contestó en la dirección que escribiste.") + "\n\n(" + why + ")", true);
     }
 
     /** Soltar un reproductor de red puede tardar varios segundos: nunca en el hilo de la pantalla. */
@@ -200,30 +203,22 @@ final class CamaraFrontal {
 
     private int px(float v) { return (int) (v * m.s); }
 
+    /** Ocupa el lugar de los Ajustes: así Main ya sabe cerrarla, volver y esconder el mapa. */
     private void build() {
-        page = new FrameLayout(m);
+        if (m.settingsView != null) m.closeSettings();
+        page = new FrameLayout(m) {
+            @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); if (page == this) ended(); }
+            @Override protected void onWindowVisibilityChanged(int v) {
+                super.onWindowVisibilityChanged(v);
+                if (v != VISIBLE && page == this) m.h.post(new Runnable() { public void run() { close(); } });   // otra app encima
+            }
+        };
         page.setBackgroundColor(0xFF000000);
         page.setClickable(true);
-
-        box = new LinearLayout(m);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(px(34), px(28), px(34), px(28));
-        box.setBackground(m.round(Main.CARD, 28));
-        title = m.tv("", 24, Main.TEXT, true);
-        title.setSingleLine(false);
-        box.addView(title);
-        text = m.tv("", 16, Main.SOFT, false);
-        text.setSingleLine(false);
-        text.setLineSpacing(0, 1.2f);
-        text.setPadding(0, px(10), 0, px(8));
-        box.addView(text);
-        LinearLayout row = new LinearLayout(m);
-        button(row, "Buscar otra vez", true, new Runnable() { public void run() { find(); } });
-        button(row, "Escribir la dirección", false, new Runnable() { public void run() { CamaraPage.address(m, new Runnable() { public void run() { if (page != null) find(); } }); } });
-        box.addView(row);
-        FrameLayout.LayoutParams bl = new FrameLayout.LayoutParams(px(m.vertical ? 540 : 660), -2);
-        bl.gravity = Gravity.CENTER;
-        page.addView(box, bl);
+        box = new Aviso(m);
+        box.button("Buscar otra vez", true, new Runnable() { public void run() { find(); } });
+        box.button("Escribir la dirección", false, new Runnable() { public void run() { CamaraPage.address(m, new Runnable() { public void run() { if (page != null) find(); } }); } });
+        box.in(page);
 
         foot = m.tv("Llega con varios segundos de retraso: no sirve para dar reversa", 14, 0xFFFFFFFF, false);
         foot.setBackground(m.round(0xB3000000, 14));
@@ -242,25 +237,9 @@ final class CamaraFrontal {
         xl.gravity = Gravity.TOP | Gravity.RIGHT;
         xl.topMargin = px(56); xl.rightMargin = px(20);      // debajo de la barra de Android
         page.addView(x, xl);
+        m.settingsView = page;
+        m.settingsCat = 0;
+        m.board.setVisibility(View.INVISIBLE);
         m.root.addView(page, new FrameLayout.LayoutParams(-1, -1));
-    }
-
-    private void button(LinearLayout row, String name, boolean main, final Runnable run) {
-        TextView b = m.tv(name, 16, main ? 0xFFFFFFFF : Main.TEXT, true);
-        b.setGravity(Gravity.CENTER);
-        b.setBackground(m.round(main ? Main.RED : Main.BTN, 16));
-        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { run.run(); } });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, px(56), 1);
-        if (row.getChildCount() > 0) lp.leftMargin = px(12);
-        row.addView(b, lp);
-    }
-
-    /** Un aviso en el centro; con ways, los botones para salir del problema. */
-    private void say(String t, String more, boolean ways) {
-        box.setVisibility(View.VISIBLE);
-        title.setText(I18n.t(t));
-        text.setText(I18n.t(more));
-        text.setVisibility(more.length() > 0 || !ways ? View.VISIBLE : View.GONE);
-        box.getChildAt(2).setVisibility(ways ? View.VISIBLE : View.GONE);
     }
 }

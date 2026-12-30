@@ -14,13 +14,14 @@ for V in x264 x265; do
   prende $V; adb logcat -c; hook camara 1; for i in $(seq 1 45); do [ -n "$(cam 'primera imagen.*')" ] && break; sleep 1; done; sleep 3; foto camara-$V 0
   L=$(cam 'primera imagen.*'); [ -n "$L" ] && echo "BIEN  | cámara $V: la encontró sola y se ve | $L" | tee -a "$R" || echo "FALLA | cámara $V: sin imagen | $(cam 'sin imagen.*|contesta.*')" | tee -a "$R"
   if [ $V = x264 ]; then
-    cerrada && echo "FALLA | cámara: se cerró sola estando quieto" | tee -a "$R"
-    hook video-vel:12 3; foto camara-andando 0; cerrada() { hook camara-info 1; [ "$(cam 'abierta=[a-z]+')" = abierta=false ]; }
-    cerrada && echo "BIEN  | cámara: se cierra al andar" | tee -a "$R" || echo "FALLA | cámara: sigue abierta andando" | tee -a "$R"
-    hook camara 3; cerrada && echo "BIEN  | cámara: andando no abre" | tee -a "$R" || echo "FALLA | cámara: abrió andando" | tee -a "$R"
-    hook video-vel:nan 2; hook camara 3; cerrada && echo "BIEN  | cámara: sin velocidad no abre" | tee -a "$R" || echo "FALLA | cámara: abrió sin saber la velocidad" | tee -a "$R"
-    hook video-vel:0 2; hook camara 12; adb shell am broadcast -a cx5.sim --ei marcha 1 >/dev/null; sleep 3; foto camara-reversa 0
-    cerrada && echo "BIEN  | cámara: en reversa se cierra" | tee -a "$R" || echo "FALLA | cámara: sigue abierta en reversa" | tee -a "$R"
+    [ -z "$(cam cerrada)" ] || echo "FALLA | cámara: se cerró sola estando quieto" | tee -a "$R"
+    adb logcat -c
+    hook video-vel:12 3; foto camara-andando 0; cerrada() { cam 'se cierra: .*|no abre: .*' | grep -q "$1"; }
+    cerrada "carro quieto" && [ "$(cam cerrada)" = cerrada ] && echo "BIEN  | cámara: se cierra al andar" | tee -a "$R" || echo "FALLA | cámara: sigue abierta andando" | tee -a "$R"
+    adb logcat -c; hook camara 3; cerrada "no abre: La cámara solo" && echo "BIEN  | cámara: andando no abre" | tee -a "$R" || echo "FALLA | cámara: abrió andando" | tee -a "$R"
+    hook video-vel:nan 2; adb logcat -c; hook camara 3; cerrada "no se sabe" && echo "BIEN  | cámara: sin velocidad no abre" | tee -a "$R" || echo "FALLA | cámara: abrió sin saber la velocidad" | tee -a "$R"
+    hook video-vel:0 2; hook camara 12; adb logcat -c; adb shell am broadcast -a cx5.sim --ei marcha 1 >/dev/null; sleep 3; foto camara-reversa 0
+    cerrada "se cierra: En reversa" && echo "BIEN  | cámara: en reversa se cierra" | tee -a "$R" || echo "FALLA | cámara: sigue abierta en reversa" | tee -a "$R"
     adb shell am broadcast -a cx5.sim --ei marcha 0 >/dev/null; sleep 3
   else adb shell input keyevent BACK; sleep 2; fi
   apaga

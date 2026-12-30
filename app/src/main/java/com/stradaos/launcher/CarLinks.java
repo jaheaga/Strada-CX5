@@ -9,8 +9,9 @@ final class CarLinks {
     private NowPlaying.Listener twRadio;   // la emisora que informa la unidad
 
     private final CuidaLlamadas llamadas;
+    final CamaraFrontal camara;
 
-    CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); }
+    CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); camara = new CamaraFrontal(m); }
 
     /** StradaAuto vuelve a estar a la vista. */
     void back() { llamadas.now(); }
@@ -25,7 +26,7 @@ final class CarLinks {
             if (!m.isFinishing()) m.carInfo.profileChanged();
         } };
         CarProfile.onChange = profile;
-        twReverse = new Runnable() { public void run() { m.camara.check(); m.winLater(TwSource.reverse() ? 0 : 400); } };
+        twReverse = new Runnable() { public void run() { camara.check(); m.winLater(TwSource.reverse() ? 0 : 400); } };
         TwSource.onReverse = twReverse;
         twSrc = new Runnable() { public void run() { if (m.isFinishing()) return; m.sourcePicker.aaSrcLook(); m.playIconLook(); } };
         TwSource.onSource = twSrc;
