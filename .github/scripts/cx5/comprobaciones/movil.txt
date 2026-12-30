@@ -11,3 +11,5 @@ si el celular ya no lo conoce, dice qué hacer
 sigue abierta: StradaMobile
 uno: el celular queda conectado
 uno: el código se lee de la pantalla
+las claves quedan fuera de la copia de Android
+ese aviso sale debajo de los botones

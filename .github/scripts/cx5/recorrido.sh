@@ -312,6 +312,7 @@ if grep -q 'PRUEBA copia: ok=true' "$OUT/copia.txt"; then
 else
   echo "FALLA | copia: no se verificó la restauración" >> "$R"
 fi
+[ "$(type -t copia_android)" = function ] && copia_android > "$OUT/copia-android.txt" 2>&1
 kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
 grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
