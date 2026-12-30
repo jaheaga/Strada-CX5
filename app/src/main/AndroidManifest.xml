@@ -25,6 +25,10 @@
     <!-- 2.47: «Abrir StradaOS al encender» en Android 10+ (sin «Mostrar sobre otras apps», Android no deja abrirse solo) -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <!-- Fork: saber si el tema que se ve es claro u oscuro; solo para apps firmadas con la misma llave (StradaCaller) -->
+    <permission android:name="${applicationId}.permission.TEMA" android:protectionLevel="signature"/>
+    <!-- Fork: volver a encender StradaCaller cuando la unidad la cierra (ver CuidaLlamadas); lo declara ella, con la misma llave -->
+    <uses-permission android:name="com.topwayllamadas.app.permission.VIGILAR"/>
     <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
     <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
     <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
@@ -109,5 +113,7 @@
         </service>
         <provider android:name="com.stradaos.launcher.ApkProvider" android:authorities="${applicationId}.apk"
             android:exported="false" android:grantUriPermissions="true"/>
+        <provider android:name="com.stradaos.launcher.TemaProvider" android:authorities="${applicationId}.tema"
+            android:exported="true" android:permission="${applicationId}.permission.TEMA"/>
     </application>
 </manifest>

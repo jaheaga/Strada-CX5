@@ -262,6 +262,13 @@ miente 2 0 6; ve "pausa" "sin tiempo y sin audio, en pausa"; miente 2 1 8; ve "p
 sleep 20; ve "suena" "sin tiempo, pero el audio sigue"; foto musica-miente-sin-tiempo 0; ve "suena.*tiempo \[\]" "sin saber por dónde va, no muestra tiempos"; miente 2 0 18; ve "pausa" "el audio se calló"
 adb shell am broadcast -a com.unisound.intent.action.SEND_CALL_INFO --ei state 2 >/dev/null; miente 2 1 32; ve "pausa" "en una llamada no se da por sonando"
 miente 0 1 5; ve "suena" "vuelve lo normal"
+# lo que lee StradaCaller: el tema y la reversa, que se olvida al apagar la pantalla
+tema() { local e; e=$(adb shell content query --uri content://$P.tema/$1 | tr -d '\r' | head -1); [ "$e" = "Row: 0 $2" ] && echo "BIEN  | $3 | $e" || echo "FALLA | $3 | $e (se esperaba $2)"; }
+hook tema:claro 7; tema claro claro=1 "StradaCaller lee el tema claro" | tee -a "$R"; hook tema:oscuro 7; tema claro claro=0 "StradaCaller lee el tema oscuro" | tee -a "$R"
+sim marcha 1 2; tema reversa 'sabida=1, reversa=1' "la reversa puesta se cuenta" | tee -a "$R"; sim marcha 0 2; tema reversa 'sabida=1, reversa=0' "la reversa quitada se cuenta" | tee -a "$R"
+adb shell input keyevent 223; sleep 4; sim marcha 0 1; tema reversa 'sabida=0, reversa=0' "un aviso atrasado con la pantalla apagada no se cree" | tee -a "$R"; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 4; tema reversa 'sabida=0, reversa=0' "tras apagar la pantalla, la reversa no se sabe" | tee -a "$R"
+adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
+vivo "pantalla apagada y encendida"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"

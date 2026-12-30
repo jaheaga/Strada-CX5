@@ -93,6 +93,7 @@ final class TwSource {
         @Override public void handleMessage(Message m) {
             if ((m.what & 0xFFFF) == MSG_REVERSE || (m.what & 0xFFFF) == MSG_REVERSE2) {
                 boolean r = m.arg1 != 0;
+                ReversaSabida.message((m.what & 0xFFFF) == MSG_REVERSE2, r);
                 if (r == reverse) return;
                 reverse = r;
                 Log.i(TAG, "reversa " + r + " (0x" + Integer.toHexString(m.what & 0xFFFF) + ", " + m.arg1 + ")");
@@ -123,6 +124,8 @@ final class TwSource {
     /** Se llama en el hilo principal cuando entra o sale la reversa. */
     static Runnable onReverse;
     static boolean reverse() { return reverse; }
+    /** Hay conexión con la unidad: un cambio de reversa llegaría. */
+    static boolean listening() { return link != null; }
 
     /** Al arrancar: escucha la reversa y pregunta qué fuente está activa. */
     static void start() { if (open()) { askedAt = SystemClock.elapsedRealtime(); askSource.run(); } }

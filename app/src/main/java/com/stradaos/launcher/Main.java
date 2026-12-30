@@ -569,6 +569,7 @@ public class Main extends Activity {
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
         immersive();
+        carLinks.back();   // fork
         if (SDK >= 23 && !askedPerms) {
             askedPerms = true;
             try { Modern.ensurePermissions(this, 77); } catch (Throwable ignored) { }
@@ -15691,6 +15692,7 @@ public class Main extends Activity {
             if (!validLoc(l)) return;   // 0,0 sin señal (#37): cuenta como «sin GPS»
             lastFix = SystemClock.elapsedRealtime();
             lastFixAny = lastFix;
+            lastAccuracy = l.hasAccuracy() ? l.getAccuracy() : 0;   // fork
             setGps(true, l.hasSpeed() ? l.getSpeed() * 3.6f : 0);
             feedMap(l);
             sunSpot(l.getLatitude(), l.getLongitude());
@@ -15786,6 +15788,10 @@ public class Main extends Activity {
 
     private float lastKmh;
     private boolean lastOk;
+    private float lastAccuracy;
+    float gpsAccuracy() { return lastAccuracy; }       // fork: su error, en metros (0 = no lo dijo)
+    float gpsKmh() { return lastKmh; }                 // fork: la última lectura del GPS
+    long gpsAt() { return lastOk ? lastFix : 0; }      // fork: y cuándo llegó (0 = sin GPS)
 
     private void setGps(boolean ok, float kmh) {
         lastKmh = kmh;
@@ -17594,6 +17600,7 @@ public class Main extends Activity {
     private void applyTheme() {
         String mode = prefs.getString("theme", "dark");
         LIGHT = !themeDark(mode);
+        TemaProvider.shown(this, LIGHT);   // fork: StradaCaller usa el mismo
         MAP_LIGHT = mapLight();
         MAP_STYLE = MAP_LIGHT ? MapStyle.day(prefs) : MapStyle.night(prefs);
         if (LIGHT) {
