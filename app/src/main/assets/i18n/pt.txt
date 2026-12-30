@@ -1302,7 +1302,6 @@ Datos en vivo	Dados ao vivo
 Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	Deslize o dedo sobre um gráfico para ver o valor de cada momento. Toque nos dados acima para comparar até 3.
 Dirección de la API	Endereço da API
 El Bluetooth está apagado	O Bluetooth está desligado
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	O ar que entra no motor está muito quente: perde potência. Se estiver parado, avance para que o ar circule.
 El auto no tiene códigos guardados.	O carro não tem códigos guardados.
 El escaneo se cortó	A varredura foi interrompida
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	O motor está no máximo há um tempo. Em subidas longas use uma marcha mais baixa e deixe o motor e o câmbio descansarem.
@@ -1506,7 +1505,6 @@ Batería baja con el motor apagado: {}	Bateria fraca com o motor desligado: {}
 Enciende el motor o apaga la pantalla para no descargarla.	Ligue o motor ou desligue a tela para não descarregar a bateria.
 RPM muy altas: {}	RPM muito altas: {}
 Motor muy exigido: {}	Motor muito exigido: {}
-Aire de admisión muy caliente: {}	Ar de admissão muito quente: {}
 Poco combustible: {}	Pouco combustível: {}
 Aceite del motor muy caliente: {}	Óleo do motor muito quente: {}
 Código de falla {}	Código de falha {}

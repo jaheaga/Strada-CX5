@@ -42,7 +42,6 @@ pantalla de inicio: el vehículo se ve en un **panel que se despliega encima de 
   | Mezcla corta / larga | ±15 % / ±10 % | ±25 % / ±20 % | motor caliente y en marcha, por 30 s / 60 s |
   | RPM | 5200 | 6000 | |
   | Carga del motor | 92 % por 20 s | — | |
-  | Aire de admisión | 60 °C | 75 °C | solo andando, por 3 min desde 40 km/h; por debajo de 20 km/h se vuelve a empezar |
   | Aceite (PID 5C) | 125 °C | 135 °C | pocos autos lo entregan |
   | Combustible | 15 % | 8 % | |
   | Código de falla nuevo | pendiente / leve | grave (según la tabla) | se revisa cada 30 s |
@@ -204,7 +203,7 @@ Con la lectura agrupada, `0x06`, `0x14` y `0x49` pasan a leerse en cada vuelta (
 
 | Sensor | PID | Fórmula | Unidad | Alertas |
 |--------|-----|---------|--------|---------|
-| Temperatura aire admisión | `0x0F` | A − 40 | °C | >60 °C aviso / >75 °C (3 min andando) |
+| Temperatura aire admisión | `0x0F` | A − 40 | °C | no avisa: solo es un dato |
 | Nivel de combustible | `0x2F` | A × 100/255 | % | <15 % aviso / <8 % crítico (hold 30 s) |
 | Corrección mezcla corta | `0x06` | (A−128) × 100/128 | % | ±15 % aviso / ±25 % crítico (hold 30 s) |
 | Corrección mezcla larga | `0x07` | (A−128) × 100/128 | % | ±10 % aviso / ±20 % crítico (hold 60 s) |

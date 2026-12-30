@@ -82,6 +82,8 @@ public class Obd {
         /** Umbrales guardados por el usuario (o los de fábrica). */
         void load(SharedPreferences p) {
             if (def == null) def = new float[]{hi1, hi2, lo1, lo2, abs1, abs2};
+            // fork: sin límites de fábrica no da alertas, diga lo que diga una preferencia de antes o de una copia (el aire de admisión tenía)
+            if (Float.isNaN(def[0]) && Float.isNaN(def[2]) && Float.isNaN(def[4])) return;
             enabled = p.getBoolean("obd_alert_" + key, true);
             hi1 = p.getFloat("obd_thr_" + key + "_hi1", def[0]); hi2 = p.getFloat("obd_thr_" + key + "_hi2", def[1]);
             lo1 = p.getFloat("obd_thr_" + key + "_lo1", def[2]); lo2 = p.getFloat("obd_thr_" + key + "_lo2", def[3]);
@@ -187,7 +189,8 @@ public class Obd {
     static final Sensor SPEED = new Sensor("speed", "Velocidad", "km/h", 0x0D, true, 0, 200);
     static final Sensor LOAD = new Sensor("load", "Carga del motor", "%", 0x04, true, 0, 100).high(92, 101).hold(20);
     static final Sensor THROTTLE = new Sensor("throttle", "Acelerador", "%", 0x11, true, 0, 100);
-    static final Sensor INTAKE = new Sensor("intake", "Aire de admisión", "°C", 0x0F, false, -20, 90).high(60, 75).hold(20);
+    /** Fork: solo un dato, nunca avisa (pedido del dueño, 30 dic. 2026). Si el motor se recalienta, avisa el refrigerante. */
+    static final Sensor INTAKE = new Sensor("intake", "Aire de admisión", "°C", 0x0F, false, -20, 90);
     static final Sensor FUEL = new Sensor("fuel", "Combustible", "%", 0x2F, false, 0, 100).low(15, 8).hold(30);
     static final Sensor STFT = new Sensor("stft", "Mezcla corta", "%", 0x06, false, -30, 30).abs(15, 25).hold(30);
     static final Sensor LTFT = new Sensor("ltft", "Mezcla larga", "%", 0x07, false, -30, 30).abs(10, 20).hold(60);
@@ -713,12 +716,11 @@ public class Obd {
             log((quiet.on() ? "el escáner repite lo mismo, sin datos nuevos: " + quiet.raws() : "vuelven a llegar datos nuevos: " + raws));
             if (quiet.on()) {
                 for (Sensor s : ALL) if (s != AVG) { s.value = Float.NaN; s.level = OK; s.badSince = 0; s.pushes++; }
-                // los avisos que empezaron con esas lecturas repetidas; los de antes eran de verdad y se quedan, menos el de la
-                // admisión: con el motor apagado calentarse es normal
+                // los avisos que empezaron con esas lecturas repetidas; los de antes eran de verdad y se quedan
                 synchronized (alerts) {
                     for (int i = alerts.size() - 1; i >= 0; i--) {
                         Alert a = alerts.get(i);
-                        if ((a.first >= quiet.from() || INTAKE.key.equals(a.key)) && !a.key.startsWith("dtc_")) alerts.remove(i);
+                        if (a.first >= quiet.from() && !a.key.startsWith("dtc_")) alerts.remove(i);
                     }
                 }
                 quietStatus();
@@ -1102,28 +1104,6 @@ public class Obd {
     /** Valor de un PID del modo 01 a partir de sus bytes de datos (ver {@link Elm#value}). */
     static Float decode(int pid, byte[] b) { return Elm.value(pid, b); }
 
-    /**
-     * 2.58 (PR #166, rhaulh): límites del aire de admisión según la temperatura exterior. Con mucho calor (más de 35 °C) la
-     * admisión sube sola y el aviso de fábrica (60/75 °C) saltaba sin haber nada malo. Solo se corren hacia arriba (hasta
-     * 80/95 °C), nunca avisa antes que los de fábrica, y no se tocan si el usuario puso los suyos o el auto no manda la
-     * temperatura exterior. Devuelve {aviso, crítico}.
-     */
-    static float[] intakeLimits(float hi1, float hi2, float def1, float def2, float ambient) {
-        if (Float.isNaN(ambient) || ambient < -40 || ambient > 60 || hi1 != def1 || hi2 != def2) return new float[]{hi1, hi2};
-        float warn = Math.max(def1, Math.min(80f, ambient + 25f));
-        float crit = Math.max(def2, Math.min(95f, Math.max(warn + 10f, ambient + 40f)));
-        return new float[]{warn, crit};
-    }
-
-    /** Nivel del aire de admisión con los límites de arriba (la temperatura exterior sirve si es de los últimos 5 min). */
-    private static int intakeLevel() {
-        if (!INTAKE.has()) return OK;
-        boolean fresh = AMBIENT.has() && AMBIENT.at > 0 && android.os.SystemClock.elapsedRealtime() - AMBIENT.at < 5 * 60 * 1000L;
-        float[] d = INTAKE.def != null ? INTAKE.def : new float[]{INTAKE.hi1, INTAKE.hi2};
-        float[] l = intakeLimits(INTAKE.hi1, INTAKE.hi2, d[0], d[1], fresh ? AMBIENT.value : Float.NaN);
-        return INTAKE.value >= l[1] ? CRIT : INTAKE.value >= l[0] ? WARN : OK;
-    }
-
     /** Decide las alertas con los valores actuales. */
     private static long voltOffSaid;
 
@@ -1132,7 +1112,7 @@ public class Obd {
         boolean engineOn = RPM.has() && RPM.value > 400;
         boolean warm = COOLANT.has() && COOLANT.value > 70;
         for (Sensor s : ALL) {
-            int raw = s == INTAKE ? intakeLevel() : s.rawLevel();
+            int raw = s.rawLevel();
             // el voltaje bajo con el motor apagado es normal; la mezcla solo cuenta con el motor caliente
             // fork: con menos de 6 V el escáner ni prendería: es una lectura falsa (el 26 dic. 2026, al poner el contacto, decía
             // «0,0 V» y avisaba cada 20 s). Con el motor apagado, solo si de verdad está baja, y una vez cada 30 min
@@ -1148,15 +1128,13 @@ public class Obd {
             }
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
             if (s == LOAD && !engineOn) raw = OK;
-            // fork: con el motor apagado el calor sube solo a la admisión y no hay potencia que perder
-            if (s == INTAKE && RPM.has() && !engineOn) raw = OK;
             if (s.has() && !recent(s, 60000)) raw = OK;   // fork: el auto dejó de mandarlo: no se avisa con lo último que dijo
             if (!s.enabled) raw = OK;
-            raw = ObdCalma.level(s, raw, engineOn);   // fork: aire y batería, solo si dura
+            raw = ObdCalma.level(s, raw, engineOn);   // fork: la batería, solo si dura
             if (raw == OK) { s.badSince = 0; s.level = OK; continue; }
             if (s.badSince == 0) { s.badSince = now; s.badFrom = android.os.SystemClock.elapsedRealtime(); }
             boolean waited = ObdCalma.own(s, raw, engineOn);
-            if (waited) s.badFrom = ObdCalma.from(s);
+            if (waited) s.badFrom = ObdCalma.from();
             else if (now - s.badSince < s.holdS * 1000L) continue;
             s.level = raw;
             Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
@@ -1184,7 +1162,6 @@ public class Obd {
         if (s == VOLT) return (s.value >= s.hi1 ? "Voltaje alto: " : "Voltaje bajo: ") + v;
         if (s == RPM) return "RPM muy altas: " + I18n.integer(Math.round(s.value));
         if (s == LOAD) return "Motor muy exigido: " + v;
-        if (s == INTAKE) return "Aire de admisión muy caliente: " + v;
         if (s == FUEL) return "Poco combustible: " + v;
         if (s == STFT || s == LTFT) return (s.value > 0 ? "Mezcla pobre" : "Mezcla rica") + " (" + s.label + "): " + v;
         if (s == OILT) return "Aceite del motor muy caliente: " + v;
@@ -1202,7 +1179,6 @@ public class Obd {
             : "El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.";
         if (s == RPM) return "Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.";
         if (s == LOAD) return "El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.";
-        if (s == INTAKE) return "El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.";
         if (s == FUEL) return "Carga combustible en la próxima estación. En la montaña puede no haber más adelante.";
         if (s == STFT || s == LTFT) return s.value > 0
             ? "El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas."

@@ -1251,7 +1251,6 @@ Batería baja con el motor apagado: {}	Słaby akumulator przy wyłączonym silni
 Enciende el motor o apaga la pantalla para no descargarla.	Uruchom silnik lub wyłącz ekran, aby nie rozładować akumulatora.
 RPM muy altas: {}	Bardzo wysokie obroty: {}
 Motor muy exigido: {}	Silnik pracuje bardzo ciężko: {}
-Aire de admisión muy caliente: {}	Bardzo gorące powietrze dolotowe: {}
 Poco combustible: {}	Mało paliwa: {}
 Mezcla pobre ({}): {}	Uboga mieszanka ({}): {}
 Mezcla rica ({}): {}	Bogata mieszanka ({}): {}
@@ -1267,7 +1266,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Akumulator nie ładuje się od kilku minut. Wyłącz to, czego nie potrzebujesz, i w wolnej chwili daj go sprawdzić.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Zwolnij lub użyj wyższego biegu. Na zjazdach hamuj silnikiem, nie wchodząc w czerwone pole.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Silnik od dłuższego czasu pracuje z pełnym obciążeniem. Na długich podjazdach użyj niższego biegu i daj odpocząć silnikowi i skrzyni.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Powietrze wpadające do silnika jest bardzo gorące, więc traci on moc. Jeśli stoisz, ruszaj, żeby powietrze mogło przepływać.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Zatankuj na najbliższej stacji. W górach dalej może nie być żadnej.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Silnik dostaje mniej paliwa, niż potrzebuje: może to być nieszczelność podciśnienia, filtr paliwa lub czujnik MAF. Na podjazdach może tracić moc.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Silnik dostaje więcej paliwa, niż potrzebuje: sprawdź filtr powietrza, czujnik MAF lub cieknący wtryskiwacz.
