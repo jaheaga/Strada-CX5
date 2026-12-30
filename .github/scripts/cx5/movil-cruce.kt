@@ -41,7 +41,7 @@ fun manda(t: String, d: JSONObject) = MovilConexion.send(t, d, null)
 
 fun main(a: Array<String>) = runBlocking {
     val amb = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    when (a[1]) { "todo" -> todo(a[0], amb); "nucleo-quieto" -> quieto(amb); else -> silencio(a[0], a[1]) }
+    when (a[1]) { "todo" -> todo(a[0], amb); "clave" -> clave(a[0], amb); "nucleo-quieto" -> quieto(amb); else -> silencio(a[0], a[1]) }
     fin()
 }
 
@@ -121,6 +121,66 @@ class Falso(guion: String, qr: String, vararg mas: String) {
     fun dijo(s: String) = todo.any { it.contains(s) }
     fun di(s: String) { p.outputStream.write((s + "\n").toByteArray()); p.outputStream.flush() }
     fun cierra() = p.destroy()
+}
+
+/** Un tubo entre la pantalla y el celular que corta en un punto exacto. Las tramas de cada lado: 1 el saludo, 2 su «hola». */
+class Tubo(val real: Int) {
+    @Volatile var corta = ""; private val s = java.net.ServerSocket(0, 50, java.net.InetAddress.getByName("127.0.0.1")); val puerto get() = s.localPort; @Volatile var saludos = CopyOnWriteArrayList<String>()
+    init { hilo { while (true) { val a = s.accept(); hilo { une(a, Socket("127.0.0.1", real), corta) } } } }
+    private fun hilo(f: () -> Unit) = Thread { try { f() } catch (_: Exception) {} }.apply { isDaemon = true }.start()
+    private fun une(carro: Socket, cel: Socket, modo: String) {
+        hilo { pasa(carro, cel, if (modo == "el celular no guarda") 2 else 0, true) }; hilo { pasa(cel, carro, if (modo == "la pantalla no guarda") 2 else 0, false) }
+    }
+    /** La trama número «pierde» no llega, y medio segundo después se corta. */
+    private fun pasa(de: Socket, a: Socket, pierde: Int, saludo: Boolean) = try {
+        val i = java.io.DataInputStream(de.getInputStream()); val o = java.io.DataOutputStream(a.getOutputStream()); var n = 0
+        while (true) { val b = ByteArray(i.readInt()); i.readFully(b); n++
+            if (n == 1 && saludo) saludos += String(b)
+            if (n == pierde) { Thread.sleep(500); break }
+            o.write(java.nio.ByteBuffer.allocate(4 + b.size).putInt(b.size).put(b).array()); o.flush() }
+    } finally { de.close(); a.close() }
+}
+
+/** Punto 20: la clave del QR solo sirve para emparejar. */
+suspend fun clave(falso: String, amb: CoroutineScope) {
+    println("== la clave que se guarda no es la del QR (punto 20)")
+    val alm = Mem(); val movil = strada.Movil(alm, RelojJvm, amb, "prueba", plazo = 3000); val puerto = CompletableDeferred<Int>(); amb.launch { escuchar(movil.central, 0) { puerto.complete(it) } }
+    val c = Context(); val tubo = Tubo(puerto.await()); val p = Pantalla(c, tubo.puerto)
+    fun aqui(id: String) = MovilClaves.all(c).find { it.id == id }?.key
+    fun alla(id: String) = movil.central.carros.value.parejas.find { it.id == id }?.clave
+    fun listos(id: String) = MovilConexion.connected() == id && movil.central.carros.value.conectado == id
+    fun igual(o: MovilClaves.Phone) = aqui(o.id) != null && aqui(o.id).contentEquals(alla(o.id)) && !aqui(o.id).contentEquals(o.key)
+    fun suelta(id: String) { MovilConexion.delete(c, id); runBlocking { movil.central.borrar(id) } }
+
+    val o = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(o, "x")); p.busca()
+    ok("nuestra pantalla y su app: la misma clave nueva en los dos lados", hasta { listos(o.id) } && igual(o) && tubo.saludos.last().contains("\"ec\""))
+    ok("su app avisa que guardó, y el QR deja de valer aquí", hasta { MovilClaves.offered() == null })
+    ok("la del QR no queda escrita en ninguno de los dos", !c.files.toString().contains(MovilCifra.b64(o.key)) && !alm.t.toString().contains(MovilCifra.b64(o.key)))
+    MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; tubo.saludos.clear(); p.busca()
+    ok("al volver se conectan con la guardada, sin «ec»", hasta { listos(o.id) } && tubo.saludos.isNotEmpty() && tubo.saludos.none { it.contains("\"ec\"") })
+
+    // la foto del QR, después: haciéndose pasar por el celular y haciéndose pasar por la pantalla
+    MovilConexion.stop(); val f = Falso(falso, MovilClaves.link(o, "x")); hasta { f.dijo("espera") }; val q = Pantalla(c, MovilConexion.PORT); q.busca()
+    ok("foto del QR, de celular falso: nuestra pantalla no se conecta", hasta { f.dijo("no hay clave guardada") } && MovilConexion.connected() == null); f.cierra(); MovilConexion.stop()
+    for (ec in listOf(false, true)) {
+        val entro = try { val s = Sesion.comoCarro(llamar("127.0.0.1", tubo.real), o.id, o.key, emparejando = ec); s.enviar(Hola("Intruso", "1")); s.recibir(); s.recibir(); true } catch (_: Exception) { false }
+        ok("foto del QR, de pantalla falsa${if (ec) ", pidiendo emparejar otra vez" else ""}: su app no la deja", !entro && movil.central.carros.value.conectado == null)
+    }
+    p.busca(); ok("y los de verdad siguen conectándose", hasta { listos(o.id) }); suelta(o.id)
+
+    for (modo in listOf("el celular no guarda", "la pantalla no guarda")) {
+        MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; tubo.corta = modo; val x = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(x, "x")); p.busca()
+        val medio = hasta { if (modo == "el celular no guarda") aqui(x.id) != null && alla(x.id) == null else aqui(x.id) == null && alla(x.id) != null }; val vieja = aqui(x.id) ?: alla(x.id)
+        tubo.corta = ""; val junto = hasta { listos(x.id) && igual(x) }
+        ok("corte entre los dos guardados, $modo: queda a medias, se repite y vale la última", medio && junto && !aqui(x.id).contentEquals(vieja))
+        ok("y el QR deja de valer", hasta { MovilClaves.offered() == null }); suelta(x.id)
+    }
+
+    println("== su pantalla de mentira y nuestro celular de mentira")
+    val pan = PantallaDeMentira(amb); val par = pan.mostrarQr(); val g = Falso(falso, Qr.escribir(par)); hasta { g.dijo("espera") }
+    val con = pan.conectar("127.0.0.1", par.id); ok("se emparejan con «ec»", hasta { con.celular.hola != null && g.dijo("oye hola") } && !con.celular.pareja.clave.contentEquals(par.clave))
+    g.di("""destino {"texto":"Sitio"}"""); hasta { con.celular.destinos.size == 1 }; con.cortar(); delay(300)
+    val otra = pan.conectar("127.0.0.1", par.id); ok("y se reconectan con la guardada", otra.sesion.porGuardar == null && run { g.di("""destino {"texto":"Otro"}"""); hasta { otra.celular.destinos.size == 2 } }); g.cierra()
 }
 
 /** Los dos callados, menos por «vivo»: 75 s después siguen conectados, en la misma conexión. */

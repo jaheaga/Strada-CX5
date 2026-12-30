@@ -33,6 +33,7 @@ test -f cruce.jar || { echo "la prueba cruzada no compila contra esa versión"; 
 uno() { java -Xmx200m -cp "cruce.jar:$all:$cache/kotlinc/lib/kotlin-stdlib.jar" com.stradaos.launcher.Movil_cruceKt "$here/movil-falso.py" "$1"; }
 mal=0
 uno todo || mal=1
+uno clave || mal=1
 echo "== 75 segundos de silencio, cada caso por su lado"
 uno nucleo-quieto > a.txt & A=$!; B=0; uno --callado > b.txt || B=1; wait $A || mal=1; [ $B = 0 ] || mal=1; uno --viejo > c.txt || mal=1
 grep -hE '^(BIEN|FALLA)' a.txt b.txt c.txt
