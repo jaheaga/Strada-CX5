@@ -158,7 +158,8 @@ final class MovilConexion {
                 if (!pairing) MovilClaves.seen(c, f.id, name.length() > 0 ? name : null);
                 met = true;
                 with = f.id;
-                s.setSoTimeout(QUIET);
+                boolean beats = d != null && String.valueOf(d.optJSONArray("funciones")).contains("\"vivo\"");   // una app vieja no lo manda: no se le corta
+                s.setSoTimeout(beats ? QUIET : 0);
                 tell();
                 Thread pulse = pulse(s);
                 try { while (running) hear(f.id, new JSONObject(new String(cifra.open(MovilCifra.read(in, MovilCifra.MAX)), "UTF-8"))); }
