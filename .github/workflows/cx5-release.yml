@@ -84,10 +84,13 @@ jobs:
           grep -q "SHA-256 digest: $CERT" certs.txt || { echo "::error::la firma no es la de StradaAuto"; exit 1; }
           "$BT/aapt" dump badging "StradaAuto-$V.apk" | grep -q "^package: name='com.stradacx5.launcher' versionCode='[0-9]*' versionName='$V'" || { echo "::error::paquete o versión inesperados"; exit 1; }
           sha256sum "StradaAuto-$V.apk" | tee "StradaAuto-$V.apk.sha256"
+          # el mismo APK con el nombre viejo: es el que busca el botón de actualizar de la 1.0.0 y la 1.2.0 (Updates.links)
+          cp "StradaAuto-$V.apk" "Strada-CX5-$V.apk"
+          sha256sum "Strada-CX5-$V.apk" | tee "Strada-CX5-$V.apk.sha256"
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh release create "v$V" "StradaAuto-$V.apk" "StradaAuto-$V.apk.sha256" --verify-tag --latest --title "StradaAuto $V" --notes-file notes.md
+          gh release create "v$V" "StradaAuto-$V.apk" "StradaAuto-$V.apk.sha256" "Strada-CX5-$V.apk" "Strada-CX5-$V.apk.sha256" --verify-tag --latest --title "StradaAuto $V" --notes-file notes.md
