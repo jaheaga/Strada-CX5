@@ -99,10 +99,11 @@ hook "copia-abrir:/sdcard/StradaOS/StradaOS-backup-ajustes-2026-12-29-aaaaaaaa.j
 sistema; ! hay "Copia de seguridad" 2; mira $? "prestado no se ven las copias"; hook prestado:fin=4071 5
 
 # en otra carpeta, con el selector de Android, y desinstalar: esa se queda y la de la memoria de la pantalla se va
-sistema; toca "Hacer una copia completa" 5; escribe $CLAVE; toca "Escríbela otra vez" 1; escribe $CLAVE; toca "Guardar la copia" 1; hay "Dónde guardar" 40; toca "Elegir otra carpeta" 6; foto 20-selector; toca SAVE 6; foto 21-otra
+completa() { sistema; toca "Hacer una copia completa" 5; escribe $CLAVE; toca "Escríbela otra vez" 1; escribe $CLAVE; toca "Guardar la copia" 1; hay "Dónde guardar" 40; }
+completa; toca "Memoria de la pantalla" 4; toca OK 2; completa; toca "Elegir otra carpeta" 6; foto 20-selector; toca SAVE 6; foto 21-otra
 otras() { adb shell 'find /sdcard/Download /sdcard/Documents -name "StradaOS-backup-completa*"' 2>/dev/null | tr -d '\r'; }
 [ "$(otras | wc -l)" = 1 ] && lee "$(otras)" > "$OUT/otra.json" && python3 -I "$HERE/copia-abre.py" "$OUT/otra.json" "$CLAVE" > "$OUT/otra-abierta.json" && [ -s "$OUT/otra-abierta.json" ]; mira $? "en otra carpeta queda entera y se abre con la contraseña"
 adb logcat -d | grep -E 'FATAL EXCEPTION|ANR in' > "$OUT/caidas.txt"; [ ! -s "$OUT/caidas.txt" ]; mira $? "ninguna caída"
-D=/data/media/0/Android/data/$P/files; antes=$(adb shell "su 0 ls $D" | grep -c StradaOS-backup); adb uninstall "$P" >/dev/null; sleep 3
+D=/data/media/0/Android/data/$P/files; antes=$(adb shell "su 0 ls $D" | grep -c StradaOS-backup-completa); adb uninstall "$P" >/dev/null; sleep 3
 [ "$antes" -gt 0 ] && ! adb shell "su 0 ls $D" 2>/dev/null | grep -q StradaOS-backup && [ "$(otras | wc -l)" = 1 ]; mira $? "al desinstalar se va la de la memoria de la pantalla y la otra sigue"
 echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"; ! grep -q '^FALLA' "$R"
