@@ -24,7 +24,8 @@ final class DockList {
             org.json.JSONArray a = new org.json.JSONArray(j);
             for (int i = 0; i < a.length() && l.size() < AA_DOCK_MAX; i++) {
                 String t = a.getJSONArray(i).getString(0);
-                if (t.startsWith("fn:") || t.startsWith("app:")) l.add(new String[]{t, a.getJSONArray(i).optString(1, "")});
+                if (BotonCelular.ID.equals(a.getJSONArray(i).optString(2))) l.add(new String[]{BotonCelular.ID, "", t});
+                else if (t.startsWith("fn:") || t.startsWith("app:")) l.add(new String[]{t, a.getJSONArray(i).optString(1, "")});
             }
             return l;
         } catch (Throwable e) { l.clear(); }
@@ -41,7 +42,11 @@ final class DockList {
 
     void aaDockSave(List<String[]> l, Runnable after) {
         org.json.JSONArray a = new org.json.JSONArray();
-        for (String[] b : l) a.put(new org.json.JSONArray(java.util.Arrays.asList(b)));
+        for (String[] b : l) {
+            // el del celular va con lo que había en su puesto por delante: una versión que no lo conoce muestra eso, y no un botón que no abre
+            if (BotonCelular.ID.equals(b[0])) b = new String[]{b.length > 2 ? b[2] : "fn:aa", "", BotonCelular.ID};
+            a.put(new org.json.JSONArray(java.util.Arrays.asList(b)));
+        }
         m.prefs.edit().putString("aa_dock", a.toString()).apply();
         m.dockChanged(after);
     }

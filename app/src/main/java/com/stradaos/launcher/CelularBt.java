@@ -58,15 +58,14 @@ final class CelularBt {
                 is(i.getStringExtra("pairName"), i.getStringExtra("pairMac"));
                 if (here()) m.botonCelular.takePlace();
             } else if (!m.resumed || !m.botonCelular.wanted()) return;   // al volver se pregunta
-            else if (step > 0) more = true;        // llegan repetidos: se termina esta ronda y se hace otra
-            else { step = 1; m.h.post(round); }
+            else askAll();
         }
     };
 
     /** Al conectarse puede contestar antes de saber cuál es, y al irse, antes de olvidarlo: se pregunta ya, a los 1,5 y a los 3 s. */
     private final Runnable round = new Runnable() { public void run() {
         if (step <= 3) { ask(); step++; m.h.postDelayed(this, 1500); return; }
-        if (waiting > 0) is("", "");                 // hubo un cambio y no contesta: no se sabe quién está
+        if (waiting > 0 && SystemClock.elapsedRealtime() - waiting > 2500) is("", "");   // calló en las dos últimas, no solo en la tercera: no se sabe quién está
         step = more ? 1 : 0;
         more = false;
         if (step > 0) m.h.post(this);
@@ -97,7 +96,20 @@ final class CelularBt {
         more = false;
     }
 
-    /** StradaAuto vuelve a estar a la vista, o se armó la barra. */
+    private void askAll() {
+        if (step > 0) more = true;                   // llegan repetidos: se termina esta ronda y se hace otra
+        else { step = 1; m.h.post(round); }
+    }
+
+    /** StradaAuto vuelve a estar a la vista: pudo cambiar mientras tanto. */
+    void back() {
+        if (!listening) return;
+        askAll();
+        m.h.removeCallbacks(watch);
+        m.h.postDelayed(watch, EVERY);
+    }
+
+    /** Se armó la barra. */
     void look() {
         m.h.removeCallbacks(watch);
         m.h.post(watch);

@@ -40,8 +40,8 @@ pone "" "" --ez calla true; adb shell am start -n "$A" >/dev/null; sleep 14; hoo
 barra; ! grep -q 'fn:celular' "$OUT/despues.xml"; mira $? "si la unidad no contesta, NavRadio+ se queda"; foto 0-no-contesta
 pone "" ""; avisa connected; sleep 6; barra; ! grep -q 'fn:celular' "$OUT/despues.xml"; mira $? "ni se quita mientras no haya un celular"
 es "Cel de Prueba" 00:00:0C:0A:0B:0C; sleep 2; es "" ""
-barra; grep 'aa_dock"' "$OUT/despues.xml" | grep -q 'fn:celular'; mira $? "toma el puesto de NavRadio+"
-! grep 'aa_dock"' "$OUT/despues.xml" | grep -q navimods; mira $? "NavRadio+ sale de la barra"; adb shell pm path com.navimods.radio | grep -q package; mira $? "y sigue instalada"
+barra; grep 'aa_dock"' "$OUT/despues.xml" | tr -d '\\' | grep -q 'app:com.navimods.radio/falso.A&quot;,&quot;&quot;,&quot;fn:celular'; mira $? "toma el puesto de NavRadio+, y una versión anterior todavía la encuentra"
+adb shell pm path com.navimods.radio | grep -q package; mira $? "y sigue instalada"
 vacio "sin celular"; foto 1-sin-celular
 es "Cel de Prueba" $OTRO; dice "Android Auto" "marca de Android"; foto 2-android
 es "Cel de Prueba" $APPLE; dice "CarPlay" "dirección de Apple"; foto 3-iphone
@@ -57,7 +57,9 @@ pone "" "" --ei antes 1; avisa disconnected; sleep 6; vacio "se fue, y al princi
 pone "Cel de Prueba" $APPLE --ei antes 1; avisa connected; sleep 5; dice "CarPlay" "se conectó, y al principio contesta vacío"; sleep 5
 pone "" "" --ez calla true; avisa disconnected; sleep 9; vacio "se fue y no contesta"
 es "Cel de Prueba" $OTRO; sleep 5; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3; pone "Cel de Prueba" $APPLE; avisa connected; sleep 4
-adb shell am start -n "$A" >/dev/null; sleep 4; dice "CarPlay" "cambió de celular con otra app encima"
+adb shell am start -n "$A" >/dev/null; sleep 4; dice "CarPlay" "cambió de celular con otra app encima"; sleep 5
+adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3; pone "Cel de Prueba" $OTRO --ei antes 1; avisa connected; sleep 1; adb shell am start -n "$A" >/dev/null; sleep 6; dice "Android Auto" "al volver contesta primero el de antes"; sleep 5
+adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3; pone "" "" --ez calla true; avisa disconnected; sleep 1; adb shell am start -n "$A" >/dev/null; sleep 9; vacio "se fue con otra app encima y no contesta"
 # letra grande y tema claro
 es "Cel de Prueba" $NADIE; hook tema:claro 8; foto 5-los-dos-claro; es "Cel de Prueba" $OTRO; foto 6-android-claro
 hook diseno:letra-3 8; SIGUE=; dice "Android Auto" "letra grande"; foto 7-android-letra-claro; es "Cel de Prueba" $NADIE; dice "Android Auto o CarPlay" "letra grande"; foto 8-los-dos-letra-claro; es "Cel de Prueba" $APPLE; foto 9-iphone-letra-claro; hook tema:oscuro 8; es "Cel de Prueba" $NADIE; foto 10-los-dos-letra-oscuro; hook diseno:letra-1 8

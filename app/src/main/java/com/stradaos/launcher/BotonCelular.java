@@ -94,7 +94,7 @@ final class BotonCelular {
     void changed() { paint(); }
 
     /** StradaAuto vuelve a estar a la vista. */
-    void back() { if (slot != null || canTake()) m.celularBt.look(); }
+    void back() { if (wanted()) m.celularBt.back(); }
 
     /** Pruebas («celular»): qué dice el botón, dónde está y dónde queda el que sigue. Ni el nombre ni la dirección del celular. */
     void say() {
@@ -142,7 +142,7 @@ final class BotonCelular {
         List<String[]> l = m.dockList.aaDock();
         m.prefs.edit().putBoolean(MOVED, true).apply();
         for (int i = 0; i < l.size() && !inBar(l); i++) if (l.get(i)[0].startsWith("app:" + RADIO)) {
-            l.set(i, new String[]{ID, ""});
+            l.set(i, new String[]{ID, "", l.get(i)[0]});
             m.dockList.aaDockSave(l, null);
         }
     }
