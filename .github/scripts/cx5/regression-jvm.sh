@@ -302,6 +302,15 @@ public class Check {
   // el escáner se calló después de andar un poco, y el GPS avisa horas más tarde
   for(int i=0;i<60;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
   SystemClock.now+=7200000;CarTrip.add(c.prefs,25);ok("hours later without scanner is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
+  // carretera: el escáner se calla 35 min y el GPS sigue contando; no hubo parada
+  for(int i=0;i<60;i++){SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);} CarTrip.add(c.prefs,1300);
+  m0=CarTrip.minutes();k0=CarTrip.km(); for(int i=0;i<420;i++){SystemClock.now+=5000;CarTrip.add(c.prefs,110);}
+  CarTrip.speed(80,SystemClock.now+1000);SystemClock.now+=1000;CarTrip.add(c.prefs,22);
+  ok("scanner silent for 35 min while the GPS counts is the same trip",CarTrip.minutes()-m0==35&&CarTrip.km()-k0>46);
+  // lo mismo, con el último metro del GPS hace 10 min
+  for(int i=0;i<300;i++){SystemClock.now+=5000;CarTrip.add(c.prefs,110);} SystemClock.now+=600000;m0=CarTrip.minutes();k0=CarTrip.km();
+  CarTrip.speed(80,SystemClock.now);SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);CarTrip.add(c.prefs,22);
+  ok("a ten-minute stop during that silence is not a new trip",CarTrip.minutes()-m0==0&&CarTrip.km()>k0);
   Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
   read.invoke(null,2,new byte[]{0,0});read.invoke(null,17,new byte[]{(byte)150});read.invoke(null,11,new byte[]{0,100});
   ok("fresh doors",Cx5Car.doorsText().equals("Cerradas"));
