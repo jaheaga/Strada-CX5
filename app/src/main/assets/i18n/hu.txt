@@ -2633,3 +2633,7 @@ Cambiar	Módosítás
 Solo con el carro detenido	Csak álló autóval
 Sin velocidad del GPS: no se puede cambiar	Nincs GPS-sebesség: nem módosítható
 Balance	Balansz
+También con un botón «Celular» en la barra	A sáv „Telefon” gombjával is
+Celular conectado: ábrelo en Ajustes, Conexión	Telefon csatlakoztatva: nyisd meg a Beállítások, Kapcsolat alatt
+Sin probar con StradaAuto	StradaAutóval nem tesztelve
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	A StradaOS Link külön alkalmazás a StradaOS-hez. Még nem ellenőriztük, hogy csatlakozik-e a StradaAutóhoz

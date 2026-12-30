@@ -2650,3 +2650,7 @@ Cambiar	Değiştir
 Solo con el carro detenido	Yalnızca araç dururken
 Sin velocidad del GPS: no se puede cambiar	GPS hızı yok: değiştirilemez
 Balance	Denge
+También con un botón «Celular» en la barra	Çubuktaki “Telefon” düğmesiyle de
+Celular conectado: ábrelo en Ajustes, Conexión	Telefon bağlandı: Ayarlar, Bağlantı bölümünden aç
+Sin probar con StradaAuto	StradaAuto ile denenmedi
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link, StradaOS için yapılmış ayrı bir uygulamadır. StradaAuto'ya bağlandığını henüz doğrulamadık

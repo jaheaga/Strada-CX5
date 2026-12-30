@@ -2648,3 +2648,7 @@ Cambiar	Changer
 Solo con el carro detenido	Seulement à l'arrêt
 Sin velocidad del GPS: no se puede cambiar	Pas de vitesse GPS : changement impossible
 Balance	Balance
+También con un botón «Celular» en la barra	Aussi avec un bouton « Téléphone » dans la barre
+Celular conectado: ábrelo en Ajustes, Conexión	Téléphone connecté : ouvre-le dans Réglages, Connexion
+Sin probar con StradaAuto	Non testé avec StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link est une app à part, faite pour StradaOS. Nous n'avons pas encore vérifié qu'elle se connecte à StradaAuto

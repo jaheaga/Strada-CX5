@@ -218,6 +218,7 @@ public class Main extends Activity {
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
         if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
+        PhoneTab.offOnce(prefs);
         migrateOrSetup();
         if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
         testHook(getIntent());
@@ -8097,7 +8098,7 @@ public class Main extends Activity {
         dockTop = H;
         crHid = prefs.getBoolean("cr_hidden", false);
         // las pestañas del panel del vehículo y del celular salen de los bordes: se les deja su sitio
-        boolean vh = obdOn() && prefs.getBoolean("obd_handle", true), ph = phoneOn() && prefs.getBoolean("link_handle", true);
+        boolean vh = obdOn() && prefs.getBoolean("obd_handle", true), ph = phoneOn() && PhoneTab.on(this);
         float tabL = !vertical && ((vh && vehicleLeft()) || (ph && phoneLeft())) ? 18 : 0;
         float tabR = !vertical && ((vh && !vehicleLeft()) || (ph && !phoneLeft())) ? 16 : 0;
         if (vertical) {
@@ -19503,9 +19504,9 @@ public class Main extends Activity {
             prefs.edit().putBoolean("link_on", i == 1).apply(); syncLink(); attachPhone(); showSettings(C_CONN);
         }});
         if (phoneOn()) {
-            row(ph, "Abrir el panel del celular", "También con la pestaña del borde o un botón «Celular» en la barra", null,
+            row(ph, "Abrir el panel del celular", PhoneTab.on(this) ? "También con la pestaña del borde o un botón «Celular» en la barra" : "También con un botón «Celular» en la barra", null,
                 new Runnable() { public void run() { openPhonePanel(); } });
-            toggle(ph, "Pestaña en el borde", "Del lado contrario al panel del vehículo", prefs.getBoolean("link_handle", true), new IntCb() { public void on(int i) {
+            if (PhoneTab.fits(this)) toggle(ph, "Pestaña en el borde", "Del lado contrario al panel del vehículo", PhoneTab.on(this), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("link_handle", i == 1).apply(); attachPhone(); showSettings(C_CONN);
             }});
             toggle(ph, "Tarjetas junto al celular", "Clima, velocidad y accesos directos al lado del video", prefs.getBoolean("link_cards", true), new IntCb() { public void on(int i) {
@@ -19519,6 +19520,7 @@ public class Main extends Activity {
             row(ph, "Dirección de esta pantalla", "Por si el celular no la encuentra solo: escríbela en StradaOS Link",
                 ips.isEmpty() ? I18n.t("Sin red") : TextUtils.join(", ", ips), null);
         }
+        row(ph, PhoneTab.UNTESTED, PhoneTab.UNTESTED_WHY, null, null);
         row(ph, "Descargar StradaOS Link", "La app gratis para el celular (Android 5 o más nuevo)", null,
             new Runnable() { public void run() { linkDialog("StradaOS Link", I18n.t("Instala StradaOS Link en tu celular Android para ver su pantalla aquí."), PhonePanel.DOWNLOAD_URL); } });
         LinearLayout hl = section(body, "Ayuda");
@@ -23387,7 +23389,7 @@ public class Main extends Activity {
                 return;
             }
             if (premium && Prem.mirage()) { linkBtAudio(); return; }   // Mirage Glass: se ve solo en su ventana (onLinkChanged)
-            if (settingsView != null) { toast(I18n.t("Celular conectado: ábrelo con la pestaña del borde")); return; }
+            if (settingsView != null) { toast(I18n.t(PhoneTab.on(Main.this) ? "Celular conectado: ábrelo con la pestaña del borde" : "Celular conectado: ábrelo en Ajustes, Conexión")); return; }
             if (linkBtAudio()) { pendingPhoneOpen = true; return; }   // el panel se abre al volver de la app Bluetooth
             openPhonePanel();
         }
@@ -23485,7 +23487,7 @@ public class Main extends Activity {
         if (at >= 0) root.addView(ppanel, at, new FrameLayout.LayoutParams(-1, -1));
         else root.addView(ppanel, new FrameLayout.LayoutParams(-1, -1));
         // Mirage Glass: el celular ya tiene su ventana en el inicio (la pestaña sobraría encima de ella)
-        if (prefs.getBoolean("link_handle", true) && !(premium && Prem.mirage())) {
+        if (PhoneTab.on(this) && !(premium && Prem.mirage())) {
             phandle = new PhonePanel.Handle(this, s, left, new Runnable() { public void run() { openPhonePanel(); } });
             LinkServer srv = LinkServer.get();
             phandle.setConnected(srv != null && srv.state == LinkServer.CONNECTED);

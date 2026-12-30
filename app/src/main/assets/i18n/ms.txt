@@ -2648,3 +2648,7 @@ Cambiar	Tukar
 Solo con el carro detenido	Hanya semasa kereta berhenti
 Sin velocidad del GPS: no se puede cambiar	Tiada kelajuan GPS: tidak boleh ditukar
 Balance	Imbangan
+También con un botón «Celular» en la barra	Juga dengan butang «Telefon» pada bar
+Celular conectado: ábrelo en Ajustes, Conexión	Telefon disambungkan: buka di Tetapan, Sambungan
+Sin probar con StradaAuto	Belum diuji dengan StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link ialah aplikasi berasingan untuk StradaOS. Kami belum mengesahkan ia boleh bersambung dengan StradaAuto

@@ -2652,3 +2652,7 @@ Cambiar	変更
 Solo con el carro detenido	停車中のみ
 Sin velocidad del GPS: no se puede cambiar	GPS の速度がないため変更できません
 Balance	バランス
+También con un botón «Celular» en la barra	バーの「スマホ」ボタンからも開けます
+Celular conectado: ábrelo en Ajustes, Conexión	スマホ接続済み：設定の「接続」から開けます
+Sin probar con StradaAuto	StradaAutoでは未確認
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS LinkはStradaOS用の別アプリです。StradaAutoに接続できるかはまだ確認していません
