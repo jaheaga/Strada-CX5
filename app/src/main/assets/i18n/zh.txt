@@ -2688,3 +2688,10 @@ La última vez que se vio	上次看到
 Tamaño, formato y lo que tardó en salir	尺寸、格式和出现所用时间
 Dirección de la cámara (vacío: buscarla sola)	摄像头地址（留空：自动查找）
 Escríbela como 192.168.43.20	请按 192.168.43.20 的格式输入
+La cámara tumbó el reproductor de Android	摄像头导致 Android 播放器崩溃
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	这是第二次，可能会中断音乐。摄像头已关闭。如需再次使用，请在“设置”的“连接”中打开。
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	音乐可能短暂中断。摄像头已关闭，不会自动重新打开。如果再次发生，将停用摄像头。
+La cámara está apagada. Enciéndela en Ajustes, Conexión	摄像头已停用。请在“设置”的“连接”中打开
+Usar la cámara frontal	使用前置摄像头
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	已自动停用：两次导致音乐也在使用的 Android 播放器崩溃
+Apágala si te corta la música	如果它中断音乐，请将其关闭

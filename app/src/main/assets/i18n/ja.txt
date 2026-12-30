@@ -2692,3 +2692,10 @@ La última vez que se vio	前回の表示
 Tamaño, formato y lo que tardó en salir	サイズ、形式、表示までの時間
 Dirección de la cámara (vacío: buscarla sola)	カメラのアドレス（空欄：自動で探す）
 Escríbela como 192.168.43.20	192.168.43.20のように入力してください
+La cámara tumbó el reproductor de Android	カメラがAndroidの再生機能を停止させました
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	2回目です。音楽が途切れることがあるため、カメラをオフにしました。もう一度使うには、設定の「接続」でオンにしてください。
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	音楽が一瞬途切れた可能性があります。カメラを閉じました。自動では開きません。もう一度起きるとオフになります。
+La cámara está apagada. Enciéndela en Ajustes, Conexión	カメラはオフです。設定の「接続」でオンにしてください
+Usar la cámara frontal	フロントカメラを使う
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	自動でオフになりました。音楽と同じAndroidの再生機能を2回停止させたためです
+Apágala si te corta la música	音楽が途切れる場合はオフにしてください

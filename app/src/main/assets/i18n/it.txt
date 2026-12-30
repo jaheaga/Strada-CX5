@@ -2688,3 +2688,10 @@ La última vez que se vio	L'ultima volta che si è vista
 Tamaño, formato y lo que tardó en salir	Dimensioni, formato e tempo di comparsa
 Dirección de la cámara (vacío: buscarla sola)	Indirizzo della telecamera (vuoto: ricerca automatica)
 Escríbela como 192.168.43.20	Scrivilo come 192.168.43.20
+La cámara tumbó el reproductor de Android	La telecamera ha bloccato il lettore di Android
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	È la seconda volta e può interrompere la musica. La telecamera resta spenta. Per riusarla, accendila in Impostazioni, Connessione.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	La musica può essersi interrotta un momento. La telecamera si è chiusa e non si riapre da sola. Se succede ancora, resta spenta.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	La telecamera è spenta. Accendila in Impostazioni, Connessione
+Usar la cámara frontal	Usa la telecamera anteriore
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Si è spenta da sola: ha bloccato due volte il lettore di Android, lo stesso della musica
+Apágala si te corta la música	Spegnila se ti interrompe la musica

@@ -29,6 +29,11 @@ V=mpeg4; {
   adb shell am broadcast -a cx5.sim --ei marcha 0 >/dev/null; sleep 3
   apaga
 }
+# si se cae el servicio de medios: se cierra, no insiste, y a la segunda queda apagada
+adb logcat -c; hook camara 3; hook camara-cae 3; foto camara-cae-1 0; pagina "se cayó el reproductor: lo dice y se cierra" "La cámara tumbó el reproductor de Android|no se vuelve a abrir sola"; [ "$(adb logcat -d -s StradaCamara:I | grep -c abierta)" = 1 ] && echo "BIEN  | cámara: no se reabre sola" | tee -a "$R" || echo "FALLA | cámara: se reabrió" | tee -a "$R"; texto Entendido 2
+hook camara 3; hook camara-cae 3; foto camara-cae-2 0; pagina "a la segunda queda apagada" "La cámara queda apagada"; texto Entendido 2
+adb logcat -c; hook camara 3; cerrada "no abre: La cámara está apagada" && echo "BIEN  | cámara apagada: el botón no la abre" | tee -a "$R" || echo "FALLA | cámara: abrió estando apagada" | tee -a "$R"
+hook ajustes:6 3; adb shell input swipe 1100 600 1100 200 600; sleep 2; foto camara-apagada 0; pagina "Ajustes dice por qué se apagó" "Se apagó sola" "Ver la cámara"; texto "Usar la cámara frontal" 1; toca 1495 $(ui | grep -oE 'text="Usar la cámara frontal"[^>]*bounds="\[[0-9]+,[0-9]+' | grep -oE '[0-9]+$' | head -1) 3; pagina "el dueño la vuelve a encender" "Ver la cámara" "Se apagó sola"
 hook camara 14; foto camara-se-fue 0; pagina "si ya no está, la vuelve a buscar y lo dice" "No encuentro la cámara"; adb shell input keyevent BACK; sleep 2
 hook tema:claro 7; hook diseno:letra-3 6; hook camara 14; foto camara-claro-letra 0; adb shell input keyevent BACK; sleep 1; hook diseno:letra-1 6; hook tema:oscuro 7
 hook video-vel:x 2; for k in camara_ip camara_path camara_last; do hook pref:$k= 2; done; vivo "cámara frontal"

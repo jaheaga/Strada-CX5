@@ -2690,3 +2690,10 @@ La última vez que se vio	Son görülme
 Tamaño, formato y lo que tardó en salir	Boyut, biçim ve görünme süresi
 Dirección de la cámara (vacío: buscarla sola)	Kamera adresi (boş: otomatik ara)
 Escríbela como 192.168.43.20	192.168.43.20 gibi yaz
+La cámara tumbó el reproductor de Android	Kamera Android oynatıcısını çökertti
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	Bu ikinci kez oluyor ve müziği kesebilir. Kamera kapatıldı. Yeniden kullanmak için Ayarlar, Bağlantı bölümünden aç.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	Müzik bir an kesilmiş olabilir. Kamera kapandı ve kendiliğinden açılmaz. Tekrar olursa kapalı kalır.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	Kamera kapalı. Ayarlar, Bağlantı bölümünden aç
+Usar la cámara frontal	Ön kamerayı kullan
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Kendiliğinden kapandı: müziğin de kullandığı Android oynatıcısını iki kez çökertti
+Apágala si te corta la música	Müziğini keserse kapat

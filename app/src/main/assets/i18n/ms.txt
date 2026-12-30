@@ -2688,3 +2688,10 @@ La última vez que se vio	Kali terakhir dilihat
 Tamaño, formato y lo que tardó en salir	Saiz, format dan masa untuk muncul
 Dirección de la cámara (vacío: buscarla sola)	Alamat kamera (kosong: cari sendiri)
 Escríbela como 192.168.43.20	Masukkan seperti 192.168.43.20
+La cámara tumbó el reproductor de Android	Kamera menyebabkan pemain Android terhenti
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	Ini kali kedua dan boleh memutuskan muzik. Kamera kini dimatikan. Untuk menggunakannya semula, hidupkan di Tetapan, Sambungan.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	Muzik mungkin terputus seketika. Kamera ditutup dan tidak akan dibuka sendiri. Jika berlaku lagi, ia akan dimatikan.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	Kamera dimatikan. Hidupkan di Tetapan, Sambungan
+Usar la cámara frontal	Gunakan kamera depan
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Dimatikan sendiri: dua kali menyebabkan pemain Android terhenti, yang sama digunakan muzik
+Apágala si te corta la música	Matikan jika ia memutuskan muzik anda

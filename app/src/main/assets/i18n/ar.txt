@@ -2688,3 +2688,10 @@ La última vez que se vio	آخر مرة ظهرت
 Tamaño, formato y lo que tardó en salir	الحجم والصيغة والوقت حتى الظهور
 Dirección de la cámara (vacío: buscarla sola)	عنوان الكاميرا (فارغ: بحث تلقائي)
 Escríbela como 192.168.43.20	اكتبه هكذا 192.168.43.20
+La cámara tumbó el reproductor de Android	أوقفت الكاميرا مشغّل Android
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	هذه المرة الثانية وقد تقطع الموسيقى. الكاميرا متوقفة الآن. لاستخدامها مجددًا شغّلها من الإعدادات، الاتصال.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	ربما انقطعت الموسيقى لحظة. أُغلقت الكاميرا ولن تُفتح وحدها. إذا تكرر ذلك فستتوقف.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	الكاميرا متوقفة. شغّلها من الإعدادات، الاتصال
+Usar la cámara frontal	استخدام الكاميرا الأمامية
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	توقفت وحدها: عطّلت مرتين مشغّل Android نفسه الذي تستخدمه الموسيقى
+Apágala si te corta la música	أوقفها إذا قطعت الموسيقى

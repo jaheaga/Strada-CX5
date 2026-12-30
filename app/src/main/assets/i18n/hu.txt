@@ -2673,3 +2673,10 @@ La última vez que se vio	Utoljára látva
 Tamaño, formato y lo que tardó en salir	Méret, formátum és a megjelenés ideje
 Dirección de la cámara (vacío: buscarla sola)	A kamera címe (üres: automatikus keresés)
 Escríbela como 192.168.43.20	Így írd be: 192.168.43.20
+La cámara tumbó el reproductor de Android	A kamera összeomlasztotta az Android lejátszóját
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	Ez a második eset, és megszakíthatja a zenét. A kamera kikapcsolva marad. Ha újra használnád, kapcsold be a Beállítások, Kapcsolat alatt.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	A zene egy pillanatra megszakadhatott. A kamera bezárult, és nem nyílik meg magától. Ha újra előfordul, kikapcsolva marad.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	A kamera ki van kapcsolva. Kapcsold be a Beállítások, Kapcsolat alatt
+Usar la cámara frontal	Első kamera használata
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Magától kikapcsolt: kétszer omlasztotta össze az Android lejátszóját, amelyet a zene is használ
+Apágala si te corta la música	Kapcsold ki, ha megszakítja a zenét

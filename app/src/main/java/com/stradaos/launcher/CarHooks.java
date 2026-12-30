@@ -31,6 +31,7 @@ final class CarHooks {
             for (String b : v.substring(6).split(",")) l.add(new String[]{b.split("=")[0], b.contains("=") ? b.split("=")[1] : ""});
             m.dockList.aaDockSave(l, null);
         } else if ("camara".equals(v)) m.carLinks.camara.show();
+        else if ("camara-cae".equals(v)) m.carLinks.camara.died();                       // como si se cayera el servicio de medios
         else return false;
         return true;
     }

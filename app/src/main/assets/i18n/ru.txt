@@ -2689,3 +2689,10 @@ La última vez que se vio	Когда видели в последний раз
 Tamaño, formato y lo que tardó en salir	Размер, формат и время до появления
 Dirección de la cámara (vacío: buscarla sola)	Адрес камеры (пусто: искать автоматически)
 Escríbela como 192.168.43.20	Введите как 192.168.43.20
+La cámara tumbó el reproductor de Android	Камера обрушила проигрыватель Android
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	Это уже второй раз, и музыка может прерываться. Камера выключена. Чтобы снова её использовать, включите её в «Настройки», «Подключение».
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	Музыка могла на миг прерваться. Камера закрыта и сама не откроется. Если это повторится, она будет выключена.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	Камера выключена. Включите её в «Настройки», «Подключение»
+Usar la cámara frontal	Использовать переднюю камеру
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Выключилась сама: дважды обрушила проигрыватель Android, тот же, что у музыки
+Apágala si te corta la música	Выключите, если она прерывает музыку

@@ -2691,3 +2691,10 @@ La última vez que se vio	A última vez que apareceu
 Tamaño, formato y lo que tardó en salir	Tamanho, formato e quanto demorou para aparecer
 Dirección de la cámara (vacío: buscarla sola)	Endereço da câmera (vazio: procurar sozinha)
 Escríbela como 192.168.43.20	Digite como 192.168.43.20
+La cámara tumbó el reproductor de Android	A câmera derrubou o reprodutor do Android
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	É a segunda vez, e pode cortar a música. A câmera fica desligada. Para usá-la de novo, ligue em Ajustes, Conexão.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	A música pode ter parado por um momento. A câmera foi fechada e não abre sozinha. Se acontecer de novo, fica desligada.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	A câmera está desligada. Ligue em Ajustes, Conexão
+Usar la cámara frontal	Usar a câmera frontal
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Desligou sozinha: derrubou duas vezes o reprodutor do Android, o mesmo da música
+Apágala si te corta la música	Desligue se cortar sua música

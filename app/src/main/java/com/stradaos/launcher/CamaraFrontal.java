@@ -69,6 +69,7 @@ final class CamaraFrontal {
 
     /** Por qué no se puede ver ahora; null si se puede. Sin saber la velocidad cuenta como andando. */
     private String why() {
+        if (m.prefs.getBoolean("camara_off", false)) return "La cámara está apagada. Enciéndela en Ajustes, Conexión";
         if (TwSource.reverse() || ReversaSabida.state() == ReversaSabida.ON) return "En reversa manda la cámara de atrás";
         float v = m.currentKmh();
         return Float.isNaN(v) ? "La cámara se ve con el carro quieto, y ahora no se sabe la velocidad" : v >= MOVING ? "La cámara solo se ve con el carro quieto" : null;
@@ -128,7 +129,7 @@ final class CamaraFrontal {
         try {
             final MediaPlayer p = player = new MediaPlayer();
             p.setOnErrorListener(new MediaPlayer.OnErrorListener() { public boolean onError(MediaPlayer x, int what, int extra) {
-                if (mine == turn) fail("error " + what + ", " + extra);
+                if (mine == turn) { if (what == MediaPlayer.MEDIA_ERROR_SERVER_DIED) died(); else fail("error " + what + ", " + extra); }
                 return true;
             } });
             p.setOnVideoSizeChangedListener(new MediaPlayer.OnVideoSizeChangedListener() { public void onVideoSizeChanged(MediaPlayer x, int w, int h) { if (mine == turn) fit(w, h); } });
@@ -171,6 +172,22 @@ final class CamaraFrontal {
         m.prefs.edit().putString("camara_last", size + (cam != null && cam.codec != null ? " · " + cam.codec : "") + " · " + took).apply();
         if (cam != null) m.prefs.edit().putString("camara_ip", cam.ip).putString("camara_path", cam.path == null ? "" : cam.path).apply();
         log("primera imagen en " + ms + " ms, " + size);
+    }
+
+    /**
+     * Se cayó el servicio de medios de Android, el mismo de la música. En Android 12 hay una división por cero al recibir video por UDP
+     * (ARTPConnection::checkRxBitrate): en x86 lo tumba; en ARM, como la unidad, se espera que no. Por si acaso: se cierra, no se reintenta
+     * sola, y a la segunda queda apagada hasta que el dueño la encienda en Ajustes.
+     */
+    void died() {
+        int n = m.prefs.getInt("camara_fell", 0) + 1;
+        boolean off = n >= 2;
+        m.prefs.edit().putInt("camara_fell", n).putBoolean("camara_off", off).apply();
+        log("se cayó el servicio de medios, " + n + (off ? ": queda apagada" : ""));
+        close();
+        new TB(m, Main.dlg()).setTitle("La cámara tumbó el reproductor de Android").setMessage(off
+            ? "Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión."
+            : "La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.").setPositiveButton("Entendido", null).show();
     }
 
     private void fail(String why) {

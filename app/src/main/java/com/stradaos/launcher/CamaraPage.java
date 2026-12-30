@@ -10,6 +10,12 @@ final class CamaraPage {
     static void rows(final Main m, LinearLayout body) {
         final SharedPreferences p = m.prefs;
         LinearLayout c = m.section(body, "Cámara frontal");
+        final boolean off = p.getBoolean("camara_off", false);
+        m.toggle(c, "Usar la cámara frontal", off && p.getInt("camara_fell", 0) > 1 ? "Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música" : "Apágala si te corta la música", !off, new Main.IntCb() { public void on(int i) {
+            p.edit().putBoolean("camara_off", i != 1).remove("camara_fell").apply();
+            m.showSettings(Main.C_CONN);
+        }});
+        if (off) return;
         m.row(c, "Ver la cámara", "Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto", null, new Runnable() { public void run() { m.carLinks.camara.show(); } });
         String typed = p.getString("camara_url", ""), ip = p.getString("camara_ip", "");
         m.row(c, "Dirección de la cámara", "La busca sola. Escríbela solo si no la encuentra", typed.length() > 0 ? typed : ip.length() > 0 ? ip : I18n.t("Automática"),

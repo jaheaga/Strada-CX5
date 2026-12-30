@@ -2667,3 +2667,10 @@ La última vez que se vio	Ostatnio widziana
 Tamaño, formato y lo que tardó en salir	Rozmiar, format i czas do pojawienia się
 Dirección de la cámara (vacío: buscarla sola)	Adres kamery (puste: szukaj samodzielnie)
 Escríbela como 192.168.43.20	Wpisz jak 192.168.43.20
+La cámara tumbó el reproductor de Android	Kamera zawiesiła odtwarzacz Androida
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	To już drugi raz i może przerywać muzykę. Kamera zostaje wyłączona. Aby jej użyć, włącz ją w Ustawienia, Połączenie.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	Muzyka mogła na chwilę przestać grać. Kamera się zamknęła i sama się nie otworzy. Jeśli to się powtórzy, zostanie wyłączona.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	Kamera jest wyłączona. Włącz ją w Ustawienia, Połączenie
+Usar la cámara frontal	Używaj kamery przedniej
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Wyłączyła się sama: dwa razy zawiesiła odtwarzacz Androida, ten sam co muzyki
+Apágala si te corta la música	Wyłącz ją, jeśli przerywa muzykę

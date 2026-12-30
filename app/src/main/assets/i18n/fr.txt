@@ -2688,3 +2688,10 @@ La última vez que se vio	La dernière fois qu'elle a été vue
 Tamaño, formato y lo que tardó en salir	Taille, format et temps d'apparition
 Dirección de la cámara (vacío: buscarla sola)	Adresse de la caméra (vide : recherche automatique)
 Escríbela como 192.168.43.20	Saisis-la comme 192.168.43.20
+La cámara tumbó el reproductor de Android	La caméra a fait planter le lecteur d'Android
+Es la segunda vez, y puede cortar la música. La cámara queda apagada. Si quieres volver a usarla, enciéndela en Ajustes, Conexión.	C'est la deuxième fois, et cela peut couper la musique. La caméra est désactivée. Pour la réutiliser, active-la dans Réglages, Connexion.
+La música pudo cortarse un momento. La cámara se cerró y no se vuelve a abrir sola. Si pasa otra vez, queda apagada.	La musique a pu se couper un instant. La caméra s'est fermée et ne se rouvrira pas seule. Si cela se reproduit, elle sera désactivée.
+La cámara está apagada. Enciéndela en Ajustes, Conexión	La caméra est désactivée. Active-la dans Réglages, Connexion
+Usar la cámara frontal	Utiliser la caméra avant
+Se apagó sola: tumbó dos veces el reproductor de Android, el mismo de la música	Désactivée d'elle-même : elle a fait planter deux fois le lecteur d'Android, celui de la musique
+Apágala si te corta la música	Désactive-la si elle coupe ta musique
