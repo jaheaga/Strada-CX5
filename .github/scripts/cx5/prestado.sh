@@ -12,9 +12,12 @@ texto "Escoger el PIN" 3; foto prestado-pin 0; marca 4071 2; pagina "pide el PIN
 marca 4071 2; marca 4071 6; foto prestado-inicio 0
 es 'prestado=true nombre=0 etiqueta=0 recientes=0 favoritos=0 casa=false ruta=false' "prestado: nada personal a la vista"
 hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador no trae los lugares del dueño" "" "inventad|Toca para guardar GPS"; adb shell input keyevent BACK; adb shell input keyevent HOME; sleep 4
-tapado() { adb logcat -d -s StradaPrestado:I | grep -q 'no se abre com.tw.bt' && arriba | grep -q "$P" && echo "BIEN  | prestado: $1 no abre la app de Bluetooth de fábrica" | tee -a "$R" || echo "FALLA | prestado: $1 | $(arriba)" | tee -a "$R"; }
-adb logcat -c; toca 41 289 1; foto prestado-bluetooth 0; tapado "el botón de la barra"
-hook cajon 4; adb logcat -c; toca 488 190 2; tapado "el cajón"; adb shell pidof com.tw.bt >/dev/null && echo "BIEN  | prestado: esa app sigue trabajando por detrás" >> "$R" || echo "FALLA | prestado: com.tw.bt ya no está" | tee -a "$R"
+# desde el cajón: nombre, dónde está y si se abre
+abre() { hook cajon 4; adb logcat -c; toca $2 $3 3; local n=$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'no se abre .*' | tail -1) f=$(arriba | sed 's/.*u0 //; s/}.*//')
+  if [ "$4" = no ]; then [ -n "$n" ] && echo "$f" | grep -q "$P"; else [ -z "$n" ] && ! echo "$f" | grep -q "$P/"; fi && echo "BIEN  | prestado, $1: $4 | $n $f" | tee -a "$R" || echo "FALLA | prestado, $1 (debía: $4) | $n $f" | tee -a "$R"; adb shell input keyevent HOME; sleep 3; }
+adb logcat -c; toca 41 289 1; foto prestado-bluetooth 0; adb logcat -d -s StradaPrestado:I | grep -q 'no se abre com.tw.bt' && echo "BIEN  | prestado: el botón de la barra no abre la app de Bluetooth" | tee -a "$R" || echo "FALLA | prestado: el botón de Bluetooth la abrió" | tee -a "$R"
+hook cajon 4; foto prestado-cajon 0; abre Bluetooth 488 190 no; abre Archivos 175 190 no; abre Mensajes 1114 190 no; abre Contactos 175 319 no; abre Galería 801 319 no; abre Teléfono 488 448 no; abre Navegador 1427 448 no; abre "YouTube Music" 1740 448 si
+adb shell pidof com.tw.bt >/dev/null && echo "BIEN  | prestado: la de Bluetooth sigue trabajando por detrás" >> "$R" || echo "FALLA | prestado: com.tw.bt ya no está" | tee -a "$R"
 hook cajon 4; adb logcat -c; toca 1114 448 4; adb logcat -d -s StradaVentana:I | grep -q 'abrir com.waze' && echo "BIEN  | prestado: Waze se abre igual" | tee -a "$R" || echo "FALLA | prestado: Waze no abrió | $(arriba)" | tee -a "$R"; adb shell input keyevent HOME; sleep 3
 toca $STRADA 4; foto prestado-ajustes 0; pagina "el botón Strada solo muestra el préstamo" "El carro está prestado|Terminar con el PIN" "Personalización|Tu nombre|Prueba|ABC123"
 for p in 1 2 6 9 10 13 14; do hook ajustes:$p 2; ui > /tmp/a.xml; grep -q 'El carro está prestado' /tmp/a.xml && ! grep -qE 'Personalización|Copia de seguridad|Tu nombre' /tmp/a.xml || echo "FALLA | prestado: la página $p de Ajustes se abrió" | tee -a "$R"; done; echo "BIEN  | prestado: ninguna página de Ajustes se abre por su gancho (las fallas van arriba)" >> "$R"
