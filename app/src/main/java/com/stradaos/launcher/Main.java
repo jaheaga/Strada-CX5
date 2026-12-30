@@ -102,7 +102,7 @@ public class Main extends Activity {
     private final List<ResolveInfo> apps = new ArrayList<ResolveInfo>();
     private final HashMap<String, Bitmap> iconCache = new HashMap<String, Bitmap>();
 
-    FrameLayout root;
+    private FrameLayout root;
     FrameLayout board;
     FrameLayout drawer;
     float s = 1f;
@@ -138,7 +138,7 @@ public class Main extends Activity {
     private boolean tallPlayer;
     /** Escala de 1024x600 para Ajustes, el cajón y sus ventanas: con la barra lateral el inicio se agranda, pero
      *  esas pantallas deben conservar su tamaño (en un S23 con barra lateral Ajustes quedaba cortado arriba). */
-    float uiS = 1f;
+    private float uiS = 1f;
     static final int[] SIM_W = {0, 1024, 1280, 1920, 2000, 1280, 768, 1080, 768};
     static final int[] SIM_H = {0, 600, 720, 720, 1200, 480, 1024, 1920, 880};   // 8: tipo Tesla con barra de clima (casi cuadrada)
 
@@ -163,7 +163,7 @@ public class Main extends Activity {
     private Nav.ManeuverView navTurnIc, topNavIc;
     private Nav.LaneStripView navLaneView;
     private TextView navDistTv, navStepTv, navEtaTv, speedSignTv, camBadgeTv, topNavDistTv;
-    final List<Nav.Place> pendingStops = new ArrayList<Nav.Place>();
+    private final List<Nav.Place> pendingStops = new ArrayList<Nav.Place>();
     private LiveMapView liveMap;
     private MediaWatcher mediaWatcher;
     private Hcn hcn;   // pantallas HCN / Hengchen (issue #5)
@@ -15389,7 +15389,7 @@ public class Main extends Activity {
             .show();
     }
 
-    void stopInternalNav() {
+    private void stopInternalNav() {
         Nav.stop(this);
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         updateNavHud();
@@ -18245,7 +18245,7 @@ public class Main extends Activity {
     private String settingsScrollSub = "";
     private int settingsPendingY = -1;   // posición por restaurar en una página que aún no se ha acomodado
 
-    void closeSettings() {
+    private void closeSettings() {
         settingsCat = -1;
         styleTab = -1;
         styleFlip.clear();
@@ -18670,6 +18670,11 @@ public class Main extends Activity {
     void playIconLook() { updatePlayIcon(); }
     void trackLook(NowPlaying.Track t) { showTrack(t); }
     boolean homeBusy() { return winBusy(); }
+    FrameLayout rootBox() { return root; }
+    float uiScale() { return uiS; }
+    void leaveSettings() { closeSettings(); }
+    String screenName() { return linkName(); }
+    static Bitmap qr(String text, int size) { return qrBitmap(text, size); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
@@ -21368,7 +21373,7 @@ public class Main extends Activity {
             .show();
     }
 
-    static Bitmap qrBitmap(String text, int size) {
+    private static Bitmap qrBitmap(String text, int size) {
         io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(text, io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
         int border = 2, n = q.size + border * 2;
         int scale = Math.max(1, size / n);
@@ -22546,7 +22551,7 @@ public class Main extends Activity {
             .show();
     }
 
-    void closeDrawer() {
+    private void closeDrawer() {
         if (drawer != null) {
             root.removeView(drawer);
             drawer = null;
@@ -23356,7 +23361,7 @@ public class Main extends Activity {
 
     private boolean phoneOn() { return prefs.getBoolean("link_on", false); }
 
-    String linkName() {
+    private String linkName() {
         String car = prefs.getString("car_name", "");
         return car == null || car.trim().length() == 0 || "Mi vehículo".equals(car) ? "StradaAuto" : "StradaAuto · " + car.trim();
     }

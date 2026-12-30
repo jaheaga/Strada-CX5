@@ -43,10 +43,10 @@ final class MovilPage {
         final MovilClaves.Phone o = MovilClaves.offer();
         LinearLayout row = new LinearLayout(m);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = (int) (22 * m.uiS), side = (int) (250 * m.uiS);
+        int pad = (int) (22 * m.uiScale()), side = (int) (250 * m.uiScale());
         row.setPadding(pad, pad / 2, pad, pad / 2);
         ImageView qr = new ImageView(m);
-        Bitmap b = Main.qrBitmap(MovilClaves.link(o, m.linkName()), side);
+        Bitmap b = Main.qr(MovilClaves.link(o, m.screenName()), side);
         qr.setImageBitmap(b);
         qr.setScaleType(ImageView.ScaleType.FIT_CENTER);
         qr.setContentDescription(I18n.t("Código para emparejar"));
@@ -55,7 +55,7 @@ final class MovilPage {
         says.setOrientation(LinearLayout.VERTICAL);
         says.setPadding(pad, 0, 0, 0);
         float keep = m.s;
-        m.s = m.uiS;
+        m.s = m.uiScale();
         final TextView left;
         try {
             line(m, says, "Agregar un celular", 21, Main.TEXT, true);
