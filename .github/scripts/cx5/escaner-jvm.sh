@@ -117,9 +117,9 @@ public class Escaner {
   Context c=new Context();c.prefs=(SharedPreferences)mock(SharedPreferences.class);
   Obd.start(c);
   ok("simulated car is live",until(8000,()->Obd.status==Obd.LIVE&&Obd.RPM.has()&&Obd.INTAKE.has()&&Obd.MAF.has()));
-  Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("not lent: a serious alert beeps",Beep.n==1);
+  values.put("obd_voice",true);Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("not lent: a serious alert beeps",Beep.n==1);
   Field lent=Prestado.class.getDeclaredField("on");lent.setAccessible(true);lent.set(null,true);Obd.say("prueba2",Obd.CRIT,"x");ok("lent: nothing sounds",Beep.n==1);
-  lent.set(null,false);Obd.say("prueba3",Obd.WARN,"x");ok("given back: sounds again",Beep.n==2);Fyt.yes=false;
+  lent.set(null,false);Obd.say("prueba3",Obd.WARN,"x");ok("given back: sounds again",Beep.n==2);Fyt.yes=false;values.remove("obd_voice");
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
   Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
   Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
