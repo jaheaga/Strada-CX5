@@ -45,6 +45,7 @@ class TemaProvider {static int told; static void lentChanged(Context c){told++;}
 class Guard {static void log(String s){throw new RuntimeException(s);}}
 public class Check {
  static int n;
+ static StackTraceElement at(String c,String m){return new StackTraceElement("com.stradaos.launcher."+c,m,"",1);}
  static void ok(String msg, boolean status){if(!status) throw new AssertionError(msg);System.out.println(++n+" PASS "+msg);}
  /** Como si Android cerrara la app: se pierde lo que estaba en memoria y se vuelve a leer del archivo. */
  static void restart() throws Exception {for(String f:new String[]{"p"}){java.lang.reflect.Field x=Prestado.class.getDeclaredField(f);x.setAccessible(true);x.set(null,null);}
@@ -65,15 +66,16 @@ public class Check {
   ok("the fifth makes it wait a minute",Prestado.tryPin(c,"9999")==Prestado.WRONG&&Prestado.holdMs(c)==60000);
   ok("while waiting not even the right PIN is looked at",Prestado.tryPin(c,"4071")==Prestado.HOLD&&Prestado.on(c));
   restart();SystemClock.now+=30000;ok("closing the app does not shorten it",Prestado.holdMs(c)==30000);
-  SystemClock.now=1000;ok("restarting the unit starts the wait again",Prestado.holdMs(c)==60000);
-  SystemClock.now+=60000;ok("after waiting, one more try and a longer wait",Prestado.holdMs(c)==0&&Prestado.tryPin(c,"1111")==Prestado.WRONG&&Prestado.holdMs(c)==120000);
+  restart();SystemClock.now=1000;ok("restarting the unit goes on from what was left, counting only since it is on",Prestado.holdMs(c)==29000);
+  for(int i=0;i<20;i++){restart();SystemClock.now=0;Prestado.holdMs(c);}ok("restarting again and again does not shorten it",Prestado.holdMs(c)==29000&&Prestado.tryPin(c,"4071")==Prestado.HOLD);
+  SystemClock.now+=29000;ok("after waiting, one more try and a longer wait",Prestado.holdMs(c)==0&&Prestado.tryPin(c,"1111")==Prestado.WRONG&&Prestado.holdMs(c)==120000);
   long max=0;for(int i=0;i<12;i++){SystemClock.now+=Prestado.holdMs(c);Prestado.tryPin(c,"2222");max=Math.max(max,Prestado.holdMs(c));}
-  ok("never more than an hour",max==3600000);
+  ok("never more than ten minutes",max==600000);
   CarTrip.reset(main);
   CarTrip.add(main,100);for(int i=0;i<60;i++){SystemClock.now+=10000;CarTrip.add(main,150);}
   SystemClock.now+=3600000;CarTrip.add(main,150);for(int i=0;i<30;i++){SystemClock.now+=10000;CarTrip.add(main,150);}
   SystemClock.now+=25000;CarTrip.add(main,1);restart();
-  SystemClock.now+=3600000;ok("the right PIN ends it",Prestado.tryPin(c,"4071")==Prestado.OK&&!Prestado.on(c)&&TemaProvider.told==2);
+  SystemClock.now+=600000;ok("the right PIN ends it",Prestado.tryPin(c,"4071")==Prestado.OK&&!Prestado.on(c)&&TemaProvider.told==2);
   Prestado.Summary s=Prestado.takeSummary(c);
   ok("summary: 2 trips, 13,8 km, 15 min",s.trips==2&&Math.abs(s.km-13.751f)<0.01&&s.ms/60000==15);
   ok("told only once",Prestado.takeSummary(c)==null);
@@ -83,6 +85,14 @@ public class Check {
   CarTrip.add(main,500);ok("driving afterwards is not counted",!c.files.get("prestado").containsKey("m"));
   ok("whose phone: no by default",Prestado.start(c,null)&&!Prestado.guest(c));Prestado.end(c);
   ok("the borrower's phone: for this loan, also after a restart",Prestado.start(c,null,true)&&Prestado.guest(c));restart();ok("kept",Prestado.guest(c));Prestado.end(c);ok("over: back to no, and the next one starts with no",!Prestado.guest(c)&&Prestado.start(c,null)&&!Prestado.guest(c));Prestado.end(c);Prestado.takeSummary(c);
+  java.util.Set<String> has=new java.util.HashSet<String>();for(java.lang.reflect.Method x:Main.class.getDeclaredMethods())has.add("Main."+x.getName());for(java.lang.reflect.Method x:PinPad.class.getDeclaredMethods())has.add("PinPad."+x.getName());
+  for(String l:new String[]{"OPEN","ALONE"}){java.lang.reflect.Field f=PrestadoPuerta.class.getDeclaredField(l);f.setAccessible(true);for(String x:(String[])f.get(null))if(!has.contains(x))throw new AssertionError("ya no existe "+x);}ok("every window of the lists still exists",true);
+  StackTraceElement d=at("Dlg","show"),t=at("TB","show");
+  ok("the search opens; the photo, maintenance, app menus and a tap inside a window do not",PrestadoPuerta.opens(PrestadoPuerta.who(new StackTraceElement[]{d,t,at("Main","openNavSearch")}))
+   &&!PrestadoPuerta.opens(PrestadoPuerta.who(new StackTraceElement[]{d,t,at("Main","photoMenu"),at("Main","openNavSearch")}))
+   &&!PrestadoPuerta.opens("Main.taskMenu")&&!PrestadoPuerta.opens("Main.dockMenu")&&!PrestadoPuerta.opens("Main.openDrawer0")&&!PrestadoPuerta.opens("Main$12.onLongClick")&&!PrestadoPuerta.opens(""));
+  for(String x:new String[]{"com.dofun.carsetting","com.dofun.market","com.tw.carapps","com.tw.twfileexplore","com.android.settings","com.syu.settings","com.sprd.engineermode","com.android.packageinstaller"})if(!PrestadoApps.byName(x))throw new AssertionError("se abre "+x);
+  for(String x:new String[]{"com.waze","com.google.android.apps.maps","com.tw.radio","com.tw.music","com.tw.eq","com.navimods.radio","com.topwayllamadas.app","com.zjinnova.zlink"})if(PrestadoApps.byName(x))throw new AssertionError("no se abre "+x);ok("hidden by name: settings, stores and files of each brand; maps, radio and music are not",true);
   Prestado.start(c,null);Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
  }
 }

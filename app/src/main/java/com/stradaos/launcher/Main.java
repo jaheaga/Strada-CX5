@@ -9819,6 +9819,7 @@ public class Main extends Activity {
     // ── elegir la app ──
 
     private void hlPick(final int k) {
+        if (PrestadoPuerta.stops(this)) return;   // fork
         if (hlTray != null || (hlWin != null && hlWin.busy())) return;
         final float q = hlZ.q;
         float bw = Math.min(hlZ.W - 24, 494), bh = Math.min(hlZ.bot - 12, 392);
@@ -10815,6 +10816,7 @@ public class Main extends Activity {
 
     /** Elegir el fondo (9 incluidos o una imagen propia), el vidrio, cuánto se oscurece el fondo y el modo. */
     private void mirageWallDialog() {
+        if (PrestadoPuerta.stops(this)) return;   // fork
         if (!(premium && Prem.mirage())) return;
         final float keep = s;
         s = uiS;

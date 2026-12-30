@@ -35,12 +35,23 @@ final class PrestadoPage {
         if ("fila".equals(v)) start(m);
         else if ("pin".equals(v)) finish(m);
         else if ("escoger".equals(v)) choose(m, false);
+        else if ("menus".equals(v)) menus(m);
         else if ("andar".equals(v)) for (int i = 0; i < 3; i++) Prestado.rode(4200, 11 * 60000L, i == 1);
         else if (v.startsWith("fin=")) { if (Prestado.tryPin(m, v.substring(4)) == Prestado.OK) { changed(m); summary(m); } }
         else if (Prestado.start(m, "otra".equals(v) ? null : v)) changed(m);
         android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m).length() + " etiqueta=" + Prestado.tag(m).length()
             + " recientes=" + Nav.recents(m).size() + " favoritos=" + Nav.favorites(m).size() + " casa=" + (Nav.savedPlace(m, "nav_home") != null) + " ruta=" + (Nav.active != null)
             + " invitado=" + Prestado.guest(m) + " espera=" + (Prestado.holdMs(m) + 999) / 1000);
+    }
+
+    /** Pide las ventanas que cambian algo y anota cuáles se abrieron: sin prestar, todas; prestado, ninguna. */
+    private static void menus(final Main m) {
+        String[] name = {"foto", "escoger foto", "app de música", "botón de la barra"};
+        Runnable[] open = {new Runnable() { public void run() { m.carPhotoMenu(); } }, new Runnable() { public void run() { m.carPhotoPick(); } },
+            new Runnable() { public void run() { m.pickFor("music_app", "Música"); } }, new Runnable() { public void run() { m.dockList.aaDockMenu(0, null); } }};
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < open.length; i++) { int n = Dlg.open; open[i].run(); s.append(i > 0 ? ", " : "").append(name[i]).append(Dlg.open > n ? " abre" : " cerrada"); }
+        android.util.Log.i("StradaPrestado", "ventanas: " + s);
     }
 
     // ── empezar ──
@@ -138,8 +149,23 @@ final class PrestadoPage {
             int r = Prestado.tryPin(m, pin);
             if (r == Prestado.OK) { changed(m); summary(m); return null; }
             String w = hold(m);
+            if (w != null) watch(m);
             return w != null ? w : I18n.t("Ese no es");
         } });
+    }
+
+    /** Mientras haya que esperar, se guarda cada 15 s cuánto falta: si se apaga la unidad, no empieza de nuevo. */
+    static void watch(final Main m) {
+        if (watching || !Prestado.on(m) || Prestado.holdMs(m) <= 0) return;
+        watching = true;
+        m.h.postDelayed(new Runnable() { public void run() { watching = false; watch(m); } }, 15000);
+    }
+
+    private static boolean watching;
+
+    /** StradaAuto vuelve a estar a la vista: el resumen que falte, si el préstamo lo terminó el celular. */
+    static void back(final Main m) {
+        m.h.postDelayed(new Runnable() { public void run() { if (!m.isFinishing() && m.hasWindowFocus() && !Prestado.on(m)) summary(m); } }, 1500);
     }
 
     private static String hold(Main m) {
