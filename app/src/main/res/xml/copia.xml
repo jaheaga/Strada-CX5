@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fork: qué no entra en la copia automática de Android ni en «adb backup», de Android 6 a 11. Desde el 12 manda copia_android12.xml: los dos
+  tienen que decir lo mismo. Sin ningún «include», todo lo demás se copia como siempre: si se agrega uno, deja de copiarse el resto.
+  prestado.xml: la huella del PIN y si el carro está prestado. El .bak es el que Android deja un instante mientras lo guarda.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="prestado.xml"/>
+    <exclude domain="sharedpref" path="prestado.xml.bak"/>
+</full-backup-content>

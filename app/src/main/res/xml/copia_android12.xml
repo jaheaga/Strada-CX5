@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: lo mismo que copia.xml, desde Android 12. La nube y el paso directo a otro aparato van por separado: sin su parte, copia todo. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="prestado.xml"/>
+        <exclude domain="sharedpref" path="prestado.xml.bak"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="prestado.xml"/>
+        <exclude domain="sharedpref" path="prestado.xml.bak"/>
+    </device-transfer>
+</data-extraction-rules>
