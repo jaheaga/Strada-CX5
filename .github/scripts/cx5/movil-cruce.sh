@@ -30,4 +30,10 @@ all="$tmp/out:$CLASES:$tmp/nucleo.jar:$libs:$cache/json.jar:$SDK_JAR"
 javac -cp "$all" -d out ./*.java
 kt -Xfriend-paths="$tmp/nucleo.jar" -cp "$all" -d cruce.jar "$here/movil-cruce.kt" $(find simulador/src/main -name '*DeMentira.kt')
 test -f cruce.jar || { echo "la prueba cruzada no compila contra esa versión"; exit 1; }
-java -Xmx300m -cp "cruce.jar:$all:$cache/kotlinc/lib/kotlin-stdlib.jar" com.stradaos.launcher.Movil_cruceKt "$here/movil-falso.py"
+uno() { java -Xmx200m -cp "cruce.jar:$all:$cache/kotlinc/lib/kotlin-stdlib.jar" com.stradaos.launcher.Movil_cruceKt "$here/movil-falso.py" "$1"; }
+mal=0
+uno todo || mal=1
+echo "== 75 segundos de silencio, cada caso por su lado"
+uno nucleo-quieto > a.txt & A=$!; B=0; uno --callado > b.txt || B=1; wait $A || mal=1; [ $B = 0 ] || mal=1; uno --viejo > c.txt || mal=1
+grep -hE '^(BIEN|FALLA)' a.txt b.txt c.txt
+exit $mal

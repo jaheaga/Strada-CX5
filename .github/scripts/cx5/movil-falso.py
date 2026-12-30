@@ -1,5 +1,5 @@
 """Un celular de mentira con StradaMobile (protocolo v1), para el emulador: movil-falso.py QR NOMBRE.
-Escribe lo que oye en la salida y manda lo que le llega por la entrada, un mensaje por renglón: tipo {json}."""
+Escribe lo que oye en la salida y manda lo que le llega por la entrada, un mensaje por renglón: tipo {json}. --callado: dice «vivo» y no lo manda; --viejo: ni lo dice."""
 import base64, hashlib, hmac, json, os, socket, struct, sys, threading, time
 from urllib.parse import urlparse, parse_qs
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -26,7 +26,7 @@ def sirve(s):
     c = os.urandom(32); salt = base64.urlsafe_b64decode(h['azar'] + '=') + c   # primero el de la pantalla, que es quien llama
     manda(s, json.dumps({'v': 1, 'id': ID, 'azar': base64.urlsafe_b64encode(c).decode().rstrip('=')}).encode())
     now.update(s=s, n=0, out=hkdf(b'stradamobile v1 c>a', salt), lock=threading.Lock()); inn = hkdf(b'stradamobile v1 a>c', salt); got = 0
-    dame('hola', {'app': 'StradaMobile', 'version': '0.0', 'nombre': sys.argv[2], 'funciones': ['vivo']})
+    dame('hola', {'app': 'StradaMobile', 'version': '0.0', 'nombre': sys.argv[2], 'funciones': [] if '--viejo' in sys.argv else ['vivo']})
     while True:
         m = json.loads(AESGCM(inn).decrypt(struct.pack('>IQ', 0, got), trama(s), None)); got += 1
         if m['t'] != 'vivo': dice('oye', m['t'], json.dumps(m['d'], ensure_ascii=False, sort_keys=True))
@@ -39,6 +39,7 @@ def teclas():
 def late():
     while True:
         time.sleep(20)
+        if '--callado' in sys.argv or '--viejo' in sys.argv: continue
         try: dame('vivo', {})
         except Exception: pass
 threading.Thread(target=teclas, daemon=True).start(); threading.Thread(target=late, daemon=True).start()

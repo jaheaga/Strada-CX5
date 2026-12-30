@@ -16,7 +16,7 @@ vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -
 V=$(vol); dile 'volumen {"paso":-1}'; W=$(vol); [ -n "$V" ] && [ "$W" = $((V-1)) ]; mira $? "volumen: un paso menos ($V a $W)"; dile 'volumen {"paso":1}'; dile 'volumen {"paso":50}'; oyo 'oye no .*ilegible' && [ "$(vol)" = "$V" ]; mira $? "volumen: solo de a un paso"
 adb logcat -c; dile 'musica {"orden":"siguiente"}'; oyo 'oye listo' && adb logcat -d -s TWSIM:I | grep -q 'llega al celular: 25'; mira $? "música: siguiente"
 dile 'reunion {"app":"Zoom","titulo":"Reunión inventada","activa":true}'; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[1, Zoom, Reunión inventada\]'; mira $? "el nombre de la reunión queda para StradaCaller"
-dile 'mensaje {"id":"1","app":"x","de":"y","texto":"z"}'; oyo 'oye no .*todavia no'; mira $? "lo que falta lo dice"
+dile 'mensaje {"id":"1","app":"x","de":"y","texto":"z"}'; oyo 'oye no .*todavia no'; mira $? "lo que falta lo dice"; dile 'archivo {"id":"1","nombre":"../../x.apk","tamano":3,"sha256":"0","parte":0,"partes":1,"datos":"AAAA"}'; oyo 'oye no .*apagada'; mira $? "todavía no recibe archivos, y lo dice"
 dile 'seguros {"abrir":true}'; dile 'carro {"orden":"luces"}'; ! oyo 'oye (listo|no)'; mira $? "una orden inventada al carro se ignora"
 hook movil-andar 2; hook movil-andar:otro 2; hook movil-andar:otro 2
 adb shell input keyevent KEYCODE_SLEEP; sleep 4; grep -q 'oye apagando .*"estado"' "$OUT/movil.txt" && [ "$(grep -c 'oye viaje' "$OUT/movil.txt")" -ge 3 ]; mira $? "al apagarse la pantalla manda los viajes y el estado"; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5

@@ -96,6 +96,23 @@ final class Prestado {
         return Math.max(0, hold - (now - at));
     }
 
+    /**
+     * Lo pide un celular ya identificado. null = quedó como lo pidió; si no, la razón. Si ya hay un PIN en la pantalla sirve ese, y el que
+     * llegue no se mira. El PIN nunca se escribe en un registro.
+     */
+    static synchronized String asked(Context c, String phone, boolean lend, String pin) {
+        if (lend == on(c)) return null;
+        if (!lend) {
+            if (!canEnd(c, phone)) return "otro celular";
+            end(c);
+            return null;
+        }
+        if (hasPin(c)) pin = null;
+        else if (pin.length() == 0) return "sin pin";
+        else if (!valid(pin)) return "ilegible";
+        return start(c, pin, phone, true) ? null : "fallo";
+    }
+
     /** Además del PIN: el celular que lo pidió o, si se empezó en la pantalla, uno emparejado desde antes. */
     static synchronized boolean canEnd(Context c, String phone) { return on(c) && has("ends", phone); }
 

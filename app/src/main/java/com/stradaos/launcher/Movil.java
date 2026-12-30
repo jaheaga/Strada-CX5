@@ -82,7 +82,8 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
     /** null = hecho; si no, la razón. */
     private String act(String id, String t, JSONObject d) {
         if ("reunion".equals(t)) { MovilReunion.set(c, d.optBoolean("activa"), MovilConexion.clean(d.optString("app", "")), MovilConexion.clean(d.optString("titulo", ""), 120)); return null; }
-        if ("mensaje".equals(t) || "archivo".equals(t)) return "todavia no";
+        if ("mensaje".equals(t)) return "todavia no";
+        if ("archivo".equals(t)) return "apagada";     // aquí todavía no se reciben archivos
         boolean known = "destino".equals(t) || "musica".equals(t) || "volumen".equals(t) || "prestado".equals(t);
         if (!known) return IGNORED;
         Main m = screen;
@@ -107,21 +108,14 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         return null;
     }
 
-    /** Si ya hay un PIN en la pantalla, sirve ese y el que llegue no se mira. El PIN nunca se escribe en un registro. */
     private static String lend(Main m, String id, JSONObject d) {
-        boolean on = d.optBoolean("si");
-        if (on == Prestado.on(m)) return null;
-        if (!on) {
-            if (!Prestado.canEnd(m, id)) return "otro celular";
-            Prestado.end(m);
-        } else {
-            String pin = Prestado.hasPin(m) ? null : d.optString("pin", "");
-            if (pin != null && !Prestado.valid(pin)) return pin.length() == 0 ? "sin pin" : "ilegible";
-            if (!Prestado.start(m, pin, id, true)) return "fallo";
+        boolean was = Prestado.on(m);
+        String no = Prestado.asked(m, id, d.optBoolean("si"), d.optString("pin", ""));
+        if (Prestado.on(m) != was) {
+            PrestadoPage.changed(m);
+            if (was) PrestadoPage.summary(m);
         }
-        PrestadoPage.changed(m);
-        if (!on) PrestadoPage.summary(m);
-        return null;
+        return no;
     }
 
     public void cambio() { h.post(new Runnable() { public void run() { if (MovilConexion.connected() == null) MovilReunion.set(c, false, "", ""); else MovilViajes.open(c); if (onChange != null) onChange.run(); } }); }
