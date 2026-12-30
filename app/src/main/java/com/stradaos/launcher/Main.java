@@ -2734,7 +2734,7 @@ public class Main extends Activity {
     }
 
     /** Fork: también se cuenta para el viaje de la tarjeta del carro, aunque no haya mantenimientos por kilómetros. */
-    private boolean odoOrTrip() { return odoNeeded() || premium && Prem.aauto() && carCardData.aaCarCard != null; }
+    private boolean odoOrTrip() { return odoNeeded() || Movil.paired(this) || premium && Prem.aauto() && carCardData.aaCarCard != null; }
 
     /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
     private void odoAdd(float d) {
@@ -18679,11 +18679,20 @@ public class Main extends Activity {
     @Override public void onUserInteraction() { super.onUserInteraction(); PrestadoPuerta.touch(); }
     boolean maybePhone() { return Tw.present || btState() == 2; }   // en Topway Android no ve el Bluetooth de fábrica: no se sabe
     void leaveSettings() { closeSettings(); }
-    void leaveDrawer() { closeDrawer(); }
-    void endRoute() { pendingStops.clear(); stopInternalNav(); }
-    @Override public void startActivityForResult(Intent i, int code, Bundle o) { if (!PrestadoApps.stops(this, i)) super.startActivityForResult(i, code, o); }
     String screenName() { return linkName(); }
     static Bitmap qr(String text, int size) { return qrBitmap(text, size); }
+    void leaveDrawer() { closeDrawer(); }
+    void endRoute() { pendingStops.clear(); stopInternalNav(); }
+    String mapWindowApp() { return winPkg(); }
+    android.os.Bundle mapWindowOptions() { return winShown && winSent != null ? MapWin.options(winForm(), winSent) : null; }
+    String installedOf(String[] pkgs) { return firstInstalled(pkgs); }
+    void findPlace(String text) { searchNav(text, false, false); }
+    void goTo(Nav.Place p) { startInternalNav(p); }
+    void volumeStep(int by) { cardsVolume(by); }
+    Boolean sounding() { return playingState; }
+    String songTitle() { return curTitle; }
+    String songArtist() { return curArtist; }
+    @Override public void startActivityForResult(Intent i, int code, Bundle o) { if (!PrestadoApps.stops(this, i)) super.startActivityForResult(i, code, o); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }

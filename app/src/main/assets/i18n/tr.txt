@@ -2669,6 +2669,18 @@ También con un botón «Celular» en la barra	Çubuktaki “Telefon” düğmes
 Celular conectado: ábrelo en Ajustes, Conexión	Telefon bağlandı: Ayarlar, Bağlantı bölümünden aç
 Sin probar con StradaAuto	StradaAuto ile denenmedi
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link, StradaOS için yapılmış ayrı bir uygulamadır. StradaAuto'ya bağlandığını henüz doğrulamadık
+No disponible en esta pantalla	Bu ekranda kullanılamıyor
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Android'inde gereken şifreleme yok. Android 5 veya üstü gerekir
+La última vez:	Son kez:
+Agregar un celular	Telefon ekle
+Muestra un código para leerlo con la app StradaMobile	StradaMobile uygulamasıyla okutmak için kod gösterir
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Kaldırırsan bu ekrana artık bağlanamaz. Yeniden kullanmak için başka bir kod okutmak gerekir.
+Código para emparejar	Eşleştirme kodu
+1. Conecta esta pantalla al punto de acceso del celular.	1. Bu ekranı telefonun erişim noktasına bağla.
+2. Abre StradaMobile y lee este código.	2. StradaMobile'ı aç ve bu kodu okut.
+Celular emparejado	Telefon eşleştirildi
+El código se venció. Pide otro	Kodun süresi doldu. Yenisini iste
+Sirve por {}	Geçerlilik: {}
 Prestar el carro	Arabayı ödünç ver
 Presté el carro	Arabayı ödünç verdim
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PIN'ini girene kadar hedeflerini, adını, belgeleri ve ayarları gizler
@@ -2688,12 +2700,19 @@ No se registró ningún recorrido.	Hiç sürüş kaydedilmedi.
 Andando	Sürüş
 Viajes	Yolculuklar
 Carro prestado	Araba ödünçte
+Destino del celular	Telefondan gelen hedef
+un punto en el mapa	haritada bir nokta
+Esa app no pudo abrir el destino	Bu uygulama hedefi açamadı
 Escoge de 4 a 8 números y toca OK	4 ile 8 arası rakam seç ve OK'a dokun
 No coinciden. Escoge de 4 a 8 números y toca OK	Eşleşmiyor. 4 ile 8 arası rakam seç ve OK'a dokun
 Escríbelo y toca OK	Gir ve OK'a dokun
 Prestarlo	Ödünç ver
 Cambiar el PIN	PIN'i değiştir
 Oculto mientras el carro está prestado	Araba ödünçteyken gizli
+Actualiza StradaMobile en el celular y lee el código otra vez.	Telefondaki StradaMobile'ı güncelle ve kodu yeniden okut.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Telefona bak: kodu okut ve sorarsa bu ağa izin ver.
+El celular no aceptó esta pantalla	Telefon bu ekranı kabul etmedi
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	StradaMobile'ı aç. Bu ağa izin vermeni isterse dokun. Yeniden eşleştirmeni isterse telefonu buradan kaldırıp tekrar ekle
 No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Son uygulamaları, Android çubuğunu ve bir aramada kendiliğinden çıkan Bluetooth uygulamasını kapsamaz.\n\nHedeflerini, adını, belgeleri, ayarları ve sana ait şeyleri gösteren uygulamaları gizler.\n\nÖdünç vermeden önce diğer telefonu bağla. 4 ile 8 rakamlı bir PIN ile biter: unutursan StradaAuto verilerini silmen gerekir.
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	StradaAuto'da: hedefler, ad, etiket, belgeler ve ayarlar. Rota durur ve diğer sürücünün gittiği yerler kaydedilmez.\n\nBuradan açılmaz: kişiler, telefon, mesajlar, fotoğraflar, bellekteki videolar ve dosyalar, e-posta, takvim, tarayıcı, Google, uygulama mağazası, kamera uygulaması, StradaOS, Android ayarları ve fabrika Bluetooth uygulaması.\n\nÇalışmaya devam eder: Waze, Haritalar, müzik, radyo ve video uygulamaları. Varsa hesabını gösterir.
 Ver la lista	Listeyi gör
@@ -2701,19 +2720,3 @@ Qué se esconde	Neler gizlenir
 ¿El celular conectado es de quien se lleva el carro?	Bağlı telefon, arabayı alan kişinin mi?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	“Evet” dersen bu kişi StradaCaller'da o telefonun kişilerini ve aramalarını görür.\n\nTelefon seninse ya da bağlı telefon yoksa “Hayır”a dokun.
 Sí, es de esa persona	Evet, onun
-No disponible en esta pantalla	Bu ekranda kullanılamıyor
-Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Android'inde gereken şifreleme yok. Android 5 veya üstü gerekir
-La última vez:	Son kez:
-Agregar un celular	Telefon ekle
-Muestra un código para leerlo con la app StradaMobile	StradaMobile uygulamasıyla okutmak için kod gösterir
-Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Kaldırırsan bu ekrana artık bağlanamaz. Yeniden kullanmak için başka bir kod okutmak gerekir.
-Código para emparejar	Eşleştirme kodu
-1. Conecta esta pantalla al punto de acceso del celular.	1. Bu ekranı telefonun erişim noktasına bağla.
-2. Abre StradaMobile y lee este código.	2. StradaMobile'ı aç ve bu kodu okut.
-Celular emparejado	Telefon eşleştirildi
-El código se venció. Pide otro	Kodun süresi doldu. Yenisini iste
-Sirve por {}	Geçerlilik: {}
-Actualiza StradaMobile en el celular y lee el código otra vez.	Telefondaki StradaMobile'ı güncelle ve kodu yeniden okut.
-Mira el celular: lee el código y, si lo pide, permite esta red.	Telefona bak: kodu okut ve sorarsa bu ağa izin ver.
-El celular no aceptó esta pantalla	Telefon bu ekranı kabul etmedi
-Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	StradaMobile'ı aç. Bu ağa izin vermeni isterse dokun. Yeniden eşleştirmeni isterse telefonu buradan kaldırıp tekrar ekle

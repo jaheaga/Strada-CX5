@@ -1,0 +1,43 @@
+# movil-funciones.sh
+al apagarse la pantalla manda los viajes y el estado
+al irse el celular se borra la reunión
+con PIN, sí
+dos: el celular queda conectado
+dos: el código se lee de la pantalla
+el PIN no queda escrito en la pantalla
+el celular lo termina y recibe el resumen
+el celular presta el carro
+el celular recibe cómo está el carro
+el celular se entera del préstamo
+el nombre de la reunión queda para StradaCaller
+en reversa no se abre nada
+la segunda vez sirve el PIN guardado
+le llega la canción
+lo que falta lo dice
+lo que prestó el celular también termina con el PIN
+música: siguiente
+nada de esto le mandó una orden al carro
+ni con uno de dos números
+prestado no recibe destinos
+se abre una puerta y le llega
+sigue abierta: funciones de StradaMobile
+sin ningún PIN no se presta
+todavía no recibe archivos, y lo dice
+tres viajes, 4,4 km y 12 min
+un destino se abre en Waze
+una dirección escrita también
+una orden inventada al carro se ignora
+uno sin lugar se rechaza
+volumen: solo de a un paso
+volumen: un paso menos
+y Waze sigue en su ventana
+y al quitarla, sí
+de la reunión se pueden pedir solo algunas columnas
+si lo presta el celular, no hay invitado
+sin saber de la reversa no se abre solo
+a los 15 segundos pregunta
+y se abre al tocarlo
+sin decir qué se quiere no se termina el préstamo
+entra la reversa: la pregunta se quita y no se abre nada
+sale la reversa: se abre solo
+cancelado, ya no se abre ni vuelve a preguntar

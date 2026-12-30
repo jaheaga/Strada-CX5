@@ -9,8 +9,14 @@ import android.view.View;
 
 /** Pantalla de las apps simuladas: un mapa dibujado (com.waze), una radio (NavRadio+) o nada, solo enciende la música. */
 public class A extends Activity {
+    /** A dónde le piden ir al mapa simulado. */
+    private void asked(Intent i) { if (i != null && i.getData() != null) android.util.Log.i("TWSIM", "destino " + i.getDataString()); }
+
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); asked(i); }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        asked(getIntent());
         final boolean map = "com.waze".equals(getPackageName());
         if (!map) startForegroundService(new Intent(this, S.class));
         if ("com.navimods.radio".equals(getPackageName())) sendBroadcast(new Intent("cx5.sim").putExtra("fuente", 1));

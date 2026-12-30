@@ -2671,6 +2671,18 @@ También con un botón «Celular» en la barra	バーの「スマホ」ボタン
 Celular conectado: ábrelo en Ajustes, Conexión	スマホ接続済み：設定の「接続」から開けます
 Sin probar con StradaAuto	StradaAutoでは未確認
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS LinkはStradaOS用の別アプリです。StradaAutoに接続できるかはまだ確認していません
+No disponible en esta pantalla	この画面では使えません
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	必要な暗号化がAndroidにありません。Android 5以降が必要です
+La última vez:	前回：
+Agregar un celular	スマホを追加
+Muestra un código para leerlo con la app StradaMobile	StradaMobileアプリで読み取るコードを表示します
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	削除すると、この画面に接続できなくなります。もう一度使うには別のコードを読み取る必要があります。
+Código para emparejar	ペアリング用コード
+1. Conecta esta pantalla al punto de acceso del celular.	1. この画面をスマホのテザリングに接続します。
+2. Abre StradaMobile y lee este código.	2. StradaMobileを開いてこのコードを読み取ります。
+Celular emparejado	スマホをペアリングしました
+El código se venció. Pide otro	コードの期限が切れました。新しいコードを表示してください
+Sirve por {}	残り{}
 Prestar el carro	車を貸す
 Presté el carro	車を貸した
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PINを入力するまで、目的地・名前・書類・設定を隠します
@@ -2690,12 +2702,19 @@ No se registró ningún recorrido.	走行の記録はありません。
 Andando	走行時間
 Viajes	走行回数
 Carro prestado	貸出中
+Destino del celular	スマホからの目的地
+un punto en el mapa	地図上の地点
+Esa app no pudo abrir el destino	このアプリでは目的地を開けませんでした
 Escoge de 4 a 8 números y toca OK	4～8桁の数字を決めてOKをタップ
 No coinciden. Escoge de 4 a 8 números y toca OK	一致しません。4～8桁の数字を決めてOKをタップ
 Escríbelo y toca OK	入力してOKをタップ
 Prestarlo	貸す
 Cambiar el PIN	PINを変更
 Oculto mientras el carro está prestado	貸出中は非表示です
+Actualiza StradaMobile en el celular y lee el código otra vez.	スマホのStradaMobileを更新して、もう一度コードを読み取ってください。
+Mira el celular: lee el código y, si lo pide, permite esta red.	スマホを見てください。コードを読み取り、確認が出たらこのネットワークを許可してください。
+El celular no aceptó esta pantalla	スマホがこの画面を受け付けませんでした
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	StradaMobileを開いてください。このネットワークの許可を求められたらタップします。再ペアリングを求められたら、ここでスマホを削除してもう一度追加してください
 No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	最近使ったアプリ、Androidのバー、着信時に自動で出るBluetoothアプリは対象外です。\n\n目的地、名前、書類、設定、個人の内容が出るアプリを隠します。\n\n貸す前に相手のスマホを接続してください。4～8桁のPINで終了します。忘れるとStradaAutoのデータを消去するしかありません。
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	StradaAuto内：目的地、名前、ラベル、書類、設定。ルートは停止し、借りた人の行き先は保存されません。\n\nここからは開きません：連絡先、電話、メッセージ、写真、メモリ内の動画とファイル、メール、カレンダー、ブラウザ、Google、アプリストア、カメラのアプリ、StradaOS、Androidの設定、純正のBluetoothアプリ。\n\nそのまま使えます：Waze、マップ、音楽、ラジオ、動画アプリ。アカウントがあれば表示されます。
 Ver la lista	一覧を見る
@@ -2703,19 +2722,3 @@ Qué se esconde	隠されるもの
 ¿El celular conectado es de quien se lleva el carro?	接続中のスマホは、車を借りる人のものですか？
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	「はい」にすると、その人はStradaCallerでそのスマホの連絡先と通話を見られます。\n\n自分のスマホの場合、または何も接続されていない場合は「いいえ」をタップしてください。
 Sí, es de esa persona	はい、その人のものです
-No disponible en esta pantalla	この画面では使えません
-Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	必要な暗号化がAndroidにありません。Android 5以降が必要です
-La última vez:	前回：
-Agregar un celular	スマホを追加
-Muestra un código para leerlo con la app StradaMobile	StradaMobileアプリで読み取るコードを表示します
-Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	削除すると、この画面に接続できなくなります。もう一度使うには別のコードを読み取る必要があります。
-Código para emparejar	ペアリング用コード
-1. Conecta esta pantalla al punto de acceso del celular.	1. この画面をスマホのテザリングに接続します。
-2. Abre StradaMobile y lee este código.	2. StradaMobileを開いてこのコードを読み取ります。
-Celular emparejado	スマホをペアリングしました
-El código se venció. Pide otro	コードの期限が切れました。新しいコードを表示してください
-Sirve por {}	残り{}
-Actualiza StradaMobile en el celular y lee el código otra vez.	スマホのStradaMobileを更新して、もう一度コードを読み取ってください。
-Mira el celular: lee el código y, si lo pide, permite esta red.	スマホを見てください。コードを読み取り、確認が出たらこのネットワークを許可してください。
-El celular no aceptó esta pantalla	スマホがこの画面を受け付けませんでした
-Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	StradaMobileを開いてください。このネットワークの許可を求められたらタップします。再ペアリングを求められたら、ここでスマホを削除してもう一度追加してください

@@ -41,6 +41,9 @@ final class MovilConexion {
     /** De dónde sale la dirección del celular y el cable hasta él; en las pruebas, este mismo equipo. */
     interface Red { String puerta(); Socket enchufe() throws IOException; int puerto(); }
 
+    /** El celular contestó «listo» a ese mensaje. */
+    interface Done { void done(); }
+
     static volatile Oyente oyente;
     /** El celular que leyó el código tiene un StradaMobile viejo, que no sabe emparejarse con esta pantalla. */
     static volatile boolean outdated;
@@ -75,16 +78,17 @@ final class MovilConexion {
     /** El celular conectado ahora, o null. */
     static synchronized String connected() { Line l = worker == null ? null : worker.line; return l == null ? null : l.id; }
 
-    static void delete(Context c, String id) {
-        MovilClaves.delete(c, id);
+    static boolean delete(Context c, String id) {
+        if (!MovilClaves.delete(c, id)) return false;
         synchronized (MovilConexion.class) { if (id.equals(connected())) worker.hang(); }
+        return true;
     }
 
     /** Se manda en orden y fuera del hilo de la pantalla; sin celular conectado, no se guarda ni se manda después. */
-    static void send(final String t, final JSONObject d) {
+    static void send(final String t, final JSONObject d, final Done done) {
         final Line l;
         synchronized (MovilConexion.class) { l = worker == null ? null : worker.line; }
-        if (l != null) MAIL.execute(new Runnable() { public void run() { l.post(t, d); } });
+        if (l != null) MAIL.execute(new Runnable() { public void run() { l.post(t, d, done); } });
     }
 
     /** Una sesión: su cable, su cifrado y su cuenta. Lo que se pidió en una nunca puede salir por la siguiente. */
@@ -94,14 +98,18 @@ final class MovilConexion {
         private final OutputStream out;
         private final MovilCifra cifra;
         private long n;
+        private final java.util.Map<Long, Done> waiting = new java.util.HashMap<Long, Done>();   // lo que espera su «listo»
 
         Line(String id, Socket s, OutputStream out, MovilCifra cifra) { this.id = id; this.s = s; this.out = out; this.cifra = cifra; }
 
         /** Sellar y escribir van juntos: el contador tiene que salir en orden. */
-        synchronized void post(String t, JSONObject d) {
+        synchronized void post(String t, JSONObject d, Done done) {
+            if (done != null) waiting.put(n + 1, done);
             try { MovilCifra.write(out, cifra.seal(new JSONObject().put("t", t).put("n", ++n).put("d", d).toString().getBytes("UTF-8"))); }
             catch (Throwable e) { try { s.close(); } catch (IOException ignored) { } }
         }
+
+        synchronized Done answered(long n) { return waiting.remove(n); }
 
         JSONObject read(DataInputStream in) throws Exception { return new JSONObject(new String(cifra.open(MovilCifra.read(in, MovilCifra.MAX)), "UTF-8")); }
     }
@@ -198,7 +206,7 @@ final class MovilConexion {
                 JSONArray does = new JSONArray();
                 if (o != null) for (String x : o.funciones()) does.put(x);
                 does.put("vivo");
-                l.post("hola", new JSONObject().put("app", "StradaAuto").put("version", version).put("funciones", does));
+                l.post("hola", new JSONObject().put("app", "StradaAuto").put("version", version).put("funciones", does), null);
                 JSONObject first = l.read(in);   // aquí demuestra que tiene la clave
                 if (!"hola".equals(first.optString("t"))) return NOT_IT;
                 JSONObject d = first.optJSONObject("d");
@@ -208,7 +216,7 @@ final class MovilConexion {
                     MovilClaves.seen(c, f.id, name.length() > 0 ? name : null);
                     MovilClaves.confirmed(f.id);                    // entró con la guardada: allá también quedó (punto 22)
                 }
-                if (pairing) l.post("vivo", new JSONObject());       // aquí ya quedó guardada (punto 21)
+                if (pairing) l.post("vivo", new JSONObject(), null);   // aquí ya quedó guardada (punto 21)
                 line = l;
                 if (!MovilClaves.has(c, f.id)) return NOT_IT;       // lo quitaron mientras se saludaban: delete() todavía no lo veía conectado
                 met = true;
@@ -216,7 +224,7 @@ final class MovilConexion {
                 s.setSoTimeout(quiet);
                 tell();
                 Thread pulse = pulse(l);
-                try { while (running) hear(f.id, l.read(in)); }
+                try { while (running) hear(l, l.read(in)); }
                 finally { pulse.interrupt(); }
                 return MET;
             } catch (Throwable e) {                             // también lo que haga reventar al lector de JSON
@@ -231,11 +239,17 @@ final class MovilConexion {
             }
         }
 
-        private void hear(String id, JSONObject m) {
+        private void hear(Line l, JSONObject m) {
+            String id = l.id;
             String t = clean(m.optString("t"));                 // lo escribe el celular y puede quedar en el registro de fallos
             if ("vivo".equals(t)) MovilClaves.confirmed(id);    // allá ya quedó guardada (punto 21)
             if ("vivo".equals(t) || "hola".equals(t) || t.length() == 0) return;
             JSONObject d = m.optJSONObject("d");
+            if ("listo".equals(t) || "no".equals(t)) {
+                Done w = l.answered(d == null ? -1L : d.optLong("n", -1));
+                if (w != null && "listo".equals(t)) w.done();
+                return;
+            }
             Oyente o = oyente;
             if (o != null) try { o.mensaje(id, t, m.optLong("n", -1), d == null ? new JSONObject() : d); } catch (RuntimeException e) { Guard.log("StradaMobile, " + t + ": " + e); }
         }
@@ -245,7 +259,7 @@ final class MovilConexion {
         /** Cada 20 s, para notar que el celular se fue sin despedirse. */
         private Thread pulse(final Line l) {
             Thread p = new Thread("stradamobile-vivo") { @Override public void run() {
-                try { while (!l.s.isClosed()) { Thread.sleep(ALIVE); l.post("vivo", new JSONObject()); } } catch (InterruptedException ignored) { }
+                try { while (!l.s.isClosed()) { Thread.sleep(ALIVE); l.post("vivo", new JSONObject(), null); } } catch (InterruptedException ignored) { }
             } };
             p.setDaemon(true);
             p.start();
@@ -254,8 +268,10 @@ final class MovilConexion {
     }
 
     /** El nombre lo escribe el celular: corto y sin caracteres de control. */
-    static String clean(String s) {
+    static String clean(String s) { return clean(s, 40); }
+
+    static String clean(String s, int max) {
         s = s.replaceAll("[\\p{Cntrl}\\u200B-\\u200F\\u202A-\\u202E\\u2066-\\u2069]", " ").trim();
-        return s.length() > 40 ? s.substring(0, 40) : s;
+        return s.length() > max ? s.substring(0, max) : s;
     }
 }

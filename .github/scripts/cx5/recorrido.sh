@@ -307,6 +307,7 @@ tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | y
 hook ajustes:0 3
 . "$(dirname "$0")/pestana.sh"
 . "$(dirname "$0")/movil.sh"
+. "$(dirname "$0")/movil-funciones.sh"
 . "$(dirname "$0")/prestado.sh"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7

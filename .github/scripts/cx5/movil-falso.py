@@ -1,5 +1,5 @@
 """Un celular de mentira con StradaMobile (protocolo v1), para el emulador: movil-falso.py QR NOMBRE.
-Escribe lo que oye en la salida y manda lo que le llega por la entrada, un mensaje por renglón: tipo {json}."""
+Escribe lo que oye en la salida y manda lo que le llega por la entrada, un mensaje por renglón: tipo {json}. --callado: dice «vivo» y no lo manda; --viejo: ni lo dice."""
 import base64, hashlib, hmac, json, os, socket, struct, sys, tempfile, threading, time
 from urllib.parse import urlparse, parse_qs
 from cryptography.hazmat.primitives.asymmetric import ec
@@ -38,11 +38,12 @@ def sirve(s):
     if '--sin-ec' in sys.argv: r.pop('ec', None)      # como el de antes del punto 20
     manda(s, json.dumps(r).encode())
     now.update(s=s, n=0, out=hkdf(b'stradamobile v1 c>a', salt, k), lock=threading.Lock()); inn = hkdf(b'stradamobile v1 a>c', salt, k); got = 0
-    dame('hola', {'app': 'StradaMobile', 'version': '0.0', 'nombre': sys.argv[2], 'funciones': ['vivo']})
+    dame('hola', {'app': 'StradaMobile', 'version': '0.0', 'nombre': sys.argv[2], 'funciones': [] if '--viejo' in sys.argv else ['vivo']})
     while True:
         m = json.loads(AESGCM(inn).decrypt(struct.pack('>IQ', 0, got), trama(s), None)); got += 1
         if got == 1 and 'ec' in h: now['k'] = hkdf(b'stradamobile v1 guardada', salt, k); open(GUARDADA, 'wb').write(now['k']); dame('vivo', {})   # aquí ya quedó guardada
         if m['t'] != 'vivo': dice('oye', m['t'], json.dumps(m['d'], ensure_ascii=False, sort_keys=True))
+        if m['t'] in ('viaje', 'resumenPrestado') and '--sordo' not in sys.argv: dame('listo', {'n': m['n']})
 def teclas():
     for r in sys.stdin:
         t, _, d = r.strip().partition(' ')
@@ -51,6 +52,7 @@ def teclas():
 def late():
     while True:
         time.sleep(20)
+        if '--callado' in sys.argv or '--viejo' in sys.argv: continue
         try: dame('vivo', {})
         except Exception: pass
 threading.Thread(target=teclas, daemon=True).start(); threading.Thread(target=late, daemon=True).start()

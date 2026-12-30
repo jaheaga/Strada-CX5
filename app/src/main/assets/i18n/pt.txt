@@ -2670,6 +2670,18 @@ También con un botón «Celular» en la barra	Também com um botão «Celular»
 Celular conectado: ábrelo en Ajustes, Conexión	Celular conectado: abra em Ajustes, Conexão
 Sin probar con StradaAuto	Não testado com o StradaAuto
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	O StradaOS Link é um app separado, feito para o StradaOS. Ainda não verificamos se ele se conecta ao StradaAuto
+No disponible en esta pantalla	Indisponível nesta tela
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	O Android dela não tem a criptografia necessária. É preciso Android 5 ou mais novo
+La última vez:	Última vez:
+Agregar un celular	Adicionar um celular
+Muestra un código para leerlo con la app StradaMobile	Mostra um código para ler com o app StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Se remover, ele não poderá mais se conectar a esta tela. Para usar de novo é preciso ler outro código.
+Código para emparejar	Código para emparelhar
+1. Conecta esta pantalla al punto de acceso del celular.	1. Conecte esta tela ao ponto de acesso do celular.
+2. Abre StradaMobile y lee este código.	2. Abra o StradaMobile e leia este código.
+Celular emparejado	Celular emparelhado
+El código se venció. Pide otro	O código venceu. Peça outro
+Sirve por {}	Vale por {}
 Prestar el carro	Emprestar o carro
 Presté el carro	Emprestei o carro
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Esconde seus destinos, seu nome, os documentos e os ajustes até você digitar seu PIN
@@ -2689,12 +2701,19 @@ No se registró ningún recorrido.	Nenhum percurso foi registrado.
 Andando	Rodando
 Viajes	Viagens
 Carro prestado	Carro emprestado
+Destino del celular	Destino do celular
+un punto en el mapa	um ponto no mapa
+Esa app no pudo abrir el destino	Esse app não conseguiu abrir o destino
 Escoge de 4 a 8 números y toca OK	Escolha de 4 a 8 números e toque em OK
 No coinciden. Escoge de 4 a 8 números y toca OK	Não coincidem. Escolha de 4 a 8 números e toque em OK
 Escríbelo y toca OK	Digite e toque em OK
 Prestarlo	Emprestar
 Cambiar el PIN	Mudar o PIN
 Oculto mientras el carro está prestado	Oculto enquanto o carro está emprestado
+Actualiza StradaMobile en el celular y lee el código otra vez.	Atualize o StradaMobile no celular e leia o código de novo.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Olhe o celular: leia o código e, se ele pedir, permita esta rede.
+El celular no aceptó esta pantalla	O celular não aceitou esta tela
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Abra o StradaMobile. Se pedir para permitir esta rede, toque. Se pedir para emparelhar de novo, remova o celular aqui e adicione-o outra vez
 No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Não cobre os apps recentes, a barra do Android nem o app de Bluetooth se aparecer sozinho em uma chamada.\n\nEsconde seus destinos, seu nome, os documentos, os ajustes e os apps que mostram coisas suas.\n\nConecte o outro celular antes de emprestar. Termina com um PIN de 4 a 8 números: se esquecer, é preciso apagar os dados do StradaAuto.
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	No StradaAuto: destinos, nome, etiqueta, documentos e ajustes. A rota para e não se salva aonde a pessoa vai.\n\nNão abrem daqui: contatos, telefone, mensagens, fotos, vídeos e arquivos da memória, e-mail, calendário, navegador, Google, a loja de apps, o app da câmera, StradaOS, os ajustes do Android nem o app de Bluetooth de fábrica.\n\nContinuam: Waze, Maps, música, rádio e apps de vídeo. Mostram sua conta se a tiverem.
 Ver la lista	Ver a lista
@@ -2702,19 +2721,3 @@ Qué se esconde	O que fica escondido
 ¿El celular conectado es de quien se lleva el carro?	O celular conectado é de quem vai levar o carro?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Com «Sim», essa pessoa vê no StradaCaller os contatos e as chamadas desse celular.\n\nSe é o seu, ou se não há nenhum conectado, toque em «Não».
 Sí, es de esa persona	Sim, é dessa pessoa
-No disponible en esta pantalla	Indisponível nesta tela
-Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	O Android dela não tem a criptografia necessária. É preciso Android 5 ou mais novo
-La última vez:	Última vez:
-Agregar un celular	Adicionar um celular
-Muestra un código para leerlo con la app StradaMobile	Mostra um código para ler com o app StradaMobile
-Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Se remover, ele não poderá mais se conectar a esta tela. Para usar de novo é preciso ler outro código.
-Código para emparejar	Código para emparelhar
-1. Conecta esta pantalla al punto de acceso del celular.	1. Conecte esta tela ao ponto de acesso do celular.
-2. Abre StradaMobile y lee este código.	2. Abra o StradaMobile e leia este código.
-Celular emparejado	Celular emparelhado
-El código se venció. Pide otro	O código venceu. Peça outro
-Sirve por {}	Vale por {}
-Actualiza StradaMobile en el celular y lee el código otra vez.	Atualize o StradaMobile no celular e leia o código de novo.
-Mira el celular: lee el código y, si lo pide, permite esta red.	Olhe o celular: leia o código e, se ele pedir, permita esta rede.
-El celular no aceptó esta pantalla	O celular não aceitou esta tela
-Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Abra o StradaMobile. Se pedir para permitir esta rede, toque. Se pedir para emparelhar de novo, remova o celular aqui e adicione-o outra vez

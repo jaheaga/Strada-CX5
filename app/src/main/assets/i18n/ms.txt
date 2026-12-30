@@ -2667,6 +2667,18 @@ También con un botón «Celular» en la barra	Juga dengan butang «Telefon» pa
 Celular conectado: ábrelo en Ajustes, Conexión	Telefon disambungkan: buka di Tetapan, Sambungan
 Sin probar con StradaAuto	Belum diuji dengan StradaAuto
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link ialah aplikasi berasingan untuk StradaOS. Kami belum mengesahkan ia boleh bersambung dengan StradaAuto
+No disponible en esta pantalla	Tidak tersedia pada skrin ini
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Androidnya tiada penyulitan yang diperlukan. Android 5 atau lebih baharu diperlukan
+La última vez:	Kali terakhir:
+Agregar un celular	Tambah telefon
+Muestra un código para leerlo con la app StradaMobile	Memaparkan kod untuk dibaca dengan aplikasi StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Jika dibuang, ia tidak lagi boleh menyambung ke skrin ini. Untuk menggunakannya semula, kod lain perlu dibaca.
+Código para emparejar	Kod gandingan
+1. Conecta esta pantalla al punto de acceso del celular.	1. Sambungkan skrin ini ke hotspot telefon.
+2. Abre StradaMobile y lee este código.	2. Buka StradaMobile dan baca kod ini.
+Celular emparejado	Telefon digandingkan
+El código se venció. Pide otro	Kod telah tamat. Minta yang lain
+Sirve por {}	Sah selama {}
 Prestar el carro	Pinjamkan kereta
 Presté el carro	Saya pinjamkan kereta
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Menyembunyikan destinasi, nama, dokumen dan tetapan sehingga anda masukkan PIN
@@ -2686,12 +2698,19 @@ No se registró ningún recorrido.	Tiada perjalanan direkodkan.
 Andando	Memandu
 Viajes	Perjalanan
 Carro prestado	Kereta dipinjamkan
+Destino del celular	Destinasi dari telefon
+un punto en el mapa	satu titik pada peta
+Esa app no pudo abrir el destino	Aplikasi itu tidak dapat membuka destinasi
 Escoge de 4 a 8 números y toca OK	Pilih 4 hingga 8 nombor dan ketik OK
 No coinciden. Escoge de 4 a 8 números y toca OK	Tidak sepadan. Pilih 4 hingga 8 nombor dan ketik OK
 Escríbelo y toca OK	Masukkan dan ketik OK
 Prestarlo	Pinjamkan
 Cambiar el PIN	Tukar PIN
 Oculto mientras el carro está prestado	Disembunyikan semasa kereta dipinjamkan
+Actualiza StradaMobile en el celular y lee el código otra vez.	Kemas kini StradaMobile pada telefon dan baca kod sekali lagi.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Lihat telefon: baca kod dan, jika diminta, benarkan rangkaian ini.
+El celular no aceptó esta pantalla	Telefon tidak menerima skrin ini
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Buka StradaMobile. Jika ia meminta kebenaran untuk rangkaian ini, ketiknya. Jika ia meminta berpasangan semula, buang telefon di sini dan tambah semula
 No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Ia tidak meliputi aplikasi terkini, bar Android atau aplikasi Bluetooth jika muncul sendiri semasa panggilan.\n\nIa menyembunyikan destinasi, nama, dokumen, tetapan dan aplikasi yang memaparkan hal peribadi anda.\n\nSambungkan telefon lain sebelum meminjamkan. Ia tamat dengan PIN 4 hingga 8 nombor: jika terlupa, data StradaAuto perlu dipadam.
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	Dalam StradaAuto: destinasi, nama, label, dokumen dan tetapan. Laluan dihentikan dan tempat yang dituju peminjam tidak disimpan.\n\nTidak dibuka dari sini: kenalan, telefon, mesej, foto, video dan fail dalam memori, e-mel, kalendar, pelayar, Google, gedung aplikasi, aplikasi kamera, StradaOS, tetapan Android atau aplikasi Bluetooth asal.\n\nKekal: Waze, Maps, muzik, radio dan aplikasi video. Ia memaparkan akaun anda jika ada.
 Ver la lista	Lihat senarai
@@ -2699,19 +2718,3 @@ Qué se esconde	Apa yang disembunyikan
 ¿El celular conectado es de quien se lleva el carro?	Adakah telefon yang disambungkan milik orang yang mengambil kereta?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Dengan “Ya”, orang itu melihat kenalan dan panggilan telefon tersebut dalam StradaCaller.\n\nJika itu telefon anda, atau tiada yang disambungkan, ketik “Tidak”.
 Sí, es de esa persona	Ya, miliknya
-No disponible en esta pantalla	Tidak tersedia pada skrin ini
-Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Androidnya tiada penyulitan yang diperlukan. Android 5 atau lebih baharu diperlukan
-La última vez:	Kali terakhir:
-Agregar un celular	Tambah telefon
-Muestra un código para leerlo con la app StradaMobile	Memaparkan kod untuk dibaca dengan aplikasi StradaMobile
-Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Jika dibuang, ia tidak lagi boleh menyambung ke skrin ini. Untuk menggunakannya semula, kod lain perlu dibaca.
-Código para emparejar	Kod gandingan
-1. Conecta esta pantalla al punto de acceso del celular.	1. Sambungkan skrin ini ke hotspot telefon.
-2. Abre StradaMobile y lee este código.	2. Buka StradaMobile dan baca kod ini.
-Celular emparejado	Telefon digandingkan
-El código se venció. Pide otro	Kod telah tamat. Minta yang lain
-Sirve por {}	Sah selama {}
-Actualiza StradaMobile en el celular y lee el código otra vez.	Kemas kini StradaMobile pada telefon dan baca kod sekali lagi.
-Mira el celular: lee el código y, si lo pide, permite esta red.	Lihat telefon: baca kod dan, jika diminta, benarkan rangkaian ini.
-El celular no aceptó esta pantalla	Telefon tidak menerima skrin ini
-Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Buka StradaMobile. Jika ia meminta kebenaran untuk rangkaian ini, ketiknya. Jika ia meminta berpasangan semula, buang telefon di sini dan tambah semula

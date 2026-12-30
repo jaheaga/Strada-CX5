@@ -31,7 +31,13 @@ final class CarHooks {
             for (String b : v.substring(6).split(",")) l.add(new String[]{b.split("=")[0], b.contains("=") ? b.split("=")[1] : ""});
             m.dockList.aaDockSave(l, null);
         } else if ("movil-qr".equals(v)) MovilPage.pair(m);
-        else if (v.startsWith("prestado:")) PrestadoPage.test(m, v.substring(9));
+        else if (v.startsWith("movil-andar")) {   // movil-andar | movil-andar:otro (empieza otro viaje)
+            for (int i = 0; i < 4; i++) MovilViajes.rode(1100, 180000, i == 0 && v.endsWith("otro"), MovilConexion.connected(), System.currentTimeMillis() + i);
+        } else if ("movil-info".equals(v)) Log.i("StradaMovil", "reunión " + java.util.Arrays.toString(MovilReunion.row()));
+        else if (v.startsWith("movil-reunion:")) {                                         // movil-reunion:Google Meet=título, como si lo dijera el celular; vacío, terminó
+            String[] q = v.substring(14).split("=", 2);
+            MovilReunion.set(m, q[0].length() > 0, q[0], q.length > 1 ? q[1] : "");
+        } else if (v.startsWith("prestado:")) PrestadoPage.test(m, v.substring(9));
         else return false;
         return true;
     }

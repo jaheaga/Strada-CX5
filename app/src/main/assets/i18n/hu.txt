@@ -2652,6 +2652,18 @@ También con un botón «Celular» en la barra	A sáv „Telefon” gombjával i
 Celular conectado: ábrelo en Ajustes, Conexión	Telefon csatlakoztatva: nyisd meg a Beállítások, Kapcsolat alatt
 Sin probar con StradaAuto	StradaAutóval nem tesztelve
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	A StradaOS Link külön alkalmazás a StradaOS-hez. Még nem ellenőriztük, hogy csatlakozik-e a StradaAutóhoz
+No disponible en esta pantalla	Ezen a képernyőn nem érhető el
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Az Androidjából hiányzik a szükséges titkosítás. Android 5 vagy újabb kell
+La última vez:	Utoljára:
+Agregar un celular	Telefon hozzáadása
+Muestra un código para leerlo con la app StradaMobile	Kódot mutat, amelyet a StradaMobile alkalmazás olvas be
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Ha eltávolítod, többé nem csatlakozhat ehhez a képernyőhöz. Az újbóli használathoz másik kódot kell beolvasni.
+Código para emparejar	Párosító kód
+1. Conecta esta pantalla al punto de acceso del celular.	1. Csatlakoztasd ezt a képernyőt a telefon hotspotjához.
+2. Abre StradaMobile y lee este código.	2. Nyisd meg a StradaMobile-t, és olvasd be ezt a kódot.
+Celular emparejado	Telefon párosítva
+El código se venció. Pide otro	A kód lejárt. Kérj másikat
+Sirve por {}	Érvényes: {}
 Prestar el carro	Autó kölcsönadása
 Presté el carro	Kölcsönadtam az autót
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Elrejti az úti célokat, a neved, a papírokat és a beállításokat, amíg be nem írod a PIN-t
@@ -2671,12 +2683,19 @@ No se registró ningún recorrido.	Nem rögzítettünk utat.
 Andando	Menetidő
 Viajes	Utak
 Carro prestado	Autó kölcsönben
+Destino del celular	Úti cél a telefonról
+un punto en el mapa	egy pont a térképen
+Esa app no pudo abrir el destino	Ez az alkalmazás nem tudta megnyitni az úti célt
 Escoge de 4 a 8 números y toca OK	Válassz 4–8 számjegyet, és koppints az OK-ra
 No coinciden. Escoge de 4 a 8 números y toca OK	Nem egyeznek. Válassz 4–8 számjegyet, és koppints az OK-ra
 Escríbelo y toca OK	Írd be, és koppints az OK-ra
 Prestarlo	Kölcsönadom
 Cambiar el PIN	PIN módosítása
 Oculto mientras el carro está prestado	Rejtve, amíg az autó kölcsönben van
+Actualiza StradaMobile en el celular y lee el código otra vez.	Frissítsd a StradaMobile-t a telefonon, és olvasd be újra a kódot.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Nézd a telefont: olvasd be a kódot, és ha kéri, engedélyezd ezt a hálózatot.
+El celular no aceptó esta pantalla	A telefon nem fogadta el ezt a képernyőt
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Nyisd meg a StradaMobile-t. Ha a hálózat engedélyezését kéri, koppints rá. Ha újra párosítást kér, távolítsd el itt a telefont, és add hozzá újra
 No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Nem terjed ki a legutóbbi alkalmazásokra, az Android sávjára és a Bluetooth-alkalmazásra, ha hívás közben magától megjelenik.\n\nElrejti az úti céljaidat, a nevedet, a papírokat, a beállításokat és a személyes dolgaidat mutató alkalmazásokat.\n\nKölcsönadás előtt csatlakoztasd a másik telefont. 4–8 számjegyű PIN-nel ér véget: ha elfelejted, törölni kell a StradaAuto adatait.
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	A StradaAutóban: úti célok, név, címke, papírok és beállítások. Az útvonal leáll, és nem mentjük, merre jár a másik vezető.\n\nInnen nem nyílnak meg: névjegyek, telefon, üzenetek, fotók, a memóriában lévő videók és fájlok, levelezés, naptár, böngésző, Google, alkalmazásbolt, a kamera alkalmazása, StradaOS, az Android beállításai és a gyári Bluetooth-alkalmazás.\n\nMarad: Waze, Térkép, zene, rádió és videóalkalmazások. Mutatják a fiókodat, ha be van jelentkezve.
 Ver la lista	Lista megtekintése
@@ -2684,19 +2703,3 @@ Qué se esconde	Mi lesz elrejtve
 ¿El celular conectado es de quien se lleva el carro?	A csatlakoztatott telefon azé, aki elviszi az autót?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	„Igen” esetén ez a személy látja a StradaCallerben a telefon névjegyeit és hívásait.\n\nHa a tiéd, vagy nincs csatlakoztatva egy sem, koppints a „Nem” gombra.
 Sí, es de esa persona	Igen, az övé
-No disponible en esta pantalla	Ezen a képernyőn nem érhető el
-Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Az Androidjából hiányzik a szükséges titkosítás. Android 5 vagy újabb kell
-La última vez:	Utoljára:
-Agregar un celular	Telefon hozzáadása
-Muestra un código para leerlo con la app StradaMobile	Kódot mutat, amelyet a StradaMobile alkalmazás olvas be
-Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Ha eltávolítod, többé nem csatlakozhat ehhez a képernyőhöz. Az újbóli használathoz másik kódot kell beolvasni.
-Código para emparejar	Párosító kód
-1. Conecta esta pantalla al punto de acceso del celular.	1. Csatlakoztasd ezt a képernyőt a telefon hotspotjához.
-2. Abre StradaMobile y lee este código.	2. Nyisd meg a StradaMobile-t, és olvasd be ezt a kódot.
-Celular emparejado	Telefon párosítva
-El código se venció. Pide otro	A kód lejárt. Kérj másikat
-Sirve por {}	Érvényes: {}
-Actualiza StradaMobile en el celular y lee el código otra vez.	Frissítsd a StradaMobile-t a telefonon, és olvasd be újra a kódot.
-Mira el celular: lee el código y, si lo pide, permite esta red.	Nézd a telefont: olvasd be a kódot, és ha kéri, engedélyezd ezt a hálózatot.
-El celular no aceptó esta pantalla	A telefon nem fogadta el ezt a képernyőt
-Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Nyisd meg a StradaMobile-t. Ha a hálózat engedélyezését kéri, koppints rá. Ha újra párosítást kér, távolítsd el itt a telefont, és add hozzá újra

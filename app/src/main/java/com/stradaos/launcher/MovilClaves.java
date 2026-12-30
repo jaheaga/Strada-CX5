@@ -97,10 +97,20 @@ final class MovilClaves {
         return l;
     }
 
-    static synchronized void delete(Context c, String id) {
+    /** Separados por comas; los usa Prestado para anotar quién puede terminar un préstamo. */
+    static synchronized String ids(Context c) {
+        StringBuilder s = new StringBuilder();
+        for (String id : open(c).keySet()) s.append(s.length() > 0 ? "," : "").append(id);
+        return s.toString();
+    }
+
+    /** Con el carro prestado no se quita ni se agrega ninguno: false. */
+    static synchronized boolean delete(Context c, String id) {
+        if (Prestado.on(c)) return false;
         confirmed(id);
         Map<String, Phone> m = new LinkedHashMap<String, Phone>(open(c));
         if (m.remove(id) != null && !save(c, m)) phones = m;      // sin espacio para escribir, por lo menos deja de valer ahora
+        return true;
     }
 
     /** Se conectó: cuándo y cómo dice que se llama. */
@@ -146,7 +156,7 @@ final class MovilClaves {
      */
     static synchronized boolean accept(Context c, String id, String name, byte[] key) {
         Phone o = offered();
-        if (o == null || !o.id.equals(id)) return false;
+        if (o == null || !o.id.equals(id) || Prestado.on(c)) return false;
         Map<String, Phone> m = new LinkedHashMap<String, Phone>(open(c));
         m.put(id, new Phone(id, name == null ? "" : name, key, System.currentTimeMillis()));
         return save(c, m);

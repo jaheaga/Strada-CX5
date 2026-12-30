@@ -2667,6 +2667,18 @@ También con un botón «Celular» en la barra	也可用栏上的“手机”按
 Celular conectado: ábrelo en Ajustes, Conexión	手机已连接：在“设置”的“连接”中打开
 Sin probar con StradaAuto	尚未在 StradaAuto 上测试
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link 是为 StradaOS 制作的独立应用。我们尚未确认它能否连接 StradaAuto
+No disponible en esta pantalla	此屏幕不可用
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	其 Android 缺少所需的加密功能，需要 Android 5 或更高版本
+La última vez:	上次：
+Agregar un celular	添加手机
+Muestra un código para leerlo con la app StradaMobile	显示供 StradaMobile 应用扫描的代码
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	移除后，它将无法再连接此屏幕。再次使用需要扫描新的代码。
+Código para emparejar	配对代码
+1. Conecta esta pantalla al punto de acceso del celular.	1. 将此屏幕连接到手机热点。
+2. Abre StradaMobile y lee este código.	2. 打开 StradaMobile 并扫描此代码。
+Celular emparejado	手机已配对
+El código se venció. Pide otro	代码已过期，请重新获取
+Sirve por {}	有效时间 {}
 Prestar el carro	借出车辆
 Presté el carro	我把车借出去了
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	在输入 PIN 之前，隐藏你的目的地、姓名、证件和设置
@@ -2686,12 +2698,19 @@ No se registró ningún recorrido.	没有行驶记录。
 Andando	行驶时间
 Viajes	行程
 Carro prestado	已借出
+Destino del celular	来自手机的目的地
+un punto en el mapa	地图上的一个点
+Esa app no pudo abrir el destino	该应用无法打开目的地
 Escoge de 4 a 8 números y toca OK	选择 4 到 8 位数字并点按 OK
 No coinciden. Escoge de 4 a 8 números y toca OK	不一致。请选择 4 到 8 位数字并点按 OK
 Escríbelo y toca OK	输入后点按 OK
 Prestarlo	借出
 Cambiar el PIN	更改 PIN
 Oculto mientras el carro está prestado	车辆借出期间已隐藏
+Actualiza StradaMobile en el celular y lee el código otra vez.	请在手机上更新 StradaMobile，然后重新扫描代码。
+Mira el celular: lee el código y, si lo pide, permite esta red.	请看手机：扫描代码，如有提示，请允许此网络。
+El celular no aceptó esta pantalla	手机没有接受此屏幕
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	请打开 StradaMobile。如果提示允许此网络，请点按。如果提示重新配对，请在此移除手机并重新添加
 No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	不包括最近使用的应用、Android 状态栏，或来电时自动弹出的蓝牙应用。\n\n会隐藏你的目的地、姓名、证件、设置以及显示你个人内容的应用。\n\n借车前请先连接对方的手机。用 4 到 8 位数字的 PIN 结束：如果忘记，只能清除 StradaAuto 的数据。
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	StradaAuto 中：目的地、姓名、标签、证件和设置。路线会停止，也不会保存借车人去的地方。\n\n无法从这里打开：联系人、电话、短信、照片、存储中的视频和文件、邮件、日历、浏览器、Google、应用商店、摄像头应用、StradaOS、Android 设置或原厂蓝牙应用。\n\n仍可使用：Waze、地图、音乐、收音机和视频应用。如有你的账号会显示。
 Ver la lista	查看列表
@@ -2699,19 +2718,3 @@ Qué se esconde	隐藏的内容
 ¿El celular conectado es de quien se lleva el carro?	已连接的手机是借车人的吗？
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	选择“是”后，此人可在 StradaCaller 中看到该手机的联系人和通话。\n\n如果是你的手机，或没有连接手机，请点按“否”。
 Sí, es de esa persona	是，是他的手机
-No disponible en esta pantalla	此屏幕不可用
-Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	其 Android 缺少所需的加密功能，需要 Android 5 或更高版本
-La última vez:	上次：
-Agregar un celular	添加手机
-Muestra un código para leerlo con la app StradaMobile	显示供 StradaMobile 应用扫描的代码
-Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	移除后，它将无法再连接此屏幕。再次使用需要扫描新的代码。
-Código para emparejar	配对代码
-1. Conecta esta pantalla al punto de acceso del celular.	1. 将此屏幕连接到手机热点。
-2. Abre StradaMobile y lee este código.	2. 打开 StradaMobile 并扫描此代码。
-Celular emparejado	手机已配对
-El código se venció. Pide otro	代码已过期，请重新获取
-Sirve por {}	有效时间 {}
-Actualiza StradaMobile en el celular y lee el código otra vez.	请在手机上更新 StradaMobile，然后重新扫描代码。
-Mira el celular: lee el código y, si lo pide, permite esta red.	请看手机：扫描代码，如有提示，请允许此网络。
-El celular no aceptó esta pantalla	手机没有接受此屏幕
-Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	请打开 StradaMobile。如果提示允许此网络，请点按。如果提示重新配对，请在此移除手机并重新添加

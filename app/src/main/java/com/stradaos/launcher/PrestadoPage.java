@@ -38,7 +38,7 @@ final class PrestadoPage {
         else if ("menus".equals(v)) menus(m);
         else if ("andar".equals(v)) for (int i = 0; i < 3; i++) Prestado.rode(4200, 11 * 60000L, i == 1);
         else if (v.startsWith("fin=")) { if (Prestado.tryPin(m, v.substring(4)) == Prestado.OK) { changed(m); summary(m); } }
-        else if (Prestado.start(m, "otra".equals(v) ? null : v)) changed(m);
+        else if (Prestado.start(m, "otra".equals(v) ? null : v, MovilConexion.connected(), false)) changed(m);
         android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m).length() + " etiqueta=" + Prestado.tag(m).length()
             + " recientes=" + Nav.recents(m).size() + " favoritos=" + Nav.favorites(m).size() + " casa=" + (Nav.savedPlace(m, "nav_home") != null) + " ruta=" + (Nav.active != null)
             + " invitado=" + Prestado.guest(m) + " espera=" + (Prestado.holdMs(m) + 999) / 1000);
@@ -92,7 +92,7 @@ final class PrestadoPage {
     private static final String LIST = "En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.";
 
     private static void go(Main m, String pin, boolean guest) {
-        if (!Prestado.start(m, pin, guest)) { m.toast("No se pudo empezar"); return; }
+        if (!Prestado.start(m, pin, MovilConexion.connected(), false, guest)) { m.toast("No se pudo empezar"); return; }
         changed(m);
         m.toast("El carro quedó prestado");
     }
@@ -138,6 +138,9 @@ final class PrestadoPage {
         m.leaveDrawer();
         m.endRoute();
         CarTrip.reset(m.prefs);
+        MovilDestino.cancel();
+        MovilViajes.cut();
+        m.carLinks.estado.again();
         m.rebuild();
     }
 
