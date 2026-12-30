@@ -73,7 +73,7 @@ final class PinPad {
         }
         row.addView(keys);
         paint();
-        d[0] = new TB(m, Main.dlg()).wide().setView(row).setNegativeButton("Cancelar", (DialogInterface.OnClickListener) null).show();
+        d[0] = PrestadoPuerta.show(new TB(m, Main.dlg()).wide().setView(row).setNegativeButton("Cancelar", (DialogInterface.OnClickListener) null));
     }
 
     private void key(String k, Done done, AlertDialog d) {

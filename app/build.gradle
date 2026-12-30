@@ -147,3 +147,10 @@ dependencies {
     }
     implementation files(layout.buildDirectory.file('intermediates/hiddenapi/stradaos-legacy-rc.jar')).builtBy(legacyJar)
 }
+
+// Fork: con el carro prestado, PrestadoPuerta reconoce las ventanas por el nombre de sus métodos. Con minifyEnabled cambian y se cerrarían todas.
+afterEvaluate {
+    android.buildTypes.each { t ->
+        if (t.minifyEnabled) throw new GradleException("minifyEnabled en «${t.name}»: antes hay que cambiar PrestadoPuerta, que usa los nombres de los métodos")
+    }
+}

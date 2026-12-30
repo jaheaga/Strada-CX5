@@ -31,6 +31,7 @@ final class Prestado {
         if (p == null && c != null) {
             SharedPreferences f = c.getSharedPreferences("prestado", 0);
             on = f.getBoolean("on", false);
+            if (on && f.getLong("number", 0) == 0) f.edit().putLong("number", newNumber()).commit();   // empezó con una versión que no lo tenía
             meters = f.getFloat("m", 0);
             ms = f.getLong("ms", 0);
             trips = f.getInt("trips", 0);
@@ -40,6 +41,8 @@ final class Prestado {
     }
 
     static boolean on(Context c) { open(c); return on; }
+
+    private static long newNumber() { return 1 + (new SecureRandom().nextLong() >>> 2); }
 
     /** Cuál préstamo es: al azar y nunca 0; sin préstamo, 0. Así StradaCaller sabe si terminó uno y empezó otro mientras no estaba. */
     static synchronized long number(Context c) { return on(c) ? p.getLong("number", 0) : 0; }
@@ -71,7 +74,7 @@ final class Prestado {
             if (h == null) return false;
         }
         meters = 0; ms = 0; trips = 0;
-        if (!p.edit().clear().putString("salt", salt).putString("pin", h).putBoolean("on", true).putBoolean("guest", guest).putLong("number", 1 + (new SecureRandom().nextLong() >>> 2)).putLong("from", System.currentTimeMillis()).commit()) return false;
+        if (!p.edit().clear().putString("salt", salt).putString("pin", h).putBoolean("on", true).putBoolean("guest", guest).putLong("number", newNumber()).putLong("from", System.currentTimeMillis()).commit()) return false;
         on = true;
         TemaProvider.lentChanged(c);
         return true;
