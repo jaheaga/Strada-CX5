@@ -13,7 +13,10 @@ import java.net.Socket
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
-class Mem : Almacen { val t = ConcurrentHashMap<String, String>(); override fun leer(nombre: String) = t[nombre]; override fun guardar(nombre: String, texto: String) { t[nombre] = texto }; override fun borrar(nombre: String) { t.remove(nombre) }; override fun nombres() = t.keys.toList() }
+class Mem : Almacen { val t = ConcurrentHashMap<String, String>(); @Volatile var llena = ""; val negadas = java.util.concurrent.atomic.AtomicInteger()
+    override fun leer(nombre: String) = t[nombre]; override fun guardar(nombre: String, texto: String) { if (llena != "" && nombre.endsWith(llena)) { negadas.incrementAndGet(); throw NoSeGuardo(java.io.IOException("sin espacio")) }; t[nombre] = texto }
+    override fun apartar(nombre: String): String { val a = generateSequence(1) { it + 1 }.map { nombre + Almacen.APARTE + it }.first { !t.containsKey(it) }; t[a] = t.remove(nombre)!!; return a }
+    override fun borrar(nombre: String) { t.remove(nombre) }; override fun nombres() = t.keys.toList() }
 var fallas = 0; var bien = 0
 fun ok(q: String, si: Boolean) { println((if (si) "BIEN  | " else "FALLA | ") + q); if (si) bien++ else fallas++ }
 suspend fun hasta(segundos: Int = 6, q: () -> Boolean): Boolean { repeat(segundos * 50) { if (q()) return true; delay(20) }; return false }
@@ -41,7 +44,7 @@ fun manda(t: String, d: JSONObject) = MovilConexion.send(t, d, null)
 
 fun main(a: Array<String>) = runBlocking {
     val amb = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    when (a[1]) { "todo" -> todo(a[0], amb); "clave" -> clave(a[0], amb); "nucleo-quieto" -> quieto(amb); else -> silencio(a[0], a[1]) }
+    when (a[1]) { "todo" -> todo(a[0], amb); "clave" -> clave(a[0], amb); "viajes" -> viajes(amb); "nucleo-quieto" -> quieto(amb); else -> silencio(a[0], a[1]) }
     fin()
 }
 
@@ -121,6 +124,31 @@ class Falso(guion: String, qr: String, vararg mas: String) {
     fun dijo(s: String) = todo.any { it.contains(s) }
     fun di(s: String) { p.outputStream.write((s + "\n").toByteArray()); p.outputStream.flush() }
     fun cierra() = p.destroy()
+}
+
+/** Los viajes de verdad (MovilViajes) contra un celular que no los puede guardar. */
+suspend fun viajes(amb: CoroutineScope) {
+    println("== viajes que el celular no puede guardar")
+    val alm = Mem(); var movil = strada.Movil(alm, RelojJvm, amb, "prueba", plazo = 3000); var puerto = CompletableDeferred<Int>(); var escucha = amb.launch { escuchar(movil.central, 0) { puerto.complete(it) } }
+    val c = Context(); MovilViajes.open(c); val o = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(o, "x")); Pantalla(c, puerto.await()).busca(); hasta { MovilConexion.connected() == o.id && MovilClaves.offered() == null }
+    val listos = java.util.concurrent.atomic.AtomicInteger()
+    // lo mismo que MovilEstado.trips, que necesita la pantalla
+    fun manda() { val l = MovilViajes.pending(o.id, true); for (i in 0 until l.length()) { val v = l.getJSONObject(i); val id = v.getString("id"); MovilConexion.send("viaje", v) { MovilViajes.done(o.id, id); listos.incrementAndGet() } } }
+    fun faltan() = MovilViajes.pending(o.id, false).let { l -> (0 until l.length()).map { l.getJSONObject(it).getString("id") } }
+    fun alla() = movil.viajes.historial.de(o.id).map { it.id }
+    fun reinicia() { MovilConexion.stop(); for (f in listOf("p", "now")) MovilViajes::class.java.getDeclaredField(f).apply { isAccessible = true }.set(null, null); MovilViajes.open(c) }
+    // dos viajes con la misma fecha equivocada
+    repeat(2) { MovilViajes.rode(4000f, 600_000, true, o.id, 1_000_000); MovilViajes.cut() }; val ids = faltan()
+    alm.llena = ".viajes"; manda(); ok("no los pudo guardar: no dice «listo» y aquí siguen los dos", hasta { alm.negadas.get() >= 1 } && !hasta(2) { listos.get() > 0 } && faltan() == ids && ids.toSet().size == 2 && alla().isEmpty())
+    reinicia(); ok("la unidad se reinicia y siguen", faltan() == ids)
+    hasta { movil.central.carros.value.conectado == null }; Pantalla(c, puerto.await()).busca(); hasta { MovilConexion.connected() == o.id }; val antes = alm.negadas.get(); manda()
+    ok("se mandan otra vez y, si tampoco puede, siguen", hasta { alm.negadas.get() > antes } && !hasta(2) { listos.get() > 0 } && faltan() == ids)
+    // el celular también se reinicia, ya con espacio
+    reinicia(); escucha.cancelAndJoin(); alm.llena = ""; movil = strada.Movil(alm, RelojJvm, amb, "prueba", plazo = 3000); puerto = CompletableDeferred(); escucha = amb.launch { escuchar(movil.central, 0) { puerto.complete(it) } }
+    Pantalla(c, puerto.await()).busca(); hasta { MovilConexion.connected() == o.id }; val copia = MovilViajes.pending(o.id, false); manda()
+    ok("con espacio los guarda, dice «listo» y salen de aquí", hasta { listos.get() == 2 && faltan().isEmpty() } && alla().sorted() == ids.sorted())
+    for (i in 0 until copia.length()) MovilConexion.send("viaje", copia.getJSONObject(i)) { listos.incrementAndGet() }     // como si el «listo» se hubiera perdido
+    ok("si se perdió el «listo» y llegan repetidos, allá quedan dos", hasta { listos.get() == 4 } && alla().sorted() == ids.sorted())
 }
 
 /** Un tubo entre la pantalla y el celular que corta en un punto exacto. Las tramas de cada lado: 1 el saludo, 2 su «hola». */
