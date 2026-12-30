@@ -101,8 +101,9 @@ public class Check {
   Prestado.asked(c,"aa",true,"");ok("asked by a phone: whose it is stays at no",Prestado.on(c)&&!Prestado.guest(c));Prestado.end(c);Prestado.takeSummary(c);
   java.util.Set<Long> nums=new java.util.HashSet<Long>();boolean pos=Prestado.number(c)==0;for(int i=0;i<300;i++){Prestado.start(c,null,null,false);long x=Prestado.number(c);restart();pos&=x>0&&Prestado.number(c)==x&&Prestado.row(c)[2].equals(x);nums.add(x);Prestado.end(c);pos&=Prestado.number(c)==0;}Prestado.takeSummary(c);
   ok("300 loans, 300 numbers; the same one after a restart and 0 without a loan",pos&&nums.size()==300);
-  java.util.Set<String> has=new java.util.HashSet<String>();for(java.lang.reflect.Method x:Main.class.getDeclaredMethods())has.add("Main."+x.getName());for(java.lang.reflect.Method x:PinPad.class.getDeclaredMethods())has.add("PinPad."+x.getName());
-  for(String l:new String[]{"OPEN","ALONE"}){java.lang.reflect.Field f=PrestadoPuerta.class.getDeclaredField(l);f.setAccessible(true);for(String x:(String[])f.get(null))if(!has.contains(x))throw new AssertionError("ya no existe "+x);}ok("every window of the lists still exists",true);
+  Prestado.start(c,null,null,false);c.files.get("prestado").remove("number");restart();long late=Prestado.number(c);restart();ok("a loan begun with an older version gets its number, and keeps it",Prestado.on(c)&&late>0&&Prestado.number(c)==late);Prestado.end(c);Prestado.takeSummary(c);
+  java.util.Set<String> has=new java.util.HashSet<String>();for(java.lang.reflect.Method x:Main.class.getDeclaredMethods())has.add("Main."+x.getName());
+  for(String l:new String[]{"OPEN"}){java.lang.reflect.Field f=PrestadoPuerta.class.getDeclaredField(l);f.setAccessible(true);for(String x:(String[])f.get(null))if(!has.contains(x))throw new AssertionError("ya no existe "+x);}ok("every window of the lists still exists",true);
   StackTraceElement d=at("Dlg","show"),t=at("TB","show");
   ok("the search opens; the photo, maintenance, app menus and a tap inside a window do not",PrestadoPuerta.opens(PrestadoPuerta.who(new StackTraceElement[]{d,t,at("Main","openNavSearch")}))
    &&!PrestadoPuerta.opens(PrestadoPuerta.who(new StackTraceElement[]{d,t,at("Main","photoMenu"),at("Main","openNavSearch")}))

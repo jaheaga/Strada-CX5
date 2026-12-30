@@ -11,22 +11,32 @@ import java.util.Arrays;
 final class PrestadoPuerta {
     private PrestadoPuerta() { }
 
-    /** Clase.método que la muestra: ir a un sitio, la ruta, el clima, el Wi-Fi y el Bluetooth, conectar el celular y el PIN. */
+    /** Clase.método que la muestra: ir a un sitio, la ruta, el clima, el Wi-Fi y el Bluetooth, y conectar el celular. Depende de los nombres: por eso
+     *  app/build.gradle no deja compilar con minifyEnabled. */
     private static final String[] OPEN = {"Main.openNavSearch", "Main.showSearchResults", "Main.showRouteChooser", "Main.showIncidentsDialog", "Main.openNavMenu",
         "Main.openPlaceOptions", "Main.askNavHere", "Main.showWeatherDetail", "Main.toggleWifi", "Main.toggleBt",
-        "Main.chooseConnection", "Main.openAndroidAuto", "Main.openCarPlay", "PinPad.show"};
+        "Main.chooseConnection", "Main.openAndroidAuto", "Main.openCarPlay"};
 
-    /** Estas salen solas: se callan, sin decir nada. */
-    private static final String[] ALONE = {"Main.oilAlert", "Main.maintAlert", "Main.enjoyDialog", "Main.checkUpdates", "Main.updateDialog", "Main.askDefaultHome",
-        "Main.trialFinish", "Main.licLost", "Main.linkDialog"};
+    private static boolean pass;
+    private static long touched;
+
+    /** El PIN del dueño se abre siempre y no depende de la lista ni de cómo se llame nada: sin él no habría cómo terminar. */
+    static android.app.AlertDialog show(TB b) {
+        pass = true;
+        try { return b.show(); } finally { pass = false; }
+    }
+
+    /** Alguien tocó la pantalla o la perilla. */
+    static void touch() { touched = android.os.SystemClock.uptimeMillis(); }
 
     /** Lo pregunta Dlg antes de mostrarse. true = no se abre. */
     static boolean shuts(android.content.Context c) {
-        if (!Prestado.on()) return false;
+        if (pass || !Prestado.on(c)) return false;
         String who = who(new Throwable().getStackTrace());
         if (in(OPEN, who)) return false;
         android.util.Log.i("StradaPrestado", "ventana cerrada: " + who);
-        if (!in(ALONE, who)) say(c);
+        // si salió sola no se dice nada: puede ir andando
+        if (Dlg.open > 0 || android.os.SystemClock.uptimeMillis() - touched < 2000) say(c);
         return true;
     }
 
