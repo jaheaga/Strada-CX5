@@ -2774,3 +2774,5 @@ Se borró 1 copia	1 Sicherung gelöscht
 Se borraron {} copias	{} Sicherungen gelöscht
 Se borraron {} de {1}. Las demás siguen ahí	{} von {1} gelöscht. Die übrigen sind noch da
 Necesita Android 5 o más nuevo	Benötigt Android 5 oder neuer
+Quedaron copias sin borrar	Einige Sicherungen wurden nicht gelöscht
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android lässt das Löschen hier nicht zu. Lösche sie mit der Datei-App des Geräts.

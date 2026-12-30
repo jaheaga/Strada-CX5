@@ -2774,3 +2774,5 @@ Se borró 1 copia	1 sauvegarde effacée
 Se borraron {} copias	{} sauvegardes effacées
 Se borraron {} de {1}. Las demás siguen ahí	{} sur {1} effacées. Les autres sont toujours là
 Necesita Android 5 o más nuevo	Nécessite Android 5 ou plus récent
+Quedaron copias sin borrar	Des sauvegardes n'ont pas été effacées
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android ne permet pas de les effacer d'ici. Effacez-les avec l'appli de fichiers de l'écran.

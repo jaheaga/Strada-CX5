@@ -119,7 +119,10 @@ final class CopiaLimpia {
             m.h.post(new Runnable() { public void run() {
                 if (m.isFinishing()) return;
                 if (gone == l.size()) m.toast(gone == 1 ? "Se borró 1 copia" : I18n.t("Se borraron {} copias").replace("{}", String.valueOf(gone)));
-                else m.toast(I18n.t("Se borraron {} de {1}. Las demás siguen ahí").replace("{1}", String.valueOf(l.size())).replace("{}", String.valueOf(gone)));
+                else new TB(m, Main.dlg()).setTitle("Quedaron copias sin borrar")     // desde Android 10 no deja borrar un archivo que esta instalación no hizo
+                    .setMessage(I18n.t("Se borraron {} de {1}. Las demás siguen ahí").replace("{1}", String.valueOf(l.size())).replace("{}", String.valueOf(gone))
+                        + ".\n\n" + I18n.t("Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla."))
+                    .setPositiveButton("OK", null).show();
                 m.carLinks.copia.look();
             } });
         } }, "borrar copias").start();

@@ -2774,3 +2774,5 @@ Se borró 1 copia	1 sandaran dipadam
 Se borraron {} copias	{} sandaran dipadam
 Se borraron {} de {1}. Las demás siguen ahí	{} daripada {1} dipadam. Yang lain masih ada
 Necesita Android 5 o más nuevo	Perlu Android 5 atau lebih baharu
+Quedaron copias sin borrar	Ada sandaran yang belum dipadam
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android tidak membenarkan ia dipadam dari sini. Padam dengan aplikasi fail skrin.

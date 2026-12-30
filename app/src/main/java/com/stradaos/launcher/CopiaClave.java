@@ -42,7 +42,10 @@ final class CopiaClave {
         c.setOrientation(LinearLayout.VERTICAL);
         label[i] = a.text(name, 14, Main.MUTED, false);
         label[i].setPadding(a.px(3), 0, 0, a.px(6));
-        label[i].setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (field[i].requestFocus()) keys(i); } });
+        label[i].setOnTouchListener(new View.OnTouchListener() { public boolean onTouch(View v, android.view.MotionEvent e) {   // con el dedo; para la perilla basta el cuadro
+            if (e.getAction() == android.view.MotionEvent.ACTION_UP && field[i].requestFocus()) keys(i);
+            return true;
+        } });
         c.addView(label[i]);
         FrameLayout f = new FrameLayout(m);
         final EditText e = field[i] = new EditText(m);

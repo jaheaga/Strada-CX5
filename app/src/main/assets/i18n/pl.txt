@@ -2753,3 +2753,5 @@ Se borró 1 copia	Usunięto 1 kopię
 Se borraron {} copias	Usunięte kopie: {}
 Se borraron {} de {1}. Las demás siguen ahí	Usunięto {} z {1}. Pozostałe nadal tam są
 Necesita Android 5 o más nuevo	Wymaga Androida 5 lub nowszego
+Quedaron copias sin borrar	Zostały nieusunięte kopie
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android nie pozwala usunąć ich stąd. Usuń je aplikacją plików na ekranie.

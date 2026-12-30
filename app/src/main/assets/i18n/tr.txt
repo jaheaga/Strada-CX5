@@ -2776,3 +2776,5 @@ Se borró 1 copia	1 yedek silindi
 Se borraron {} copias	{} yedek silindi
 Se borraron {} de {1}. Las demás siguen ahí	{1} yedekten {} silindi. Diğerleri duruyor
 Necesita Android 5 o más nuevo	Android 5 veya üstü gerekir
+Quedaron copias sin borrar	Silinmeyen yedekler kaldı
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android bunları buradan silmeye izin vermiyor. Ekranın dosya uygulamasıyla sil.

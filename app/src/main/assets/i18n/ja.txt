@@ -2778,3 +2778,5 @@ Se borró 1 copia	1件を削除しました
 Se borraron {} copias	{}件を削除しました
 Se borraron {} de {1}. Las demás siguen ahí	{1}件中{}件を削除しました。残りはそのままです
 Necesita Android 5 o más nuevo	Android 5以降が必要です
+Quedaron copias sin borrar	削除できなかったバックアップがあります
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Androidの制限でここからは削除できません。画面のファイルアプリで削除してください。

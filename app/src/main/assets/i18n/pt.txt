@@ -2777,3 +2777,5 @@ Se borró 1 copia	1 backup apagado
 Se borraron {} copias	{} backups apagados
 Se borraron {} de {1}. Las demás siguen ahí	{} de {1} apagados. Os outros continuam lá
 Necesita Android 5 o más nuevo	Precisa do Android 5 ou mais novo
+Quedaron copias sin borrar	Ficaram backups por apagar
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	O Android não deixa apagá-los daqui. Apague-os com o app de arquivos da tela.

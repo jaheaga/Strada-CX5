@@ -2759,3 +2759,5 @@ Se borró 1 copia	1 mentés törölve
 Se borraron {} copias	{} mentés törölve
 Se borraron {} de {1}. Las demás siguen ahí	{1} közül {} törölve. A többi megmaradt
 Necesita Android 5 o más nuevo	Android 5 vagy újabb kell hozzá
+Quedaron copias sin borrar	Maradtak nem törölt mentések
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Az Android innen nem engedi törölni őket. Töröld a kijelző fájlkezelőjével.

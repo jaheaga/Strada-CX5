@@ -25,7 +25,7 @@ trae() { prefs | grep -q "$1"; }
 propias() { adb shell "su 0 find /data/media/0 -name 'StradaOS-backup*'" 2>/dev/null | tr -d '\r' | sort; }
 lee() { adb shell "su 0 cat '$1'" | tr -d '\r'; }
 sistema() { hook ajustes:9 5; }
-instala() { pon "$1"; adb uninstall "$P" >/dev/null 2>&1; adb install -r -g "$1" 2>&1 | tail -1; adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 12; for i in 1 2 3; do hook idioma:es 5; trae 'name="lang">es' && break; done; }
+instala() { pon "$1"; adb uninstall "$P" >/dev/null 2>&1; adb install -r -g "$1" 2>&1 | tail -1; adb shell cmd package set-home-activity "$A" >/dev/null; adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 12; for i in 1 2 3; do hook idioma:es 5; trae 'name="lang">es' && break; done; }
 escribe() { adb shell input text "$1"; sleep 1; }
 CLAVE=perro.azul.42
 
@@ -82,11 +82,15 @@ trae PERSONA && trae PLACA99 && trae NOMBRETALLER && trae CIUDAD; mira $? "la co
 
 # las viejas siguen sirviendo, y limpiar
 sistema; toca "Restaurar una copia" 5; toca "20 dic 2026" 4 || toca "20 dic" 4; toca Restaurar 8; trae VIEJA3; mira $? "una copia de antes se restaura como siempre"
-hook idioma:es 3; sistema; toca "Copias viejas sin protección" 5; foto 13-limpiar; B=$(donde Borrar); toca "Borrar" 1; [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "sin marcar nada no se borra"
+hook idioma:es 3; sistema; toca "Copias viejas sin protección" 5; foto 13-limpiar; B=$(donde Borrar); toca "Borrar" 1; hay "25 dic" && [ -n "$B" ] && [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "sin marcar nada no se borra"
 toca "(automática)" 1; toca "25 dic" 1; foto 14-marcadas; hay "Borrar 2 copias"; mira $? "dice cuántas"
-adb shell "input tap $B; input tap $B"; sleep 3; foto 15-doble; [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "un doble toque en Borrar no borra"
-sistema; toca "Copias viejas sin protección" 5; toca "(automática)" 1; toca "25 dic" 1; toca "Borrar 2 copias" 2; foto 16-seguro; toca "Sí, borrar" 4; foto 17-borradas
-[ "$(adb shell ls /sdcard/StradaOS | tr -d '\r' | sort | tr '\n' ' ')" = "StradaOS-backup-2026-12-20-1630.json StradaOS-backup-ajustes-2026-12-29-aaaaaaaa.json StradaOS-backup-completa-2026-12-30-1000.json " ]; mira $? "se borran las dos marcadas y nada más"
+adb shell "input tap $B; input tap $B"; sleep 3; foto 15-doble; ! hay "Volver sin borrar" 1 && [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "un doble toque en Borrar no borra"
+borra2() { sistema; toca "Copias viejas sin protección" 5; toca "(automática)" 1; toca "25 dic" 1; toca "Borrar 2 copias" 2; foto "$1"; toca "Sí, borrar" 4; }
+# desde Android 10 no se pueden borrar las que no hizo esta instalación: lo dice y siguen ahí
+borra2 16-seguro; foto 17-no-deja; hay "Quedaron copias sin borrar" && [ "$(adb shell ls /sdcard/StradaOS | grep -cvE 'ajustes|completa')" = 3 ]; mira $? "si Android no deja borrarlas, lo dice y siguen ahí"; toca OK 2
+D=/sdcard/Android/data/$P/files; adb shell "mkdir -p $D; for f in auto 2026-12-25-1854 2026-12-20-1630; do cp /sdcard/StradaOS/StradaOS-backup-\$f.json $D/; rm /sdcard/StradaOS/StradaOS-backup-\$f.json; done"
+antes=$(propias); borra2 18-seguro; foto 19-borradas
+[ "$(comm -23 <(echo "$antes") <(propias) | xargs -n1 basename | sort | tr '\n' ' ')" = "StradaOS-backup-2026-12-25-1854.json StradaOS-backup-auto.json " ]; mira $? "las que sí puede: se borran las dos marcadas y nada más"
 
 # prestado
 hook prestado:4071 6; hook pref:backup_auto=true 1; n=$(propias; propias | while read -r f; do lee "$f" | md5sum; done); hook pref:map_theme=light 25; [ "$n" = "$(propias; propias | while read -r f; do lee "$f" | md5sum; done)" ]; mira $? "prestado no se copia"
