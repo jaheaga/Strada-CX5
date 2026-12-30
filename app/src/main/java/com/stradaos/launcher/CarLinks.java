@@ -16,6 +16,7 @@ final class CarLinks {
     void back() { llamadas.now(); }
 
     void start() {
+        PhoneTab.offOnce(m.prefs);
         llamadas.start();
         MazdaCar.start(m);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { CarAlerts.check(m, m.prefs, m.currentKmh()); m.carCardData.aaCx5Paint(); } };

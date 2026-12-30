@@ -2667,3 +2667,7 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	車
 Este es mi carro	これは私の車です
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	スキャナーが別のメーカーの車を読み取りました。別の車に接続されている場合は切断し、この車の場合はここをタップしてください
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	スキャナーが計算します。調整するには、出発時にメーターの平均燃費をリセットし、到着したらここをタップして表示された値を入力してください
+También con un botón «Celular» en la barra	バーの「スマホ」ボタンからも開けます
+Celular conectado: ábrelo en Ajustes, Conexión	スマホ接続済み：設定の「接続」から開けます
+Sin probar con StradaAuto	StradaAutoでは未確認
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS LinkはStradaOS用の別アプリです。StradaAutoに接続できるかはまだ確認していません

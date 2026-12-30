@@ -18683,6 +18683,8 @@ public class Main extends Activity {
     void playIconLook() { updatePlayIcon(); }
     void trackLook(NowPlaying.Track t) { showTrack(t); }
     boolean homeBusy() { return winBusy(); }
+    void phonePanel() { openPhonePanel(); }
+    void phoneTab() { attachPhone(); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
@@ -19525,11 +19527,7 @@ public class Main extends Activity {
             prefs.edit().putBoolean("link_on", i == 1).apply(); syncLink(); attachPhone(); showSettings(C_CONN);
         }});
         if (phoneOn()) {
-            row(ph, "Abrir el panel del celular", "También con la pestaña del borde o un botón «Celular» en la barra", null,
-                new Runnable() { public void run() { openPhonePanel(); } });
-            toggle(ph, "Pestaña en el borde", "Del lado contrario al panel del vehículo", prefs.getBoolean("link_handle", true), new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("link_handle", i == 1).apply(); attachPhone(); showSettings(C_CONN);
-            }});
+            PhoneTab.rows(this, ph);   // fork
             toggle(ph, "Tarjetas junto al celular", "Clima, velocidad y accesos directos al lado del video", prefs.getBoolean("link_cards", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("link_cards", i == 1).apply(); attachPhone(); showSettings(C_CONN);
             }});
@@ -23410,7 +23408,7 @@ public class Main extends Activity {
                 return;
             }
             if (premium && Prem.mirage()) { linkBtAudio(); return; }   // Mirage Glass: se ve solo en su ventana (onLinkChanged)
-            if (settingsView != null) { toast(I18n.t("Celular conectado: ábrelo con la pestaña del borde")); return; }
+            if (settingsView != null) { toast(I18n.t(PhoneTab.on(Main.this) ? "Celular conectado: ábrelo con la pestaña del borde" : "Celular conectado: ábrelo en Ajustes, Conexión")); return; }
             if (linkBtAudio()) { pendingPhoneOpen = true; return; }   // el panel se abre al volver de la app Bluetooth
             openPhonePanel();
         }
@@ -23508,7 +23506,7 @@ public class Main extends Activity {
         if (at >= 0) root.addView(ppanel, at, new FrameLayout.LayoutParams(-1, -1));
         else root.addView(ppanel, new FrameLayout.LayoutParams(-1, -1));
         // Mirage Glass: el celular ya tiene su ventana en el inicio (la pestaña sobraría encima de ella)
-        if (prefs.getBoolean("link_handle", true) && !(premium && Prem.mirage())) {
+        if (PhoneTab.on(this) && !(premium && Prem.mirage())) {
             phandle = new PhonePanel.Handle(this, s, left, new Runnable() { public void run() { openPhonePanel(); } });
             LinkServer srv = LinkServer.get();
             phandle.setConnected(srv != null && srv.state == LinkServer.CONNECTED);

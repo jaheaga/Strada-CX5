@@ -2663,3 +2663,7 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Kot
 Este es mi carro	Ini kereta saya
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Pengimbas membaca kereta jenama lain. Jika ia dipasang pada kereta lain, putuskan sambungannya; jika pada kereta ini, ketuk di sini
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Dikira oleh pengimbas. Untuk melaraskannya: sifarkan purata papan pemuka semasa bertolak dan, apabila tiba, ketik di sini dan tulis nilai yang dipaparkan
+También con un botón «Celular» en la barra	Juga dengan butang «Telefon» pada bar
+Celular conectado: ábrelo en Ajustes, Conexión	Telefon disambungkan: buka di Tetapan, Sambungan
+Sin probar con StradaAuto	Belum diuji dengan StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link ialah aplikasi berasingan untuk StradaOS. Kami belum mengesahkan ia boleh bersambung dengan StradaAuto

@@ -930,6 +930,11 @@ class PhonePanel extends FrameLayout implements TextureView.SurfaceTextureListen
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(-1, -2);
         nl.topMargin = px(12);
         box.addView(note, nl);
+        TextView un = tv(I18n.t(PhoneTab.UNTESTED_WHY), 12, Main.MUTED, false);
+        un.setSingleLine(false);
+        LinearLayout.LayoutParams ul = new LinearLayout.LayoutParams(-1, -2);
+        ul.topMargin = px(6);
+        box.addView(un, ul);
         LinkServer ls = LinkServer.get();
         if (host.testBuild() && ls != null && ls.decError != null) {      // StradaOS Prueba: por qué no se vio el video
             TextView de = tv("Decodificador: " + ls.decError + " · Android " + android.os.Build.VERSION.SDK_INT + " · "

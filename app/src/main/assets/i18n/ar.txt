@@ -2663,3 +2663,7 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	ص�
 Este es mi carro	هذه سيارتي
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	قرأ الماسح سيارة من ماركة أخرى. إذا كان موصولاً بسيارة أخرى فافصله، وإذا كان في هذه السيارة فاضغط هنا
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	يحسبه الماسح. لضبطه: صفّر متوسط لوحة العدادات عند الانطلاق، وعند الوصول المس هنا واكتب القيمة المعروضة
+También con un botón «Celular» en la barra	أيضًا بزر «الهاتف» في الشريط
+Celular conectado: ábrelo en Ajustes, Conexión	الهاتف متصل: افتحه من الإعدادات، الاتصال
+Sin probar con StradaAuto	لم يُجرَّب مع StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link تطبيق منفصل مخصص لـ StradaOS. لم نتحقق بعد من اتصاله بـ StradaAuto

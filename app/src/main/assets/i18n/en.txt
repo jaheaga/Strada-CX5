@@ -2667,3 +2667,7 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	The
 Este es mi carro	This is my car
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	The scanner read a car of another make. If it is plugged into another car, disconnect it; if it is in this one, tap here
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculated by the scanner. To adjust it: reset the dashboard average when you leave and, on arrival, tap here and type what it shows
+También con un botón «Celular» en la barra	Also with a “Phone” button on the bar
+Celular conectado: ábrelo en Ajustes, Conexión	Phone connected: open it in Settings, Connection
+Sin probar con StradaAuto	Not tested with StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link is a separate app, made for StradaOS. We haven't checked yet that it connects to StradaAuto

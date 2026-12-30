@@ -2664,3 +2664,7 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Б�
 Este es mi carro	Это моя машина
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Сканер считал машину другой марки. Если он подключён к другой машине, отключите его; если к этой, нажмите здесь
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Рассчитывает сканер. Чтобы настроить: при выезде сбросьте средний расход на приборной панели, а по прибытии нажмите здесь и введите её показание
+También con un botón «Celular» en la barra	Также кнопкой «Телефон» на панели
+Celular conectado: ábrelo en Ajustes, Conexión	Телефон подключён: откройте в «Настройки», «Подключение»
+Sin probar con StradaAuto	Не проверено со StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link — отдельное приложение для StradaOS. Мы ещё не проверили, подключается ли оно к StradaAuto

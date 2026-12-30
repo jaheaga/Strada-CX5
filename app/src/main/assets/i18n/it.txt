@@ -2663,3 +2663,7 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	La 
 Este es mi carro	Questa è la mia auto
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Lo scanner ha letto un'auto di un'altra marca. Se è collegato a un'altra auto, scollegalo; se è in questa, tocca qui
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Lo calcola lo scanner. Per regolarlo: azzera la media del cruscotto alla partenza e, all'arrivo, tocca qui e scrivi il valore indicato
+También con un botón «Celular» en la barra	Anche con un pulsante «Telefono» nella barra
+Celular conectado: ábrelo en Ajustes, Conexión	Telefono connesso: aprilo in Impostazioni, Connessione
+Sin probar con StradaAuto	Non provato con StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link è un'app separata, fatta per StradaOS. Non abbiamo ancora verificato che si colleghi a StradaAuto

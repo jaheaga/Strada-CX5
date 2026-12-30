@@ -2663,3 +2663,7 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	车
 Este es mi carro	这是我的车
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	扫描仪读到了其他品牌的车。如果它插在别的车上，请断开；如果在这辆车上，请点这里
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	由扫描仪计算。如需校准：出发时将仪表盘平均油耗清零，到达后点按此处并输入仪表盘显示的数值
+También con un botón «Celular» en la barra	也可用栏上的“手机”按钮
+Celular conectado: ábrelo en Ajustes, Conexión	手机已连接：在“设置”的“连接”中打开
+Sin probar con StradaAuto	尚未在 StradaAuto 上测试
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link 是为 StradaOS 制作的独立应用。我们尚未确认它能否连接 StradaAuto
