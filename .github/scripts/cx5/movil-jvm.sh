@@ -20,6 +20,9 @@ package android.content;
 import java.util.*;
 import java.util.concurrent.*;
 public class Context {
+ public final java.io.File dir=tmp();
+ private static java.io.File tmp(){try{return java.nio.file.Files.createTempDirectory(new java.io.File(".").toPath(),"no_backup").toFile();}catch(java.io.IOException e){throw new RuntimeException(e);}}
+ public java.io.File getNoBackupFilesDir(){return dir;}
  public final Map<String,Object> v=new ConcurrentHashMap<String,Object>();
  public SharedPreferences getSharedPreferences(String name,int mode){
   return (SharedPreferences)java.lang.reflect.Proxy.newProxyInstance(Context.class.getClassLoader(),new Class[]{SharedPreferences.class},(p,m,a)->{
@@ -43,6 +46,9 @@ class Guard {static void log(String s){System.out.println("  "+s);}}
 public class Check {
  static int n;static Phone fono;static volatile Socket cable;static volatile Runnable before;   // lo que pasa justo entre escoger a quién llamar y llamarlo
  static void ok(String msg, boolean status){if(!status){new AssertionError(msg).printStackTrace();for(Map.Entry<Thread,StackTraceElement[]> t:Thread.getAllStackTraces().entrySet())if(!t.getKey().getName().matches("Reference Handler|Finalizer|Signal Dispatcher|Common-Cleaner|Notification Thread|main")){System.err.println("  hilo "+t.getKey().getName());for(StackTraceElement x:t.getValue())System.err.println("    "+x);}if(fono!=null)System.err.println("  llamadas "+fono.calls+", truco «"+fono.trick+"», últimos saludos "+fono.greetings.subList(Math.max(0,fono.greetings.size()-12),fono.greetings.size()));System.exit(1);}System.out.println(++n+" PASS "+msg);}
+ static String disk(Context c) throws IOException {StringBuilder s=new StringBuilder();for(File f:c.dir.listFiles())s.append(new String(java.nio.file.Files.readAllBytes(f.toPath()),"UTF-8"));return s.toString();}
+ /** Como si la app se abriera otra vez: lo que estaba en memoria se vuelve a leer. */
+ static void reread() throws Exception {java.lang.reflect.Field f=MovilClaves.class.getDeclaredField("phones");f.setAccessible(true);f.set(null,null);}
  interface Ask {boolean yes() throws Exception;}
  static boolean soon(Ask a) throws Exception {for(int i=0;i<900;i++){if(a.yes())return true;Thread.sleep(20);}return false;}
  static byte[] hex(String s){byte[] b=new byte[s.length()/2];for(int i=0;i<b.length;i++)b[i]=(byte)Integer.parseInt(s.substring(2*i,2*i+2),16);return b;}
@@ -122,7 +128,10 @@ public class Check {
   p.name="Celular\u202E de\nprueba con un nombre larguísimo que no cabe en ninguna parte";p.keys.put(o.id,Base64.getUrlDecoder().decode(q.replaceAll(".*&k=([^&]*).*","$1")));
   ok("reads the QR: paired and connected",soon(()->o.id.equals(MovilConexion.connected()))&&MovilClaves.all(c).size()==1&&MovilClaves.all(c).get(0).name.equals("Celular  de prueba con un nombre larguís"));
   ok("once it greets, that notice goes away",!MovilConexion.knocked);
-  ok("the key of the QR is not the one kept, and both kept the same",!c.v.toString().contains(MovilCifra.b64(o.key))&&soon(()->p.saved.containsKey(o.id))&&Arrays.equals(p.saved.get(o.id),MovilClaves.all(c).get(0).key));
+  ok("the key of the QR is not the one kept, and both kept the same",!disk(c).contains(MovilCifra.b64(o.key))&&soon(()->p.saved.containsKey(o.id))&&Arrays.equals(p.saved.get(o.id),MovilClaves.all(c).get(0).key));
+  ok("the keys are only in the folder Android never copies, nothing in the preferences",c.v.isEmpty()&&disk(c).contains(MovilCifra.b64(p.saved.get(o.id)))&&c.dir.list().length==1);
+  reread();ok("read again from the disk: the same phone and the same key",MovilClaves.all(c).size()==1&&Arrays.equals(p.saved.get(o.id),MovilClaves.all(c).get(0).key));
+  Context old=new Context(){public File getNoBackupFilesDir(){throw new NoSuchMethodError();}};ok("before Android 5: an empty list, and it does not crash",MovilClaves.all(old).isEmpty()&&!MovilClaves.has(old,o.id));reread();
   ok("until the phone speaks again the QR could be repeated",MovilClaves.offered()==o);p.say("vivo",new JSONObject());
   ok("it spoke: the QR is spent",soon(()->MovilClaves.offered()==null)&&!MovilClaves.accept(c,o.id,"otro",new byte[32]));
   JSONObject hi=p.heard.poll(3,TimeUnit.SECONDS);ok("our hello",hi.getString("t").equals("hola")&&hi.getInt("n")==1&&hi.getJSONObject("d").getString("version").equals("1.5.0")&&hi.getJSONObject("d").getJSONArray("funciones").toString().equals("[\"destino\",\"vivo\"]"));
@@ -141,14 +150,14 @@ public class Check {
   ok("back again",soon(()->{MovilConexion.start(c,red,"1.5.0");return MovilConexion.connected()!=null;}));
   final MovilClaves.Phone[] ju=new MovilClaves.Phone[1];before=()->{ju[0]=MovilClaves.offer();MovilConexion.start(c,red,"1.5.0");};p.greetings.clear();p.c.close();soon(()->MovilConexion.connected()==null);MovilConexion.start(c,red,"1.5.0");
   ok("a QR shown just as it was calling the phone from before: it looks for the new one",soon(()->ju[0]!=null&&p.greetings.contains("ec "+ju[0].id))&&MovilConexion.connected()==null);MovilClaves.withdraw();
-  before=()->{MovilConexion.delete(c,o.id);};final byte[] so=p.saved.get(o.id);final Object ko=c.v.get("k_"+o.id),no=c.v.get("n_"+o.id),to=c.v.get("t_"+o.id);soon(()->{MovilConexion.start(c,red,"1.5.0");return before==null;});Thread.sleep(500);
-  ok("removed just as it was calling: it does not stay connected",MovilConexion.connected()==null&&p.met==null);c.v.put("k_"+o.id,ko);c.v.put("n_"+o.id,no);c.v.put("t_"+o.id,to);c.v.put("ids",o.id);
+  before=()->{MovilConexion.delete(c,o.id);};final byte[] so=p.saved.get(o.id);final File kf0=new File(c.dir,"movil.json");final byte[] kb=java.nio.file.Files.readAllBytes(kf0.toPath());soon(()->{MovilConexion.start(c,red,"1.5.0");return before==null;});Thread.sleep(500);
+  ok("removed just as it was calling: it does not stay connected",MovilConexion.connected()==null&&p.met==null);java.nio.file.Files.write(kf0.toPath(),kb);reread();
   ok("and back",soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;}));
   // hang() cierra desde otro hilo justo cuando connect() ya vio que estaba abierto: Java lo da por cerrado y la conexión queda abierta y muda
   final int[] shut={0};p.c.close();soon(()->MovilConexion.connected()==null);final Socket[] mine=new Socket[1];
   cable=mine[0]=new Socket(){boolean in;public void connect(SocketAddress a,int ms) throws IOException {in=true;super.connect(a,ms);}public boolean isClosed(){boolean r=super.isClosed();if(in&&shut[0]++==0)try{close();}catch(IOException e){}return r;}};
-  soon(()->{MovilConexion.start(c,red,"1.5.0");return shut[0]>0;});long tq=System.nanoTime();boolean again=soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;});tq=(System.nanoTime()-tq)/1000000;
-  ok("let go right while calling: no mute connection is left open ("+tq+" ms to come back)",again&&tq<3000);
+  boolean cut=soon(()->{MovilConexion.start(c,red,"1.5.0");return shut[0]>0;})&&mine[0].isClosed();long tq=System.nanoTime();boolean again=soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;});tq=(System.nanoTime()-tq)/1000000;
+  ok("let go right while calling: no mute connection is left open ("+tq+" ms to come back)",cut&&again&&tq<3000);
   p.name="Otro";p.trick="allá-no-guarda";                                     // antes del QR: lo escoge al recibir la conexión, y al revés podría emparejar de verdad
   MovilClaves.Phone o2=MovilClaves.offer();MovilConexion.start(c,red,"1.5.0");
   ok("showing a QR lets go of the first phone",soon(()->MovilConexion.connected()==null));
@@ -159,7 +168,7 @@ public class Check {
   p.trick="foto";p.saved.clear();int fotos=p.photo;p.c.close();int kf=p.calls;ok("a photo of the QR used later gets nothing, and is never offered «ec»",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>=kf+4;})&&MovilConexion.connected()==null&&p.photo==fotos&&MovilClaves.all(c).size()==2);p.trick="";p.saved.put(o2.id,MovilClaves.all(c).get(0).key);
   ok("the real one still comes back",soon(()->{MovilConexion.start(c,red,"1.5.0");return o2.id.equals(MovilConexion.connected());}));
   p.saved.remove(o2.id);p.saved.put(o.id,s1);p.c.close();ok("whichever is there is the one found",soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected());}));
-  MovilConexion.delete(c,o.id);ok("deleted: cut off at once and its key is gone",soon(()->MovilConexion.connected()==null)&&!c.v.toString().contains(MovilCifra.b64(s1))&&MovilClaves.all(c).size()==1);
+  MovilConexion.delete(c,o.id);ok("deleted: cut off at once and its key is gone",soon(()->MovilConexion.connected()==null)&&!disk(c).contains(MovilCifra.b64(s1))&&MovilClaves.all(c).size()==1);
   int k1=p.calls;ear.got.clear();for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(150);}ok("a deleted phone cannot come back",p.calls>k1&&MovilConexion.connected()==null&&MovilClaves.all(c).size()==1);
   p.trick="impostor";int k2=p.calls;ok("someone else on the hotspot, without the key, gets nowhere",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>k2+2;})&&MovilConexion.connected()==null&&ear.got.isEmpty());p.trick="";
 
