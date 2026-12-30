@@ -86,6 +86,8 @@ final class DockList {
             .setTitle(aaDockName(l.get(at)))
             .setItems(new String[]{"Cambiar app o función", "Cambiar el nombre", "Mover arriba", "Mover abajo", "Quitar de la barra", "Agregar otro botón"},
                 new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    final List<String[]> l = aaDock();   // pudo cambiar con el menú abierto (BotonCelular.takePlace)
+                    if (at >= l.size()) return;
                     if (w == 0) aaDockPick(at, after);
                     else if (w == 1 && BotonCelular.ID.equals(l.get(at)[0])) m.toast("Su nombre cambia con el celular conectado");
                     else if (w == 1) m.askText("Nombre del botón", aaDockName(l.get(at)), new Main.TextCb() { public void on(String v) {

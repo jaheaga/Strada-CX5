@@ -56,6 +56,8 @@ adb shell am start -n "$A" >/dev/null; sleep 4; for i in 1 2 3 4 5 6; do avisa d
 pone "" "" --ei antes 1; avisa disconnected; sleep 6; vacio "se fue, y al principio contesta el de antes"; sleep 5
 pone "Cel de Prueba" $APPLE --ei antes 1; avisa connected; sleep 5; dice "CarPlay" "se conectó, y al principio contesta vacío"; sleep 5
 pone "" "" --ez calla true; avisa disconnected; sleep 9; vacio "se fue y no contesta"
+es "Cel de Prueba" $OTRO; sleep 5; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3; pone "Cel de Prueba" $APPLE; avisa connected; sleep 4
+adb shell am start -n "$A" >/dev/null; sleep 4; dice "CarPlay" "cambió de celular con otra app encima"
 # letra grande y tema claro
 es "Cel de Prueba" $NADIE; hook tema:claro 8; foto 5-los-dos-claro; es "Cel de Prueba" $OTRO; foto 6-android-claro
 hook diseno:letra-3 8; SIGUE=; dice "Android Auto" "letra grande"; foto 7-android-letra-claro; es "Cel de Prueba" $NADIE; dice "Android Auto o CarPlay" "letra grande"; foto 8-los-dos-letra-claro; es "Cel de Prueba" $APPLE; foto 9-iphone-letra-claro; hook tema:oscuro 8; es "Cel de Prueba" $NADIE; foto 10-los-dos-letra-oscuro; hook diseno:letra-1 8

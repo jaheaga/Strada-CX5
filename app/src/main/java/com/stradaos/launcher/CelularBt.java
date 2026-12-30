@@ -57,7 +57,8 @@ final class CelularBt {
                 waiting = 0;
                 is(i.getStringExtra("pairName"), i.getStringExtra("pairMac"));
                 if (here()) m.botonCelular.takePlace();
-            } else if (step > 0) more = true;        // llegan repetidos: se termina esta ronda y se hace otra
+            } else if (!m.resumed || !m.botonCelular.wanted()) return;   // al volver se pregunta
+            else if (step > 0) more = true;        // llegan repetidos: se termina esta ronda y se hace otra
             else { step = 1; m.h.post(round); }
         }
     };
