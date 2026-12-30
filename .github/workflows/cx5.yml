@@ -1,10 +1,7 @@
 name: Compilar StradaAuto
 
+# Solo a mano. Las pruebas y las versiones para el carro se hacen en la laptop; al publicar compila cx5-release.yml, con la etiqueta.
 on:
-  push:
-    branches: [ cx5, 'prueba/**', 'feat/**', 'fix/**', 'hotfix/**', 'refactor/**', 'chore/**', 'sync/**' ]
-  pull_request:
-    branches: [ cx5 ]
   workflow_dispatch:
 
 permissions:
