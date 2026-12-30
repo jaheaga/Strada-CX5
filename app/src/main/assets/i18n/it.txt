@@ -2686,5 +2686,4 @@ Mientras estuvo prestado	Durante il prestito
 No se registró ningún recorrido.	Nessun percorso registrato.
 Andando	In marcia
 Viajes	Viaggi
-Con el carro prestado no se guardan lugares	Con l'auto in prestito non si salvano luoghi
 Carro prestado	Auto in prestito

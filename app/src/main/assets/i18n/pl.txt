@@ -2665,5 +2665,4 @@ Mientras estuvo prestado	Gdy było pożyczone
 No se registró ningún recorrido.	Nie zapisano żadnej jazdy.
 Andando	Jazda
 Viajes	Przejazdy
-Con el carro prestado no se guardan lugares	Gdy auto jest pożyczone, miejsca nie są zapisywane
 Carro prestado	Auto pożyczone

@@ -2690,5 +2690,4 @@ Mientras estuvo prestado	While it was on loan
 No se registró ningún recorrido.	No driving was recorded.
 Andando	Driving
 Viajes	Trips
-Con el carro prestado no se guardan lugares	Places aren't saved while the car is on loan
 Carro prestado	Car on loan

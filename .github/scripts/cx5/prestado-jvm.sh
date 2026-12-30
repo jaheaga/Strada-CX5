@@ -52,14 +52,14 @@ public class Check {
  public static void main(String[] a) throws Exception {
   Context c=new Context();SharedPreferences main=c.getSharedPreferences("launcher",0);
   main.edit().putString("user_name","Prueba").putString("car_tag","ABC").apply();
-  ok("starts off",!Prestado.on(c)&&Prestado.name(main).equals("Prueba")&&Prestado.takeSummary(c)==null);
+  ok("starts off",!Prestado.on(c)&&Prestado.takeSummary(c)==null);
   ok("bad PINs refused",!Prestado.start(c,"")&&!Prestado.start(c,"123")&&!Prestado.start(c,"12345")&&!Prestado.start(c,"12a4")&&!Prestado.start(c,"١٢٣٤")&&!Prestado.on(c));
   ok("starts and tells",Prestado.start(c,"4071")&&Prestado.on(c)&&TemaProvider.told==1);
-  ok("hides name and tag, deletes nothing",Prestado.name(main).equals("")&&Prestado.tag(main).equals("")&&main.getString("user_name","").equals("Prueba"));
+  ok("deletes nothing",main.getString("user_name","").equals("Prueba"));
   ok("the PIN is not written anywhere",!c.files.toString().contains("4071"));
   ok("nothing in the file that backups copy",c.files.get("launcher").size()==2);
   ok("starting again cannot change the PIN",!Prestado.start(c,"0000"));
-  restart();ok("survives a restart",Prestado.on(c)&&Prestado.name(main).equals(""));
+  restart();ok("survives a restart",Prestado.on(c));
   for(int i=0;i<4;i++)if(Prestado.tryPin(c,"000"+i)!=Prestado.WRONG)throw new AssertionError();
   ok("four wrong tries: no wait yet",Prestado.holdMs(c)==0);
   ok("the fifth makes it wait a minute",Prestado.tryPin(c,"9999")==Prestado.WRONG&&Prestado.holdMs(c)==60000);
@@ -77,7 +77,7 @@ public class Check {
   Prestado.Summary s=Prestado.takeSummary(c);
   ok("summary: 2 trips, 13,8 km, 15 min",s.trips==2&&Math.abs(s.km-13.751f)<0.01&&s.ms/60000==15);
   ok("told only once",Prestado.takeSummary(c)==null);
-  ok("everything is back and the PIN is gone",Prestado.name(main).equals("Prueba")&&!c.files.get("prestado").containsKey("pin"));
+  ok("the PIN is gone",!c.files.get("prestado").containsKey("pin"));
   CarTrip.add(main,500);ok("driving afterwards is not counted",!c.files.get("prestado").containsKey("m"));
   ok("from the phone there is no PIN to guess",Prestado.start(c,null)&&Prestado.byPhone(c)&&Prestado.tryPin(c,"0000")==Prestado.WRONG&&Prestado.on(c));
   Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);

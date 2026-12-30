@@ -64,6 +64,9 @@ final class CarPages {
             new Runnable() { public void run() { CarProfile.mine(m); } });
     }
 
+    /** Lo nuestro en «Conexión»: cada función agrega aquí su sección. */
+    static void connection(Main m, LinearLayout body) { }
+
     static void open(Main m, String sub) {
         m.settingsSub = available(m, sub) ? sub : null;
         m.showSettings(Main.C_VEHICLE);

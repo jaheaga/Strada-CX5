@@ -2686,5 +2686,4 @@ Mientras estuvo prestado	借出期间
 No se registró ningún recorrido.	没有行驶记录。
 Andando	行驶时间
 Viajes	行程
-Con el carro prestado no se guardan lugares	车辆借出期间不保存地点
 Carro prestado	已借出

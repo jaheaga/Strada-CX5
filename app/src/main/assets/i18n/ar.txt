@@ -2686,5 +2686,4 @@ Mientras estuvo prestado	أثناء الإعارة
 No se registró ningún recorrido.	لم يُسجَّل أي سير.
 Andando	السير
 Viajes	الرحلات
-Con el carro prestado no se guardan lugares	لا تُحفظ الأماكن والسيارة معارة
 Carro prestado	سيارة معارة

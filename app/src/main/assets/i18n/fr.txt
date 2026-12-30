@@ -2686,5 +2686,4 @@ Mientras estuvo prestado	Pendant le prêt
 No se registró ningún recorrido.	Aucun trajet enregistré.
 Andando	En route
 Viajes	Trajets
-Con el carro prestado no se guardan lugares	Aucun lieu n'est enregistré pendant le prêt
 Carro prestado	Voiture prêtée

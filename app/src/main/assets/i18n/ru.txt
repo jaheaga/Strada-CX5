@@ -2687,5 +2687,4 @@ Mientras estuvo prestado	Пока машина была одолжена
 No se registró ningún recorrido.	Поездок не записано.
 Andando	В пути
 Viajes	Поездки
-Con el carro prestado no se guardan lugares	Пока машина одолжена, места не сохраняются
 Carro prestado	Машина одолжена

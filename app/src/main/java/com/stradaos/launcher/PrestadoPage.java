@@ -1,15 +1,13 @@
 package com.stradaos.launcher;
 
 import android.content.DialogInterface;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
 import java.text.DateFormat;
 import java.util.Date;
+import java.util.List;
 
 /** Fork: lo que se ve de «Presté el carro»: su fila en Ajustes, la pantalla que los reemplaza mientras está prestado y el resumen al terminar. */
 final class PrestadoPage {
@@ -20,10 +18,16 @@ final class PrestadoPage {
         m.row(c, "Presté el carro", "Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN", null, new Runnable() { public void run() { start(m); } });
     }
 
-    /** Prestado no se guardan lugares; true si se dijo que no. */
-    static boolean noSave(Main m) {
-        if (Prestado.on(m)) m.toast("Con el carro prestado no se guardan lugares");
-        return Prestado.on();
+    /** El menú de un lugar: prestado, solo «Ir ahora» y «Añadir como parada», que son los dos primeros. */
+    static String[] places(Main m, String[] items) { return Prestado.on(m) ? java.util.Arrays.copyOf(items, 2) : items; }
+
+    /** Lo mismo en el menú de la ruta: sin lo que guarda lugares. */
+    static void route(Main m, List<String> labels, List<Runnable> actions) {
+        if (!Prestado.on(m)) return;
+        for (String s : new String[]{"Añadir a favoritos", "Quitar de favoritos", "Guardar como Casa", "Guardar como Trabajo"}) {
+            int i = labels.indexOf(I18n.t(s));
+            if (i >= 0) { labels.remove(i); actions.remove(i); }
+        }
     }
 
     /** Solo la versión de pruebas: prestado:1234 empieza, prestado:fin=1234 prueba el PIN, prestado:fila abre la ventana de empezar. */
@@ -32,9 +36,9 @@ final class PrestadoPage {
         else if ("pin".equals(v)) finish(m);
         else if ("escoger".equals(v)) choose(m);
         else if ("andar".equals(v)) for (int i = 0; i < 3; i++) Prestado.rode(4200, 11 * 60000L, i == 1);
-        else if (v.startsWith("fin=")) { if (Prestado.tryPin(m, v.substring(4)) == Prestado.OK) { m.lentChanged(); summary(m); } }
-        else if (Prestado.start(m, v)) m.lentChanged();
-        android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m.prefs).length() + " etiqueta=" + Prestado.tag(m.prefs).length()
+        else if (v.startsWith("fin=")) { if (Prestado.tryPin(m, v.substring(4)) == Prestado.OK) { changed(m); summary(m); } }
+        else if (Prestado.start(m, v)) changed(m);
+        android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m).length() + " etiqueta=" + Prestado.tag(m).length()
             + " recientes=" + Nav.recents(m).size() + " favoritos=" + Nav.favorites(m).size() + " casa=" + (Nav.savedPlace(m, "nav_home") != null) + " ruta=" + (Nav.active != null)
             + " espera=" + (Prestado.holdMs(m) + 999) / 1000);
     }
@@ -54,7 +58,7 @@ final class PrestadoPage {
             if (first[0] == null) { first[0] = pin; return I18n.t("Escríbelo otra vez"); }
             if (!first[0].equals(pin)) { first[0] = null; return I18n.t("No coinciden. Escoge cuatro números"); }
             if (!Prestado.start(m, pin)) { m.toast("No se pudo empezar"); return null; }
-            m.lentChanged();
+            changed(m);
             m.toast("El carro quedó prestado");
             return null;
         } });
@@ -62,43 +66,35 @@ final class PrestadoPage {
 
     // ── mientras está prestado ──
 
-    /** Va en lugar de todos los ajustes, así ninguna página muestra lo personal. */
-    static void draw(final Main m, FrameLayout page) {
-        LinearLayout box = new LinearLayout(m);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(px(m, 34), px(m, 30), px(m, 34), px(m, 30));
-        box.setBackground(m.round(Main.CARD, 28));
-        TextView t = m.tv("El carro está prestado", 26, Main.TEXT, true);
-        t.setSingleLine(false);
-        box.addView(t);
-        final boolean phone = Prestado.byPhone(m);
-        TextView s = m.tv(phone ? "Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular."
-            : "Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.", 16, Main.SOFT, false);
-        s.setSingleLine(false);
-        s.setLineSpacing(0, 1.2f);
-        s.setPadding(0, px(m, 12), 0, px(m, 24));
-        box.addView(s);
-        button(m, box, "Volver al inicio", true, new Runnable() { public void run() { m.showSettings(0); } });
-        if (!phone) button(m, box, "Terminar con el PIN", false, new Runnable() { public void run() { finish(m); } });
-        ScrollView sv = new ScrollView(m);
-        sv.setVerticalScrollBarEnabled(false);
-        sv.addView(box);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(px(m, 560), -2);
-        lp.gravity = Gravity.CENTER;
-        page.addView(sv, lp);
+    /** Prestado, va en lugar de todos los ajustes: así ninguna página muestra lo personal. true si se puso. */
+    static boolean instead(final Main m) {
+        if (!Prestado.on(m)) return false;
+        if (m.settingsView != null) m.closeSettings();
+        m.settingsView = new FrameLayout(m);
+        m.settingsView.setBackgroundColor(Main.BG);
+        m.settingsView.setClickable(true);
+        m.settingsCat = Main.C_VEHICLE;
+        m.board.setVisibility(View.INVISIBLE);
+        boolean phone = Prestado.byPhone(m);
+        Aviso a = new Aviso(m);
+        a.say("El carro está prestado", phone ? "Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular."
+            : "Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.", true);
+        a.button("Volver al inicio", true, new Runnable() { public void run() { m.closeSettings(); } });
+        if (!phone) a.button("Terminar con el PIN", false, new Runnable() { public void run() { finish(m); } });
+        a.in(m.settingsView);
+        m.root.addView(m.settingsView, new FrameLayout.LayoutParams(-1, -1));
+        return true;
     }
 
-    private static void button(Main m, LinearLayout box, String name, boolean main, final Runnable run) {
-        TextView b = m.tv(name, 17, main ? 0xFFFFFFFF : Main.TEXT, true);
-        b.setGravity(Gravity.CENTER);
-        b.setBackground(m.round(main ? Main.RED : Main.BTN, 16));
-        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { run.run(); } });
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, px(m, 56));
-        lp.topMargin = px(m, 10);
-        box.addView(b, lp);
+    /** Empezó o terminó: fuera lo que estaba a la vista, y el inicio se arma de nuevo. */
+    static void changed(Main m) {
+        if (m.settingsView != null) m.closeSettings();
+        m.closeDrawer();
+        m.pendingStops.clear();
+        m.stopInternalNav();
+        CarTrip.reset(m.prefs);
+        m.rebuild();
     }
-
-    private static int px(Main m, float v) { return (int) (v * m.s); }
 
     // ── terminar ──
 
@@ -106,7 +102,7 @@ final class PrestadoPage {
         String wait = hold(m);
         PinPad.ask(m, "PIN del dueño", wait != null ? wait : I18n.t("Escribe los cuatro números"), new PinPad.Done() { public String pin(String pin) {
             int r = Prestado.tryPin(m, pin);
-            if (r == Prestado.OK) { m.lentChanged(); summary(m); return null; }
+            if (r == Prestado.OK) { changed(m); summary(m); return null; }
             String w = hold(m);
             return w != null ? w : I18n.t("Ese no es");
         } });

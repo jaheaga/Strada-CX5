@@ -2689,5 +2689,4 @@ Mientras estuvo prestado	Enquanto esteve emprestado
 No se registró ningún recorrido.	Nenhum percurso foi registrado.
 Andando	Rodando
 Viajes	Viagens
-Con el carro prestado no se guardan lugares	Com o carro emprestado não se salvam lugares
 Carro prestado	Carro emprestado

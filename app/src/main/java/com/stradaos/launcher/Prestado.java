@@ -136,8 +136,8 @@ final class Prestado {
 
     // ── lo personal que está en las preferencias ──
 
-    static String name(SharedPreferences main) { return on ? "" : main.getString("user_name", "").trim(); }
-    static String tag(SharedPreferences main) { return on ? "" : main.getString("car_tag", "").trim(); }
+    static String name(Main m) { return on(m) ? "" : m.prefs.getString("user_name", "").trim(); }
+    static String tag(Main m) { return on(m) ? "" : m.prefs.getString("car_tag", "").trim(); }
 
     // ── el PIN ──
 

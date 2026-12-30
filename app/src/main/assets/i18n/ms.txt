@@ -2686,5 +2686,4 @@ Mientras estuvo prestado	Semasa dipinjamkan
 No se registró ningún recorrido.	Tiada perjalanan direkodkan.
 Andando	Memandu
 Viajes	Perjalanan
-Con el carro prestado no se guardan lugares	Tempat tidak disimpan semasa kereta dipinjamkan
 Carro prestado	Kereta dipinjamkan

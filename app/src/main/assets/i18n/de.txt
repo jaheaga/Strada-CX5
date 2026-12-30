@@ -2686,5 +2686,4 @@ Mientras estuvo prestado	Während es verliehen war
 No se registró ningún recorrido.	Keine Fahrt aufgezeichnet.
 Andando	Fahrzeit
 Viajes	Fahrten
-Con el carro prestado no se guardan lugares	Solange das Auto verliehen ist, werden keine Orte gespeichert
 Carro prestado	Auto verliehen

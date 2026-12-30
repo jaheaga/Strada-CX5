@@ -2688,5 +2688,4 @@ Mientras estuvo prestado	Ödünçteyken
 No se registró ningún recorrido.	Hiç sürüş kaydedilmedi.
 Andando	Sürüş
 Viajes	Yolculuklar
-Con el carro prestado no se guardan lugares	Araba ödünçteyken yer kaydedilmez
 Carro prestado	Araba ödünçte

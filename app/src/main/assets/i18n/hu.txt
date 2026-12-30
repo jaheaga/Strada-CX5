@@ -2671,5 +2671,4 @@ Mientras estuvo prestado	Amíg kölcsönben volt
 No se registró ningún recorrido.	Nem rögzítettünk utat.
 Andando	Menetidő
 Viajes	Utak
-Con el carro prestado no se guardan lugares	Kölcsönadott autónál nem mentünk helyeket
 Carro prestado	Autó kölcsönben

@@ -2690,5 +2690,4 @@ Mientras estuvo prestado	貸出中の記録
 No se registró ningún recorrido.	走行の記録はありません。
 Andando	走行時間
 Viajes	走行回数
-Con el carro prestado no se guardan lugares	貸出中は場所を保存しません
 Carro prestado	貸出中
