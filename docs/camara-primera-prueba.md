@@ -23,7 +23,7 @@ Anotar:
 - El retraso: mover la mano delante de la cámara y contar los segundos.
 - Si la cámara **sigue grabando** mientras se mira.
 
-**Si ninguna da imagen, parar aquí.** El problema es la cámara o la red, no StradaAuto. Un celular que comparte internet puede no dejar que los aparatos conectados se vean entre ellos: por eso falta el paso 3.
+**Si ninguna da imagen, parar aquí.** El problema es la cámara o la red, no StradaAuto. Un celular que comparte internet puede no dejar que los aparatos conectados se vean entre ellos. Que sirva en el celular tampoco asegura que sirva en la unidad: eso lo dice el paso 3.
 
 ## 3. VLC en la unidad
 Instalar VLC en la unidad solo con permiso del dueño. Abrir la dirección que sirvió y anotar lo mismo.
