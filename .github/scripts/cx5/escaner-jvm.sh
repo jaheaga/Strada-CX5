@@ -48,7 +48,8 @@ import java.util.*;
 import java.lang.reflect.*;
 import android.content.*;
 class DtcInfo {static class Entry{String es,en,advice="";int severity;} static Entry get(Context c,String s){return new Entry();} static void autoExplain(Context c,String s){}}
-class Fyt {static boolean detect(Context c){return false;}}
+class Fyt {static volatile boolean yes; static boolean detect(Context c){return yes;}}
+class Beep {static final int ONE=1,TWO=2; static volatile int n; static void play(Context c,int k,int ms){n++;}}   // con Fyt.yes, el pitido pasa por aquí
 class FytSound {static void hold(long ms,Object o){}}
 class CarProfile {static final int CAN=1; static boolean has(Context c,int w){return true;} static void heard(Context c,String vin){} static void ended(Context c){}}
 class CarScan {static void poll(Context c,Elm e){}}
@@ -142,7 +143,8 @@ public class Escaner {
   clear();for(int i=0;i<4;i++)calm(e,10,0,1,high);until(17000,()->{try{calm(e,1,0,1,high);}catch(Exception x){}return alert("volt");});ok("battery: overcharging still alerts as before",alert("volt")&&Obd.VOLT.level==Obd.WARN);
   Map<String,Object> v=new HashMap<>(values);values.remove("obd_voice");SharedPreferences p=(SharedPreferences)mock(SharedPreferences.class);
   ok("sound: off out of the box",!ObdCalma.sound(p));values.put("obd_voice",true);ok("sound: who had chosen yes keeps it",ObdCalma.sound(p));
-  values.put("obd_voice",false);ok("sound: who had chosen no keeps it",!ObdCalma.sound(p));values.clear();values.putAll(v);
+  Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("sound: on, a serious alert beeps",Beep.n==1);
+  values.put("obd_voice",false);ok("sound: who had chosen no keeps it",!ObdCalma.sound(p));Obd.say("prueba2",Obd.CRIT,"x");ok("sound: off, not even the beep",Beep.n==1);Fyt.yes=false;values.clear();values.putAll(v);
  }
  public static void main(String[] args)throws Exception{
   if(args.length==0)rules();
