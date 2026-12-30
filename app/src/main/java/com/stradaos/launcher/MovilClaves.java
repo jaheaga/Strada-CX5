@@ -43,6 +43,7 @@ final class MovilClaves {
     static synchronized void delete(Context c, String id) {
         StringBuilder rest = new StringBuilder();
         for (Phone f : all(c)) if (!f.id.equals(id)) rest.append(rest.length() > 0 ? "," : "").append(f.id);
+        confirmed(id);
         file(c).edit().putString("ids", rest.toString()).remove("k_" + id).remove("n_" + id).remove("t_" + id).commit();
     }
 
@@ -81,16 +82,24 @@ final class MovilClaves {
 
     static synchronized void withdraw() { offer = null; }
 
-    /** El celular demostró que leyó el QR: queda emparejado y el QR ya no vale. false si se venció o se cambió mientras tanto. */
-    static synchronized boolean accept(Context c, String id, String name) {
+    /**
+     * El celular demostró que leyó el QR: queda emparejado con la clave nueva, no con la del QR. El QR sigue en memoria hasta que
+     * {@link #confirmed} diga que el celular también guardó, o hasta que venza: si se corta en medio, se repite y vale la última.
+     * false si se venció o se cambió mientras tanto.
+     */
+    static synchronized boolean accept(Context c, String id, String name, byte[] key) {
         Phone o = offered();
         if (o == null || !o.id.equals(id)) return false;
         String ids = file(c).getString("ids", "");
-        boolean ok = file(c).edit().putString("ids", ids.length() > 0 ? ids + "," + id : id).putString("k_" + id, MovilCifra.b64(o.key))
+        return file(c).edit().putString("ids", has(c, id) ? ids : ids.length() > 0 ? ids + "," + id : id).putString("k_" + id, MovilCifra.b64(key))
             .putString("n_" + id, name == null ? "" : name).putLong("t_" + id, System.currentTimeMillis()).commit();
-        if (ok) offer = null;
-        return ok;
     }
+
+    /** El celular ya habló con la clave nueva: el QR no vale más. */
+    static synchronized void confirmed(String id) { if (offer != null && offer.id.equals(id)) offer = null; }
+
+    /** El QR a la vista, si todavía no lo ha leído nadie. */
+    static synchronized Phone waiting(Context c) { Phone o = offered(); return o == null || has(c, o.id) ? null : o; }
 
     static String link(Phone o, String name) {
         try { return "stradamobile://emparejar?v=1&id=" + o.id + "&k=" + MovilCifra.b64(o.key) + "&n=" + java.net.URLEncoder.encode(name, "UTF-8").replace("+", "%20"); }

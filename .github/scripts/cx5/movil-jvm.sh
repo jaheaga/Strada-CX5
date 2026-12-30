@@ -44,15 +44,15 @@ public class Check {
  static int n;
  static void ok(String msg, boolean status){if(!status) throw new AssertionError(msg);System.out.println(++n+" PASS "+msg);}
  interface Ask {boolean yes() throws Exception;}
- static boolean soon(Ask a) throws Exception {for(int i=0;i<300;i++){if(a.yes())return true;Thread.sleep(20);}return false;}
+ static boolean soon(Ask a) throws Exception {for(int i=0;i<900;i++){if(a.yes())return true;Thread.sleep(20);}return false;}
  static byte[] hex(String s){byte[] b=new byte[s.length()/2];for(int i=0;i<b.length;i++)b[i]=(byte)Integer.parseInt(s.substring(2*i,2*i+2),16);return b;}
 
  /** El celular, según PROTOCOLO.md y con las librerías de Java: no usa MovilCifra. */
  static class Phone {
   final ServerSocket s=new ServerSocket(0,50,InetAddress.getByName("127.0.0.1"));
-  final Map<String,byte[]> keys=new ConcurrentHashMap<String,byte[]>();
+  final Map<String,byte[]> keys=new ConcurrentHashMap<String,byte[]>(),saved=new ConcurrentHashMap<String,byte[]>();volatile int renewed;
   final BlockingQueue<JSONObject> heard=new LinkedBlockingQueue<JSONObject>();
-  volatile String trick="",name="Celular de prueba",met; volatile Socket c; volatile int calls; OutputStream o; SecretKeySpec out; long sent;
+  volatile String trick="",name="Celular de prueba",met; volatile Socket c; volatile int calls,photo; OutputStream o; SecretKeySpec out; long sent;
   Phone() throws Exception {Thread t=new Thread(()->{while(true)try{final Socket x=s.accept();calls++;serve(x);x.close();}catch(Exception e){if(s.isClosed())return;}finally{met=null;}});t.setDaemon(true);t.start();}
   static byte[] mac(byte[] k,byte[]... d) throws Exception {Mac m=Mac.getInstance("HmacSHA256");m.init(new SecretKeySpec(k,"HmacSHA256"));for(byte[] x:d)m.update(x);return m.doFinal();}
   static byte[] gcm(int mode,SecretKeySpec k,long n,byte[] d) throws Exception {Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(mode,k,new GCMParameterSpec(128,java.nio.ByteBuffer.allocate(12).putInt(0).putLong(n).array()));return c.doFinal(d);}
@@ -64,14 +64,25 @@ public class Check {
    if(trick.equals("enorme")){new DataOutputStream(o).writeInt(2000000000);o.flush();Thread.sleep(300);return;}
    if(trick.equals("basura")){frame("{\"v\":".getBytes());Thread.sleep(300);return;}
    byte[] b=new byte[in.readInt()];in.readFully(b);JSONObject h=new JSONObject(new String(b,"UTF-8"));
-   String id=h.getString("id");byte[] k=keys.get(id);if(k==null&&!trick.equals("impostor"))return;
+   String id=h.getString("id");boolean ec=h.has("ec");byte[] k=(ec?keys:saved).get(id);
+   if(trick.equals("foto")){if(ec)photo++;k=keys.get(id);}                      // el de la foto: tiene la clave del QR, no la guardada
+   if(k==null&&!trick.equals("impostor"))return;
    if(k==null)k=new byte[32];
    byte[] a=new byte[32];new java.security.SecureRandom().nextBytes(a);byte[] theirs=Base64.getUrlDecoder().decode(h.getString("azar"));
-   frame(new JSONObject().put("v",trick.equals("v2")?2:1).put("id",id).put("azar",Base64.getUrlEncoder().withoutPadding().encodeToString(a)).toString().getBytes());
+   JSONObject g=new JSONObject().put("v",trick.equals("v2")?2:1).put("id",id).put("azar",Base64.getUrlEncoder().withoutPadding().encodeToString(a));
+   if(ec){java.security.KeyPairGenerator kg=java.security.KeyPairGenerator.getInstance("EC");kg.initialize(new java.security.spec.ECGenParameterSpec(trick.equals("otra-curva")?"secp384r1":"secp256r1"));java.security.KeyPair mine=kg.generateKeyPair();
+    byte[] pub=mine.getPublic().getEncoded();if(trick.equals("fuera"))pub[90]^=1;if(trick.equals("cero"))Arrays.fill(pub,27,91,(byte)0);
+    if(!trick.equals("sin-ec"))g.put("ec",Base64.getUrlEncoder().withoutPadding().encodeToString(pub));
+    if(!trick.equals("otra-curva")){KeyAgreement ka=KeyAgreement.getInstance("ECDH");ka.init(mine.getPrivate());ka.doPhase(java.security.KeyFactory.getInstance("EC").generatePublic(new java.security.spec.X509EncodedKeySpec(Base64.getUrlDecoder().decode(h.getString("ec")))),true);
+     k=java.nio.ByteBuffer.allocate(64).put(k).put(ka.generateSecret()).array();}}
+   frame(g.toString().getBytes());
    byte[] salt=java.nio.ByteBuffer.allocate(64).put(theirs).put(a).array(),prk=mac(salt,k);
-   out=new SecretKeySpec(mac(prk,"stradamobile v1 c>a".getBytes(),new byte[]{1}),"AES");SecretKeySpec inn=new SecretKeySpec(mac(prk,"stradamobile v1 a>c".getBytes(),new byte[]{1}),"AES");sent=0;long got=0;
-   say("hola",new JSONObject().put("app","StradaMobile").put("version","0.1").put("nombre",name).put("funciones",new org.json.JSONArray().put("vivo")));met=id;
-   while(true){byte[] f=new byte[in.readInt()];in.readFully(f);heard.add(new JSONObject(new String(gcm(2,inn,got++,f),"UTF-8")));}
+   out=new SecretKeySpec(mac(prk,"stradamobile v1 c>a".getBytes(),new byte[]{1}),"AES");SecretKeySpec inn=new SecretKeySpec(mac(prk,"stradamobile v1 a>c".getBytes(),new byte[]{1}),"AES");sent=0;long got=0;byte[] keep=mac(prk,"stradamobile v1 guardada".getBytes(),new byte[]{1});
+   if(trick.equals("aquí-no-guarda")){byte[] f=new byte[in.readInt()];in.readFully(f);gcm(2,inn,0,f);saved.put(id,keep);renewed++;return;}   // guarda y se corta antes de que le llegue su «hola»
+   say("hola",new JSONObject().put("app","StradaMobile").put("version","0.1").put("nombre",name).put("funciones",new org.json.JSONArray().put("vivo")));
+   if(trick.equals("allá-no-guarda")){Thread.sleep(200);return;}                // se corta antes de abrir nuestro «hola»
+   met=id;
+   while(true){byte[] f=new byte[in.readInt()];in.readFully(f);JSONObject m=new JSONObject(new String(gcm(2,inn,got++,f),"UTF-8"));if(got==1&&ec){saved.put(id,keep);renewed++;}heard.add(m);}
   }
  }
  static class Ear implements MovilConexion.Oyente {
@@ -98,14 +109,17 @@ public class Check {
   ok("QR as in the protocol",q.matches("stradamobile://emparejar\\?v=1&id=[0-9a-f]{16}&k=[A-Za-z0-9_-]{43}&n=Strada%20Auto%C2%B71"));
   MovilConexion.start(c,red,"1.5.0");ok("a phone that did not read the QR gets nothing",soon(()->p.calls>=2)&&MovilClaves.all(c).isEmpty()&&p.heard.isEmpty());
   p.keys.put(o.id,new byte[32]);int k0=p.calls;ok("wrong key: not paired",soon(()->p.calls>=k0+2)&&MovilClaves.all(c).isEmpty());
-  for(String t:new String[]{"mudo","enorme","basura","v2"}){p.trick=t;int k=p.calls;if(!soon(()->p.calls>=k+2)||!MovilClaves.all(c).isEmpty())throw new AssertionError(t);}
-  p.trick="";ok("silent, huge, broken or v2 greetings: not paired and it keeps trying",true);
+  for(String t:new String[]{"mudo","enorme","basura","v2","sin-ec","fuera","otra-curva","cero"}){p.trick=t;int k=p.calls;if(!soon(()->p.calls>=k+2)||!MovilClaves.all(c).isEmpty())throw new AssertionError(t);}
+  p.keys.put(o.id,Base64.getUrlDecoder().decode(q.replaceAll(".*&k=([^&]*).*","$1")));for(String t:new String[]{"sin-ec","fuera","otra-curva","cero"}){p.trick=t;int k=p.calls;if(!soon(()->p.calls>=k+2)||!MovilClaves.all(c).isEmpty())throw new AssertionError(t+" con la clave buena");}
+  p.keys.put(o.id,new byte[32]);p.trick="";ok("silent, huge, broken or v2 greetings, or an «ec» missing, off the curve, zero or of another curve: not paired and it keeps trying",true);
   p.name="Celular\u202E de\nprueba con un nombre larguísimo que no cabe en ninguna parte";p.keys.put(o.id,Base64.getUrlDecoder().decode(q.replaceAll(".*&k=([^&]*).*","$1")));
   ok("reads the QR: paired and connected",soon(()->o.id.equals(MovilConexion.connected()))&&MovilClaves.all(c).size()==1&&MovilClaves.all(c).get(0).name.equals("Celular  de prueba con un nombre larguís"));
-  ok("the QR is spent",MovilClaves.offered()==null&&!MovilClaves.accept(c,o.id,"otro"));
+  ok("the key of the QR is not the one kept, and both kept the same",!c.v.toString().contains(MovilCifra.b64(o.key))&&soon(()->p.saved.containsKey(o.id))&&Arrays.equals(p.saved.get(o.id),MovilClaves.all(c).get(0).key));
+  ok("until the phone speaks again the QR could be repeated",MovilClaves.offered()==o);p.say("vivo",new JSONObject());
+  ok("it spoke: the QR is spent",soon(()->MovilClaves.offered()==null)&&!MovilClaves.accept(c,o.id,"otro",new byte[32]));
   JSONObject hi=p.heard.poll(3,TimeUnit.SECONDS);ok("our hello",hi.getString("t").equals("hola")&&hi.getInt("n")==1&&hi.getJSONObject("d").getString("version").equals("1.5.0")&&hi.getJSONObject("d").getJSONArray("funciones").toString().equals("[\"destino\",\"vivo\"]"));
   p.say("inventado",new JSONObject());p.say("revienta",new JSONObject());p.say("destino",new JSONObject().put("texto","Sitio inventado").put("otro",1));
-  ok("unknown types do not hurt, nor one that blows up",ear.got.poll(3,TimeUnit.SECONDS).startsWith(o.id+" inventado")&&ear.got.poll(3,TimeUnit.SECONDS).equals(o.id+" destino 4 Sitio inventado"));
+  ok("unknown types do not hurt, nor one that blows up",ear.got.poll(3,TimeUnit.SECONDS).startsWith(o.id+" inventado")&&ear.got.poll(3,TimeUnit.SECONDS).equals(o.id+" destino 5 Sitio inventado"));
   for(int i=0;i<200;i++)MovilConexion.send("viaje",new JSONObject().put("id",i));
   boolean order=true;for(int i=0;i<200;i++){JSONObject v=p.heard.poll(3,TimeUnit.SECONDS);order&=v.getInt("n")==i+2&&v.getJSONObject("d").getInt("id")==i;}ok("200 messages, whole and in order",order);
   p.c.close();ok("the line drops: it comes back alone",soon(()->MovilConexion.connected()==null)&&soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;}));
@@ -115,15 +129,26 @@ public class Check {
   ok("back again",soon(()->{MovilConexion.start(c,red,"1.5.0");return MovilConexion.connected()!=null;}));
   MovilClaves.Phone o2=MovilClaves.offer();MovilConexion.start(c,red,"1.5.0");
   ok("showing a QR lets go of the first phone",soon(()->MovilConexion.connected()==null));
-  p.keys.remove(o.id);p.keys.put(o2.id,o2.key);p.name="Otro";ok("second phone paired",soon(()->o2.id.equals(MovilConexion.connected()))&&MovilClaves.all(c).size()==2);
-  p.keys.remove(o2.id);p.keys.put(o.id,o.key);p.c.close();ok("whichever is there is the one found",soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected());}));
-  MovilConexion.delete(c,o.id);ok("deleted: cut off at once and its key is gone",soon(()->MovilConexion.connected()==null)&&!c.v.toString().contains(MovilCifra.b64(o.key))&&MovilClaves.all(c).size()==1);
+  final byte[] s1=p.saved.remove(o.id);p.keys.put(o2.id,o2.key);p.name="Otro";p.trick="allá-no-guarda";
+  ok("cut before the phone keeps it: here it is kept, there it is not",soon(()->MovilClaves.has(c,o2.id))&&!p.saved.containsKey(o2.id));final byte[] first=MovilClaves.all(c).get(0).key;p.trick="";
+  ok("the greeting is repeated within the two minutes and the last one counts",soon(()->o2.id.equals(MovilConexion.connected())&&p.saved.containsKey(o2.id))&&MovilClaves.all(c).size()==2&&!Arrays.equals(first,p.saved.get(o2.id))&&Arrays.equals(p.saved.get(o2.id),MovilClaves.all(c).get(0).key));
+  p.say("vivo",new JSONObject());soon(()->MovilClaves.offered()==null);
+  p.trick="foto";p.saved.clear();int fotos=p.photo;p.c.close();int kf=p.calls;ok("a photo of the QR used later gets nothing, and is never offered «ec»",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>=kf+4;})&&MovilConexion.connected()==null&&p.photo==fotos&&MovilClaves.all(c).size()==2);p.trick="";p.saved.put(o2.id,MovilClaves.all(c).get(0).key);
+  ok("the real one still comes back",soon(()->{MovilConexion.start(c,red,"1.5.0");return o2.id.equals(MovilConexion.connected());}));
+  p.saved.remove(o2.id);p.saved.put(o.id,s1);p.c.close();ok("whichever is there is the one found",soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected());}));
+  MovilConexion.delete(c,o.id);ok("deleted: cut off at once and its key is gone",soon(()->MovilConexion.connected()==null)&&!c.v.toString().contains(MovilCifra.b64(s1))&&MovilClaves.all(c).size()==1);
   int k1=p.calls;ear.got.clear();for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(150);}ok("a deleted phone cannot come back",p.calls>k1&&MovilConexion.connected()==null&&MovilClaves.all(c).size()==1);
   p.trick="impostor";int k2=p.calls;ok("someone else on the hotspot, without the key, gets nowhere",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>k2+2;})&&MovilConexion.connected()==null&&ear.got.isEmpty());p.trick="";
 
+  final MovilClaves.Phone o6=MovilClaves.offer();p.keys.put(o6.id,o6.key);p.trick="aquí-no-guarda";MovilConexion.start(c,red,"1.5.0");
+  ok("cut before we keep it: the phone kept it, here it is not",soon(()->p.saved.containsKey(o6.id))&&!MovilClaves.has(c,o6.id));final byte[] s6=p.saved.get(o6.id);p.trick="";
+  ok("it is repeated too, and the new key replaces the phone's",soon(()->o6.id.equals(MovilConexion.connected())&&!Arrays.equals(s6,p.saved.get(o6.id)))&&Arrays.equals(p.saved.get(o6.id),MovilClaves.all(c).get(0).key));
+  MovilConexion.delete(c,o6.id);ok("removed right after pairing: that QR does not bring it back",MovilClaves.offered()==null);p.keys.clear();p.saved.clear();
+  final MovilClaves.Phone o7=MovilClaves.offer();p.keys.put(o7.id,o7.key);p.trick="allá-no-guarda";MovilConexion.start(c,red,"1.5.0");soon(()->MovilClaves.has(c,o7.id));SystemClock.now+=120000;p.trick="";int r7=p.renewed,k7=p.calls;
+  ok("never repeated after the two minutes",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>=k7+4;})&&p.renewed==r7&&MovilConexion.connected()==null);MovilConexion.delete(c,o7.id);
   MovilClaves.Phone o3=MovilClaves.offer();SystemClock.now+=119000;ok("QR good for two minutes",MovilClaves.offered()!=null&&MovilClaves.offerLeft()==1000);
-  SystemClock.now+=1000;ok("and not one more",MovilClaves.offered()==null&&!MovilClaves.accept(c,o3.id,"tarde"));
-  MovilClaves.Phone o4=MovilClaves.offer(),o5=MovilClaves.offer();ok("a new QR cancels the old one",!MovilClaves.accept(c,o4.id,"x")&&MovilClaves.offered()==o5);
+  SystemClock.now+=1000;ok("and not one more",MovilClaves.offered()==null&&!MovilClaves.accept(c,o3.id,"tarde",new byte[32]));
+  MovilClaves.Phone o4=MovilClaves.offer(),o5=MovilClaves.offer();ok("a new QR cancels the old one",!MovilClaves.accept(c,o4.id,"x",new byte[32])&&MovilClaves.offered()==o5);
   MovilClaves.withdraw();MovilConexion.delete(c,o2.id);Thread.sleep(100);for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(200);}
   int k3=p.calls;Thread.sleep(400);ok("no phones left: it stops looking",p.calls==k3&&Thread.getAllStackTraces().keySet().stream().noneMatch(t->t.getName().equals("stradamobile")));
   System.exit(0);
