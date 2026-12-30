@@ -18670,6 +18670,8 @@ public class Main extends Activity {
     FrameLayout rootBox() { return root; }
     float uiScale() { return uiS; }
     void leaveSettings() { closeSettings(); }
+    String screenName() { return linkName(); }
+    static Bitmap qr(String text, int size) { return qrBitmap(text, size); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
@@ -21368,7 +21370,7 @@ public class Main extends Activity {
             .show();
     }
 
-    static Bitmap qrBitmap(String text, int size) {
+    private static Bitmap qrBitmap(String text, int size) {
         io.nayuki.qrcodegen.QrCode q = io.nayuki.qrcodegen.QrCode.encodeText(text, io.nayuki.qrcodegen.QrCode.Ecc.MEDIUM);
         int border = 2, n = q.size + border * 2;
         int scale = Math.max(1, size / n);
@@ -23356,7 +23358,7 @@ public class Main extends Activity {
 
     private boolean phoneOn() { return prefs.getBoolean("link_on", false); }
 
-    String linkName() {
+    private String linkName() {
         String car = prefs.getString("car_name", "");
         return car == null || car.trim().length() == 0 || "Mi vehículo".equals(car) ? "StradaAuto" : "StradaAuto · " + car.trim();
     }
