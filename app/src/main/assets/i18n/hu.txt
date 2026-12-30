@@ -2663,20 +2663,16 @@ Sirve por {}	Érvényes: {}
 Prestar el carro	Autó kölcsönadása
 Presté el carro	Kölcsönadtam az autót
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Elrejti az úti célokat, a neved, a papírokat és a beállításokat, amíg be nem írod a PIN-t
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Az úti célok, a neved, a címke, a papírok és a StradaAuto beállításai el lesznek rejtve. Az útvonal leáll, és nem mentjük, merre jár a másik vezető.\n\nA Waze, a zene és a többi alkalmazás nem változik: ha bennük van a fiókod, továbbra is látszik.\n\nA most választott PIN-nel ér véget. Ha elfelejted, csak a StradaAuto adatainak törlése segít.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Az úti célok, a neved, a címke, a papírok és a StradaAuto beállításai el lesznek rejtve. Az útvonal leáll, és nem mentjük, merre jár a másik vezető.\n\nA Waze, a zene és a többi alkalmazás nem változik: ha bennük van a fiókod, továbbra is látszik.\n\n4–8 számjegyű PIN-nel ér véget. Ha elfelejted, csak a StradaAuto adatainak törlése segít.
 Escoger el PIN	PIN választása
 PIN para terminar	PIN a befejezéshez
-Escoge cuatro números	Válassz négy számjegyet
 Escríbelo otra vez	Írd be újra
-No coinciden. Escoge cuatro números	Nem egyeznek. Válassz négy számjegyet
 No se pudo empezar	Nem sikerült elindítani
 El carro quedó prestado	Az autó mostantól kölcsönben van
 El carro está prestado	Az autó kölcsönben van
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	A tulajdonos beállításai és adatai rejtve vannak. A telefonjáról fejezhető be.
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	A tulajdonos beállításai és adatai rejtve vannak. A PIN-jével fejezhető be.
 Terminar con el PIN	Befejezés PIN-nel
 PIN del dueño	A tulajdonos PIN-je
-Escribe los cuatro números	Írd be a négy számjegyet
 Ese no es	Nem ez az
 Demasiados intentos. Prueba otra vez en {} min	Túl sok próbálkozás. Próbáld újra {} perc múlva
 Mientras estuvo prestado	Amíg kölcsönben volt
@@ -2687,3 +2683,8 @@ Carro prestado	Autó kölcsönben
 Destino del celular	Úti cél a telefonról
 un punto en el mapa	egy pont a térképen
 Esa app no pudo abrir el destino	Ez az alkalmazás nem tudta megnyitni az úti célt
+Escoge de 4 a 8 números y toca OK	Válassz 4–8 számjegyet, és koppints az OK-ra
+No coinciden. Escoge de 4 a 8 números y toca OK	Nem egyeznek. Válassz 4–8 számjegyet, és koppints az OK-ra
+Escríbelo y toca OK	Írd be, és koppints az OK-ra
+Prestarlo	Kölcsönadom
+Cambiar el PIN	PIN módosítása

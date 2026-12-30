@@ -2678,20 +2678,16 @@ Sirve por {}	صالح لمدة {}
 Prestar el carro	إعارة السيارة
 Presté el carro	أعرت السيارة
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	يخفي وجهاتك واسمك والأوراق والإعدادات حتى تدخل رمز PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	تُخفى وجهاتك واسمك والملصق والأوراق وإعدادات StradaAuto. يتوقف المسار ولا تُحفظ الأماكن التي يذهب إليها من يستخدمها.\n\nلا يتغير Waze والموسيقى والتطبيقات الأخرى: إن كان حسابك فيها فسيبقى ظاهرًا.\n\nتنتهي برمز PIN تختاره الآن. إذا نسيته فالحل الوحيد هو مسح بيانات StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	تُخفى وجهاتك واسمك والملصق والأوراق وإعدادات StradaAuto. يتوقف المسار ولا تُحفظ الأماكن التي يذهب إليها من يستخدمها.\n\nلا يتغير Waze والموسيقى والتطبيقات الأخرى: إن كان حسابك فيها فسيبقى ظاهرًا.\n\nتنتهي برمز من 4 إلى 8 أرقام. إذا نسيته فالحل الوحيد هو مسح بيانات StradaAuto.
 Escoger el PIN	اختيار الرمز
 PIN para terminar	رمز الإنهاء
-Escoge cuatro números	اختر أربعة أرقام
 Escríbelo otra vez	أدخله مرة أخرى
-No coinciden. Escoge cuatro números	غير متطابق. اختر أربعة أرقام
 No se pudo empezar	تعذّر البدء
 El carro quedó prestado	أصبحت السيارة معارة
 El carro está prestado	السيارة معارة
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	إعدادات المالك وبياناته الشخصية مخفية. تنتهي من هاتفه.
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	إعدادات المالك وبياناته الشخصية مخفية. تنتهي برمزه.
 Terminar con el PIN	إنهاء بالرمز
 PIN del dueño	رمز المالك
-Escribe los cuatro números	أدخل الأرقام الأربعة
 Ese no es	ليس هذا
 Demasiados intentos. Prueba otra vez en {} min	محاولات كثيرة. حاول مجددًا بعد {} د
 Mientras estuvo prestado	أثناء الإعارة
@@ -2702,3 +2698,8 @@ Carro prestado	سيارة معارة
 Destino del celular	وجهة من الهاتف
 un punto en el mapa	نقطة على الخريطة
 Esa app no pudo abrir el destino	تعذّر على هذا التطبيق فتح الوجهة
+Escoge de 4 a 8 números y toca OK	اختر من 4 إلى 8 أرقام ثم المس OK
+No coinciden. Escoge de 4 a 8 números y toca OK	غير متطابق. اختر من 4 إلى 8 أرقام ثم المس OK
+Escríbelo y toca OK	أدخله ثم المس OK
+Prestarlo	إعارتها
+Cambiar el PIN	تغيير الرمز

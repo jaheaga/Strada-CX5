@@ -2678,20 +2678,16 @@ Sirve por {}	有效时间 {}
 Prestar el carro	借出车辆
 Presté el carro	我把车借出去了
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	在输入 PIN 之前，隐藏你的目的地、姓名、证件和设置
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	将隐藏你的目的地、姓名、标签、证件和 StradaAuto 的设置。路线会停止，也不会保存借车人去的地方。\n\nWaze、音乐和其他应用不变：如果登录了你的账号，仍然可以看到。\n\n用你现在选择的 PIN 结束。如果忘记，只能清除 StradaAuto 的数据。
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	将隐藏你的目的地、姓名、标签、证件和 StradaAuto 的设置。路线会停止，也不会保存借车人去的地方。\n\nWaze、音乐和其他应用不变：如果登录了你的账号，仍然可以看到。\n\n用 4 到 8 位数字的 PIN 结束。如果忘记，只能清除 StradaAuto 的数据。
 Escoger el PIN	选择 PIN
 PIN para terminar	结束用的 PIN
-Escoge cuatro números	选择四位数字
 Escríbelo otra vez	再输入一次
-No coinciden. Escoge cuatro números	不一致。请选择四位数字
 No se pudo empezar	无法开始
 El carro quedó prestado	车辆已借出
 El carro está prestado	车辆正在借出
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	车主的设置和个人信息已隐藏。由车主的手机结束。
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	车主的设置和个人信息已隐藏。用车主的 PIN 结束。
 Terminar con el PIN	用 PIN 结束
 PIN del dueño	车主的 PIN
-Escribe los cuatro números	输入四位数字
 Ese no es	不正确
 Demasiados intentos. Prueba otra vez en {} min	尝试次数过多。请在 {} 分钟后重试
 Mientras estuvo prestado	借出期间
@@ -2702,3 +2698,8 @@ Carro prestado	已借出
 Destino del celular	来自手机的目的地
 un punto en el mapa	地图上的一个点
 Esa app no pudo abrir el destino	该应用无法打开目的地
+Escoge de 4 a 8 números y toca OK	选择 4 到 8 位数字并点按 OK
+No coinciden. Escoge de 4 a 8 números y toca OK	不一致。请选择 4 到 8 位数字并点按 OK
+Escríbelo y toca OK	输入后点按 OK
+Prestarlo	借出
+Cambiar el PIN	更改 PIN

@@ -12,14 +12,14 @@ import javax.crypto.spec.PBEKeySpec;
 
 /**
  * Fork: «Presté el carro». Mientras está puesto, StradaAuto no muestra ni guarda lo personal (destinos, nombre, etiqueta, papeles, ajustes) y
- * TemaProvider se lo dice a StradaCaller. Termina con el PIN que se escogió al empezar, o desde el celular emparejado; nunca con un toque.
+ * TemaProvider se lo dice a StradaCaller. Siempre hay un PIN para terminarlo, y se guarda para la próxima; nunca termina con un toque.
  * Los datos no se borran ni se mueven: solo se dejan de leer. Va en su propio archivo, fuera de las copias de seguridad: restaurar
  * una copia no lo quita ni lo pone.
  */
 final class Prestado {
     private Prestado() { }
 
-    static final int PIN = 4;                       // cuántos números
+    static final int SHORT = 4, LONG = 8;            // cuántos números puede tener el PIN
     static final int FREE = 5;                      // intentos antes de tener que esperar
     private static final long WAIT = 60000L, MAX = 60 * 60000L;
     private static final int ROUNDS = 4000;
@@ -46,24 +46,25 @@ final class Prestado {
 
     // ── empezar y terminar ──
 
+    static synchronized boolean hasPin(Context c) { open(c); return p.contains("pin") && p.contains("salt"); }
+
     /**
-     * pin: null solo si lo pidió un celular; entonces solo ese lo termina. phone: el que lo pidió, o el que estaba conectado, que recibe el
-     * resumen. Los que lo pueden terminar quedan anotados aquí: uno emparejado después no sirve.
+     * pin: null = el que ya está guardado. Sin ninguno no empieza: no habría cómo terminar. phone: el celular que estaba conectado, que
+     * recibe el resumen; con asked, fue él quien lo pidió. Quién más puede terminarlo queda anotado aquí: uno emparejado después no sirve.
      */
-    static synchronized boolean start(Context c, String pin, String phone) {
-        if (on(c) || (pin != null ? !valid(pin) : phone == null)) return false;
-        SharedPreferences.Editor e = p.edit().clear();
+    static synchronized boolean start(Context c, String pin, String phone, boolean asked) {
+        if (on(c) || (pin == null ? !hasPin(c) : !valid(pin))) return false;
+        String salt = p.getString("salt", null), h = p.getString("pin", null);
         if (pin != null) {
-            byte[] salt = new byte[16];
-            new SecureRandom().nextBytes(salt);
-            String h = hash(pin, salt);
-            if (h == null) return false;             // sin poder guardar el PIN no se empieza: no habría cómo terminar
-            e.putString("salt", hex(salt)).putString("pin", h);
+            byte[] s = new byte[16];
+            new SecureRandom().nextBytes(s);
+            salt = hex(s);
+            h = hash(pin, s);
+            if (h == null) return false;
         }
         meters = 0; ms = 0; trips = 0;
-        if (phone != null) e.putString("phone", phone);
-        e.putString("ends", pin == null ? phone : MovilClaves.ids(c));
-        if (!e.putBoolean("on", true).putLong("from", System.currentTimeMillis()).commit()) return false;
+        if (!p.edit().clear().putString("salt", salt).putString("pin", h).putString("phone", phone).putString("ends", asked ? phone : MovilClaves.ids(c))
+            .putBoolean("on", true).putLong("from", System.currentTimeMillis()).commit()) return false;
         on = true;
         TemaProvider.lentChanged(c);
         return true;
@@ -95,19 +96,16 @@ final class Prestado {
         return Math.max(0, hold - (now - at));
     }
 
-    /** El que lo empezó o, si se empezó con PIN, uno emparejado desde antes. */
+    /** Además del PIN: el celular que lo pidió o, si se empezó en la pantalla, uno emparejado desde antes. */
     static synchronized boolean canEnd(Context c, String phone) { return on(c) && has("ends", phone); }
 
     private static boolean has(String key, String phone) { return phone.length() > 0 && java.util.Arrays.asList(p.getString(key, "").split(",")).contains(phone); }
 
-    static synchronized boolean byPhone(Context c) { return on(c) && p.getString("pin", null) == null; }
-
     /** Termina sin PIN: solo lo llaman tryPin y, cuando exista, el celular emparejado ya identificado. */
     static synchronized void end(Context c) {
         if (!on(c)) return;
-        SharedPreferences.Editor e = p.edit().clear();
-        e.putString("lastFor", p.getString("phone", p.getString("ends", "")));
-        e.putBoolean("lastTell", true).putLong("lastFrom", p.getLong("from", 0)).putLong("lastTo", System.currentTimeMillis())
+        p.edit().clear().putString("salt", p.getString("salt", null)).putString("pin", p.getString("pin", null))
+            .putBoolean("lastTell", true).putString("lastFor", p.getString("phone", p.getString("ends", ""))).putLong("lastFrom", p.getLong("from", 0)).putLong("lastTo", System.currentTimeMillis())
             .putFloat("lastM", (float) meters).putLong("lastMs", ms).putInt("lastTrips", trips).putBoolean("lastNew", true).commit();
         on = false;
         TemaProvider.lentChanged(c);
@@ -164,7 +162,7 @@ final class Prestado {
 
     // ── el PIN ──
 
-    static boolean valid(String pin) { return pin != null && pin.matches("[0-9]{" + PIN + "}"); }
+    static boolean valid(String pin) { return pin != null && pin.matches("[0-9]{" + SHORT + "," + LONG + "}"); }
 
     private static String hash(String pin, byte[] salt) {
         try {

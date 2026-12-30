@@ -30,7 +30,7 @@ public class Context {
     return self[0]=java.lang.reflect.Proxy.newProxyInstance(Context.class.getClassLoader(),new Class[]{SharedPreferences.Editor.class},(q,k,b)->{
      String o=k.getName();
      if(o.equals("clear"))wipe[0]=true;else if(o.equals("remove"))gone.add((String)b[0]);else if(o.startsWith("put"))put.put((String)b[0],b[1]);
-     else{if(wipe[0])v.clear();for(String g:gone)v.remove(g);v.putAll(put);return o.equals("commit")?(Object)Boolean.TRUE:null;}
+     else{if(wipe[0])v.clear();for(String g:gone)v.remove(g);for(Map.Entry<String,Object> x:put.entrySet())if(x.getValue()==null)v.remove(x.getKey());else v.put(x.getKey(),x.getValue());return o.equals("commit")?(Object)Boolean.TRUE:null;}
      return self[0];});}
    if(n.startsWith("get"))return v.containsKey(a[0])?v.get(a[0]):a[1];
    throw new RuntimeException(n);});
@@ -53,12 +53,12 @@ public class Check {
   Context c=new Context();SharedPreferences main=c.getSharedPreferences("launcher",0);
   main.edit().putString("user_name","Prueba").putString("car_tag","ABC").apply();
   ok("starts off",!Prestado.on(c)&&Prestado.takeSummary(c)==null);
-  ok("bad PINs refused",!Prestado.start(c,"",null)&&!Prestado.start(c,"123",null)&&!Prestado.start(c,"12345",null)&&!Prestado.start(c,"12a4",null)&&!Prestado.start(c,"١٢٣٤",null)&&!Prestado.on(c));
-  ok("starts and tells",Prestado.start(c,"4071",null)&&Prestado.on(c)&&TemaProvider.told==1);
+  ok("bad PINs refused",!Prestado.start(c,"",null,false)&&!Prestado.start(c,"123",null,false)&&!Prestado.start(c,"123456789",null,false)&&!Prestado.start(c,null,null,false)&&!Prestado.start(c,"12a4",null,false)&&!Prestado.start(c,"١٢٣٤",null,false)&&!Prestado.on(c));
+  ok("starts and tells",Prestado.start(c,"4071",null,false)&&Prestado.on(c)&&TemaProvider.told==1);
   ok("deletes nothing",main.getString("user_name","").equals("Prueba"));
   ok("the PIN is not written anywhere",!c.files.toString().contains("4071"));
   ok("nothing in the file that backups copy",c.files.get("launcher").size()==2);
-  ok("starting again cannot change the PIN",!Prestado.start(c,"0000",null));
+  ok("starting again cannot change the PIN",!Prestado.start(c,"0000",null,false));
   restart();ok("survives a restart",Prestado.on(c));
   for(int i=0;i<4;i++)if(Prestado.tryPin(c,"000"+i)!=Prestado.WRONG)throw new AssertionError();
   ok("four wrong tries: no wait yet",Prestado.holdMs(c)==0);
@@ -77,23 +77,24 @@ public class Check {
   Prestado.Summary s=Prestado.takeSummary(c);
   ok("summary: 2 trips, 13,8 km, 15 min",s.trips==2&&Math.abs(s.km-13.751f)<0.01&&s.ms/60000==15);
   ok("told only once",Prestado.takeSummary(c)==null);
-  ok("the PIN is gone",!c.files.get("prestado").containsKey("pin"));
+  ok("the PIN is kept for next time, only its hash",Prestado.hasPin(c)&&!c.files.toString().contains("4071"));
+  ok("lend again with the same PIN",Prestado.start(c,null,null,false)&&Prestado.tryPin(c,"4072")==Prestado.WRONG&&Prestado.tryPin(c,"4071")==Prestado.OK&&Prestado.takeSummary(c)!=null);
+  ok("another PIN, eight digits",Prestado.start(c,"12345678",null,false)&&Prestado.tryPin(c,"4071")==Prestado.WRONG&&Prestado.tryPin(c,"1234567")==Prestado.WRONG&&Prestado.tryPin(c,"12345678")==Prestado.OK);
   CarTrip.add(main,500);ok("driving afterwards is not counted",!c.files.get("prestado").containsKey("m"));
   SharedPreferences.Editor k=c.getSharedPreferences("movil",0).edit();String key="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
   k.putString("ids","aa,bb").putString("k_aa",key).putString("k_bb",key).apply();
-  ok("nobody asked, no PIN: it does not start",!Prestado.start(c,null,null)&&!Prestado.on(c));
-  Prestado.start(c,"4071","aa");c.getSharedPreferences("movil",0).edit().putString("ids","aa,bb,cc").putString("k_cc",key).apply();
-  ok("started with the PIN: ends with a phone from before, not a newer one",Prestado.canEnd(c,"aa")&&Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc")&&!Prestado.canEnd(c,"b")&&!Prestado.canEnd(c,"aa,bb")&&!Prestado.canEnd(c,""));
+  Prestado.start(c,"4071","aa",false);c.getSharedPreferences("movil",0).edit().putString("ids","aa,bb,cc").putString("k_cc",key).apply();
+  ok("started on the screen: ends with a phone from before, not a newer one",Prestado.canEnd(c,"aa")&&Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc")&&!Prestado.canEnd(c,"b")&&!Prestado.canEnd(c,"aa,bb")&&!Prestado.canEnd(c,""));
   ok("while lent no phone is removed",!MovilClaves.delete(c,"bb")&&MovilClaves.all(c).size()==3);
   MovilClaves.Phone o=MovilClaves.offer();ok("nor paired",!MovilClaves.accept(c,o.id,"x")&&MovilClaves.all(c).size()==3);
   restart();ok("and that survives a restart",Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc"));
   Prestado.end(c);ok("the summary is only for the phone that was there",Prestado.summaryFor(c,"aa")!=null&&Prestado.summaryFor(c,"bb")==null&&Prestado.summaryFor(c,"cc")==null);
   Prestado.summaryTold(c);ok("and it is told once",Prestado.summaryFor(c,"aa")==null);
-  c.getSharedPreferences("movil",0).edit().putString("ids","aa,bb").apply();Prestado.start(c,"4071",null);Prestado.end(c);
+  c.getSharedPreferences("movil",0).edit().putString("ids","aa,bb").apply();Prestado.start(c,null,null,false);Prestado.end(c);
   ok("with none connected, one from before",Prestado.summaryFor(c,"bb")!=null&&Prestado.summaryFor(c,"cc")==null);
   ok("removing works again",MovilClaves.delete(c,"bb")&&MovilClaves.all(c).size()==1);
-  ok("started from a phone: only that one, and there is no PIN to guess",Prestado.start(c,null,"aa")&&Prestado.canEnd(c,"aa")&&!Prestado.canEnd(c,"cc")&&Prestado.byPhone(c)&&Prestado.tryPin(c,"0000")==Prestado.WRONG&&Prestado.on(c));
-  Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
+  ok("asked by a phone: that one or the PIN",Prestado.start(c,null,"aa",true)&&Prestado.canEnd(c,"aa")&&!Prestado.canEnd(c,"cc")&&Prestado.tryPin(c,"4071")==Prestado.OK&&!Prestado.on(c));
+  Prestado.start(c,null,null,false);Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
  }
 }
 JAVA

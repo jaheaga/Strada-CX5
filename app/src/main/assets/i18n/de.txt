@@ -2678,20 +2678,16 @@ Sirve por {}	Gültig für {}
 Prestar el carro	Auto verleihen
 Presté el carro	Ich habe das Auto verliehen
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Verbirgt Ziele, Namen, Papiere und Einstellungen, bis du deine PIN eingibst
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Deine Ziele, dein Name, das Schild, die Papiere und die Einstellungen von StradaAuto werden verborgen. Die Route endet, und die Fahrten der anderen Person werden nicht gespeichert.\n\nWaze, Musik und andere Apps ändern sich nicht: Ist dein Konto dort angemeldet, bleibt es sichtbar.\n\nEs endet mit einer PIN, die du jetzt wählst. Vergisst du sie, hilft nur das Löschen der Daten von StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Deine Ziele, dein Name, das Schild, die Papiere und die Einstellungen von StradaAuto werden verborgen. Die Route endet, und die Fahrten der anderen Person werden nicht gespeichert.\n\nWaze, Musik und andere Apps ändern sich nicht: Ist dein Konto dort angemeldet, bleibt es sichtbar.\n\nEs endet mit einer PIN aus 4 bis 8 Ziffern. Vergisst du sie, hilft nur das Löschen der Daten von StradaAuto.
 Escoger el PIN	PIN wählen
 PIN para terminar	PIN zum Beenden
-Escoge cuatro números	Wähle vier Ziffern
 Escríbelo otra vez	Gib sie noch einmal ein
-No coinciden. Escoge cuatro números	Sie stimmen nicht überein. Wähle vier Ziffern
 No se pudo empezar	Start nicht möglich
 El carro quedó prestado	Das Auto ist jetzt verliehen
 El carro está prestado	Das Auto ist verliehen
-Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	Einstellungen und persönliche Daten des Besitzers sind verborgen. Beenden über sein Handy.
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Einstellungen und persönliche Daten des Besitzers sind verborgen. Beenden mit seiner PIN.
 Terminar con el PIN	Mit PIN beenden
 PIN del dueño	PIN des Besitzers
-Escribe los cuatro números	Gib die vier Ziffern ein
 Ese no es	Das ist sie nicht
 Demasiados intentos. Prueba otra vez en {} min	Zu viele Versuche. Versuche es in {} min erneut
 Mientras estuvo prestado	Während es verliehen war
@@ -2702,3 +2698,8 @@ Carro prestado	Auto verliehen
 Destino del celular	Ziel vom Handy
 un punto en el mapa	ein Punkt auf der Karte
 Esa app no pudo abrir el destino	Diese App konnte das Ziel nicht öffnen
+Escoge de 4 a 8 números y toca OK	Wähle 4 bis 8 Ziffern und tippe auf OK
+No coinciden. Escoge de 4 a 8 números y toca OK	Sie stimmen nicht überein. Wähle 4 bis 8 Ziffern und tippe auf OK
+Escríbelo y toca OK	Gib sie ein und tippe auf OK
+Prestarlo	Verleihen
+Cambiar el PIN	PIN ändern

@@ -87,7 +87,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         if (!known) return IGNORED;
         Main m = screen;
         if (m == null || m.isFinishing()) return "pantalla cerrada";
-        if ("prestado".equals(t)) return lend(m, id, d.optBoolean("si"));
+        if ("prestado".equals(t)) return lend(m, id, d);
         if ("volumen".equals(t)) { int by = d.optInt("paso"); if (by != 1 && by != -1) return "ilegible"; m.cardsVolume(by); return null; }
         if ("musica".equals(t)) return music(m, d.optString("orden"));
         if (Prestado.on(m)) return "prestado";
@@ -107,10 +107,18 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         return null;
     }
 
-    private static String lend(Main m, String id, boolean on) {
+    /** Si ya hay un PIN en la pantalla, sirve ese y el que llegue no se mira. El PIN nunca se escribe en un registro. */
+    private static String lend(Main m, String id, JSONObject d) {
+        boolean on = d.optBoolean("si");
         if (on == Prestado.on(m)) return null;
-        if (on ? !Prestado.start(m, null, id) : !Prestado.canEnd(m, id)) return on ? "fallo" : "otro celular";
-        if (!on) Prestado.end(m);
+        if (!on) {
+            if (!Prestado.canEnd(m, id)) return "otro celular";
+            Prestado.end(m);
+        } else {
+            String pin = Prestado.hasPin(m) ? null : d.optString("pin", "");
+            if (pin != null && !Prestado.valid(pin)) return pin.length() == 0 ? "sin pin" : "ilegible";
+            if (!Prestado.start(m, pin, id, true)) return "fallo";
+        }
         PrestadoPage.changed(m);
         if (!on) PrestadoPage.summary(m);
         return null;
