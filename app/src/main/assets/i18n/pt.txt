@@ -2657,3 +2657,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	Conecte um celular por 
 Lo escogiste tú	Você escolheu
 No se reconoció. Si quieres, escógelo aquí	Não foi reconhecido. Se quiser, escolha aqui
 Se reconoció solo. Si no es, cámbialo aquí	Reconhecido automaticamente. Se não for, mude aqui
+Su nombre cambia con el celular conectado	O nome muda conforme o celular conectado

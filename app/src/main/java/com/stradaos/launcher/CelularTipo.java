@@ -14,7 +14,7 @@ final class CelularTipo {
     private static final Pattern APPLE = Pattern.compile("iphone");
     /** Marcas y modelos. «vivo», «poco», «honor», «moto» y «tecno» también son palabras: solo cuentan con el modelo al lado. */
     private static final Pattern OTHER = Pattern.compile("\\b(android|samsung|galaxy|xiaomi|redmi|huawei|motorola|oneplus|oppo|realme|infinix"
-        + "|pixel \\d\\w*|poco [cfmx]\\d+\\w*|moto ?[cegxz]\\d*|moto edge|honor (\\d+|x\\d+|magic)\\w*|vivo [stvxy]\\d+\\w*|tecno (spark|camon|pova|phantom|pop)|sm-[a-z]\\d{3}\\w*)\\b");
+        + "|pixel \\d\\w*|poco [cfmx]\\d+\\w*|moto ?[cegxz]\\d+\\w*|moto edge|honor (\\d+|x\\d+|magic)\\w*|vivo [stvxy]\\d+\\w*|tecno (spark|camon|pova|phantom|pop)|sm-[a-z]\\d{3}\\w*)\\b");
 
     private final byte[] iphone, android;
 

@@ -2654,3 +2654,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	通过蓝牙连接手�
 Lo escogiste tú	由你选择
 No se reconoció. Si quieres, escógelo aquí	未识别。可在此选择
 Se reconoció solo. Si no es, cámbialo aquí	已自动识别。如不正确，请在此更改
+Su nombre cambia con el celular conectado	名称会随所连接的手机而变化

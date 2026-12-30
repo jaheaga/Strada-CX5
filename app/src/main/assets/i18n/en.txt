@@ -2658,3 +2658,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	Connect a phone over Bl
 Lo escogiste tú	You chose it
 No se reconoció. Si quieres, escógelo aquí	Not recognized. You can choose it here
 Se reconoció solo. Si no es, cámbialo aquí	Recognized automatically. If it is wrong, change it here
+Su nombre cambia con el celular conectado	Its name changes with the connected phone

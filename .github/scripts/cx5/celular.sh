@@ -8,15 +8,20 @@ APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); P=$("$APT/aapt2"
 mira() { [ "$1" = 0 ] && echo "BIEN  | $2" | tee -a "$R" || echo "FALLA | $2" | tee -a "$R"; }
 hook() { adb shell am start -n "$A" --es prueba "'$1'" >/dev/null 2>&1; sleep "${2:-3}"; }
 foto() { sleep 1; adb exec-out screencap -p > "$OUT/$1.png"; }
-es() { adb shell am broadcast -a com.unisound.intent.action.SEND_PAIR_INFO --es pairName "'$1'" --es pairMac "'$2'" >/dev/null; sleep 2; }
+# la app de Bluetooth simulada (R.java) contesta lo que se le ponga; «avisa» es lo que manda la de fábrica cuando algo cambia
+pone() { local n=$1 m=$2; shift 2; adb shell am broadcast -f 32 -n com.tw.bt/falso.R -a falso.CELULAR --es n "'$n'" --es m "'$m'" "$@" >/dev/null; }
+avisa() { adb shell am broadcast -a com.android.bt.$1 >/dev/null; }
+es() { pone "$1" "$2"; avisa connected; sleep 3; }
 ui() { local i; for i in 1 2 3 4 5 6; do adb shell "rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml" >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > "$OUT/u.xml" 2>/dev/null; grep -q "$1" "$OUT/u.xml" && return 0; sleep 1; done; return 1; }
 # el inicio no lo lee uiautomator (el mapa se mueve): lo cuenta la app
-estado() { adb logcat -c -b main; hook celular 1; local i; for i in 1 2 3 4 5 6 7 8; do S=$(adb logcat -d -s StradaCelular:I | tr -d '\r' | grep -ao '«.*' | tail -1); [ -n "$S" ] && break; sleep 1; done; }
+estado() { local i n; n=$(grep -ac StradaCelular "$LOG"); S=; hook celular 1; for i in 1 2 3 4 5 6 7 8; do [ "$(grep -ac StradaCelular "$LOG")" -gt "$n" ] && { S=$(grep -a StradaCelular "$LOG" | tr -d '\r' | tail -1 | grep -ao '«.*'); break; }; sleep 1; done; }
 quietos() { local s=${S#*sigue=}; s=${s%% *}; : "${SIGUE:=$s}"; [ -n "$s" ] && [ "$s" = "$SIGUE" ]; mira $? "$1: los demás no se mueven ($s)"; case "$S" in *CORTADO*|"") false;; esac; mira $? "$1: el nombre no sale cortado"; }
 dice() { estado; case "$S" in "«$1»"*) true;; *) false;; esac; mira $? "$2: dice «$1» | $S"; quietos "$2"; }
 vacio() { dice "" "$1"; }
-abrio() { adb logcat -d -s ActivityTaskManager:I | grep START | grep -q com.zjinnova.zlink; }
-toca() { estado; local c=${S#*toque=}; c=${c%% *}; adb shell input tap ${c/,/ }; sleep 4; }
+# la simulada se cierra sola: se cuenta que el toque la haya abierto, una vez
+abiertas() { grep -aE "START u0.*cmp=com.zjinnova.zlink" "$LOG" | wc -l; }
+abrio() { [ "$(abiertas)" = $((ANTES + 1)) ]; }
+toca() { estado; ANTES=$(abiertas); local c=${S#*toque=}; c=${c%% *}; adb shell input tap ${c/,/ }; sleep 4; }
 marca() { python3 -c 'import sys; b=open(sys.argv[1],"rb").read(); print(":".join("%02X"%x for x in b[300:303])+":0A:0B:0C")' "$D/app/src/main/assets/celular/$1.bin"; }
 APPLE=$(marca iphone); OTRO=$(marca android); NADIE=00:00:0C:0A:0B:0C; AZAR=DA:A1:19:0A:0B:0C
 
@@ -29,8 +34,13 @@ cat > "$OUT/ajustes.xml" <<'X'
 <map><boolean name="setup_done" value="true"/><string name="premium_theme">aauto</string><string name="lang">es</string><string name="dock_0">app:com.navimods.radio/falso.A</string></map>
 X
 U=$(adb shell stat -c %u /data/data/$P | tr -d '\r'); adb shell mkdir -p /data/data/$P/shared_prefs; adb push "$OUT/ajustes.xml" /data/data/$P/shared_prefs/launcher.xml >/dev/null; adb shell chown -R $U:$U /data/data/$P/shared_prefs; adb shell restorecon -R /data/data/$P
-adb logcat -c; adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 8; hook tema:oscuro 6
-adb shell cat /data/data/$P/shared_prefs/launcher.xml > "$OUT/despues.xml"; grep 'aa_dock"' "$OUT/despues.xml" | grep -q 'fn:celular'; mira $? "toma el puesto de NavRadio+"
+LOG=$OUT/registro.txt; adb logcat -c; adb logcat -v threadtime > "$LOG" & LP=$!; trap 'kill $LP 2>/dev/null' EXIT
+barra() { adb shell cat /data/data/$P/shared_prefs/launcher.xml > "$OUT/despues.xml"; }
+pone "" "" --ez calla true; adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 8; hook tema:oscuro 6
+barra; ! grep -q 'fn:celular' "$OUT/despues.xml"; mira $? "si la unidad no contesta, NavRadio+ se queda"; foto 0-no-contesta
+pone "" ""; avisa connected; sleep 6; barra; ! grep -q 'fn:celular' "$OUT/despues.xml"; mira $? "ni se quita mientras no haya un celular"
+es "Cel de Prueba" 00:00:0C:0A:0B:0C; sleep 2; es "" ""
+barra; grep 'aa_dock"' "$OUT/despues.xml" | grep -q 'fn:celular'; mira $? "toma el puesto de NavRadio+"
 ! grep 'aa_dock"' "$OUT/despues.xml" | grep -q navimods; mira $? "NavRadio+ sale de la barra"; adb shell pm path com.navimods.radio | grep -q package; mira $? "y sigue instalada"
 vacio "sin celular"; foto 1-sin-celular
 es "Cel de Prueba" $OTRO; dice "Android Auto" "marca de Android"; foto 2-android
@@ -38,10 +48,14 @@ es "Cel de Prueba" $APPLE; dice "CarPlay" "dirección de Apple"; foto 3-iphone
 es "Galaxy de Prueba" $AZAR; dice "Android Auto" "por el nombre"
 es "Galaxy de Prueba" $APPLE; dice "Android Auto o CarPlay" "nombre y marca se contradicen"
 es "Cel de Prueba" $AZAR; dice "Android Auto o CarPlay" "dirección al azar"
+es "Galaxy de Prueba" ""; dice "Android Auto" "sin dirección, por el nombre"; es "Cel de Prueba" "no es"; dice "Android Auto o CarPlay" "dirección que no se entiende"
 es "Cel de Prueba" $NADIE; dice "Android Auto o CarPlay" "marca que no está en la lista"; foto 4-los-dos
 toca; abrio; mira $? "con la duda abre ZLINK"
 adb shell am start -n "$A" >/dev/null; sleep 4; es "Cel de Prueba" $OTRO; toca; abrio; mira $? "Android Auto abre ZLINK sin preguntar"
-adb shell am start -n "$A" >/dev/null; sleep 4; adb shell am broadcast -a com.android.bt.disconnected >/dev/null; sleep 5; vacio "se fue sin decir más"
+adb shell am start -n "$A" >/dev/null; sleep 4; for i in 1 2 3 4 5 6; do avisa disconnected; done; sleep 7; dice "Android Auto" "avisos repetidos con el celular puesto"
+pone "" "" --ei antes 1; avisa disconnected; sleep 6; vacio "se fue, y al principio contesta el de antes"; sleep 5
+pone "Cel de Prueba" $APPLE --ei antes 1; avisa connected; sleep 5; dice "CarPlay" "se conectó, y al principio contesta vacío"; sleep 5
+pone "" "" --ez calla true; avisa disconnected; sleep 9; vacio "se fue y no contesta"
 # letra grande y tema claro
 es "Cel de Prueba" $NADIE; hook tema:claro 8; foto 5-los-dos-claro; es "Cel de Prueba" $OTRO; foto 6-android-claro
 hook diseno:letra-3 8; SIGUE=; dice "Android Auto" "letra grande"; foto 7-android-letra-claro; es "Cel de Prueba" $NADIE; dice "Android Auto o CarPlay" "letra grande"; foto 8-los-dos-letra-claro; es "Cel de Prueba" $APPLE; foto 9-iphone-letra-claro; hook tema:oscuro 8; es "Cel de Prueba" $NADIE; foto 10-los-dos-letra-oscuro; hook diseno:letra-1 8
@@ -53,6 +67,8 @@ for n in re.findall(r"<node [^>]+>",open(sys.argv[1],encoding="utf8").read()):
 adb shell am force-stop $P; sleep 1; adb shell am start -n "$A" >/dev/null; sleep 12; SIGUE=; es "Cel de Prueba" $NADIE; dice "CarPlay" "lo corregido se recuerda al volver a arrancar"
 F=$(adb shell find /data/data/$P -name celulares | tr -d '\r'); case "$F" in */no_backup/*) true;; *) false;; esac; mira $? "lo recordado queda fuera de la copia de Android"
 adb shell grep -rilE "'Cel de Prueba|0A:?0B:?0C'" /data/data/$P | tr -d '\r' > "$OUT/guardado.txt"; [ ! -s "$OUT/guardado.txt" ]; mira $? "no guarda el nombre ni la dirección"
-PID=$(adb shell pidof $P | tr -d '\r'); ! adb logcat -d --pid=$PID | grep -qiE 'Cel de Prueba|0A:?0B:?0C'; mira $? "ni salen en el registro"
+# lo que escribió la app en toda la prueba, con cada proceso que tuvo
+awk -v p="$P" 'index($0,"Start proc ") && index($0,p) {split($0,a,"Start proc "); split(a[2],b,":"); print b[1]}' "$LOG" | sort -u > "$OUT/procesos.txt"; awk 'NR==FNR {p[$1]; next} $3 in p' "$OUT/procesos.txt" "$LOG" > "$OUT/registro-app.txt"
+[ "$(grep -ac StradaCelular "$OUT/registro-app.txt")" -gt 10 ] && ! grep -qaiE '(Cel|Galaxy) de Prueba|0A:?0B:?0C' "$OUT/registro-app.txt"; mira $? "ni salen en el registro"
 ! adb logcat -d -b crash | grep -q "$P"; mira $? "ningún cierre inesperado"
 echo "bien $(grep -c ^BIEN "$R") · fallas $(grep -c ^FALLA "$R")"

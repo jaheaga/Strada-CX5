@@ -27,7 +27,7 @@ public class Prueba {
         is(U, "Galaxy de Prueba", apple); is(U, "iPhone de Prueba", sam);                              // se contradicen
         is(U, "Samsung y iPhone", sam); is(U, "Samsung y iPhone", apple);
         is(U, "Cel", nobody); is(U, "Cel", random); is(U, "", ""); is(U, null, null); is(U, "Cel", "00:00:00:00:00:00"); is(U, "Cel", "no es");
-        for (String w : new String[]{"En vivo", "Un poco", "Honor a Prueba", "La moto", "Tecno", "Pixelada"}) is(U, w, nobody);   // palabras, no marcas
+        for (String w : new String[]{"En vivo", "Un poco", "Honor a Prueba", "La moto", "La moto e", "Tecno", "Pixelada"}) is(U, w, nobody);   // palabras, no marcas
         for (byte[] l : new byte[][]{ip, an}) for (int i = 3; i < l.length; i += 3) if (hex(l, i / 3).compareTo(hex(l, i / 3 - 1)) <= 0) { bad++; System.out.println("FALLA | la lista no está en orden"); break; }
         System.out.println(bad == 0 ? "celular: todo bien" : "celular: " + bad + " fallas");
         if (bad > 0) System.exit(1);

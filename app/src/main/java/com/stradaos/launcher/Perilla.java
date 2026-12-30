@@ -75,6 +75,9 @@ final class Perilla {
     }
 
     /** Se tocó la pantalla: el borde ya no hace falta. */
+    /** Ese botón ya no se puede tocar. */
+    void gone(View v) { if (v == cur) hide(); }
+
     void hide() {
         root.removeCallbacks(hider);
         if (!shown) return;

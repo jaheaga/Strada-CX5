@@ -17,7 +17,7 @@ import java.util.List;
  */
 final class BotonCelular {
     static final String ID = "fn:celular", NAME = "Android Auto o CarPlay";
-    private static final String ZLINK = "com.zjinnova.zlink", MOVED = "aa_celular_puesto";
+    private static final String ZLINK = "com.zjinnova.zlink", MOVED = "aa_celular_puesto", RADIO = "com.navimods.radio";
 
     private final Main m;
     private FrameLayout slot;
@@ -26,7 +26,15 @@ final class BotonCelular {
 
     BotonCelular(Main m) { this.m = m; }
 
-    boolean placed() { return slot != null; }
+    /** Está en la barra que se ve: al cambiar de tema, la barra vieja queda suelta. */
+    boolean placed() {
+        Object v = slot;
+        while (v instanceof View && v != m.board) v = ((View) v).getParent();
+        return v != null && v == m.board;
+    }
+
+    /** Está en la barra, o tomará el puesto de NavRadio+ cuando se sepa que la unidad contesta. */
+    boolean wanted() { return placed() || canTake(); }
 
     /** La barra se va a armar otra vez. */
     void forget() { slot = null; pic = null; label = null; }
@@ -59,7 +67,7 @@ final class BotonCelular {
         slot.setOnClickListener(!on ? null : new View.OnClickListener() { public void onClick(View v) { open(); } });
         slot.setClickable(on);
         slot.setContentDescription(on ? k == CelularTipo.IPHONE ? "CarPlay" : k == CelularTipo.ANDROID ? "Android Auto" : I18n.t(NAME) : null);
-        if (!on) return;
+        if (!on) { if (m.perilla != null) m.perilla.gone(slot); return; }
         pic.setImageBitmap(m.asset(k == CelularTipo.IPHONE ? "ic/play_circle.png" : k == CelularTipo.ANDROID ? "ic/navigation.png" : "ic/phone_android.png"));
         if (label != null) name(k == CelularTipo.IPHONE ? "CarPlay" : k == CelularTipo.ANDROID ? "Android\nAuto" : "Android /\nCarPlay");
     }
@@ -77,7 +85,7 @@ final class BotonCelular {
         int k = m.celularBt.kind();
         boolean iphone = k == CelularTipo.IPHONE;
         // la app que la persona haya escogido manda; si no, ZLINK, la que trae la unidad, sin preguntar entre las demás
-        boolean own = k != CelularTipo.UNKNOWN && (m.prefs.contains(iphone ? "carplay" : "aa") || !iphone && m.prefs.contains("conn_app"));   // con la duda, ZLINK: atiende a los dos
+        boolean own = k != CelularTipo.UNKNOWN && m.prefs.contains(iphone ? "carplay" : "aa") || !iphone && m.prefs.contains("conn_app");
         if (!own && m.has(ZLINK) && m.launchPkg(ZLINK)) return;
         m.runTarget(iphone ? "fn:carplay" : "fn:aa", iphone ? "CarPlay" : "Android Auto");
     }
@@ -86,12 +94,12 @@ final class BotonCelular {
     void changed() { paint(); }
 
     /** StradaAuto vuelve a estar a la vista. */
-    void back() { if (placed()) m.celularBt.look(); }
+    void back() { if (slot != null || canTake()) m.celularBt.look(); }
 
     /** Pruebas («celular»): qué dice el botón, dónde está y dónde queda el que sigue. Ni el nombre ni la dirección del celular. */
     void say() {
         String s = "no está en la barra";
-        if (slot != null) {
+        if (placed()) {
             android.view.ViewGroup l = (android.view.ViewGroup) slot.getParent();
             View next = l.getChildAt(l.indexOfChild(slot) + 1);
             int[] p = new int[2], q = new int[2];
@@ -120,14 +128,22 @@ final class BotonCelular {
 
     static boolean inBar(List<String[]> l) { for (String[] b : l) if (ID.equals(b[0])) return true; return false; }
 
-    /** Una sola vez: toma el puesto de NavRadio+ en la barra (pedido del dueño, 30 dic. 2026). La radio sigue en su tarjeta y la app no se toca. */
+    /** Una sola vez, y solo en Aauto. */
+    private boolean canTake() {
+        return !m.prefs.contains(MOVED) && m.premium && Prem.aauto() && CelularBt.possible(m) && m.has(ZLINK) && m.has(RADIO);
+    }
+
+    /**
+     * Toma el puesto de NavRadio+ en la barra (pedido del dueño, 30 dic. 2026), y solo cuando la unidad ya dijo qué celular hay: si no
+     * contesta, NavRadio+ se queda. La radio sigue en su tarjeta y la app no se toca.
+     */
     void takePlace() {
-        if (m.prefs.contains(MOVED) || !CelularBt.possible(m) || !m.has(ZLINK)) return;
+        if (!canTake() || !m.resumed || m.settingsView != null) return;
         List<String[]> l = m.dockList.aaDock();
         m.prefs.edit().putBoolean(MOVED, true).apply();
-        for (int i = 0; i < l.size() && !inBar(l); i++) if (l.get(i)[0].startsWith("app:com.navimods.radio")) {
+        for (int i = 0; i < l.size() && !inBar(l); i++) if (l.get(i)[0].startsWith("app:" + RADIO)) {
             l.set(i, new String[]{ID, ""});
-            m.dockList.aaDockPut(l);
+            m.dockList.aaDockSave(l, null);
         }
     }
 }

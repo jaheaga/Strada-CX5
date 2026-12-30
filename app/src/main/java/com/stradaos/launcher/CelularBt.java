@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.os.SystemClock;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -23,7 +24,6 @@ import java.util.Properties;
  * sal, en un archivo aparte que no entra en la copia de StradaAuto ni en la de Android.
  */
 final class CelularBt {
-    static final String BT = "com.tw.bt";
     private static final String ASK = "com.unisound.intent.action.GET_PAIR_INFO", TELL = "com.unisound.intent.action.SEND_PAIR_INFO",
         ON = "com.android.bt.connected", OFF = "com.android.bt.disconnected";
     private static final int KEEP = 16;              // celulares que se recuerdan
@@ -34,11 +34,13 @@ final class CelularBt {
     private String name = "", address = "", code = "";
     private int kind;
     private boolean chosen, listening;
-    private int silent;                              // preguntas seguidas sin respuesta
+    private long waiting;                            // desde cuándo no contesta; 0: contestó la última
+    private int step;                                // por cuál pregunta va la ronda; 0: no hay
+    private boolean more;
 
     CelularBt(Main m) { this.m = m; }
 
-    static boolean possible(Main m) { return m.has(BT); }
+    static boolean possible(Main m) { return m.has(Tw.PKG); }
 
     /** Hay un celular conectado y se sabe cuál. */
     boolean here() { return code.length() > 0; }
@@ -51,26 +53,28 @@ final class CelularBt {
 
     private final BroadcastReceiver heard = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            String a = i.getAction();
-            if (TELL.equals(a)) {
-                silent = 0;
-                m.h.removeCallbacks(gone);
+            if (TELL.equals(i.getAction())) {
+                waiting = 0;
                 is(i.getStringExtra("pairName"), i.getStringExtra("pairMac"));
-            } else if (ON.equals(a)) ask();
-            else {                                   // puede avisarlo antes de olvidar cuál era: se le pregunta un momento después
-                m.h.removeCallbacks(again);
-                m.h.removeCallbacks(gone);
-                m.h.postDelayed(again, 800);
-                m.h.postDelayed(gone, 3000);
-            }
+                if (here()) m.botonCelular.takePlace();
+            } else if (step > 0) more = true;        // llegan repetidos: se termina esta ronda y se hace otra
+            else { step = 1; m.h.post(round); }
         }
     };
-    private final Runnable again = new Runnable() { public void run() { ask(); } };
-    private final Runnable gone = new Runnable() { public void run() { is("", ""); } };
-    /** A veces se va sin avisar. Solo mientras StradaAuto está a la vista y el botón está en la barra. */
+
+    /** Al conectarse puede contestar antes de saber cuál es, y al irse, antes de olvidarlo: se pregunta ya, a los 1,5 y a los 3 s. */
+    private final Runnable round = new Runnable() { public void run() {
+        if (step <= 3) { ask(); step++; m.h.postDelayed(this, 1500); return; }
+        if (waiting > 0) is("", "");                 // hubo un cambio y no contesta: no se sabe quién está
+        step = more ? 1 : 0;
+        more = false;
+        if (step > 0) m.h.post(this);
+    } };
+
+    /** A veces se va sin avisar. Solo mientras StradaAuto está a la vista y el botón está, o va a estar, en la barra. */
     private final Runnable watch = new Runnable() { public void run() {
-        if (!listening || !m.resumed || !m.botonCelular.placed()) return;
-        if (silent >= 3) is("", "");
+        if (!listening || !m.resumed || !m.botonCelular.wanted()) return;
+        if (waiting > 0 && SystemClock.elapsedRealtime() - waiting > EVERY * 5 / 2) is("", "");
         ask();
         m.h.postDelayed(this, EVERY);
     } };
@@ -87,8 +91,9 @@ final class CelularBt {
         if (listening) try { m.unregisterReceiver(heard); } catch (Throwable ignored) { }
         listening = false;
         m.h.removeCallbacks(watch);
-        m.h.removeCallbacks(again);
-        m.h.removeCallbacks(gone);
+        m.h.removeCallbacks(round);
+        step = 0;
+        more = false;
     }
 
     /** StradaAuto vuelve a estar a la vista, o se armó la barra. */
@@ -98,21 +103,22 @@ final class CelularBt {
     }
 
     private void ask() {
-        silent++;
-        try { m.sendBroadcast(new Intent(ASK).setPackage(BT)); } catch (Throwable ignored) { }
+        if (waiting == 0) waiting = SystemClock.elapsedRealtime();
+        try { m.sendBroadcast(new Intent(ASK).setPackage(Tw.PKG)); } catch (Throwable ignored) { }
     }
 
     private void is(String n, String a) {
         a = CelularTipo.clean(a);
-        n = n == null ? "" : n;
+        n = n == null ? "" : n.trim();
         if (a.equals(address) && n.equals(name)) return;
         address = a;
-        name = a.length() == 0 ? "" : n;
+        name = n;
         settle();
     }
 
     private void settle() {
-        code = address.length() == 0 ? "" : code(address);
+        String id = address.length() > 0 ? address : name;   // sin dirección, el nombre también dice que hay uno
+        code = id.length() == 0 ? "" : code(id);
         int said = here() ? told(code) : 0;
         chosen = said != 0;
         kind = !here() ? CelularTipo.UNKNOWN : chosen ? said : types().of(name, address);

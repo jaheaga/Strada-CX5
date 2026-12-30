@@ -229,6 +229,7 @@ final class AautoDock {
             String t = slot[0];
             if (BotonCelular.ID.equals(t)) {
                 View c = m.botonCelular.build(tsz, circle(tsz));
+                c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (!m.celularBt.here()) return false; m.dockList.aaDockMenu(idx, null); return true; } });
                 list.addView(c, new LinearLayout.LayoutParams((int) (rw * m.s), (int) ((item + two) * m.s)));
                 continue;
             }

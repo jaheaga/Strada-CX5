@@ -2655,3 +2655,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	Подключите т
 Lo escogiste tú	Выбрано вами
 No se reconoció. Si quieres, escógelo aquí	Не распознан. Можно выбрать здесь
 Se reconoció solo. Si no es, cámbialo aquí	Распознан автоматически. Если неверно, измените здесь
+Su nombre cambia con el celular conectado	Название зависит от подключённого телефона

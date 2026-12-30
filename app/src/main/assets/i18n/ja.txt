@@ -2658,3 +2658,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	Bluetoothでスマホ�
 Lo escogiste tú	あなたが選択
 No se reconoció. Si quieres, escógelo aquí	認識できませんでした。ここで選べます
 Se reconoció solo. Si no es, cámbialo aquí	自動で認識しました。違う場合はここで変更
+Su nombre cambia con el celular conectado	名前は接続中のスマートフォンに応じて変わります

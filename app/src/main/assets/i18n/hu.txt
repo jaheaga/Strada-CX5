@@ -2639,3 +2639,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	Csatlakoztass egy telef
 Lo escogiste tú	Te választottad
 No se reconoció. Si quieres, escógelo aquí	Nem ismerhető fel. Itt kiválaszthatod
 Se reconoció solo. Si no es, cámbialo aquí	Automatikusan felismerve. Ha téves, itt módosíthatod
+Su nombre cambia con el celular conectado	A neve a csatlakoztatott telefontól függ

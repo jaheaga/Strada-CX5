@@ -40,14 +40,10 @@ final class DockList {
     boolean aaDockOk(String[] b) { return BotonCelular.ID.equals(b[0]) ? CelularBt.possible(m) : !b[0].startsWith("app:") || m.compOk(b[0].substring(4)); }
 
     void aaDockSave(List<String[]> l, Runnable after) {
-        aaDockPut(l);
-        m.dockChanged(after);
-    }
-
-    void aaDockPut(List<String[]> l) {
         org.json.JSONArray a = new org.json.JSONArray();
         for (String[] b : l) a.put(new org.json.JSONArray(java.util.Arrays.asList(b)));
         m.prefs.edit().putString("aa_dock", a.toString()).apply();
+        m.dockChanged(after);
     }
 
     String aaDockName(String[] b) {
@@ -62,7 +58,7 @@ final class DockList {
     private List<String[]> aaFnRows() {
         List<String[]> l = new ArrayList<String[]>();
         for (String[] f : Main.fnRows()) if (!"fn:apps".equals(f[0]) && !"fn:strada".equals(f[0])) l.add(f);
-        if (CelularBt.possible(m)) l.add(new String[]{BotonCelular.ID, BotonCelular.NAME, "phone_android"});
+        if (CelularBt.possible(m) && !BotonCelular.inBar(aaDock())) l.add(new String[]{BotonCelular.ID, BotonCelular.NAME, "phone_android"});
         return l;
     }
 
@@ -91,6 +87,7 @@ final class DockList {
             .setItems(new String[]{"Cambiar app o función", "Cambiar el nombre", "Mover arriba", "Mover abajo", "Quitar de la barra", "Agregar otro botón"},
                 new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                     if (w == 0) aaDockPick(at, after);
+                    else if (w == 1 && BotonCelular.ID.equals(l.get(at)[0])) m.toast("Su nombre cambia con el celular conectado");
                     else if (w == 1) m.askText("Nombre del botón", aaDockName(l.get(at)), new Main.TextCb() { public void on(String v) {
                         l.get(at)[1] = v == null ? "" : v.trim();
                         aaDockSave(l, after);

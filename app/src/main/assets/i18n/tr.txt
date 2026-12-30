@@ -2656,3 +2656,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	Tanınıp tanınmadığ
 Lo escogiste tú	Sen seçtin
 No se reconoció. Si quieres, escógelo aquí	Tanınmadı. İstersen buradan seç
 Se reconoció solo. Si no es, cámbialo aquí	Otomatik tanındı. Yanlışsa buradan değiştir
+Su nombre cambia con el celular conectado	Adı bağlı telefona göre değişir

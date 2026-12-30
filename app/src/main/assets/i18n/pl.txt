@@ -2633,3 +2633,4 @@ Conecta un celular por Bluetooth para ver si se reconoce	Połącz telefon przez 
 Lo escogiste tú	Wybrane przez ciebie
 No se reconoció. Si quieres, escógelo aquí	Nie rozpoznano. Możesz wybrać tutaj
 Se reconoció solo. Si no es, cámbialo aquí	Rozpoznano automatycznie. Jeśli to błąd, zmień tutaj
+Su nombre cambia con el celular conectado	Nazwa zmienia się zależnie od połączonego telefonu
