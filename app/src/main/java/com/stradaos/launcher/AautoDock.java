@@ -115,6 +115,7 @@ final class AautoDock {
         clock.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         clock.setGravity(Gravity.CENTER);
         clock.setSingleLine(true);
+        m.barWatch.born(clock);
         m.place(m.board, clock, x, m.aautoLayout.aaMapCard ? Math.min(y + 8, Math.max(0, m.aautoLayout.aaRailTop - 28)) : y + 8, rw, 28);   // con la tarjeta a la altura del mapa, encima de ella
 
         m.dateTv = m.tv("", 11.5f, Main.SOFT, true);

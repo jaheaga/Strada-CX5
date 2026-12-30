@@ -50,7 +50,8 @@ final class BarWatch implements Runnable {
         // se sigue mirando mientras StradaOS esté a la vista: al despertar la unidad o cerrar un aviso, la barra vuelve sin avisar
         if (over && m.winStarted && !m.isFinishing()) {
             if (!watching) try { Bars.watch(m.getWindow(), onBars); watching = true; } catch (Throwable ignored) { }
-            long wait = backAt + (m.winWant && m.winReady() ? SETTLE_MAP : SETTLE) - SystemClock.elapsedRealtime();
+            long from = m.winShown ? Math.max(backAt, m.winAt) : backAt;   // la ventana del mapa se abre también sin salir de StradaOS
+            long wait = from + (m.winWant && m.winReady() ? SETTLE_MAP : SETTLE) - SystemClock.elapsedRealtime();
             m.h.postDelayed(this, wait > 0 ? wait : 1500);
             if (wait > 0) { clock(View.INVISIBLE); return; }
         }
@@ -83,7 +84,20 @@ final class BarWatch implements Runnable {
         } }, 1500);
     }
 
+    private int look = View.VISIBLE;
+
+    /**
+     * La pantalla se vuelve a armar en pleno regreso (tema, carátula) y su hora nueva nacía a la vista, encima de la de Android,
+     * hasta la siguiente revisión (30 dic. 2026, emulador): nace como estaba la anterior.
+     */
+    void born(View clock) {
+        clock.setVisibility(look);
+        if (look == View.VISIBLE) android.util.Log.i("StradaVentana", "hora propia: se muestra (nueva)");
+        m.h.post(this);
+    }
+
     private void clock(int v) {
+        look = v;
         if (m.aautoDock.aaRailClock == null || m.aautoDock.aaRailClock.getVisibility() == v) return;
         m.aautoDock.aaRailClock.setVisibility(v);
         android.util.Log.i("StradaVentana", "hora propia: " + (v == View.VISIBLE ? "se muestra" : "se esconde"));
