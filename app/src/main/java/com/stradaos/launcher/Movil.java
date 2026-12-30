@@ -25,6 +25,9 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
 
     private Movil(Context c) { this.c = c; }
 
+    /** Hay algún celular: entonces los viajes se cuentan aunque nada más los necesite. */
+    static boolean paired(Context c) { return can() && !MovilClaves.all(c).isEmpty(); }
+
     /** Antes de Android 5 no se toca MovilCifra: le faltan clases y la app se cerraría. */
     static boolean can() { return Main.SDK >= 21 && !Boolean.FALSE.equals(MovilCifra.known()); }
 
@@ -119,6 +122,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
 
     private static String lend(Main m, String id, JSONObject d) {
         boolean was = Prestado.on(m);
+        if (!(d.opt("si") instanceof Boolean)) return "ilegible";     // sin decir qué se quiere no se termina un préstamo
         String no = Prestado.asked(m, id, d.optBoolean("si"), d.optString("pin", ""));
         if (Prestado.on(m) != was) {
             PrestadoPage.changed(m);

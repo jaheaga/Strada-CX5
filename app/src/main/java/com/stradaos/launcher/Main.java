@@ -2734,7 +2734,7 @@ public class Main extends Activity {
     }
 
     /** Fork: también se cuenta para el viaje de la tarjeta del carro, aunque no haya mantenimientos por kilómetros. */
-    private boolean odoOrTrip() { return odoNeeded() || premium && Prem.aauto() && carCardData.aaCarCard != null; }
+    private boolean odoOrTrip() { return odoNeeded() || Movil.paired(this) || premium && Prem.aauto() && carCardData.aaCarCard != null; }
 
     /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
     private void odoAdd(float d) {

@@ -19,7 +19,7 @@ final class CarLinks {
     void back() { llamadas.now(); Movil.start(m); PrestadoPage.back(m); PrestadoPage.watch(m); }
 
     void start() {
-        movil = new Runnable() { public void run() { if (m.isFinishing()) return; estado.look(); MovilPage.changed(m); } };
+        movil = new Runnable() { public void run() { if (m.isFinishing()) return; estado.look(); m.startOdo(); MovilPage.changed(m); } };
         Movil.onChange = movil;
         Movil.screen = m;
         estado.start();
