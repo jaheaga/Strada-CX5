@@ -249,13 +249,6 @@ done
 hook barra:$B,fn:aa,fn:files=Documentos,fn:web,fn:nav_work 6   # otra vez la de 8, para la foto sin nombres
 hook estilo-musica:0 7; toca 1359 94 6; foto estilo0-de-vuelta 0; ve "suena" "de vuelta al estilo de siempre"; vivo "cambio de estilo de la música"
 hook diseno:sinnombres 6; foto barra-sin-nombres; vivo "barra con más botones"
-# lo que lee StradaCaller: el tema y la reversa, que se olvida al apagar la pantalla
-tema() { local e; e=$(adb shell content query --uri content://$P.tema/$1 | tr -d '\r' | head -1); [ "$e" = "Row: 0 $2" ] && echo "BIEN  | $3 | $e" || echo "FALLA | $3 | $e (se esperaba $2)"; }
-hook tema:claro 7; tema claro claro=1 "StradaCaller lee el tema claro" | tee -a "$R"; hook tema:oscuro 7; tema claro claro=0 "StradaCaller lee el tema oscuro" | tee -a "$R"
-sim marcha 1 2; tema reversa 'sabida=1, reversa=1' "la reversa puesta se cuenta" | tee -a "$R"; sim marcha 0 2; tema reversa 'sabida=1, reversa=0' "la reversa quitada se cuenta" | tee -a "$R"
-adb shell input keyevent 223; sleep 4; sim marcha 0 1; tema reversa 'sabida=0, reversa=0' "un aviso atrasado con la pantalla apagada no se cree" | tee -a "$R"; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 4; tema reversa 'sabida=0, reversa=0' "tras apagar la pantalla, la reversa no se sabe" | tee -a "$R"
-adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
-vivo "pantalla apagada y encendida"
 # el escáner que repite lo último que dijo (CX-5 con el motor apagado, 29 dic. 2026): no puede verse como dato en vivo
 panel() { local e; e=$(adb logcat -d -s StradaOBD:I | tr -d '\r' | grep -o 'panel: .*' | tail -1); echo "$e" | grep -qE "$1" && echo "BIEN  | $2 | $e" || echo "FALLA | $2 | $e (se esperaba $1)"; }
 adb logcat -c; hook obd-demo 25; hook obd-panel 4; panel 'En vivo.*rpm [0-9]' "con datos que cambian, en vivo" | tee -a "$R"
@@ -271,6 +264,13 @@ miente 2 0 6; ve "pausa" "sin tiempo y sin audio, en pausa"; miente 2 1 8; ve "p
 sleep 20; ve "suena" "sin tiempo, pero el audio sigue"; foto musica-miente-sin-tiempo 0; ve "suena.*tiempo \[\]" "sin saber por dónde va, no muestra tiempos"; miente 2 0 18; ve "pausa" "el audio se calló"
 adb shell am broadcast -a com.unisound.intent.action.SEND_CALL_INFO --ei state 2 >/dev/null; miente 2 1 32; ve "pausa" "en una llamada no se da por sonando"
 miente 0 1 5; ve "suena" "vuelve lo normal"
+# lo que lee StradaCaller: el tema y la reversa, que se olvida al apagar la pantalla
+tema() { local e; e=$(adb shell content query --uri content://$P.tema/$1 | tr -d '\r' | head -1); [ "$e" = "Row: 0 $2" ] && echo "BIEN  | $3 | $e" || echo "FALLA | $3 | $e (se esperaba $2)"; }
+hook tema:claro 7; tema claro claro=1 "StradaCaller lee el tema claro" | tee -a "$R"; hook tema:oscuro 7; tema claro claro=0 "StradaCaller lee el tema oscuro" | tee -a "$R"
+sim marcha 1 2; tema reversa 'sabida=1, reversa=1' "la reversa puesta se cuenta" | tee -a "$R"; sim marcha 0 2; tema reversa 'sabida=1, reversa=0' "la reversa quitada se cuenta" | tee -a "$R"
+adb shell input keyevent 223; sleep 4; sim marcha 0 1; tema reversa 'sabida=0, reversa=0' "un aviso atrasado con la pantalla apagada no se cree" | tee -a "$R"; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 4; tema reversa 'sabida=0, reversa=0' "tras apagar la pantalla, la reversa no se sabe" | tee -a "$R"
+adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
+vivo "pantalla apagada y encendida"
 # Una unidad sin caja CAN: no se reconoce el carro, no se le manda nada y solo se ve lo que hay. «al carro» lo anota la unidad simulada
 reinicia() { adb shell am force-stop $P; sleep 1; [ -n "$1" ] && adb shell settings put system MCUID $1 || adb shell settings delete system MCUID >/dev/null; adb shell am start -n $A >/dev/null; sleep 14; }
 cuadros() { local e; adb logcat -c; hook tarjeta-carro 2; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep 'tarjeta en pantalla: ' | tail -1 | sed 's/.*en pantalla: //'); echo "$e" | grep -qE "$1" && ! echo "$e" | grep -qE 'vacío|Puertas|Luces' && echo "BIEN  | $2 | $e" || echo "FALLA | $2 | $e (se esperaba $1)"; }
