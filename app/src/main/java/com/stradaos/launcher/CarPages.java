@@ -41,6 +41,7 @@ final class CarPages {
         vehicle(m, c);
         boolean can = CarProfile.has(m, CarProfile.CAN);
         for (final String[] p : PAGES) if (available(m, p[0])) m.row(c, p[1], can ? p[2] : "Consumo del viaje, con el escáner", null, new Runnable() { public void run() { open(m, p[0]); } });
+        PrestadoPage.row(m, body);
     }
 
     /** Se reconoce solo; escogerlo a mano sirve cuando no se puede, y no permite darle órdenes al carro. */
@@ -62,6 +63,9 @@ final class CarPages {
         if (CarProfile.conflict(m)) m.row(card, "Este es mi carro", "El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí", null,
             new Runnable() { public void run() { CarProfile.mine(m); } });
     }
+
+    /** Lo nuestro en «Conexión»: cada función agrega aquí su sección. */
+    static void connection(Main m, LinearLayout body) { }
 
     static void open(Main m, String sub) {
         m.settingsSub = available(m, sub) ? sub : null;

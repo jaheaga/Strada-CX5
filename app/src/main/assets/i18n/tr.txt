@@ -2669,3 +2669,35 @@ También con un botón «Celular» en la barra	Çubuktaki “Telefon” düğmes
 Celular conectado: ábrelo en Ajustes, Conexión	Telefon bağlandı: Ayarlar, Bağlantı bölümünden aç
 Sin probar con StradaAuto	StradaAuto ile denenmedi
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link, StradaOS için yapılmış ayrı bir uygulamadır. StradaAuto'ya bağlandığını henüz doğrulamadık
+Prestar el carro	Arabayı ödünç ver
+Presté el carro	Arabayı ödünç verdim
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PIN'ini girene kadar hedeflerini, adını, belgeleri ve ayarları gizler
+Escoger el PIN	PIN seç
+PIN para terminar	Bitirme PIN'i
+Escríbelo otra vez	Tekrar gir
+No se pudo empezar	Başlatılamadı
+El carro quedó prestado	Araba ödünç verildi
+El carro está prestado	Araba ödünçte
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Sahibinin ayarları ve kişisel verileri gizli. Onun PIN'iyle biter.
+Terminar con el PIN	PIN ile bitir
+PIN del dueño	Sahibinin PIN'i
+Ese no es	Bu değil
+Demasiados intentos. Prueba otra vez en {} min	Çok fazla deneme. {} dk sonra tekrar dene
+Mientras estuvo prestado	Ödünçteyken
+No se registró ningún recorrido.	Hiç sürüş kaydedilmedi.
+Andando	Sürüş
+Viajes	Yolculuklar
+Carro prestado	Araba ödünçte
+Escoge de 4 a 8 números y toca OK	4 ile 8 arası rakam seç ve OK'a dokun
+No coinciden. Escoge de 4 a 8 números y toca OK	Eşleşmiyor. 4 ile 8 arası rakam seç ve OK'a dokun
+Escríbelo y toca OK	Gir ve OK'a dokun
+Prestarlo	Ödünç ver
+Cambiar el PIN	PIN'i değiştir
+Oculto mientras el carro está prestado	Araba ödünçteyken gizli
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Son uygulamaları, Android çubuğunu ve bir aramada kendiliğinden çıkan Bluetooth uygulamasını kapsamaz.\n\nHedeflerini, adını, belgeleri, ayarları ve sana ait şeyleri gösteren uygulamaları gizler.\n\nÖdünç vermeden önce diğer telefonu bağla. 4 ile 8 rakamlı bir PIN ile biter: unutursan StradaAuto verilerini silmen gerekir.
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	StradaAuto'da: hedefler, ad, etiket, belgeler ve ayarlar. Rota durur ve diğer sürücünün gittiği yerler kaydedilmez.\n\nBuradan açılmaz: kişiler, telefon, mesajlar, fotoğraflar, bellekteki videolar ve dosyalar, e-posta, takvim, tarayıcı, Google, uygulama mağazası, kamera uygulaması, StradaOS, Android ayarları ve fabrika Bluetooth uygulaması.\n\nÇalışmaya devam eder: Waze, Haritalar, müzik, radyo ve video uygulamaları. Varsa hesabını gösterir.
+Ver la lista	Listeyi gör
+Qué se esconde	Neler gizlenir
+¿El celular conectado es de quien se lleva el carro?	Bağlı telefon, arabayı alan kişinin mi?
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	“Evet” dersen bu kişi StradaCaller'da o telefonun kişilerini ve aramalarını görür.\n\nTelefon seninse ya da bağlı telefon yoksa “Hayır”a dokun.
+Sí, es de esa persona	Evet, onun

@@ -24,11 +24,11 @@ ok=len(q)==2 and len(q[0])==4 and all(abs(a-b)<=1 for a,b in zip(*q))
 print(("BIEN " if ok else "FALLA")+" | '"$1"' | mapa y ventana: "+str(q))' | tee -a "$R"; }
 # lo que se lee en la pantalla. pagina: qué se comprueba, qué debe verse (separado por |) y qué no
 ui() { adb shell rm -f /data/local/tmp/ui.xml; adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb exec-out cat /data/local/tmp/ui.xml 2>/dev/null; }
-pagina() { ui | python3 -c '
+pagina() { ui | { python3 -c '
 import re,sys
-t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in sys.argv[2:4]]
+t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in (sys.argv+[""])[2:4]]
 mal=["falta «%s»"%x for x in si if not any(x in y for y in t)]+["sobra «%s»"%x for x in no if any(x in y for y in t)]
-print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" | tee -a "$R"; }
+print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" || echo "FALLA | $1 | la comprobación misma se dañó"; } | tee -a "$R"; }
 # toca el renglón que dice exactamente eso
 texto() { local c; c=$(ui | python3 -c '
 import re,sys
@@ -195,7 +195,10 @@ for MODO in oscuro claro; do
   toca $STRADA 3; foto $MODO-boton-strada 0
   adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb shell cat /data/local/tmp/ui.xml | grep -q 'Volver al inicio' && echo "BIEN  | $MODO: el botón Strada abre los ajustes de Strada" >> "$R" || echo "FALLA | $MODO: el botón Strada no abrió sus ajustes" >> "$R"
   adb shell input keyevent BACK; sleep 3
-  toca $ANDROID 3; sleep 2; foto $MODO-boton-android 0
+  adb logcat -b all -c; toca $ANDROID 3; sleep 2
+  # a veces este toque no abre nada y no se sabe por qué: si pasa, queda todo guardado
+  arriba | grep -q settings || { adb logcat -b all -d > "$OUT/boton-android-$MODO.txt"; { adb shell dumpsys window windows; adb shell dumpsys activity activities; adb shell dumpsys input; } > "$OUT/boton-android-$MODO-estado.txt"; }
+  foto $MODO-boton-android 0
   arriba | grep -q settings && echo "BIEN  | $MODO: el botón Android abre los ajustes de Android" >> "$R" || echo "FALLA | $MODO: el botón Android abrió $(arriba)" >> "$R"
   # al volver de otra app: las fotos son del momento en que la hora propia se encimaba con el botón Atrás; ya quieto, queda una sola
   adb logcat -c; adb shell input keyevent HOME; for i in 1 2 3 4; do foto $MODO-volviendo-$i 0; done; sleep 4
@@ -301,6 +304,7 @@ DESDE=$(($(wc -l < "$OUT/registro.txt")+1)); texto "Este es mi carro" 6; foto es
 tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | y le pregunta al carro enseguida" >> "$R" || echo "FALLA | al volver no le preguntó al carro" >> "$R"
 hook ajustes:0 3
 . "$(dirname "$0")/pestana.sh"
+. "$(dirname "$0")/prestado.sh"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"
@@ -312,6 +316,7 @@ fi
 kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
 grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
+python3 "$(dirname "$0")/comprobaciones.py" "$R" > "$OUT/faltan.txt" || echo "FALLA | no se pudo revisar la lista de comprobaciones" >> "$R"; cat "$OUT/faltan.txt" >> "$R"
 echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"
 # en rojo si algo falló o si no llegó a comprobar nada: antes salía en verde siempre
 grep -q '^BIEN' "$R" && ! grep -q '^FALLA' "$R"

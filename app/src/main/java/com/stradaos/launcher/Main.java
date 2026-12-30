@@ -896,8 +896,7 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() {
             try {
                 if (!v.startsWith("bienvenida")) removeWelcome();
-                boolean carTest = settingsCat == C_CAR && (v.startsWith("carro-ver:") || v.matches("carro:[0-9]+,[0-9]+,[0-9]+"));
-                if (settingsView != null && !carTest) closeSettings();
+                if (settingsView != null && !CarHooks.keeps(Main.this, v)) closeSettings();
                 closeDrawer();
                 if (v.startsWith("ajustes:")) showSettings(Integer.parseInt(v.substring(8)));
                 // 2.38: bienvenida completa («bienvenida») o quieta en un instante («bienvenida:3500», en ms)
@@ -914,6 +913,7 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
+                else if (CarHooks.run(Main.this, v)) { }   // fork
                 else if ("cajon".equals(v)) { openDrawer(); barWatch.drawerTop(); }
                 // 2.56 (#141, #155): accesos propios. acceso-apps | acceso-pantallas:PAQUETE | acceso-nuevo | acceso-ajustes | acceso-borrar |
                 // acceso-crear:NOMBRE:PAQUETE/ACTIVIDAD (con su ícono) | acceso-otra:PAQUETE/ACTIVIDAD (se lo pide a la app) |
@@ -948,8 +948,6 @@ public class Main extends Activity {
                 // 2.41 (#60): lo que pasa al encender con «Abrir una app al encender» (y «Reproducir al abrir»)
                 else if ("al-encender".equals(v)) runBootApp(300);
                 else if ("obd-demo".equals(v)) obdDialogs().choose("demo", I18n.t("Auto simulado"));
-                else if (v.startsWith("obd-repite:")) Elm.Demo.repeat = v.endsWith("1");   // fork: el escáner repite lo último
-                else if (v.startsWith("vin:")) CarProfile.heard(Main.this, v.substring(4));   // fork: uno inventado, como si lo leyera el escáner
                 else if ("obd-off".equals(v)) obdDialogs().turnOff();
                 else if ("obd-matar".equals(v)) ObdService.stop(Main.this);          // como la radio que cierra servicios
                 else if ("obd-colgar".equals(v)) { Obd.testHang = true; obdDialogs().reconnect(); }
@@ -1209,7 +1207,6 @@ public class Main extends Activity {
                     curArt = art;
                     renderTrack();
                 }
-                else if (v.startsWith("estilo-musica:")) { prefs.edit().putInt("aa_media_style", Integer.parseInt(v.substring(14))).apply(); rebuild(); }
                 else if ("tema:claro".equals(v) || "tema:oscuro".equals(v) || "tema:sistema".equals(v)) {
                     prefs.edit().putString("theme", "tema:claro".equals(v) ? "light" : "tema:sistema".equals(v) ? "system" : "dark").apply();
                     applyThemeNow(); applyAccent(); rebuild();
@@ -1451,19 +1448,6 @@ public class Main extends Activity {
                 else if (v.startsWith("bt-probar:")) { prefs.edit().putString("btaudio", v.substring(10)).apply(); openBtAudioApp(true); }
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
-                else if ("fallas".equals(v)) { CarPages.open(Main.this, CarPages.SCAN); carInfo.carFaults(); }
-                else if (v.matches("carro:[0-9]+,[0-9]+,[0-9]+")) { String[] q = v.substring(6).split(","); carSettings.carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
-                else if ("tarjeta-carro".equals(v)) android.util.Log.i("Cx5Car", "tarjeta en pantalla: " + (carCardData.aaCarCard == null ? "foto" : carCardData.aaCarCard.text()));
-                else if (v.startsWith("carro-ver:")) {   // lo que dice la página de esa opción
-                    String[] q = v.substring(10).split(",");
-                    int g = Integer.parseInt(q[0]), k = Integer.parseInt(q[1]);
-                    android.util.Log.i("Cx5Car", "opción en pantalla: " + MazdaOptions.choice(g, k) + "|" + CarSets.note(g, k));
-                }
-                else if (v.startsWith("barra:")) {   // barra:fn:radio,fn:files=Documentos,app:paquete/Actividad
-                    List<String[]> l = new ArrayList<String[]>();
-                    for (String b : v.substring(6).split(",")) l.add(new String[]{b.split("=")[0], b.contains("=") ? b.split("=")[1] : ""});
-                    dockList.aaDockSave(l, null);
-                }
                 else if (v.startsWith("pack:")) { prefs.edit().putString("icon_pack", v.substring(5)).putString("dock_style", "apps").apply(); rebuild(); }
                 else if ("demo-aceite".equals(v)) {
                     prefs.edit().putBoolean("oil_on", true).putFloat("odo_base_km", 44200).putFloat("odo_gps_m", 0)
@@ -2592,11 +2576,11 @@ public class Main extends Activity {
         final float dy = cardH - 380 + (carSpeed ? 0 : 130) - gx;
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 20, TEXT, true);
         place(card, carTv, 20, 16, 260, 26);
-        TextView chip = tv(prefs.getString("car_tag", ""), 11, Color.WHITE, true);
+        TextView chip = tv(Prestado.tag(this), 11, Color.WHITE, true);
         chipTv = chip;
         chip.setPadding((int) (8 * s), (int) (3 * s), (int) (8 * s), (int) (3 * s));
         chip.setBackground(round(RED, 8));
-        chip.setVisibility(prefs.getString("car_tag", "").trim().length() == 0 ? View.GONE : View.VISIBLE);
+        chip.setVisibility(Prestado.tag(this).length() == 0 ? View.GONE : View.VISIBLE);
         placeWrap(card, chip, 20, 46);
 
         Bitmap photo = CarPhoto.load(this);
@@ -5557,7 +5541,7 @@ public class Main extends Activity {
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 12, MUTED, true);
         carTv.setMaxWidth((int) ((w - 2 * m - 80) * 0.6f * s));
         nameRow.addView(carTv);
-        String tag = prefs.getString("car_tag", "").trim();
+        String tag = Prestado.tag(this);
         TextView chip = tv(tag, 10, Color.WHITE, true);
         chip.setPadding((int) (7 * s), (int) (2 * s), (int) (7 * s), (int) (2 * s));
         chip.setBackground(round(RED, 7));
@@ -9835,6 +9819,7 @@ public class Main extends Activity {
     // ── elegir la app ──
 
     private void hlPick(final int k) {
+        if (PrestadoPuerta.stops(this)) return;   // fork
         if (hlTray != null || (hlWin != null && hlWin.busy())) return;
         final float q = hlZ.q;
         float bw = Math.min(hlZ.W - 24, 494), bh = Math.min(hlZ.bot - 12, 392);
@@ -10831,6 +10816,7 @@ public class Main extends Activity {
 
     /** Elegir el fondo (9 incluidos o una imagen propia), el vidrio, cuánto se oscurece el fondo y el modo. */
     private void mirageWallDialog() {
+        if (PrestadoPuerta.stops(this)) return;   // fork
         if (!(premium && Prem.mirage())) return;
         final float keep = s;
         s = uiS;
@@ -12656,7 +12642,7 @@ public class Main extends Activity {
         nameRow.setGravity(Gravity.CENTER_VERTICAL);
         carTv.setEllipsize(TextUtils.TruncateAt.END);
         nameRow.addView(carTv, new LinearLayout.LayoutParams(-2, -2, 0f));
-        String tag = prefs.getString("car_tag", "").trim();
+        String tag = Prestado.tag(this);
         TextView chip = tv(tag, 11, Arco.onAccent(RED), true);
         chip.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
         chip.setBackground(round(RED, 8));
@@ -15010,6 +14996,7 @@ public class Main extends Activity {
 
     private void addQuickSlot(LinearLayout parent, final String key, final String label, boolean leftMarginRight,
                               final android.app.AlertDialog[] dref, final boolean insertActive, final boolean[] addStopMode) {
+        if (Prestado.on(this)) return;   // fork: ni ver ni guardar la casa y el trabajo del dueño
         final Nav.Place saved = Nav.savedPlace(this, key);
         LinearLayout slot = new LinearLayout(this);
         slot.setOrientation(LinearLayout.VERTICAL);
@@ -15132,7 +15119,7 @@ public class Main extends Activity {
         };
         new TB(this, dlg()).raw()
             .setTitle(p.name)
-            .setItems(items, new DialogInterface.OnClickListener() {
+            .setItems(PrestadoPage.places(this, items), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) startInternalNav(p);
                     else if (w == 1) handlePickedPlace(p, false, true);
@@ -15490,6 +15477,7 @@ public class Main extends Activity {
         labels.add(I18n.t("Detener navegación"));
         actions.add(new Runnable() { public void run() { stopInternalNav(); } });
 
+        PrestadoPage.route(this, labels, actions);   // fork
         String title = r.destName != null && r.destName.length() > 0 ? r.destName : I18n.t("Navegación en el mapa");
         if ("cache".equals(r.source)) title = title + " (" + I18n.t("ruta guardada") + ")";
         else if (r.offline) title = title + " (" + I18n.t("sin conexión · aproximada") + ")";
@@ -15685,7 +15673,7 @@ public class Main extends Activity {
     private String greetingText() {
         int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String saludo = I18n.t(hr >= 5 && hr < 12 ? "Buenos días" : (hr >= 12 && hr < 19 ? "Buenas tardes" : "Buenas noches"));
-        String nombre = prefs.getString("user_name", "").trim();
+        String nombre = Prestado.name(this);
         return nombre.length() > 0 ? saludo + ", " + nombre : saludo;
     }
 
@@ -18278,6 +18266,7 @@ public class Main extends Activity {
 
     private void showSettings0(int cat) {
         if (cat == 0) { closeSettings(); return; }
+        if (PrestadoPage.instead(this)) return;   // fork
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
         if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;
@@ -18668,7 +18657,7 @@ public class Main extends Activity {
     final AautoWx aautoWx = new AautoWx(this);
     final AautoPerilla aautoPerilla = new AautoPerilla(this);
     private final UpdTick updTick = new UpdTick(this);
-    private final CarLinks carLinks = new CarLinks(this);
+    final CarLinks carLinks = new CarLinks(this);
     final BarWatch barWatch = new BarWatch(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
@@ -18685,6 +18674,14 @@ public class Main extends Activity {
     boolean homeBusy() { return winBusy(); }
     void phonePanel() { openPhonePanel(); }
     void phoneTab() { attachPhone(); }
+    FrameLayout rootBox() { return root; }
+    float uiScale() { return uiS; }
+    @Override public void onUserInteraction() { super.onUserInteraction(); PrestadoPuerta.touch(); }
+    boolean maybePhone() { return Tw.present || btState() == 2; }   // en Topway Android no ve el Bluetooth de fábrica: no se sabe
+    void leaveSettings() { closeSettings(); }
+    void leaveDrawer() { closeDrawer(); }
+    void endRoute() { pendingStops.clear(); stopInternalNav(); }
+    @Override public void startActivityForResult(Intent i, int code, Bundle o) { if (!PrestadoApps.stops(this, i)) super.startActivityForResult(i, code, o); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
@@ -19541,6 +19538,7 @@ public class Main extends Activity {
         }
         row(ph, "Descargar StradaOS Link", "La app gratis para el celular (Android 5 o más nuevo)", null,
             new Runnable() { public void run() { linkDialog("StradaOS Link", I18n.t("Instala StradaOS Link en tu celular Android para ver su pantalla aquí."), PhonePanel.DOWNLOAD_URL); } });
+        CarPages.connection(this, body);   // fork
         LinearLayout hl = section(body, "Ayuda");
         row(hl, "El celular dice «Ninguna aplic. funciona…»", "Cómo evitar que EasyConnection tome el USB", null,
             new Runnable() { public void run() { usbHelp(); } });

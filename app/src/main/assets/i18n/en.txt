@@ -2671,3 +2671,35 @@ También con un botón «Celular» en la barra	Also with a “Phone” button on
 Celular conectado: ábrelo en Ajustes, Conexión	Phone connected: open it in Settings, Connection
 Sin probar con StradaAuto	Not tested with StradaAuto
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link is a separate app, made for StradaOS. We haven't checked yet that it connects to StradaAuto
+Prestar el carro	Lend the car
+Presté el carro	I lent the car
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Hides your destinations, your name, the paperwork and the settings until you enter your PIN
+Escoger el PIN	Choose the PIN
+PIN para terminar	PIN to end it
+Escríbelo otra vez	Enter it again
+No se pudo empezar	Couldn't start
+El carro quedó prestado	The car is now on loan
+El carro está prestado	The car is on loan
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	The owner's settings and personal data are hidden. It ends with their PIN.
+Terminar con el PIN	End with the PIN
+PIN del dueño	Owner's PIN
+Ese no es	That's not it
+Demasiados intentos. Prueba otra vez en {} min	Too many tries. Try again in {} min
+Mientras estuvo prestado	While it was on loan
+No se registró ningún recorrido.	No driving was recorded.
+Andando	Driving
+Viajes	Trips
+Carro prestado	Car on loan
+Escoge de 4 a 8 números y toca OK	Choose 4 to 8 digits and tap OK
+No coinciden. Escoge de 4 a 8 números y toca OK	They don't match. Choose 4 to 8 digits and tap OK
+Escríbelo y toca OK	Enter it and tap OK
+Prestarlo	Lend it
+Cambiar el PIN	Change the PIN
+Oculto mientras el carro está prestado	Hidden while the car is on loan
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	It doesn't cover recent apps, the Android bar, or the Bluetooth app if it comes up on its own during a call.\n\nIt hides your destinations, your name, the paperwork, the settings and the apps that show your things.\n\nConnect the other phone before lending. It ends with a PIN of 4 to 8 digits: if you forget it, you have to clear StradaAuto's data.
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	In StradaAuto: destinations, name, tag, paperwork and settings. The route stops, and where the other driver goes isn't saved.\n\nNot opened from here: contacts, phone, messages, photos, videos and files in memory, mail, calendar, browser, Google, the app store, the camera app, StradaOS, Android settings or the factory Bluetooth app.\n\nStill working: Waze, Maps, music, radio and video apps. They show your account if they have it.
+Ver la lista	See the list
+Qué se esconde	What is hidden
+¿El celular conectado es de quien se lleva el carro?	Does the connected phone belong to the person taking the car?
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	With “Yes”, that person sees that phone's contacts and calls in StradaCaller.\n\nIf it's yours, or none is connected, tap “No”.
+Sí, es de esa persona	Yes, it's theirs

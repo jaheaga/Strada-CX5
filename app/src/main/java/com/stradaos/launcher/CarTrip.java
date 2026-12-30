@@ -47,17 +47,19 @@ final class CarTrip {
             measured = rode; after = rodeM; other = split; still = now - rodeAt;
             rode = 0; rodeM = 0; split = false;
         }
-        long gap = movedAt == Long.MIN_VALUE ? 0 : now - movedAt;
+        long gap = movedAt == Long.MIN_VALUE ? 0 : now - movedAt, before = ms;
+        boolean fresh = false;
         // si el GPS siguió contando, el que faltó fue el escáner, no el carro: no hubo parada.
         // Límite conocido: con el escáner callado, lo que el GPS se mueve solo estando quieto también cuenta, y una parada larga de verdad
         // puede no empezar otro viaje
-        if (other && gap >= NEW - 60000) { m = -Math.max(0, meters - after); ms = Math.min(measured, gap); }   // solo lo andado después de esa parada
-        else if (gap >= NEW && (measured == 0 || still >= NEW)) { m = 0; ms = 0; }
+        if (other && gap >= NEW - 60000) { m = -Math.max(0, meters - after); ms = Math.min(measured, gap); before = 0; fresh = true; }   // solo lo andado después de esa parada
+        else if (gap >= NEW && (measured == 0 || still >= NEW)) { m = 0; ms = 0; before = 0; fresh = true; }
         else if (gap <= STOP) ms += gap;
         else if (measured > 0) ms += Math.min(measured, gap);
         else if (moving(meters, gap)) ms += gap;   // sin escáner
         movedAt = now;
         m += meters;
+        Prestado.rode(meters, ms - before, fresh);
         if (now - savedAt < 20000) return;
         savedAt = now;
         p.edit().putFloat("car_trip_m", (float) m).putLong("car_trip_ms", ms).putLong("car_trip_at", System.currentTimeMillis()).apply();
@@ -77,6 +79,14 @@ final class CarTrip {
         m = p.getFloat("car_trip_m", 0);
         ms = p.getLong("car_trip_ms", 0);
         movedAt = SystemClock.elapsedRealtime() - ago;
+    }
+
+    /** Empieza de cero: el viaje de antes no es de quien toma el carro. */
+    static void reset(SharedPreferences p) {
+        loaded = true;
+        m = 0; ms = 0; movedAt = Long.MIN_VALUE; savedAt = 0;
+        synchronized (RODE) { rode = 0; rodeM = 0; rodeAt = 0; split = false; }
+        p.edit().remove("car_trip_m").remove("car_trip_ms").remove("car_trip_at").apply();
     }
 
     static boolean fresh() { return movedAt != Long.MIN_VALUE && SystemClock.elapsedRealtime() - movedAt < NEW; }

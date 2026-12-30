@@ -2646,3 +2646,35 @@ También con un botón «Celular» en la barra	Także przyciskiem „Telefon” 
 Celular conectado: ábrelo en Ajustes, Conexión	Telefon połączony: otwórz go w Ustawienia, Połączenie
 Sin probar con StradaAuto	Nie testowano ze StradaAuto
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link to osobna aplikacja dla StradaOS. Nie sprawdziliśmy jeszcze, czy łączy się ze StradaAuto
+Prestar el carro	Pożycz auto
+Presté el carro	Pożyczyłem auto
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Ukrywa cele, imię, dokumenty i ustawienia, dopóki nie wpiszesz PIN-u
+Escoger el PIN	Wybierz PIN
+PIN para terminar	PIN do zakończenia
+Escríbelo otra vez	Wpisz jeszcze raz
+No se pudo empezar	Nie udało się rozpocząć
+El carro quedó prestado	Auto jest teraz pożyczone
+El carro está prestado	Auto jest pożyczone
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Ustawienia i dane właściciela są ukryte. Kończy się jego PIN-em.
+Terminar con el PIN	Zakończ PIN-em
+PIN del dueño	PIN właściciela
+Ese no es	To nie ten
+Demasiados intentos. Prueba otra vez en {} min	Za dużo prób. Spróbuj ponownie za {} min
+Mientras estuvo prestado	Gdy było pożyczone
+No se registró ningún recorrido.	Nie zapisano żadnej jazdy.
+Andando	Jazda
+Viajes	Przejazdy
+Carro prestado	Auto pożyczone
+Escoge de 4 a 8 números y toca OK	Wybierz od 4 do 8 cyfr i dotknij OK
+No coinciden. Escoge de 4 a 8 números y toca OK	Nie pasują. Wybierz od 4 do 8 cyfr i dotknij OK
+Escríbelo y toca OK	Wpisz go i dotknij OK
+Prestarlo	Pożycz
+Cambiar el PIN	Zmień PIN
+Oculto mientras el carro está prestado	Ukryte, gdy auto jest pożyczone
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Nie obejmuje ostatnich aplikacji, paska Androida ani aplikacji Bluetooth, gdy pojawi się sama podczas połączenia.\n\nUkrywa twoje cele, imię, dokumenty, ustawienia i aplikacje pokazujące twoje rzeczy.\n\nPołącz drugi telefon przed pożyczeniem. Kończy się PIN-em z 4 do 8 cyfr: jeśli go zapomnisz, trzeba usunąć dane StradaAuto.
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	W StradaAuto: cele, imię, etykieta, dokumenty i ustawienia. Trasa się zatrzyma, a przejazdy innej osoby nie będą zapisywane.\n\nStąd się nie otworzą: kontakty, telefon, wiadomości, zdjęcia, filmy i pliki z pamięci, poczta, kalendarz, przeglądarka, Google, sklep z aplikacjami, aplikacja kamery, StradaOS, ustawienia Androida ani fabryczna aplikacja Bluetooth.\n\nDziałają dalej: Waze, Mapy, muzyka, radio i aplikacje wideo. Pokazują twoje konto, jeśli je mają.
+Ver la lista	Zobacz listę
+Qué se esconde	Co zostanie ukryte
+¿El celular conectado es de quien se lleva el carro?	Czy połączony telefon należy do osoby, która bierze auto?
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Po wybraniu „Tak” ta osoba zobaczy w StradaCaller kontakty i połączenia z tego telefonu.\n\nJeśli to twój telefon albo żaden nie jest połączony, dotknij „Nie”.
+Sí, es de esa persona	Tak, to jej telefon

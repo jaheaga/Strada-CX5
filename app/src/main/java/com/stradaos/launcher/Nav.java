@@ -462,11 +462,11 @@ public class Nav {
     }
 
     public static void saveRecent(Context c, Place p) {
-        addPlaceToList(c, "nav_recents", p, 8);
+        if (!Prestado.on(c)) addPlaceToList(c, "nav_recents", p, 8);
     }
 
     public static Place savedPlace(Context c, String key) {
-        if (c == null || key == null) return null;
+        if (c == null || key == null || Prestado.on(c)) return null;
         try {
             String raw = c.getSharedPreferences("launcher", 0).getString(key, "");
             if (raw.length() == 0) return null;
@@ -477,7 +477,7 @@ public class Nav {
     }
 
     public static void setSavedPlace(Context c, String key, Place p) {
-        if (c == null || key == null) return;
+        if (c == null || key == null || Prestado.on(c)) return;   // fork: con el carro prestado no se guarda ni se pierde nada
         SharedPreferences.Editor ed = c.getSharedPreferences("launcher", 0).edit();
         if (p == null || p.name == null || p.name.length() == 0) {
             ed.remove(key).apply();
@@ -501,7 +501,7 @@ public class Nav {
     }
 
     public static boolean toggleFavorite(Context c, Place p) {
-        if (c == null || p == null || p.name == null || p.name.length() == 0) return false;
+        if (c == null || p == null || p.name == null || p.name.length() == 0 || Prestado.on(c)) return false;
         List<Place> list = favorites(c);
         for (int i = list.size() - 1; i >= 0; i--) {
             if (samePlace(list.get(i), p)) {
@@ -518,7 +518,7 @@ public class Nav {
 
     private static List<Place> readPlaces(Context c, String key) {
         List<Place> out = new ArrayList<Place>();
-        if (c == null) return out;
+        if (c == null || Prestado.on(c)) return out;
         try {
             SharedPreferences sp = c.getSharedPreferences("launcher", 0);
             JSONArray a = new JSONArray(sp.getString(key, "[]"));

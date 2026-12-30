@@ -2667,3 +2667,35 @@ También con un botón «Celular» en la barra	Aussi avec un bouton « Télépho
 Celular conectado: ábrelo en Ajustes, Conexión	Téléphone connecté : ouvre-le dans Réglages, Connexion
 Sin probar con StradaAuto	Non testé avec StradaAuto
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link est une app à part, faite pour StradaOS. Nous n'avons pas encore vérifié qu'elle se connecte à StradaAuto
+Prestar el carro	Prêter la voiture
+Presté el carro	J'ai prêté la voiture
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Masque tes destinations, ton nom, les papiers et les réglages jusqu'à ce que tu saisisses ton PIN
+Escoger el PIN	Choisir le PIN
+PIN para terminar	PIN pour terminer
+Escríbelo otra vez	Saisis-le à nouveau
+No se pudo empezar	Impossible de commencer
+El carro quedó prestado	La voiture est maintenant prêtée
+El carro está prestado	La voiture est prêtée
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Les réglages et les données du propriétaire sont masqués. Cela se termine avec son PIN.
+Terminar con el PIN	Terminer avec le PIN
+PIN del dueño	PIN du propriétaire
+Ese no es	Ce n'est pas le bon
+Demasiados intentos. Prueba otra vez en {} min	Trop d'essais. Réessaie dans {} min
+Mientras estuvo prestado	Pendant le prêt
+No se registró ningún recorrido.	Aucun trajet enregistré.
+Andando	En route
+Viajes	Trajets
+Carro prestado	Voiture prêtée
+Escoge de 4 a 8 números y toca OK	Choisis 4 à 8 chiffres et touche OK
+No coinciden. Escoge de 4 a 8 números y toca OK	Ils ne correspondent pas. Choisis 4 à 8 chiffres et touche OK
+Escríbelo y toca OK	Saisis-le et touche OK
+Prestarlo	La prêter
+Cambiar el PIN	Changer le PIN
+Oculto mientras el carro está prestado	Masqué pendant le prêt de la voiture
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Cela ne couvre pas les applis récentes, la barre d'Android ni l'appli Bluetooth si elle s'affiche seule pendant un appel.\n\nCela masque tes destinations, ton nom, les papiers, les réglages et les applis qui montrent tes affaires.\n\nConnecte l'autre téléphone avant de prêter. Cela se termine avec un PIN de 4 à 8 chiffres : si tu l'oublies, il faut effacer les données de StradaAuto.
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	Dans StradaAuto : destinations, nom, étiquette, papiers et réglages. L'itinéraire s'arrête et les trajets de l'autre conducteur ne sont pas enregistrés.\n\nNe s'ouvrent pas d'ici : contacts, téléphone, messages, photos, vidéos et fichiers en mémoire, courrier, calendrier, navigateur, Google, le magasin d'applis, l'appli de la caméra, StradaOS, les réglages d'Android ni l'appli Bluetooth d'origine.\n\nRestent : Waze, Maps, la musique, la radio et les applis de vidéo. Ils montrent ton compte s'il y est.
+Ver la lista	Voir la liste
+Qué se esconde	Ce qui est masqué
+¿El celular conectado es de quien se lleva el carro?	Le téléphone connecté est-il à la personne qui prend la voiture ?
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Avec « Oui », cette personne voit dans StradaCaller les contacts et les appels de ce téléphone.\n\nSi c'est le tien, ou si aucun n'est connecté, touche « Non ».
+Sí, es de esa persona	Oui, c'est le sien

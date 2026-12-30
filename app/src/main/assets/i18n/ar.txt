@@ -2667,3 +2667,35 @@ También con un botón «Celular» en la barra	أيضًا بزر «الهاتف�
 Celular conectado: ábrelo en Ajustes, Conexión	الهاتف متصل: افتحه من الإعدادات، الاتصال
 Sin probar con StradaAuto	لم يُجرَّب مع StradaAuto
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link تطبيق منفصل مخصص لـ StradaOS. لم نتحقق بعد من اتصاله بـ StradaAuto
+Prestar el carro	إعارة السيارة
+Presté el carro	أعرت السيارة
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	يخفي وجهاتك واسمك والأوراق والإعدادات حتى تدخل رمز PIN
+Escoger el PIN	اختيار الرمز
+PIN para terminar	رمز الإنهاء
+Escríbelo otra vez	أدخله مرة أخرى
+No se pudo empezar	تعذّر البدء
+El carro quedó prestado	أصبحت السيارة معارة
+El carro está prestado	السيارة معارة
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	إعدادات المالك وبياناته الشخصية مخفية. تنتهي برمزه.
+Terminar con el PIN	إنهاء بالرمز
+PIN del dueño	رمز المالك
+Ese no es	ليس هذا
+Demasiados intentos. Prueba otra vez en {} min	محاولات كثيرة. حاول مجددًا بعد {} د
+Mientras estuvo prestado	أثناء الإعارة
+No se registró ningún recorrido.	لم يُسجَّل أي سير.
+Andando	السير
+Viajes	الرحلات
+Carro prestado	سيارة معارة
+Escoge de 4 a 8 números y toca OK	اختر من 4 إلى 8 أرقام ثم المس OK
+No coinciden. Escoge de 4 a 8 números y toca OK	غير متطابق. اختر من 4 إلى 8 أرقام ثم المس OK
+Escríbelo y toca OK	أدخله ثم المس OK
+Prestarlo	إعارتها
+Cambiar el PIN	تغيير الرمز
+Oculto mientras el carro está prestado	مخفي أثناء إعارة السيارة
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	لا يشمل التطبيقات الأخيرة أو شريط Android أو تطبيق البلوتوث إذا ظهر وحده أثناء مكالمة.\n\nيُخفي وجهاتك واسمك والأوراق والإعدادات والتطبيقات التي تعرض أشياءك.\n\nوصّل الهاتف الآخر قبل الإعارة. تنتهي برمز من 4 إلى 8 أرقام: إذا نسيته فعليك مسح بيانات StradaAuto.
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	في StradaAuto: الوجهات والاسم والملصق والأوراق والإعدادات. يتوقف المسار ولا تُحفظ الأماكن التي يذهب إليها من يستخدمها.\n\nلا تُفتح من هنا: جهات الاتصال والهاتف والرسائل والصور ومقاطع الفيديو والملفات في الذاكرة والبريد والتقويم والمتصفح وGoogle ومتجر التطبيقات وتطبيق الكاميرا وStradaOS وإعدادات Android وتطبيق البلوتوث الأصلي.\n\nيبقى: Waze والخرائط والموسيقى والراديو وتطبيقات الفيديو. تعرض حسابك إن كان فيها.
+Ver la lista	عرض القائمة
+Qué se esconde	ما الذي يُخفى
+¿El celular conectado es de quien se lleva el carro?	هل الهاتف المتصل لمن سيأخذ السيارة؟
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	عند اختيار «نعم» يرى هذا الشخص في StradaCaller جهات اتصال ذلك الهاتف ومكالماته.\n\nإذا كان هاتفك أو لم يكن أي هاتف متصلًا فاضغط «لا».
+Sí, es de esa persona	نعم، هو له

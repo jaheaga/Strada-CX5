@@ -2667,3 +2667,35 @@ También con un botón «Celular» en la barra	也可用栏上的“手机”按
 Celular conectado: ábrelo en Ajustes, Conexión	手机已连接：在“设置”的“连接”中打开
 Sin probar con StradaAuto	尚未在 StradaAuto 上测试
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link 是为 StradaOS 制作的独立应用。我们尚未确认它能否连接 StradaAuto
+Prestar el carro	借出车辆
+Presté el carro	我把车借出去了
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	在输入 PIN 之前，隐藏你的目的地、姓名、证件和设置
+Escoger el PIN	选择 PIN
+PIN para terminar	结束用的 PIN
+Escríbelo otra vez	再输入一次
+No se pudo empezar	无法开始
+El carro quedó prestado	车辆已借出
+El carro está prestado	车辆正在借出
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	车主的设置和个人信息已隐藏。用车主的 PIN 结束。
+Terminar con el PIN	用 PIN 结束
+PIN del dueño	车主的 PIN
+Ese no es	不正确
+Demasiados intentos. Prueba otra vez en {} min	尝试次数过多。请在 {} 分钟后重试
+Mientras estuvo prestado	借出期间
+No se registró ningún recorrido.	没有行驶记录。
+Andando	行驶时间
+Viajes	行程
+Carro prestado	已借出
+Escoge de 4 a 8 números y toca OK	选择 4 到 8 位数字并点按 OK
+No coinciden. Escoge de 4 a 8 números y toca OK	不一致。请选择 4 到 8 位数字并点按 OK
+Escríbelo y toca OK	输入后点按 OK
+Prestarlo	借出
+Cambiar el PIN	更改 PIN
+Oculto mientras el carro está prestado	车辆借出期间已隐藏
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	不包括最近使用的应用、Android 状态栏，或来电时自动弹出的蓝牙应用。\n\n会隐藏你的目的地、姓名、证件、设置以及显示你个人内容的应用。\n\n借车前请先连接对方的手机。用 4 到 8 位数字的 PIN 结束：如果忘记，只能清除 StradaAuto 的数据。
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	StradaAuto 中：目的地、姓名、标签、证件和设置。路线会停止，也不会保存借车人去的地方。\n\n无法从这里打开：联系人、电话、短信、照片、存储中的视频和文件、邮件、日历、浏览器、Google、应用商店、摄像头应用、StradaOS、Android 设置或原厂蓝牙应用。\n\n仍可使用：Waze、地图、音乐、收音机和视频应用。如有你的账号会显示。
+Ver la lista	查看列表
+Qué se esconde	隐藏的内容
+¿El celular conectado es de quien se lleva el carro?	已连接的手机是借车人的吗？
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	选择“是”后，此人可在 StradaCaller 中看到该手机的联系人和通话。\n\n如果是你的手机，或没有连接手机，请点按“否”。
+Sí, es de esa persona	是，是他的手机

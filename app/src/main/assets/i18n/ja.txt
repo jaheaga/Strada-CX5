@@ -2671,3 +2671,35 @@ También con un botón «Celular» en la barra	バーの「スマホ」ボタン
 Celular conectado: ábrelo en Ajustes, Conexión	スマホ接続済み：設定の「接続」から開けます
 Sin probar con StradaAuto	StradaAutoでは未確認
 StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS LinkはStradaOS用の別アプリです。StradaAutoに接続できるかはまだ確認していません
+Prestar el carro	車を貸す
+Presté el carro	車を貸した
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PINを入力するまで、目的地・名前・書類・設定を隠します
+Escoger el PIN	PINを決める
+PIN para terminar	終了用のPIN
+Escríbelo otra vez	もう一度入力してください
+No se pudo empezar	開始できませんでした
+El carro quedó prestado	車を貸出中にしました
+El carro está prestado	車は貸出中です
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	所有者の設定と個人情報は隠されています。所有者のPINで終了します。
+Terminar con el PIN	PINで終了
+PIN del dueño	所有者のPIN
+Ese no es	違います
+Demasiados intentos. Prueba otra vez en {} min	試行回数が多すぎます。{}分後にもう一度お試しください
+Mientras estuvo prestado	貸出中の記録
+No se registró ningún recorrido.	走行の記録はありません。
+Andando	走行時間
+Viajes	走行回数
+Carro prestado	貸出中
+Escoge de 4 a 8 números y toca OK	4～8桁の数字を決めてOKをタップ
+No coinciden. Escoge de 4 a 8 números y toca OK	一致しません。4～8桁の数字を決めてOKをタップ
+Escríbelo y toca OK	入力してOKをタップ
+Prestarlo	貸す
+Cambiar el PIN	PINを変更
+Oculto mientras el carro está prestado	貸出中は非表示です
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	最近使ったアプリ、Androidのバー、着信時に自動で出るBluetoothアプリは対象外です。\n\n目的地、名前、書類、設定、個人の内容が出るアプリを隠します。\n\n貸す前に相手のスマホを接続してください。4～8桁のPINで終了します。忘れるとStradaAutoのデータを消去するしかありません。
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	StradaAuto内：目的地、名前、ラベル、書類、設定。ルートは停止し、借りた人の行き先は保存されません。\n\nここからは開きません：連絡先、電話、メッセージ、写真、メモリ内の動画とファイル、メール、カレンダー、ブラウザ、Google、アプリストア、カメラのアプリ、StradaOS、Androidの設定、純正のBluetoothアプリ。\n\nそのまま使えます：Waze、マップ、音楽、ラジオ、動画アプリ。アカウントがあれば表示されます。
+Ver la lista	一覧を見る
+Qué se esconde	隠されるもの
+¿El celular conectado es de quien se lleva el carro?	接続中のスマホは、車を借りる人のものですか？
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	「はい」にすると、その人はStradaCallerでそのスマホの連絡先と通話を見られます。\n\n自分のスマホの場合、または何も接続されていない場合は「いいえ」をタップしてください。
+Sí, es de esa persona	はい、その人のものです

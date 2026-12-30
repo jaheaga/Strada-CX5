@@ -13,7 +13,7 @@ final class CarLinks {
     CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); }
 
     /** StradaAuto vuelve a estar a la vista. */
-    void back() { llamadas.now(); }
+    void back() { llamadas.now(); PrestadoPage.back(m); PrestadoPage.watch(m); }
 
     void start() {
         PhoneTab.offOnce(m.prefs);
