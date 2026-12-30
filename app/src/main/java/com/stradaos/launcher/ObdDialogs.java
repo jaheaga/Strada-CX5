@@ -254,7 +254,7 @@ class ObdDialogs {
     static Obd.Sensor sensorOf(String key) {
         for (Obd.Sensor s : Obd.ALL) if (s.key.equals(key)) return s;
         if (Own.isKey(key)) return Own.cached(key);
-        return "coolant_rise".equals(key) ? Obd.COOLANT : null;
+        return "coolant_rise".equals(key) ? Obd.COOLANT : "volt_off".equals(key) ? Obd.VOLT : null;
     }
 
     /** Datos que tienen alerta (para la lista de «Alertas»). */
