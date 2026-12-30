@@ -1228,7 +1228,7 @@ Estado	状态
 Abrir el panel del vehículo	打开车辆面板
 Medidores, alertas y códigos encima del tema que tengas	在当前主题之上显示仪表、警报和故障码
 Diagnóstico	诊断
-Qué vigila StradaOS y cuándo avisa por voz	StradaOS 监测哪些数据以及何时语音提醒
+Qué vigila StradaOS y cuándo avisa	StradaOS 监测哪些数据以及何时提醒
 Todo normal	一切正常
 Qué significan y qué hacer; borrarlos con el motor apagado	含义与处理方法；请在发动机熄火时清除
 Cada dato que entrega tu auto, con gráficos	车辆提供的每项数据，附图表
@@ -1247,7 +1247,7 @@ Todo normal por ahora	目前一切正常
 Alerta	警报
 Aviso	提醒
 Avisos	提醒
-Habla aunque estés en Waze o con música	使用 Waze 或播放音乐时也会播报
+Voz y pitido. Apagado, solo se ven en la pantalla	语音和提示音。关闭后仅在屏幕上显示
 Abrir el panel con una alerta grave	出现严重警报时打开面板
 Por ejemplo, el motor muy caliente o la batería que no carga	例如发动机过热或电瓶不充电
 Más de 4 °C por minuto con el motor caliente	发动机热车时每分钟上升超过 4 °C
@@ -1357,6 +1357,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	降低负荷：换低挡、关闭空调，并确认电子风扇已启动。
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	发电机充电过度，可能损坏电瓶。请尽快检查。
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	发电机充电不正常：关闭不需要的设备（空调、额外灯光），在电瓶耗尽前前往维修厂。检查皮带。
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	电瓶已经几分钟没有充电。关闭不需要的设备，方便时请检查。
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	减速或换高挡。下坡时用发动机制动，不要进入红区。
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	发动机已满负荷运转一段时间。长上坡时换低挡，让发动机和变速箱休息。
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	进入发动机的空气很热，因此动力下降。如果停着，请移到通风处。
@@ -1407,6 +1408,7 @@ Escáner	诊断仪
 Inteligencia artificial	人工智能
 Sin configurar	未设置
 Avisos por voz	语音警报
+Sonido de las alertas	警报声音
 Sí	是
 Registro de la conexión	连接日志
 Ajustes del vehículo	车辆设置
@@ -1457,7 +1459,7 @@ Preguntar a la IA	询问 AI
 Ajustar esta alerta	调整此警报
 Alertas a vigilar	要监测的警报
 Subida rápida del refrigerante	冷却液温度快速上升
-Códigos de falla nuevos (aviso por voz)	新故障码（语音提醒）
+Avisar de códigos de falla nuevos	出现新故障码时提醒
 aviso	提醒
 alerta	警报
 bajo	低

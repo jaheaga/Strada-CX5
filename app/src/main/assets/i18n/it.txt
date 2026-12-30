@@ -1228,7 +1228,7 @@ Estado	Stato
 Abrir el panel del vehículo	Apri il pannello del veicolo
 Medidores, alertas y códigos encima del tema que tengas	Indicatori, avvisi e codici sopra il tuo tema
 Diagnóstico	Diagnostica
-Qué vigila StradaOS y cuándo avisa por voz	Cosa controlla StradaOS e quando avvisa a voce
+Qué vigila StradaOS y cuándo avisa	Cosa controlla StradaOS e quando avvisa
 Todo normal	Tutto normale
 Qué significan y qué hacer; borrarlos con el motor apagado	Cosa significano e cosa fare; cancellali a motore spento
 Cada dato que entrega tu auto, con gráficos	Ogni dato fornito dalla tua auto, con grafici
@@ -1247,7 +1247,7 @@ Todo normal por ahora	Tutto normale per ora
 Alerta	Allarme
 Aviso	Avviso
 Avisos	Avvisi
-Habla aunque estés en Waze o con música	Parla anche con Waze o con la musica
+Voz y pitido. Apagado, solo se ven en la pantalla	Voce e bip. Se disattivato, si vedono solo sullo schermo
 Abrir el panel con una alerta grave	Apri il pannello con un allarme grave
 Por ejemplo, el motor muy caliente o la batería que no carga	Per esempio, motore molto caldo o batteria che non si ricarica
 Más de 4 °C por minuto con el motor caliente	Più di 4 °C al minuto con il motore caldo
@@ -1357,6 +1357,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Riduci lo sforzo: usa una marcia più bassa, spegni l'aria condizionata e controlla che la ventola si accenda.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	L'alternatore carica troppo e può danneggiare la batteria. Fallo controllare presto.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	L'alternatore non carica bene: spegni ciò che non serve (aria condizionata, luci extra) e vai in officina prima che la batteria si scarichi. Controlla la cinghia.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	La batteria non si ricarica da diversi minuti. Spegni ciò che non serve e falla controllare quando puoi.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Rallenta o usa una marcia più alta. In discesa usa il freno motore senza entrare nella zona rossa.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Il motore è a pieno carico da un po'. Nelle salite lunghe usa una marcia più bassa e fai riposare motore e cambio.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	L'aria che entra nel motore è molto calda e perde potenza. Se sei fermo, spostati dove circola aria.
@@ -1407,6 +1408,7 @@ Escáner	Scanner
 Inteligencia artificial	Intelligenza artificiale
 Sin configurar	Non configurata
 Avisos por voz	Avvisi vocali
+Sonido de las alertas	Suono degli avvisi
 Sí	Sì
 Registro de la conexión	Registro della connessione
 Ajustes del vehículo	Impostazioni del veicolo
@@ -1457,7 +1459,7 @@ Preguntar a la IA	Chiedi all'IA
 Ajustar esta alerta	Regola questo avviso
 Alertas a vigilar	Avvisi da controllare
 Subida rápida del refrigerante	Aumento rapido del refrigerante
-Códigos de falla nuevos (aviso por voz)	Nuovi codici di guasto (avviso vocale)
+Avisar de códigos de falla nuevos	Avvisa di nuovi codici di guasto
 aviso	avviso
 alerta	allarme
 bajo	basso

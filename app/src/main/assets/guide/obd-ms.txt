@@ -41,7 +41,7 @@ Di bawahnya ada tiga data kecil (contohnya kelajuan, beban enjin atau bahan api)
 >> panel | Buka panel kenderaan
 
 == alertas | Amaran dan hadnya | Bila StradaOS memberi amaran dan cara mengubahnya
-StradaOS memantau data semasa anda memandu dan memberi amaran pada skrin dan melalui suara, walaupun anda sedang guna Waze atau mendengar muzik.
+StradaOS memantau data semasa anda memandu dan memberi amaran pada skrin. Bunyi dimatikan pada mulanya: hidupkannya di Amaran → «Bunyi amaran» untuk mendengar bip dan suara, walaupun dalam Waze atau dengan muzik.
 - Notis (ambar): ada sesuatu yang luar biasa; contohnya, penyejuk melebihi 100 °C.
 - Amaran (merah): anda perlu bertindak; contohnya, penyejuk melebihi 106 °C atau bateri yang tidak dicas. Jika diaktifkan, panel akan terbuka sendiri.
 - Ia juga memberi amaran jika penyejuk naik terlalu cepat dan apabila kod kerosakan baharu muncul.

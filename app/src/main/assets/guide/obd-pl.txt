@@ -41,7 +41,7 @@ Pod nimi są trzy małe wartości (np. prędkość, obciążenie silnika lub pal
 >> panel | Otwórz panel pojazdu
 
 == alertas | Alerty i ich progi | Kiedy StradaOS ostrzega i jak to zmienić
-StradaOS obserwuje dane podczas jazdy i ostrzega na ekranie i głosowo, nawet gdy jesteś w Waze lub słuchasz muzyki.
+StradaOS obserwuje dane podczas jazdy i ostrzega na ekranie. Dźwięk jest początkowo wyłączony: włącz go w Alerty → «Dźwięk alertów», aby słyszeć sygnał i głos, nawet w Waze lub przy muzyce.
 - Ostrzeżenie (bursztynowe): coś odbiega od normy, np. płyn chłodzący powyżej 100 °C.
 - Alert (czerwony): trzeba zareagować, np. płyn chłodzący powyżej 106 °C albo akumulator, który się nie ładuje. Jeśli to włączysz, panel otworzy się sam.
 - Ostrzega też, gdy płyn chłodzący bardzo szybko się nagrzewa i gdy pojawi się nowy kod usterki.

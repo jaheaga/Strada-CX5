@@ -13,8 +13,8 @@ cd "$tmp"
 cat > SystemClock.java <<'JAVA'
 package android.os;
 public class SystemClock {
- static final long t0=System.nanoTime();
- public static long elapsedRealtime(){return 1000000+(System.nanoTime()-t0)/200000;}
+ static final long t0=System.nanoTime(); public static volatile long skip;   // la prueba puede adelantarlo
+ public static long elapsedRealtime(){return skip+1000000+(System.nanoTime()-t0)/200000;}
  public static long uptimeMillis(){return elapsedRealtime();}
 }
 JAVA
@@ -48,7 +48,8 @@ import java.util.*;
 import java.lang.reflect.*;
 import android.content.*;
 class DtcInfo {static class Entry{String es,en,advice="";int severity;} static Entry get(Context c,String s){return new Entry();} static void autoExplain(Context c,String s){}}
-class Fyt {static boolean detect(Context c){return false;}}
+class Fyt {static volatile boolean yes; static boolean detect(Context c){return yes;}}
+class Beep {static final int ONE=1,TWO=2; static volatile int n; static void play(Context c,int k,int ms){n++;}}   // con Fyt.yes, el pitido pasa por aquí
 class FytSound {static void hold(long ms,Object o){}}
 class CarProfile {static final int CAN=1; static boolean has(Context c,int w){return true;} static void heard(Context c,String vin){} static void ended(Context c){}}
 class CarScan {static void poll(Context c,Elm e){}}
@@ -107,9 +108,43 @@ public class Escaner {
   Obd.INTAKE.hi1=60;Obd.INTAKE.hi2=75;
   Obd.RPM.push(0);Obd.SPEED.push(0);Obd.INTAKE.push(62);Obd.INTAKE.badSince=1;e.invoke(null);
   ok("hot intake with the engine off: no alert",!alert("intake")&&Obd.INTAKE.level==Obd.OK);
-  Obd.RPM.push(700);Obd.INTAKE.badSince=1;e.invoke(null);ok("hot intake with the engine running still alerts",alert("intake"));
+  Obd.RPM.push(700);calm(e,600,40,0,()->{Obd.RPM.push(700);Obd.INTAKE.push(62);});ok("hot intake at speed with the engine running still alerts",alert("intake"));
   synchronized(Obd.alerts){Obd.alerts.clear();}
   Thread.sleep(12500);Obd.RPM.push(700);Obd.INTAKE.badSince=1;e.invoke(null);ok("a reading over a minute old does not alert",!alert("intake"));
+ }
+ /** Una revisión por segundo del carro, a esa velocidad (NaN = nadie la dice). Devuelve a los cuántos segundos avisó, o -1. */
+ static int calm(Method e,int secs,float kmh,int level,Runnable data)throws Exception{
+  for(int i=0;i<secs;i++){android.os.SystemClock.skip+=1000;if(kmh==kmh)Obd.SPEED.push(kmh);data.run();e.invoke(null);
+   for(String k:new String[]{"intake","volt"})synchronized(Obd.alerts){for(Obd.Alert a:Obd.alerts)if(a.key.equals(k)&&a.level>=level&&level>0)return i;}}
+  return -1;
+ }
+ static void clear(){synchronized(Obd.alerts){Obd.alerts.clear();}for(Obd.Sensor s:Obd.ALL){s.value=Float.NaN;s.badSince=0;s.level=0;}android.os.SystemClock.skip+=60000;}
+ static void calmRules()throws Exception{
+  Method e=Obd.class.getDeclaredMethod("evaluate");e.setAccessible(true);Method q=Obd.class.getDeclaredMethod("advice",Obd.Sensor.class,int.class);q.setAccessible(true);
+  Obd.reloadPrefs(new Context(){{prefs=(SharedPreferences)mock(SharedPreferences.class);}});
+  Runnable hot=()->{Obd.RPM.push(900);Obd.INTAKE.push(61);},burning=()->{Obd.RPM.push(900);Obd.INTAKE.push(80);};
+  clear();ok("air: 61 C parked for an hour says nothing",calm(e,3600,0,1,hot)<0&&Obd.INTAKE.level==Obd.OK);
+  clear();ok("air: nor 80 C",calm(e,600,0,1,burning)<0);
+  clear();boolean jam=false;for(int i=0;i<30;i++){jam|=calm(e,50,45,1,hot)>=0;jam|=calm(e,40,5,1,hot)>=0;}ok("air: stop and go traffic says nothing",!jam);
+  clear();ok("air: nobody knows the speed, says nothing",calm(e,900,Float.NaN,1,hot)<0);
+  clear();ok("air: slow street, never over 40, says nothing",calm(e,900,30,1,hot)<0);
+  clear();int t=calm(e,900,80,1,hot);ok("air: on the road alerts after three minutes ("+t+")",t>=175&&t<=185&&Obd.INTAKE.level==Obd.WARN);
+  calm(e,1,0,0,hot);ok("air: and the card calms down when it stops",Obd.INTAKE.level==Obd.OK);
+  clear();calm(e,100,80,1,hot);calm(e,20,25,1,hot);t=calm(e,900,80,1,hot);ok("air: a slow curve does not start over ("+t+")",t>=50&&t<=65);
+  clear();t=calm(e,900,80,1,burning);ok("air: 80 C on the road is serious",t>=175&&t<=185&&Obd.INTAKE.level==Obd.CRIT);
+  Runnable car=()->{Obd.RPM.push(900);Obd.VOLT.push(12.6f);},low=()->{Obd.RPM.push(900);Obd.VOLT.push(12.1f);},flat=()->{Obd.RPM.push(900);Obd.VOLT.push(11.5f);},high=()->{Obd.RPM.push(900);Obd.VOLT.push(15.4f);};
+  clear();ok("battery: the CX-5 at 12.6 V for an hour says nothing",calm(e,3600,0,1,car)<0&&Obd.VOLT.level==Obd.OK);
+  clear();t=calm(e,900,0,1,low);ok("battery: 12.1 V alerts after five minutes ("+t+")",t>=295&&t<=305&&Obd.VOLT.level==Obd.WARN);
+  ok("battery: a mild one does not send you to a garage",!((String)q.invoke(null,Obd.VOLT,Obd.WARN)).contains("taller")&&((String)q.invoke(null,Obd.VOLT,Obd.CRIT)).contains("taller"));
+  synchronized(Obd.alerts){for(Obd.Alert a:Obd.alerts)if(a.key.equals("volt"))ok("battery: and says since when",android.os.SystemClock.elapsedRealtime()-a.first>=295000);}
+  clear();calm(e,200,0,1,low);t=calm(e,30,0,2,flat);ok("battery: a dip is not serious yet",t<0);
+  clear();t=calm(e,900,0,1,flat);ok("battery: 11.5 V is serious after one minute ("+t+")",t>=55&&t<=65&&Obd.VOLT.level==Obd.CRIT);
+  clear();calm(e,290,0,1,low);android.os.SystemClock.skip+=600000;t=calm(e,900,0,1,low);ok("battery: a silent scanner does not count as waiting ("+t+")",t>=295);
+  clear();for(int i=0;i<4;i++)calm(e,10,0,1,high);until(17000,()->{try{calm(e,1,0,1,high);}catch(Exception x){}return alert("volt");});ok("battery: overcharging still alerts as before",alert("volt")&&Obd.VOLT.level==Obd.WARN);
+  Map<String,Object> v=new HashMap<>(values);values.remove("obd_voice");SharedPreferences p=(SharedPreferences)mock(SharedPreferences.class);
+  ok("sound: off out of the box",!ObdCalma.sound(p));values.put("obd_voice",true);ok("sound: who had chosen yes keeps it",ObdCalma.sound(p));
+  Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("sound: on, a serious alert beeps",Beep.n==1);
+  values.put("obd_voice",false);ok("sound: who had chosen no keeps it",!ObdCalma.sound(p));Obd.say("prueba2",Obd.CRIT,"x");ok("sound: off, not even the beep",Beep.n==1);Fyt.yes=false;values.clear();values.putAll(v);
  }
  public static void main(String[] args)throws Exception{
   if(args.length==0)rules();
@@ -119,15 +154,15 @@ public class Escaner {
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
   Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
   Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
-  Elm.Demo.repeat=true;Obd.INTAKE.hi1=20;Obd.INTAKE.holdS=1;
-  ok("the frozen reading does raise the false alarm at first",until(5000,()->alert("intake")));
+  Elm.Demo.repeat=true;Thread.sleep(1500);Obd.RPM.hi1=500;Obd.RPM.holdS=1;   // el aire de admisión ya no avisa tan pronto (ver calmRules)
+  ok("the frozen reading does raise the false alarm at first",until(5000,()->alert("rpm")));
   until(9000,()->Obd.status!=Obd.LIVE);
   ok("frozen data is not shown as live",Obd.status==Obd.WAITING&&Obd.statusMsg.contains("sin datos nuevos"));
   ok("frozen values are blank",!Obd.RPM.has()&&!Obd.VOLT.has()&&!Obd.LOAD.has()&&!Obd.INTAKE.has());
   Thread.sleep(2500);double l=(Double)field("tripL"),km=(Double)field("tripKm");
   until(15000,()->logged("conectado: ")>=2);Thread.sleep(3000);
   ok("no fuel or distance added while frozen",l==(Double)field("tripL")&&km==(Double)field("tripKm"));
-  ok("no alerts while frozen",!alert("intake"));
+  ok("no alerts while frozen",!alert("rpm"));Obd.RPM.hi1=5200;
   ok("the real alert from before is kept",alert("coolant"));
   ok("and the one that was waiting its time when the data froze",alert("load"));
   ok("one gentle reconnection, still frozen",logged("se reconecta el escáner")==1&&logged("conectado: ")==2&&Obd.status==Obd.WAITING&&!Obd.RPM.has());
@@ -138,6 +173,7 @@ public class Escaner {
   ok("and says so once",logged("vuelven a llegar datos nuevos")==1);
   Obd.stop();Thread.sleep(500);
   engineOff();
+  calmRules();
   synchronized(Obd.LOG){for(String s:Obd.LOG)System.out.println("  "+s);}
   System.out.println(bad==0?"escáner: todo bien":"escáner: "+bad+" fallas");System.exit(bad==0?0:1);
  }

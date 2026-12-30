@@ -1228,7 +1228,7 @@ Estado	Durum
 Abrir el panel del vehículo	Araç panelini aç
 Medidores, alertas y códigos encima del tema que tengas	Temanızın üzerinde göstergeler, uyarılar ve kodlar
 Diagnóstico	Teşhis
-Qué vigila StradaOS y cuándo avisa por voz	StradaOS neyi izler ve ne zaman sesli uyarır
+Qué vigila StradaOS y cuándo avisa	StradaOS neyi izler ve ne zaman uyarır
 Todo normal	Her şey normal
 Qué significan y qué hacer; borrarlos con el motor apagado	Anlamları ve yapılacaklar; motor kapalıyken silin
 Cada dato que entrega tu auto, con gráficos	Aracınızın verdiği her veri, grafiklerle
@@ -1247,7 +1247,7 @@ Todo normal por ahora	Şimdilik her şey normal
 Alerta	Alarm
 Aviso	Uyarı
 Avisos	Uyarılar
-Habla aunque estés en Waze o con música	Waze'deyken veya müzik çalarken de konuşur
+Voz y pitido. Apagado, solo se ven en la pantalla	Ses ve bip. Kapalıyken uyarılar yalnızca ekranda görünür
 Abrir el panel con una alerta grave	Ciddi bir alarmda paneli aç
 Por ejemplo, el motor muy caliente o la batería que no carga	Örneğin motor çok sıcak veya akü şarj olmuyor
 Más de 4 °C por minuto con el motor caliente	Motor sıcakken dakikada 4 °C'den fazla
@@ -1357,6 +1357,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Yükü azaltın: daha düşük vites kullanın, klimayı kapatın ve radyatör fanının çalıştığını kontrol edin.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Alternatör fazla şarj ediyor ve aküye zarar verebilir. Yakında kontrol ettirin.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Alternatör düzgün şarj etmiyor: gereksiz olanları kapatın (klima, ek farlar) ve akü bitmeden servise gidin. Kayışı kontrol edin.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Akü birkaç dakikadır şarj olmuyor. Gereksiz olanları kapatın ve uygun olduğunuzda kontrol ettirin.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Yavaşlayın veya daha yüksek vites kullanın. Yokuş aşağı kırmızı bölgeye girmeden motor freni yapın.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Motor bir süredir tam yükte. Uzun yokuşlarda daha düşük vites kullanın ve motorla şanzımanı dinlendirin.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Motora giren hava çok sıcak, bu yüzden güç kaybediyor. Duruyorsanız havanın dolaştığı bir yere geçin.
@@ -1407,6 +1408,7 @@ Escáner	Tarayıcı
 Inteligencia artificial	Yapay zekâ
 Sin configurar	Ayarlanmadı
 Avisos por voz	Sesli uyarılar
+Sonido de las alertas	Uyarı sesi
 Sí	Evet
 Registro de la conexión	Bağlantı günlüğü
 Ajustes del vehículo	Araç ayarları
@@ -1457,7 +1459,7 @@ Preguntar a la IA	Yapay zekâya sor
 Ajustar esta alerta	Bu uyarıyı ayarla
 Alertas a vigilar	İzlenecek uyarılar
 Subida rápida del refrigerante	Soğutma suyunun hızlı yükselmesi
-Códigos de falla nuevos (aviso por voz)	Yeni arıza kodları (sesli uyarı)
+Avisar de códigos de falla nuevos	Yeni arıza kodlarını bildir
 aviso	uyarı
 alerta	alarm
 bajo	düşük

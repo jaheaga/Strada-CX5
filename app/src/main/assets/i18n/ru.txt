@@ -1282,6 +1282,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Снизьте нагрузку: включите более низкую передачу, выключите кондиционер и проверьте, включился ли вентилятор радиатора.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Генератор заряжает слишком сильно и может повредить аккумулятор. Проверьте его как можно скорее.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Генератор заряжает плохо: выключите всё лишнее (кондиционер, дополнительные фары) и доедьте до сервиса, пока аккумулятор не разрядился. Проверьте ремень.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Аккумулятор уже несколько минут не заряжается. Выключите всё лишнее и проверьте его при возможности.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Снизьте скорость или включите более высокую передачу. На спусках тормозите двигателем, не заходя в красную зону.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Двигатель давно работает на полной нагрузке. На длинных подъёмах включайте более низкую передачу и давайте отдохнуть двигателю и коробке.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Воздух, поступающий в двигатель, очень горячий, поэтому мощность падает. Если стоите, троньтесь, чтобы воздух продувал.
@@ -1345,6 +1346,7 @@ Mi vehículo (para la IA)	Мой автомобиль (для ИИ)
 Inteligencia artificial	Искусственный интеллект
 Sin configurar	Не настроено
 Avisos por voz	Голосовые оповещения
+Sonido de las alertas	Звук предупреждений
 Sí	Да
 Encender el monitor al iniciar StradaOS	Запускать монитор при старте StradaOS
 Registro de la conexión	Журнал подключения
@@ -1414,7 +1416,7 @@ Preguntar a la IA	Спросить ИИ
 Ajustar esta alerta	Настроить это оповещение
 Alertas a vigilar	Оповещения для контроля
 Subida rápida del refrigerante	Быстрый рост температуры охлаждающей жидкости
-Códigos de falla nuevos (aviso por voz)	Новые коды неисправностей (голосовое оповещение)
+Avisar de códigos de falla nuevos	Сообщать о новых кодах неисправностей
 aviso	предупреждение
 alerta	тревога
 bajo	низкое
@@ -1545,7 +1547,7 @@ Estado	Состояние
 Abrir el panel del vehículo	Открыть панель авто
 Medidores, alertas y códigos encima del tema que tengas	Датчики, оповещения и коды поверх вашей темы
 Diagnóstico	Диагностика
-Qué vigila StradaOS y cuándo avisa por voz	За чем следит StradaOS и когда сообщает голосом
+Qué vigila StradaOS y cuándo avisa	За чем следит StradaOS и когда предупреждает
 Todo normal	Всё в норме
 Qué significan y qué hacer; borrarlos con el motor apagado	Что они значат и что делать; стирать при выключенном двигателе
 Cada dato que entrega tu auto, con gráficos	Каждый показатель автомобиля, с графиками
@@ -1564,7 +1566,7 @@ Todo normal por ahora	Пока всё в норме
 Alerta	Тревога
 Aviso	Предупреждение
 Avisos	Уведомления
-Habla aunque estés en Waze o con música	Говорит, даже в Waze или при музыке
+Voz y pitido. Apagado, solo se ven en la pantalla	Голос и сигнал. Если выключено, они видны только на экране
 Abrir el panel con una alerta grave	Открыть панель при серьёзной тревоге
 Por ejemplo, el motor muy caliente o la batería que no carga	Например, двигатель сильно перегрет или батарея не заряжается
 Más de 4 °C por minuto con el motor caliente	Более 4 °C в минуту при прогретом двигателе

@@ -1228,7 +1228,7 @@ Estado	Status
 Abrir el panel del vehículo	Buka panel kenderaan
 Medidores, alertas y códigos encima del tema que tengas	Meter, amaran dan kod di atas tema anda
 Diagnóstico	Diagnostik
-Qué vigila StradaOS y cuándo avisa por voz	Apa yang StradaOS pantau dan bila ia beri amaran suara
+Qué vigila StradaOS y cuándo avisa	Apa yang StradaOS pantau dan bila ia memberi amaran
 Todo normal	Semua normal
 Qué significan y qué hacer; borrarlos con el motor apagado	Maksudnya dan apa perlu dibuat; padam dengan enjin dimatikan
 Cada dato que entrega tu auto, con gráficos	Setiap data yang diberi kereta anda, dengan graf
@@ -1247,7 +1247,7 @@ Todo normal por ahora	Semua normal buat masa ini
 Alerta	Amaran
 Aviso	Notis
 Avisos	Notis
-Habla aunque estés en Waze o con música	Bercakap walaupun dalam Waze atau dengan muzik
+Voz y pitido. Apagado, solo se ven en la pantalla	Suara dan bip. Jika dimatikan, hanya dipaparkan pada skrin
 Abrir el panel con una alerta grave	Buka panel apabila ada amaran serius
 Por ejemplo, el motor muy caliente o la batería que no carga	Contohnya, enjin sangat panas atau bateri tidak mengecas
 Más de 4 °C por minuto con el motor caliente	Lebih 4 °C seminit dengan enjin panas
@@ -1357,6 +1357,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Kurangkan beban: guna gear lebih rendah, matikan penghawa dingin dan pastikan kipas radiator hidup.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Alternator mengecas berlebihan dan boleh merosakkan bateri. Periksa segera.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Alternator tidak mengecas dengan baik: matikan yang tidak perlu (penghawa dingin, lampu tambahan) dan pergi ke bengkel sebelum bateri habis. Periksa tali sawat.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Bateri tidak dicas sejak beberapa minit. Matikan yang tidak perlu dan minta ia diperiksa apabila sempat.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Perlahankan atau guna gear lebih tinggi. Semasa menurun, guna brek enjin tanpa masuk zon merah.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Enjin berada pada beban penuh untuk seketika. Di cerun panjang guna gear lebih rendah dan rehatkan enjin dan transmisi.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Udara yang masuk ke enjin sangat panas, jadi kuasa berkurang. Jika berhenti, alihkan supaya udara boleh mengalir.
@@ -1407,6 +1408,7 @@ Escáner	Pengimbas
 Inteligencia artificial	Kecerdasan buatan
 Sin configurar	Belum disediakan
 Avisos por voz	Amaran suara
+Sonido de las alertas	Bunyi amaran
 Sí	Ya
 Registro de la conexión	Log sambungan
 Ajustes del vehículo	Tetapan kenderaan
@@ -1457,7 +1459,7 @@ Preguntar a la IA	Tanya AI
 Ajustar esta alerta	Laraskan amaran ini
 Alertas a vigilar	Amaran untuk dipantau
 Subida rápida del refrigerante	Penyejuk naik dengan cepat
-Códigos de falla nuevos (aviso por voz)	Kod kerosakan baharu (amaran suara)
+Avisar de códigos de falla nuevos	Beri amaran tentang kod kerosakan baharu
 aviso	notis
 alerta	amaran
 bajo	rendah

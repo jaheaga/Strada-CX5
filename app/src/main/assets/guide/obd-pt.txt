@@ -41,7 +41,7 @@ Embaixo há três dados pequenos (por exemplo velocidade, carga do motor ou comb
 >> panel | Abrir o painel do veículo
 
 == alertas | Os alertas e seus limites | Quando o StradaOS avisa e como mudar
-O StradaOS vigia os dados enquanto você dirige e avisa na tela e por voz, mesmo no Waze ou com música.
+O StradaOS vigia os dados enquanto você dirige e avisa na tela. O som vem desligado: ligue em Alertas → «Som dos alertas» para ouvir um bipe e a voz, mesmo no Waze ou com música.
 - Aviso (âmbar): algo está fora do normal; por exemplo, o arrefecimento acima de 100 °C.
 - Alerta (vermelho): é preciso agir; por exemplo, o arrefecimento acima de 106 °C ou a bateria que não carrega. Se estiver ativado, o painel abre sozinho.
 - Também avisa se o arrefecimento sobe muito rápido e quando aparece um código de falha novo.

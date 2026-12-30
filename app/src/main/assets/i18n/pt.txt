@@ -1278,6 +1278,7 @@ Aviso bajo	Aviso baixo
 Aviso sobre	Aviso alto
 Aviso sobre ±	Aviso alto ±
 Avisos por voz	Avisos por voz
+Sonido de las alertas	Som dos alertas
 Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	Reduza a exigência e verifique o nível de óleo quando puder parar.
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Reduza a exigência: use uma marcha mais baixa, desligue o ar-condicionado e verifique se o eletroventilador liga.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Reduza a velocidade ou use uma marcha mais alta. Em descidas, freie com o motor sem passar da zona vermelha.
@@ -1294,7 +1295,7 @@ Conecta tu escáner OBD-II	Conecte seu scanner OBD-II
 Consumo	Consumo
 Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	Quanto o computador corrige a mistura. Positivo = falta combustível (vazamento de ar); negativo = sobra.
 Códigos de falla	Códigos de falha
-Códigos de falla nuevos (aviso por voz)	Códigos de falha novos (aviso por voz)
+Avisar de códigos de falla nuevos	Avisar de códigos de falha novos
 Dato del vehículo…	Dado do veículo…
 Datos del motor cuando se registró la falla	Dados do motor quando a falha foi registrada
 Datos en vivo	Dados ao vivo
@@ -1412,7 +1413,7 @@ Estado	Estado
 Abrir el panel del vehículo	Abrir o painel do veículo
 Medidores, alertas y códigos encima del tema que tengas	Medidores, alertas e códigos por cima do seu tema
 Diagnóstico	Diagnóstico
-Qué vigila StradaOS y cuándo avisa por voz	O que o StradaOS vigia e quando avisa por voz
+Qué vigila StradaOS y cuándo avisa	O que o StradaOS vigia e quando avisa
 Todo normal	Tudo normal
 Qué significan y qué hacer; borrarlos con el motor apagado	O que significam e o que fazer; apague-os com o motor desligado
 Cada dato que entrega tu auto, con gráficos	Cada dado que o seu carro fornece, com gráficos
@@ -1431,7 +1432,7 @@ Todo normal por ahora	Tudo normal por enquanto
 Alerta	Alerta
 Aviso	Aviso
 Avisos	Avisos
-Habla aunque estés en Waze o con música	Fala mesmo no Waze ou com música
+Voz y pitido. Apagado, solo se ven en la pantalla	Voz e bipe. Desligado, só aparecem na tela
 Abrir el panel con una alerta grave	Abrir o painel com um alerta grave
 Por ejemplo, el motor muy caliente o la batería que no carga	Por exemplo, o motor muito quente ou a bateria que não carrega
 Más de 4 °C por minuto con el motor caliente	Mais de 4 °C por minuto com o motor quente
@@ -1514,6 +1515,7 @@ Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en ca
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	Reduza a exigência: use uma marcha mais baixa, desligue o ar-condicionado e, se continuar subindo, ligue o aquecimento no máximo e procure onde parar.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	O alternador está carregando demais e pode danificar a bateria. Verifique logo.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	O alternador não está carregando bem: desligue o que não precisar (ar, luzes extras) e vá a uma oficina antes que a bateria descarregue. Verifique a correia.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	A bateria está há vários minutos sem carregar. Desligue o que não precisar e mande verificar quando puder.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	O motor recebe menos combustível do que precisa: pode ser um vazamento de vácuo, o filtro de combustível ou o sensor MAF. Pode perder força nas subidas.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	O motor recebe mais combustível do que o necessário: verifique o filtro de ar, o sensor MAF ou um bico injetor pingando.
 código	código

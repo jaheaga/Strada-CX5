@@ -182,7 +182,7 @@ public class Obd {
     }
 
     static final Sensor COOLANT = new Sensor("coolant", "Refrigerante", "°C", 0x05, true, 0, 130).high(100, 106).hold(3);
-    static final Sensor VOLT = new Sensor("volt", "Batería", "V", -1, true, 10, 16).low(12.6f, 11.8f).high(15.2f, 15.8f).hold(15);
+    static final Sensor VOLT = new Sensor("volt", "Batería", "V", -1, true, 10, 16).low(12.2f, 11.8f).high(15.2f, 15.8f).hold(15);
     static final Sensor RPM = new Sensor("rpm", "RPM", "rpm", 0x0C, true, 0, 7000).high(5200, 6000).hold(2);
     static final Sensor SPEED = new Sensor("speed", "Velocidad", "km/h", 0x0D, true, 0, 200);
     static final Sensor LOAD = new Sensor("load", "Carga del motor", "%", 0x04, true, 0, 100).high(92, 101).hold(20);
@@ -1152,11 +1152,12 @@ public class Obd {
             if (s == INTAKE && RPM.has() && !engineOn) raw = OK;
             if (s.has() && !recent(s, 60000)) raw = OK;   // fork: el auto dejó de mandarlo: no se avisa con lo último que dijo
             if (!s.enabled) raw = OK;
+            raw = ObdCalma.level(s, raw, engineOn);   // fork: aire y batería, solo si dura
             if (raw == OK) { s.badSince = 0; s.level = OK; continue; }
             if (s.badSince == 0) { s.badSince = now; s.badFrom = android.os.SystemClock.elapsedRealtime(); }
-            // detenido o en un trancón la admisión sube unos segundos y vuelve a bajar: ahí se espera más (PR #166)
-            int hold = s == INTAKE && SPEED.has() && SPEED.value < 10 ? Math.max(s.holdS, 45) : s.holdS;
-            if (now - s.badSince < hold * 1000L) continue;
+            boolean waited = ObdCalma.own(s, raw, engineOn);
+            if (waited) s.badFrom = ObdCalma.from(s);
+            else if (now - s.badSince < s.holdS * 1000L) continue;
             s.level = raw;
             Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
             if (a != null) synchronized (alerts) {
@@ -1197,6 +1198,7 @@ public class Obd {
             : "Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.";
         if (s == VOLT) return s.value > 14.9f
             ? "El alternador está cargando de más y puede dañar la batería. Revísalo pronto."
+            : lvl != CRIT ? "La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas."
             : "El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.";
         if (s == RPM) return "Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.";
         if (s == LOAD) return "El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.";
@@ -1316,6 +1318,7 @@ public class Obd {
         if (last != null && now - last < gap) return;
         lastSaid.put(key, now);
         log("aviso: " + text);
+        if (app == null || !ObdCalma.sound(prefs(app))) return;   // fork: ni voz ni pitido
         try {
             if (tone != null && level > OK) tone.startTone(level == CRIT ? ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK : ToneGenerator.TONE_PROP_BEEP2, level == CRIT ? 900 : 300);
         } catch (Throwable ignored) { }
@@ -1323,7 +1326,6 @@ public class Obd {
             final int kind = level == CRIT ? Beep.TWO : Beep.ONE, ms = level == CRIT ? 600 : 300;
             new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { Beep.play(app, kind, ms); } });
         }
-        if (app == null || !prefs(app).getBoolean("obd_voice", true)) return;
         if (voiceFailed()) { retryVoice(level, text); return; }
         speak(level, text);
     }

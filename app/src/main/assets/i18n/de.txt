@@ -1228,7 +1228,7 @@ Estado	Status
 Abrir el panel del vehículo	Fahrzeugpanel öffnen
 Medidores, alertas y códigos encima del tema que tengas	Anzeigen, Warnungen und Codes über deinem Design
 Diagnóstico	Diagnose
-Qué vigila StradaOS y cuándo avisa por voz	Was StradaOS überwacht und wann es per Sprache warnt
+Qué vigila StradaOS y cuándo avisa	Was StradaOS überwacht und wann es warnt
 Todo normal	Alles normal
 Qué significan y qué hacer; borrarlos con el motor apagado	Was sie bedeuten und was zu tun ist; bei ausgeschaltetem Motor löschen
 Cada dato que entrega tu auto, con gráficos	Jeder Wert, den dein Auto liefert, mit Diagrammen
@@ -1247,7 +1247,7 @@ Todo normal por ahora	Vorerst alles normal
 Alerta	Alarm
 Aviso	Warnung
 Avisos	Hinweise
-Habla aunque estés en Waze o con música	Spricht auch in Waze oder bei Musik
+Voz y pitido. Apagado, solo se ven en la pantalla	Sprache und Piepton. Aus: nur auf dem Bildschirm
 Abrir el panel con una alerta grave	Panel bei ernstem Alarm öffnen
 Por ejemplo, el motor muy caliente o la batería que no carga	Zum Beispiel sehr heißer Motor oder Batterie, die nicht lädt
 Más de 4 °C por minuto con el motor caliente	Mehr als 4 °C pro Minute bei warmem Motor
@@ -1357,6 +1357,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Weniger Last: niedrigeren Gang nutzen, Klimaanlage aus und prüfen, ob der Lüfter anspringt.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Die Lichtmaschine lädt zu stark und kann die Batterie beschädigen. Bald prüfen lassen.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Die Lichtmaschine lädt nicht richtig: schalte Unnötiges aus (Klimaanlage, Zusatzlicht) und fahre in eine Werkstatt, bevor die Batterie leer ist. Prüfe den Riemen.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Die Batterie wird seit mehreren Minuten nicht geladen. Schalte Unnötiges aus und lass sie bei Gelegenheit prüfen.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Langsamer fahren oder höheren Gang nutzen. Bergab mit Motorbremse, ohne in den roten Bereich zu kommen.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Der Motor läuft schon eine Weile unter Volllast. Bei langen Steigungen niedrigeren Gang nutzen und Motor und Getriebe schonen.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Die Luft, die in den Motor strömt, ist sehr heiß, dadurch verliert er Leistung. Wenn du stehst, such dir einen Platz mit Luftzug.
@@ -1407,6 +1408,7 @@ Escáner	Scanner
 Inteligencia artificial	Künstliche Intelligenz
 Sin configurar	Nicht eingerichtet
 Avisos por voz	Sprachwarnungen
+Sonido de las alertas	Ton der Warnungen
 Sí	Ja
 Registro de la conexión	Verbindungsprotokoll
 Ajustes del vehículo	Fahrzeugeinstellungen
@@ -1457,7 +1459,7 @@ Preguntar a la IA	Die KI fragen
 Ajustar esta alerta	Diese Warnung anpassen
 Alertas a vigilar	Zu überwachende Warnungen
 Subida rápida del refrigerante	Schneller Kühlmittelanstieg
-Códigos de falla nuevos (aviso por voz)	Neue Fehlercodes (Sprachwarnung)
+Avisar de códigos de falla nuevos	Bei neuen Fehlercodes warnen
 aviso	Warnung
 alerta	Alarm
 bajo	niedrig

@@ -1228,7 +1228,7 @@ Estado	État
 Abrir el panel del vehículo	Ouvrir le panneau du véhicule
 Medidores, alertas y códigos encima del tema que tengas	Jauges, alertes et codes par-dessus votre thème
 Diagnóstico	Diagnostic
-Qué vigila StradaOS y cuándo avisa por voz	Ce que StradaOS surveille et quand il prévient à voix haute
+Qué vigila StradaOS y cuándo avisa	Ce que StradaOS surveille et quand il prévient
 Todo normal	Tout est normal
 Qué significan y qué hacer; borrarlos con el motor apagado	Ce qu'ils signifient et que faire ; effacez-les moteur coupé
 Cada dato que entrega tu auto, con gráficos	Chaque donnée fournie par votre voiture, avec graphiques
@@ -1247,7 +1247,7 @@ Todo normal por ahora	Tout est normal pour l'instant
 Alerta	Alerte
 Aviso	Avertissement
 Avisos	Avertissements
-Habla aunque estés en Waze o con música	Parle même dans Waze ou avec la musique
+Voz y pitido. Apagado, solo se ven en la pantalla	Voix et bip. Désactivé, elles s'affichent seulement à l'écran
 Abrir el panel con una alerta grave	Ouvrir le panneau en cas d'alerte grave
 Por ejemplo, el motor muy caliente o la batería que no carga	Par exemple, moteur très chaud ou batterie qui ne charge pas
 Más de 4 °C por minuto con el motor caliente	Plus de 4 °C par minute moteur chaud
@@ -1357,6 +1357,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Soulagez le moteur : rapport inférieur, climatisation coupée et vérifiez que le ventilateur se déclenche.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	L'alternateur charge trop et peut endommager la batterie. Faites-le vérifier bientôt.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	L'alternateur ne charge pas bien : éteignez ce qui n'est pas utile (climatisation, feux additionnels) et allez au garage avant que la batterie ne se vide. Vérifiez la courroie.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	La batterie ne charge plus depuis plusieurs minutes. Éteignez ce qui n'est pas utile et faites-la contrôler dès que possible.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Ralentissez ou passez un rapport supérieur. En descente, utilisez le frein moteur sans entrer dans la zone rouge.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Le moteur est à pleine charge depuis un moment. Dans les longues montées, rapport inférieur et laissez reposer moteur et boîte.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	L'air qui entre dans le moteur est très chaud, il perd de la puissance. À l'arrêt, placez-vous où l'air circule.
@@ -1407,6 +1408,7 @@ Escáner	Scanner
 Inteligencia artificial	Intelligence artificielle
 Sin configurar	Non configurée
 Avisos por voz	Alertes vocales
+Sonido de las alertas	Son des alertes
 Sí	Oui
 Registro de la conexión	Journal de connexion
 Ajustes del vehículo	Réglages du véhicule
@@ -1457,7 +1459,7 @@ Preguntar a la IA	Demander à l'IA
 Ajustar esta alerta	Régler cette alerte
 Alertas a vigilar	Alertes à surveiller
 Subida rápida del refrigerante	Montée rapide du liquide de refroidissement
-Códigos de falla nuevos (aviso por voz)	Nouveaux codes défaut (alerte vocale)
+Avisar de códigos de falla nuevos	Signaler les nouveaux codes défaut
 aviso	avertissement
 alerta	alerte
 bajo	bas

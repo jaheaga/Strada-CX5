@@ -1264,6 +1264,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Zwolnij: użyj niższego biegu, wyłącz klimatyzację i sprawdź, czy włącza się wentylator chłodnicy.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Alternator ładuje za mocno i może uszkodzić akumulator. Wkrótce oddaj go do sprawdzenia.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Alternator nie ładuje prawidłowo: wyłącz to, czego nie potrzebujesz (klimatyzację, dodatkowe światła), i dojedź do warsztatu, zanim akumulator się rozładuje. Sprawdź pasek.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Akumulator nie ładuje się od kilku minut. Wyłącz to, czego nie potrzebujesz, i w wolnej chwili daj go sprawdzić.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Zwolnij lub użyj wyższego biegu. Na zjazdach hamuj silnikiem, nie wchodząc w czerwone pole.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Silnik od dłuższego czasu pracuje z pełnym obciążeniem. Na długich podjazdach użyj niższego biegu i daj odpocząć silnikowi i skrzyni.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Powietrze wpadające do silnika jest bardzo gorące, więc traci on moc. Jeśli stoisz, ruszaj, żeby powietrze mogło przepływać.
@@ -1327,6 +1328,7 @@ Mi vehículo (para la IA)	Mój pojazd (dla AI)
 Inteligencia artificial	Sztuczna inteligencja
 Sin configurar	Nie skonfigurowano
 Avisos por voz	Alerty głosowe
+Sonido de las alertas	Dźwięk alertów
 Sí	Tak
 Encender el monitor al iniciar StradaOS	Uruchamiaj monitor razem ze StradaOS
 Registro de la conexión	Dziennik połączenia
@@ -1396,7 +1398,7 @@ Preguntar a la IA	Zapytaj AI
 Ajustar esta alerta	Dostosuj ten alert
 Alertas a vigilar	Obserwowane alerty
 Subida rápida del refrigerante	Szybki wzrost temperatury płynu
-Códigos de falla nuevos (aviso por voz)	Nowe kody usterek (alert głosowy)
+Avisar de códigos de falla nuevos	Ostrzegaj o nowych kodach usterek
 aviso	ostrzeżenie
 alerta	alert
 bajo	niska
@@ -1526,7 +1528,7 @@ Estado	Stan
 Abrir el panel del vehículo	Otwórz panel pojazdu
 Medidores, alertas y códigos encima del tema que tengas	Wskaźniki, alerty i kody nad twoim motywem
 Diagnóstico	Diagnostyka
-Qué vigila StradaOS y cuándo avisa por voz	Co obserwuje StradaOS i kiedy się odzywa
+Qué vigila StradaOS y cuándo avisa	Co obserwuje StradaOS i kiedy ostrzega
 Todo normal	Wszystko w normie
 Qué significan y qué hacer; borrarlos con el motor apagado	Co oznaczają i co zrobić; usuwaj je przy wyłączonym silniku
 Cada dato que entrega tu auto, con gráficos	Każda wartość, którą podaje twój samochód, z wykresami
@@ -1545,7 +1547,7 @@ Todo normal por ahora	Na razie wszystko w normie
 Alerta	Alert
 Aviso	Ostrzeżenie
 Avisos	Powiadomienia
-Habla aunque estés en Waze o con música	Mówi nawet wtedy, gdy jesteś w Waze lub słuchasz muzyki
+Voz y pitido. Apagado, solo se ven en la pantalla	Głos i sygnał. Po wyłączeniu alerty widać tylko na ekranie
 Abrir el panel con una alerta grave	Otwórz panel przy poważnym alercie
 Por ejemplo, el motor muy caliente o la batería que no carga	Na przykład bardzo gorący silnik lub akumulator, który się nie ładuje
 Más de 4 °C por minuto con el motor caliente	Ponad 4 °C na minutę przy rozgrzanym silniku
