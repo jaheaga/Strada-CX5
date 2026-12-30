@@ -18,6 +18,8 @@ final class CarHooks {
     /** true si era uno de estos. */
     static boolean run(Main m, String v) {
         if (v.startsWith("obd-repite:")) Elm.Demo.repeat = v.endsWith("1");               // el escáner repite lo último
+        else if (v.startsWith("obd-aire:")) Elm.Demo.air = Integer.parseInt(v.substring(9));   // qué tan caliente va el aire de admisión
+        else if (v.startsWith("obd-dato:")) { for (Obd.Sensor x : Obd.ALL) if (x.key.equals(v.substring(9))) Log.i("StradaOBD", "dato " + x.key + ": " + x.full() + ", nivel " + x.level); }
         else if (v.startsWith("vin:")) CarProfile.heard(m, v.substring(4));                // uno inventado, como si lo leyera el escáner
         else if (v.startsWith("estilo-musica:")) { m.prefs.edit().putInt("aa_media_style", Integer.parseInt(v.substring(14))).apply(); m.rebuild(); }
         else if ("fallas".equals(v)) { CarPages.open(m, CarPages.SCAN); m.carInfo.carFaults(); }

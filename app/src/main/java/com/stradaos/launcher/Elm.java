@@ -692,6 +692,7 @@ public class Elm {
 
         /** Pruebas («obd-repite:1»): como el escáner del CX-5 con el motor apagado, contesta siempre lo último que dijo. */
         static volatile boolean repeat;
+        static volatile int air = 32;   // Pruebas («obd-aire:85»): los °C del aire de admisión
         private static final java.util.Map<String, String> said = new java.util.HashMap<String, String>();
 
         String answer(String c) {
@@ -760,7 +761,7 @@ public class Elm {
                 case 0x07: return "4107" + hex1(128 + (t > 30 ? 12 : 4) * 1.28);
                 case 0x0C: return "410C" + hex2(rpm * 4);
                 case 0x0D: return "410D" + hex1(55 - climb * 20 + 5 * Math.sin(t / 5));
-                case 0x0F: return "410F" + hex1(32 + 40);
+                case 0x0F: return "410F" + hex1(air + 40);
                 case 0x10: return "4110" + hex2((9 + climb * 12) * 100);
                 case 0x11: return "4111" + hex1((18 + climb * 30) * 2.55);
                 case 0x2F: return "412F" + hex1(Math.max(5, 40 - t * 0.05) * 2.55);

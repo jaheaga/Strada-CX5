@@ -33,7 +33,7 @@ final class CarAlerts {
 
     private CarAlerts() { }
 
-    static boolean on(SharedPreferences p, String key) { return p.getBoolean(key, DOOR.equals(key)); }   // los demás, apagados: sus bits son probables, no comprobados
+    static boolean on(SharedPreferences p, String key) { return p.getBoolean(key, false); }   // de fábrica nada habla (pedido del dueño, 30 dic. 2026); quien los prendió, los conserva
 
     /** Con cada velocidad del GPS y con cada cambio de puertas. kmh = NaN si no se sabe. Siempre en el hilo principal. */
     static void check(Context c, SharedPreferences p, float kmh) {
