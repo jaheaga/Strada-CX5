@@ -13,7 +13,7 @@ adb logcat -c; dile 'destino {"texto":"Calle inventada 1 # 2-3"}' 5; pidio 'waze
 dile 'destino {"lat":400,"lon":2}'; oyo 'oye no .*sin lugar'; mira $? "uno sin lugar se rechaza"
 adb logcat -c; sim marcha 1 2; dile 'destino {"lat":4.6,"lon":-74.2,"texto":"x"}' 4; ! pidio 'waze://?ll=4.600000'; mira $? "en reversa no se abre nada"; sim marcha 0 4; pidio 'waze://?ll=4.600000'; mira $? "y al quitarla, sí"
 vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE 'volume is [0-9]+' | grep -oE '[0-9]+'; }
-V=$(vol); dile 'volumen {"paso":-1}'; W=$(vol); [ -n "$V" ] && [ "$W" = $((V-1)) ]; mira $? "volumen: un paso menos ($V a $W)"; dile 'volumen {"paso":1}'; dile 'volumen {"paso":50}'; oyo 'oye no .*paso' && [ "$(vol)" = "$V" ]; mira $? "volumen: solo de a un paso"
+V=$(vol); dile 'volumen {"paso":-1}'; W=$(vol); [ -n "$V" ] && [ "$W" = $((V-1)) ]; mira $? "volumen: un paso menos ($V a $W)"; dile 'volumen {"paso":1}'; dile 'volumen {"paso":50}'; oyo 'oye no .*ilegible' && [ "$(vol)" = "$V" ]; mira $? "volumen: solo de a un paso"
 adb logcat -c; dile 'musica {"orden":"siguiente"}'; oyo 'oye listo' && adb logcat -d -s TWSIM:I | grep -q 'llega al celular: 25'; mira $? "música: siguiente"
 dile 'reunion {"app":"Zoom","titulo":"Reunión inventada","activa":true}'; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[1, Zoom, Reunión inventada\]'; mira $? "el nombre de la reunión queda para StradaCaller"
 dile 'mensaje {"id":"1","app":"x","de":"y","texto":"z"}'; oyo 'oye no .*todavia no'; mira $? "lo que falta lo dice"
@@ -22,7 +22,7 @@ hook movil-andar 2; hook movil-andar:otro 2; hook movil-andar:otro 2
 adb shell input keyevent KEYCODE_SLEEP; sleep 4; grep -q 'oye apagando .*"estado"' "$OUT/movil.txt" && [ "$(grep -c 'oye viaje' "$OUT/movil.txt")" -ge 3 ]; mira $? "al apagarse la pantalla manda los viajes y el estado"; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5
 [ "$(grep 'oye viaje' "$OUT/movil.txt" | grep -oE '"id": "[0-9a-f]+"' | sort -u | wc -l)" = 3 ] && grep -q 'oye viaje .*"km": 4.4, "minutos": 12' "$OUT/movil.txt"; mira $? "tres viajes, 4,4 km y 12 min"
 hook ajustes:0 4; dile 'prestado {"si":true}' 6; foto movil-prestado 0; hook ajustes:1 3; pagina "el celular presta el carro" "El carro está prestado|Se quita desde su celular" "Terminar con el PIN"
-dile 'destino {"lat":4.5,"lon":-74.0}'; oyo 'oye no .*prestado'; mira $? "prestado no recibe destinos"
+tail -15 "$OUT/movil.txt" | grep -q 'oye estado .*"prestado": true'; mira $? "el celular se entera del préstamo"; dile 'destino {"lat":4.5,"lon":-74.0}'; oyo 'oye no .*prestado'; mira $? "prestado no recibe destinos"
 hook prestado:andar 2; dile 'prestado {"si":false}' 8; foto movil-devuelto 0; oyo 'oye resumenPrestado .*"km": 12.6, "minutos": 33, "viajes": 2'; mira $? "el celular lo termina y recibe el resumen"; adb shell input keyevent BACK; sleep 2
 ! tail -n +$((ORD+1)) "$OUT/registro.txt" | grep 'al carro' | grep -qv 'al carro 0x83'; mira $? "nada de esto le mandó una orden al carro"
 pkill -f movil-falso.py; exec 7>&-; sleep 3; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[0, , \]'; mira $? "al irse el celular se borra la reunión"

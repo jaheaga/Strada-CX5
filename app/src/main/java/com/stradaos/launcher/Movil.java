@@ -61,7 +61,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
 
     // ── lo que llega ──
 
-    public String[] funciones() { return new String[]{"destino", "musica", "volumen", "reunion", "prestado", "estado", "viaje"}; }
+    public String[] funciones() { return new String[]{"destinos", "copiloto", "estado", "viajes", "reuniones"}; }
 
     /**
      * Todo lo que puede pedir un celular está aquí: abrir un destino, la música, el volumen, el nombre de una reunión y prestar el
@@ -88,7 +88,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         Main m = screen;
         if (m == null || m.isFinishing()) return "pantalla cerrada";
         if ("prestado".equals(t)) return lend(m, id, d.optBoolean("si"));
-        if ("volumen".equals(t)) { int by = d.optInt("paso"); if (by != 1 && by != -1) return "paso"; m.cardsVolume(by); return null; }
+        if ("volumen".equals(t)) { int by = d.optInt("paso"); if (by != 1 && by != -1) return "ilegible"; m.cardsVolume(by); return null; }
         if ("musica".equals(t)) return music(m, d.optString("orden"));
         if (Prestado.on(m)) return "prestado";
         MovilDestino.Place p = MovilDestino.read(d);
@@ -100,8 +100,8 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         int key = "siguiente".equals(order) ? KeyEvent.KEYCODE_MEDIA_NEXT : "anterior".equals(order) ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
         if (key == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
             boolean play = "play".equals(order);
-            if (!play && !"pausa".equals(order)) return "orden";
-            if (m.playingState == null ? !play : m.playingState == play) return m.playingState == null ? "no se sabe si suena" : null;
+            if (!play && !"pausa".equals(order)) return "ilegible";
+            if (m.playingState == null ? !play : m.playingState == play) return m.playingState == null ? "fallo" : null;
         }
         m.mediaClick(key).onClick(null);
         return null;
@@ -109,7 +109,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
 
     private static String lend(Main m, String id, boolean on) {
         if (on == Prestado.on(m)) return null;
-        if (on ? !Prestado.start(m, null, id) : !Prestado.canEnd(m, id)) return on ? "no se pudo" : "lo presto otro celular";
+        if (on ? !Prestado.start(m, null, id) : !Prestado.canEnd(m, id)) return on ? "fallo" : "otro celular";
         if (!on) Prestado.end(m);
         PrestadoPage.changed(m);
         if (!on) PrestadoPage.summary(m);

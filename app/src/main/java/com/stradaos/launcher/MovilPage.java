@@ -30,8 +30,7 @@ final class MovilPage {
     private static void remove(final Main m, final MovilClaves.Phone f) {
         new TB(m, Main.dlg()).raw().setTitle(name(f)).setMessage(I18n.t("Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código."))
             .setPositiveButton(I18n.t("Quitar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                MovilConexion.delete(m, f.id);
-                MovilViajes.done(f.id, null);
+                if (MovilConexion.delete(m, f.id)) MovilViajes.done(f.id, null);
                 m.showSettings(Main.C_CONN);
             } })
             .setNegativeButton(I18n.t("Cancelar"), null).show();
@@ -40,6 +39,7 @@ final class MovilPage {
     // ── el código ──
 
     static void pair(final Main m) {
+        if (Prestado.on(m)) return;
         final MovilClaves.Phone o = MovilClaves.offer();
         LinearLayout row = new LinearLayout(m);
         row.setGravity(Gravity.CENTER_VERTICAL);

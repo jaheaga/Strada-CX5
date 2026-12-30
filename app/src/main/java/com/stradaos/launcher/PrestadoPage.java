@@ -37,7 +37,7 @@ final class PrestadoPage {
         else if ("escoger".equals(v)) choose(m);
         else if ("andar".equals(v)) for (int i = 0; i < 3; i++) Prestado.rode(4200, 11 * 60000L, i == 1);
         else if (v.startsWith("fin=")) { if (Prestado.tryPin(m, v.substring(4)) == Prestado.OK) { changed(m); summary(m); } }
-        else if (Prestado.start(m, v)) changed(m);
+        else if (Prestado.start(m, v, MovilConexion.connected())) changed(m);
         android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m).length() + " etiqueta=" + Prestado.tag(m).length()
             + " recientes=" + Nav.recents(m).size() + " favoritos=" + Nav.favorites(m).size() + " casa=" + (Nav.savedPlace(m, "nav_home") != null) + " ruta=" + (Nav.active != null)
             + " espera=" + (Prestado.holdMs(m) + 999) / 1000);

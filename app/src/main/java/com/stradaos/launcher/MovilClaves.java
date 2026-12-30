@@ -40,10 +40,15 @@ final class MovilClaves {
         return l;
     }
 
-    static synchronized void delete(Context c, String id) {
+    static String ids(Context c) { return file(c).getString("ids", ""); }
+
+    /** Con el carro prestado no se quita ni se agrega ninguno: false. */
+    static synchronized boolean delete(Context c, String id) {
+        if (Prestado.on(c)) return false;
         StringBuilder rest = new StringBuilder();
         for (Phone f : all(c)) if (!f.id.equals(id)) rest.append(rest.length() > 0 ? "," : "").append(f.id);
         file(c).edit().putString("ids", rest.toString()).remove("k_" + id).remove("n_" + id).remove("t_" + id).commit();
+        return true;
     }
 
     /** Se conectó: cuándo y cómo dice que se llama. */
@@ -84,7 +89,7 @@ final class MovilClaves {
     /** El celular demostró que leyó el QR: queda emparejado y el QR ya no vale. false si se venció o se cambió mientras tanto. */
     static synchronized boolean accept(Context c, String id, String name) {
         Phone o = offered();
-        if (o == null || !o.id.equals(id)) return false;
+        if (o == null || !o.id.equals(id) || Prestado.on(c)) return false;
         String ids = file(c).getString("ids", "");
         boolean ok = file(c).edit().putString("ids", ids.length() > 0 ? ids + "," + id : id).putString("k_" + id, MovilCifra.b64(o.key))
             .putString("n_" + id, name == null ? "" : name).putLong("t_" + id, System.currentTimeMillis()).commit();

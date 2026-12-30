@@ -68,8 +68,8 @@ public class Check {
    if(k==null)k=new byte[32];
    byte[] a=new byte[32];new java.security.SecureRandom().nextBytes(a);byte[] theirs=Base64.getUrlDecoder().decode(h.getString("azar"));
    frame(new JSONObject().put("v",trick.equals("v2")?2:1).put("id",id).put("azar",Base64.getUrlEncoder().withoutPadding().encodeToString(a)).toString().getBytes());
-   byte[] salt=java.nio.ByteBuffer.allocate(64).put(a).put(theirs).array(),prk=mac(salt,k);
-   out=new SecretKeySpec(mac(prk,"stradamobile v1 a>c".getBytes(),new byte[]{1}),"AES");SecretKeySpec inn=new SecretKeySpec(mac(prk,"stradamobile v1 c>a".getBytes(),new byte[]{1}),"AES");sent=0;long got=0;
+   byte[] salt=java.nio.ByteBuffer.allocate(64).put(theirs).put(a).array(),prk=mac(salt,k);
+   out=new SecretKeySpec(mac(prk,"stradamobile v1 c>a".getBytes(),new byte[]{1}),"AES");SecretKeySpec inn=new SecretKeySpec(mac(prk,"stradamobile v1 a>c".getBytes(),new byte[]{1}),"AES");sent=0;long got=0;
    say("hola",new JSONObject().put("app","StradaMobile").put("version","0.1").put("nombre",name).put("funciones",new org.json.JSONArray().put("vivo")));met=id;
    while(true){byte[] f=new byte[in.readInt()];in.readFully(f);heard.add(new JSONObject(new String(gcm(2,inn,got++,f),"UTF-8")));}
   }

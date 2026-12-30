@@ -41,7 +41,7 @@ cat > Check.java <<'JAVA'
 package com.stradaos.launcher;
 import android.content.*;
 import android.os.SystemClock;
-class TemaProvider {static int told; static void lentChanged(Context c){told++;}}
+class TemaProvider {static int told; static void lentChanged(Context c){told++;} static void meetingChanged(Context c){}}
 class Guard {static void log(String s){throw new RuntimeException(s);}}
 public class Check {
  static int n;
@@ -53,12 +53,12 @@ public class Check {
   Context c=new Context();SharedPreferences main=c.getSharedPreferences("launcher",0);
   main.edit().putString("user_name","Prueba").putString("car_tag","ABC").apply();
   ok("starts off",!Prestado.on(c)&&Prestado.takeSummary(c)==null);
-  ok("bad PINs refused",!Prestado.start(c,"")&&!Prestado.start(c,"123")&&!Prestado.start(c,"12345")&&!Prestado.start(c,"12a4")&&!Prestado.start(c,"١٢٣٤")&&!Prestado.on(c));
-  ok("starts and tells",Prestado.start(c,"4071")&&Prestado.on(c)&&TemaProvider.told==1);
+  ok("bad PINs refused",!Prestado.start(c,"",null)&&!Prestado.start(c,"123",null)&&!Prestado.start(c,"12345",null)&&!Prestado.start(c,"12a4",null)&&!Prestado.start(c,"١٢٣٤",null)&&!Prestado.on(c));
+  ok("starts and tells",Prestado.start(c,"4071",null)&&Prestado.on(c)&&TemaProvider.told==1);
   ok("deletes nothing",main.getString("user_name","").equals("Prueba"));
   ok("the PIN is not written anywhere",!c.files.toString().contains("4071"));
   ok("nothing in the file that backups copy",c.files.get("launcher").size()==2);
-  ok("starting again cannot change the PIN",!Prestado.start(c,"0000"));
+  ok("starting again cannot change the PIN",!Prestado.start(c,"0000",null));
   restart();ok("survives a restart",Prestado.on(c));
   for(int i=0;i<4;i++)if(Prestado.tryPin(c,"000"+i)!=Prestado.WRONG)throw new AssertionError();
   ok("four wrong tries: no wait yet",Prestado.holdMs(c)==0);
@@ -79,7 +79,20 @@ public class Check {
   ok("told only once",Prestado.takeSummary(c)==null);
   ok("the PIN is gone",!c.files.get("prestado").containsKey("pin"));
   CarTrip.add(main,500);ok("driving afterwards is not counted",!c.files.get("prestado").containsKey("m"));
-  ok("from the phone there is no PIN to guess",Prestado.start(c,null)&&Prestado.byPhone(c)&&Prestado.tryPin(c,"0000")==Prestado.WRONG&&Prestado.on(c));
+  SharedPreferences.Editor k=c.getSharedPreferences("movil",0).edit();String key="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+  k.putString("ids","aa,bb").putString("k_aa",key).putString("k_bb",key).apply();
+  ok("nobody asked, no PIN: it does not start",!Prestado.start(c,null,null)&&!Prestado.on(c));
+  Prestado.start(c,"4071","aa");c.getSharedPreferences("movil",0).edit().putString("ids","aa,bb,cc").putString("k_cc",key).apply();
+  ok("started with the PIN: ends with a phone from before, not a newer one",Prestado.canEnd(c,"aa")&&Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc")&&!Prestado.canEnd(c,"b")&&!Prestado.canEnd(c,"aa,bb")&&!Prestado.canEnd(c,""));
+  ok("while lent no phone is removed",!MovilClaves.delete(c,"bb")&&MovilClaves.all(c).size()==3);
+  MovilClaves.Phone o=MovilClaves.offer();ok("nor paired",!MovilClaves.accept(c,o.id,"x")&&MovilClaves.all(c).size()==3);
+  restart();ok("and that survives a restart",Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc"));
+  Prestado.end(c);ok("the summary is only for the phone that was there",Prestado.summaryFor(c,"aa")!=null&&Prestado.summaryFor(c,"bb")==null&&Prestado.summaryFor(c,"cc")==null);
+  Prestado.summaryTold(c);ok("and it is told once",Prestado.summaryFor(c,"aa")==null);
+  c.getSharedPreferences("movil",0).edit().putString("ids","aa,bb").apply();Prestado.start(c,"4071",null);Prestado.end(c);
+  ok("with none connected, one from before",Prestado.summaryFor(c,"bb")!=null&&Prestado.summaryFor(c,"cc")==null);
+  ok("removing works again",MovilClaves.delete(c,"bb")&&MovilClaves.all(c).size()==1);
+  ok("started from a phone: only that one, and there is no PIN to guess",Prestado.start(c,null,"aa")&&Prestado.canEnd(c,"aa")&&!Prestado.canEnd(c,"cc")&&Prestado.byPhone(c)&&Prestado.tryPin(c,"0000")==Prestado.WRONG&&Prestado.on(c));
   Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
  }
 }

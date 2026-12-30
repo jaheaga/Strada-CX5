@@ -60,7 +60,7 @@ final class MovilEstado {
     // ── el carro ──
 
     private JSONObject state() throws JSONException {
-        JSONObject o = new JSONObject();
+        JSONObject o = new JSONObject().put("prestado", Prestado.on(m));
         CarCardData d = m.carCardData;
         if (CarCardData.aaFresh(Obd.FUEL)) o.put("gasolina", Math.round(Obd.FUEL.value));
         int left = d.rangeKm();
@@ -69,7 +69,7 @@ final class MovilEstado {
         if (MazdaCar.live(0x02) && MazdaCar.doors >= 0) o.put("puertas", doors(MazdaCar.doors));
         if (MazdaCar.live(0x02) && MazdaCar.flags >= 0) o.put("luces", (MazdaCar.flags & MazdaCar.LIGHTS) != 0);
         JSONArray l = new JSONArray();
-        for (Object[] x : d.due()) l.put(new JSONObject().put("nombre", x[2]).put("falta", x[3]).put("vencido", (Double) x[0] <= 0));
+        for (Object[] x : d.due()) l.put(x[2] + ": " + x[3]);
         if (l.length() > 0) o.put("mantenimientos", l);
         return o;
     }
