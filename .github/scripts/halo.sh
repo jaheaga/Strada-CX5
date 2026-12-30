@@ -105,11 +105,11 @@ go hora-demo:21:20 7; go vel:64 3; foto 27-claro-noche
 go tema:oscuro 8; go hora-demo:21:20 5
 if [ "$API" -ge 28 ]; then
   go halo:info 1; go vel:0 5
-  toca "Ajustes de StradaOS" 5 && { foto 28-engranaje; adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus | grep -q $P && echo "BIEN | el engranaje abre los ajustes de StradaOS" | tee -a "$OUT/resumen.txt" || echo "FALLA | el engranaje salió de StradaOS" | tee -a "$OUT/resumen.txt"; }
+  toca "Ajustes de StradaAuto" 5 && { foto 28-engranaje; adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus | grep -q $P && echo "BIEN | el engranaje abre los ajustes de StradaOS" | tee -a "$OUT/resumen.txt" || echo "FALLA | el engranaje salió de StradaOS" | tee -a "$OUT/resumen.txt"; }
   casa 5
   go elegir:3 5; foto 29-boton
-  toca "★  Funciones de StradaOS*" 4; adb shell input swipe 500 420 500 120 600; sleep 1; adb shell input swipe 500 420 500 120 600; sleep 2; foto 29-funciones
-  toca "Ajustes de StradaOS" 6; foto 29-boton-guardado; go pref:dock_3= 5
+  toca "★  Funciones de StradaAuto*" 4; adb shell input swipe 500 420 500 120 600; sleep 1; adb shell input swipe 500 420 500 120 600; sleep 2; foto 29-funciones
+  toca "Ajustes de StradaAuto" 6; foto 29-boton-guardado; go pref:dock_3= 5
 fi
 [ -n "$P2" ] && go halo:dos 9
 if [ "$RAPIDO" != true ]; then

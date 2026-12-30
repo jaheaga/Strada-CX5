@@ -48,7 +48,9 @@ final class CarTrip {
             rode = 0; rodeM = 0; split = false;
         }
         long gap = movedAt == Long.MIN_VALUE ? 0 : now - movedAt;
-        // si el GPS siguió contando, el que faltó fue el escáner, no el carro: no hubo parada
+        // si el GPS siguió contando, el que faltó fue el escáner, no el carro: no hubo parada.
+        // Límite conocido: con el escáner callado, lo que el GPS se mueve solo estando quieto también cuenta, y una parada larga de verdad
+        // puede no empezar otro viaje
         if (other && gap >= NEW - 60000) { m = -Math.max(0, meters - after); ms = Math.min(measured, gap); }   // solo lo andado después de esa parada
         else if (gap >= NEW && (measured == 0 || still >= NEW)) { m = 0; ms = 0; }
         else if (gap <= STOP) ms += gap;
