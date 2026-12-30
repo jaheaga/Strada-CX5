@@ -2780,3 +2780,6 @@ Se borraron {} de {1}. Las demás siguen ahí	{} of {1} deleted. The rest are st
 Necesita Android 5 o más nuevo	Needs Android 5 or newer
 Quedaron copias sin borrar	Some backups weren't deleted
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android doesn't allow deleting them from here. Delete them with the screen's file app.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	For example, on a USB drive. It stays if you uninstall StradaAuto
+Se puede borrar si desinstalas StradaAuto	It may be deleted if you uninstall StradaAuto
+Se borra si desinstalas StradaAuto	It's deleted if you uninstall StradaAuto

@@ -2776,3 +2776,6 @@ Se borraron {} de {1}. Las demás siguen ahí	已删除 {1} 个中的 {} 个。�
 Necesita Android 5 o más nuevo	需要 Android 5 或更高版本
 Quedaron copias sin borrar	还有备份未删除
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android 不允许在此删除。请用屏幕的文件应用删除。
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	例如 U 盘。卸载 StradaAuto 后仍会保留
+Se puede borrar si desinstalas StradaAuto	卸载 StradaAuto 时可能会被删除
+Se borra si desinstalas StradaAuto	卸载 StradaAuto 时会被删除

@@ -2779,3 +2779,6 @@ Se borraron {} de {1}. Las demás siguen ahí	{} de {1} apagados. Os outros cont
 Necesita Android 5 o más nuevo	Precisa do Android 5 ou mais novo
 Quedaron copias sin borrar	Ficaram backups por apagar
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	O Android não deixa apagá-los daqui. Apague-os com o app de arquivos da tela.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Por exemplo, em um USB. Continua lá se você desinstalar o StradaAuto
+Se puede borrar si desinstalas StradaAuto	Pode ser apagada se você desinstalar o StradaAuto
+Se borra si desinstalas StradaAuto	É apagada se você desinstalar o StradaAuto

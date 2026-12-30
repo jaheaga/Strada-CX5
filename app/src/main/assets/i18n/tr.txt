@@ -2778,3 +2778,6 @@ Se borraron {} de {1}. Las demás siguen ahí	{1} yedekten {} silindi. Diğerler
 Necesita Android 5 o más nuevo	Android 5 veya üstü gerekir
 Quedaron copias sin borrar	Silinmeyen yedekler kaldı
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android bunları buradan silmeye izin vermiyor. Ekranın dosya uygulamasıyla sil.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Örneğin bir USB'ye. StradaAuto'yu kaldırsan da kalır
+Se puede borrar si desinstalas StradaAuto	StradaAuto'yu kaldırırsan silinebilir
+Se borra si desinstalas StradaAuto	StradaAuto'yu kaldırırsan silinir

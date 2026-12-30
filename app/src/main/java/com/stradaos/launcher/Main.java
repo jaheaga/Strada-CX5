@@ -20634,30 +20634,9 @@ public class Main extends Activity {
         backupSave0();
     }
 
-    private void backupSave0() {
-        if (isFinishing()) return;
-        final List<File> roots = new ArrayList<File>();
-        final List<String> items = new ArrayList<String>();
-        roots.add(Backup.primary());
-        items.add(I18n.t("Memoria de la pantalla") + "\n" + new File(Backup.primary(), "StradaOS").getAbsolutePath());
-        for (File u : Backup.removable(this)) {
-            roots.add(u);
-            items.add(I18n.t("Memoria USB") + "  ·  " + u.getName() + "\n" + u.getAbsolutePath());
-        }
-        final Intent doc = backupDocIntent(true);
-        if (doc != null) items.add(I18n.t("Elegir otra carpeta…"));
-        if (items.size() == 1) { backupWrite(roots.get(0)); return; }
-        new TB(this, dlg()).raw().wide()
-            .setTitle(I18n.t("¿Dónde guardar la copia?"))
-            .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                if (w < roots.size()) backupWrite(roots.get(w));
-                else try { startActivityForResult(doc, REQ_BACKUP_CREATE); } catch (Throwable e) { toast("No se pudo abrir el selector de archivos"); }
-            }})
-            .setNegativeButton(I18n.t("Cancelar"), null)
-            .show();
-    }
+    private void backupSave0() { if (!isFinishing()) CopiaDonde.ask(this, backupDocIntent(true)); }   // fork
 
-    private void backupWrite(final File root) {
+    void backupWrite(final File root) {
         new Thread(new Runnable() { public void run() {
             File f = null;
             String err = null;

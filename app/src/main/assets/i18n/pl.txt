@@ -2755,3 +2755,6 @@ Se borraron {} de {1}. Las demás siguen ahí	Usunięto {} z {1}. Pozostałe nad
 Necesita Android 5 o más nuevo	Wymaga Androida 5 lub nowszego
 Quedaron copias sin borrar	Zostały nieusunięte kopie
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android nie pozwala usunąć ich stąd. Usuń je aplikacją plików na ekranie.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Na przykład na USB. Zostaje po odinstalowaniu StradaAuto
+Se puede borrar si desinstalas StradaAuto	Może zostać usunięta po odinstalowaniu StradaAuto
+Se borra si desinstalas StradaAuto	Usuwana po odinstalowaniu StradaAuto

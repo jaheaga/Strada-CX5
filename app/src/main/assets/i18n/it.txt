@@ -2776,3 +2776,6 @@ Se borraron {} de {1}. Las demás siguen ahí	{} di {1} cancellate. Le altre son
 Necesita Android 5 o más nuevo	Serve Android 5 o successivo
 Quedaron copias sin borrar	Alcuni backup non sono stati cancellati
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android non permette di cancellarli da qui. Cancellali con l'app dei file dello schermo.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Per esempio, su una USB. Resta se disinstalli StradaAuto
+Se puede borrar si desinstalas StradaAuto	Può essere cancellata se disinstalli StradaAuto
+Se borra si desinstalas StradaAuto	Viene cancellata se disinstalli StradaAuto

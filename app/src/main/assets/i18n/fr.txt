@@ -2776,3 +2776,6 @@ Se borraron {} de {1}. Las demás siguen ahí	{} sur {1} effacées. Les autres s
 Necesita Android 5 o más nuevo	Nécessite Android 5 ou plus récent
 Quedaron copias sin borrar	Des sauvegardes n'ont pas été effacées
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android ne permet pas de les effacer d'ici. Effacez-les avec l'appli de fichiers de l'écran.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Par exemple, sur une clé USB. Elle reste si vous désinstallez StradaAuto
+Se puede borrar si desinstalas StradaAuto	Elle peut être effacée si vous désinstallez StradaAuto
+Se borra si desinstalas StradaAuto	Elle est effacée si vous désinstallez StradaAuto

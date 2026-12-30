@@ -2776,3 +2776,6 @@ Se borraron {} de {1}. Las demás siguen ahí	{} daripada {1} dipadam. Yang lain
 Necesita Android 5 o más nuevo	Perlu Android 5 atau lebih baharu
 Quedaron copias sin borrar	Ada sandaran yang belum dipadam
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android tidak membenarkan ia dipadam dari sini. Padam dengan aplikasi fail skrin.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Contohnya pada USB. Kekal jika StradaAuto dinyahpasang
+Se puede borrar si desinstalas StradaAuto	Mungkin dipadam jika StradaAuto dinyahpasang
+Se borra si desinstalas StradaAuto	Dipadam jika StradaAuto dinyahpasang

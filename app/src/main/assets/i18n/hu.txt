@@ -2761,3 +2761,6 @@ Se borraron {} de {1}. Las demás siguen ahí	{1} közül {} törölve. A többi
 Necesita Android 5 o más nuevo	Android 5 vagy újabb kell hozzá
 Quedaron copias sin borrar	Maradtak nem törölt mentések
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Az Android innen nem engedi törölni őket. Töröld a kijelző fájlkezelőjével.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Például USB-re. A StradaAuto eltávolítása után is megmarad
+Se puede borrar si desinstalas StradaAuto	A StradaAuto eltávolításakor törlődhet
+Se borra si desinstalas StradaAuto	A StradaAuto eltávolításakor törlődik

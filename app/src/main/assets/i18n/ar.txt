@@ -2776,3 +2776,6 @@ Se borraron {} de {1}. Las demás siguen ahí	حُذفت {} من {1}. البقي
 Necesita Android 5 o más nuevo	يتطلب Android 5 أو أحدث
 Quedaron copias sin borrar	بقيت نسخ لم تُحذف
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	لا يسمح أندرويد بحذفها من هنا. احذفها من تطبيق الملفات في الشاشة.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	مثلاً على USB. تبقى إذا أزلت StradaAuto
+Se puede borrar si desinstalas StradaAuto	قد تُحذف إذا أزلت StradaAuto
+Se borra si desinstalas StradaAuto	تُحذف إذا أزلت StradaAuto

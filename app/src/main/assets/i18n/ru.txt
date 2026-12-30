@@ -2777,3 +2777,6 @@ Se borraron {} de {1}. Las demás siguen ahí	Удалено {} из {1}. Ост
 Necesita Android 5 o más nuevo	Нужен Android 5 или новее
 Quedaron copias sin borrar	Остались неудалённые копии
 Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android не даёт удалить их отсюда. Удалите их в приложении файлов.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Например, на USB. Останется при удалении StradaAuto
+Se puede borrar si desinstalas StradaAuto	Может удалиться при удалении StradaAuto
+Se borra si desinstalas StradaAuto	Удаляется при удалении StradaAuto
