@@ -49,7 +49,8 @@ final class MazdaCar {
 
     /** Se suscribe a los mensajes del carro. Si Android no lo permite, queda anotado en {@link #state}. */
     static synchronized void start(Context c) {
-        if (tw != null || !CarProfile.orders(c)) return;   // en otro carro los mismos códigos pueden significar otra cosa
+        if (!CarProfile.orders(c)) return;   // en otro carro los mismos códigos pueden significar otra cosa
+        if (tw != null) { ask(); return; }   // se había olvidado lo que dijo el carro: se le pregunta ya, sin esperar el minuto
         app = c.getApplicationContext();
         try {
             Class<?> k = Class.forName("android.tw.john.TWUtil");

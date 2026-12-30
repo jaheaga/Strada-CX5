@@ -77,13 +77,13 @@ final class CarCard {
         for (int i = 0; i < TILES; i++) {
             LinearLayout b = box[i] = new LinearLayout(c);
             b.setGravity(Gravity.CENTER_VERTICAL);
-            b.setPadding(px(10), 0, px(10), 0);
+            b.setPadding(px(10), 0, px(7), 0);
             b.setBackground(tile());
             label[i] = tv(12.5f, soft, false, 2);
             b.addView(label[i], new LinearLayout.LayoutParams(0, -2, 1f));
             value[i] = tv(17, text, true, 1);
             value[i].setGravity(Gravity.RIGHT);
-            value[i].setPadding(0, 0, px(1), 0);   // si no, la última letra sale recortada
+            value[i].setPadding(0, 0, px(3), 0);   // si no, la última letra sale recortada; el borde del texto queda donde estaba
             value[i].setMaxWidth(px(tw * 0.62f));   // con letra grande, que al nombre le quede sitio
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(-2, -2);
             vl.leftMargin = px(6);

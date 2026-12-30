@@ -258,7 +258,13 @@ nada "sin la caja 558 no salió nada hacia el carro, ni escogiendo el CX-5 a man
 # otra vez el CX-5, con el Logan todavía escogido: manda la caja
 DESDE=$(($(wc -l < "$OUT/registro.txt")+1)); reinicia 558; hook ajustes:1 4; foto de-vuelta-cx5 0; pagina "con la caja, el CX-5 vuelve completo" "$FILAS|Ajustes del carro|Sonido|Se reconoció solo: Mazda CX-5" "No se reconoció"
 tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | con la caja vuelve a preguntarle al carro" >> "$R" || echo "FALLA | con la caja no le preguntó al carro" >> "$R"
-escoge "Automático"; vivo "perfil del carro"; hook ajustes:0 3
+escoge "Automático"; vivo "perfil del carro"
+# el escáner quedó en el carro de al lado (VIN inventado de un Renault): se frena, se dice por qué y hay cómo volver
+CONFLICTO="no coinciden|Este es mi carro"
+hook vin:9FBXX00X0X0000001 5; hook ajustes:1 4; foto escaner-ajeno 0; pagina "el VIN dice otra marca: lo dice y ofrece volver" "$CONFLICTO" "Ajustes del carro|Revisión con escáner"
+DESDE=$(($(wc -l < "$OUT/registro.txt")+1)); texto "Este es mi carro" 6; foto escaner-ajeno-vuelve 0; pagina "«Este es mi carro» devuelve los menús" "$FILAS|Ajustes del carro|Sonido|Se reconoció solo: Mazda CX-5" "$CONFLICTO"
+tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | y le pregunta al carro enseguida" >> "$R" || echo "FALLA | al volver no le preguntó al carro" >> "$R"
+hook ajustes:0 3
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"

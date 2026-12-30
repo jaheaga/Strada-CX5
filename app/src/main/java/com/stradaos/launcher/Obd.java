@@ -665,6 +665,7 @@ public class Obd {
                 changed();
             } finally {
                 elm.close();
+                if (g == gen) CarProfile.ended(app);   // fork: el próximo puede estar en otro carro
             }
             if (!alive(g)) break;
             beat();

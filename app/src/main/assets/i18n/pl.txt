@@ -2637,4 +2637,6 @@ Consumo del viaje, con el escáner	Zużycie w podróży, ze skanerem
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Rozpoznano automatycznie: {}. Twój wybór jest używany, gdy nie uda się rozpoznać
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Nie rozpoznano automatycznie. Przy wyborze ręcznym żadne polecenia nie są wysyłane do samochodu
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Moduł samochodu i skaner się nie zgadzają: żadne polecenia nie są wysyłane do samochodu
+Este es mi carro	To mój samochód
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Skaner odczytał samochód innej marki. Jeśli jest podłączony do innego, odłącz go; jeśli do tego, dotknij tutaj
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Oblicza to skaner. Aby skorygować: wyzeruj średnią na desce rozdzielczej przy wyjeździe, a po przyjeździe dotknij tutaj i wpisz wskazaną wartość

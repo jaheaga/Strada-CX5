@@ -106,7 +106,7 @@ final class CarCardData {
         boolean fuel = aaFresh(Obd.FUEL);
         // aproximada, con el consumo acumulado: se redondea a 10 para no prometer más de lo que se sabe
         float l100 = can ? MazdaCar.live(0x0B) ? MazdaCar.avgFuel : Float.NaN : Obd.tripKm() >= 10 ? m.carInfo.tripL100() : Float.NaN;
-        if (fuel && l100 > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(l100), 0);
+        if (fuel && l100 > 0 && CarProfile.tank(m) > 0) aaAdd(l, "auto", "Autonomía", "≈ " + aaRange(l100), 0);
         String maint = "—";
         try { maint = aaMaint(l); } catch (Throwable ignored) { }
         if (!can) aaAdd(l, "maint", "Mantenimientos", maint, 0);
