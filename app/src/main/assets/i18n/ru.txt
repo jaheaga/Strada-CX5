@@ -1267,7 +1267,6 @@ Voltaje alto: {}	Высокое напряжение: {}
 Voltaje bajo: {}	Низкое напряжение: {}
 RPM muy altas: {}	Очень высокие обороты: {}
 Motor muy exigido: {}	Двигатель сильно нагружен: {}
-Aire de admisión muy caliente: {}	Впускной воздух очень горячий: {}
 Poco combustible: {}	Мало топлива: {}
 Mezcla pobre ({}): {}	Бедная смесь ({}): {}
 Mezcla rica ({}): {}	Богатая смесь ({}): {}
@@ -1283,7 +1282,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Аккумулятор уже несколько минут не заряжается. Выключите всё лишнее и проверьте его при возможности.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Снизьте скорость или включите более высокую передачу. На спусках тормозите двигателем, не заходя в красную зону.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Двигатель давно работает на полной нагрузке. На длинных подъёмах включайте более низкую передачу и давайте отдохнуть двигателю и коробке.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Воздух, поступающий в двигатель, очень горячий, поэтому мощность падает. Если стоите, троньтесь, чтобы воздух продувал.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Заправьтесь на следующей станции. В горах дальше может не быть заправок.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Двигатель получает меньше топлива, чем нужно: возможно, подсос воздуха, топливный фильтр или датчик MAF. На подъёмах может терять мощность.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Двигатель получает больше топлива, чем нужно: проверьте воздушный фильтр, датчик MAF или подтекающую форсунку.

@@ -1344,7 +1344,6 @@ Voltaje alto: {}	Voltan tinggi: {}
 Voltaje bajo: {}	Voltan rendah: {}
 RPM muy altas: {}	RPM sangat tinggi: {}
 Motor muy exigido: {}	Enjin bekerja sangat kuat: {}
-Aire de admisión muy caliente: {}	Udara masuk sangat panas: {}
 Poco combustible: {}	Bahan api rendah: {}
 Aceite del motor muy caliente: {}	Minyak enjin sangat panas: {}
 Código de falla {}	Kod kerosakan {}
@@ -1358,7 +1357,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Bateri tidak dicas sejak beberapa minit. Matikan yang tidak perlu dan minta ia diperiksa apabila sempat.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Perlahankan atau guna gear lebih tinggi. Semasa menurun, guna brek enjin tanpa masuk zon merah.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Enjin berada pada beban penuh untuk seketika. Di cerun panjang guna gear lebih rendah dan rehatkan enjin dan transmisi.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Udara yang masuk ke enjin sangat panas, jadi kuasa berkurang. Jika berhenti, alihkan supaya udara boleh mengalir.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Isi minyak di stesen seterusnya. Di kawasan bukit mungkin tiada lagi stesen.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Enjin menerima kurang bahan api daripada yang perlu: mungkin kebocoran vakum, penapis bahan api atau sensor MAF. Kuasa boleh berkurang semasa mendaki.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Enjin menerima lebih bahan api daripada yang perlu: periksa penapis udara, sensor MAF atau penyuntik yang bocor.

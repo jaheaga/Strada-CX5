@@ -10,13 +10,15 @@ foto() { adb exec-out screencap -p > "$OUT/$1.png"; }
 baja() { adb shell input swipe 1100 620 1100 120 500; sleep 2; }
 dice() { adb logcat -d -s StradaOBD:I | tr -d '\r' | grep -a 'aviso: ' ; }
 adb shell wm density 240; adb uninstall "$P" >/dev/null 2>&1; adb install -r -g "$APK" | tail -1; adb shell cmd package set-home-activity "$A" >/dev/null
-adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 12; hook idioma:es 6; adb logcat -c; hook obd-demo 15
+adb shell am start -n "$A" >/dev/null; sleep 14; hook saltar 12; hook idioma:es 6; adb logcat -c; hook pref:obd_alert_intake=true 3; hook obd-demo 15
 hook tema:oscuro 7; hook obd-ajustes:obd_alerts 4; foto 1-oscuro; baja; foto 2-oscuro-abajo
+adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > "$OUT/u.xml"; grep -q 'Refrigerante' "$OUT/u.xml" && ! grep -q 'Aire de admisi' "$OUT/u.xml"; mira $? "«Cuándo avisa cada dato» no trae el aire de admisión, ni con la preferencia de antes encendida"
 hook tema:claro 7; hook obd-ajustes:obd_alerts 4; foto 3-claro; hook diseno:letra-3 6; hook obd-ajustes:obd_alerts 4; foto 4-claro-letra
 hook tema:oscuro 7; hook obd-ajustes:obd_alerts 4; foto 5-oscuro-letra; baja; foto 6-oscuro-letra-abajo
 for i in $(seq 24); do dice | grep -q 'Voltaje bajo' && break; sleep 15; done; dice > "$OUT/avisos.txt"; foto 7-alerta
 grep -q 'Motor sobrecalentado' "$OUT/avisos.txt"; mira $? "avisa del motor sobrecalentado"
 grep -q 'Voltaje bajo' "$OUT/avisos.txt"; mira $? "avisa de la batería que no carga"
+! grep -qi 'admisi' "$OUT/avisos.txt"; mira $? "del aire de admisión no avisa"
 adb logcat -d | grep -aiE 'ToneGenerator|TextToSpeech.*speak|AudioTrack.*start' > "$OUT/sonido.txt"; [ ! -s "$OUT/sonido.txt" ]; mira $? "ni voz ni pitido en el registro"
 ! adb logcat -d -b crash | grep -q "Process: $P"; mira $? "ningún cierre inesperado"
 echo "bien $(grep -c ^BIEN "$R") · fallas $(grep -c ^FALLA "$R")" | tee -a "$R"; [ "$(grep -c ^FALLA "$R")" = 0 ]

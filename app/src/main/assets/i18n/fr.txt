@@ -1344,7 +1344,6 @@ Voltaje alto: {}	Tension élevée : {}
 Voltaje bajo: {}	Tension basse : {}
 RPM muy altas: {}	Régime très élevé : {}
 Motor muy exigido: {}	Moteur très sollicité : {}
-Aire de admisión muy caliente: {}	Air d'admission très chaud : {}
 Poco combustible: {}	Carburant bas : {}
 Aceite del motor muy caliente: {}	Huile moteur très chaude : {}
 Código de falla {}	Code défaut {}
@@ -1358,7 +1357,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	La batterie ne charge plus depuis plusieurs minutes. Éteignez ce qui n'est pas utile et faites-la contrôler dès que possible.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Ralentissez ou passez un rapport supérieur. En descente, utilisez le frein moteur sans entrer dans la zone rouge.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Le moteur est à pleine charge depuis un moment. Dans les longues montées, rapport inférieur et laissez reposer moteur et boîte.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	L'air qui entre dans le moteur est très chaud, il perd de la puissance. À l'arrêt, placez-vous où l'air circule.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Faites le plein à la prochaine station. En montagne, il n'y en aura peut-être pas d'autre.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Le moteur reçoit moins de carburant que nécessaire : fuite de dépression, filtre à carburant ou capteur MAF. Il peut perdre de la puissance en côte.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Le moteur reçoit plus de carburant que nécessaire : vérifiez le filtre à air, le capteur MAF ou un injecteur qui fuit.

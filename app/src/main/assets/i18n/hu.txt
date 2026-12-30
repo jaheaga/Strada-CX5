@@ -1328,7 +1328,6 @@ Voltaje alto: {}	Magas feszültség: {}
 Voltaje bajo: {}	Alacsony feszültség: {}
 RPM muy altas: {}	Nagyon magas fordulatszám: {}
 Motor muy exigido: {}	A motor nagyon meg van terhelve: {}
-Aire de admisión muy caliente: {}	Nagyon forró beszívott levegő: {}
 Poco combustible: {}	Kevés üzemanyag: {}
 Aceite del motor muy caliente: {}	Nagyon forró motorolaj: {}
 Código de falla {}	Hibakód: {}
@@ -1342,7 +1341,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Az akkumulátor percek óta nem töltődik. Kapcsold ki, ami nem kell, és nézesd meg, amikor tudod.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Lassíts vagy kapcsolj feljebb. Lejtőn motorféket használj a piros tartomány elérése nélkül.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	A motor egy ideje teljes terhelésen jár. Hosszú emelkedőn kapcsolj vissza, és pihentesd a motort és a váltót.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	A motorba jutó levegő nagyon forró, ezért veszít a teljesítményéből. Ha állsz, állj olyan helyre, ahol jár a levegő.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Tankolj a következő kútnál. Hegyekben lehet, hogy nem lesz több.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	A motor kevesebb üzemanyagot kap a szükségesnél: vákuumszivárgás, üzemanyagszűrő vagy MAF-szenzor lehet. Emelkedőn veszíthet a teljesítményéből.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	A motor több üzemanyagot kap a szükségesnél: ellenőrizd a légszűrőt, a MAF-szenzort vagy egy szivárgó befecskendezőt.

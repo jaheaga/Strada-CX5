@@ -1344,7 +1344,6 @@ Voltaje alto: {}	الجهد مرتفع: {}
 Voltaje bajo: {}	الجهد منخفض: {}
 RPM muy altas: {}	دورات المحرك مرتفعة جدًا: {}
 Motor muy exigido: {}	المحرك يعمل بجهد كبير: {}
-Aire de admisión muy caliente: {}	هواء السحب ساخن جدًا: {}
 Poco combustible: {}	الوقود منخفض: {}
 Aceite del motor muy caliente: {}	زيت المحرك ساخن جدًا: {}
 Código de falla {}	رمز عطل {}
@@ -1358,7 +1357,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	البطارية لا تُشحن منذ عدة دقائق. أطفئ ما لا تحتاجه وافحصها عندما يتسنى لك.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	خفف السرعة أو استخدم ترسًا أعلى. في المنحدرات استخدم فرامل المحرك دون دخول المنطقة الحمراء.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	المحرك تحت حمل كامل منذ مدة. في الصعود الطويل استخدم ترسًا أدنى وأرح المحرك وناقل الحركة.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	الهواء الداخل إلى المحرك ساخن جدًا فيفقد قوته. إذا كنت متوقفًا، انتقل إلى مكان يجري فيه الهواء.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	املأ الوقود في المحطة التالية. في الجبال قد لا توجد محطة أخرى.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	يحصل المحرك على وقود أقل من حاجته: قد يكون تسرب فراغ أو فلتر الوقود أو حساس MAF. قد يفقد قوته في الصعود.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	يحصل المحرك على وقود أكثر من حاجته: افحص فلتر الهواء أو حساس MAF أو بخاخًا يسرّب.

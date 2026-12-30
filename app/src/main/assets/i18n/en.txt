@@ -1267,7 +1267,6 @@ Voltaje alto: {}	Voltage high: {}
 Voltaje bajo: {}	Voltage low: {}
 RPM muy altas: {}	RPM very high: {}
 Motor muy exigido: {}	Engine working very hard: {}
-Aire de admisión muy caliente: {}	Intake air very hot: {}
 Poco combustible: {}	Low fuel: {}
 Mezcla pobre ({}): {}	Lean mixture ({}): {}
 Mezcla rica ({}): {}	Rich mixture ({}): {}
@@ -1283,7 +1282,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	The battery hasn't been charging for several minutes. Turn off what you don't need and have it checked when you can.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Slow down or use a higher gear. On descents, engine-brake without entering the red zone.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Refuel at the next station. In the mountains there may be none further on.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	The engine is getting less fuel than it needs: it could be a vacuum leak, the fuel filter or the MAF sensor. It may lose power on climbs.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	The engine is getting more fuel than it needs: check the air filter, the MAF sensor or a leaking injector.

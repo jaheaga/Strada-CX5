@@ -1344,7 +1344,6 @@ Voltaje alto: {}	Spannung hoch: {}
 Voltaje bajo: {}	Spannung niedrig: {}
 RPM muy altas: {}	Drehzahl sehr hoch: {}
 Motor muy exigido: {}	Motor stark belastet: {}
-Aire de admisión muy caliente: {}	Ansaugluft sehr heiß: {}
 Poco combustible: {}	Wenig Kraftstoff: {}
 Aceite del motor muy caliente: {}	Motoröl sehr heiß: {}
 Código de falla {}	Fehlercode {}
@@ -1358,7 +1357,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Die Batterie wird seit mehreren Minuten nicht geladen. Schalte Unnötiges aus und lass sie bei Gelegenheit prüfen.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Langsamer fahren oder höheren Gang nutzen. Bergab mit Motorbremse, ohne in den roten Bereich zu kommen.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Der Motor läuft schon eine Weile unter Volllast. Bei langen Steigungen niedrigeren Gang nutzen und Motor und Getriebe schonen.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Die Luft, die in den Motor strömt, ist sehr heiß, dadurch verliert er Leistung. Wenn du stehst, such dir einen Platz mit Luftzug.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Tanke an der nächsten Tankstelle. In den Bergen gibt es vielleicht keine weitere.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Der Motor bekommt weniger Kraftstoff als nötig: Falschluft, Kraftstofffilter oder MAF-Sensor. Er kann am Berg Leistung verlieren.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Der Motor bekommt mehr Kraftstoff als nötig: prüfe Luftfilter, MAF-Sensor oder eine undichte Einspritzdüse.

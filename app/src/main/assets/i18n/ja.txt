@@ -1267,7 +1267,6 @@ Voltaje alto: {}	電圧が高い：{}
 Voltaje bajo: {}	電圧低下: {}
 RPM muy altas: {}	RPMが高すぎます: {}
 Motor muy exigido: {}	エンジン高負荷: {}
-Aire de admisión muy caliente: {}	吸気温度が高すぎます: {}
 Poco combustible: {}	燃料残量低下: {}
 Mezcla pobre ({}): {}	混合気が薄い ({}): {}
 Mezcla rica ({}): {}	混合気が濃い ({}): {}
@@ -1283,7 +1282,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	バッテリーが数分間充電されていません。不要なものを切り、都合のよいときに点検してください。
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	速度を落とすか、高いギアを使ってください。下り坂ではレッドゾーンに入らないようエンジンブレーキを使ってください。
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	エンジンが高負荷の状態が続いています。長い上り坂では低いギアを使い、エンジンとトランスミッションを休ませてください。
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	エンジンに入る空気が熱すぎるため、出力が低下します。停車中なら、空気が流れるよう少し走行してください。
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	次の給油所で給油してください。山間部ではこの先にない場合があります。
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	エンジンへの燃料が不足しています。真空漏れ、燃料フィルター、MAFセンサーが原因の可能性があります。上り坂で力が落ちる場合があります。
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	エンジンへの燃料が多すぎます。エアフィルター、MAFセンサー、漏れているインジェクターを確認してください。

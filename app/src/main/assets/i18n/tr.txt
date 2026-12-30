@@ -1344,7 +1344,6 @@ Voltaje alto: {}	Voltaj yüksek: {}
 Voltaje bajo: {}	Voltaj düşük: {}
 RPM muy altas: {}	Devir çok yüksek: {}
 Motor muy exigido: {}	Motor çok zorlanıyor: {}
-Aire de admisión muy caliente: {}	Emme havası çok sıcak: {}
 Poco combustible: {}	Yakıt az: {}
 Aceite del motor muy caliente: {}	Motor yağı çok sıcak: {}
 Código de falla {}	Arıza kodu {}
@@ -1358,7 +1357,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Akü birkaç dakikadır şarj olmuyor. Gereksiz olanları kapatın ve uygun olduğunuzda kontrol ettirin.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Yavaşlayın veya daha yüksek vites kullanın. Yokuş aşağı kırmızı bölgeye girmeden motor freni yapın.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Motor bir süredir tam yükte. Uzun yokuşlarda daha düşük vites kullanın ve motorla şanzımanı dinlendirin.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Motora giren hava çok sıcak, bu yüzden güç kaybediyor. Duruyorsanız havanın dolaştığı bir yere geçin.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Bir sonraki istasyonda yakıt alın. Dağlık bölgede başka istasyon olmayabilir.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Motor gerekenden az yakıt alıyor: vakum kaçağı, yakıt filtresi veya MAF sensörü olabilir. Yokuşlarda güç kaybedebilir.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Motor gerekenden fazla yakıt alıyor: hava filtresini, MAF sensörünü veya kaçıran bir enjektörü kontrol edin.

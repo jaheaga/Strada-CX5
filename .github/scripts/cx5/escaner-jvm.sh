@@ -105,12 +105,11 @@ public class Escaner {
   Method e=Obd.class.getDeclaredMethod("evaluate");e.setAccessible(true);
   synchronized(Obd.alerts){Obd.alerts.clear();}
   for(Obd.Sensor s:Obd.ALL){s.value=Float.NaN;s.badSince=0;}
-  Obd.INTAKE.hi1=60;Obd.INTAKE.hi2=75;
   Obd.RPM.push(0);Obd.SPEED.push(0);Obd.INTAKE.push(62);Obd.INTAKE.badSince=1;e.invoke(null);
   ok("hot intake with the engine off: no alert",!alert("intake")&&Obd.INTAKE.level==Obd.OK);
-  Obd.RPM.push(700);calm(e,600,40,0,()->{Obd.RPM.push(700);Obd.INTAKE.push(62);});ok("hot intake at speed with the engine running still alerts",alert("intake"));
+  Obd.RPM.push(700);calm(e,600,40,0,()->{Obd.RPM.push(700);Obd.INTAKE.push(62);});ok("nor at speed with the engine running",!alert("intake")&&Obd.INTAKE.level==Obd.OK);
   synchronized(Obd.alerts){Obd.alerts.clear();}
-  Thread.sleep(12500);Obd.RPM.push(700);Obd.INTAKE.badSince=1;e.invoke(null);ok("a reading over a minute old does not alert",!alert("intake"));
+  Obd.LTFT.push(0);Obd.COOLANT.push(120);Obd.COOLANT.badSince=1;Thread.sleep(12500);Obd.RPM.push(700);e.invoke(null);ok("a reading over a minute old does not alert",!alert("coolant"));
  }
  /** Una revisión por segundo del carro, a esa velocidad (NaN = nadie la dice). Devuelve a los cuántos segundos avisó, o -1. */
  static int calm(Method e,int secs,float kmh,int level,Runnable data)throws Exception{
@@ -123,15 +122,17 @@ public class Escaner {
   Method e=Obd.class.getDeclaredMethod("evaluate");e.setAccessible(true);Method q=Obd.class.getDeclaredMethod("advice",Obd.Sensor.class,int.class);q.setAccessible(true);
   Obd.reloadPrefs(new Context(){{prefs=(SharedPreferences)mock(SharedPreferences.class);}});
   Runnable hot=()->{Obd.RPM.push(900);Obd.INTAKE.push(61);},burning=()->{Obd.RPM.push(900);Obd.INTAKE.push(80);};
-  clear();ok("air: 61 C parked for an hour says nothing",calm(e,3600,0,1,hot)<0&&Obd.INTAKE.level==Obd.OK);
-  clear();ok("air: nor 80 C",calm(e,600,0,1,burning)<0);
-  clear();boolean jam=false;for(int i=0;i<30;i++){jam|=calm(e,50,45,1,hot)>=0;jam|=calm(e,40,5,1,hot)>=0;}ok("air: stop and go traffic says nothing",!jam);
-  clear();ok("air: nobody knows the speed, says nothing",calm(e,900,Float.NaN,1,hot)<0);
-  clear();ok("air: slow street, never over 40, says nothing",calm(e,900,30,1,hot)<0);
-  clear();int t=calm(e,900,80,1,hot);ok("air: on the road alerts after three minutes ("+t+")",t>=175&&t<=185&&Obd.INTAKE.level==Obd.WARN);
-  calm(e,1,0,0,hot);ok("air: and the card calms down when it stops",Obd.INTAKE.level==Obd.OK);
-  clear();calm(e,100,80,1,hot);calm(e,20,25,1,hot);t=calm(e,900,80,1,hot);ok("air: a slow curve does not start over ("+t+")",t>=50&&t<=65);
-  clear();t=calm(e,900,80,1,burning);ok("air: 80 C on the road is serious",t>=175&&t<=185&&Obd.INTAKE.level==Obd.CRIT);
+  Runnable cooked=()->{burning.run();Obd.COOLANT.push(108);};
+  for(int own=0;own<2;own++){String w=own==0?"air: ":"air, with old settings and limits: ";
+   Map<String,Object> b=new HashMap<>(values);
+   if(own==1){values.put("obd_alert_intake",true);for(String k:new String[]{"hi1","hi2"})values.put("obd_thr_intake_"+k,30f);Obd.reloadPrefs(new Context(){{prefs=(SharedPreferences)mock(SharedPreferences.class);}});}
+   clear();ok(w+"61 C parked for an hour says nothing",calm(e,3600,0,1,hot)<0&&Obd.INTAKE.level==Obd.OK);
+   clear();ok(w+"nor 80 C on the road for an hour",calm(e,3600,80,1,burning)<0&&Obd.INTAKE.level==Obd.OK&&Obd.INTAKE.value==80);
+   clear();boolean air=calm(e,8,80,1,cooked)>=0;until(5000,()->{try{calm(e,1,80,1,cooked);}catch(Exception x){}return alert("coolant");});
+   ok(w+"an overheated engine still alerts, and only the engine",alert("coolant")&&Obd.COOLANT.level==Obd.CRIT&&!alert("intake")&&!air);
+   ok(w+"it cannot even alert",!Obd.INTAKE.alerts());
+   values.clear();values.putAll(b);}
+  Obd.reloadPrefs(new Context(){{prefs=(SharedPreferences)mock(SharedPreferences.class);}});int t;
   Runnable car=()->{Obd.RPM.push(900);Obd.VOLT.push(12.6f);},low=()->{Obd.RPM.push(900);Obd.VOLT.push(12.1f);},flat=()->{Obd.RPM.push(900);Obd.VOLT.push(11.5f);},high=()->{Obd.RPM.push(900);Obd.VOLT.push(15.4f);};
   clear();ok("battery: the CX-5 at 12.6 V for an hour says nothing",calm(e,3600,0,1,car)<0&&Obd.VOLT.level==Obd.OK);
   clear();t=calm(e,900,0,1,low);ok("battery: 12.1 V alerts after five minutes ("+t+")",t>=295&&t<=305&&Obd.VOLT.level==Obd.WARN);
@@ -154,7 +155,7 @@ public class Escaner {
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
   Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
   Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
-  Elm.Demo.repeat=true;Thread.sleep(1500);Obd.RPM.hi1=500;Obd.RPM.holdS=1;   // el aire de admisión ya no avisa tan pronto (ver calmRules)
+  Elm.Demo.repeat=true;Thread.sleep(1500);Obd.RPM.hi1=500;Obd.RPM.holdS=1;
   ok("the frozen reading does raise the false alarm at first",until(5000,()->alert("rpm")));
   until(9000,()->Obd.status!=Obd.LIVE);
   ok("frozen data is not shown as live",Obd.status==Obd.WAITING&&Obd.statusMsg.contains("sin datos nuevos"));

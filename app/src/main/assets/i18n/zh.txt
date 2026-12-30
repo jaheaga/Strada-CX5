@@ -1344,7 +1344,6 @@ Voltaje alto: {}	电压过高：{}
 Voltaje bajo: {}	电压过低：{}
 RPM muy altas: {}	转速过高：{}
 Motor muy exigido: {}	发动机负荷过大：{}
-Aire de admisión muy caliente: {}	进气温度过高：{}
 Poco combustible: {}	燃油不足：{}
 Aceite del motor muy caliente: {}	机油温度过高：{}
 Código de falla {}	故障码 {}
@@ -1358,7 +1357,6 @@ El alternador no está cargando bien: apaga lo que no necesites (aire, luces ext
 La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	电瓶已经几分钟没有充电。关闭不需要的设备，方便时请检查。
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	减速或换高挡。下坡时用发动机制动，不要进入红区。
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	发动机已满负荷运转一段时间。长上坡时换低挡，让发动机和变速箱休息。
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	进入发动机的空气很热，因此动力下降。如果停着，请移到通风处。
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	请在下一个加油站加油。山区可能再没有加油站。
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	发动机得到的燃油少于所需：可能是真空泄漏、燃油滤清器或 MAF 传感器问题。上坡时可能无力。
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	发动机得到的燃油多于所需：检查空气滤清器、MAF 传感器或是否有喷油嘴泄漏。
