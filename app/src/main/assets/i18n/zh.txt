@@ -2648,3 +2648,5 @@ Cambiar	更改
 Solo con el carro detenido	仅限停车时
 Sin velocidad del GPS: no se puede cambiar	没有 GPS 速度：无法更改
 Balance	平衡
+Batería baja con el motor apagado: {}	发动机熄火时电瓶电量低: {}
+Enciende el motor o apaga la pantalla para no descargarla.	请启动发动机或关闭屏幕，以免电瓶耗尽。

@@ -2652,3 +2652,5 @@ Cambiar	Change
 Solo con el carro detenido	Only with the car stopped
 Sin velocidad del GPS: no se puede cambiar	No GPS speed: it can't be changed
 Balance	Balance
+Batería baja con el motor apagado: {}	Battery low with the engine off: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Start the engine or turn off the screen so the battery doesn't drain.

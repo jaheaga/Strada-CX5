@@ -2650,3 +2650,5 @@ Cambiar	Değiştir
 Solo con el carro detenido	Yalnızca araç dururken
 Sin velocidad del GPS: no se puede cambiar	GPS hızı yok: değiştirilemez
 Balance	Denge
+Batería baja con el motor apagado: {}	Motor kapalıyken akü zayıf: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Akünün boşalmaması için motoru çalıştır veya ekranı kapat.

@@ -2648,3 +2648,5 @@ Cambiar	تغيير
 Solo con el carro detenido	فقط والسيارة متوقفة
 Sin velocidad del GPS: no se puede cambiar	لا توجد سرعة من GPS: لا يمكن التغيير
 Balance	التوازن
+Batería baja con el motor apagado: {}	البطارية ضعيفة والمحرك متوقف: {}
+Enciende el motor o apaga la pantalla para no descargarla.	شغّل المحرك أو أطفئ الشاشة حتى لا تفرغ البطارية.

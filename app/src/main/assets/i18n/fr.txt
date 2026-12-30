@@ -2648,3 +2648,5 @@ Cambiar	Changer
 Solo con el carro detenido	Seulement à l'arrêt
 Sin velocidad del GPS: no se puede cambiar	Pas de vitesse GPS : changement impossible
 Balance	Balance
+Batería baja con el motor apagado: {}	Batterie faible, moteur éteint : {}
+Enciende el motor o apaga la pantalla para no descargarla.	Démarrez le moteur ou éteignez l'écran pour ne pas décharger la batterie.

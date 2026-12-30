@@ -2627,3 +2627,5 @@ Cambiar	Zmień
 Solo con el carro detenido	Tylko na postoju
 Sin velocidad del GPS: no se puede cambiar	Brak prędkości z GPS: nie można zmienić
 Balance	Balans
+Batería baja con el motor apagado: {}	Słaby akumulator przy wyłączonym silniku: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Uruchom silnik lub wyłącz ekran, aby nie rozładować akumulatora.

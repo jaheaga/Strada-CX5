@@ -2652,3 +2652,5 @@ Cambiar	変更
 Solo con el carro detenido	停車中のみ
 Sin velocidad del GPS: no se puede cambiar	GPS の速度がないため変更できません
 Balance	バランス
+Batería baja con el motor apagado: {}	エンジン停止中のバッテリー電圧低下: {}
+Enciende el motor o apaga la pantalla para no descargarla.	バッテリー上がりを防ぐため、エンジンをかけるか画面を消してください。

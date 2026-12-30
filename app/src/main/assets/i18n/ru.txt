@@ -2649,3 +2649,5 @@ Cambiar	Изменить
 Solo con el carro detenido	Только когда машина стоит
 Sin velocidad del GPS: no se puede cambiar	Нет скорости по GPS: изменить нельзя
 Balance	Баланс
+Batería baja con el motor apagado: {}	Низкий заряд аккумулятора при выключенном двигателе: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Заведите двигатель или выключите экран, чтобы не разрядить аккумулятор.

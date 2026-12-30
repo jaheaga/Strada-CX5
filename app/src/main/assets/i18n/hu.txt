@@ -2633,3 +2633,5 @@ Cambiar	Módosítás
 Solo con el carro detenido	Csak álló autóval
 Sin velocidad del GPS: no se puede cambiar	Nincs GPS-sebesség: nem módosítható
 Balance	Balansz
+Batería baja con el motor apagado: {}	Alacsony akkufeszültség álló motornál: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Indítsd be a motort, vagy kapcsold ki a kijelzőt, hogy ne merüljön le az akkumulátor.
