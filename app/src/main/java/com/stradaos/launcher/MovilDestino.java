@@ -1,6 +1,7 @@
 package com.stradaos.launcher;
 
 import android.content.ComponentName;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.SystemClock;
@@ -46,25 +47,40 @@ final class MovilDestino {
     private static android.app.AlertDialog asking;
 
     static final int WAIT = 0, GO = 1, ASK = 2, DROP = 3;
-    /** Sin saber de la reversa se espera un poco, por si llega el aviso. En reversa, después de LONG ya no se abre solo. */
+    /** Sin saber de la reversa se espera un poco, por si llega el aviso. Después de LONG seguidos en reversa ya no se abre solo. */
     private static final long BLIND = 15000, LONG = 180000, END = 30 * 60000L;
 
     /**
-     * Qué hacer con un destino que lleva «waited» esperando. Nunca se abre el mapa sin saber que la reversa está quitada: puede tapar la
-     * cámara. Si no se sabe, se pregunta con una ventana de StradaAuto, que queda debajo de la cámara: quien la toca la está viendo.
+     * Un destino que espera. Nunca se abre el mapa sin saber que la reversa está quitada: puede tapar la cámara. Si no se sabe, se pregunta
+     * con una ventana de StradaAuto, que queda debajo de la cámara: quien la toca la está viendo. Se sigue mirando mientras pregunta.
      */
-    static int next(int reverse, long waited) {
-        if (waited > END) return DROP;                 // preguntar por algo de hace media hora ya no ayuda
-        if (reverse == ReversaSabida.ON) return WAIT;
-        if (reverse == ReversaSabida.OFF) return waited > LONG ? ASK : GO;
-        return waited < BLIND ? WAIT : ASK;
+    static final class Turn {
+        private long since = -1;                           // desde cuándo está en reversa
+        private boolean late;
+
+        /** WAIT y GO también quieren decir que, si se estaba preguntando, la ventana se cierra. waited: cuánto lleva, en ms. */
+        int step(int reverse, long waited) {
+            if (waited > END) return DROP;                 // preguntar por algo de hace media hora ya no ayuda
+            if (reverse == ReversaSabida.ON) {
+                if (since < 0) since = waited;
+                late |= waited - since > LONG;
+                return WAIT;
+            }
+            since = -1;
+            if (reverse == ReversaSabida.OFF) return late ? ASK : GO;
+            return waited < BLIND ? WAIT : ASK;
+        }
     }
 
-    /** Empezó o terminó un préstamo: lo que estaba esperando ya no va. */
-    static void cancel() {
-        turn++;
-        if (asking != null) try { asking.dismiss(); } catch (Throwable ignored) { }
+    /** Empezó o terminó un préstamo, o llegó otro: lo que estaba esperando ya no va. */
+    static void cancel() { turn++; close(); }
+
+    private static void close() {
+        android.app.AlertDialog d = asking;
         asking = null;
+        if (d == null) return;
+        android.util.Log.i("StradaMovil", "destino: se quita la pregunta");
+        try { d.dismiss(); } catch (Throwable ignored) { }
     }
 
     /** null si se va a abrir; si no, la razón. En reversa espera: nada se pone encima de la cámara. */
@@ -78,27 +94,36 @@ final class MovilDestino {
         return null;
     }
 
+    /** Mira cada medio segundo hasta que se abre, se cancela o se descarta; ahí se acaba. */
     private static void hold(final Main m, final String pkg, final Place p) {
         final int mine = turn;
         final long from = SystemClock.elapsedRealtime();
+        final Turn w = new Turn();
         new Runnable() { public void run() {
-            if (mine != turn || m.isFinishing() || Prestado.on(m)) return;
-            int what = next(ReversaSabida.state(), SystemClock.elapsedRealtime() - from);
-            if (what == GO) go(m, pkg, p);
-            else if (what == ASK && m.resumed) ask(m, pkg, p);
-            else if (what == DROP) Guard.log("Destino del celular: media hora esperando, no se abrió");
-            else m.h.postDelayed(this, 500);
+            if (mine != turn) return;
+            if (m.isFinishing() || Prestado.on(m)) { cancel(); return; }
+            int what = w.step(ReversaSabida.state(), SystemClock.elapsedRealtime() - from);
+            if (what == ASK) { if (asking == null && m.resumed) ask(m, pkg, p); }
+            else close();
+            if (what == GO) { turn++; go(m, pkg, p); return; }
+            if (what == DROP) { turn++; Guard.log("Destino del celular: media hora esperando, no se abrió"); return; }
+            m.h.postDelayed(this, 500);
         } }.run();
     }
 
     private static void ask(final Main m, final String pkg, final Place p) {
         android.util.Log.i("StradaMovil", "destino: se pregunta");
-        asking = new TB(m, Main.dlg()).raw().setTitle(I18n.t("Destino del celular")).setMessage(name(p))
-            .setPositiveButton(I18n.t("Ir ahora"), new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface d, int w) {
-                asking = null;
-                if (ReversaSabida.state() == ReversaSabida.ON) hold(m, pkg, p); else go(m, pkg, p);
+        final android.app.AlertDialog d = new TB(m, Main.dlg()).raw().setTitle(I18n.t("Destino del celular")).setMessage(name(p))
+            .setPositiveButton(I18n.t("Ir ahora"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface x, int w) {
+                if (ReversaSabida.state() == ReversaSabida.ON) return;      // acaba de entrar: se cierra y sigue esperando
+                turn++;
+                go(m, pkg, p);
             } })
-            .setNegativeButton(I18n.t("Cancelar"), null).show();
+            .setNegativeButton(I18n.t("Cancelar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface x, int w) { turn++; } })
+            .setOnCancelListener(new DialogInterface.OnCancelListener() { public void onCancel(DialogInterface x) { turn++; } })   // Atrás o un toque por fuera
+            .show();
+        asking = d;
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() { public void onDismiss(DialogInterface x) { if (asking == d) asking = null; } });
     }
 
     /** Corto, para un aviso o una ventana. */

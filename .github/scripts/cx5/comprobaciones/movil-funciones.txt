@@ -38,3 +38,6 @@ sin saber de la reversa no se abre solo
 a los 15 segundos pregunta
 y se abre al tocarlo
 sin decir qué se quiere no se termina el préstamo
+entra la reversa: la pregunta se quita y no se abre nada
+sale la reversa: se abre solo
+cancelado, ya no se abre ni vuelve a preguntar

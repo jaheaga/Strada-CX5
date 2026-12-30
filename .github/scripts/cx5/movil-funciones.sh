@@ -24,7 +24,15 @@ hook movil-andar 2; hook movil-andar:otro 2; hook movil-andar:otro 2
 adb shell input keyevent KEYCODE_SLEEP; sleep 4; grep -q 'oye apagando .*"estado"' "$OUT/movil.txt" && [ "$(grep -c 'oye viaje' "$OUT/movil.txt")" -ge 3 ]; mira $? "al apagarse la pantalla manda los viajes y el estado"; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5
 # la pantalla se apagó: hasta el próximo aviso no se sabe de la reversa
 adb logcat -c; dile 'destino {"lat":4.8,"lon":-74.3,"texto":"Sitio sin saber"}' 9; ! pidio 'waze://?ll=4.800000'; mira $? "sin saber de la reversa no se abre solo"
-sleep 9; foto movil-pregunta 0; pagina "a los 15 segundos pregunta" "Destino del celular|Sitio sin saber|Ir ahora|Cancelar"; ! pidio 'waze://?ll=4.800000'; X=$?; texto "Ir ahora" 4; [ $X = 0 ] && pidio 'waze://?ll=4.800000'; mira $? "y se abre al tocarlo"
+sleep 9; foto movil-pregunta 0; pagina "a los 15 segundos pregunta" "Destino del celular|Sitio sin saber|Ir ahora|Cancelar"
+# por el registro: con la música sonando la pantalla no siempre se deja leer. dijo TEXTO VECES
+dijo() { [ "$(adb logcat -d -s StradaMovil:I | tr -d '\r' | grep -c "destino: $1")" = "$2" ]; }
+dijo 'se pregunta' 1; X=$?; sim marcha 1 2; [ $X = 0 ] && dijo 'se quita la pregunta' 1 && ! pidio 'waze://?ll=4.800000'; mira $? "entra la reversa: la pregunta se quita y no se abre nada"; foto movil-pregunta-reversa 0
+sim marcha 0 4; dijo 'se pregunta' 1 && pidio 'waze://?ll=4.800000'; mira $? "sale la reversa: se abre solo"
+# otra vez sin saber: tocar «Ir ahora», y después «Cancelar»
+sinsaber() { adb shell input keyevent KEYCODE_SLEEP; sleep 4; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5; adb logcat -c; dile "destino {\"lat\":$1,\"lon\":-74.3,\"texto\":\"Sitio sin saber\"}" 18; }
+sinsaber 4.81; dijo 'se pregunta' 1 && ! pidio 'waze://?ll=4.810000'; X=$?; texto "Ir ahora" 4; [ $X = 0 ] && pidio 'waze://?ll=4.810000'; mira $? "y se abre al tocarlo"
+sinsaber 4.82; dijo 'se pregunta' 1; X=$?; texto Cancelar 2; sim marcha 1 2; sim marcha 0 4; [ $X = 0 ] && dijo 'se pregunta' 1 && ! pidio 'waze://?ll=4.820000'; mira $? "cancelado, ya no se abre ni vuelve a preguntar"
 [ "$(grep 'oye viaje' "$OUT/movil.txt" | grep -oE '"id": "[0-9a-f]+"' | sort -u | wc -l)" = 3 ] && grep -q 'oye viaje .*"km": 4.4, "minutos": 12' "$OUT/movil.txt"; mira $? "tres viajes, 4,4 km y 12 min"
 hook ajustes:0 4; dile 'prestado {"si":true}' 3; oyo 'oye no .*sin pin'; mira $? "sin ningún PIN no se presta"; dile 'prestado {"si":true,"pin":"12"}' 3; oyo 'oye no .*ilegible'; mira $? "ni con uno de dos números"
 dile 'prestado {"si":true,"pin":"24680"}' 6; oyo 'oye listo'; mira $? "con PIN, sí"; adb shell content query --uri content://$P.tema/prestado | tr -d '\r' | grep -qE '^Row: 0 prestado=1, invitado=0, numero=[1-9][0-9]*$'; mira $? "si lo presta el celular, no hay invitado"; foto movil-prestado 0; hook ajustes:1 3; pagina "el celular presta el carro" "El carro está prestado|Terminar con el PIN"
