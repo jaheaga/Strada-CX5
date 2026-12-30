@@ -1,0 +1,12 @@
+# pestana.sh
+Conexión: se abre el panel y no ofrece la pestaña
+con la letra más grande, sin pestaña sobre la barra
+el panel del celular sigue abriendo
+sigue abierta: pestaña del celular
+sin pestaña sobre la barra
+tocar Android en el borde no abre el panel del celular
+tocar Apps en el borde no abre el panel del celular
+tocar Bluetooth en el borde no abre el panel del celular
+tocar Mapa en el borde no abre el panel del celular
+tocar Radio en el borde no abre el panel del celular
+tocar Strada en el borde no abre el panel del celular
