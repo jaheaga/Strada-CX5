@@ -2705,3 +2705,4 @@ Prestarlo	借出
 Cambiar el PIN	更改 PIN
 Oculto mientras el carro está prestado	车辆借出期间已隐藏
 Actualiza StradaMobile en el celular y lee el código otra vez.	请在手机上更新 StradaMobile，然后重新扫描代码。
+Mira el celular: lee el código y, si lo pide, permite esta red.	请看手机：扫描代码，如有提示，请允许此网络。

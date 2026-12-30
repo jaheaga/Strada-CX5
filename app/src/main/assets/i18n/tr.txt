@@ -2707,3 +2707,4 @@ Prestarlo	Ödünç ver
 Cambiar el PIN	PIN'i değiştir
 Oculto mientras el carro está prestado	Araba ödünçteyken gizli
 Actualiza StradaMobile en el celular y lee el código otra vez.	Telefondaki StradaMobile'ı güncelle ve kodu yeniden okut.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Telefona bak: kodu okut ve sorarsa bu ağa izin ver.

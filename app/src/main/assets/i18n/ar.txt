@@ -2705,3 +2705,4 @@ Prestarlo	إعارتها
 Cambiar el PIN	تغيير الرمز
 Oculto mientras el carro está prestado	مخفي أثناء إعارة السيارة
 Actualiza StradaMobile en el celular y lee el código otra vez.	حدّث StradaMobile على الهاتف واقرأ الرمز مرة أخرى.
+Mira el celular: lee el código y, si lo pide, permite esta red.	انظر إلى الهاتف: اقرأ الرمز واسمح بهذه الشبكة إذا طلب ذلك.

@@ -111,9 +111,12 @@ public class Check {
   p.keys.put(o.id,new byte[32]);int k0=p.calls;ok("wrong key: not paired",soon(()->p.calls>=k0+2)&&MovilClaves.all(c).isEmpty());
   for(String t:new String[]{"mudo","enorme","basura","v2","sin-ec","fuera","otra-curva","cero"}){p.trick=t;int k=p.calls;if(!soon(()->p.calls>=k+2)||!MovilClaves.all(c).isEmpty())throw new AssertionError(t);}
   p.keys.put(o.id,Base64.getUrlDecoder().decode(q.replaceAll(".*&k=([^&]*).*","$1")));for(String t:new String[]{"sin-ec","fuera","otra-curva","cero"}){p.trick=t;int k=p.calls;if(!soon(()->p.calls>=k+2)||!MovilClaves.all(c).isEmpty())throw new AssertionError(t+" con la clave buena");if(MovilConexion.outdated!=t.equals("sin-ec"))throw new AssertionError("aviso de actualizar, con "+t);}
+  p.trick="mudo";MovilConexion.knocked=false;int kn=p.calls;final long t0=System.nanoTime();ok("closed before any greeting: it says to look at the phone, and tries again every second and a half",soon(()->MovilConexion.knocked&&p.calls>=kn+5)&&(System.nanoTime()-t0)/1e9<25);
+  long w1=5000,far=5000;for(int i=0;i<9;i++){w1=MovilConexion.after(w1,true);far=MovilConexion.after(far,false);}ok("afterwards, 10 s at most with a phone there; 60 with nobody",w1==10000&&far==60000);
   p.keys.put(o.id,new byte[32]);p.trick="";ok("silent, huge, broken or v2 greetings, or an «ec» missing, off the curve, zero or of another curve: not paired, it keeps trying, and only the missing one says «update the app»",true);
   p.name="Celular\u202E de\nprueba con un nombre larguísimo que no cabe en ninguna parte";p.keys.put(o.id,Base64.getUrlDecoder().decode(q.replaceAll(".*&k=([^&]*).*","$1")));
   ok("reads the QR: paired and connected",soon(()->o.id.equals(MovilConexion.connected()))&&MovilClaves.all(c).size()==1&&MovilClaves.all(c).get(0).name.equals("Celular  de prueba con un nombre larguís"));
+  ok("once it greets, that notice goes away",!MovilConexion.knocked);
   ok("the key of the QR is not the one kept, and both kept the same",!c.v.toString().contains(MovilCifra.b64(o.key))&&soon(()->p.saved.containsKey(o.id))&&Arrays.equals(p.saved.get(o.id),MovilClaves.all(c).get(0).key));
   ok("until the phone speaks again the QR could be repeated",MovilClaves.offered()==o);p.say("vivo",new JSONObject());
   ok("it spoke: the QR is spent",soon(()->MovilClaves.offered()==null)&&!MovilClaves.accept(c,o.id,"otro",new byte[32]));

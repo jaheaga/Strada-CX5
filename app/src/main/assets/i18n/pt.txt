@@ -2708,3 +2708,4 @@ Prestarlo	Emprestar
 Cambiar el PIN	Mudar o PIN
 Oculto mientras el carro está prestado	Oculto enquanto o carro está emprestado
 Actualiza StradaMobile en el celular y lee el código otra vez.	Atualize o StradaMobile no celular e leia o código de novo.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Olhe o celular: leia o código e, se ele pedir, permita esta rede.

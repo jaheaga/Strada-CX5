@@ -2690,3 +2690,4 @@ Prestarlo	Kölcsönadom
 Cambiar el PIN	PIN módosítása
 Oculto mientras el carro está prestado	Rejtve, amíg az autó kölcsönben van
 Actualiza StradaMobile en el celular y lee el código otra vez.	Frissítsd a StradaMobile-t a telefonon, és olvasd be újra a kódot.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Nézd a telefont: olvasd be a kódot, és ha kéri, engedélyezd ezt a hálózatot.

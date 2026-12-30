@@ -2705,3 +2705,4 @@ Prestarlo	Pinjamkan
 Cambiar el PIN	Tukar PIN
 Oculto mientras el carro está prestado	Disembunyikan semasa kereta dipinjamkan
 Actualiza StradaMobile en el celular y lee el código otra vez.	Kemas kini StradaMobile pada telefon dan baca kod sekali lagi.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Lihat telefon: baca kod dan, jika diminta, benarkan rangkaian ini.

@@ -2684,3 +2684,4 @@ Prestarlo	Pożycz
 Cambiar el PIN	Zmień PIN
 Oculto mientras el carro está prestado	Ukryte, gdy auto jest pożyczone
 Actualiza StradaMobile en el celular y lee el código otra vez.	Zaktualizuj StradaMobile w telefonie i odczytaj kod ponownie.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Spójrz na telefon: odczytaj kod i, jeśli zapyta, zezwól na tę sieć.

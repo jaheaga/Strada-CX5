@@ -2709,3 +2709,4 @@ Prestarlo	貸す
 Cambiar el PIN	PINを変更
 Oculto mientras el carro está prestado	貸出中は非表示です
 Actualiza StradaMobile en el celular y lee el código otra vez.	スマホのStradaMobileを更新して、もう一度コードを読み取ってください。
+Mira el celular: lee el código y, si lo pide, permite esta red.	スマホを見てください。コードを読み取り、確認が出たらこのネットワークを許可してください。
