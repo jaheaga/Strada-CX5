@@ -29,7 +29,7 @@ instala() { pon "$1"; adb uninstall "$P" >/dev/null 2>&1; adb install -r -g "$1"
 escribe() { adb shell input text "$1"; sleep 1; }
 CLAVE=perro.azul.42
 
-adb shell "su 0 rm -rf /data/media/0/StradaOS /data/media/0/Download/StradaOS"; adb logcat -c
+adb shell rm -rf /sdcard/StradaOS /sdcard/Download/StradaOS; adb logcat -c
 instala "$APK"
 for k in user_name=PERSONA car_name=APODO car_tag=PLACA99 city_manual=CIUDAD tomtom_key=CLAVETT dock_1=app:com.android.settings/.Settings dock_1_name=NOMBREBOTON; do hook "pref:$k" 2; done
 hook 'pref:maint=[{"n":"NOMBRETALLER","km":10000,"mo":12,"ic":"build","ld":'$(date +%s)'000,"lkm":999999}]' 2

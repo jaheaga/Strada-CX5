@@ -115,6 +115,12 @@ public class Copia {
   for(int i=1;i<=6;i++){f0.put("accent",i);CopiaAuto.save(c0,m,CopiaAuto.build(c0,i),"2026-11-1"+i);}
   int mias=0,suyas=0;for(String x:d.list()){if(x.endsWith(Q))mias++;else if(x.contains("ajustes"))suyas++;}
   mira(mias==4&&suyas==3,"ni la rotación se lleva las de antes ("+mias+", "+suyas+")");
+  Map<String,Object> f9=new HashMap<>();Context c9=ctx(f9);JSONObject o9=CopiaAuto.build(c9,9999999999999L);File n9=CopiaAuto.save(c9,m,o9,"2026-11-20");
+  mias=0;suyas=0;for(String x:d.list()){if(x.endsWith(Q))mias++;else if(x.contains("ajustes"))suyas++;}
+  mira(mias==4&&suyas==4,"una tercera instalación tampoco se lleva las de las otras dos ("+mias+", "+suyas+")");
+  for(int i=0;i<8;i++){Context x=ctx(new HashMap<>());CopiaAuto.save(x,m,CopiaAuto.build(x,3000000000000L+i),"2026-12-2"+i);}
+  Set<String> quien=new HashSet<>();for(String x:d.list())if(x.matches(".*-[0-9a-f]{8}.json"))quien.add(x.substring(x.length()-13));
+  mira(quien.size()<=7,"pero no se juntan sin fin: "+quien.size()+" instalaciones");
   // restaurar en la misma pantalla
   JSONObject copia=CopiaAuto.build(ctx(lleno()),1);
   Map<String,Object> hoy=lleno();hoy.put("theme","light");hoy.put("map_tilt",true);hoy.put("user_name","PERSONA2");hoy.put("odo_base_km",50000f);c=ctx(hoy);

@@ -16,7 +16,8 @@ final class CopiaPage {
     private TextView autoNote, autoAt, oldNote;
     /** La completa, ya cerrada con su contraseña, mientras se escoge dónde guardarla. Así la contraseña no espera en la memoria. */
     private static String ready, readyName;
-    private boolean looking;
+    private volatile boolean looking;
+    private boolean again;
 
     CopiaPage(Main m) { this.m = m; }
 
@@ -88,7 +89,7 @@ final class CopiaPage {
 
     /** Cuántas viejas hay. Buscar en las memorias tarda: fuera del hilo de la pantalla. */
     void look() {
-        if (looking) return;
+        if (looking) { again = true; return; }
         looking = true;
         new Thread(new Runnable() { public void run() {
             int n = -1;
@@ -96,6 +97,7 @@ final class CopiaPage {
             final int found = n;
             m.h.post(new Runnable() { public void run() {
                 if (m.isFinishing() || oldNote == null) return;
+                if (again) { again = false; look(); return; }
                 oldNote.setText(found < 0 ? I18n.t("No se pudo buscar") : found == 0 ? I18n.t("No se encontró ninguna")
                     : found == 1 ? I18n.t("Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras")
                     : I18n.t("Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar").replace("{}", String.valueOf(found)));

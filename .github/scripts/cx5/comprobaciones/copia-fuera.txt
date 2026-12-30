@@ -111,7 +111,7 @@ upd_skip
 vias_server
 welcome_boot
 
-# Con un número al final: CopiaDatos las reconoce por su forma
+# Estas SÍ van: CopiaDatos las reconoce por su forma y copia-jvm.sh prueba claves de verdad
 cards_app_
 cr_app_
 dock_

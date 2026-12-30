@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * como estén. «format» 2 hace que StradaAuto 1.5 y las anteriores la rechacen; ellas borrarían todo lo que la copia no trae.
  */
 final class CopiaAuto {
-    static final int FORMAT = 2, KEEP = 3;
+    static final int FORMAT = 2, KEEP = 3, OTHERS = 5;
     private static final long MOST = 1 << 20;
     static final String KIND = "ajustes";
     private static final String START = Backup.PREFIX + "-ajustes-";
@@ -103,7 +103,7 @@ final class CopiaAuto {
 
     /**
      * Una por día y las tres últimas: si algo cambió, la de hoy se reemplaza o se crea; si solo avanzó el kilometraje, se actualiza la última. El orden
-     * lo lleva un turno y no la fecha, que en estas pantallas se daña. De otra instalación se dejan también las tres últimas. No se borra nada más.
+     * lo lleva un turno y no la fecha, que en estas pantallas se daña. Las de otras instalaciones no se tocan, salvo las más viejas si ya son más de cinco. No se borra nada más.
      */
     static File save(Context c, File root, JSONObject copy, String day) throws Exception {
         Exception first = null;
@@ -120,11 +120,19 @@ final class CopiaAuto {
             name = last.file.getName();
         }
         File f = Backup.writeFile(dir, name, new JSONObject(copy.toString()).put("turn", last == null ? 1 : last.turn + 1).toString());
-        for (int own = 0; own < 2; own++) {
-            old = list(dir, by, own == 0);
-            for (int i = KEEP; i < old.size(); i++) if (!old.get(i).file.delete()) Guard.log("Copia automática: no se pudo quitar " + old.get(i).file.getName());
+        old = list(dir, by, true);
+        for (int i = KEEP; i < old.size(); i++) drop(old.get(i));
+        ArrayList<String> others = new ArrayList<String>();        // cada una ya se dejó las suyas en tres: solo se quitan las de hace muchas instalaciones
+        for (Old o : list(dir, by, false)) {
+            String who = o.root.optString("by");
+            if (!others.contains(who)) others.add(who);
+            if (others.indexOf(who) >= OTHERS) drop(o);
         }
         return f;
+    }
+
+    private static void drop(Old o) {
+        if (!o.file.delete()) Guard.log("Copia automática: no se pudo quitar " + o.file.getName());
     }
 
     // ── restaurar ──

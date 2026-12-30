@@ -15774,7 +15774,8 @@ public class Main extends Activity {
         Sats.stop();
     }
 
-    float lastKmh;
+    private float lastKmh;
+    float seenKmh;   // fork: la última que dio el GPS; lastKmh vuelve a 0 al perder la señal
     private boolean lastOk;
     private float lastAccuracy;
     float gpsAccuracy() { return lastAccuracy; }       // fork: su error, en metros (0 = no lo dijo)
@@ -15783,6 +15784,7 @@ public class Main extends Activity {
 
     private void setGps(boolean ok, float kmh) {
         lastKmh = kmh;
+        if (ok) seenKmh = kmh;
         lastOk = ok;
         if (!ok && speedTv != null) lastFix = 0;
         showSpeed();
@@ -20785,6 +20787,7 @@ public class Main extends Activity {
     }
 
     void applyBackup(String json) {
+        if (!carLinks.copia.still()) return;
         String err = Backup.apply(this, json);
         if (err != null) {
             new TB(this, dlg()).setTitle("No se pudo restaurar").setMessage(err).setPositiveButton("OK", null).show();

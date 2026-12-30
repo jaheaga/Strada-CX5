@@ -13,7 +13,7 @@ final class CopiaTurno implements Runnable, SharedPreferences.OnSharedPreference
     private final Main m;
     private long due;
     private static volatile boolean busy;
-    private long blind;                                     // desde cuándo no se sabe la velocidad
+    private long looked, blind;                                     // desde cuándo no se sabe la velocidad
 
     CopiaTurno(Main m) { this.m = m; }
 
@@ -48,10 +48,11 @@ final class CopiaTurno implements Runnable, SharedPreferences.OnSharedPreference
     /** Quieto. Sin velocidad, como en un sótano, también vale si pasan dos minutos así y lo último que se supo no fue andando. */
     private boolean quiet() {
         float v = m.currentKmh();
-        if (!Float.isNaN(v)) { blind = 0; return m.cx5Stopped(); }
         long now = SystemClock.elapsedRealtime();
-        if (blind == 0) blind = now;
-        return now - blind >= BLIND && !(m.lastKmh >= 5);
+        if (!Float.isNaN(v)) { blind = 0; return m.cx5Stopped(); }
+        if (blind == 0 || now - looked > 4 * WAIT) blind = now;    // los dos minutos cuentan solo si se ha estado mirando
+        looked = now;
+        return now - blind >= BLIND && !(m.seenKmh >= 5) && !(Obd.SPEED.has() && Obd.SPEED.value >= 5);
     }
 
     /** then: en el hilo de la pantalla, al terminar. */

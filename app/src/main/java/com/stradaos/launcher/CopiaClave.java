@@ -118,7 +118,7 @@ final class CopiaClave {
     }
 
     private void send(Done done) {
-        if (busy) return;
+        if (busy || !m.carLinks.copia.still()) return;
         char[] p = typed(0);
         if (twice) {
             say(0, LEAST, false);

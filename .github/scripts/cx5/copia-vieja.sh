@@ -9,7 +9,7 @@ for V in "$@"; do
   echo '<map><boolean name="setup_done" value="true"/><string name="lang">es</string><string name="user_name">VIEJO</string></map>' > "$OUT/p.xml"; adb push "$OUT/p.xml" /data/local/tmp/p.xml >/dev/null
   adb shell "su 0 sh -c 'mkdir -p /data/data/$P/shared_prefs; cp /data/local/tmp/p.xml /data/data/$P/shared_prefs/launcher.xml; chown -R $U:$U /data/data/$P/shared_prefs; restorecon -R /data/data/$P'"
   for c in automatica completa; do
-    adb shell "su 0 rm -rf /data/media/0/StradaOS"; adb shell mkdir -p /sdcard/StradaOS; adb push "$OUT/$c.json" "/sdcard/StradaOS/StradaOS-backup-$c.json" >/dev/null
+    adb shell rm -rf /sdcard/StradaOS; adb shell mkdir -p /sdcard/StradaOS; adb push "$OUT/$c.json" "/sdcard/StradaOS/StradaOS-backup-$c.json" >/dev/null
     adb shell am force-stop "$P"; adb shell am start -n "$A" --ez vehiculo true >/dev/null; sleep 14; toca Sistema 4
     for i in 1 2 3; do donde "Restaurar una copia" >/dev/null && break; adb shell input swipe 1100 600 1100 300 500; sleep 1; done
     antes=$(quieto); toca "Restaurar una copia" 6; foto "vieja-$N-$c-1"; toca "StradaOS 1.5" 4; foto "vieja-$N-$c-2"; toca Restaurar 4; foto "vieja-$N-$c-3"
