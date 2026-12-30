@@ -2699,3 +2699,6 @@ No se registró ningún recorrido.	Keine Fahrt aufgezeichnet.
 Andando	Fahrzeit
 Viajes	Fahrten
 Carro prestado	Auto verliehen
+Destino del celular	Ziel vom Handy
+un punto en el mapa	ein Punkt auf der Karte
+Esa app no pudo abrir el destino	Diese App konnte das Ziel nicht öffnen

@@ -2699,3 +2699,6 @@ No se registró ningún recorrido.	没有行驶记录。
 Andando	行驶时间
 Viajes	行程
 Carro prestado	已借出
+Destino del celular	来自手机的目的地
+un punto en el mapa	地图上的一个点
+Esa app no pudo abrir el destino	该应用无法打开目的地

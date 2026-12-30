@@ -38,6 +38,9 @@ final class MovilConexion {
     /** De dónde sale la dirección del celular y el cable hasta él; en las pruebas, este mismo equipo. */
     interface Red { String puerta(); Socket enchufe() throws IOException; int puerto(); }
 
+    /** El celular contestó «listo» a ese mensaje. */
+    interface Done { void done(); }
+
     static volatile Oyente oyente;
 
     private static Worker worker;
@@ -67,10 +70,10 @@ final class MovilConexion {
     }
 
     /** Se manda en orden y fuera del hilo de la pantalla; sin celular conectado, no se guarda ni se manda después. */
-    static void send(final String t, final JSONObject d) {
+    static void send(final String t, final JSONObject d, final Done done) {
         final Worker w;
         synchronized (MovilConexion.class) { w = worker; }
-        if (w != null && w.with != null) MAIL.execute(new Runnable() { public void run() { w.post(t, d); } });
+        if (w != null && w.with != null) MAIL.execute(new Runnable() { public void run() { w.post(t, d, done); } });
     }
 
     private static final class Worker extends Thread {
@@ -82,6 +85,7 @@ final class MovilConexion {
         private MovilCifra cifra;
         private long n;
         private long pause = FIRST;
+        private final java.util.Map<Long, Done> waiting = new java.util.HashMap<Long, Done>();
         private final Object bell = new Object();
 
         Worker(Context c, Red red, String version) { super("stradamobile"); this.c = c; this.red = red; this.version = version; setDaemon(true); }
@@ -139,12 +143,12 @@ final class MovilConexion {
                 JSONObject h = new JSONObject(new String(MovilCifra.read(in, HELLO_MAX), "UTF-8"));
                 byte[] theirs = MovilCifra.unb64(h.optString("azar", null), 32);
                 if (h.optInt("v") != VERSION || !f.id.equals(h.optString("id")) || theirs == null) return NOT_IT;
-                synchronized (this) { cifra = new MovilCifra(f.key, theirs, mine, true); n = 0; }
+                synchronized (this) { cifra = new MovilCifra(f.key, theirs, mine, true); n = 0; waiting.clear(); }
                 Oyente o = oyente;
                 JSONArray does = new JSONArray();
                 if (o != null) for (String x : o.funciones()) does.put(x);
                 does.put("vivo");
-                post("hola", new JSONObject().put("app", "StradaAuto").put("version", version).put("funciones", does));
+                post("hola", new JSONObject().put("app", "StradaAuto").put("version", version).put("funciones", does), null);
                 JSONObject first = new JSONObject(new String(cifra.open(MovilCifra.read(in, MovilCifra.MAX)), "UTF-8"));   // aquí demuestra que tiene la clave
                 if (!"hola".equals(first.optString("t"))) return NOT_IT;
                 JSONObject d = first.optJSONObject("d");
@@ -175,6 +179,12 @@ final class MovilConexion {
             String t = m.optString("t");
             if ("vivo".equals(t) || "hola".equals(t) || t.length() == 0) return;
             JSONObject d = m.optJSONObject("d");
+            if ("listo".equals(t) || "no".equals(t)) {
+                Done w;
+                synchronized (this) { w = waiting.remove(d == null ? -1L : d.optLong("n", -1)); }
+                if (w != null && "listo".equals(t)) w.done();
+                return;
+            }
             Oyente o = oyente;
             if (o != null) try { o.mensaje(id, t, m.optLong("n", -1), d == null ? new JSONObject() : d); } catch (RuntimeException e) { Guard.log("StradaMobile, " + t + ": " + e); }
         }
@@ -184,7 +194,7 @@ final class MovilConexion {
         /** Cada 20 s, para notar que el celular se fue sin despedirse. */
         private Thread pulse(final Socket s) {
             Thread p = new Thread("stradamobile-vivo") { @Override public void run() {
-                try { while (!s.isClosed()) { Thread.sleep(ALIVE); post("vivo", new JSONObject()); } } catch (InterruptedException ignored) { }
+                try { while (!s.isClosed()) { Thread.sleep(ALIVE); post("vivo", new JSONObject(), null); } } catch (InterruptedException ignored) { }
             } };
             p.setDaemon(true);
             p.start();
@@ -192,15 +202,18 @@ final class MovilConexion {
         }
 
         /** Sellar y escribir van juntos: el contador tiene que salir en orden. */
-        synchronized void post(String t, JSONObject d) {
+        synchronized void post(String t, JSONObject d, Done done) {
+            if (done != null) waiting.put(n + 1, done);
             try { MovilCifra.write(out, cifra.seal(new JSONObject().put("t", t).put("n", ++n).put("d", d).toString().getBytes("UTF-8"))); }
             catch (Throwable e) { hang(); }
         }
     }
 
     /** El nombre lo escribe el celular: corto y sin caracteres de control. */
-    static String clean(String s) {
+    static String clean(String s) { return clean(s, 40); }
+
+    static String clean(String s, int max) {
         s = s.replaceAll("[\\p{Cntrl}\\u200B-\\u200F\\u202A-\\u202E\\u2066-\\u2069]", " ").trim();
-        return s.length() > 40 ? s.substring(0, 40) : s;
+        return s.length() > max ? s.substring(0, max) : s;
     }
 }

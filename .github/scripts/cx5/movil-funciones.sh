@@ -1,0 +1,29 @@
+# StradaMobile: lo que pide el celular y lo que le cuenta la pantalla. Usa las funciones de movil.sh; todo es inventado.
+dile() { : > /tmp/antes; wc -l < "$OUT/movil.txt" > /tmp/antes; echo "$1" >&7; sleep "${2:-3}"; }
+oyo() { tail -n +$(($(cat /tmp/antes)+1)) "$OUT/movil.txt" | grep -qE "$1"; }
+pidio() { adb logcat -d -s TWSIM:I | tr -d '\r' | grep -qF "destino $1"; }
+sim puertas 0; empareja dos "Celular de prueba"; hook ajustes:0 4
+ORD=$(wc -l < "$OUT/registro.txt")
+espera_por 'oye estado .*"puertas": \[\]' "$OUT/movil.txt" 15; mira $? "el celular recibe cómo está el carro"
+sim puertas 128 4; espera_por 'oye estado .*"puertas": \["conductor"\]' "$OUT/movil.txt" 8; mira $? "se abre una puerta y le llega"; sim puertas 0 3
+espera_por 'oye musica .*"titulo"' "$OUT/movil.txt" 8; mira $? "le llega la canción"
+adb logcat -c; dile 'destino {"lat":4.7,"lon":-74.1,"texto":"Sitio inventado","titulo":"Prueba"}' 5; foto movil-destino 0; pidio 'waze://?ll=4.700000,-74.100000&navigate=yes' && oyo 'oye listo'; mira $? "un destino se abre en Waze"
+hook ventana:info 3; [ "$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'abierta=[a-z]+' | tail -1)" = abierta=true ]; mira $? "y Waze sigue en su ventana"
+adb logcat -c; dile 'destino {"texto":"Calle inventada 1 # 2-3"}' 5; pidio 'waze://?q=Calle%20inventada%201%20%23%202-3&navigate=yes'; mira $? "una dirección escrita también"
+dile 'destino {"lat":400,"lon":2}'; oyo 'oye no .*sin lugar'; mira $? "uno sin lugar se rechaza"
+adb logcat -c; sim marcha 1 2; dile 'destino {"lat":4.6,"lon":-74.2,"texto":"x"}' 4; ! pidio 'waze://?ll=4.600000'; mira $? "en reversa no se abre nada"; sim marcha 0 4; pidio 'waze://?ll=4.600000'; mira $? "y al quitarla, sí"
+vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE 'volume is [0-9]+' | grep -oE '[0-9]+'; }
+V=$(vol); dile 'volumen {"paso":-1}'; W=$(vol); [ -n "$V" ] && [ "$W" = $((V-1)) ]; mira $? "volumen: un paso menos ($V a $W)"; dile 'volumen {"paso":1}'; dile 'volumen {"paso":50}'; oyo 'oye no .*paso' && [ "$(vol)" = "$V" ]; mira $? "volumen: solo de a un paso"
+adb logcat -c; dile 'musica {"orden":"siguiente"}'; oyo 'oye listo' && adb logcat -d -s TWSIM:I | grep -q 'llega al celular: 25'; mira $? "música: siguiente"
+dile 'reunion {"app":"Zoom","titulo":"Reunión inventada","activa":true}'; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[1, Zoom, Reunión inventada\]'; mira $? "el nombre de la reunión queda para StradaCaller"
+dile 'mensaje {"id":"1","app":"x","de":"y","texto":"z"}'; oyo 'oye no .*todavia no'; mira $? "lo que falta lo dice"
+dile 'seguros {"abrir":true}'; dile 'carro {"orden":"luces"}'; ! oyo 'oye (listo|no)'; mira $? "una orden inventada al carro se ignora"
+hook movil-andar 2; hook movil-andar:otro 2; hook movil-andar:otro 2
+adb shell input keyevent KEYCODE_SLEEP; sleep 4; grep -q 'oye apagando .*"estado"' "$OUT/movil.txt" && [ "$(grep -c 'oye viaje' "$OUT/movil.txt")" -ge 3 ]; mira $? "al apagarse la pantalla manda los viajes y el estado"; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5
+[ "$(grep 'oye viaje' "$OUT/movil.txt" | grep -oE '"id": "[0-9a-f]+"' | sort -u | wc -l)" = 3 ] && grep -q 'oye viaje .*"km": 4.4, "minutos": 12' "$OUT/movil.txt"; mira $? "tres viajes, 4,4 km y 12 min"
+hook ajustes:0 4; dile 'prestado {"si":true}' 6; foto movil-prestado 0; hook ajustes:1 3; pagina "el celular presta el carro" "El carro está prestado|Se quita desde su celular" "Terminar con el PIN"
+dile 'destino {"lat":4.5,"lon":-74.0}'; oyo 'oye no .*prestado'; mira $? "prestado no recibe destinos"
+hook prestado:andar 2; dile 'prestado {"si":false}' 8; foto movil-devuelto 0; oyo 'oye resumenPrestado .*"km": 12.6, "minutos": 33, "viajes": 2'; mira $? "el celular lo termina y recibe el resumen"; adb shell input keyevent BACK; sleep 2
+! tail -n +$((ORD+1)) "$OUT/registro.txt" | grep 'al carro' | grep -qv 'al carro 0x83'; mira $? "nada de esto le mandó una orden al carro"
+pkill -f movil-falso.py; exec 7>&-; sleep 3; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[0, , \]'; mira $? "al irse el celular se borra la reunión"
+hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; texto "Celular de prueba" 3; texto Quitar 4; vivo "funciones de StradaMobile"

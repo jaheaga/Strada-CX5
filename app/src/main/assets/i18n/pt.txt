@@ -2702,3 +2702,6 @@ No se registró ningún recorrido.	Nenhum percurso foi registrado.
 Andando	Rodando
 Viajes	Viagens
 Carro prestado	Carro emprestado
+Destino del celular	Destino do celular
+un punto en el mapa	um ponto no mapa
+Esa app no pudo abrir el destino	Esse app não conseguiu abrir o destino

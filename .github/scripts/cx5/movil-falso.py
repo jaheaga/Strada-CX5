@@ -30,6 +30,7 @@ def sirve(s):
     while True:
         m = json.loads(AESGCM(inn).decrypt(struct.pack('>IQ', 0, got), trama(s), None)); got += 1
         if m['t'] != 'vivo': dice('oye', m['t'], json.dumps(m['d'], ensure_ascii=False, sort_keys=True))
+        if m['t'] in ('viaje', 'resumenPrestado') and '--sordo' not in sys.argv: dame('listo', {'n': m['n']})
 def teclas():
     for r in sys.stdin:
         t, _, d = r.strip().partition(' ')

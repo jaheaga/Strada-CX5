@@ -157,7 +157,7 @@ public class Main extends Activity {
     int settingsCat = -1;
     TextView timeTv, dateTv, greetTv, speedTv, gpsTv, aaBtnTv, aaSubTv, trackTv, artistTv, carTv, chipTv;
     NowPlaying nowPlaying;
-    private Boolean playingState;
+    Boolean playingState;
     TextView sourceTv, timePosTv, mapTagTv, cpSubTv;
     private View mapTagBox, navSearchBtn, navHud, navLaneBox, topNavPill;
     private Nav.ManeuverView navTurnIc, topNavIc;
@@ -171,7 +171,7 @@ public class Main extends Activity {
     static final int SDK = android.os.Build.VERSION.SDK_INT;
     PlayerArt playerArt;
     // estado de la pista
-    private String curTitle, curArtist, curSource;
+    String curTitle, curArtist; private String curSource;
     Bitmap curArt;
     /** Canción cuya carátula de internet ya se pidió (clave de CoverFetch): no se pide dos veces. */
     private String coverAsked;
@@ -6867,7 +6867,7 @@ public class Main extends Activity {
         } catch (Throwable e) { return "Volumen de Android: " + e; }
     }
 
-    private void cardsVolume(int dir) {
+    void cardsVolume(int dir) {
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             int was = am.getStreamVolume(AudioManager.STREAM_MUSIC);
@@ -7168,7 +7168,7 @@ public class Main extends Activity {
     /** Lo quiere ver el usuario (aunque ahora esté escondida por un diálogo) y lo que Android está mostrando. */
     boolean winWant, winShown, winStarted, winHeld;
     private String winLast;                 // la app que está en la ventana
-    private android.graphics.Rect winSent;
+    android.graphics.Rect winSent;
     long winAt; private long winOtherAt, winTouchAt;
     private int winFails, winOpens;
     private FrameLayout winBtn;
@@ -7176,7 +7176,7 @@ public class Main extends Activity {
     private int winForm = -1;
 
     /** La app elegida para el mapa del inicio, o null (el mapa de StradaOS). */
-    private String winPkg() {
+    String winPkg() {
         String p = prefs.getString("map_home", "");
         return p.length() > 0 && installed(p) ? p : null;
     }
@@ -7228,7 +7228,7 @@ public class Main extends Activity {
         winLook();
     }
 
-    private int winForm() {
+    int winForm() {
         if (winForm < 0) winForm = !MapWin.feature(this) && (android.os.Build.MANUFACTURER + android.os.Build.BRAND).toLowerCase(java.util.Locale.US).matches(".*(huawei|honor).*")
             ? MapWin.HUAWEI : MapWin.FREE;
         return winForm;
@@ -14754,7 +14754,7 @@ public class Main extends Activity {
         "net.osmand", "net.osmand.plus", "app.organicmaps", "com.mapswithme.maps.pro", "com.here.app.maps", "ru.yandex.yandexnavi",
         "com.huawei.maps.app", "cz.seznam.mapy", "com.tomtom.gplay.navapp", "com.navitel", "com.magicearth.app"};
 
-    private String firstInstalled(String[] pkgs) {
+    String firstInstalled(String[] pkgs) {
         for (String p : pkgs) if (getPackageManager().getLaunchIntentForPackage(p) != null) return p;
         return null;
     }
@@ -15167,7 +15167,7 @@ public class Main extends Activity {
         startRouteWithStops(stops, dest, false);
     }
 
-    private void searchNav(String query, final boolean insertActive, final boolean asStop) {
+    void searchNav(String query, final boolean insertActive, final boolean asStop) {
         final String q = query == null ? "" : query.trim();
         if (q.length() == 0) { toast("Escribe una dirección o lugar"); return; }
         toast("Buscando…");
@@ -15229,7 +15229,7 @@ public class Main extends Activity {
             .show();
     }
 
-    private void startInternalNav(final Nav.Place dest) {
+    void startInternalNav(final Nav.Place dest) {
         List<Nav.Place> stops = new ArrayList<Nav.Place>(pendingStops.size() + 1);
         stops.addAll(pendingStops);
         stops.add(dest);

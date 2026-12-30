@@ -2678,3 +2678,6 @@ No se registró ningún recorrido.	Nie zapisano żadnej jazdy.
 Andando	Jazda
 Viajes	Przejazdy
 Carro prestado	Auto pożyczone
+Destino del celular	Cel z telefonu
+un punto en el mapa	punkt na mapie
+Esa app no pudo abrir el destino	Ta aplikacja nie mogła otworzyć celu

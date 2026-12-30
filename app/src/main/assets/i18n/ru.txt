@@ -2700,3 +2700,6 @@ No se registró ningún recorrido.	Поездок не записано.
 Andando	В пути
 Viajes	Поездки
 Carro prestado	Машина одолжена
+Destino del celular	Место с телефона
+un punto en el mapa	точка на карте
+Esa app no pudo abrir el destino	Это приложение не смогло открыть место

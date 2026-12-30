@@ -2699,3 +2699,6 @@ No se registró ningún recorrido.	Tiada perjalanan direkodkan.
 Andando	Memandu
 Viajes	Perjalanan
 Carro prestado	Kereta dipinjamkan
+Destino del celular	Destinasi dari telefon
+un punto en el mapa	satu titik pada peta
+Esa app no pudo abrir el destino	Aplikasi itu tidak dapat membuka destinasi

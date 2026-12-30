@@ -2699,3 +2699,6 @@ No se registró ningún recorrido.	لم يُسجَّل أي سير.
 Andando	السير
 Viajes	الرحلات
 Carro prestado	سيارة معارة
+Destino del celular	وجهة من الهاتف
+un punto en el mapa	نقطة على الخريطة
+Esa app no pudo abrir el destino	تعذّر على هذا التطبيق فتح الوجهة

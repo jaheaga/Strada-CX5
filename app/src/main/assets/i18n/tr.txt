@@ -2701,3 +2701,6 @@ No se registró ningún recorrido.	Hiç sürüş kaydedilmedi.
 Andando	Sürüş
 Viajes	Yolculuklar
 Carro prestado	Araba ödünçte
+Destino del celular	Telefondan gelen hedef
+un punto en el mapa	haritada bir nokta
+Esa app no pudo abrir el destino	Bu uygulama hedefi açamadı

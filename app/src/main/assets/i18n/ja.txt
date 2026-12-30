@@ -2703,3 +2703,6 @@ No se registró ningún recorrido.	走行の記録はありません。
 Andando	走行時間
 Viajes	走行回数
 Carro prestado	貸出中
+Destino del celular	スマホからの目的地
+un punto en el mapa	地図上の地点
+Esa app no pudo abrir el destino	このアプリでは目的地を開けませんでした

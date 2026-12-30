@@ -2699,3 +2699,6 @@ No se registró ningún recorrido.	Nessun percorso registrato.
 Andando	In marcia
 Viajes	Viaggi
 Carro prestado	Auto in prestito
+Destino del celular	Destinazione dal telefono
+un punto en el mapa	un punto sulla mappa
+Esa app no pudo abrir el destino	Quell'app non ha potuto aprire la destinazione

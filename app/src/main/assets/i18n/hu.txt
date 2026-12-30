@@ -2684,3 +2684,6 @@ No se registró ningún recorrido.	Nem rögzítettünk utat.
 Andando	Menetidő
 Viajes	Utak
 Carro prestado	Autó kölcsönben
+Destino del celular	Úti cél a telefonról
+un punto en el mapa	egy pont a térképen
+Esa app no pudo abrir el destino	Ez az alkalmazás nem tudta megnyitni az úti célt

@@ -13,11 +13,11 @@ import android.net.Uri;
  * está puesta la reversa, por si su servicio arranca con ella ya puesta.
  * content://[paquete].tema/claro: una fila con «claro». content://[paquete].tema/reversa: una fila con «sabida» y «reversa»
  * (1 o 0; sin saberse, las dos en 0; ver ReversaSabida). content://[paquete].tema/prestado: una fila con «prestado» (1 = esconder
- * contactos, recientes y fotos). No entrega nada más, no se puede escribir y solo la leen apps
+ * contactos, recientes y fotos). content://[paquete].tema/reunion: una fila con «activa», «app» y «titulo», lo que dice StradaMobile. No entrega nada más, no se puede escribir y solo la leen apps
  * firmadas con la misma llave (permiso [paquete].permission.TEMA). Avisa con notifyChange cuando cambia.
  */
 public class TemaProvider extends ContentProvider {
-    private static final String COLUMN = "claro", REVERSE = "reversa", LENT = "prestado", FILE = "tema";
+    private static final String COLUMN = "claro", REVERSE = "reversa", LENT = "prestado", MEETING = "reunion", FILE = "tema";
 
     /** Lo llama Main cada vez que decide el tema. Se guarda para contestar bien aunque la pantalla no se haya abierto. */
     static void shown(Context c, boolean light) {
@@ -27,6 +27,8 @@ public class TemaProvider extends ContentProvider {
         p.edit().putInt(COLUMN, now).apply();
         changed(c, COLUMN);
     }
+
+    static void meetingChanged(Context c) { changed(c, MEETING); }
 
     /** Empezó o terminó «Presté el carro». */
     static void lentChanged(Context c) { changed(c, LENT); }
@@ -53,6 +55,9 @@ public class TemaProvider extends ContentProvider {
         } else if (LENT.equals(u.getLastPathSegment())) {
             r = new MatrixCursor(new String[]{LENT}, 1);
             r.addRow(new Object[]{Prestado.on(getContext()) ? 1 : 0});
+        } else if (MEETING.equals(u.getLastPathSegment())) {
+            r = new MatrixCursor(new String[]{"activa", "app", "titulo"}, 1);
+            r.addRow(MovilReunion.row());
         } else return null;
         r.setNotificationUri(getContext().getContentResolver(), u);
         return r;

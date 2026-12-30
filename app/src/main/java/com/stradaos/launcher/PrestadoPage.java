@@ -57,7 +57,7 @@ final class PrestadoPage {
         PinPad.ask(m, "PIN para terminar", "Escoge cuatro números", new PinPad.Done() { public String pin(String pin) {
             if (first[0] == null) { first[0] = pin; return I18n.t("Escríbelo otra vez"); }
             if (!first[0].equals(pin)) { first[0] = null; return I18n.t("No coinciden. Escoge cuatro números"); }
-            if (!Prestado.start(m, pin)) { m.toast("No se pudo empezar"); return null; }
+            if (!Prestado.start(m, pin, MovilConexion.connected())) { m.toast("No se pudo empezar"); return null; }
             changed(m);
             m.toast("El carro quedó prestado");
             return null;
@@ -93,6 +93,8 @@ final class PrestadoPage {
         m.pendingStops.clear();
         m.stopInternalNav();
         CarTrip.reset(m.prefs);
+        MovilViajes.cut();
+        m.carLinks.estado.again();
         m.rebuild();
     }
 

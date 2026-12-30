@@ -47,7 +47,10 @@ final class Prestado {
     // ── empezar y terminar ──
 
     /** pin: null solo si lo pidió el celular emparejado; entonces solo él lo termina. */
-    static synchronized boolean start(Context c, String pin) {
+    static boolean start(Context c, String pin) { return start(c, pin, null); }
+
+    /** phone: el celular emparejado que estaba conectado, para darle el resumen; o el que lo pidió. */
+    static synchronized boolean start(Context c, String pin, String phone) {
         if (on(c) || pin != null && !valid(pin)) return false;
         SharedPreferences.Editor e = p.edit().clear();
         if (pin != null) {
@@ -58,6 +61,7 @@ final class Prestado {
             e.putString("salt", hex(salt)).putString("pin", h);
         }
         meters = 0; ms = 0; trips = 0;
+        if (phone != null) e.putString("phone", phone);
         if (!e.putBoolean("on", true).putLong("from", System.currentTimeMillis()).commit()) return false;
         on = true;
         TemaProvider.lentChanged(c);
@@ -90,13 +94,20 @@ final class Prestado {
         return Math.max(0, hold - (now - at));
     }
 
+    /** Un celular puede terminar lo que él empezó y lo que se empezó con PIN. Lo de otro celular, solo si ese ya no está emparejado. */
+    static synchronized boolean canEnd(Context c, String phone) {
+        String by = p == null ? null : p.getString("phone", null);
+        return !byPhone(c) || phone.equals(by) || by == null || !MovilClaves.has(c, by);
+    }
+
     static synchronized boolean byPhone(Context c) { return on(c) && p.getString("pin", null) == null; }
 
     /** Termina sin PIN: solo lo llaman tryPin y, cuando exista, el celular emparejado ya identificado. */
     static synchronized void end(Context c) {
         if (!on(c)) return;
-        p.edit().clear()
-            .putLong("lastFrom", p.getLong("from", 0)).putLong("lastTo", System.currentTimeMillis())
+        SharedPreferences.Editor e = p.edit().clear();
+        if (p.contains("phone")) e.putString("lastPhone", p.getString("phone", null));
+        e.putBoolean("lastTell", true).putLong("lastFrom", p.getLong("from", 0)).putLong("lastTo", System.currentTimeMillis())
             .putFloat("lastM", (float) meters).putLong("lastMs", ms).putInt("lastTrips", trips).putBoolean("lastNew", true).commit();
         on = false;
         TemaProvider.lentChanged(c);
@@ -128,6 +139,20 @@ final class Prestado {
         open(c);
         if (on || !p.getBoolean("lastNew", false)) return null;
         p.edit().putBoolean("lastNew", false).apply();
+        return last();
+    }
+
+    /** El resumen que falta contarle a ese celular; null si no hay o es de otro. */
+    static synchronized Summary summaryFor(Context c, String phone) {
+        open(c);
+        if (on || !p.getBoolean("lastTell", false)) return null;
+        String of = p.getString("lastPhone", null);
+        return of == null || of.equals(phone) || !MovilClaves.has(c, of) ? last() : null;
+    }
+
+    static synchronized void summaryTold(Context c) { open(c); p.edit().remove("lastTell").apply(); }
+
+    private static Summary last() {
         Summary s = new Summary();
         s.from = p.getLong("lastFrom", 0); s.to = p.getLong("lastTo", 0);
         s.km = p.getFloat("lastM", 0) / 1000; s.ms = p.getLong("lastMs", 0); s.trips = p.getInt("lastTrips", 0);

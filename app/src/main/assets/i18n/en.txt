@@ -2703,3 +2703,6 @@ No se registró ningún recorrido.	No driving was recorded.
 Andando	Driving
 Viajes	Trips
 Carro prestado	Car on loan
+Destino del celular	Destination from the phone
+un punto en el mapa	a point on the map
+Esa app no pudo abrir el destino	That app couldn't open the destination

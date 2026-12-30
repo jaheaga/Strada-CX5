@@ -5,6 +5,7 @@ import android.net.DhcpInfo;
 import android.net.wifi.WifiManager;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.KeyEvent;
 
 import org.json.JSONObject;
 
@@ -16,6 +17,8 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
     private static Movil one;
     /** Cambió la conexión o la lista de celulares; en el hilo de la pantalla. */
     static Runnable onChange;
+    /** La pantalla abierta, o null. */
+    static Main screen;
 
     private final Context c;
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -31,6 +34,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         Context app = c.getApplicationContext();
         if (one == null) one = new Movil(app);
         MovilConexion.oyente = one;
+        if (!MovilClaves.all(app).isEmpty()) MovilViajes.open(app);
         String v = "";
         try { v = app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName; } catch (Exception ignored) { }
         MovilConexion.start(app, one, v);
@@ -57,9 +61,60 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
 
     // ── lo que llega ──
 
-    public String[] funciones() { return new String[0]; }
+    public String[] funciones() { return new String[]{"destino", "musica", "volumen", "reunion", "prestado", "estado", "viaje"}; }
 
-    public void mensaje(String id, String t, long n, JSONObject d) { }
+    /**
+     * Todo lo que puede pedir un celular está aquí: abrir un destino, la música, el volumen, el nombre de una reunión y prestar el
+     * carro. Ninguna de estas llega al carro, y no se debe agregar una que llegue.
+     */
+    public void mensaje(final String id, final String t, final long n, final JSONObject d) {
+        h.post(new Runnable() { public void run() {
+            String no;
+            try { no = act(id, t, d); } catch (RuntimeException e) { Guard.log("StradaMobile, " + t + ": " + e); no = "fallo"; }
+            if (IGNORED.equals(no)) return;
+            try { MovilConexion.send(no == null ? "listo" : "no", no == null ? new JSONObject().put("n", n) : new JSONObject().put("n", n).put("razon", no), null); }
+            catch (org.json.JSONException ignored) { }
+        } });
+    }
 
-    public void cambio() { h.post(new Runnable() { public void run() { if (onChange != null) onChange.run(); } }); }
+    private static final String IGNORED = "?";
+
+    /** null = hecho; si no, la razón. */
+    private String act(String id, String t, JSONObject d) {
+        if ("reunion".equals(t)) { MovilReunion.set(c, d.optBoolean("activa"), MovilConexion.clean(d.optString("app", "")), MovilConexion.clean(d.optString("titulo", ""), 120)); return null; }
+        if ("mensaje".equals(t) || "archivo".equals(t)) return "todavia no";
+        boolean known = "destino".equals(t) || "musica".equals(t) || "volumen".equals(t) || "prestado".equals(t);
+        if (!known) return IGNORED;
+        Main m = screen;
+        if (m == null || m.isFinishing()) return "pantalla cerrada";
+        if ("prestado".equals(t)) return lend(m, id, d.optBoolean("si"));
+        if ("volumen".equals(t)) { int by = d.optInt("paso"); if (by != 1 && by != -1) return "paso"; m.cardsVolume(by); return null; }
+        if ("musica".equals(t)) return music(m, d.optString("orden"));
+        if (Prestado.on(m)) return "prestado";
+        MovilDestino.Place p = MovilDestino.read(d);
+        return p == null ? "sin lugar" : MovilDestino.open(m, p);
+    }
+
+    /** El botón de la tarjeta es uno solo para sonar y pausar: si ya está como se pide, no se toca. */
+    private static String music(Main m, String order) {
+        int key = "siguiente".equals(order) ? KeyEvent.KEYCODE_MEDIA_NEXT : "anterior".equals(order) ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
+        if (key == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
+            boolean play = "play".equals(order);
+            if (!play && !"pausa".equals(order)) return "orden";
+            if (m.playingState == null ? !play : m.playingState == play) return m.playingState == null ? "no se sabe si suena" : null;
+        }
+        m.mediaClick(key).onClick(null);
+        return null;
+    }
+
+    private static String lend(Main m, String id, boolean on) {
+        if (on == Prestado.on(m)) return null;
+        if (on ? !Prestado.start(m, null, id) : !Prestado.canEnd(m, id)) return on ? "no se pudo" : "lo presto otro celular";
+        if (!on) Prestado.end(m);
+        PrestadoPage.changed(m);
+        if (!on) PrestadoPage.summary(m);
+        return null;
+    }
+
+    public void cambio() { h.post(new Runnable() { public void run() { if (MovilConexion.connected() == null) MovilReunion.set(c, false, "", ""); else MovilViajes.open(c); if (onChange != null) onChange.run(); } }); }
 }

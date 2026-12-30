@@ -2699,3 +2699,6 @@ No se registró ningún recorrido.	Aucun trajet enregistré.
 Andando	En route
 Viajes	Trajets
 Carro prestado	Voiture prêtée
+Destino del celular	Destination du téléphone
+un punto en el mapa	un point sur la carte
+Esa app no pudo abrir el destino	Cette appli n'a pas pu ouvrir la destination

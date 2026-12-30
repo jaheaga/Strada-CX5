@@ -60,6 +60,7 @@ final class CarTrip {
         movedAt = now;
         m += meters;
         Prestado.rode(meters, ms - before, fresh);
+        if (!Prestado.on()) MovilViajes.rode(meters, ms - before, fresh, MovilConexion.connected(), System.currentTimeMillis());
         if (now - savedAt < 20000) return;
         savedAt = now;
         p.edit().putFloat("car_trip_m", (float) m).putLong("car_trip_ms", ms).putLong("car_trip_at", System.currentTimeMillis()).apply();
