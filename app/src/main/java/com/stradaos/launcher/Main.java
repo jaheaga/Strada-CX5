@@ -18673,6 +18673,8 @@ public class Main extends Activity {
     FrameLayout rootBox() { return root; }
     float uiScale() { return uiS; }
     void leaveSettings() { closeSettings(); }
+    void leaveDrawer() { closeDrawer(); }
+    void endRoute() { pendingStops.clear(); stopInternalNav(); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
