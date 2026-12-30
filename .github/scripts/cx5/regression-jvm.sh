@@ -300,16 +300,20 @@ public class Check {
   ReversaSabida.message(true,true);ReversaSabida.awake();ok("reverse noticed while waking survives the screen on",ReversaSabida.state()==ReversaSabida.ON&&told[0]==5);
   ReversaSabida.message(true,false);ok("and «out» after the screen on is believed",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==6);
   ReversaSabida.forget();ReversaSabida.awake();ok("waking by itself says nothing",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==7);
-  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(Float.NaN,0,90,t0+i*1000,t0+i*1000+100);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(Float.NaN,0,10,90,t0+i*1000,t0+i*1000+100);
   ok("scanner alone never decides",ReversaSabida.state()==ReversaSabida.UNKNOWN);
-  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(0,t0+i*1000,90,t0+i*1000,t0+i*1000+100);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(0,t0+i*1000,10,90,t0+i*1000,t0+i*1000+100);
   ok("frozen scanner speed with the GPS stopped",ReversaSabida.state()==ReversaSabida.UNKNOWN);
-  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(90,t0+i*1000,0,t0+i*1000,t0+i*1000+100);
+  t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(90,t0+i*1000,10,0,t0+i*1000,t0+i*1000+100);
   ok("GPS and scanner must agree",ReversaSabida.state()==ReversaSabida.UNKNOWN);
-  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,58,t0+i*1000,t0+i*1000+100);
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,10,58,t0+i*1000,t0+i*1000+100);
   ok("both agree",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==8);ReversaSabida.forget();ReversaSabida.awake();
-  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,0,t0-60000,t0+i*1000+100);
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,10,0,t0-60000,t0+i*1000+100);
   ok("GPS alone, with an old scanner reading",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake();told[0]=4;t0+=60000;
+  for(float acc:new float[]{0,-1,41,Float.NaN}){t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(60,t0+i*1000,acc,0,0,t0+i*1000+100);ok("GPS with accuracy "+acc+" does not decide",ReversaSabida.state()==ReversaSabida.UNKNOWN);}
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,40,0,0,t0+i*1000+100);ok("GPS at 40 m does",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake();
+  ReversaSabida.message(false,true);boolean k1=ReversaSabida.state()==ReversaSabida.ON;ReversaSabida.message(false,false);ok("0x020B on and off goes back to unknown, awake",k1&&ReversaSabida.state()==ReversaSabida.UNKNOWN&&!ReversaSabida.asleep());
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,10,0,0,t0+i*1000+100);ok("and driving settles it again",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake();told[0]=4;t0+=60000;
   ReversaSabida.speed(60,t0+20000,t0+20100);ok("one reading after waking is not enough",ReversaSabida.state()==ReversaSabida.UNKNOWN);
   ReversaSabida.message(true,true);ReversaSabida.forget();ok("reverse is also forgotten",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==6);
   Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);

@@ -22,6 +22,7 @@ final class CuidaLlamadas implements Runnable {
     private long sentAt = -MIN;
     private boolean on;
     private static boolean told, ready;
+    private static CuidaLlamadas current;   // la de la pantalla que hay
 
     CuidaLlamadas(Main m) { this.m = m; }
 
@@ -35,6 +36,8 @@ final class CuidaLlamadas implements Runnable {
         final Context app = c.getApplicationContext();
         ReversaSabida.onChange = new Runnable() { public void run() {
             TemaProvider.reverseChanged(app);
+            CuidaLlamadas now = current;   // se volvió a no saber con la pantalla encendida: a mirar otra vez la velocidad
+            if (now != null && ReversaSabida.state() == ReversaSabida.UNKNOWN && !ReversaSabida.asleep()) now.watch.run();
             send(app, ReversaSabida.state() != ReversaSabida.UNKNOWN);   // al olvidarla (pantalla apagada) no se abre a nadie, solo se cuenta
         } };
         try {
@@ -71,11 +74,12 @@ final class CuidaLlamadas implements Runnable {
     /** Con el escáner de demostración, ninguna. */
     private void look(long now) {
         if (Obd.running() && "demo".equals(m.prefs.getString("obd_addr", "demo"))) return;
-        ReversaSabida.speeds(m.gpsKmh(), m.gpsAt(), Obd.SPEED.value, Obd.SPEED.has() ? Obd.SPEED.at : 0, now);
+        ReversaSabida.speeds(m.gpsKmh(), m.gpsAt(), m.gpsAccuracy(), Obd.SPEED.value, Obd.SPEED.has() ? Obd.SPEED.at : 0, now);
     }
 
     void start() {
         on = true;
+        current = this;
         setUp(m);
         IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_ON);
         f.addAction(Intent.ACTION_SCREEN_OFF);
@@ -86,6 +90,7 @@ final class CuidaLlamadas implements Runnable {
 
     void stop() {
         on = false;
+        if (current == this) current = null;
         m.h.removeCallbacks(watch);
         m.h.removeCallbacks(this);
         try { m.unregisterReceiver(screen); } catch (Throwable ignored) { }

@@ -16,7 +16,7 @@ final class ReversaSabida {
     private ReversaSabida() { }
 
     static final int UNKNOWN = 0, OFF = 1, ON = 2;
-    private static final float FAST = 30;
+    private static final float FAST = 30, ACCURATE = 40;
     private static final long FOR = 5000, FRESH = 2000, GAP = 3500;
     private static final int READINGS = 3;
     private static boolean heard, said, other, moved, asleep;
@@ -39,9 +39,11 @@ final class ReversaSabida {
 
     /**
      * Las dos velocidades y cuándo llegó cada una (0 = nunca). Hace falta la del GPS: un escáner congelado repite la última como si
-     * fuera nueva. Si el escáner también está fresco, vale la menor: tienen que estar de acuerdo.
+     * fuera nueva. Si el escáner también está fresco, vale la menor: tienen que estar de acuerdo. La del GPS cuenta con un error de
+     * 40 m o menos; si no dice cuánto («accuracy» en 0), no cuenta.
      */
-    static void speeds(float gps, long gpsAt, float scanner, long scannerAt, long now) {
+    static void speeds(float gps, long gpsAt, float accuracy, float scanner, long scannerAt, long now) {
+        if (!(accuracy > 0 && accuracy <= ACCURATE)) return;
         boolean both = scannerAt > 0 && now - scannerAt < FRESH;
         speed(both ? Math.min(gps, scanner) : gps, gpsAt, now);
     }
@@ -63,6 +65,8 @@ final class ReversaSabida {
         readings = 0;
         settle();
     }
+
+    static boolean asleep() { return asleep; }
 
     /** La pantalla se encendió: desde aquí se cree todo otra vez. */
     static void awake() { asleep = false; readings = 0; }

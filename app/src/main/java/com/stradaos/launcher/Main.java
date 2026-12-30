@@ -15690,6 +15690,7 @@ public class Main extends Activity {
             if (!validLoc(l)) return;   // 0,0 sin señal (#37): cuenta como «sin GPS»
             lastFix = SystemClock.elapsedRealtime();
             lastFixAny = lastFix;
+            lastAccuracy = l.hasAccuracy() ? l.getAccuracy() : 0;   // fork
             setGps(true, l.hasSpeed() ? l.getSpeed() * 3.6f : 0);
             feedMap(l);
             sunSpot(l.getLatitude(), l.getLongitude());
@@ -15785,6 +15786,8 @@ public class Main extends Activity {
 
     private float lastKmh;
     private boolean lastOk;
+    private float lastAccuracy;
+    float gpsAccuracy() { return lastAccuracy; }       // fork: su error, en metros (0 = no lo dijo)
     float gpsKmh() { return lastKmh; }                 // fork: la última lectura del GPS
     long gpsAt() { return lastOk ? lastFix : 0; }      // fork: y cuándo llegó (0 = sin GPS)
 
