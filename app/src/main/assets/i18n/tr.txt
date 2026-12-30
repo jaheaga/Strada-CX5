@@ -33,7 +33,7 @@ Restablecer ({})	Sıfırla ({})
 Botón restablecido	Düğme sıfırlandı
 Cerrar	Kapat
 Cerrar  ✕	Kapat  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOS işlevleri (Müzik, Navigasyon, Android Auto…)
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  StradaAuto işlevleri (Müzik, Navigasyon, Android Auto…)
 ¿Qué abre el botón {}?	{} düğmesi ne açıyor?
 Función del botón {}	{} düğmesinin işlevi
 Nombre del botón {} (vacío = el de la app)	{} düğmesinin adı (boş = uygulamanın adı)
@@ -49,7 +49,7 @@ Buenas tardes	İyi günler
 Buenas noches	İyi akşamlar
 Diagnóstico del reproductor	Oynatıcı teşhisi
 Accesibilidad	Erişilebilirlik
-Activa «Carátula de Android Auto» (StradaOS)	«Android Auto albüm kapağı»nı açın (StradaOS)
+Activa «Carátula de Android Auto» (StradaAuto)	«Android Auto albüm kapağı»nı açın (StradaAuto)
 No se pudo abrir Accesibilidad	Erişilebilirlik açılamadı
 Activa «Pista actual de AA» en Open Headunit	Open Headunit'te «AA geçerli parça»yı açın
 «Ninguna aplic. funciona con este accesorio USB»	«Bu USB aksesuarıyla hiçbir uygulama çalışmıyor»
@@ -389,20 +389,20 @@ Tormenta	Fırtına
 Mapa en vivo apagado	Canlı harita kapalı
 Rendimiento	Performans
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Ekran yavaşsa kapatın: süs amaçlı bir harita kalır ve hız göstergesi çalışmaya devam eder
-StradaOS aún no es tu pantalla de inicio	StradaOS henüz ana ekranınız değil
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Bu yüzden arabayı çalıştırınca veya Ana ekran'a dokununca fabrika menüsü görünür.\n\n«Şimdi ayarla»ya dokunun, StradaOS'u seçin ve ardından «Her zaman»ı seçin.
+StradaAuto aún no es tu pantalla de inicio	StradaAuto henüz ana ekranınız değil
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	Bu yüzden arabayı çalıştırınca veya Ana ekran'a dokununca fabrika menüsü görünür.\n\n«Şimdi ayarla»ya dokunun, StradaAuto'yu seçin ve ardından «Her zaman»ı seçin.
 Fijar ahora	Şimdi ayarla
 Ahora no	Şimdi değil
 No volver a preguntar	Bir daha sorma
-Elige StradaOS y toca «Siempre»	StradaOS'u seçin ve «Her zaman»a dokunun
-Listo: StradaOS es tu pantalla de inicio	Tamam: StradaOS artık ana ekranınız
-Fijar StradaOS a mano	StradaOS'u elle ayarla
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Bazı ekranlar seçim listesini göstermez. Şöyle deneyin:\n\n1. Ekranın Ana ekran düğmesine (ev simgesi) dokunun. Hangi uygulamanın kullanılacağını sorarsa StradaOS → Her zaman seçin.\n2. Sormuyorsa: ekranın ayarlarında Uygulamalar → Varsayılan uygulamalar → Ana ekran (veya «Ana uygulama») bölümünü bulun ve StradaOS'u seçin.\n3. Android 10 veya daha yenide, ekranın fabrika modundan («Launcher», «Arayüz» veya «UI») seçmeyin: bazı markalarda bu, diğer uygulamaların açılamamasına yol açar. Android 4 ile 9 arasında bu seçeneği kullanabilirsiniz.\n\nEkranınız açılışta her zaman fabrika menüsüne dönüyorsa Ayarlar → Sistem bölümünde «StradaOS'u açılışta aç»ı etkinleştirin.
+Elige StradaAuto y toca «Siempre»	StradaAuto'yu seçin ve «Her zaman»a dokunun
+Listo: StradaAuto es tu pantalla de inicio	Tamam: StradaAuto artık ana ekranınız
+Fijar StradaAuto a mano	StradaAuto'yu elle ayarla
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	Bazı ekranlar seçim listesini göstermez. Şöyle deneyin:\n\n1. Ekranın Ana ekran düğmesine (ev simgesi) dokunun. Hangi uygulamanın kullanılacağını sorarsa StradaAuto → Her zaman seçin.\n2. Sormuyorsa: ekranın ayarlarında Uygulamalar → Varsayılan uygulamalar → Ana ekran (veya «Ana uygulama») bölümünü bulun ve StradaAuto'yu seçin.\n3. Android 10 veya daha yenide, ekranın fabrika modundan («Launcher», «Arayüz» veya «UI») seçmeyin: bazı markalarda bu, diğer uygulamaların açılamamasına yol açar. Android 4 ile 9 arasında bu seçeneği kullanabilirsiniz.\n\nEkranınız açılışta her zaman fabrika menüsüne dönüyorsa Ayarlar → Sistem bölümünde «StradaAuto'yu açılışta aç»ı etkinleştirin.
 Pantalla de inicio	Ana ekran
 La que aparece al encender y al tocar Inicio	Açılışta ve Ana ekran'a dokununca görünen ekran
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	Başka · değiştirmek için dokunun
-Abrir StradaOS al encender	StradaOS'u açılışta aç
+Abrir StradaAuto al encender	StradaAuto'yu açılışta aç
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Her zaman fabrika menüsünde başlayan ekranlar için (Android 4-9)
 ¿La música Bluetooth se corta o no aparece?	Bluetooth müziği kesiliyor veya görünmüyor mu?
 Qué hacer en cada caso	Her durumda ne yapmalı
@@ -480,19 +480,19 @@ Apps ocultas: {}	Gizli uygulamalar: {}
 # 2.14: desinstalar desde el cajón
 Desinstalar	Kaldır
 # 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	StradaOS'tan çık
+Salir de StradaAuto	StradaAuto'dan çık
 Abrir el launcher de fábrica	Fabrika başlatıcısını aç
-Sale de StradaOS sin desinstalarlo	StradaOS'u kaldırmadan ondan çıkar
-Desactivar StradaOS	StradaOS'u devre dışı bırak
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Ekran StradaOS'ta kilitli kaldıysa: Android pencereleri olmadan kendini kapatır
-Desinstalar StradaOS	StradaOS'u kaldır
+Sale de StradaAuto sin desinstalarlo	StradaAuto'yu kaldırmadan ondan çıkar
+Desactivar StradaAuto	StradaAuto'yu devre dışı bırak
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	Ekran StradaAuto'da kilitli kaldıysa: Android pencereleri olmadan kendini kapatır
+Desinstalar StradaAuto	StradaAuto'yu kaldır
 Android pide confirmar	Android onay ister
 No encontré otra pantalla de inicio en este equipo	Bu cihazda başka bir ana ekran bulamadım
 ¿Cuál es el launcher de fábrica?	Hangisi fabrika başlatıcısı?
 No se pudo abrir	Açılamadı
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Başka bir ana ekran bulamadım: StradaOS bu cihazda devre dışı bırakılamaz
-¿Desactivar StradaOS?	StradaOS devre dışı bırakılsın mı?
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS artık ana ekran olmaz, açılışta açılmaz ve fabrika başlatıcısı geri gelir. Android onayı istemez, bu yüzden ekran kilitli kalsa bile işe yarar.\n\nDaha sonra yeniden kullanmak için: ekranın ayarlarından kaldırın ve tekrar kurun.
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	Başka bir ana ekran bulamadım: StradaAuto bu cihazda devre dışı bırakılamaz
+¿Desactivar StradaAuto?	StradaAuto devre dışı bırakılsın mı?
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaAuto artık ana ekran olmaz, açılışta açılmaz ve fabrika başlatıcısı geri gelir. Android onayı istemez, bu yüzden ekran kilitli kalsa bile işe yarar.\n\nDaha sonra yeniden kullanmak için: ekranın ayarlarından kaldırın ve tekrar kurun.
 Desactivar	Devre dışı bırak
 # 2.15: diseño del inicio
 Diseño del inicio	Ana ekran düzeni
@@ -882,7 +882,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	Ayarlar kaydedilemedi
 La copia está dañada o incompleta	Yedek bozuk veya eksik
 Abrir una app al encender	Açılışta bir uygulama aç
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS açılışta onu kısa süreliğine açar (örneğin radyoyu, çalmaya başlasın diye) ve ana ekrana döner
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaAuto açılışta onu kısa süreliğine açar (örneğin radyoyu, çalmaya başlasın diye) ve ana ekrana döner
 Copia de seguridad en un archivo (pantalla o USB)	Dosyaya yedekleme (ekran veya USB)
 en Android 10+ la carpeta se elige con el selector de archivos	Android 10+ sürümlerinde klasör dosya seçiciyle seçilir
 Diseño vertical	Dikey düzen
@@ -1238,7 +1238,7 @@ Motor, protocolo, panel y escaneo completo	Motor, protokol, panel ve tam tarama
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Eşleşmiş Bluetooth, Wi-Fi (IP ve port) veya denemek için sanal araç
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Tarayıcıyı StradaOS'tan çıkmadan eşleştirin (PIN 1234 veya 0000)
 Reconectar	Yeniden bağlan
-Conectar al iniciar StradaOS	StradaOS başlarken bağlan
+Conectar al iniciar StradaAuto	StradaAuto başlarken bağlan
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	Uyarılar başka bir uygulamadayken de çalışır (kalıcı bildirimle)
 Cómo conectar el escáner	Tarayıcı nasıl bağlanır
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. ELM327 tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.\n2. Bluetooth: 1234 veya 0000 PIN ile eşleştirin. Wi-Fi: üniteyi tarayıcının ağına bağlayın ve IP ile portu yazın (neredeyse her zaman 192.168.0.10:35000).\n3. Yukarıda «Tarayıcı» bölümünden seçin.
@@ -2231,12 +2231,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	«Diğer uygulama
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Her zaman fabrika menüsüyle açılan ekranlar için. Android 10 veya üzerinde «Diğer uygulamaların üzerinde göster» izni ister
 Para pantallas que siempre arrancan en su menú de fábrica	Her zaman fabrika menüsüyle açılan ekranlar için
 Volver a StradaAuto al tocar Inicio	Ana ekranda StradaAuto'ya dön
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	StradaOS Erişilebilirlik henüz açık değil: açmak için dokun
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	StradaOS başlatıcı olsa bile fabrika menüsüne dönen ekranlar için. StradaOS Erişilebilirlik özelliğini kullanır
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10'dan beri bir uygulama açılışta kendiliğinden ancak «Diğer uygulamaların üzerinde göster» izni varsa açılabilir. StradaOS bunu yalnızca bunun için kullanır.\n\nAçılan pencerede StradaOS'u bul ve etkinleştir.
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	StradaAuto Erişilebilirlik henüz açık değil: açmak için dokun
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	StradaAuto başlatıcı olsa bile fabrika menüsüne dönen ekranlar için. StradaAuto Erişilebilirlik özelliğini kullanır
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	Android 10'dan beri bir uygulama açılışta kendiliğinden ancak «Diğer uygulamaların üzerinde göster» izni varsa açılabilir. StradaAuto bunu yalnızca bunun için kullanır.\n\nAçılan pencerede StradaAuto'yu bul ve etkinleştir.
 Abrir el ajuste	Ayarı aç
 Esta pantalla no tiene ese ajuste	Bu ekranda o ayar yok
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Bazı ekranlar StradaOS başlatıcı olsa bile açılışta veya Ana ekrana dokunulduğunda fabrika menüsünü açar. Bununla, o menü göründüğünde StradaOS kendiliğinden geri gelir.\n\nBunu görmek için Android, StradaOS Erişilebilirlik özelliğini («Android Auto albüm kapağı») açmanı ister. Yazdıklarını okumaz, hiçbir şey kaydetmez veya göndermez. Fabrika menüsüne girmek için: Ayarlar → Sistem → Fabrika başlatıcısını aç.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Bazı ekranlar StradaAuto başlatıcı olsa bile açılışta veya Ana ekrana dokunulduğunda fabrika menüsünü açar. Bununla, o menü göründüğünde StradaAuto kendiliğinden geri gelir.\n\nBunu görmek için Android, StradaAuto Erişilebilirlik özelliğini («Android Auto albüm kapağı») açmanı ister. Yazdıklarını okumaz, hiçbir şey kaydetmez veya göndermez. Fabrika menüsüne girmek için: Ayarlar → Sistem → Fabrika başlatıcısını aç.
 Abrir Accesibilidad	Erişilebilirliği aç
 Pantalla TW (com.tw.bt): no aplica	TW ekranı (com.tw.bt): geçerli değil
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW ekranı (com.tw.bt): istek {} · bildirim {}
@@ -2435,9 +2435,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	{} ile harita tüm ekranı kaplar
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	Tam ekran harita ve üstünde sıvı cam. Beş sekmeli büyük bir panel: büyük kapak ve dalga şeklinde zaman çizgisiyle oynatıcı, bakımların, hava durumu, uygulamalarına on iki kısayol ve motor verileriyle hız. Parmağınla diğer tarafa al ya da gizle, her şey yeniden yerleşir. Altta yol hız sınırını gösteren çizgili hız göstergesi, yanda saatli uygulama çubuğu. Android 9 veya daha yenisinde haritanın yerinde Waze, Google Maps ya da başka bir uygulama da görebilirsin.
 Mapa del inicio	Ana ekran haritası
-Mapa de StradaOS	StradaOS haritası
+Mapa de StradaAuto	StradaAuto haritası
 Qué mapa se ve	Hangi harita görünsün
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	StradaOS haritası ya da açılışta kendiliğinden açılan Waze veya Google Maps gibi bir uygulama
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	StradaAuto haritası ya da açılışta kendiliğinden açılan Waze veya Google Maps gibi bir uygulama
 Para poner otra app hace falta Android 9 o más nuevo	Başka bir uygulama için Android 9 veya üstü gerekir
 Falta encender las ventanas libres	Serbest pencereler kapalı
 Toca para ver cómo	Nasıl yapıldığını görmek için dokun
@@ -2538,7 +2538,7 @@ Tu viaje (GPS)	Yolculuğun (GPS)
 Motor (escáner OBD)	Motor (OBD tarayıcı)
 Poner el viaje en cero	Yolculuğu sıfırla
 Datos del inicio	Ana ekran verileri
-Ajustes de StradaOS	StradaOS ayarları
+Ajustes de StradaAuto	StradaAuto ayarları
 Ajustes de la pantalla (Android)	Ekranın ayarları (Android)
 Ajustar	Düzenle
 Según la hora	Saate göre

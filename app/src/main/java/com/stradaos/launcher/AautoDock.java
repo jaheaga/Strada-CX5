@@ -49,7 +49,7 @@ final class AautoDock {
         Drawable app = on || !m.winReady() ? null : m.winIcon();
         if (app != null) { aaMapIv.clearColorFilter(); aaMapIv.setImageDrawable(app); }
         else { aaMapIv.setImageBitmap(m.asset("ic/map.png")); aaMapIv.setColorFilter(Faro.pillIcon(Main.LIGHT)); }
-        aaMapHit.setContentDescription(app != null ? m.winLabel() : I18n.t("Mapa de StradaOS"));
+        aaMapHit.setContentDescription(app != null ? m.winLabel() : I18n.t("Mapa de StradaAuto"));
         if (aaMapTv != null) aaRailName(aaMapTv, app != null ? RailNames.app(m.winLabel()) : I18n.t("Mapa"));
     }
 

@@ -33,7 +33,7 @@ Restablecer ({})	重置 ({})
 Botón restablecido	按钮已重置
 Cerrar	关闭
 Cerrar  ✕	关闭  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOS 功能（音乐、导航、Android Auto…）
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  StradaAuto 功能（音乐、导航、Android Auto…）
 ¿Qué abre el botón {}?	按钮 {} 打开什么？
 Función del botón {}	按钮 {} 的功能
 Nombre del botón {} (vacío = el de la app)	按钮 {} 名称（留空 = 应用名称）
@@ -49,7 +49,7 @@ Buenas tardes	下午好
 Buenas noches	晚上好
 Diagnóstico del reproductor	播放器诊断
 Accesibilidad	无障碍
-Activa «Carátula de Android Auto» (StradaOS)	开启“Android Auto 封面”（StradaOS）
+Activa «Carátula de Android Auto» (StradaAuto)	开启“Android Auto 封面”（StradaAuto）
 No se pudo abrir Accesibilidad	无法打开无障碍
 Activa «Pista actual de AA» en Open Headunit	在 Open Headunit 中开启“AA 当前曲目”
 «Ninguna aplic. funciona con este accesorio USB»	“没有已安装的应用适用于此 USB 配件”
@@ -389,20 +389,20 @@ Tormenta	暴风雨
 Mapa en vivo apagado	实时地图已关闭
 Rendimiento	性能
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	如果车机运行缓慢，请关闭它：会保留一张装饰地图，车速表仍可正常工作
-StradaOS aún no es tu pantalla de inicio	StradaOS 还不是你的主屏幕
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	因此启动车辆或点击主页时会出现原厂菜单。\n\n点击“立即设置”，选择 StradaOS，然后点击“始终”。
+StradaAuto aún no es tu pantalla de inicio	StradaAuto 还不是你的主屏幕
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	因此启动车辆或点击主页时会出现原厂菜单。\n\n点击“立即设置”，选择 StradaAuto，然后点击“始终”。
 Fijar ahora	立即设置
 Ahora no	暂不
 No volver a preguntar	不再询问
-Elige StradaOS y toca «Siempre»	选择 StradaOS 并点击“始终”
-Listo: StradaOS es tu pantalla de inicio	完成：StradaOS 已是你的主屏幕
-Fijar StradaOS a mano	手动设置 StradaOS
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	某些车机不会显示选择列表。请按以下方法操作：\n\n1. 点击车机的主页按钮（小房子图标）。如果询问使用哪个应用，选择 StradaOS → 始终。\n2. 如果没有询问：在车机设置中查找“应用 → 默认应用 → 主屏幕应用”（或“启动应用”），然后选择 StradaOS。\n3. 在 Android 10 及更高版本上，不要从车机的出厂模式（“Launcher”、“Interface”或“UI”）中选择：在某些品牌上，这会导致其他应用无法打开。在 Android 4 至 9 上可以使用该选项。\n\n如果你的车机启动时总是回到原厂菜单，请在“设置 → 系统”中开启“开机启动 StradaOS”。
+Elige StradaAuto y toca «Siempre»	选择 StradaAuto 并点击“始终”
+Listo: StradaAuto es tu pantalla de inicio	完成：StradaAuto 已是你的主屏幕
+Fijar StradaAuto a mano	手动设置 StradaAuto
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	某些车机不会显示选择列表。请按以下方法操作：\n\n1. 点击车机的主页按钮（小房子图标）。如果询问使用哪个应用，选择 StradaAuto → 始终。\n2. 如果没有询问：在车机设置中查找“应用 → 默认应用 → 主屏幕应用”（或“启动应用”），然后选择 StradaAuto。\n3. 在 Android 10 及更高版本上，不要从车机的出厂模式（“Launcher”、“Interface”或“UI”）中选择：在某些品牌上，这会导致其他应用无法打开。在 Android 4 至 9 上可以使用该选项。\n\n如果你的车机启动时总是回到原厂菜单，请在“设置 → 系统”中开启“开机启动 StradaAuto”。
 Pantalla de inicio	主屏幕
 La que aparece al encender y al tocar Inicio	启动时和点击主页时显示的界面
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	其他 · 点击更改
-Abrir StradaOS al encender	开机启动 StradaOS
+Abrir StradaAuto al encender	开机启动 StradaAuto
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	适用于启动时总是进入原厂菜单的车机（Android 4 至 9）
 ¿La música Bluetooth se corta o no aparece?	Bluetooth 音乐中断或不显示？
 Qué hacer en cada caso	各种情况的处理方法
@@ -480,19 +480,19 @@ Apps ocultas: {}	已隐藏应用：{}
 # 2.14: desinstalar desde el cajón
 Desinstalar	卸载
 # 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	退出 StradaOS
+Salir de StradaAuto	退出 StradaAuto
 Abrir el launcher de fábrica	打开原厂启动器
-Sale de StradaOS sin desinstalarlo	退出 StradaOS 但不卸载
-Desactivar StradaOS	停用 StradaOS
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	如果屏幕卡在 StradaOS：它会自动关闭，不会弹出 Android 窗口
-Desinstalar StradaOS	卸载 StradaOS
+Sale de StradaAuto sin desinstalarlo	退出 StradaAuto 但不卸载
+Desactivar StradaAuto	停用 StradaAuto
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	如果屏幕卡在 StradaAuto：它会自动关闭，不会弹出 Android 窗口
+Desinstalar StradaAuto	卸载 StradaAuto
 Android pide confirmar	Android 会要求确认
 No encontré otra pantalla de inicio en este equipo	在此设备上找不到其他主屏幕
 ¿Cuál es el launcher de fábrica?	哪个是原厂启动器？
 No se pudo abrir	无法打开
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	找不到其他主屏幕：在此设备上无法停用 StradaOS
-¿Desactivar StradaOS?	停用 StradaOS？
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS 将不再是主屏幕，开机时不再打开，并恢复原厂启动器。无需 Android 确认，因此即使屏幕卡住也能使用。\n\n如需日后再次使用：从屏幕设置中卸载后重新安装。
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	找不到其他主屏幕：在此设备上无法停用 StradaAuto
+¿Desactivar StradaAuto?	停用 StradaAuto？
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaAuto 将不再是主屏幕，开机时不再打开，并恢复原厂启动器。无需 Android 确认，因此即使屏幕卡住也能使用。\n\n如需日后再次使用：从屏幕设置中卸载后重新安装。
 Desactivar	停用
 # 2.15: diseño del inicio
 Diseño del inicio	主页布局
@@ -882,7 +882,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	无法保存设置
 La copia está dañada o incompleta	备份已损坏或不完整
 Abrir una app al encender	开机时打开应用
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS 启动时会短暂打开该应用（例如收音机，让它开始播放），然后返回主页
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaAuto 启动时会短暂打开该应用（例如收音机，让它开始播放），然后返回主页
 Copia de seguridad en un archivo (pantalla o USB)	备份到文件（车机或 USB）
 en Android 10+ la carpeta se elige con el selector de archivos	在 Android 10+ 上通过文件选择器选择文件夹
 Diseño vertical	竖屏布局
@@ -1238,7 +1238,7 @@ Motor, protocolo, panel y escaneo completo	发动机、协议、面板和完整�
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	已配对的蓝牙、Wi-Fi（IP 和端口）或用于测试的模拟车辆
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	无需离开 StradaOS 即可配对诊断仪（PIN 1234 或 0000）
 Reconectar	重新连接
-Conectar al iniciar StradaOS	StradaOS 启动时连接
+Conectar al iniciar StradaAuto	StradaAuto 启动时连接
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	即使在其他应用中警报也能工作（带常驻通知）
 Cómo conectar el escáner	如何连接诊断仪
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. 将 ELM327 诊断仪插入 OBD 接口（方向盘下方）并打开点火开关。\n2. 蓝牙：用 PIN 1234 或 0000 配对。Wi-Fi：将车机连接到诊断仪的网络并输入其 IP 和端口（几乎总是 192.168.0.10:35000）。\n3. 在上方“诊断仪”中选择它。
@@ -2229,12 +2229,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	缺少“显示�
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	适用于总是启动到原厂菜单的屏幕。Android 10 或更高版本需要“显示在其他应用的上层”
 Para pantallas que siempre arrancan en su menú de fábrica	适用于总是启动到原厂菜单的屏幕
 Volver a StradaAuto al tocar Inicio	按主页键返回 StradaAuto
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	尚未开启 StradaOS 无障碍：点按以打开
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	适用于即使 StradaOS 是启动器也会回到原厂菜单的屏幕。使用 StradaOS 无障碍
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	从 Android 10 起，应用只有获得“显示在其他应用的上层”权限才能在开机时自动打开。StradaOS 仅为此使用该权限。\n\n在打开的窗口中找到 StradaOS 并开启。
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	尚未开启 StradaAuto 无障碍：点按以打开
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	适用于即使 StradaAuto 是启动器也会回到原厂菜单的屏幕。使用 StradaAuto 无障碍
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	从 Android 10 起，应用只有获得“显示在其他应用的上层”权限才能在开机时自动打开。StradaAuto 仅为此使用该权限。\n\n在打开的窗口中找到 StradaAuto 并开启。
 Abrir el ajuste	打开设置
 Esta pantalla no tiene ese ajuste	此屏幕没有该设置
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	有些屏幕即使 StradaOS 是启动器，开机或按主页键时也会打开原厂菜单。开启后，该菜单出现时 StradaOS 会自动返回。\n\n为此，Android 需要开启 StradaOS 无障碍（“Android Auto 专辑封面”）。它不会读取你输入的内容，也不会保存或发送任何信息。进入原厂菜单：设置 → 系统 → 打开原厂启动器。
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	有些屏幕即使 StradaAuto 是启动器，开机或按主页键时也会打开原厂菜单。开启后，该菜单出现时 StradaAuto 会自动返回。\n\n为此，Android 需要开启 StradaAuto 无障碍（“Android Auto 专辑封面”）。它不会读取你输入的内容，也不会保存或发送任何信息。进入原厂菜单：设置 → 系统 → 打开原厂启动器。
 Abrir Accesibilidad	打开无障碍
 Pantalla TW (com.tw.bt): no aplica	TW 屏幕 (com.tw.bt)：不适用
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW 屏幕 (com.tw.bt)：请求 {} · 消息 {}
@@ -2433,9 +2433,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	使用 {} 时，地图占满整个屏幕
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。在 Android 9 或更高版本上，还可以在地图位置显示 Waze、Google 地图或其他应用。
 Mapa del inicio	主屏幕地图
-Mapa de StradaOS	StradaOS 地图
+Mapa de StradaAuto	StradaAuto 地图
 Qué mapa se ve	显示哪个地图
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	StradaOS 地图，或 Waze、Google Maps 等开机后自动打开的应用
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	StradaAuto 地图，或 Waze、Google Maps 等开机后自动打开的应用
 Para poner otra app hace falta Android 9 o más nuevo	显示其他应用需要 Android 9 或更高版本
 Falta encender las ventanas libres	自由窗口尚未开启
 Toca para ver cómo	点按查看方法
@@ -2536,7 +2536,7 @@ Tu viaje (GPS)	您的行程（GPS）
 Motor (escáner OBD)	发动机（OBD 扫描仪）
 Poner el viaje en cero	行程清零
 Datos del inicio	主屏幕数据
-Ajustes de StradaOS	StradaOS 设置
+Ajustes de StradaAuto	StradaAuto 设置
 Ajustes de la pantalla (Android)	车机设置（Android）
 Ajustar	调整
 Según la hora	按时间
