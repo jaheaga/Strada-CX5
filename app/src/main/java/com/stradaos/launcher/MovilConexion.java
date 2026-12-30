@@ -48,7 +48,7 @@ final class MovilConexion {
 
     static synchronized void start(Context c, Red red, String version) {
         if (worker != null) {
-            if (MovilClaves.offered() != null) worker.hang();   // para emparejar otro hay que soltar el de ahora
+            if (MovilClaves.waiting(c) != null) worker.hang();   // para emparejar otro hay que soltar el de ahora
             worker.wake();
             return;
         }
@@ -98,10 +98,13 @@ final class MovilConexion {
         @Override public void run() {
             try {
                 while (running) {
-                    MovilClaves.Phone o = MovilClaves.offered();
+                    MovilClaves.Phone o = MovilClaves.waiting(c);
                     List<MovilClaves.Phone> l = new ArrayList<MovilClaves.Phone>();
+                    if (o == null) {
+                        l.addAll(MovilClaves.all(c));
+                        o = MovilClaves.offered();              // aquí se guardó y allá quizá no: si con la clave nueva no es, se repite el saludo del QR
+                    }
                     if (o != null) l.add(o);                    // con el QR a la vista solo se busca a quien lo lea
-                    else l.addAll(MovilClaves.all(c));
                     if (l.isEmpty()) synchronized (MovilConexion.class) {
                         if (MovilClaves.offered() != null || !MovilClaves.all(c).isEmpty()) continue;
                         gone(this);                             // nada que buscar: el hilo termina
@@ -140,11 +143,15 @@ final class MovilConexion {
                 out = s.getOutputStream();
                 byte[] mine = new byte[32];
                 new SecureRandom().nextBytes(mine);
-                MovilCifra.write(out, new JSONObject().put("v", VERSION).put("id", f.id).put("azar", MovilCifra.b64(mine)).toString().getBytes("UTF-8"));
+                java.security.KeyPair ec = pairing ? MovilCifra.ephemeral() : null;
+                MovilCifra.write(out, new JSONObject().put("v", VERSION).put("id", f.id).put("azar", MovilCifra.b64(mine))
+                    .put("ec", ec == null ? null : MovilCifra.b64(MovilCifra.spki(ec))).toString().getBytes("UTF-8"));
                 JSONObject h = new JSONObject(new String(MovilCifra.read(in, HELLO_MAX), "UTF-8"));
                 byte[] theirs = MovilCifra.unb64(h.optString("azar", null), 32);
                 if (h.optInt("v") != VERSION || !f.id.equals(h.optString("id")) || theirs == null) return NOT_IT;
-                synchronized (this) { cifra = new MovilCifra(f.key, mine, theirs, true); n = 0; waiting.clear(); }
+                byte[] k = f.key;
+                if (pairing) k = MovilCifra.join(k, MovilCifra.shared(ec, MovilCifra.unb64(h.optString("ec", null), MovilCifra.SPKI)));   // lanza si falta o no es de la curva
+                synchronized (this) { cifra = new MovilCifra(k, mine, theirs, true); n = 0; waiting.clear(); }
                 Oyente o = oyente;
                 JSONArray does = new JSONArray();
                 if (o != null) for (String x : o.funciones()) does.put(x);
@@ -154,7 +161,7 @@ final class MovilConexion {
                 if (!"hola".equals(first.optString("t"))) return NOT_IT;
                 JSONObject d = first.optJSONObject("d");
                 String name = d == null ? "" : clean(d.optString("nombre", ""));
-                if (pairing ? !MovilClaves.accept(c, f.id, name) : !MovilClaves.has(c, f.id)) return NOT_IT;
+                if (pairing ? !MovilClaves.accept(c, f.id, name, MovilCifra.keep(k, mine, theirs)) : !MovilClaves.has(c, f.id)) return NOT_IT;
                 if (!pairing) MovilClaves.seen(c, f.id, name.length() > 0 ? name : null);
                 met = true;
                 with = f.id;
@@ -177,6 +184,7 @@ final class MovilConexion {
 
         private void hear(String id, JSONObject m) {
             String t = m.optString("t");
+            MovilClaves.confirmed(id);                          // solo habla otra vez quien ya abrió nuestro saludo
             if ("vivo".equals(t) || "hola".equals(t) || t.length() == 0) return;
             JSONObject d = m.optJSONObject("d");
             if ("listo".equals(t) || "no".equals(t)) {

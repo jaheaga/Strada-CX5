@@ -86,7 +86,7 @@ public class Check {
   Prestado.start(c,"4071","aa",false);c.getSharedPreferences("movil",0).edit().putString("ids","aa,bb,cc").putString("k_cc",key).apply();
   ok("started on the screen: ends with a phone from before, not a newer one",Prestado.canEnd(c,"aa")&&Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc")&&!Prestado.canEnd(c,"b")&&!Prestado.canEnd(c,"aa,bb")&&!Prestado.canEnd(c,""));
   ok("while lent no phone is removed",!MovilClaves.delete(c,"bb")&&MovilClaves.all(c).size()==3);
-  MovilClaves.Phone o=MovilClaves.offer();ok("nor paired",!MovilClaves.accept(c,o.id,"x")&&MovilClaves.all(c).size()==3);
+  MovilClaves.Phone o=MovilClaves.offer();ok("nor paired",!MovilClaves.accept(c,o.id,"x",new byte[32])&&MovilClaves.all(c).size()==3);
   restart();ok("and that survives a restart",Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc"));
   Prestado.end(c);ok("the summary is only for the phone that was there",Prestado.summaryFor(c,"aa")!=null&&Prestado.summaryFor(c,"bb")==null&&Prestado.summaryFor(c,"cc")==null);
   Prestado.summaryTold(c);ok("and it is told once",Prestado.summaryFor(c,"aa")==null);
