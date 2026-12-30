@@ -141,7 +141,7 @@ public class Check {
   ok("back again",soon(()->{MovilConexion.start(c,red,"1.5.0");return MovilConexion.connected()!=null;}));
   MovilClaves.Phone o2=MovilClaves.offer();MovilConexion.start(c,red,"1.5.0");
   ok("showing a QR lets go of the first phone",soon(()->MovilConexion.connected()==null));
-  final byte[] s1=p.saved.remove(o.id);p.keys.put(o2.id,o2.key);p.name="Otro";p.trick="allá-no-guarda";
+  final byte[] s1=p.saved.remove(o.id);p.name="Otro";p.trick="allá-no-guarda";p.keys.put(o2.id,o2.key);   // primero qué hará y después la clave: al revés podría emparejar de verdad
   ok("cut before the phone keeps it: here it is kept, there it is not",soon(()->MovilClaves.has(c,o2.id))&&!p.saved.containsKey(o2.id));final byte[] first=MovilClaves.all(c).get(0).key;p.trick="";
   ok("the greeting is repeated within the two minutes and the last one counts",soon(()->o2.id.equals(MovilConexion.connected())&&p.saved.containsKey(o2.id))&&MovilClaves.all(c).size()==2&&!Arrays.equals(first,p.saved.get(o2.id))&&Arrays.equals(p.saved.get(o2.id),MovilClaves.all(c).get(0).key));
   p.say("vivo",new JSONObject());soon(()->MovilClaves.offered()==null);
@@ -152,7 +152,7 @@ public class Check {
   int k1=p.calls;ear.got.clear();for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(150);}ok("a deleted phone cannot come back",p.calls>k1&&MovilConexion.connected()==null&&MovilClaves.all(c).size()==1);
   p.trick="impostor";int k2=p.calls;ok("someone else on the hotspot, without the key, gets nowhere",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>k2+2;})&&MovilConexion.connected()==null&&ear.got.isEmpty());p.trick="";
 
-  final MovilClaves.Phone o6=MovilClaves.offer();p.keys.put(o6.id,o6.key);p.trick="aquí-no-guarda";MovilConexion.start(c,red,"1.5.0");
+  p.trick="aquí-no-guarda";final MovilClaves.Phone o6=MovilClaves.offer();p.keys.put(o6.id,o6.key);MovilConexion.start(c,red,"1.5.0");
   ok("cut before we keep it: the phone kept it, here it is not",soon(()->p.saved.containsKey(o6.id))&&!MovilClaves.has(c,o6.id));final byte[] s6=p.saved.get(o6.id);p.trick="";
   ok("it is repeated too, and the new key replaces the phone's",soon(()->o6.id.equals(MovilConexion.connected())&&!Arrays.equals(s6,p.saved.get(o6.id)))&&Arrays.equals(p.saved.get(o6.id),MovilClaves.all(c).get(0).key));
   MovilConexion.delete(c,o6.id);ok("removed right after pairing: that QR does not bring it back",MovilClaves.offered()==null);p.keys.clear();p.saved.clear();
@@ -164,7 +164,7 @@ public class Check {
   ok("getting in with the key kept forgets the one of the QR at once",forgot);p.keys.clear();p.saved.clear();
   MovilClaves.withdraw();ok("a phone that no longer knows us (it erased the pairing): the page can say so",soon(()->{MovilConexion.start(c,red,"1.5.0");return MovilConexion.refused;})&&MovilConexion.connected()==null&&MovilClaves.has(c,o2.id));
   p.saved.put(o2.id,MovilClaves.all(c).get(0).key);MovilConexion.outdated=true;ok("the notice about an old app does not stop the phones already paired",soon(()->{MovilConexion.start(c,red,"1.5.0");return o2.id.equals(MovilConexion.connected());}));ok("and that goes away when it gets in",!MovilConexion.refused);MovilConexion.outdated=false;p.saved.clear();p.c.close();
-  final MovilClaves.Phone o7=MovilClaves.offer();p.keys.put(o7.id,o7.key);p.trick="allá-no-guarda";MovilConexion.start(c,red,"1.5.0");soon(()->MovilClaves.has(c,o7.id));SystemClock.now+=120000;p.trick="";int r7=p.renewed,k7=p.calls;
+  p.trick="allá-no-guarda";final MovilClaves.Phone o7=MovilClaves.offer();p.keys.put(o7.id,o7.key);MovilConexion.start(c,red,"1.5.0");soon(()->MovilClaves.has(c,o7.id));SystemClock.now+=120000;p.trick="";int r7=p.renewed,k7=p.calls;
   ok("never repeated after the two minutes",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>=k7+4;})&&p.renewed==r7&&MovilConexion.connected()==null);MovilConexion.delete(c,o7.id);
   MovilClaves.Phone o3=MovilClaves.offer();SystemClock.now+=119000;ok("QR good for two minutes",MovilClaves.offered()!=null&&MovilClaves.offerLeft()==1000);
   SystemClock.now+=1000;ok("and not one more",MovilClaves.offered()==null&&!MovilClaves.accept(c,o3.id,"tarde",new byte[32]));
