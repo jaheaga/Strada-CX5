@@ -149,12 +149,13 @@ final class MovilConexion {
             Socket s = null;
             boolean reached = false, greeted = false, met = false;
             try {
-                s = sock = red.enchufe();
+                s = red.enchufe();
+                s.setTcpNoDelay(true);                              // además crea por dentro el socket: hasta Android 12 y Java 17, cerrar uno
+                sock = s;                                           // sin crear mientras otro hilo lo conecta lo da por cerrado y lo deja abierto y mudo
                 // desde aquí hang() ya puede cortarla; lo que pasó antes de tener cable se mira ahora, o se quedaría con el celular de antes
                 if (!running || !pairing && MovilClaves.waiting(c) != null) return NOBODY;
                 s.connect(new InetSocketAddress(at, red.puerto()), CONNECT);
                 reached = true;
-                s.setTcpNoDelay(true);
                 s.setSoTimeout(ANSWER);
                 DataInputStream in = new DataInputStream(new BufferedInputStream(s.getInputStream()));
                 out = s.getOutputStream();
