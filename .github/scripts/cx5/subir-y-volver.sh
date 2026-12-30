@@ -64,5 +64,17 @@ adb shell am start -n $C/.Principal >/dev/null; sleep 3; abre; vive partida; ret
 
 ok "sube a $NUEVA" pone -r a$NUEVA; ok "quedó $NUEVA" es $S $NUEVA; etapa sube-$NUEVA
 ok "vuelta: $VIEJA como $VUELTA" pone -r a$VUELTA; ok "quedó $VUELTA" es $S $VUELTA; etapa vuelta-$VUELTA
+# la barra con NavRadio+, como en el carro: el botón del celular toma su puesto, y la versión vieja la vuelve a mostrar. Pide radio.apk y zlink.apk
+# (build.sh); las capturas hay que mirarlas
+if [ $MODO = raiz ] && [ -f "$V/radio.apk" ] && [ -f "$V/zlink.apk" ]; then
+  X=/data/data/$S/shared_prefs/launcher.xml; lista() { adb shell cat $X | grep '"aa_dock"' | tr -d '\\'; }
+  pone "-r -d" a$NUEVA; pone -r radio; pone -r zlink; adb shell am force-stop $S
+  adb shell "sed -i -e '/name=\"aa_dock\"/d' -e '/aa_celular_puesto/d' -e 's#</map>#<string name=\"dock_0\">app:com.navimods.radio/falso.A</string></map>#' $X"
+  adb shell am broadcast -f 32 -n com.tw.bt/.Falsa -a falsa.CELULAR --es nombre "''" --es direccion "''" >/dev/null; abre; foto barra-sin-celular; ok "barra: sin celular, NavRadio+ sigue" bash -c "! adb shell cat $X | grep -q fn:celular"
+  adb shell am broadcast -f 32 -n com.tw.bt/.Falsa -a falsa.CELULAR --es nombre "'Galaxy de Prueba'" --es direccion "00:00:0C:01:02:03" >/dev/null; adb shell am broadcast -a com.android.bt.connected >/dev/null; sleep 9; foto barra-con-celular
+  L=$(lista); ok "barra: con celular, el botón toma su puesto" grep -q 'app:com.navimods.radio/falso.A&quot;,&quot;&quot;,&quot;fn:celular' <<< "$L"
+  pone -r a$VUELTA; abre; foto barra-vuelta; ok "barra: al volver, la lista sigue igual" [ "$(lista)" = "$L" ]
+  pone "-r -d" a$NUEVA; abre; sleep 5; foto barra-sube-otra-vez; ok "barra: y al subir otra vez" [ "$(lista)" = "$L" ]
+fi
 echo "bien $(grep -c ^BIEN "$R") · fallas $(grep -c ^FALLA "$R")" | tee -a "$R"
 [ "$(grep -c ^FALLA "$R")" = 0 ]
