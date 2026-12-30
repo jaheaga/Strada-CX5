@@ -83,7 +83,7 @@ suspend fun todo(falso: String, amb: CoroutineScope) {
     movil.prestamo.prestar(o.id, true)
     ok("18: pantalla sin PIN y celular sin PIN: «sin pin», y nadie queda prestado", hasta { movil.prestamo.estado.de(o.id).rechazo == Razon.SIN_PIN } && !Prestado.on(c) && !movil.central.callado(o.id))
     movil.prestamo.prestar(o.id, true, "24680")
-    ok("18: con PIN sí empieza, y aquí solo queda la huella", hasta { Prestado.on(c) && movil.central.callado(o.id) && !movil.prestamo.estado.de(o.id).porAvisar } && !c.v.toString().contains("24680"))
+    ok("18: con PIN sí empieza, y aquí solo queda la huella", hasta { Prestado.on(c) && movil.central.callado(o.id) && !movil.prestamo.estado.de(o.id).porAvisar } && !c.files.toString().contains("24680"))
     val nuevo = MovilClaves.offer(); ok("17: prestado no se empareja ni se quita", !MovilClaves.accept(c, nuevo.id, "otro") && !MovilConexion.delete(c, o.id) && MovilClaves.all(c).size == 1); MovilClaves.withdraw()
     movil.prestamo.prestar(o.id, false)
     ok("17: el celular que lo empezó lo termina", hasta { !Prestado.on(c) && !movil.central.callado(o.id) }); ok("resumen, con «listo» y una sola vez", resumen())

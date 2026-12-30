@@ -24,7 +24,7 @@ common=$(find nucleo/src/commonMain -name '*.kt' | tr '\n' ',')
 kt -Xmulti-platform -Xcommon-sources="${common%,}" -Xexpect-actual-classes -opt-in=kotlin.io.encoding.ExperimentalEncodingApi -cp "$libs" -d nucleo.jar $(find nucleo/src -name '*.kt')
 test -f nucleo.jar || { echo "el núcleo de StradaMobile no compila aquí"; exit 1; }
 # lo de Android que usa nuestra conexión
-sed -n '/^cat > Context.java/,/^JAVA$/p;/^cat > SystemClock.java/,/^JAVA$/p' "$here/movil-jvm.sh" > stubs.sh; bash stubs.sh
+sed -n '/^cat > Context.java/,/^JAVA$/p;/^cat > SystemClock.java/,/^JAVA$/p' "$here/prestado-jvm.sh" | sed 's/new HashMap</new java.util.concurrent.ConcurrentHashMap</; s/final Map<String,Object> put=new java.util.concurrent.ConcurrentHashMap/final Map<String,Object> put=new HashMap/' > stubs.sh; bash stubs.sh
 printf 'package com.stradaos.launcher;\nclass Guard {static void log(String s){System.out.println("  "+s);}}\n' > Guard.java
 all="$tmp/out:$CLASES:$tmp/nucleo.jar:$libs:$cache/json.jar:$SDK_JAR"
 javac -cp "$all" -d out ./*.java

@@ -46,9 +46,9 @@ final class MovilDestino {
 
     /** null si se va a abrir; si no, la razón. En reversa espera: nada se pone encima de la cámara. */
     static String open(final Main m, final Place p) {
-        String saved = m.prefs.getString("nav_app", null), win = m.winPkg();
+        String saved = m.prefs.getString("nav_app", null), win = m.mapWindowApp();
         ComponentName cn = saved == null || "internal".equals(saved) ? null : ComponentName.unflattenFromString(saved);
-        final String pkg = win != null ? win : cn != null ? cn.getPackageName() : "internal".equals(saved) ? null : m.firstInstalled(Main.NAV_PKGS);
+        final String pkg = win != null ? win : cn != null ? cn.getPackageName() : "internal".equals(saved) ? null : m.installedOf(Main.NAV_PKGS);
         if (pkg == null && !p.point()) { if (!m.prefs.getBoolean("map_live", true)) return "sin mapa"; }
         final int mine = ++turn;                       // si llega otro mientras se espera, vale el último
         final long until = SystemClock.elapsedRealtime() + 180000;
@@ -63,19 +63,19 @@ final class MovilDestino {
     private static void go(Main m, String pkg, Place p) {
         m.toast(I18n.t("Destino del celular") + ": " + (p.title.length() > 0 ? p.title : p.text.length() > 0 ? p.text : I18n.t("un punto en el mapa")));
         if (pkg == null) {
-            if (!p.point()) { m.searchNav(p.text, false, false); return; }
+            if (!p.point()) { m.findPlace(p.text); return; }
             Nav.Place to = new Nav.Place();
             to.name = p.title.length() > 0 ? p.title : p.text.length() > 0 ? p.text : I18n.t("Destino del celular");
             to.sub = p.text;
             to.lat = p.lat;
             to.lon = p.lon;
-            m.startInternalNav(to);
+            m.goTo(to);
             return;
         }
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(uri(pkg, p))).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
-            if (m.winShown && m.winSent != null && pkg.equals(m.winPkg())) m.startActivity(i, MapWin.options(m.winForm(), m.winSent));
-            else m.startActivity(i);
+            android.os.Bundle window = pkg.equals(m.mapWindowApp()) ? m.mapWindowOptions() : null;
+            if (window != null) m.startActivity(i, window); else m.startActivity(i);
             android.util.Log.i("StradaMovil", "destino en " + pkg + (m.winShown ? ", en su ventana" : ""));
         } catch (Throwable e) {
             Guard.log("Destino del celular en " + pkg + ": " + e.getClass().getSimpleName());

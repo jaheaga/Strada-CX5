@@ -23,7 +23,7 @@ final class PinPad {
 
     static void ask(Main m, String title, String note, Done done) {
         float keep = m.s;
-        m.s = m.uiS;
+        m.s = m.uiScale();
         try { new PinPad(m).show(title, note, done); } finally { m.s = keep; }
     }
 

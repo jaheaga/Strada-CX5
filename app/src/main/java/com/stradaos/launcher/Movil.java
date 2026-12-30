@@ -89,7 +89,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         Main m = screen;
         if (m == null || m.isFinishing()) return "pantalla cerrada";
         if ("prestado".equals(t)) return lend(m, id, d);
-        if ("volumen".equals(t)) { int by = d.optInt("paso"); if (by != 1 && by != -1) return "ilegible"; m.cardsVolume(by); return null; }
+        if ("volumen".equals(t)) { int by = d.optInt("paso"); if (by != 1 && by != -1) return "ilegible"; m.volumeStep(by); return null; }
         if ("musica".equals(t)) return music(m, d.optString("orden"));
         if (Prestado.on(m)) return "prestado";
         MovilDestino.Place p = MovilDestino.read(d);
@@ -102,7 +102,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         if (key == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
             boolean play = "play".equals(order);
             if (!play && !"pausa".equals(order)) return "ilegible";
-            if (m.playingState == null ? !play : m.playingState == play) return m.playingState == null ? "fallo" : null;
+            if (m.sounding() == null ? !play : m.sounding() == play) return m.sounding() == null ? "fallo" : null;
         }
         m.mediaClick(key).onClick(null);
         return null;

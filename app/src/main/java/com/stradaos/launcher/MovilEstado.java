@@ -88,9 +88,9 @@ final class MovilEstado {
 
     private JSONObject song() throws JSONException {
         JSONObject o = new JSONObject();
-        if (m.curTitle != null) o.put("titulo", m.curTitle);
-        if (m.curArtist != null) o.put("artista", m.curArtist);
-        if (m.playingState != null) o.put("sonando", m.playingState.booleanValue());
+        if (m.songTitle() != null) o.put("titulo", m.songTitle());
+        if (m.songArtist() != null) o.put("artista", m.songArtist());
+        if (m.sounding() != null) o.put("sonando", m.sounding().booleanValue());
         return o;
     }
 

@@ -78,7 +78,7 @@ final class PrestadoPage {
     /** Prestado, va en lugar de todos los ajustes: así ninguna página muestra lo personal. true si se puso. */
     static boolean instead(final Main m) {
         if (!Prestado.on(m)) return false;
-        if (m.settingsView != null) m.closeSettings();
+        if (m.settingsView != null) m.leaveSettings();
         m.settingsView = new FrameLayout(m);
         m.settingsView.setBackgroundColor(Main.BG);
         m.settingsView.setClickable(true);
@@ -86,19 +86,18 @@ final class PrestadoPage {
         m.board.setVisibility(View.INVISIBLE);
         Aviso a = new Aviso(m);
         a.say("El carro está prestado", "Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.", true);
-        a.button("Volver al inicio", true, new Runnable() { public void run() { m.closeSettings(); } });
+        a.button("Volver al inicio", true, new Runnable() { public void run() { m.leaveSettings(); } });
         a.button("Terminar con el PIN", false, new Runnable() { public void run() { finish(m); } });
         a.in(m.settingsView);
-        m.root.addView(m.settingsView, new FrameLayout.LayoutParams(-1, -1));
+        m.rootBox().addView(m.settingsView, new FrameLayout.LayoutParams(-1, -1));
         return true;
     }
 
     /** Empezó o terminó: fuera lo que estaba a la vista, y el inicio se arma de nuevo. */
     static void changed(Main m) {
-        if (m.settingsView != null) m.closeSettings();
-        m.closeDrawer();
-        m.pendingStops.clear();
-        m.stopInternalNav();
+        if (m.settingsView != null) m.leaveSettings();
+        m.leaveDrawer();
+        m.endRoute();
         CarTrip.reset(m.prefs);
         MovilViajes.cut();
         m.carLinks.estado.again();
