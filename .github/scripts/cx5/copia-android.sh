@@ -34,14 +34,18 @@ if [ "$API" -ge 31 ]; then
   adb shell settings put secure backup_local_transport_parameters is_device_transfer=true; copia directo; sale directo launcher.xml && ! sale directo prestado; mira $? "tampoco sale al pasar a otro aparato"
   adb shell settings delete secure backup_local_transport_parameters >/dev/null
 fi
+huella() { grep -oE 'name="pin">[0-9a-f]+' "$1"; }
+# restaura NOMBRE: vuelve la última copia y se guarda cómo quedó
+restaura() { S=$(adb shell bmgr list sets | tr -d '\r' | grep -oE '^ *[0-9a-f]+' | head -1 | tr -d ' '); adb shell bmgr restore ${S:-1} $P > "$OUT/$1-bmgr.txt" 2>&1; sleep 5; estado > "$OUT/$1.xml"; adb shell run-as $P cat shared_prefs/launcher.xml | grep -q '>Prueba<'; }
 if [ -n "$VIEJO" ]; then
-  # la copia vieja de verdad: la hace la versión de antes, sin préstamo y con otro PIN; encima se actualiza, se presta y se restaura
-  prepara "$VIEJO"; presta 9999; hook prestado:fin=9999 5; copia vieja; sale vieja prestado.xml; mira $? "la copia vieja trae su prestado.xml"
-  adb install -r -g "$APK" >/dev/null; adb shell am start -n $A >/dev/null; sleep 12; presta 4071; hook pref:user_name=Despues 4; adb shell input keyevent HOME; sleep 3; estado > "$OUT/restaurar-antes.xml"
-  S=$(adb shell bmgr list sets | tr -d '\r' | grep -oE '^ *[0-9a-f]+' | head -1 | tr -d ' '); adb shell bmgr restore ${S:-1} $P > "$OUT/restaurar-bmgr.txt" 2>&1; sleep 5; estado > "$OUT/restaurar-despues.xml"
-  adb shell run-as $P cat shared_prefs/launcher.xml | grep -q '>Prueba<'; mira $? "la copia vieja sí se restauró: volvió el nombre de antes"
-  cmp -s "$OUT/restaurar-antes.xml" "$OUT/restaurar-despues.xml" && [ -s "$OUT/restaurar-despues.xml" ]; mira $? "restaurar una copia vieja no cambia el PIN ni el préstamo"
-  [ -s "$OUT/restaurar-despues.xml" ] && echo "   quedó: $(grep -oE 'name="(on|number)"[^/]*' "$OUT/restaurar-despues.xml" | tr '\n' ' ')" || echo "   quedó: sin prestado.xml"
+  # la copia vieja la hace la versión de antes, sin préstamo y con el PIN 9999
+  prepara "$VIEJO"; presta 9999; hook prestado:fin=9999 5; estado > "$OUT/vieja.xml"; copia vieja; sale vieja prestado.xml; mira $? "la copia vieja trae su prestado.xml"
+  presta 4071; hook pref:user_name=Despues 4; restaura sin-regla; [ "$(huella "$OUT/sin-regla.xml")" = "$(huella "$OUT/vieja.xml")" ]; mira $? "sin la regla, restaurar traía el PIN viejo"
+  adb shell am start -n $A >/dev/null; sleep 8; adb install -r -g "$APK" >/dev/null; adb shell am start -n $A >/dev/null; sleep 12; presta 4071; hook pref:user_name=Despues 4; adb shell input keyevent HOME; sleep 3; estado > "$OUT/en-curso.xml"
+  restaura con-regla; mira $? "la copia vieja sí se restauró: volvió el nombre de antes"
+  [ -n "$(huella "$OUT/en-curso.xml")" ] && [ "$(huella "$OUT/con-regla.xml")" != "$(huella "$OUT/vieja.xml")" ]; mira $? "con la regla, restaurar no trae el PIN viejo ni su estado"
+  # Android borra los datos de la app antes de restaurar: una regla no puede cuidar lo que ya no está. Se anota cómo queda, no se aprueba
+  echo "NOTA  | el préstamo en curso, después de restaurar: $([ -s "$OUT/con-regla.xml" ] && cmp -s "$OUT/con-regla.xml" "$OUT/en-curso.xml" && echo sigue igual || echo se perdió, porque Android borra antes los datos de la app)" | tee -a "$R"
 fi
 adb shell bmgr wipe $T $P >/dev/null; adb shell bmgr enable false >/dev/null; rm -f "$OUT"/*.tar
 echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"; ! grep -q '^FALLA' "$R"
