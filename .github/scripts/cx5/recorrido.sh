@@ -24,11 +24,11 @@ ok=len(q)==2 and len(q[0])==4 and all(abs(a-b)<=1 for a,b in zip(*q))
 print(("BIEN " if ok else "FALLA")+" | '"$1"' | mapa y ventana: "+str(q))' | tee -a "$R"; }
 # lo que se lee en la pantalla. pagina: qué se comprueba, qué debe verse (separado por |) y qué no
 ui() { adb shell rm -f /data/local/tmp/ui.xml; adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb exec-out cat /data/local/tmp/ui.xml 2>/dev/null; }
-pagina() { ui | python3 -c '
+pagina() { ui | { python3 -c '
 import re,sys
-t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in sys.argv[2:4]]
+t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in (sys.argv+[""])[2:4]]
 mal=["falta «%s»"%x for x in si if not any(x in y for y in t)]+["sobra «%s»"%x for x in no if any(x in y for y in t)]
-print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" | tee -a "$R"; }
+print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" || echo "FALLA | $1 | la comprobación misma se dañó"; } | tee -a "$R"; }
 # toca el renglón que dice exactamente eso
 texto() { local c; c=$(ui | python3 -c '
 import re,sys
