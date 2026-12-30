@@ -10,6 +10,7 @@ final class CarLinks {
     CarLinks(Main m) { this.m = m; }
 
     void start() {
+        PhoneTab.offOnce(m.prefs);
         Cx5Car.start(m);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { Cx5Alerts.check(m, m.prefs, m.currentKmh()); m.cx5Card.aaCx5Paint(); } };
         Cx5Car.onDoors = cx5Doors;

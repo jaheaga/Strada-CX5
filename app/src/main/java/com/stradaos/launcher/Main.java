@@ -8097,7 +8097,7 @@ public class Main extends Activity {
         dockTop = H;
         crHid = prefs.getBoolean("cr_hidden", false);
         // las pestañas del panel del vehículo y del celular salen de los bordes: se les deja su sitio
-        boolean vh = obdOn() && prefs.getBoolean("obd_handle", true), ph = phoneOn() && PhoneTab.on(this);
+        boolean vh = obdOn() && prefs.getBoolean("obd_handle", true), ph = phoneOn() && prefs.getBoolean("link_handle", true);
         float tabL = !vertical && ((vh && vehicleLeft()) || (ph && phoneLeft())) ? 18 : 0;
         float tabR = !vertical && ((vh && !vehicleLeft()) || (ph && !phoneLeft())) ? 16 : 0;
         if (vertical) {
@@ -18661,6 +18661,8 @@ public class Main extends Activity {
     void playIconLook() { updatePlayIcon(); }
     void trackLook(NowPlaying.Track t) { showTrack(t); }
     boolean homeBusy() { return winBusy(); }
+    void phonePanel() { openPhonePanel(); }
+    void phoneTab() { attachPhone(); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
@@ -23469,7 +23471,7 @@ public class Main extends Activity {
     private boolean phoneLeft() { return !vehicleLeft(); }
 
     /** Pone (o quita) el panel y la pestaña del celular; van encima del tema y debajo de Ajustes. */
-    void attachPhone() {
+    private void attachPhone() {
         if (root == null) return;
         boolean wasOpen = ppanel != null && ppanel.isOpen(), wasBig = wasOpen && ppanel.isExpanded();
         if (phandle != null) { root.removeView(phandle); phandle = null; }
@@ -23517,7 +23519,7 @@ public class Main extends Activity {
     }
 
     /** Abre el panel del celular; con el ajuste apagado lleva a Ajustes → Conexión. */
-    void openPhonePanel() {
+    private void openPhonePanel() {
         if (!phoneOn()) { showSettings(C_CONN); toast(I18n.t("Enciende «Pantalla del celular» para usar StradaOS Link")); return; }
         if (settingsView != null) closeSettings();
         closeDrawer();
