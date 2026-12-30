@@ -1,12 +1,12 @@
 """Un celular de mentira con StradaMobile (protocolo v1), para el emulador: movil-falso.py QR NOMBRE.
 Escribe lo que oye en la salida y manda lo que le llega por la entrada, un mensaje por renglón: tipo {json}. --callado: dice «vivo» y no lo manda; --viejo: ni lo dice."""
-import base64, hashlib, hmac, json, os, socket, struct, sys, threading, time
+import base64, hashlib, hmac, json, os, socket, struct, sys, tempfile, threading, time
 from urllib.parse import urlparse, parse_qs
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat, load_der_public_key
 q = parse_qs(urlparse(sys.argv[1]).query); ID = q['id'][0]; K = base64.urlsafe_b64decode(q['k'][0] + '=')
-now = {}; GUARDADA = '/tmp/movil-' + ID
+now = {}; GUARDADA = os.path.join(tempfile.gettempdir(), 'movil-' + ID)
 if os.path.exists(GUARDADA): now['k'] = open(GUARDADA, 'rb').read()   # como la app: la clave del QR no vuelve a servir
 def dice(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 def lee(s, n):
@@ -41,7 +41,7 @@ def sirve(s):
     dame('hola', {'app': 'StradaMobile', 'version': '0.0', 'nombre': sys.argv[2], 'funciones': [] if '--viejo' in sys.argv else ['vivo']})
     while True:
         m = json.loads(AESGCM(inn).decrypt(struct.pack('>IQ', 0, got), trama(s), None)); got += 1
-        if got == 1 and 'ec' in h: now['k'] = hkdf(b'stradamobile v1 guardada', salt, k); open(GUARDADA, 'wb').write(now['k'])
+        if got == 1 and 'ec' in h: now['k'] = hkdf(b'stradamobile v1 guardada', salt, k); open(GUARDADA, 'wb').write(now['k']); dame('vivo', {})   # aquí ya quedó guardada
         if m['t'] != 'vivo': dice('oye', m['t'], json.dumps(m['d'], ensure_ascii=False, sort_keys=True))
         if m['t'] in ('viaje', 'resumenPrestado') and '--sordo' not in sys.argv: dame('listo', {'n': m['n']})
 def teclas():

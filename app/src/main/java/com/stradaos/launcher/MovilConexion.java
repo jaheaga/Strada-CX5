@@ -167,6 +167,7 @@ final class MovilConexion {
                 String name = d == null ? "" : clean(d.optString("nombre", ""));
                 if (pairing ? !MovilClaves.accept(c, f.id, name, MovilCifra.keep(k, mine, theirs)) : !MovilClaves.has(c, f.id)) return NOT_IT;
                 if (!pairing) MovilClaves.seen(c, f.id, name.length() > 0 ? name : null);
+                if (pairing) post("vivo", new JSONObject(), null);   // aquí ya quedó guardada (punto 21)
                 met = true;
                 with = f.id;
                 boolean beats = d != null && String.valueOf(d.optJSONArray("funciones")).contains("\"vivo\"");   // una app vieja no lo manda: no se le corta

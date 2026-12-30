@@ -118,10 +118,11 @@ public class Check {
   ok("until the phone speaks again the QR could be repeated",MovilClaves.offered()==o);p.say("vivo",new JSONObject());
   ok("it spoke: the QR is spent",soon(()->MovilClaves.offered()==null)&&!MovilClaves.accept(c,o.id,"otro",new byte[32]));
   JSONObject hi=p.heard.poll(3,TimeUnit.SECONDS);ok("our hello",hi.getString("t").equals("hola")&&hi.getInt("n")==1&&hi.getJSONObject("d").getString("version").equals("1.5.0")&&hi.getJSONObject("d").getJSONArray("funciones").toString().equals("[\"destino\",\"vivo\"]"));
+  ok("and at once a «vivo»: here it is kept",p.heard.poll(3,TimeUnit.SECONDS).getString("t").equals("vivo"));
   p.say("inventado",new JSONObject());p.say("revienta",new JSONObject());p.say("destino",new JSONObject().put("texto","Sitio inventado").put("otro",1));
   ok("unknown types do not hurt, nor one that blows up",ear.got.poll(3,TimeUnit.SECONDS).startsWith(o.id+" inventado")&&ear.got.poll(3,TimeUnit.SECONDS).equals(o.id+" destino 5 Sitio inventado"));
   for(int i=0;i<200;i++)MovilConexion.send("viaje",new JSONObject().put("id",i),null);
-  boolean order=true;for(int i=0;i<200;i++){JSONObject v=p.heard.poll(3,TimeUnit.SECONDS);order&=v.getInt("n")==i+2&&v.getJSONObject("d").getInt("id")==i;}ok("200 messages, whole and in order",order);
+  boolean order=true;for(int i=0;i<200;i++){JSONObject v=p.heard.poll(3,TimeUnit.SECONDS);order&=v.getInt("n")==i+3&&v.getJSONObject("d").getInt("id")==i;}ok("200 messages, whole and in order",order);
   final java.util.concurrent.atomic.AtomicInteger yes=new java.util.concurrent.atomic.AtomicInteger();MovilConexion.Done d1=()->yes.incrementAndGet();
   MovilConexion.send("viaje",new JSONObject(),d1);MovilConexion.send("viaje",new JSONObject(),d1);int a1=p.heard.poll(3,TimeUnit.SECONDS).getInt("n"),a2=p.heard.poll(3,TimeUnit.SECONDS).getInt("n");
   p.say("listo",new JSONObject().put("n",a1));p.say("listo",new JSONObject().put("n",a1));p.say("listo",new JSONObject());p.say("no",new JSONObject().put("n",a2));p.say("listo",new JSONObject().put("n",a2));p.say("destino",new JSONObject().put("texto","fin"));
