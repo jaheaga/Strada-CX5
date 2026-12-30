@@ -2707,3 +2707,5 @@ Cambiar el PIN	Сменить PIN
 Oculto mientras el carro está prestado	Скрыто, пока машина одолжена
 Actualiza StradaMobile en el celular y lee el código otra vez.	Обновите StradaMobile на телефоне и считайте код ещё раз.
 Mira el celular: lee el código y, si lo pide, permite esta red.	Посмотрите на телефон: считайте код и, если он спросит, разрешите эту сеть.
+El celular no aceptó esta pantalla	Телефон не принял этот экран
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Откройте StradaMobile. Если он просит разрешить эту сеть, нажмите. Если просит снова выполнить сопряжение, удалите телефон здесь и добавьте его заново

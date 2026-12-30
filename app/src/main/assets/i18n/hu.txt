@@ -2691,3 +2691,5 @@ Cambiar el PIN	PIN módosítása
 Oculto mientras el carro está prestado	Rejtve, amíg az autó kölcsönben van
 Actualiza StradaMobile en el celular y lee el código otra vez.	Frissítsd a StradaMobile-t a telefonon, és olvasd be újra a kódot.
 Mira el celular: lee el código y, si lo pide, permite esta red.	Nézd a telefont: olvasd be a kódot, és ha kéri, engedélyezd ezt a hálózatot.
+El celular no aceptó esta pantalla	A telefon nem fogadta el ezt a képernyőt
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Nyisd meg a StradaMobile-t. Ha a hálózat engedélyezését kéri, koppints rá. Ha újra párosítást kér, távolítsd el itt a telefont, és add hozzá újra

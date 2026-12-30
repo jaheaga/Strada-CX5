@@ -2708,3 +2708,5 @@ Cambiar el PIN	PIN'i değiştir
 Oculto mientras el carro está prestado	Araba ödünçteyken gizli
 Actualiza StradaMobile en el celular y lee el código otra vez.	Telefondaki StradaMobile'ı güncelle ve kodu yeniden okut.
 Mira el celular: lee el código y, si lo pide, permite esta red.	Telefona bak: kodu okut ve sorarsa bu ağa izin ver.
+El celular no aceptó esta pantalla	Telefon bu ekranı kabul etmedi
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	StradaMobile'ı aç. Bu ağa izin vermeni isterse dokun. Yeniden eşleştirmeni isterse telefonu buradan kaldırıp tekrar ekle

@@ -2706,3 +2706,5 @@ Cambiar el PIN	更改 PIN
 Oculto mientras el carro está prestado	车辆借出期间已隐藏
 Actualiza StradaMobile en el celular y lee el código otra vez.	请在手机上更新 StradaMobile，然后重新扫描代码。
 Mira el celular: lee el código y, si lo pide, permite esta red.	请看手机：扫描代码，如有提示，请允许此网络。
+El celular no aceptó esta pantalla	手机没有接受此屏幕
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	请打开 StradaMobile。如果提示允许此网络，请点按。如果提示重新配对，请在此移除手机并重新添加

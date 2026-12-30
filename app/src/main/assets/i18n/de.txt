@@ -2706,3 +2706,5 @@ Cambiar el PIN	PIN ändern
 Oculto mientras el carro está prestado	Verborgen, solange das Auto verliehen ist
 Actualiza StradaMobile en el celular y lee el código otra vez.	Aktualisiere StradaMobile auf dem Handy und scanne den Code erneut.
 Mira el celular: lee el código y, si lo pide, permite esta red.	Schau aufs Handy: Scanne den Code und erlaube dieses Netz, falls es fragt.
+El celular no aceptó esta pantalla	Das Handy hat diesen Bildschirm nicht angenommen
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Öffne StradaMobile. Fragt es nach der Erlaubnis für dieses Netz, tippe darauf. Verlangt es eine neue Kopplung, entferne das Handy hier und füge es neu hinzu

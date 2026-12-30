@@ -2709,3 +2709,5 @@ Cambiar el PIN	Mudar o PIN
 Oculto mientras el carro está prestado	Oculto enquanto o carro está emprestado
 Actualiza StradaMobile en el celular y lee el código otra vez.	Atualize o StradaMobile no celular e leia o código de novo.
 Mira el celular: lee el código y, si lo pide, permite esta red.	Olhe o celular: leia o código e, se ele pedir, permita esta rede.
+El celular no aceptó esta pantalla	O celular não aceitou esta tela
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Abra o StradaMobile. Se pedir para permitir esta rede, toque. Se pedir para emparelhar de novo, remova o celular aqui e adicione-o outra vez

@@ -2706,3 +2706,5 @@ Cambiar el PIN	Tukar PIN
 Oculto mientras el carro está prestado	Disembunyikan semasa kereta dipinjamkan
 Actualiza StradaMobile en el celular y lee el código otra vez.	Kemas kini StradaMobile pada telefon dan baca kod sekali lagi.
 Mira el celular: lee el código y, si lo pide, permite esta red.	Lihat telefon: baca kod dan, jika diminta, benarkan rangkaian ini.
+El celular no aceptó esta pantalla	Telefon tidak menerima skrin ini
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Buka StradaMobile. Jika ia meminta kebenaran untuk rangkaian ini, ketiknya. Jika ia meminta berpasangan semula, buang telefon di sini dan tambah semula

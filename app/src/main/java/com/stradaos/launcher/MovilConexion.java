@@ -48,6 +48,9 @@ final class MovilConexion {
     /** Con el código a la vista, el celular está pero cuelga sin saludar: no lo ha leído, o pide permitir esta red. */
     static volatile boolean knocked;
 
+    /** Hay un celular que cuelga dos veces seguidas a los emparejados sin saludar: ya no los conoce, o pide permitir esta red. */
+    static volatile boolean refused;
+
     /** Cuánto esperar después de no lograrlo. near: había un celular. */
     static long after(long pause, boolean near) { return Math.min(near ? NEAR : SLOWEST, pause * 2); }
 
@@ -95,6 +98,8 @@ final class MovilConexion {
         private long n;
         private long pause = FIRST;
         private final java.util.Map<Long, Done> waiting = new java.util.HashMap<Long, Done>();
+        private int hungUp;
+        private boolean answered;                               // alguien saludó en esta vuelta
         private final Object bell = new Object();
 
         Worker(Context c, Red red, String version) { super("stradamobile"); this.c = c; this.red = red; this.version = version; setDaemon(true); }
@@ -110,7 +115,7 @@ final class MovilConexion {
                     List<MovilClaves.Phone> l = new ArrayList<MovilClaves.Phone>();
                     if (o == null) {
                         l.addAll(MovilClaves.all(c));
-                        o = MovilClaves.offered();              // aquí se guardó y allá quizá no: si con la clave nueva no es, se repite el saludo del QR
+                        o = MovilClaves.offered();              // aquí se guardó y allá quizá no: primero la guardada y, si cuelga, otra vez con «ec» (punto 22)
                     }
                     if (o != null) l.add(o);                    // con el QR a la vista solo se busca a quien lo lea
                     if (l.isEmpty()) synchronized (MovilConexion.class) {
@@ -119,14 +124,17 @@ final class MovilConexion {
                         return;
                     }
                     String at = red.puerta();
-                    boolean near = false;
+                    boolean near = false, in = false;
+                    answered = false;
                     if (at != null) for (MovilClaves.Phone f : l) {
                         if (!running) break;
                         int r = talk(at, f, f == o);
-                        if (r == MET) { pause = FIRST; break; }
+                        if (r == MET) { pause = FIRST; in = true; break; }
                         near |= r == NOT_IT;
                         if (r == NOBODY) break;                 // no hay quien conteste: con las otras claves tampoco
                     }
+                    hungUp = near && !in && !answered && MovilClaves.offered() == null ? hungUp + 1 : 0;
+                    if (refused != hungUp > 1) { refused = hungUp > 1; tell(); }
                     synchronized (bell) {
                         if (!running) break;
                         long w = MovilClaves.offered() != null ? PAIRING : near ? Math.min(NEAR, pause) : pause;
@@ -157,12 +165,11 @@ final class MovilConexion {
                 MovilCifra.write(out, new JSONObject().put("v", VERSION).put("id", f.id).put("azar", MovilCifra.b64(mine))
                     .put("ec", ec == null ? null : MovilCifra.b64(MovilCifra.spki(ec))).toString().getBytes("UTF-8"));
                 JSONObject h = new JSONObject(new String(MovilCifra.read(in, HELLO_MAX), "UTF-8"));
-                greeted = true;
+                greeted = answered = true;
                 if (pairing) knocked = false;
                 byte[] theirs = MovilCifra.unb64(h.optString("azar", null), 32);
                 if (h.optInt("v") != VERSION || !f.id.equals(h.optString("id")) || theirs == null) return NOT_IT;
-                if (pairing) outdated = !h.has("ec");             // leyó el QR con una versión de antes: se dice en la ventana del código
-                if (outdated) return NOT_IT;
+                if (pairing && (outdated = !h.has("ec"))) return NOT_IT;   // leyó el QR con una versión de antes: se dice en la ventana del código
                 byte[] k = f.key;
                 if (pairing) k = MovilCifra.join(k, MovilCifra.shared(ec, MovilCifra.unb64(h.optString("ec", null), MovilCifra.SPKI)));   // lanza si falta o no es de la curva
                 synchronized (this) { cifra = new MovilCifra(k, mine, theirs, true); n = 0; waiting.clear(); }
@@ -176,9 +183,13 @@ final class MovilConexion {
                 JSONObject d = first.optJSONObject("d");
                 String name = d == null ? "" : clean(d.optString("nombre", ""));
                 if (pairing ? !MovilClaves.accept(c, f.id, name, MovilCifra.keep(k, mine, theirs)) : !MovilClaves.has(c, f.id)) return NOT_IT;
-                if (!pairing) MovilClaves.seen(c, f.id, name.length() > 0 ? name : null);
+                if (!pairing) {
+                    MovilClaves.seen(c, f.id, name.length() > 0 ? name : null);
+                    MovilClaves.confirmed(f.id);                    // entró con la guardada: allá también quedó (punto 22)
+                }
                 if (pairing) post("vivo", new JSONObject(), null);   // aquí ya quedó guardada (punto 21)
                 met = true;
+                refused = false;
                 with = f.id;
                 boolean beats = d != null && String.valueOf(d.optJSONArray("funciones")).contains("\"vivo\"");   // una app vieja no lo manda: no se le corta
                 s.setSoTimeout(beats ? QUIET : 0);

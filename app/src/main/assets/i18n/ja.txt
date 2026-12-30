@@ -2710,3 +2710,5 @@ Cambiar el PIN	PINを変更
 Oculto mientras el carro está prestado	貸出中は非表示です
 Actualiza StradaMobile en el celular y lee el código otra vez.	スマホのStradaMobileを更新して、もう一度コードを読み取ってください。
 Mira el celular: lee el código y, si lo pide, permite esta red.	スマホを見てください。コードを読み取り、確認が出たらこのネットワークを許可してください。
+El celular no aceptó esta pantalla	スマホがこの画面を受け付けませんでした
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	StradaMobileを開いてください。このネットワークの許可を求められたらタップします。再ペアリングを求められたら、ここでスマホを削除してもう一度追加してください
