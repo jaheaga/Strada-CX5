@@ -542,7 +542,7 @@ public class Main extends Activity {
         try { if (hcn != null) hcn.stop(); } catch (Throwable ignored) { }
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
         odoRunning = false;
-        if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
+        odoSave();
         Nav.shutdownTts();
         try { LinkServer.stop(); } catch (Throwable ignored) { }
         Guard.stopWatchdog();
@@ -2740,11 +2740,15 @@ public class Main extends Activity {
         odoPending += d;
         long now = SystemClock.elapsedRealtime();
         if (odoPending >= 200 || now - odoSavedAt > 60000) {
-            prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
-            odoPending = 0;
+            odoSave();
             odoSavedAt = now;
             updateOilBadge();
         }
+    }
+
+    void odoSave() {
+        if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
+        odoPending = 0;
     }
 
     private boolean odoRunning;
@@ -2772,7 +2776,7 @@ public class Main extends Activity {
      * si no, se suma lo recorrido con la velocidad del escáner (la misma que usa el tablero, así que se aleja menos
      * del odómetro real que el GPS). Se llama con cada lectura del escáner y al volver a StradaOS.
      */
-    private void odoFromObd() {
+    void odoFromObd() {
         double m = Obd.takeDistance();
         if (!obdOn() || obdDemoAddr()) return;
         if (odoFromCar()) {
