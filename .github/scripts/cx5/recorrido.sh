@@ -312,6 +312,7 @@ fi
 kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
 grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
+python3 "$(dirname "$0")/comprobaciones.py" "$R" > "$OUT/faltan.txt" || echo "FALLA | no se pudo revisar la lista de comprobaciones" >> "$R"; cat "$OUT/faltan.txt" >> "$R"
 echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"
 # en rojo si algo falló o si no llegó a comprobar nada: antes salía en verde siempre
 grep -q '^BIEN' "$R" && ! grep -q '^FALLA' "$R"
