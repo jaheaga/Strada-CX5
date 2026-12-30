@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cada ajuste que la app guarda tiene que estar en la lista de la copia automática (CopiaDatos) o en la de los que quedan fuera (comprobaciones/copia-fuera.txt).
+"""Cada ajuste que la app guarda tiene que estar en la lista de la copia automática (CopiaDatos) o en la de los que quedan fuera (copia-fuera.txt).
 Así, quien agregue un dato decide si es personal. Revisa también que el tipo de la lista sea el que usa el código."""
 import glob, pathlib, re, sys
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
@@ -8,7 +8,7 @@ data = src.pop('CopiaDatos.java')
 kind = {'YES_NO': 'Boolean', 'WHOLE': 'Int', 'LONG': 'Long', 'DECIMAL': 'Float', 'WORD': 'String'}
 yes = {k: kind[m[1]] for m in re.finditer(r'static final HashSet<String> (\w+) = set\((.*?)\);', data, re.S) for k in ' '.join(re.findall(r'"([^"]*)"', m[2])).split()}
 yes.update(maint='String', cx5_radio_favs='String', aa_dock='String')
-out = {l.split('#')[0].strip() for l in open(root / '.github/scripts/cx5/comprobaciones/copia-fuera.txt', encoding='utf-8')} - {''}
+out = {l.split('#')[0].strip() for l in open(root / '.github/scripts/cx5/copia-fuera.txt', encoding='utf-8')} - {''}
 used = {}
 for name, s in src.items():
     for m in re.finditer(r'\b(?:get|put)(String|Int|Long|Float|Boolean)\("([a-z][a-zA-Z0-9_]*)"\s*[,+]', s): used.setdefault(m[2], set()).add(m[1])
