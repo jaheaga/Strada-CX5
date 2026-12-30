@@ -118,10 +118,11 @@ public class Check {
   ok("until the phone speaks again the QR could be repeated",MovilClaves.offered()==o);p.say("vivo",new JSONObject());
   ok("it spoke: the QR is spent",soon(()->MovilClaves.offered()==null)&&!MovilClaves.accept(c,o.id,"otro",new byte[32]));
   JSONObject hi=p.heard.poll(3,TimeUnit.SECONDS);ok("our hello",hi.getString("t").equals("hola")&&hi.getInt("n")==1&&hi.getJSONObject("d").getString("version").equals("1.5.0")&&hi.getJSONObject("d").getJSONArray("funciones").toString().equals("[\"destino\",\"vivo\"]"));
+  ok("and at once a «vivo»: here it is kept",p.heard.poll(3,TimeUnit.SECONDS).getString("t").equals("vivo"));
   p.say("inventado",new JSONObject());p.say("revienta",new JSONObject());p.say("destino",new JSONObject().put("texto","Sitio inventado").put("otro",1));
   ok("unknown types do not hurt, nor one that blows up",ear.got.poll(3,TimeUnit.SECONDS).startsWith(o.id+" inventado")&&ear.got.poll(3,TimeUnit.SECONDS).equals(o.id+" destino 5 Sitio inventado"));
   for(int i=0;i<200;i++)MovilConexion.send("viaje",new JSONObject().put("id",i));
-  boolean order=true;for(int i=0;i<200;i++){JSONObject v=p.heard.poll(3,TimeUnit.SECONDS);order&=v.getInt("n")==i+2&&v.getJSONObject("d").getInt("id")==i;}ok("200 messages, whole and in order",order);
+  boolean order=true;for(int i=0;i<200;i++){JSONObject v=p.heard.poll(3,TimeUnit.SECONDS);order&=v.getInt("n")==i+3&&v.getJSONObject("d").getInt("id")==i;}ok("200 messages, whole and in order",order);
   p.c.close();ok("the line drops: it comes back alone",soon(()->MovilConexion.connected()==null)&&soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;}));
   p.frame(new byte[40]);ok("a damaged frame closes the line",soon(()->MovilConexion.connected()==null));
   ok("and it is still paired",MovilClaves.all(c).size()==1);
