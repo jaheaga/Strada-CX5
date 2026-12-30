@@ -17,7 +17,9 @@ final class MovilEstado {
     private static final long LOOK = 2000;
 
     private final Main m;
-    private String to, state = "", song = "";
+    private String to, state = "", song = "", broke;
+    private JSONArray due = new JSONArray();
+    private long dueAt = Long.MIN_VALUE;
 
     MovilEstado(Main m) { this.m = m; }
 
@@ -29,7 +31,10 @@ final class MovilEstado {
             JSONObject s = state(), t = song();
             if (!s.toString().equals(state)) { state = s.toString(); MovilConexion.send("estado", s.put("hora", System.currentTimeMillis()), null); }
             if (!t.toString().equals(song)) { song = t.toString(); MovilConexion.send("musica", t, null); }
-        } catch (JSONException e) { Guard.log("StradaMobile, estado: " + e); }
+        } catch (Throwable e) {                           // un dato raro no puede cerrar la app ni dejar de contar lo demás
+            String s = String.valueOf(e);
+            if (!s.equals(broke)) Guard.log("StradaMobile, estado: " + (broke = s));
+        }
         m.h.postDelayed(this, LOOK);
     } };
 
@@ -54,7 +59,7 @@ final class MovilEstado {
         try {
             trips(true);
             MovilConexion.send("apagando", new JSONObject().put("estado", state().put("hora", System.currentTimeMillis())), null);
-        } catch (JSONException ignored) { }
+        } catch (Throwable e) { Guard.log("StradaMobile, al apagar: " + e); }
     }
 
     // ── el carro ──
@@ -68,9 +73,14 @@ final class MovilEstado {
         if (m.prefs.contains("odo_base_km")) o.put("km", Math.round(m.odoKm()));      // sin el del tablero, el número no dice nada
         if (MazdaCar.live(0x02) && MazdaCar.doors >= 0) o.put("puertas", doors(MazdaCar.doors));
         if (MazdaCar.live(0x02) && MazdaCar.flags >= 0) o.put("luces", (MazdaCar.flags & MazdaCar.LIGHTS) != 0);
-        JSONArray l = new JSONArray();
-        for (Object[] x : d.due()) l.put(x[2] + ": " + x[3]);
-        if (l.length() > 0) o.put("mantenimientos", l);
+        long t = android.os.SystemClock.elapsedRealtime();
+        if (dueAt == Long.MIN_VALUE || t - dueAt > 60000) {     // cambian en días o en kilómetros: con una vez por minuto basta
+            JSONArray l = new JSONArray();
+            for (Object[] x : d.due()) l.put(x[2] + ": " + x[3]);
+            due = l;
+            dueAt = t;
+        }
+        if (due.length() > 0) o.put("mantenimientos", due);
         return o;
     }
 
