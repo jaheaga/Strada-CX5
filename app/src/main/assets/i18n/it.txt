@@ -33,7 +33,7 @@ Restablecer ({})	Ripristina ({})
 Botón restablecido	Pulsante ripristinato
 Cerrar	Chiudi
 Cerrar  ✕	Chiudi  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  Funzioni di StradaOS (Musica, Navigazione, Android Auto…)
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  Funzioni di StradaAuto (Musica, Navigazione, Android Auto…)
 ¿Qué abre el botón {}?	Cosa apre il pulsante {}?
 Función del botón {}	Funzione del pulsante {}
 Nombre del botón {} (vacío = el de la app)	Nome del pulsante {} (vuoto = quello dell'app)
@@ -49,7 +49,7 @@ Buenas tardes	Buon pomeriggio
 Buenas noches	Buonasera
 Diagnóstico del reproductor	Diagnostica del lettore
 Accesibilidad	Accessibilità
-Activa «Carátula de Android Auto» (StradaOS)	Attiva «Copertina di Android Auto» (StradaOS)
+Activa «Carátula de Android Auto» (StradaAuto)	Attiva «Copertina di Android Auto» (StradaAuto)
 No se pudo abrir Accesibilidad	Impossibile aprire Accessibilità
 Activa «Pista actual de AA» en Open Headunit	Attiva «Brano attuale AA» in Open Headunit
 «Ninguna aplic. funciona con este accesorio USB»	«Nessuna app installata funziona con questo accessorio USB»
@@ -389,20 +389,20 @@ Tormenta	Temporale
 Mapa en vivo apagado	Mappa in diretta spenta
 Rendimiento	Prestazioni
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Spegnila se lo schermo è lento: resta una mappa decorativa e il tachimetro continua a funzionare
-StradaOS aún no es tu pantalla de inicio	StradaOS non è ancora la tua schermata home
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Per questo all'accensione dell'auto o toccando Home appare il menu di fabbrica.\n\nTocca «Imposta ora», scegli StradaOS e poi «Sempre».
+StradaAuto aún no es tu pantalla de inicio	StradaAuto non è ancora la tua schermata home
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	Per questo all'accensione dell'auto o toccando Home appare il menu di fabbrica.\n\nTocca «Imposta ora», scegli StradaAuto e poi «Sempre».
 Fijar ahora	Imposta ora
 Ahora no	Non ora
 No volver a preguntar	Non chiedere più
-Elige StradaOS y toca «Siempre»	Scegli StradaOS e tocca «Sempre»
-Listo: StradaOS es tu pantalla de inicio	Fatto: StradaOS è la tua schermata home
-Fijar StradaOS a mano	Imposta StradaOS a mano
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Alcuni schermi non mostrano l'elenco da cui scegliere. Prova così:\n\n1. Tocca il pulsante Home (la casetta) dello schermo. Se chiede quale app usare, scegli StradaOS → Sempre.\n2. Se non chiede: nelle impostazioni dello schermo cerca App → App predefinite → App Home e scegli StradaOS.\n3. Con Android 10 o più recente, non sceglierlo dalla modalità di fabbrica dello schermo («Launcher», «Interfaccia» o «UI»): su alcune marche le altre app non si aprono più. Con Android da 4 a 9 puoi usare quell'opzione.\n\nSe il tuo schermo torna sempre al menu di fabbrica all'accensione, attiva «Apri StradaOS all'accensione» in Impostazioni → Sistema.
+Elige StradaAuto y toca «Siempre»	Scegli StradaAuto e tocca «Sempre»
+Listo: StradaAuto es tu pantalla de inicio	Fatto: StradaAuto è la tua schermata home
+Fijar StradaAuto a mano	Imposta StradaAuto a mano
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	Alcuni schermi non mostrano l'elenco da cui scegliere. Prova così:\n\n1. Tocca il pulsante Home (la casetta) dello schermo. Se chiede quale app usare, scegli StradaAuto → Sempre.\n2. Se non chiede: nelle impostazioni dello schermo cerca App → App predefinite → App Home e scegli StradaAuto.\n3. Con Android 10 o più recente, non sceglierlo dalla modalità di fabbrica dello schermo («Launcher», «Interfaccia» o «UI»): su alcune marche le altre app non si aprono più. Con Android da 4 a 9 puoi usare quell'opzione.\n\nSe il tuo schermo torna sempre al menu di fabbrica all'accensione, attiva «Apri StradaAuto all'accensione» in Impostazioni → Sistema.
 Pantalla de inicio	Schermata home
 La que aparece al encender y al tocar Inicio	Quella che appare all'accensione e toccando Home
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	Un'altra · tocca per cambiare
-Abrir StradaOS al encender	Apri StradaOS all'accensione
+Abrir StradaAuto al encender	Apri StradaAuto all'accensione
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Per schermi che si avviano sempre nel loro menu di fabbrica (da Android 4 a 9)
 ¿La música Bluetooth se corta o no aparece?	La musica Bluetooth si interrompe o non appare?
 Qué hacer en cada caso	Cosa fare in ogni caso
@@ -480,19 +480,19 @@ Apps ocultas: {}	App nascoste: {}
 # 2.14: desinstalar desde el cajón
 Desinstalar	Disinstalla
 # 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	Esci da StradaOS
+Salir de StradaAuto	Esci da StradaAuto
 Abrir el launcher de fábrica	Apri il launcher di fabbrica
-Sale de StradaOS sin desinstalarlo	Esce da StradaOS senza disinstallarla
-Desactivar StradaOS	Disattiva StradaOS
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Se lo schermo è rimasto bloccato su StradaOS: si spegne da sola, senza finestre di Android
-Desinstalar StradaOS	Disinstalla StradaOS
+Sale de StradaAuto sin desinstalarlo	Esce da StradaAuto senza disinstallarla
+Desactivar StradaAuto	Disattiva StradaAuto
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	Se lo schermo è rimasto bloccato su StradaAuto: si spegne da sola, senza finestre di Android
+Desinstalar StradaAuto	Disinstalla StradaAuto
 Android pide confirmar	Android chiede conferma
 No encontré otra pantalla de inicio en este equipo	Non ho trovato un'altra schermata home su questo dispositivo
 ¿Cuál es el launcher de fábrica?	Qual è il launcher di fabbrica?
 No se pudo abrir	Impossibile aprire
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Non ho trovato un'altra schermata home: StradaOS non si può disattivare su questo dispositivo
-¿Desactivar StradaOS?	Disattivare StradaOS?
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS smette di essere la schermata home, non si apre più all'accensione e torna il launcher di fabbrica. Non chiede conferme ad Android, quindi funziona anche se lo schermo è rimasto bloccato.\n\nPer usarla di nuovo: disinstallala dalle impostazioni dello schermo e reinstallala.
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	Non ho trovato un'altra schermata home: StradaAuto non si può disattivare su questo dispositivo
+¿Desactivar StradaAuto?	Disattivare StradaAuto?
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaAuto smette di essere la schermata home, non si apre più all'accensione e torna il launcher di fabbrica. Non chiede conferme ad Android, quindi funziona anche se lo schermo è rimasto bloccato.\n\nPer usarla di nuovo: disinstallala dalle impostazioni dello schermo e reinstallala.
 Desactivar	Disattiva
 # 2.15: diseño del inicio
 Diseño del inicio	Layout della home
@@ -882,7 +882,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	Impossibile salvare la configurazione
 La copia está dañada o incompleta	Il backup è danneggiato o incompleto
 Abrir una app al encender	Apri un'app all'accensione
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS la apre per un momento all'avvio (per esempio la radio, così inizia a suonare) e torna alla schermata iniziale
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaAuto la apre per un momento all'avvio (per esempio la radio, così inizia a suonare) e torna alla schermata iniziale
 Copia de seguridad en un archivo (pantalla o USB)	Backup in un file (schermo o USB)
 en Android 10+ la carpeta se elige con el selector de archivos	su Android 10+ la cartella si sceglie con il selettore di file
 Diseño vertical	Layout verticale
@@ -1238,7 +1238,7 @@ Motor, protocolo, panel y escaneo completo	Motore, protocollo, pannello e scansi
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Bluetooth associato, Wi-Fi (IP e porta) o un'auto simulata per provare
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Associa lo scanner senza uscire da StradaOS (PIN 1234 o 0000)
 Reconectar	Riconnetti
-Conectar al iniciar StradaOS	Connetti all'avvio di StradaOS
+Conectar al iniciar StradaAuto	Connetti all'avvio di StradaAuto
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	Gli avvisi funzionano anche in un'altra app (con una notifica fissa)
 Cómo conectar el escáner	Come collegare lo scanner
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Inserisci lo scanner ELM327 nella presa OBD (sotto il volante) e accendi il quadro.\n2. Bluetooth: associalo con il PIN 1234 o 0000. Wi-Fi: collega l'autoradio alla rete dello scanner e scrivi IP e porta (quasi sempre 192.168.0.10:35000).\n3. Sceglilo sopra in «Scanner».
@@ -2228,12 +2228,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Manca il permesso
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Per schermi che si avviano sempre nel menu di fabbrica. Su Android 10 o più recente chiede «Mostra sopra altre app»
 Para pantallas que siempre arrancan en su menú de fábrica	Per schermi che si avviano sempre nel menu di fabbrica
 Volver a StradaAuto al tocar Inicio	Torna a StradaAuto con Home
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	Manca l'Accessibilità di StradaOS: tocca per aprirla
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Per schermi che tornano al menu di fabbrica anche se StradaOS è il launcher. Usa l'Accessibilità di StradaOS
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Da Android 10, un'app può aprirsi da sola all'accensione solo se ha il permesso «Mostra sopra altre app». StradaOS lo usa solo per questo.\n\nNella finestra che si apre, cerca StradaOS e attivalo.
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	Manca l'Accessibilità di StradaAuto: tocca per aprirla
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	Per schermi che tornano al menu di fabbrica anche se StradaAuto è il launcher. Usa l'Accessibilità di StradaAuto
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	Da Android 10, un'app può aprirsi da sola all'accensione solo se ha il permesso «Mostra sopra altre app». StradaAuto lo usa solo per questo.\n\nNella finestra che si apre, cerca StradaAuto e attivalo.
 Abrir el ajuste	Apri l'impostazione
 Esta pantalla no tiene ese ajuste	Questo schermo non ha questa impostazione
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Alcuni schermi aprono il menu di fabbrica all'accensione o quando tocchi Home, anche se StradaOS è il launcher. Con questo, StradaOS torna da solo quando compare quel menu.\n\nPer vederlo, Android chiede di attivare l'Accessibilità di StradaOS («Copertina di Android Auto»). Non legge ciò che scrivi e non salva né invia nulla. Per entrare nel menu di fabbrica: Impostazioni → Sistema → Apri il launcher di fabbrica.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Alcuni schermi aprono il menu di fabbrica all'accensione o quando tocchi Home, anche se StradaAuto è il launcher. Con questo, StradaAuto torna da solo quando compare quel menu.\n\nPer vederlo, Android chiede di attivare l'Accessibilità di StradaAuto («Copertina di Android Auto»). Non legge ciò che scrivi e non salva né invia nulla. Per entrare nel menu di fabbrica: Impostazioni → Sistema → Apri il launcher di fabbrica.
 Abrir Accesibilidad	Apri Accessibilità
 Pantalla TW (com.tw.bt): no aplica	Schermo TW (com.tw.bt): non applicabile
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Schermo TW (com.tw.bt): richieste {} · avvisi {}
@@ -2432,9 +2432,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	Con {} la mappa riempie tutto lo schermo
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	La mappa a schermo intero con vetro liquido sopra. Un pannello grande con cinque schede: il lettore con la copertina grande e la linea del tempo a onda, le tue manutenzioni, il meteo, dodici scorciatoie alle tue app e la velocità con i dati del motore. Spostalo dall’altro lato o nascondilo con il dito e tutto si riordina. In basso un tachimetro a tacche con il limite della strada e, di lato, la barra delle app con l’ora. Con Android 9 o più recente puoi anche vedere Waze, Google Maps o un’altra app al posto della mappa.
 Mapa del inicio	Mappa della home
-Mapa de StradaOS	Mappa di StradaOS
+Mapa de StradaAuto	Mappa di StradaAuto
 Qué mapa se ve	Quale mappa si vede
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Quella di StradaOS o un’app come Waze o Google Maps, che si apre da sola all’accensione
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	Quella di StradaAuto o un’app come Waze o Google Maps, che si apre da sola all’accensione
 Para poner otra app hace falta Android 9 o más nuevo	Per mettere un’altra app serve Android 9 o successivo
 Falta encender las ventanas libres	Le finestre libere sono disattivate
 Toca para ver cómo	Tocca per vedere come
@@ -2535,7 +2535,7 @@ Tu viaje (GPS)	Il tuo viaggio (GPS)
 Motor (escáner OBD)	Motore (scanner OBD)
 Poner el viaje en cero	Azzera il viaggio
 Datos del inicio	Dati della schermata home
-Ajustes de StradaOS	Impostazioni di StradaOS
+Ajustes de StradaAuto	Impostazioni di StradaAuto
 Ajustes de la pantalla (Android)	Impostazioni dello schermo (Android)
 Ajustar	Modifica
 Según la hora	In base all’ora

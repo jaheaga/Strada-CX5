@@ -33,7 +33,7 @@ Restablecer ({})	リセット（{}）
 Botón restablecido	ボタンをリセットしました
 Cerrar	閉じる
 Cerrar  ✕	閉じる  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOSの機能（音楽、ナビ、Android Auto…）
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  StradaAutoの機能（音楽、ナビ、Android Auto…）
 ¿Qué abre el botón {}?	ボタン{}で何を開きますか？
 Función del botón {}	ボタン{}の機能
 Nombre del botón {} (vacío = el de la app)	ボタン{}の名前（空欄 = アプリ名）
@@ -49,7 +49,7 @@ Buenas tardes	こんにちは
 Buenas noches	こんばんは
 Diagnóstico del reproductor	プレーヤーの診断
 Accesibilidad	ユーザー補助
-Activa «Carátula de Android Auto» (StradaOS)	「Android Autoのアルバムアート」（StradaOS）をオンにしてください
+Activa «Carátula de Android Auto» (StradaAuto)	「Android Autoのアルバムアート」（StradaAuto）をオンにしてください
 No se pudo abrir Accesibilidad	ユーザー補助を開けませんでした
 Activa «Pista actual de AA» en Open Headunit	Open Headunitで「AAの現在の曲」をオンにしてください
 «Ninguna aplic. funciona con este accesorio USB»	「このUSBアクセサリで動作するアプリがインストールされていません」
@@ -389,20 +389,20 @@ Tormenta	雷雨
 Mapa en vivo apagado	オンライン地図オフ
 Rendimiento	パフォーマンス
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	車載機の動作が遅い場合はオフにしてください：装飾用の地図が残り、スピードメーターは動作し続けます
-StradaOS aún no es tu pantalla de inicio	StradaOSはまだホーム画面ではありません
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	そのため、エンジン始動時やホームをタップしたときに純正メニューが表示されます。\n\n「今すぐ設定」をタップし、StradaOSを選んで「常時」をタップしてください。
+StradaAuto aún no es tu pantalla de inicio	StradaAutoはまだホーム画面ではありません
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	そのため、エンジン始動時やホームをタップしたときに純正メニューが表示されます。\n\n「今すぐ設定」をタップし、StradaAutoを選んで「常時」をタップしてください。
 Fijar ahora	今すぐ設定
 Ahora no	今はしない
 No volver a preguntar	今後表示しない
-Elige StradaOS y toca «Siempre»	StradaOSを選んで「常時」をタップしてください
-Listo: StradaOS es tu pantalla de inicio	完了：StradaOSがホーム画面になりました
-Fijar StradaOS a mano	StradaOSを手動で設定
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	一部の車載機では選択リストが表示されません。次の方法をお試しください：\n\n1. 車載機のホームボタン（家のアイコン）をタップしてください。どのアプリを使うか聞かれたら、StradaOS → 常時を選んでください。\n2. 聞かれない場合：車載機の設定で「アプリ → デフォルトのアプリ → ホーム画面」（または「ホームアプリ」）を探し、StradaOSを選んでください。\n3. Android 10以降では、車載機の純正モード（「Launcher」「Interfaz」「UI」）から選ばないでください：一部のメーカーでは他のアプリが開けなくなります。Android 4〜9ではその方法も使えます。\n\n起動のたびに純正メニューに戻る場合は、設定 → システムで「起動時にStradaOSを開く」をオンにしてください。
+Elige StradaAuto y toca «Siempre»	StradaAutoを選んで「常時」をタップしてください
+Listo: StradaAuto es tu pantalla de inicio	完了：StradaAutoがホーム画面になりました
+Fijar StradaAuto a mano	StradaAutoを手動で設定
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	一部の車載機では選択リストが表示されません。次の方法をお試しください：\n\n1. 車載機のホームボタン（家のアイコン）をタップしてください。どのアプリを使うか聞かれたら、StradaAuto → 常時を選んでください。\n2. 聞かれない場合：車載機の設定で「アプリ → デフォルトのアプリ → ホーム画面」（または「ホームアプリ」）を探し、StradaAutoを選んでください。\n3. Android 10以降では、車載機の純正モード（「Launcher」「Interfaz」「UI」）から選ばないでください：一部のメーカーでは他のアプリが開けなくなります。Android 4〜9ではその方法も使えます。\n\n起動のたびに純正メニューに戻る場合は、設定 → システムで「起動時にStradaAutoを開く」をオンにしてください。
 Pantalla de inicio	ホーム画面
 La que aparece al encender y al tocar Inicio	起動時とホームをタップしたときに表示される画面
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	その他 · タップして変更
-Abrir StradaOS al encender	起動時にStradaOSを開く
+Abrir StradaAuto al encender	起動時にStradaAutoを開く
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	常に純正メニューで起動する車載機向け（Android 4〜9）
 ¿La música Bluetooth se corta o no aparece?	Bluetooth音楽が途切れたり、表示されなかったりしますか？
 Qué hacer en cada caso	ケース別の対処法
@@ -480,19 +480,19 @@ Apps ocultas: {}	非表示アプリ：{}
 # 2.14: ドロワーからアンインストール
 Desinstalar	アンインストール
 # 2.14: StradaOSを終了する（issue #9）
-Salir de StradaOS	StradaOSを終了
+Salir de StradaAuto	StradaAutoを終了
 Abrir el launcher de fábrica	純正ランチャーを開く
-Sale de StradaOS sin desinstalarlo	アンインストールせずにStradaOSを終了します
-Desactivar StradaOS	StradaOSを無効化
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	車載機がStradaOSから抜け出せなくなった場合：Androidの確認画面なしで自動的に無効化されます
-Desinstalar StradaOS	StradaOSをアンインストール
+Sale de StradaAuto sin desinstalarlo	アンインストールせずにStradaAutoを終了します
+Desactivar StradaAuto	StradaAutoを無効化
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	車載機がStradaAutoから抜け出せなくなった場合：Androidの確認画面なしで自動的に無効化されます
+Desinstalar StradaAuto	StradaAutoをアンインストール
 Android pide confirmar	Androidが確認を求めます
 No encontré otra pantalla de inicio en este equipo	この車載機に他のホーム画面が見つかりませんでした
 ¿Cuál es el launcher de fábrica?	純正ランチャーはどれですか？
 No se pudo abrir	開けませんでした
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	他のホーム画面が見つかりませんでした：この車載機ではStradaOSを無効化できません
-¿Desactivar StradaOS?	StradaOSを無効化しますか？
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOSはホーム画面でなくなり、起動時に開かなくなり、純正ランチャーが戻ります。Androidの確認は不要なので、車載機が抜け出せなくなった場合にも使えます。\n\n後で再び使うには：車載機の設定からアンインストールし、再インストールしてください。
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	他のホーム画面が見つかりませんでした：この車載機ではStradaAutoを無効化できません
+¿Desactivar StradaAuto?	StradaAutoを無効化しますか？
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaAutoはホーム画面でなくなり、起動時に開かなくなり、純正ランチャーが戻ります。Androidの確認は不要なので、車載機が抜け出せなくなった場合にも使えます。\n\n後で再び使うには：車載機の設定からアンインストールし、再インストールしてください。
 Desactivar	無効化する
 # 2.15: ホーム画面のレイアウト
 Diseño del inicio	ホーム画面のレイアウト
@@ -882,7 +882,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	設定を保存できませんでした
 La copia está dañada o incompleta	バックアップが破損しているか不完全です
 Abrir una app al encender	起動時にアプリを開く
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOSの起動時に一瞬開き（例：ラジオの再生開始）、ホームに戻ります
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaAutoの起動時に一瞬開き（例：ラジオの再生開始）、ホームに戻ります
 Copia de seguridad en un archivo (pantalla o USB)	ファイルへのバックアップ（車載機またはUSB）
 en Android 10+ la carpeta se elige con el selector de archivos	Android 10以降では、ファイル選択画面でフォルダーを選びます
 Diseño vertical	縦向きレイアウト
@@ -1552,7 +1552,7 @@ Motor, protocolo, panel y escaneo completo	エンジン、プロトコル、パ�
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	ペアリング済みBluetooth、Wi-Fi（IPとポート）、またはテスト用のシミュレーション車両
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	StradaOSを離れずにスキャナーをペアリング（PIN 1234または0000）
 Reconectar	再接続
-Conectar al iniciar StradaOS	StradaOS起動時に接続
+Conectar al iniciar StradaAuto	StradaAuto起動時に接続
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	他のアプリ使用中でも警告が動作します（常駐通知あり）
 Cómo conectar el escáner	スキャナーの接続方法
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. ELM327スキャナーをOBDコネクター（ステアリング下）に差し込み、イグニッションをオンにしてください。\n2. Bluetooth：PIN 1234または0000でペアリングしてください。Wi-Fi：車載機をスキャナーのネットワークに接続し、IPとポートを入力してください（通常は192.168.0.10:35000）。\n3. 上の「スキャナー」で選択してください。
@@ -2232,12 +2232,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	「他のアプ�
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	常に純正メニューで起動する車載機向け。Android 10以降では「他のアプリの上に表示」が必要です
 Para pantallas que siempre arrancan en su menú de fábrica	常に純正メニューで起動する車載機向け
 Volver a StradaAuto al tocar Inicio	ホームをタップしたらStradaAutoに戻る
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	StradaOSのユーザー補助が未有効です：タップして開く
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	StradaOSがランチャーでも純正メニューに戻る車載機向け。StradaOSのユーザー補助を使用します
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10以降、アプリが起動時に自動で開くには「他のアプリの上に表示」権限が必要です。StradaOSはその目的にのみ使用します。\n\n開いた画面でStradaOSを探してオンにしてください。
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	StradaAutoのユーザー補助が未有効です：タップして開く
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	StradaAutoがランチャーでも純正メニューに戻る車載機向け。StradaAutoのユーザー補助を使用します
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	Android 10以降、アプリが起動時に自動で開くには「他のアプリの上に表示」権限が必要です。StradaAutoはその目的にのみ使用します。\n\n開いた画面でStradaAutoを探してオンにしてください。
 Abrir el ajuste	設定を開く
 Esta pantalla no tiene ese ajuste	この車載機にはその設定がありません
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	StradaOSがランチャーでも、起動時やホームをタップしたときに純正メニューが開く車載機があります。これを有効にすると、そのメニューが表示されたときにStradaOSが自動で戻ります。\n\nその検出には、AndroidによりStradaOSのユーザー補助（「Android Autoのアルバムアート」）を有効にする必要があります。入力内容を読み取ったり、保存・送信したりすることはありません。純正メニューに入るには：設定 → システム → 純正ランチャーを開く。
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	StradaAutoがランチャーでも、起動時やホームをタップしたときに純正メニューが開く車載機があります。これを有効にすると、そのメニューが表示されたときにStradaAutoが自動で戻ります。\n\nその検出には、AndroidによりStradaAutoのユーザー補助（「Android Autoのアルバムアート」）を有効にする必要があります。入力内容を読み取ったり、保存・送信したりすることはありません。純正メニューに入るには：設定 → システム → 純正ランチャーを開く。
 Abrir Accesibilidad	ユーザー補助を開く
 Pantalla TW (com.tw.bt): no aplica	TW画面（com.tw.bt）：対象外
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW画面（com.tw.bt）：リクエスト{}件・通知{}件
@@ -2436,9 +2436,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	{}では地図が画面全体に広がります
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	全画面の地図の上に、液体ガラスのような質感を重ねました。大きなパネルには5つのタブがあります。大きなアルバムアートと波形のタイムラインを表示するプレーヤー、メンテナンス、天気、アプリへのショートカット12個、そして速度とエンジンデータです。指で反対側へ移動したり隠したりすると、すべてが再配置されます。下部には道路の制限速度付きの目盛り式スピードメーター、側面には時刻付きのアプリバーがあります。Android 9以降では、地図の代わりにWaze、Google Maps、その他のアプリを表示することもできます。
 Mapa del inicio	ホーム画面の地図
-Mapa de StradaOS	StradaOSの地図
+Mapa de StradaAuto	StradaAutoの地図
 Qué mapa se ve	表示する地図
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	StradaOSの地図、または起動時に自動で開くWazeやGoogle Mapsなどのアプリ
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	StradaAutoの地図、または起動時に自動で開くWazeやGoogle Mapsなどのアプリ
 Para poner otra app hace falta Android 9 o más nuevo	別のアプリを表示するにはAndroid 9以降が必要です
 Falta encender las ventanas libres	フリーフォームウィンドウがオフになっています
 Toca para ver cómo	タップして方法を見る
@@ -2540,7 +2540,7 @@ Tu viaje (GPS)	今回の走行（GPS）
 Motor (escáner OBD)	エンジン（OBDスキャナー）
 Poner el viaje en cero	走行データをリセット
 Datos del inicio	ホーム画面のデータ
-Ajustes de StradaOS	StradaOSの設定
+Ajustes de StradaAuto	StradaAutoの設定
 Ajustes de la pantalla (Android)	車載機の設定（Android）
 Ajustar	調整
 Según la hora	時間帯に合わせる

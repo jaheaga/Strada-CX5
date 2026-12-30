@@ -33,7 +33,7 @@ Restablecer ({})	Tetapkan semula ({})
 Botón restablecido	Butang ditetapkan semula
 Cerrar	Tutup
 Cerrar  ✕	Tutup  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  Fungsi StradaOS (Muzik, Navigasi, Android Auto…)
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  Fungsi StradaAuto (Muzik, Navigasi, Android Auto…)
 ¿Qué abre el botón {}?	Apakah yang dibuka butang {}?
 Función del botón {}	Fungsi butang {}
 Nombre del botón {} (vacío = el de la app)	Nama butang {} (kosong = nama aplikasi)
@@ -49,7 +49,7 @@ Buenas tardes	Selamat petang
 Buenas noches	Selamat malam
 Diagnóstico del reproductor	Diagnostik pemain
 Accesibilidad	Kebolehcapaian
-Activa «Carátula de Android Auto» (StradaOS)	Hidupkan «Kulit album Android Auto» (StradaOS)
+Activa «Carátula de Android Auto» (StradaAuto)	Hidupkan «Kulit album Android Auto» (StradaAuto)
 No se pudo abrir Accesibilidad	Tidak dapat membuka Kebolehcapaian
 Activa «Pista actual de AA» en Open Headunit	Hidupkan «Trek semasa AA» dalam Open Headunit
 «Ninguna aplic. funciona con este accesorio USB»	«Tiada aplikasi berfungsi dengan aksesori USB ini»
@@ -389,20 +389,20 @@ Tormenta	Ribut
 Mapa en vivo apagado	Peta langsung dimatikan
 Rendimiento	Prestasi
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Matikannya jika skrin perlahan: peta hiasan kekal dan meter kelajuan terus berfungsi
-StradaOS aún no es tu pantalla de inicio	StradaOS belum menjadi skrin utama anda
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Sebab itu menu kilang muncul bila kereta dihidupkan atau bila ketik Utama.\n\nKetik «Tetapkan sekarang», pilih StradaOS kemudian «Sentiasa».
+StradaAuto aún no es tu pantalla de inicio	StradaAuto belum menjadi skrin utama anda
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	Sebab itu menu kilang muncul bila kereta dihidupkan atau bila ketik Utama.\n\nKetik «Tetapkan sekarang», pilih StradaAuto kemudian «Sentiasa».
 Fijar ahora	Tetapkan sekarang
 Ahora no	Bukan sekarang
 No volver a preguntar	Jangan tanya lagi
-Elige StradaOS y toca «Siempre»	Pilih StradaOS dan ketik «Sentiasa»
-Listo: StradaOS es tu pantalla de inicio	Siap: StradaOS ialah skrin utama anda
-Fijar StradaOS a mano	Tetapkan StradaOS manual
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Sesetengah skrin tidak menunjukkan senarai pilihan. Cuba begini:\n\n1. Ketik butang Utama (rumah) skrin. Jika ditanya aplikasi mana, pilih StradaOS → Sentiasa.\n2. Jika tidak ditanya: dalam tetapan skrin cari Aplikasi → Aplikasi lalai → Skrin utama (atau «Aplikasi utama») dan pilih StradaOS.\n3. Pada Android 10 atau lebih baharu, jangan pilihnya dari mod kilang skrin («Launcher», «Antara muka» atau «UI»): pada sesetengah jenama, aplikasi lain tidak dapat dibuka. Pada Android 4 hingga 9 anda boleh guna pilihan itu.\n\nJika skrin anda sentiasa kembali ke menu kilang semasa dihidupkan, hidupkan «Buka StradaOS semasa dihidupkan» dalam Tetapan → Sistem.
+Elige StradaAuto y toca «Siempre»	Pilih StradaAuto dan ketik «Sentiasa»
+Listo: StradaAuto es tu pantalla de inicio	Siap: StradaAuto ialah skrin utama anda
+Fijar StradaAuto a mano	Tetapkan StradaAuto manual
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	Sesetengah skrin tidak menunjukkan senarai pilihan. Cuba begini:\n\n1. Ketik butang Utama (rumah) skrin. Jika ditanya aplikasi mana, pilih StradaAuto → Sentiasa.\n2. Jika tidak ditanya: dalam tetapan skrin cari Aplikasi → Aplikasi lalai → Skrin utama (atau «Aplikasi utama») dan pilih StradaAuto.\n3. Pada Android 10 atau lebih baharu, jangan pilihnya dari mod kilang skrin («Launcher», «Antara muka» atau «UI»): pada sesetengah jenama, aplikasi lain tidak dapat dibuka. Pada Android 4 hingga 9 anda boleh guna pilihan itu.\n\nJika skrin anda sentiasa kembali ke menu kilang semasa dihidupkan, hidupkan «Buka StradaAuto semasa dihidupkan» dalam Tetapan → Sistem.
 Pantalla de inicio	Skrin utama
 La que aparece al encender y al tocar Inicio	Yang muncul semasa dihidupkan dan bila ketik Utama
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	Lain · ketik untuk tukar
-Abrir StradaOS al encender	Buka StradaOS semasa dihidupkan
+Abrir StradaAuto al encender	Buka StradaAuto semasa dihidupkan
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Untuk skrin yang sentiasa bermula pada menu kilang (Android 4 hingga 9)
 ¿La música Bluetooth se corta o no aparece?	Muzik Bluetooth terputus atau tidak muncul?
 Qué hacer en cada caso	Apa nak buat setiap keadaan
@@ -480,19 +480,19 @@ Apps ocultas: {}	Aplikasi tersembunyi: {}
 # 2.14: desinstalar desde el cajón
 Desinstalar	Nyahpasang
 # 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	Keluar dari StradaOS
+Salir de StradaAuto	Keluar dari StradaAuto
 Abrir el launcher de fábrica	Buka pelancar kilang
-Sale de StradaOS sin desinstalarlo	Keluar dari StradaOS tanpa menyahpasangnya
-Desactivar StradaOS	Nyahaktifkan StradaOS
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Jika skrin tersekat pada StradaOS: ia mematikan dirinya sendiri, tanpa tetingkap Android
-Desinstalar StradaOS	Nyahpasang StradaOS
+Sale de StradaAuto sin desinstalarlo	Keluar dari StradaAuto tanpa menyahpasangnya
+Desactivar StradaAuto	Nyahaktifkan StradaAuto
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	Jika skrin tersekat pada StradaAuto: ia mematikan dirinya sendiri, tanpa tetingkap Android
+Desinstalar StradaAuto	Nyahpasang StradaAuto
 Android pide confirmar	Android meminta pengesahan
 No encontré otra pantalla de inicio en este equipo	Tiada skrin utama lain ditemui pada peranti ini
 ¿Cuál es el launcher de fábrica?	Yang mana pelancar kilang?
 No se pudo abrir	Tidak dapat dibuka
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Tiada skrin utama lain ditemui: StradaOS tidak boleh dinyahaktifkan pada peranti ini
-¿Desactivar StradaOS?	Nyahaktifkan StradaOS?
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS tidak lagi menjadi skrin utama, tidak dibuka semasa dihidupkan dan pelancar kilang kembali. Ia tidak memerlukan pengesahan Android, jadi ia berfungsi walaupun skrin tersekat.\n\nUntuk menggunakannya semula: nyahpasang dari tetapan skrin dan pasang semula.
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	Tiada skrin utama lain ditemui: StradaAuto tidak boleh dinyahaktifkan pada peranti ini
+¿Desactivar StradaAuto?	Nyahaktifkan StradaAuto?
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaAuto tidak lagi menjadi skrin utama, tidak dibuka semasa dihidupkan dan pelancar kilang kembali. Ia tidak memerlukan pengesahan Android, jadi ia berfungsi walaupun skrin tersekat.\n\nUntuk menggunakannya semula: nyahpasang dari tetapan skrin dan pasang semula.
 Desactivar	Nyahaktifkan
 # 2.15: diseño del inicio
 Diseño del inicio	Reka letak skrin utama
@@ -882,7 +882,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	Tidak dapat menyimpan tetapan
 La copia está dañada o incompleta	Sandaran rosak atau tidak lengkap
 Abrir una app al encender	Buka aplikasi semasa dihidupkan
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS membukanya seketika semasa bermula (contohnya radio, supaya ia mula berbunyi) dan kembali ke skrin utama
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaAuto membukanya seketika semasa bermula (contohnya radio, supaya ia mula berbunyi) dan kembali ke skrin utama
 Copia de seguridad en un archivo (pantalla o USB)	Sandaran ke dalam fail (skrin atau USB)
 en Android 10+ la carpeta se elige con el selector de archivos	pada Android 10+ folder dipilih dengan pemilih fail
 Diseño vertical	Susun atur menegak
@@ -1238,7 +1238,7 @@ Motor, protocolo, panel y escaneo completo	Enjin, protokol, panel dan imbasan pe
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Bluetooth berpasangan, Wi-Fi (IP dan port) atau kereta simulasi untuk mencuba
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Pasangkan pengimbas tanpa keluar dari StradaOS (PIN 1234 atau 0000)
 Reconectar	Sambung semula
-Conectar al iniciar StradaOS	Sambung apabila StradaOS bermula
+Conectar al iniciar StradaAuto	Sambung apabila StradaAuto bermula
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	Amaran berfungsi walaupun dalam aplikasi lain (dengan pemberitahuan tetap)
 Cómo conectar el escáner	Cara menyambung pengimbas
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Pasang pengimbas ELM327 pada soket OBD (di bawah stereng) dan hidupkan suis.\n2. Bluetooth: pasangkan dengan PIN 1234 atau 0000. Wi-Fi: sambungkan unit utama ke rangkaian pengimbas dan tulis IP dan port (hampir selalu 192.168.0.10:35000).\n3. Pilih di atas dalam «Pengimbas».
@@ -2228,12 +2228,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Kebenaran «Papar
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Untuk skrin yang sentiasa bermula di menu kilang. Pada Android 10 atau lebih baharu ia meminta «Paparkan di atas apl lain»
 Para pantallas que siempre arrancan en su menú de fábrica	Untuk skrin yang sentiasa bermula di menu kilang
 Volver a StradaAuto al tocar Inicio	Kembali ke StradaAuto apabila menekan Utama
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	Kebolehcapaian StradaOS belum dihidupkan: ketik untuk membukanya
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Untuk skrin yang kembali ke menu kilang walaupun StradaOS ialah pelancar. Menggunakan Kebolehcapaian StradaOS
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Sejak Android 10, apl hanya boleh dibuka sendiri semasa dihidupkan jika ia mempunyai kebenaran «Paparkan di atas apl lain». StradaOS menggunakannya hanya untuk itu.\n\nDalam tetingkap yang dibuka, cari StradaOS dan hidupkannya.
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	Kebolehcapaian StradaAuto belum dihidupkan: ketik untuk membukanya
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	Untuk skrin yang kembali ke menu kilang walaupun StradaAuto ialah pelancar. Menggunakan Kebolehcapaian StradaAuto
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	Sejak Android 10, apl hanya boleh dibuka sendiri semasa dihidupkan jika ia mempunyai kebenaran «Paparkan di atas apl lain». StradaAuto menggunakannya hanya untuk itu.\n\nDalam tetingkap yang dibuka, cari StradaAuto dan hidupkannya.
 Abrir el ajuste	Buka tetapan
 Esta pantalla no tiene ese ajuste	Skrin ini tiada tetapan itu
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Sesetengah skrin membuka menu kilang semasa dihidupkan atau apabila anda menekan Utama, walaupun StradaOS ialah pelancar. Dengan ini, StradaOS kembali sendiri apabila menu itu muncul.\n\nUntuk melihatnya, Android meminta anda menghidupkan Kebolehcapaian StradaOS («Kulit album Android Auto»). Ia tidak membaca apa yang anda taip dan tidak menyimpan atau menghantar apa-apa. Untuk masuk ke menu kilang: Tetapan → Sistem → Buka pelancar kilang.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Sesetengah skrin membuka menu kilang semasa dihidupkan atau apabila anda menekan Utama, walaupun StradaAuto ialah pelancar. Dengan ini, StradaAuto kembali sendiri apabila menu itu muncul.\n\nUntuk melihatnya, Android meminta anda menghidupkan Kebolehcapaian StradaAuto («Kulit album Android Auto»). Ia tidak membaca apa yang anda taip dan tidak menyimpan atau menghantar apa-apa. Untuk masuk ke menu kilang: Tetapan → Sistem → Buka pelancar kilang.
 Abrir Accesibilidad	Buka Kebolehcapaian
 Pantalla TW (com.tw.bt): no aplica	Skrin TW (com.tw.bt): tidak berkenaan
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Skrin TW (com.tw.bt): permintaan {} · mesej {}
@@ -2432,9 +2432,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	Dengan {}, peta memenuhi seluruh skrin
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	Peta skrin penuh dengan kaca cecair di atasnya. Panel besar dengan lima tab: pemain dengan kulit album besar dan garis masa beralun, penyelenggaraan anda, cuaca, dua belas pintasan ke aplikasi anda dan kelajuan bersama data enjin. Leret ke sebelah lain atau sembunyikannya dan semuanya disusun semula. Di bawah, meter kelajuan bergaris dengan had laju jalan, dan di sisi bar aplikasi dengan jam. Pada Android 9 atau lebih baharu, anda juga boleh melihat Waze, Google Maps atau aplikasi lain di tempat peta.
 Mapa del inicio	Peta skrin utama
-Mapa de StradaOS	Peta StradaOS
+Mapa de StradaAuto	Peta StradaAuto
 Qué mapa se ve	Peta yang dipaparkan
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Peta StradaOS atau aplikasi seperti Waze atau Google Maps yang terbuka sendiri semasa dihidupkan
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	Peta StradaAuto atau aplikasi seperti Waze atau Google Maps yang terbuka sendiri semasa dihidupkan
 Para poner otra app hace falta Android 9 o más nuevo	Untuk aplikasi lain, Android 9 atau lebih baharu diperlukan
 Falta encender las ventanas libres	Tetingkap bebas belum dihidupkan
 Toca para ver cómo	Ketik untuk melihat caranya
@@ -2535,7 +2535,7 @@ Tu viaje (GPS)	Perjalanan anda (GPS)
 Motor (escáner OBD)	Enjin (pengimbas OBD)
 Poner el viaje en cero	Set semula perjalanan
 Datos del inicio	Data skrin utama
-Ajustes de StradaOS	Tetapan StradaOS
+Ajustes de StradaAuto	Tetapan StradaAuto
 Ajustes de la pantalla (Android)	Tetapan skrin kereta (Android)
 Ajustar	Laraskan
 Según la hora	Mengikut waktu

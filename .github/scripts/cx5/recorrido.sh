@@ -200,6 +200,7 @@ for MODO in oscuro claro; do
   adb shell input keyevent HOME; sleep 6
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
+  hook ajustes:9 3; pagina "$MODO: Sistema llama a la app por su nombre" "Launcher predeterminado|Abrir StradaAuto al encender" "StradaOS ✓|Abrir StradaOS"
   # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
   FILAS="Estado y consumo|Revisión con escáner|Avisos por voz"; VOLVER="‹  Tu vehículo"
   hook ajustes:1 4; foto $MODO-vehiculo 0; pagina "$MODO: «Tu vehículo» trae las tres páginas del carro" "$FILAS" "CX-5|‹"
