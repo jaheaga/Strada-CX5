@@ -18675,6 +18675,7 @@ public class Main extends Activity {
     void leaveSettings() { closeSettings(); }
     void leaveDrawer() { closeDrawer(); }
     void endRoute() { pendingStops.clear(); stopInternalNav(); }
+    @Override public void startActivityForResult(Intent i, int code, Bundle o) { if (!PrestadoApps.stops(this, i)) super.startActivityForResult(i, code, o); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }

@@ -375,7 +375,7 @@ final class Accesos {
         try {
             if (FIJO.equals(a.kind)) {
                 if (Build.VERSION.SDK_INT < 26) return "Este acceso necesita Android 8 o más nuevo";
-                return Pins.start(c, a.pkg, a.sid);
+                return PrestadoApps.hidden(c, a.pkg) ? PrestadoApps.SAY : Pins.start(c, a.pkg, a.sid);
             }
             Intent i;
             if (PANTALLA.equals(a.kind)) i = screen(c, ComponentName.unflattenFromString(a.comp));

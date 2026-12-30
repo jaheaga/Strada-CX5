@@ -2651,7 +2651,7 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	Autó kölcsönadása
 Presté el carro	Kölcsönadtam az autót
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Elrejti az úti célokat, a neved, a papírokat és a beállításokat, amíg be nem írod a PIN-t
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Az úti célok, a neved, a címke, a papírok és a StradaAuto beállításai el lesznek rejtve. Az útvonal leáll, és nem mentjük, merre jár a másik vezető.\n\nA Waze, a zene és a többi alkalmazás nem változik: ha bennük van a fiókod, továbbra is látszik.\n\n4–8 számjegyű PIN-nel ér véget. Ha elfelejted, csak a StradaAuto adatainak törlése segít.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Az úti célok, a neved, a címke, a papírok és a StradaAuto beállításai el lesznek rejtve. Az útvonal leáll, és nem mentjük, merre jár a másik vezető.\n\nA StradaAuto a gyári Bluetooth-alkalmazást sem nyitja meg, amely a névjegyeidet őrzi. A többi nem változik: a Waze vagy a zene mutatja a fiókodat, ha be van jelentkezve.\n\nNem terjed ki arra, amit a StradaAutón kívül nyitnak meg: az Android beállításaira, a legutóbbi alkalmazásokra vagy a Bluetooth-alkalmazásra, ha hívás közben magától megjelenik.\n\n4–8 számjegyű PIN-nel ér véget. Ha elfelejted, csak a StradaAuto adatainak törlése segít.
 Escoger el PIN	PIN választása
 PIN para terminar	PIN a befejezéshez
 Escríbelo otra vez	Írd be újra
@@ -2673,3 +2673,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	Nem egyeznek. Válassz 4–8 sz
 Escríbelo y toca OK	Írd be, és koppints az OK-ra
 Prestarlo	Kölcsönadom
 Cambiar el PIN	PIN módosítása
+Oculto mientras el carro está prestado	Rejtve, amíg az autó kölcsönben van

@@ -2667,7 +2667,7 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	Одолжить машину
 Presté el carro	Я одолжил машину
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Скрывает ваши места, имя, документы и настройки, пока вы не введёте PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Ваши места, имя, метка, документы и настройки StradaAuto будут скрыты. Маршрут остановится, а поездки другого водителя не сохранятся.\n\nWaze, музыка и другие приложения не меняются: если в них ваш аккаунт, он останется виден.\n\nЗавершается PIN-кодом из 4–8 цифр. Если забудете его, поможет только удаление данных StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Ваши места, имя, метка, документы и настройки StradaAuto будут скрыты. Маршрут остановится, а поездки другого водителя не сохранятся.\n\nStradaAuto также не открывает заводское приложение Bluetooth, где хранятся ваши контакты. Остальные не меняются: Waze и музыка показывают ваш аккаунт, если он в них есть.\n\nНе распространяется на то, что открыто вне StradaAuto: настройки Android, недавние приложения или приложение Bluetooth, если оно появится само при звонке.\n\nЗавершается PIN-кодом из 4–8 цифр. Если забудете его, поможет только удаление данных StradaAuto.
 Escoger el PIN	Выбрать PIN
 PIN para terminar	PIN для завершения
 Escríbelo otra vez	Введите ещё раз
@@ -2689,3 +2689,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	Не совпадают. Выб
 Escríbelo y toca OK	Введите его и нажмите OK
 Prestarlo	Одолжить
 Cambiar el PIN	Сменить PIN
+Oculto mientras el carro está prestado	Скрыто, пока машина одолжена

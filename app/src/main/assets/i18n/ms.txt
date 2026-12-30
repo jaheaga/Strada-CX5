@@ -2666,7 +2666,7 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	Pinjamkan kereta
 Presté el carro	Saya pinjamkan kereta
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Menyembunyikan destinasi, nama, dokumen dan tetapan sehingga anda masukkan PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Destinasi, nama, label, dokumen dan tetapan StradaAuto disembunyikan. Laluan dihentikan dan tempat yang dituju peminjam tidak disimpan.\n\nWaze, muzik dan aplikasi lain tidak berubah: jika ada akaun anda, ia masih kelihatan.\n\nIa tamat dengan PIN 4 hingga 8 nombor. Jika terlupa, satu-satunya cara ialah memadam data StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Destinasi, nama, label, dokumen dan tetapan StradaAuto disembunyikan. Laluan dihentikan dan tempat yang dituju peminjam tidak disimpan.\n\nStradaAuto juga tidak membuka aplikasi Bluetooth asal yang menyimpan kenalan anda. Yang lain tidak berubah: Waze atau muzik memaparkan akaun anda jika ada.\n\nIa tidak meliputi apa yang dibuka di luar StradaAuto: tetapan Android, aplikasi terkini, atau aplikasi Bluetooth jika muncul sendiri semasa panggilan.\n\nIa tamat dengan PIN 4 hingga 8 nombor. Jika terlupa, satu-satunya cara ialah memadam data StradaAuto.
 Escoger el PIN	Pilih PIN
 PIN para terminar	PIN untuk tamat
 Escríbelo otra vez	Masukkan sekali lagi
@@ -2688,3 +2688,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	Tidak sepadan. Pilih 4 hingga 8
 Escríbelo y toca OK	Masukkan dan ketik OK
 Prestarlo	Pinjamkan
 Cambiar el PIN	Tukar PIN
+Oculto mientras el carro está prestado	Disembunyikan semasa kereta dipinjamkan

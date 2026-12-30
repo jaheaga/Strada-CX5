@@ -2666,7 +2666,7 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	إعارة السيارة
 Presté el carro	أعرت السيارة
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	يخفي وجهاتك واسمك والأوراق والإعدادات حتى تدخل رمز PIN
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	تُخفى وجهاتك واسمك والملصق والأوراق وإعدادات StradaAuto. يتوقف المسار ولا تُحفظ الأماكن التي يذهب إليها من يستخدمها.\n\nلا يتغير Waze والموسيقى والتطبيقات الأخرى: إن كان حسابك فيها فسيبقى ظاهرًا.\n\nتنتهي برمز من 4 إلى 8 أرقام. إذا نسيته فالحل الوحيد هو مسح بيانات StradaAuto.
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre la app de Bluetooth de fábrica, que guarda tus contactos. Las demás no cambian: Waze o la música muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	تُخفى وجهاتك واسمك والملصق والأوراق وإعدادات StradaAuto. يتوقف المسار ولا تُحفظ الأماكن التي يذهب إليها من يستخدمها.\n\nلا يفتح StradaAuto أيضًا تطبيق البلوتوث الأصلي الذي يحتفظ بجهات اتصالك. لا تتغير التطبيقات الأخرى: يعرض Waze أو الموسيقى حسابك إن كان فيها.\n\nلا يشمل ما يُفتح خارج StradaAuto: إعدادات Android أو التطبيقات الأخيرة أو تطبيق البلوتوث إذا ظهر وحده أثناء مكالمة.\n\nتنتهي برمز من 4 إلى 8 أرقام. إذا نسيته فالحل الوحيد هو مسح بيانات StradaAuto.
 Escoger el PIN	اختيار الرمز
 PIN para terminar	رمز الإنهاء
 Escríbelo otra vez	أدخله مرة أخرى
@@ -2688,3 +2688,4 @@ No coinciden. Escoge de 4 a 8 números y toca OK	غير متطابق. اختر �
 Escríbelo y toca OK	أدخله ثم المس OK
 Prestarlo	إعارتها
 Cambiar el PIN	تغيير الرمز
+Oculto mientras el carro está prestado	مخفي أثناء إعارة السيارة
