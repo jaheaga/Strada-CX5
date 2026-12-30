@@ -26,7 +26,8 @@ prestamo 'prestado=1, invitado=0, numero=N' "StradaCaller sabe del préstamo, y 
 hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador abre y no trae los lugares del dueño" "A dónde vamos|Buscar" "inventad|Toca para guardar GPS"; adb shell input keyevent BACK; adb shell input keyevent HOME; sleep 4
 M=$(menus si 0 | tail -1); cierto "$M" "ventanas: foto cerrada, escoger foto cerrada, app de música cerrada, botón de la barra cerrada" "prestado, los menús que cambian algo no se abren"
 adb logcat -c; hook menu-aceite 3; cierto "$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -oE 'ventana cerrada: Main.oil' | tail -1)" "ventana cerrada: Main.oil" "prestado, el menú del aceite no se abre"
-hook cajon 4; adb shell input swipe 488 190 488 190 1200; sleep 2; foto prestado-mantener 0; pagina "prestado, mantener una app no ofrece nada" "Aplicaciones" "Desinstalar|Ocultar del cajón"; atras 1
+hook cajon 4; adb logcat -c; adb shell input swipe 488 190 488 190 1200; sleep 2; foto prestado-mantener 0
+cierto "$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -oE 'ventana cerrada: Main\$[0-9]+\.onItemLongClick' | sed 's/\$[0-9]*//' | tail -1)" "ventana cerrada: Main.onItemLongClick" "prestado, mantener una app no ofrece nada"; atras 1
 # desde el cajón: nombre, dónde está y si se abre
 abre() { hook cajon 4; adb logcat -c; toca $2 $3 3; local n=$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'no se abre .*' | tail -1) f=$(arriba | sed 's/.*u0 //; s/}.*//')
   if [ "$4" = no ]; then [ -n "$n" ] && echo "$f" | grep -q "$P"; else [ -z "$n" ] && ! echo "$f" | grep -q "$P/"; fi && echo "BIEN  | prestado, $1: $4 | $n $f" | tee -a "$R" || echo "FALLA | prestado, $1 (debía: $4) | $n $f" | tee -a "$R"; adb shell input keyevent HOME; sleep 3; }
