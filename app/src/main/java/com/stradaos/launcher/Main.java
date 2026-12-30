@@ -18672,6 +18672,7 @@ public class Main extends Activity {
     boolean homeBusy() { return winBusy(); }
     FrameLayout rootBox() { return root; }
     float uiScale() { return uiS; }
+    boolean maybePhone() { return Tw.present || btState() == 2; }   // en Topway Android no ve el Bluetooth de fábrica: no se sabe
     void leaveSettings() { closeSettings(); }
     String screenName() { return linkName(); }
     static Bitmap qr(String text, int size) { return qrBitmap(text, size); }

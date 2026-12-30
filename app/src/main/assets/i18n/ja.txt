@@ -2715,3 +2715,6 @@ No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale 
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y el video. Muestran tu cuenta si la tienen.	StradaAuto内：目的地、名前、ラベル、書類、設定。ルートは停止し、借りた人の行き先は保存されません。\n\nここからは開きません：連絡先、電話、メッセージ、写真、ファイル、メール、カレンダー、ブラウザ、Google、アプリストア、カメラのアプリ、StradaOS、Androidの設定、純正のBluetoothアプリ。\n\nそのまま使えます：Waze、マップ、音楽、ラジオ、動画。アカウントがあれば表示されます。
 Ver la lista	一覧を見る
 Qué se esconde	隠されるもの
+¿El celular conectado es de quien se lleva el carro?	接続中のスマホは、車を借りる人のものですか？
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	「はい」にすると、その人はStradaCallerでそのスマホの連絡先と通話を見られます。\n\n自分のスマホの場合、または何も接続されていない場合は「いいえ」をタップしてください。
+Sí, es de esa persona	はい、その人のものです

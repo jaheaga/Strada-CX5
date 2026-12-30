@@ -94,6 +94,9 @@ public class Check {
   ok("with none connected, one from before",Prestado.summaryFor(c,"bb")!=null&&Prestado.summaryFor(c,"cc")==null);
   ok("removing works again",MovilClaves.delete(c,"bb")&&MovilClaves.all(c).size()==1);
   ok("asked by a phone: that one or the PIN",Prestado.start(c,null,"aa",true)&&Prestado.canEnd(c,"aa")&&!Prestado.canEnd(c,"cc")&&Prestado.tryPin(c,"4071")==Prestado.OK&&!Prestado.on(c));
+  ok("whose phone: no by default",Prestado.start(c,null,null,false)&&!Prestado.guest(c));Prestado.end(c);
+  ok("the borrower's phone: for this loan, also after a restart",Prestado.start(c,null,null,false,true)&&Prestado.guest(c));restart();ok("kept",Prestado.guest(c));Prestado.end(c);ok("over: back to no, and the next one starts with no",!Prestado.guest(c)&&Prestado.start(c,null,null,false)&&!Prestado.guest(c));Prestado.end(c);Prestado.takeSummary(c);
+  Prestado.asked(c,"aa",true,"");ok("asked by a phone: whose it is stays at no",Prestado.on(c)&&!Prestado.guest(c));Prestado.end(c);Prestado.takeSummary(c);
   Prestado.start(c,null,null,false);Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
  }
 }

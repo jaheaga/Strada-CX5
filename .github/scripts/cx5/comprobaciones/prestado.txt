@@ -37,3 +37,10 @@ letra más grande, oscuro: el aviso cabe entero
 letra más grande, oscuro: la lista cabe entera
 prestado, Configuración: no
 prestado: el botón Android no abre los ajustes de Android
+pregunta de quién es el celular conectado
+StradaCaller sabe del préstamo, y que el celular no es del invitado
+el celular del invitado no se esconde
+se puede pedir una sola columna
+al terminar, los dos vuelven a cero
+letra más grande, claro: la pregunta cabe entera
+letra más grande, oscuro: la pregunta cabe entera

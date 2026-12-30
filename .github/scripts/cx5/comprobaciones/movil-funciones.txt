@@ -32,3 +32,5 @@ volumen: solo de a un paso
 volumen: un paso menos
 y Waze sigue en su ventana
 y al quitarla, sí
+de la reunión se pueden pedir solo algunas columnas
+si lo presta el celular, no hay invitado

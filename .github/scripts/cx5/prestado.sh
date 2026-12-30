@@ -10,9 +10,10 @@ es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "antes
 hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; foto prestado-fila 0; pagina "Tu vehículo ofrece «Presté el carro»" "Presté el carro" "El carro está prestado"
 texto "Presté el carro" 3; foto prestado-aviso 0; pagina "dice qué no cubre, qué esconde y el PIN" "No cubre las apps recientes|Conecta el otro celular|si lo olvidas"; cabe "No cubre las apps recientes" "el aviso cabe entero"
 texto "Ver la lista" 3; foto prestado-lista 0; pagina "la lista completa" "Qué se esconde|los ajustes de Android|Waze, Maps"; texto Volver 3
-texto "Escoger el PIN" 3; foto prestado-pin 0; marca 4071 2; pagina "pide el PIN dos veces" "Escríbelo otra vez"; marca 4072 2; pagina "si no coinciden, empieza de nuevo" "No coinciden"
+texto "Escoger el PIN" 3; foto prestado-de-quien 0; pagina "pregunta de quién es el celular conectado" "El celular conectado es de quien|Sí, es de esa persona|toca «No»"; texto No 3; foto prestado-pin 0; marca 4071 2; pagina "pide el PIN dos veces" "Escríbelo otra vez"; marca 4072 2; pagina "si no coinciden, empieza de nuevo" "No coinciden"
 marca 4071 2; marca 4071 6; foto prestado-inicio 0
 es 'prestado=true nombre=0 etiqueta=0 recientes=0 favoritos=0 casa=false ruta=false' "prestado: nada personal a la vista"
+tema prestado 'prestado=1, invitado=0' "StradaCaller sabe del préstamo, y que el celular no es del invitado" | tee -a "$R"
 hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador no trae los lugares del dueño" "" "inventad|Toca para guardar GPS"; adb shell input keyevent BACK; adb shell input keyevent HOME; sleep 4
 # desde el cajón: nombre, dónde está y si se abre
 abre() { hook cajon 4; adb logcat -c; toca $2 $3 3; local n=$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'no se abre .*' | tail -1) f=$(arriba | sed 's/.*u0 //; s/}.*//')
@@ -30,7 +31,11 @@ for i in 1 2 3 4; do marca 2222 2; done; foto prestado-espera 0; pagina "a los c
 texto Cancelar 2; sleep 62; hook ajustes:1 3; texto "Terminar con el PIN" 3; marca 4071 5; foto prestado-resumen 0; pagina "el PIN lo termina y dice cuánto anduvo" "Mientras estuvo prestado|12,6 km|33 min|Viajes: 2"
 texto Listo 3; es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "al terminar vuelve todo, y no se perdió nada"
 hook tema:claro 7; hook diseno:letra-3 6; hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; texto "Presté el carro" 3; foto prestado-otra-vez 0; pagina "la segunda vez no pide escoger el PIN" "Prestarlo|Cambiar el PIN"; texto Cancelar 2; hook prestado:otra 7; foto prestado-claro-inicio 0; hook ajustes:1 4; foto prestado-claro-letra 0; texto "Terminar con el PIN" 3; foto prestado-claro-pin 0; marca 4071 5; foto prestado-claro-resumen 0; texto Listo 2
-for T in claro oscuro; do hook tema:$T 7; hook diseno:letra-3 6; hook prestado:fila 3; foto prestado-aviso-xl-$T 0; cabe "No cubre las apps recientes" "letra más grande, $T: el aviso cabe entero"; texto "Ver la lista" 3; foto prestado-lista-xl-$T 0; cabe "Siguen: Waze" "letra más grande, $T: la lista cabe entera"; done
+# el celular es de quien se lo lleva: vale para ese préstamo y se acaba con él
+hook prestado:fila 3; texto Prestarlo 3; texto "Sí, es de esa persona" 6; tema prestado 'prestado=1, invitado=1' "el celular del invitado no se esconde" | tee -a "$R"
+adb shell content query --uri content://$P.tema/prestado --projection invitado | tr -d '\r' | grep -qx 'Row: 0 invitado=1' && echo "BIEN  | se puede pedir una sola columna" | tee -a "$R" || echo "FALLA | no se puede pedir una sola columna" | tee -a "$R"
+hook prestado:fin=4071 5; texto Listo 2; tema prestado 'prestado=0, invitado=0' "al terminar, los dos vuelven a cero" | tee -a "$R"
+for T in claro oscuro; do hook tema:$T 7; hook diseno:letra-3 6; hook prestado:fila 3; foto prestado-aviso-xl-$T 0; cabe "No cubre las apps recientes" "letra más grande, $T: el aviso cabe entero"; texto "Ver la lista" 3; foto prestado-lista-xl-$T 0; cabe "Siguen: Waze" "letra más grande, $T: la lista cabe entera"; texto Volver 3; texto Prestarlo 3; foto prestado-de-quien-xl-$T 0; cabe "El celular conectado es de quien" "letra más grande, $T: la pregunta cabe entera"; done
 hook diseno:letra-1 6; hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; foto prestado-oscuro-fila 0; texto "Presté el carro" 3; foto prestado-oscuro-aviso 0; texto Cancelar 2
 hook prestado:otra 7; foto prestado-oscuro-inicio 0; hook ajustes:1 4; foto prestado-oscuro-ajustes 0; texto "Terminar con el PIN" 3; foto prestado-oscuro-pin 0; marca 4071 5; foto prestado-oscuro-resumen 0; texto Listo 2
 for k in user_name car_tag nav_home nav_recents nav_favs; do hook pref:$k= 2; done; vivo "Presté el carro"

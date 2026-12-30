@@ -34,13 +34,13 @@ final class PrestadoPage {
     static void test(Main m, String v) {
         if ("fila".equals(v)) start(m);
         else if ("pin".equals(v)) finish(m);
-        else if ("escoger".equals(v)) choose(m);
+        else if ("escoger".equals(v)) choose(m, false);
         else if ("andar".equals(v)) for (int i = 0; i < 3; i++) Prestado.rode(4200, 11 * 60000L, i == 1);
         else if (v.startsWith("fin=")) { if (Prestado.tryPin(m, v.substring(4)) == Prestado.OK) { changed(m); summary(m); } }
         else if (Prestado.start(m, "otra".equals(v) ? null : v, MovilConexion.connected(), false)) changed(m);
         android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m).length() + " etiqueta=" + Prestado.tag(m).length()
             + " recientes=" + Nav.recents(m).size() + " favoritos=" + Nav.favorites(m).size() + " casa=" + (Nav.savedPlace(m, "nav_home") != null) + " ruta=" + (Nav.active != null)
-            + " espera=" + (Prestado.holdMs(m) + 999) / 1000);
+            + " invitado=" + Prestado.guest(m) + " espera=" + (Prestado.holdMs(m) + 999) / 1000);
     }
 
     // ── empezar ──
@@ -49,12 +49,25 @@ final class PrestadoPage {
         Aviso a = new Aviso(m);
         a.say("Presté el carro", ABOUT, true);
         boolean has = Prestado.hasPin(m);
-        if (has) a.button("Prestarlo", true, new Runnable() { public void run() { go(m, null); } });
-        a.button(has ? "Cambiar el PIN" : "Escoger el PIN", !has, new Runnable() { public void run() { choose(m); } });
+        if (has) a.button("Prestarlo", true, new Runnable() { public void run() { whose(m, false); } });
+        a.button(has ? "Cambiar el PIN" : "Escoger el PIN", !has, new Runnable() { public void run() { whose(m, true); } });
         a.button("Ver la lista", false, new Runnable() { public void run() { list(m); } });
         a.button("Cancelar", false, new Runnable() { public void run() { m.showSettings(Main.C_VEHICLE); } });
         page(m, a, 900);
     }
+
+    /** De quién es el celular conectado: StradaCaller esconde los de antes del préstamo. Se pregunta antes del PIN, que es lo último. */
+    private static void whose(final Main m, final boolean pin) {
+        if (!m.maybePhone()) { next(m, pin, false); return; }
+        Aviso a = new Aviso(m);
+        a.say("¿El celular conectado es de quien se lleva el carro?", "Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».", true);
+        a.button("No", true, new Runnable() { public void run() { next(m, pin, false); } });
+        a.button("Sí, es de esa persona", false, new Runnable() { public void run() { next(m, pin, true); } });
+        a.button("Volver", false, new Runnable() { public void run() { start(m); } });
+        page(m, a, 760);
+    }
+
+    private static void next(Main m, boolean pin, boolean guest) { if (pin) choose(m, guest); else go(m, null, guest); }
 
     private static void list(final Main m) {
         Aviso a = new Aviso(m);
@@ -67,18 +80,18 @@ final class PrestadoPage {
     private static final String ABOUT = "No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.";
     private static final String LIST = "En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y el video. Muestran tu cuenta si la tienen.";
 
-    private static void go(Main m, String pin) {
-        if (!Prestado.start(m, pin, MovilConexion.connected(), false)) { m.toast("No se pudo empezar"); return; }
+    private static void go(Main m, String pin, boolean guest) {
+        if (!Prestado.start(m, pin, MovilConexion.connected(), false, guest)) { m.toast("No se pudo empezar"); return; }
         changed(m);
         m.toast("El carro quedó prestado");
     }
 
-    private static void choose(final Main m) {
+    private static void choose(final Main m, final boolean guest) {
         final String[] first = {null};
         PinPad.ask(m, "PIN para terminar", "Escoge de 4 a 8 números y toca OK", new PinPad.Done() { public String pin(String pin) {
             if (first[0] == null) { first[0] = pin; return I18n.t("Escríbelo otra vez"); }
             if (!first[0].equals(pin)) { first[0] = null; return I18n.t("No coinciden. Escoge de 4 a 8 números y toca OK"); }
-            go(m, pin);
+            go(m, pin, guest);
             return null;
         } });
     }

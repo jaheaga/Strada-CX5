@@ -2711,3 +2711,6 @@ No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale 
 En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y el video. Muestran tu cuenta si la tienen.	StradaAuto 中：目的地、姓名、标签、证件和设置。路线会停止，也不会保存借车人去的地方。\n\n无法从这里打开：联系人、电话、短信、照片、文件、邮件、日历、浏览器、Google、应用商店、摄像头应用、StradaOS、Android 设置或原厂蓝牙应用。\n\n仍可使用：Waze、地图、音乐、收音机和视频。如有你的账号会显示。
 Ver la lista	查看列表
 Qué se esconde	隐藏的内容
+¿El celular conectado es de quien se lleva el carro?	已连接的手机是借车人的吗？
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	选择“是”后，此人可在 StradaCaller 中看到该手机的联系人和通话。\n\n如果是你的手机，或没有连接手机，请点按“否”。
+Sí, es de esa persona	是，是他的手机
