@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	请输入 0.5 到 8 之间的数字
 Conectando con el escáner…	正在连接诊断仪…
 Conectado	已连接
 Esperando al auto (¿contacto apagado?)	等待车辆（点火开关关闭？）
+Motor apagado o escáner sin datos nuevos	发动机已关闭或扫描仪没有新数据
 Escáner conectado. Vigilando el motor.	诊断仪已连接。正在监测发动机。
 Se perdió la conexión con el escáner.	与诊断仪的连接已断开。
 Códigos borrados.	故障码已清除。

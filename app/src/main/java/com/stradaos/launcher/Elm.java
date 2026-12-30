@@ -690,9 +690,22 @@ public class Elm {
         final long t0 = System.currentTimeMillis();
         boolean cleared;
 
-        double t() { return (System.currentTimeMillis() - t0) / 1000.0; }
+        /** Pruebas («obd-repite:1»): como el escáner del CX-5 con el motor apagado, contesta siempre lo último que dijo. */
+        static volatile boolean repeat;
+        private static final java.util.Map<String, String> said = new java.util.HashMap<String, String>();
 
         String answer(String c) {
+            if (c.startsWith("01") && c.length() > 4) return fresh(c);   // varios a la vez: cada dato por su cuenta
+            String old = said.get(c);
+            if (repeat && old != null) { try { Thread.sleep(25); } catch (InterruptedException ignored) { } return old; }
+            String r = fresh(c);
+            said.put(c, r);
+            return r;
+        }
+
+        double t() { return (System.currentTimeMillis() - t0) / 1000.0; }
+
+        private String fresh(String c) {
             try { Thread.sleep(25); } catch (InterruptedException ignored) { }
             double t = t();
             double volt = t > 100 ? Math.max(11.6, 14.2 - (t - 100) * 0.04) : 14.2;

@@ -309,10 +309,12 @@ class VehiclePanel extends FrameLayout implements Obd.Listener {
         if (!open) return;
         boolean on = Obd.running();
         int st = Obd.status;
-        String dev = ObdDialogs.deviceName(getContext());
+        String dev = ObdDialogs.deviceName(getContext()), was = status.getText().toString();
         status.setText(!on ? I18n.t("Monitor apagado") + " · " + dev
             : st == Obd.LIVE ? I18n.t("En vivo") + " · " + dev
             : Obd.statusMsg.length() > 0 ? I18n.t(Obd.statusMsg) : I18n.t("Conectando…"));
+        // fork: para el recorrido (uiautomator no ve este panel)
+        if (!was.equals(status.getText().toString())) android.util.Log.i("StradaOBD", "panel: " + status.getText() + " · rpm " + Obd.RPM.text());
         status.setTextColor(st == Obd.LIVE && on ? ObdDialogs.GOOD : st == Obd.ERROR ? ObdDialogs.DANGER : Main.MUTED);
         milPill.setVisibility(Obd.mil ? VISIBLE : GONE);
         for (Ring r : rings) if (r.drawn != r.s.pushes || r.drawnLevel != r.s.level) r.invalidate();

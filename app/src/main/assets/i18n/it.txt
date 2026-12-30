@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	Scrivi un numero tra 0,5 e 8
 Conectando con el escáner…	Connessione allo scanner…
 Conectado	Connesso
 Esperando al auto (¿contacto apagado?)	In attesa dell'auto (quadro spento?)
+Motor apagado o escáner sin datos nuevos	Motore spento o nessun dato nuovo dallo scanner
 Escáner conectado. Vigilando el motor.	Scanner connesso. Controllo il motore.
 Se perdió la conexión con el escáner.	Connessione con lo scanner persa.
 Códigos borrados.	Codici cancellati.

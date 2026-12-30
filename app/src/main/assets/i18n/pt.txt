@@ -1489,6 +1489,7 @@ Ver todo	Ver tudo
 Conectando con el escáner…	Conectando ao scanner…
 Conectado	Conectado
 Esperando al auto (¿contacto apagado?)	Aguardando o carro (ignição desligada?)
+Motor apagado o escáner sin datos nuevos	Motor desligado ou scanner sem dados novos
 Códigos borrados.	Códigos apagados.
 El auto no aceptó borrar los códigos.	O carro não aceitou apagar os códigos.
 El escáner no logra hablar con el auto. ¿Está el contacto puesto?	O scanner não consegue falar com o carro. A ignição está ligada?

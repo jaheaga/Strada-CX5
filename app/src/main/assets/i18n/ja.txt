@@ -1249,6 +1249,7 @@ Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	�
 Conectando con el escáner…	スキャナーに接続中…
 Conectado	接続済み
 Esperando al auto (¿contacto apagado?)	車両を待機中（イグニッションオフ？）
+Motor apagado o escáner sin datos nuevos	エンジン停止中、またはスキャナーから新しいデータがありません
 Escáner conectado. Vigilando el motor.	スキャナー接続済み。エンジンを監視中です。
 Se perdió la conexión con el escáner.	スキャナーとの接続が切れました。
 Códigos borrados.	故障コードを消去しました。

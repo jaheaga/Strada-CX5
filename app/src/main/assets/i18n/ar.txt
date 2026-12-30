@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	اكتب رقمًا بين 0.5 و8
 Conectando con el escáner…	جارٍ الاتصال بالماسح…
 Conectado	متصل
 Esperando al auto (¿contacto apagado?)	في انتظار السيارة (هل الإشعال مطفأ؟)
+Motor apagado o escáner sin datos nuevos	المحرك مطفأ أو لا توجد بيانات جديدة من الماسح
 Escáner conectado. Vigilando el motor.	الماسح متصل. جارٍ مراقبة المحرك.
 Se perdió la conexión con el escáner.	انقطع الاتصال بالماسح.
 Códigos borrados.	تم مسح الرموز.

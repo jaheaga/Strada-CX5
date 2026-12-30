@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	Saisissez un nombre entre 0,5 et 8
 Conectando con el escáner…	Connexion au scanner…
 Conectado	Connecté
 Esperando al auto (¿contacto apagado?)	En attente de la voiture (contact coupé ?)
+Motor apagado o escáner sin datos nuevos	Moteur éteint ou aucune nouvelle donnée du lecteur
 Escáner conectado. Vigilando el motor.	Scanner connecté. Surveillance du moteur.
 Se perdió la conexión con el escáner.	Connexion au scanner perdue.
 Códigos borrados.	Codes effacés.

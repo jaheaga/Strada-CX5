@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	Tulis nombor antara 0.5 dan 8
 Conectando con el escáner…	Menyambung ke pengimbas…
 Conectado	Disambung
 Esperando al auto (¿contacto apagado?)	Menunggu kereta (suis dimatikan?)
+Motor apagado o escáner sin datos nuevos	Enjin dimatikan atau tiada data baharu daripada pengimbas
 Escáner conectado. Vigilando el motor.	Pengimbas disambung. Memantau enjin.
 Se perdió la conexión con el escáner.	Sambungan ke pengimbas terputus.
 Códigos borrados.	Kod dipadam.

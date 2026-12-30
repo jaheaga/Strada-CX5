@@ -1231,6 +1231,7 @@ Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	D
 Conectando con el escáner…	Łączenie ze skanerem…
 Conectado	Połączono
 Esperando al auto (¿contacto apagado?)	Czekam na samochód (zapłon wyłączony?)
+Motor apagado o escáner sin datos nuevos	Silnik wyłączony lub brak nowych danych ze skanera
 Escáner conectado. Vigilando el motor.	Skaner połączony. Obserwuję silnik.
 Se perdió la conexión con el escáner.	Utracono połączenie ze skanerem.
 Códigos borrados.	Kody usunięte.

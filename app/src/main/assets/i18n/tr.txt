@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	0,5 ile 8 arasında bir sayı yazın
 Conectando con el escáner…	Tarayıcıya bağlanıyor…
 Conectado	Bağlandı
 Esperando al auto (¿contacto apagado?)	Araç bekleniyor (kontak kapalı mı?)
+Motor apagado o escáner sin datos nuevos	Motor kapalı veya tarayıcıdan yeni veri yok
 Escáner conectado. Vigilando el motor.	Tarayıcı bağlandı. Motor izleniyor.
 Se perdió la conexión con el escáner.	Tarayıcıyla bağlantı kesildi.
 Códigos borrados.	Kodlar silindi.

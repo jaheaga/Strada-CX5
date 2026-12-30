@@ -1249,6 +1249,7 @@ Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	�
 Conectando con el escáner…	Подключение к сканеру…
 Conectado	Подключено
 Esperando al auto (¿contacto apagado?)	Ожидание автомобиля (зажигание выключено?)
+Motor apagado o escáner sin datos nuevos	Двигатель выключен или нет новых данных от сканера
 Escáner conectado. Vigilando el motor.	Сканер подключён. Контроль двигателя.
 Se perdió la conexión con el escáner.	Связь со сканером потеряна.
 Códigos borrados.	Коды стёрты.

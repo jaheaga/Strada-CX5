@@ -45,6 +45,7 @@ public class Obd {
         float value = Float.NaN;
         int level = OK;
         long badSince;
+        long badFrom;                 // fork: lo mismo en elapsedRealtime, para compararlo con el escáner congelado
         /** Cuántas lecturas van: la pantalla redibuja la tarjeta solo cuando cambia. */
         volatile long pushes;
         /** Hora (SystemClock.elapsedRealtime) de la última lectura: para no mostrar un dato viejo si el escáner se calla. */
@@ -268,6 +269,7 @@ public class Obd {
         boolean pending;
         int level;
         long at;
+        long first, last;             // fork: cuándo empezó y la última vez que siguió (elapsedRealtime: la hora de la pantalla puede saltar)
 
         String title() {
             if (code != null) return I18n.t((pending ? "Código pendiente " : "Código de falla ") + code);
@@ -486,6 +488,7 @@ public class Obd {
         tripLoad();
         initVoice();
         wasLive = false;
+        quiet.reset();
         launch();
         ui.removeCallbacks(watch);
         ui.postDelayed(watch, 15000);
@@ -626,6 +629,7 @@ public class Obd {
                 }
                 status = LIVE;
                 statusMsg = "Conectado";
+                if (quiet.on()) quietStatus();   // fork
                 fails = 0;
                 resetFails = 0;
                 if (!wasLive) say("obd", OK, I18n.t("Escáner conectado. Vigilando el motor."));
@@ -636,6 +640,15 @@ public class Obd {
                 poll(g);
             } catch (Throwable t) {
                 if (!alive(g)) break;
+                if (quiet.on()) {   // fork: ya se sabía que no llegaba nada nuevo: se sigue intentando, sin decir que se perdió la conexión
+                    log("sigue sin datos nuevos: " + t.getMessage());
+                    liveAt = 0;
+                    quietStatus();
+                    elm.close();
+                    beat();
+                    pause(30000);
+                    continue;
+                }
                 log("error: " + t.getMessage() + (elm.step.length() > 0 ? " (paso: " + elm.step + ")" : ""));
                 fails++;
                 // 2.52 (#137): escáneres que se cortan siempre en el mismo punto. Se recuerda para este escáner y la
@@ -671,6 +684,39 @@ public class Obd {
         }
     }
 
+    // ── fork: el escáner repite lo de antes (ver ObdQuieto) ──
+    private static final ObdQuieto quiet = new ObdQuieto();
+
+    /** Un dato del auto recién leído; null mientras se sepa que son respuestas repetidas. */
+    private static Float live(int pid, byte[] b) {
+        quiet.feed(pid, b, android.os.SystemClock.elapsedRealtime());
+        return quiet.on() ? null : decode(pid, b);
+    }
+
+    private static void quietStatus() { status = WAITING; statusMsg = "Motor apagado o escáner sin datos nuevos"; changed(); }
+
+    /** Mira si los datos quedaron repetidos o volvieron a cambiar. true = no hay nada nuevo: esta vuelta no cuenta. */
+    private static boolean quietRound() {
+        String raws = quiet.on() ? quiet.raws() : null;   // al volver a andar se borran
+        if (quiet.check(android.os.SystemClock.elapsedRealtime())) {
+            log((quiet.on() ? "el escáner repite lo mismo, sin datos nuevos: " + quiet.raws() : "vuelven a llegar datos nuevos: " + raws));
+            if (quiet.on()) {
+                for (Sensor s : ALL) if (s != AVG) { s.value = Float.NaN; s.level = OK; s.badSince = 0; s.pushes++; }
+                // los avisos que empezaron con esas lecturas repetidas; los de antes eran de verdad y se quedan, menos el de la
+                // admisión: con el motor apagado calentarse es normal
+                synchronized (alerts) {
+                    for (int i = alerts.size() - 1; i >= 0; i--) {
+                        Alert a = alerts.get(i);
+                        if ((a.first >= quiet.from() || INTAKE.key.equals(a.key)) && !a.key.startsWith("dtc_")) alerts.remove(i);
+                    }
+                }
+                quietStatus();
+            } else { status = LIVE; statusMsg = "Conectado"; changed(); }
+        }
+        if (quiet.on()) tripPause();
+        return quiet.on();
+    }
+
     private static void poll(int g) throws java.io.IOException {
         int round = 0, empty = 0;
         lastDtcCheck = 0;
@@ -689,10 +735,16 @@ public class Obd {
                 Float v = read(s);
                 if (v != null) { s.push(v); got++; }
             }
+            if (quietRound()) {   // fork
+                if (quiet.retry(android.os.SystemClock.elapsedRealtime())) { log("se reconecta el escáner, por si es él"); return; }
+                round++;
+                sleep(2000);
+                continue;
+            }
             // consumo: el dato del auto (PID 5E), el MAF o, en los Kia/Hyundai sin MAF, la presión del múltiple
             // fork: con el contacto o el motor apagados los sensores conservan su última lectura; si se seguía sumando, el viaje
             // gastaba gasolina que no existía y nunca empezaba de cero
-            boolean engine = got > 1 && (!RPM.has() || RPM.value > 200);
+            boolean engine = got > 1 && (!RPM.has() || RPM.value > 200 && recent(RPM, DIST_GAP_MS));
             float lph = engine ? fuelRateLph() : Float.NaN;
             if (!engine) tripPause();
             if (!Float.isNaN(lph)) {
@@ -829,6 +881,9 @@ public class Obd {
         }
     }
 
+    /** Fork: el dato llegó hace poco (el valor se queda puesto aunque el auto deje de mandarlo). */
+    private static boolean recent(Sensor s, long ms) { return android.os.SystemClock.elapsedRealtime() - s.at < ms; }
+
     /** Motor apagado: lo que pase hasta la próxima lectura no es gasolina gastada. */
     private static void tripPause() { synchronized (TRIP) { tripFuelAt = 0; } }
 
@@ -942,7 +997,7 @@ public class Obd {
         int got = 0;
         for (int i = 0; i < pids.length; i++) {
             byte[] b = r.get(pids[i]);
-            Float v = b != null ? decode(pids[i], b) : null;
+            Float v = b != null ? live(pids[i], b) : null;
             if (v != null) { group.get(i).push(v); got++; }
         }
         return got;
@@ -1018,13 +1073,14 @@ public class Obd {
             // Los ELM327 clon suelen medir casi 1 V de menos (Kia Sorento: ATRV 11,3 V con el computador en 12,2 V).
             if (elm.supports(0x42)) {
                 byte[] b = elm.pid(0x42);
-                if (b != null && b.length >= 2) return ((b[0] & 0xFF) * 256 + (b[1] & 0xFF)) / 1000f;
+                if (b != null && b.length >= 2) return live(0x42, b);
             }
+            if (quiet.on()) return null;   // fork
             String r = elm.cmd("ATRV", 1500).replace("V", "");
             try { return Float.parseFloat(r); } catch (Throwable e) { return null; }
         }
         if (!elm.supports(s.pid)) return null;
-        return decode(s.pid, elm.pid(s.pid));
+        return live(s.pid, elm.pid(s.pid));
     }
 
     /** Valor de un PID del modo 01 a partir de sus bytes de datos (ver {@link Elm#value}). */
@@ -1075,15 +1131,21 @@ public class Obd {
             }
             if ((s == STFT || s == LTFT) && !(engineOn && warm)) raw = OK;
             if (s == LOAD && !engineOn) raw = OK;
+            // fork: con el motor apagado el calor sube solo a la admisión y no hay potencia que perder
+            if (s == INTAKE && RPM.has() && !engineOn) raw = OK;
+            if (s.has() && !recent(s, 60000)) raw = OK;   // fork: el auto dejó de mandarlo: no se avisa con lo último que dijo
             if (!s.enabled) raw = OK;
             if (raw == OK) { s.badSince = 0; s.level = OK; continue; }
-            if (s.badSince == 0) s.badSince = now;
+            if (s.badSince == 0) { s.badSince = now; s.badFrom = android.os.SystemClock.elapsedRealtime(); }
             // detenido o en un trancón la admisión sube unos segundos y vuelve a bajar: ahí se espera más (PR #166)
             int hold = s == INTAKE && SPEED.has() && SPEED.value < 10 ? Math.max(s.holdS, 45) : s.holdS;
             if (now - s.badSince < hold * 1000L) continue;
             s.level = raw;
             Alert a = raise(s.key, raw, title(s, raw), advice(s, raw));
-            if (a != null) synchronized (alerts) { a.label = s.label; }
+            if (a != null) synchronized (alerts) {
+                a.label = s.label;
+                if (s.badFrom > 0 && s.badFrom < a.first) a.first = s.badFrom;   // fork: empezó cuando pasó el límite, no al terminar la espera
+            }
         }
         // subida rápida del refrigerante: avisa antes de llegar al límite (cuestas largas, ventilador que no prende)
         long[] when = new long[1];
@@ -1136,6 +1198,9 @@ public class Obd {
         synchronized (alerts) {
             for (Alert x : alerts) if (x.key.equals(key)) a = x;
             if (a == null) { a = new Alert(); a.key = key; alerts.add(0, a); while (alerts.size() > 30) alerts.remove(alerts.size() - 1); }
+            long el = android.os.SystemClock.elapsedRealtime();   // fork: nueva, o volvió después de quitarse
+            if (a.last == 0 || el - a.last > 60000) a.first = el;
+            a.last = el;
             a.level = level;                       // la gravedad de ahora (el título también es el de ahora)
             a.titleEs = titleEs;
             a.adviceEs = adviceEs;
