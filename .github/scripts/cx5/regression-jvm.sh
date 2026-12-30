@@ -295,6 +295,46 @@ public class Check {
   ok("bt home hidden and now silent: cleared at the first look",TwSuena.tick(true,false,a0+222000)&&!TwSuena.on());
   for(int i=0;i<=11;i++)TwSuena.tick(true,true,a0+224000+i*2000);ok("bt on once more",TwSuena.on());
   TwSuena.tick(false,true,a0+248000);ok("bt source changed",!TwSuena.on());TwSuena.gone();
+  SystemClock.now+=240000;CarTrip.add(c.prefs,1900);ok("four minutes behind another app while driving",CarTrip.minutes()==5);
+  SystemClock.now+=600000;CarTrip.add(c.prefs,20);ok("exclude ten minutes parked",CarTrip.minutes()==5);
+  SystemClock.now+=900000;CarTrip.add(c.prefs,2000);ok("exclude long stop with a short drive after it",CarTrip.minutes()==5);
+  SystemClock.now+=240000;CarTrip.add(c.prefs,50000);ok("impossible jump adds no time",CarTrip.minutes()==5);
+  SystemClock.now+=60000;CarTrip.add(c.prefs,500);ok("counts normally again",CarTrip.minutes()==6);
+  // el escáner da una velocidad cada segundo mientras otra app está delante; los kilómetros llegan juntos al volver
+  CarTrip.speed(25,SystemClock.now);int m0=CarTrip.minutes();float k0=CarTrip.km();
+  for(int i=0;i<242;i++){SystemClock.now+=1000;CarTrip.speed(i%60<20?0:25,SystemClock.now);}
+  CarTrip.add(c.prefs,1100);ok("slow town traffic behind another app, 1.1 km in 4 min",CarTrip.minutes()-m0==4&&CarTrip.km()-k0>1);
+  m0=CarTrip.minutes();for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<61;i++){SystemClock.now+=1000;CarTrip.speed(12,SystemClock.now);}
+  CarTrip.add(c.prefs,200);ok("ten minutes parked and one crawling",CarTrip.minutes()-m0==1);
+  m0=CarTrip.minutes();for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<301;i++){SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);}
+  CarTrip.add(c.prefs,6700);ok("ten minutes parked, then fast: only the driving",CarTrip.minutes()-m0==5);
+  m0=CarTrip.minutes();k0=CarTrip.km();for(int i=0;i<2700;i++){SystemClock.now+=1000;CarTrip.speed(60,SystemClock.now);}
+  CarTrip.add(c.prefs,45000);ok("forty-five minutes behind another app is the same trip",CarTrip.minutes()-m0==45&&CarTrip.km()-k0>44);
+  for(int i=0;i<2400;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  SystemClock.now+=1000;CarTrip.speed(20,SystemClock.now);CarTrip.add(c.prefs,30);ok("forty minutes parked is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
+  // detrás de otra app: 10 min andando, 40 parado y 12 andando
+  for(int i=0;i<600;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  for(int i=0;i<2400;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}
+  for(int i=0;i<=720;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  CarTrip.add(c.prefs,13200);ok("a long stop behind another app starts a trip with what came after it",CarTrip.minutes()==12&&Math.abs(CarTrip.km()-7.2)<0.1);
+  // dos paradas de 20 min no suman una de 40
+  m0=CarTrip.minutes();k0=CarTrip.km();
+  for(int k=0;k<2;k++){for(int i=0;i<1200;i++){SystemClock.now+=1000;CarTrip.speed(0,SystemClock.now);}for(int i=0;i<=300;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}}
+  CarTrip.add(c.prefs,6000);ok("two twenty-minute stops are still the same trip",CarTrip.minutes()-m0==10&&CarTrip.km()-k0>5.9);
+  // el escáner se calló después de andar un poco, y el GPS avisa horas más tarde
+  for(int i=0;i<60;i++){SystemClock.now+=1000;CarTrip.speed(36,SystemClock.now);}
+  SystemClock.now+=7200000;CarTrip.add(c.prefs,25);ok("hours later without scanner is another trip",CarTrip.minutes()==0&&CarTrip.km()<0.1);
+  // carretera: el escáner se calla 35 min y el GPS sigue contando; no hubo parada
+  for(int i=0;i<60;i++){SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);} CarTrip.add(c.prefs,1300);
+  m0=CarTrip.minutes();k0=CarTrip.km(); for(int i=0;i<420;i++){SystemClock.now+=5000;CarTrip.add(c.prefs,110);}
+  CarTrip.speed(80,SystemClock.now+1000);SystemClock.now+=1000;CarTrip.add(c.prefs,22);
+  ok("scanner silent for 35 min while the GPS counts is the same trip",CarTrip.minutes()-m0==35&&CarTrip.km()-k0>46);
+  // lo mismo, con el último metro del GPS hace 10 min
+  for(int i=0;i<300;i++){SystemClock.now+=5000;CarTrip.add(c.prefs,110);} SystemClock.now+=600000;m0=CarTrip.minutes();k0=CarTrip.km();
+  CarTrip.speed(80,SystemClock.now);SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);CarTrip.add(c.prefs,22);
+  ok("a ten-minute stop during that silence is not a new trip",CarTrip.minutes()-m0==0&&CarTrip.km()>k0);
   Method read=Cx5Car.class.getDeclaredMethod("read",int.class,byte[].class);read.setAccessible(true);
   read.invoke(null,2,new byte[]{0,0});read.invoke(null,17,new byte[]{(byte)150});read.invoke(null,11,new byte[]{0,100});
   ok("fresh doors",Cx5Car.doorsText().equals("Cerradas"));
