@@ -19,8 +19,14 @@ DIR=$(cd "$DIR" && pwd); [ -n "$AUTO" ] && AUTO=$(cd "$AUTO" && pwd)
 
 # un solo recorrido por emulador; y de cada app uno solo a la vez, porque los guiones usan archivos fijos en /tmp
 mkdir -p "$SALIDA_DIR" || muere "no se puede escribir en $SALIDA_DIR"
-exec 9>"$SALIDA_DIR/.probar-$PUERTO.lock"; flock -n 9 || muere "ya hay una prueba en $ANDROID_SERIAL"
-[ $QUE = conjunta ] || { exec 8>"$SALIDA_DIR/.probar-$QUE.lock"; flock -n 8 || muere "ya hay un recorrido de $QUE corriendo"; }
+TURNOS=/tmp/stradaauto-turnos-$(id -u); mkdir -p "$TURNOS"   # fijo: el puerto y los archivos de /tmp son de todo el equipo
+adb start-server >/dev/null 2>&1                             # antes de los turnos, para que adb no se quede con ellos
+exec 9>"$TURNOS/$PUERTO"; flock -n 9 || muere "ya hay una prueba en $ANDROID_SERIAL"
+[ $QUE = conjunta ] || { exec 8>"$TURNOS/$QUE"; flock -n 8 || muere "ya hay un recorrido de $QUE corriendo"; }
+propio() { # nunca cerrar un emulador que no sea el de las pruebas
+  ! adb devices | grep -q "^$ANDROID_SERIAL" || [ "$(adb emu avd name 2>/dev/null | head -1 | tr -d '\r')" = "$AVD" ] || muere "en $ANDROID_SERIAL hay otro emulador, que no es $AVD: no se toca"
+}
+propio
 [ "$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)" -ge 12 ] || muere "hay menos de 12 GB de memoria libres (4 del emulador y 8 de reserva)"
 
 SHA=$(git -C "$DIR" rev-parse --short=8 HEAD); [ -z "$(git -C "$DIR" status --porcelain)" ] || SHA=$SHA-con-cambios
@@ -32,18 +38,21 @@ cierra() { [ -n "$ABIERTO" ] && adb -s "$ANDROID_SERIAL" emu kill >/dev/null 2>&
 trap cierra EXIT
 paso() { local n=$1; shift; echo "== $n"; ( "$@" ) > "$OUT/$n.log" 2>&1 || { tail -25 "$OUT/$n.log"; muere "falló «$n» (ver $OUT/$n.log)"; }; }
 
-compila_auto() { cd "$1" && ./gradlew --no-daemon assembleDebug && cp "$(ls app/build/outputs/apk/debug/*.apk | head -1)" "$T/auto.apk"; }
+compila_auto() { cd "$1" && rm -f app/build/outputs/apk/debug/*.apk && ./gradlew --no-daemon assembleDebug && cp "$(ls app/build/outputs/apk/debug/*.apk | head -1)" "$T/auto.apk"; }
 compila_caller() {
   cd "$1" || return 1; local t=(:app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :simulador:assembleDebug)
-  [ -d camara ] && t+=(:camara:assembleDebug); ./gradlew --no-daemon "${t[@]}" || return 1
-  mkdir -p "$T/apks"; cp app/build/outputs/apk/debug/*.apk "$T/apks/llamadas-debug.apk"; cp simulador/build/outputs/apk/debug/*.apk "$T/apks/simulador.apk"
+  [ -d camara ] && t+=(:camara:assembleDebug); rm -f {app,simulador,camara}/build/outputs/apk/debug/*.apk; ./gradlew --no-daemon "${t[@]}" || return 1
+  mkdir -p "$T/apks" && cp app/build/outputs/apk/debug/*.apk "$T/apks/llamadas-debug.apk" && cp simulador/build/outputs/apk/debug/*.apk "$T/apks/simulador.apk" || return 1
   [ ! -d camara ] || cp camara/build/outputs/apk/debug/*.apk "$T/apks/camara.apk"
 }
 abre() {
-  adb devices | grep -q "^$ANDROID_SERIAL" && { adb emu kill; for i in $(seq 20); do adb devices | grep -q "^$ANDROID_SERIAL" || break; sleep 1; done; sleep 2; }
+  local i; if adb devices | grep -q "^$ANDROID_SERIAL"; then
+    adb emu kill; for i in $(seq 30); do adb devices | grep -q "^$ANDROID_SERIAL" || break; sleep 1; done; sleep 2
+    ! adb devices | grep -q "^$ANDROID_SERIAL" || { echo "$ANDROID_SERIAL no se cerró"; return 1; }
+  fi
   # el 9>&- y el 8>&-: que el emulador no se quede con el turno si esto se corta
   nohup "$ANDROID_HOME/emulator/emulator" -avd "$AVD" -port "$PUERTO" -wipe-data -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > "$OUT/emulador.log" 2>&1 8>&- 9>&- &
-  local i; for i in $(seq 90); do sleep 2; [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; done
+  for i in $(seq 90); do sleep 2; [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; done
   [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || return 1
   sleep 8; ! adb shell dumpsys window | grep -q 'ITYPE_NAVIGATION_BAR frame' || { echo "el emulador tiene barra de botones: ver EMULADORES.md"; return 1; }
 }
@@ -57,7 +66,7 @@ case $QUE in
     cp "$DIR"/.github/scripts/{conjunta,recorrido-conjunto}.sh "$T/apks/" || muere "esa rama no trae la prueba conjunta"
     [ -z "${PRUEBA_JKS:-}" ] || cp "$PRUEBA_JKS" "$T/apks/prueba.jks" || muere "no está la llave de prueba «$PRUEBA_JKS»";;
 esac
-ABIERTO=1; paso abrir-emulador abre
+propio; ABIERTO=1; paso abrir-emulador abre
 
 echo "== recorrido (se ve en $OUT/recorrido.log)"
 case $QUE in

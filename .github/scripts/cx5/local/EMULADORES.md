@@ -3,7 +3,7 @@
 GitHub solo compila lo que se publica. Las pruebas se corren así, en Linux con aceleración KVM:
 
 ```sh
-export ANDROID_HOME=…            # el SDK, con cmdline-tools, platform-tools, emulator, build-tools y las imágenes de abajo
+export ANDROID_HOME=…            # el SDK, con cmdline-tools, platform-tools, emulator, build-tools, platforms y las imágenes de abajo
 ./emuladores.sh crear pruebas    # una sola vez
 ./probar.sh auto CARPETA         # StradaAuto: pruebas de lógica y recorrido completo, más de una hora
 ```

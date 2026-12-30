@@ -34,6 +34,7 @@ crear_uno() {
 abrir() {
   local p x=; p=$(puerto "$1"); [ "$1" = celular ] && x=-writable-system   # ver EMULADORES.md
   "$ADB" devices | grep -q "^emulator-$p" && { echo "$1 ya está abierto"; return; }
+  [ -d "$AVDS/$(nombre "$1").avd" ] || { echo "$1 no existe: emuladores.sh crear $1" >&2; return 1; }
   mkdir -p "$SALIDA"
   nohup "$S/emulator/emulator" -avd "$(nombre "$1")" -port "$p" -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim $x > "$SALIDA/$1.log" 2>&1 &
   echo "$1: emulator-$p"
