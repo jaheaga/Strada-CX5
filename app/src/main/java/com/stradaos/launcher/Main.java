@@ -7478,7 +7478,7 @@ public class Main extends Activity {
         super.onStart();
         winStarted = true;
         AppSource.shown();
-        barWatch.run();
+        barWatch.back();
         if (winBack) { winBack = false; winWant = winPkg() != null; }
         winSoon(350);
         h.removeCallbacks(winExplain);
@@ -22154,6 +22154,7 @@ public class Main extends Activity {
         drawer = new FrameLayout(this);
         drawer.setBackgroundColor((BG & 0x00FFFFFF) | 0xF5000000);
         drawer.setClickable(true);
+        drawer.setPadding(0, barWatch.room(), 0, 0);   // fork: con la barra de Android a la vista, el título y «Cerrar» quedaban debajo
 
         TextView title = tv("Aplicaciones", 20, TEXT, true);
         title.setSingleLine(false);

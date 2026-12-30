@@ -197,7 +197,13 @@ for MODO in oscuro claro; do
   adb shell input keyevent BACK; sleep 3
   toca $ANDROID 3; sleep 2; foto $MODO-boton-android 0
   arriba | grep -q settings && echo "BIEN  | $MODO: el botón Android abre los ajustes de Android" >> "$R" || echo "FALLA | $MODO: el botón Android abrió $(arriba)" >> "$R"
-  adb shell input keyevent HOME; sleep 6
+  # al volver de otra app: las fotos son del momento en que la hora propia se encimaba con el botón Atrás; ya quieto, queda una sola
+  adb logcat -c; adb shell input keyevent HOME; for i in 1 2 3 4; do foto $MODO-volviendo-$i 0; done; sleep 4
+  # con el mapa en su ventana, la barra de Android se queda: la hora propia no puede asomar ni un instante
+  adb logcat -d -s StradaVentana:I | tr -d '\r' > /tmp/vuelta.txt; if ! grep -q 'abrir com.waze' /tmp/vuelta.txt; then echo "FALLA | $MODO: al volver no se vio abrir el mapa, y la hora no se puede juzgar" | tee -a "$R"
+  elif grep -q 'hora propia: se muestra' /tmp/vuelta.txt; then echo "FALLA | $MODO: la hora propia asomó al volver de otra app" | tee -a "$R"; else echo "BIEN  | $MODO: la hora propia no asoma al volver de otra app" | tee -a "$R"; fi
+  adb logcat -c; hook ventana:info 3; H=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'horas=[0-9]' | tail -1)
+  [ "$H" = horas=1 ] && echo "BIEN  | $MODO: una sola hora al volver de otra app" | tee -a "$R" || echo "FALLA | $MODO: al volver de otra app, $H" | tee -a "$R"
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
   for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
@@ -212,7 +218,16 @@ for MODO in oscuro claro; do
   hook ajustes:12 4; pagina "$MODO: el gancho 12 abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
   hook fallas 4; pagina "$MODO: el gancho de fallas abre la revisión" "$VOLVER|Fallas de todo el carro" "Escáner OBD-II"
   hook ajustes:0 3; toca 1607 630 3; foto $MODO-tarjeta-carro 0; pagina "$MODO: la tarjeta del inicio abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
-  hook ajustes:0 3; hook cajon 3; foto $MODO-cajon; adb shell input keyevent BACK; sleep 2
+  hook ajustes:0 3; hook cajon 3; foto $MODO-cajon
+  # el título y «Cerrar» empiezan debajo de los 59 px de la barra de Android
+  ui | python3 -c '
+import re,sys
+t=sys.stdin.read(); y={}
+for n in re.findall(r"<node [^>]+>",t):
+    b=re.search(r" bounds=\"\[\d+,(\d+)\]",n); x=re.search(r" text=\"([^\"]*)\"",n)
+    if b and x and (x.group(1)=="Aplicaciones" or x.group(1).startswith("Cerrar")): y[x.group(1)[:12]]=int(b.group(1))
+ok=len(y)==2 and all(v>=59 for v in y.values()); print(("BIEN " if ok else "FALLA")+" | '"$MODO"': el cajón no queda debajo de la barra | "+str(y))' | tee -a "$R"
+  adb shell input keyevent BACK; sleep 2
   hora "$MODO: una sola hora con el mapa propio"; tarjeta "$MODO: el mapa propio mide lo mismo que la app del mapa"; foto $MODO-mapa-propio; hook ventana:cambiar 6
   vivo "$MODO: final"
 done
