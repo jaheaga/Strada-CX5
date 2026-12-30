@@ -1,12 +1,8 @@
-name: Emulador StradaAuto
+name: Pruebas de lógica de StradaAuto
 
-# Capturas y comprobaciones en un emulador puesto como la TS10S. Corre en cada PR a cx5 y, para probar antes de abrirlo, subiendo una
-# rama desechable «emulador/…» (herramientas/emulador.sh la borra al terminar).
+# Solo a mano y sin emulador: compila y corre las pruebas de lógica. El recorrido con capturas (.github/scripts/cx5/recorrido.sh) se corre
+# en la laptop.
 on:
-  push:
-    branches: [ 'emulador/**' ]
-  pull_request:
-    branches: [ cx5 ]
   workflow_dispatch:
 
 permissions:
@@ -35,23 +31,3 @@ jobs:
       - run: bash .github/scripts/cx5/movil-funciones-jvm.sh
       - run: bash .github/scripts/cx5/prestado-jvm.sh
       - run: bash .github/scripts/cx5/build.sh /tmp/apps
-      - name: Activar KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
-        with:
-          api-level: 31
-          arch: x86_64
-          target: default
-          disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096 -skin 1920x720
-          emulator-boot-timeout: 600
-          script: bash .github/scripts/cx5/recorrido.sh "$(ls app/build/outputs/apk/debug/*.apk | head -1)" /tmp/apps capturas
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: capturas
-          path: capturas/
-          retention-days: 14
