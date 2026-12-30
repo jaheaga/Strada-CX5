@@ -55,7 +55,7 @@ final class PrestadoPage {
         b.show();
     }
 
-    private static final String ABOUT = "Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre contactos, teléfono, mensajes, fotos, archivos, correo, navegador, StradaOS ni la app de Bluetooth de fábrica. Waze, Maps, la música, la radio y el video siguen: muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.";
+    private static final String ABOUT = "Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS ni la app de Bluetooth de fábrica. Waze, Maps, la música, la radio y el video siguen: muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.";
 
     private static void go(Main m, String pin) {
         if (!Prestado.start(m, pin, MovilConexion.connected(), false)) { m.toast("No se pudo empezar"); return; }
