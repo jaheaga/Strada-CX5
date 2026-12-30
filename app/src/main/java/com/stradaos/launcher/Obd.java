@@ -51,7 +51,7 @@ public class Obd {
         /** Hora (SystemClock.elapsedRealtime) de la última lectura: para no mostrar un dato viejo si el escáner se calla. */
         volatile long at;
         /**
-         * Historial largo con la hora de cada lectura, para los gráficos grandes: guarda como mucho una cada 0,6 s
+         * Historial largo con el momento de cada lectura (elapsedRealtime: la hora de la pantalla puede cambiar), para los gráficos grandes: guarda como mucho una cada 0,6 s
          * (~30 min) aunque el escáner lea más rápido.
          */
         static final int LONG = 3000;
@@ -90,9 +90,9 @@ public class Obd {
 
         void push(float v) {
             value = v;
-            at = android.os.SystemClock.elapsedRealtime();
+            long now = android.os.SystemClock.elapsedRealtime();
+            at = now;
             pushes++;
-            long now = System.currentTimeMillis();
             synchronized (this) {
                 sv[sHead] = v;
                 st[sHead] = now;
@@ -130,7 +130,7 @@ public class Obd {
 
         /** Valor de hace unos «ms» (la primera lectura del historial largo desde ese momento); NaN si no hay. */
         synchronized float ago(long ms, long[] when) {
-            long from = System.currentTimeMillis() - ms;
+            long from = android.os.SystemClock.elapsedRealtime() - ms;
             for (int i = 0; i < lN; i++) {
                 int at = (lHead - lN + i + LONG) % LONG;
                 if (lt[at] < from) continue;
@@ -733,7 +733,7 @@ public class Obd {
         lastDtcCheck = 0;
         while (alive(g)) {
             beat();
-            long t0 = System.currentTimeMillis();
+            long t0 = android.os.SystemClock.elapsedRealtime();   // no la hora: si la pantalla la corrige, la espera del final podía durar horas
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }
             CarScan.poll(app, elm);   // fork
@@ -787,9 +787,9 @@ public class Obd {
                 say("clear", OK, I18n.t(ok ? "Códigos borrados." : "El auto no aceptó borrar los códigos."));
                 lastDtcCheck = 0;
             }
-            if (System.currentTimeMillis() - lastDtcCheck > 30000) checkDtcs();
+            if (lastDtcCheck == 0 || android.os.SystemClock.elapsedRealtime() - lastDtcCheck > 30000) checkDtcs();
             changed();
-            sleep(Math.max(grouped ? 20 : 50, (grouped ? GROUPED_ROUND_MS : 700) - (System.currentTimeMillis() - t0)));
+            sleep(Math.max(grouped ? 20 : 50, (grouped ? GROUPED_ROUND_MS : 700) - (android.os.SystemClock.elapsedRealtime() - t0)));
         }
     }
 
@@ -837,6 +837,8 @@ public class Obd {
     private static volatile long tripGap = TRIP_GAP_MS;
     private static double tripL, tripKm;
     private static long tripFuelAt, tripLast, tripSaved;
+    /** El último dato del viaje en elapsedRealtime; {@link #tripLast} es la hora, para saber cuánto pasó con la pantalla apagada. */
+    private static long tripSeen;
 
     /** El viaje que iba (si el auto se apagó hace menos de {@link #TRIP_GAP_MS}, sigue; si no, empieza de cero). */
     private static void tripLoad() {
@@ -850,19 +852,21 @@ public class Obd {
             tripLast = keep ? t : 0;
             tripFuelAt = 0;
             tripSaved = android.os.SystemClock.elapsedRealtime();
+            tripSeen = tripSaved - (now - t);
         }
     }
 
     /** Llegó un dato del viaje: si el auto estuvo apagado mucho rato, el viaje empieza de nuevo. Dentro de TRIP. */
     private static void tripTouch() {
-        long now = System.currentTimeMillis();
-        if (tripLast > 0 && (now - tripLast > tripGap || now < tripLast)) {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (tripLast > 0 && now - tripSeen > tripGap) {
             tripL = 0; tripKm = 0; tripFuelAt = 0;
             AVG.value = Float.NaN;
             AVG.clearHistory();
             log("viaje nuevo: el consumo promedio empieza de cero");
         }
-        tripLast = now;
+        tripSeen = now;
+        tripLast = System.currentTimeMillis();
     }
 
     /** Suma lo que gastó el motor desde la vuelta anterior (litros por hora × tiempo; huecos de más de 5 s no cuentan). */
@@ -901,7 +905,7 @@ public class Obd {
 
     /** El viaje es el de ahora: llegó algún dato suyo hace menos que el plazo para empezar otro. */
     static boolean tripFresh() {
-        synchronized (TRIP) { long d = System.currentTimeMillis() - tripLast; return tripLast > 0 && d >= 0 && d < tripGap; }
+        synchronized (TRIP) { return tripLast > 0 && android.os.SystemClock.elapsedRealtime() - tripSeen < tripGap; }
     }
 
     /** Kilómetros del viaje (para Ajustes). */
@@ -1124,7 +1128,7 @@ public class Obd {
     private static long voltOffSaid;
 
     private static void evaluate() {
-        long now = System.currentTimeMillis();
+        long now = android.os.SystemClock.elapsedRealtime();
         boolean engineOn = RPM.has() && RPM.value > 400;
         boolean warm = COOLANT.has() && COOLANT.value > 70;
         for (Sensor s : ALL) {
@@ -1135,7 +1139,7 @@ public class Obd {
             if (s == VOLT && s.value < 6f) raw = OK;
             if (s == VOLT && !engineOn && s.value > 11.3f) raw = OK;
             if (s == VOLT && s.enabled && !engineOn && raw != OK && s.badSince != 0 && now - s.badSince >= s.holdS * 1000L) {
-                if (now - voltOffSaid < 30 * 60000L && now >= voltOffSaid) { s.level = WARN; continue; }
+                if (voltOffSaid != 0 && now - voltOffSaid < 30 * 60000L) { s.level = WARN; continue; }
                 voltOffSaid = now;
                 s.level = WARN;
                 raise(s.key, WARN, "Batería baja con el motor apagado: " + s.full(), "Enciende el motor o apaga la pantalla para no descargarla.");
@@ -1161,7 +1165,7 @@ public class Obd {
         }
         // subida rápida del refrigerante: avisa antes de llegar al límite (cuestas largas, ventilador que no prende)
         long[] when = new long[1];
-        float before = COOLANT.ago(60000, when);                  // ~1 minuto atrás, con su hora real
+        float before = COOLANT.ago(60000, when);                  // ~1 minuto atrás, con su momento real
         if (!Float.isNaN(before) && now - when[0] > 45000) {
             float perMin = (COOLANT.value - before) * 60000f / (now - when[0]);
             // desde 99 °C: el Sorento sano, detenido, sube de 90 a 96 °C a ~5 °C/min hasta que entra el ventilador
@@ -1223,7 +1227,7 @@ public class Obd {
     }
 
     private static void checkDtcs() throws java.io.IOException {
-        lastDtcCheck = System.currentTimeMillis();
+        lastDtcCheck = android.os.SystemClock.elapsedRealtime();
         // luz del motor: encendida si la pide cualquiera de los computadores (motor o caja)
         byte[] st = null;
         boolean anyMil = false;
@@ -1305,7 +1309,7 @@ public class Obd {
 
     /** Avisa con tono y voz, sin repetir la misma alerta muy seguido (críticas cada 20 s, el resto cada 2 min). */
     static void say(String key, int level, String text) {
-        long now = System.currentTimeMillis();
+        long now = android.os.SystemClock.elapsedRealtime();   // con la hora, si la pantalla la atrasaba no volvía a avisar hasta alcanzarla
         Long last = lastSaid.get(key);
         long gap = level == CRIT ? 20000 : level == WARN ? 120000 : 5000;
         if (last != null && now - last < gap) return;
