@@ -19,6 +19,7 @@ class Mem : Almacen { val t = ConcurrentHashMap<String, String>(); @Volatile var
     override fun borrar(nombre: String) { t.remove(nombre) }; override fun nombres() = t.keys.toList() }
 var fallas = 0; var bien = 0
 fun ok(q: String, si: Boolean) { println((if (si) "BIEN  | " else "FALLA | ") + q); if (si) bien++ else fallas++ }
+fun disco(c: Context) = c.noBackupFilesDir.listFiles()!!.joinToString { it.readText() }
 suspend fun hasta(segundos: Int = 6, q: () -> Boolean): Boolean { repeat(segundos * 50) { if (q()) return true; delay(20) }; return false }
 fun fin() { println("bien $bien · fallas $fallas"); System.exit(if (fallas == 0) 0 else 1) }
 
@@ -183,7 +184,7 @@ suspend fun clave(falso: String, amb: CoroutineScope) {
     val o = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(o, "x")); p.busca()
     ok("nuestra pantalla y su app: la misma clave nueva en los dos lados", hasta { listos(o.id) } && igual(o) && tubo.saludos.last().contains("\"ec\""))
     ok("su app avisa que guardó, y el QR deja de valer aquí", hasta { MovilClaves.offered() == null })
-    ok("la del QR no queda escrita en ninguno de los dos", !c.files.toString().contains(MovilCifra.b64(o.key)) && !alm.t.toString().contains(MovilCifra.b64(o.key)))
+    ok("la del QR no queda escrita en ninguno de los dos, y la nuestra solo donde Android no copia", !disco(c).contains(MovilCifra.b64(o.key)) && disco(c).contains(MovilCifra.b64(aqui(o.id)!!)) && !c.files.toString().contains(MovilCifra.b64(aqui(o.id)!!)) && !alm.t.toString().contains(MovilCifra.b64(o.key)))
     MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; tubo.saludos.clear(); p.busca()
     ok("al volver se conectan con la guardada, sin «ec»", hasta { listos(o.id) } && tubo.saludos.isNotEmpty() && tubo.saludos.none { it.contains("\"ec\"") })
 
@@ -270,6 +271,6 @@ suspend fun silencio(guion: String, modo: String) {
     val p = Pantalla(c, MovilConexion.PORT); p.busca(); hasta { MovilConexion.connected() == o.id }
     val t = System.nanoTime(); var corte = -1L
     while (corte < 0 && (System.nanoTime() - t) / 1_000_000_000 < 75) { delay(100); if (MovilConexion.connected() == null) corte = (System.nanoTime() - t) / 1_000_000_000 }
-    if (modo == "--callado") ok("8: prometió «vivo» y enmudeció: se corta a los $corte s", corte in 63..67) else ok("8: una app vieja, sin «vivo», 75 s callada: no se corta", corte < 0)
+    ok("8: " + (if (modo == "--callado") "prometió «vivo» y enmudeció" else "nunca dijo «vivo», y callado") + ": se corta a los $corte s", corte in 63..67)
     f.cierra()
 }
