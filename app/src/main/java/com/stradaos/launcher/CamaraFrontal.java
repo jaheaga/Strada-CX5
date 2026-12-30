@@ -45,7 +45,7 @@ final class CamaraFrontal {
         String no = why();
         if (no != null) { log("no abre: " + no); m.toast(no); return; }
         float keep = m.s;
-        m.s = m.uiS;
+        m.s = m.uiScale();
         try { build(); } finally { m.s = keep; }
         log("abierta");
         m.h.post(watch);
@@ -53,7 +53,7 @@ final class CamaraFrontal {
         m.winLater(0);          // la ventana de Waze o Maps se pinta por encima: se esconde
     }
 
-    void close() { if (page != null) m.closeSettings(); }
+    void close() { if (page != null) m.leaveSettings(); }
 
     /** La página salió de la pantalla, por donde sea: Atrás, Inicio, otra página o el inicio que se arma de nuevo. */
     private void ended() {
@@ -205,7 +205,7 @@ final class CamaraFrontal {
 
     /** Ocupa el lugar de los Ajustes: así Main ya sabe cerrarla, volver y esconder el mapa. */
     private void build() {
-        if (m.settingsView != null) m.closeSettings();
+        if (m.settingsView != null) m.leaveSettings();
         page = new FrameLayout(m) {
             @Override protected void onDetachedFromWindow() { super.onDetachedFromWindow(); if (page == this) ended(); }
             @Override protected void onWindowVisibilityChanged(int v) {
@@ -240,6 +240,6 @@ final class CamaraFrontal {
         m.settingsView = page;
         m.settingsCat = 0;
         m.board.setVisibility(View.INVISIBLE);
-        m.root.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        m.rootBox().addView(page, new FrameLayout.LayoutParams(-1, -1));
     }
 }
