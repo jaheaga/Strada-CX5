@@ -2660,3 +2660,4 @@ Código para emparejar	Párosító kód
 Celular emparejado	Telefon párosítva
 El código se venció. Pide otro	A kód lejárt. Kérj másikat
 Sirve por {}	Érvényes: {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Frissítsd a StradaMobile-t a telefonon, és olvasd be újra a kódot.

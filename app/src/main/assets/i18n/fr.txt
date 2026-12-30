@@ -2675,3 +2675,4 @@ Código para emparejar	Code d'association
 Celular emparejado	Téléphone associé
 El código se venció. Pide otro	Le code a expiré. Demandes-en un autre
 Sirve por {}	Valable {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Mets à jour StradaMobile sur le téléphone et lis le code à nouveau.

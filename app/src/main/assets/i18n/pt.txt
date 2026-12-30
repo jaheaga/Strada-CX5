@@ -2678,3 +2678,4 @@ Código para emparejar	Código para emparelhar
 Celular emparejado	Celular emparelhado
 El código se venció. Pide otro	O código venceu. Peça outro
 Sirve por {}	Vale por {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Atualize o StradaMobile no celular e leia o código de novo.

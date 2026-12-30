@@ -2679,3 +2679,4 @@ Código para emparejar	Pairing code
 Celular emparejado	Phone paired
 El código se venció. Pide otro	The code expired. Ask for another one
 Sirve por {}	Valid for {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Update StradaMobile on the phone and scan the code again.

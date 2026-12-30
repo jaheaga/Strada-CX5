@@ -2679,3 +2679,4 @@ Código para emparejar	ペアリング用コード
 Celular emparejado	スマホをペアリングしました
 El código se venció. Pide otro	コードの期限が切れました。新しいコードを表示してください
 Sirve por {}	残り{}
+Actualiza StradaMobile en el celular y lee el código otra vez.	スマホのStradaMobileを更新して、もう一度コードを読み取ってください。

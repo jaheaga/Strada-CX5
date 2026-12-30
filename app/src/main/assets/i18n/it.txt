@@ -2675,3 +2675,4 @@ Código para emparejar	Codice di abbinamento
 Celular emparejado	Telefono abbinato
 El código se venció. Pide otro	Il codice è scaduto. Chiedine un altro
 Sirve por {}	Valido per {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Aggiorna StradaMobile sul telefono e leggi di nuovo il codice.

@@ -35,6 +35,7 @@ def sirve(s):
         k = K + mia.exchange(ec.ECDH(), load_der_public_key(sin64(h['ec'])))
     elif 'k' in now: k = now['k']
     else: dice('no hay clave guardada'); return
+    if '--sin-ec' in sys.argv: r.pop('ec', None)      # como el de antes del punto 20
     manda(s, json.dumps(r).encode())
     now.update(s=s, n=0, out=hkdf(b'stradamobile v1 c>a', salt, k), lock=threading.Lock()); inn = hkdf(b'stradamobile v1 a>c', salt, k); got = 0
     dame('hola', {'app': 'StradaMobile', 'version': '0.0', 'nombre': sys.argv[2], 'funciones': ['vivo']})

@@ -2675,3 +2675,4 @@ Código para emparejar	رمز الاقتران
 Celular emparejado	تم اقتران الهاتف
 El código se venció. Pide otro	انتهت صلاحية الرمز. اطلب رمزًا آخر
 Sirve por {}	صالح لمدة {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	حدّث StradaMobile على الهاتف واقرأ الرمز مرة أخرى.

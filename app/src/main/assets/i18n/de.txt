@@ -2675,3 +2675,4 @@ Código para emparejar	Kopplungscode
 Celular emparejado	Handy gekoppelt
 El código se venció. Pide otro	Der Code ist abgelaufen. Fordere einen neuen an
 Sirve por {}	Gültig für {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Aktualisiere StradaMobile auf dem Handy und scanne den Code erneut.

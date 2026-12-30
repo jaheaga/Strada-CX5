@@ -2654,3 +2654,4 @@ Código para emparejar	Kod parowania
 Celular emparejado	Telefon sparowany
 El código se venció. Pide otro	Kod wygasł. Poproś o nowy
 Sirve por {}	Ważny przez {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Zaktualizuj StradaMobile w telefonie i odczytaj kod ponownie.

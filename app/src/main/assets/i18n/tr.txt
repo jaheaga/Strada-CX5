@@ -2677,3 +2677,4 @@ Código para emparejar	Eşleştirme kodu
 Celular emparejado	Telefon eşleştirildi
 El código se venció. Pide otro	Kodun süresi doldu. Yenisini iste
 Sirve por {}	Geçerlilik: {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Telefondaki StradaMobile'ı güncelle ve kodu yeniden okut.
