@@ -137,7 +137,7 @@ public class Check {
   ok("only the confirmed one counts, and once",ear.got.poll(3,TimeUnit.SECONDS).endsWith("fin")&&yes.get()==1);
   p.c.close();ok("the line drops: it comes back alone",soon(()->MovilConexion.connected()==null)&&soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;}));
   java.lang.reflect.Field mf=MovilConexion.class.getDeclaredField("MAIL");mf.setAccessible(true);final CountDownLatch stuck=new CountDownLatch(1);((ExecutorService)mf.get(null)).execute(()->{try{stuck.await();}catch(InterruptedException e){}});
-  MovilConexion.send("viaje",new JSONObject().put("id","viejo"));p.trick="lento";p.slow=false;p.c.close();soon(()->MovilConexion.connected()==null);final int cv=p.calls;MovilConexion.start(c,red,"1.5.0");soon(()->p.slow);Thread.sleep(300);p.heard.clear();stuck.countDown();
+  MovilConexion.send("viaje",new JSONObject().put("id","viejo"),null);p.trick="lento";p.slow=false;p.c.close();soon(()->MovilConexion.connected()==null);final int cv=p.calls;MovilConexion.start(c,red,"1.5.0");soon(()->p.slow);Thread.sleep(300);p.heard.clear();stuck.countDown();
   ok("what was left from the session before does not get into the greeting of the next one",soon(()->o.id.equals(MovilConexion.connected())&&p.met!=null)&&p.calls==cv+1&&p.heard.poll(3,TimeUnit.SECONDS).getString("t").equals("hola"));p.trick="";
   p.frame(new byte[40]);ok("a damaged frame closes the line",soon(()->MovilConexion.connected()==null));
   ok("and it is still paired",MovilClaves.all(c).size()==1);

@@ -10,10 +10,17 @@ final class MovilReunion {
     private static boolean on;
 
     static synchronized void set(Context c, boolean active, String a, String t) {
-        if (!active) { a = ""; t = ""; }
+        a = active ? brief(a) : "";
+        if (!active) t = "";
         if (on == active && app.equals(a) && title.equals(t)) return;
         on = active; app = a; title = t;
         TemaProvider.meetingChanged(c);
+    }
+
+    /** Corto, para la barra: el celular manda el nombre completo de la app («Microsoft Teams», «Google Meet», «Zoom Workplace»). */
+    static String brief(String a) {
+        for (String s : new String[]{"Teams", "Meet", "Zoom"}) for (String w : a.split("\\s+")) if (w.equalsIgnoreCase(s)) return s;   // la palabra entera: «Zoom Cloud Meetings» no es Meet
+        return a;
     }
 
     /** activa (1 o 0), app, titulo. */
