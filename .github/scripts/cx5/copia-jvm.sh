@@ -130,6 +130,8 @@ public class Copia {
   mira("NOMBRE-BOTON".equals(hoy.get("dock_1_name"))&&"app:stradaos.acceso/LUGAR-7".equals(hoy.get("dock_2"))&&"NOMBRE-ACCESO".equals(hoy.get("dock_2_name"))&&String.valueOf(hoy.get("aa_dock")).contains("NOMBRE-BARRA"),"los botones conservan su nombre y los accesos propios siguen");
   hoy=lleno();hoy.put("dock_1","fn:web");Backup.apply(ctx(hoy),copia.toString());
   mira(!hoy.containsKey("dock_1_name")&&"app:com.waze/.Main".equals(hoy.get("dock_1")),"si el botón era otro, no se le deja el nombre ajeno");
+  Map<String,Object> cel=lleno();cel.put("aa_dock","[[\"app:com.navimods.radio/.A\",\"\",\"fn:celular\"],[\"fn:bt\",\"\",\"OTRO\"]]");JSONObject k3=CopiaAuto.build(ctx(cel),1);hoy=lleno();Backup.apply(ctx(hoy),k3.toString());
+  mira("[[\"app:com.navimods.radio/.A\",\"\",\"fn:celular\"],[\"fn:bt\",\"\"]]".equals(String.valueOf(hoy.get("aa_dock")).replace("\\/","/")),"el botón del celular vuelve a su puesto, y nada más se cuela");
   Map<String,Object> con=lleno();con.put("aa_dock","[[\"app:stradaos.acceso/X\",\"\"]]");JSONObject k2=CopiaAuto.build(ctx(con),1);hoy=lleno();hoy.put("dock_2","fn:web");Backup.apply(ctx(hoy),k2.toString());
   mira("fn:web".equals(hoy.get("dock_2"))&&String.valueOf(hoy.get("aa_dock")).contains("NOMBRE-BARRA"),"lo que la copia no pudo llevar se queda como está hoy");
   // en una restablecida

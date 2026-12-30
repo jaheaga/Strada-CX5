@@ -160,3 +160,5 @@ salt
 state
 trips
 v
+# Si el botón del celular ya tomó el puesto de NavRadio+ en esta pantalla
+aa_celular_puesto

@@ -24,7 +24,8 @@ final class DockList {
             org.json.JSONArray a = new org.json.JSONArray(j);
             for (int i = 0; i < a.length() && l.size() < AA_DOCK_MAX; i++) {
                 String t = a.getJSONArray(i).getString(0);
-                if (t.startsWith("fn:") || t.startsWith("app:")) l.add(new String[]{t, a.getJSONArray(i).optString(1, "")});
+                if (BotonCelular.ID.equals(a.getJSONArray(i).optString(2))) l.add(new String[]{BotonCelular.ID, "", t});
+                else if (t.startsWith("fn:") || t.startsWith("app:")) l.add(new String[]{t, a.getJSONArray(i).optString(1, "")});
             }
             return l;
         } catch (Throwable e) { l.clear(); }
@@ -37,11 +38,15 @@ final class DockList {
     }
 
     /** Su app está instalada. Si falta, el botón no sale, pero sigue en la lista: puede ser solo por un rato. */
-    boolean aaDockOk(String[] b) { return !b[0].startsWith("app:") || m.compOk(b[0].substring(4)); }
+    boolean aaDockOk(String[] b) { return BotonCelular.ID.equals(b[0]) ? CelularBt.possible(m) : !b[0].startsWith("app:") || m.compOk(b[0].substring(4)); }
 
     void aaDockSave(List<String[]> l, Runnable after) {
         org.json.JSONArray a = new org.json.JSONArray();
-        for (String[] b : l) a.put(new org.json.JSONArray(java.util.Arrays.asList(b)));
+        for (String[] b : l) {
+            // el del celular va con lo que había en su puesto por delante: una versión que no lo conoce muestra eso, y no un botón que no abre
+            if (BotonCelular.ID.equals(b[0])) b = new String[]{b.length > 2 ? b[2] : "fn:aa", "", BotonCelular.ID};
+            a.put(new org.json.JSONArray(java.util.Arrays.asList(b)));
+        }
         m.prefs.edit().putString("aa_dock", a.toString()).apply();
         m.dockChanged(after);
     }
@@ -49,14 +54,16 @@ final class DockList {
     String aaDockName(String[] b) {
         if (b[1].length() > 0) return b[1];
         if (b[0].startsWith("app:")) return m.labelOf(b[0].substring(4));
+        if (BotonCelular.ID.equals(b[0])) return I18n.t(BotonCelular.NAME);
         for (String[] f : aaFnRows()) if (f[0].equals(b[0])) return I18n.t(f[1]);
         return b[0].substring(3);
     }
 
     /** Las funciones que se pueden poner: todas menos Apps y los ajustes de StradaOS, que ya están fijos abajo. */
-    private static List<String[]> aaFnRows() {
+    private List<String[]> aaFnRows() {
         List<String[]> l = new ArrayList<String[]>();
         for (String[] f : Main.fnRows()) if (!"fn:apps".equals(f[0]) && !"fn:strada".equals(f[0])) l.add(f);
+        if (CelularBt.possible(m) && !BotonCelular.inBar(aaDock())) l.add(new String[]{BotonCelular.ID, BotonCelular.NAME, "phone_android"});
         return l;
     }
 
@@ -84,7 +91,10 @@ final class DockList {
             .setTitle(aaDockName(l.get(at)))
             .setItems(new String[]{"Cambiar app o función", "Cambiar el nombre", "Mover arriba", "Mover abajo", "Quitar de la barra", "Agregar otro botón"},
                 new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    final List<String[]> l = aaDock();   // pudo cambiar con el menú abierto (BotonCelular.takePlace)
+                    if (at >= l.size()) return;
                     if (w == 0) aaDockPick(at, after);
+                    else if (w == 1 && BotonCelular.ID.equals(l.get(at)[0])) m.toast("Su nombre cambia con el celular conectado");
                     else if (w == 1) m.askText("Nombre del botón", aaDockName(l.get(at)), new Main.TextCb() { public void on(String v) {
                         l.get(at)[1] = v == null ? "" : v.trim();
                         aaDockSave(l, after);

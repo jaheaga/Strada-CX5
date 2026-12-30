@@ -2785,3 +2785,10 @@ Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pa
 Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	For example, on a USB drive. It stays if you uninstall StradaAuto
 Se puede borrar si desinstalas StradaAuto	It may be deleted if you uninstall StradaAuto
 Se borra si desinstalas StradaAuto	It's deleted if you uninstall StradaAuto
+Android Auto o CarPlay	Android Auto or CarPlay
+Celular conectado	Connected phone
+Conecta un celular por Bluetooth para ver si se reconoce	Connect a phone over Bluetooth to see if it is recognized
+Lo escogiste tú	You chose it
+No se reconoció. Si quieres, escógelo aquí	Not recognized. You can choose it here
+Se reconoció solo. Si no es, cámbialo aquí	Recognized automatically. If it is wrong, change it here
+Su nombre cambia con el celular conectado	Its name changes with the connected phone

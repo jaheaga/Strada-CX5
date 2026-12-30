@@ -110,7 +110,9 @@ final class CopiaDatos {
         for (int i = 0; i < a.length(); i++) {
             String target = a.getJSONArray(i).getString(0);
             if (!word(target)) return null;
-            out.put(new JSONArray().put(target).put(""));
+            JSONArray b = new JSONArray().put(target).put("");
+            if (BotonCelular.ID.equals(a.getJSONArray(i).optString(2))) b.put(BotonCelular.ID);   // el botón del celular, con lo que había en su puesto (DockList)
+            out.put(b);
         }
         return out.toString();
     }

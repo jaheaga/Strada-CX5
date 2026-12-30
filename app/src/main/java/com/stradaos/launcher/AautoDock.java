@@ -103,6 +103,7 @@ final class AautoDock {
         aaMapIv = null;
         aaMapTv = null;
         aaRailList = null;
+        m.botonCelular.forget();
         float rw = m.aautoLayout.aaRailW;
         float x = m.aautoLayout.aaRailX;
         float y = m.aautoLayout.aaRailY;
@@ -176,6 +177,8 @@ final class AautoDock {
         for (int i = 0; i < dock.size(); i++) if (m.dockList.aaDockOk(dock.get(i))) slots.add(i);
         if (MapWin.possible() && !m.vertical && m.prefs.getBoolean("aa_map_btn", true)) slots.add(Math.min(2, slots.size()), -1);   // el botón del mapa (antes flotaba sobre la carátula)
         final int n = slots.size();
+        boolean phone = false;
+        for (int i : slots) if (i >= 0 && BotonCelular.ID.equals(dock.get(i)[0])) phone = true;
         int isz = m.prefs.getInt("dock_icon_size", 1);
         float ik = isz == 0 ? 0.86f : isz == 2 ? 1.12f : 1f;
         final boolean appStyle = "apps".equals(m.prefs.getString("dock_style", "circle"));
@@ -184,7 +187,8 @@ final class AautoDock {
         final float cap = RailNames.cap(Main.FONT);       // el nombre bajo los tres botones fijos
         final float end = m.aautoLayout.aaMapCard ? m.aautoLayout.aaRailEnd - 2 : m.aautoLayout.aaRailEnd, slim = Math.min(rw, Main.RAIL * 0.6f);   // la tarjeta más ancha da aire, no íconos más grandes
         final float nameH = m.dockLabels ? cap : 0;    // y bajo los demás, si están puestos en Ajustes
-        final float space = end - topBound, want = Math.min((slim - 12) * ik, slim - 6), least = Math.min(want, m.dockLabels ? 33 : 38);
+        final float two = phone ? nameH : 0;           // «Android Auto» va en dos renglones
+        final float space = end - topBound - two, want = Math.min((slim - 12) * ik, slim - 6), least = Math.min(want, m.dockLabels ? 33 : 38);
         float gap = 10, air = m.dockLabels ? 4 : 10;
         float tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3);
         if (tsz < 40) { gap = 4; air = m.dockLabels ? 1 : 10; tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3); }
@@ -196,7 +200,7 @@ final class AautoDock {
         // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. El nombre de estos tres va siempre.
         final float btnSz = tsz;
         final float bottomBound = end - (btnSz * 3 + cap * 3 + gap * 2 + 12), availH = Math.max(0, bottomBound - topBound);
-        final float item = Math.max(tsz + nameH + air, Math.min(m.dockLabels ? tsz + nameH + 10 : 66, availH / Math.max(1, n)));
+        final float item = Math.max(tsz + nameH + air, Math.min(m.dockLabels ? tsz + nameH + 10 : 66, (availH - two) / Math.max(1, n)));
 
         float setH = btnSz + cap + gap, setY = bottomBound + 4 - gap / 2;
         ImageView strada = new ImageView(m);
@@ -224,6 +228,12 @@ final class AautoDock {
             if (idx < 0) { list.addView(aaMapBtn(tsz), new LinearLayout.LayoutParams((int) (rw * m.s), (int) (item * m.s))); continue; }
             final String[] slot = dock.get(idx);
             String t = slot[0];
+            if (BotonCelular.ID.equals(t)) {
+                View c = m.botonCelular.build(tsz, circle(tsz));
+                c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (!m.celularBt.here()) return false; m.dockList.aaDockMenu(idx, null); return true; } });
+                list.addView(c, new LinearLayout.LayoutParams((int) (rw * m.s), (int) ((item + two) * m.s)));
+                continue;
+            }
             Drawable appIc = t.startsWith("app:") ? m.appIcon(t.substring(4)) : appStyle ? m.fnAppIcon(t.substring(3)) : null;
             FrameLayout b = new FrameLayout(m);
             View inner;
@@ -262,7 +272,7 @@ final class AautoDock {
             b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.dockList.aaDockMenu(idx, null); return true; } });
         }
 
-        float listH = item * n;
+        float listH = item * n + two;
         float startY = topBound + Math.max(0, (availH - listH) / 2f);
         if (listH <= availH + 0.5f) { m.place(m.board, list, x, startY, rw, listH); return; }
         android.widget.ScrollView sc = new android.widget.ScrollView(m);

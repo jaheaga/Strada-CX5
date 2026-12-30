@@ -30,6 +30,7 @@ final class CarLinks {
         turno.start();
         viaje.start();
         llamadas.start();
+        m.celularBt.start();
         MazdaCar.start(m);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { CarAlerts.check(m, m.prefs, m.currentKmh()); m.carCardData.aaCx5Paint(); } };
         MazdaCar.onDoors = cx5Doors;
@@ -51,6 +52,7 @@ final class CarLinks {
 
     void stop() {
         llamadas.stop();
+        m.celularBt.stop();
         estado.stop();
         turno.stop();
         viaje.stop();

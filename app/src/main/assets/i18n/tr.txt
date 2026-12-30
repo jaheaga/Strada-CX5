@@ -2783,3 +2783,10 @@ Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pa
 Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Örneğin bir USB'ye. StradaAuto'yu kaldırsan da kalır
 Se puede borrar si desinstalas StradaAuto	StradaAuto'yu kaldırırsan silinebilir
 Se borra si desinstalas StradaAuto	StradaAuto'yu kaldırırsan silinir
+Android Auto o CarPlay	Android Auto veya CarPlay
+Celular conectado	Bağlı telefon
+Conecta un celular por Bluetooth para ver si se reconoce	Tanınıp tanınmadığını görmek için Bluetooth ile bir telefon bağla
+Lo escogiste tú	Sen seçtin
+No se reconoció. Si quieres, escógelo aquí	Tanınmadı. İstersen buradan seç
+Se reconoció solo. Si no es, cámbialo aquí	Otomatik tanındı. Yanlışsa buradan değiştir
+Su nombre cambia con el celular conectado	Adı bağlı telefona göre değişir

@@ -9,4 +9,5 @@
 <service android:name="falso.S" android:exported="true"/>
 <service android:name="com.tw.service.xt.CommandService" android:exported="true">
 <intent-filter><action android:name="com.tw.service.xt.CommandService.Bind"/></intent-filter></service>
+<receiver android:name="falso.R" android:exported="true"><intent-filter><action android:name="com.unisound.intent.action.GET_PAIR_INFO"/><action android:name="falso.CELULAR"/></intent-filter></receiver>
 </application></manifest>
