@@ -218,7 +218,6 @@ public class Main extends Activity {
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
         if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
             prefs.edit().putBoolean("setup_done", true).apply();
-        PhoneTab.offOnce(prefs);
         migrateOrSetup();
         if (Canal.PLAY) Pay.init(this, new Runnable() { public void run() { playOwnedChanged(); } });
         testHook(getIntent());
@@ -19504,11 +19503,7 @@ public class Main extends Activity {
             prefs.edit().putBoolean("link_on", i == 1).apply(); syncLink(); attachPhone(); showSettings(C_CONN);
         }});
         if (phoneOn()) {
-            row(ph, "Abrir el panel del celular", PhoneTab.on(this) ? "También con la pestaña del borde o un botón «Celular» en la barra" : "También con un botón «Celular» en la barra", null,
-                new Runnable() { public void run() { openPhonePanel(); } });
-            if (PhoneTab.fits(this)) toggle(ph, "Pestaña en el borde", "Del lado contrario al panel del vehículo", PhoneTab.on(this), new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("link_handle", i == 1).apply(); attachPhone(); showSettings(C_CONN);
-            }});
+            PhoneTab.rows(this, ph);   // fork
             toggle(ph, "Tarjetas junto al celular", "Clima, velocidad y accesos directos al lado del video", prefs.getBoolean("link_cards", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("link_cards", i == 1).apply(); attachPhone(); showSettings(C_CONN);
             }});
@@ -19520,7 +19515,6 @@ public class Main extends Activity {
             row(ph, "Dirección de esta pantalla", "Por si el celular no la encuentra solo: escríbela en StradaOS Link",
                 ips.isEmpty() ? I18n.t("Sin red") : TextUtils.join(", ", ips), null);
         }
-        row(ph, PhoneTab.UNTESTED, PhoneTab.UNTESTED_WHY, null, null);
         row(ph, "Descargar StradaOS Link", "La app gratis para el celular (Android 5 o más nuevo)", null,
             new Runnable() { public void run() { linkDialog("StradaOS Link", I18n.t("Instala StradaOS Link en tu celular Android para ver su pantalla aquí."), PhonePanel.DOWNLOAD_URL); } });
         LinearLayout hl = section(body, "Ayuda");
@@ -23475,7 +23469,7 @@ public class Main extends Activity {
     private boolean phoneLeft() { return !vehicleLeft(); }
 
     /** Pone (o quita) el panel y la pestaña del celular; van encima del tema y debajo de Ajustes. */
-    private void attachPhone() {
+    void attachPhone() {
         if (root == null) return;
         boolean wasOpen = ppanel != null && ppanel.isOpen(), wasBig = wasOpen && ppanel.isExpanded();
         if (phandle != null) { root.removeView(phandle); phandle = null; }
@@ -23523,7 +23517,7 @@ public class Main extends Activity {
     }
 
     /** Abre el panel del celular; con el ajuste apagado lleva a Ajustes → Conexión. */
-    private void openPhonePanel() {
+    void openPhonePanel() {
         if (!phoneOn()) { showSettings(C_CONN); toast(I18n.t("Enciende «Pantalla del celular» para usar StradaOS Link")); return; }
         if (settingsView != null) closeSettings();
         closeDrawer();
