@@ -325,7 +325,6 @@ public class Main extends Activity {
             hcn.start();   // en cualquier otra pantalla no hace nada
         } catch (Throwable e) { hcn = null; }
         clwBt = BtBridge.available(this);
-        prefs.registerOnSharedPreferenceChangeListener(backupWatch);
         try {
             IntentFilter sf = new IntentFilter(Intent.ACTION_SCREEN_OFF);
             sf.addAction(Intent.ACTION_SCREEN_ON);
@@ -529,7 +528,6 @@ public class Main extends Activity {
         h.removeCallbacks(themeRecheck);
         stopFyt();
         try { unregisterReceiver(screenReceiver); } catch (Throwable ignored) { }
-        try { prefs.unregisterOnSharedPreferenceChangeListener(backupWatch); } catch (Throwable ignored) { }
         try { unregisterReceiver(pkgReceiver); } catch (Exception ignored) { }
         try { unregisterReceiver(timeReceiver); } catch (Exception ignored) { }
         try { nowPlaying.stop(); } catch (Throwable ignored) { }
@@ -773,7 +771,7 @@ public class Main extends Activity {
             else toast("Sin permiso de almacenamiento no se pueden buscar mapas");
             return;
         }
-        if (req == REQ_BACKUP_A) { h.removeCallbacks(autoBackup); h.postDelayed(autoBackup, 500); return; }   // con o sin permiso se guarda
+        if (req == REQ_BACKUP_A) { carLinks.turno.later(500); return; }   // con o sin permiso se guarda
         if (req == REQ_BACKUP_W) { h.post(new Runnable() { public void run() { backupSave0(); } }); return; }   // con o sin permiso se sigue
         if (req == REQ_BACKUP_R) { h.post(new Runnable() { public void run() { backupRestore0(); } }); return; }
         if (req != 77 && req != 78) return;
@@ -1163,7 +1161,7 @@ public class Main extends Activity {
                     backupSaved(f.getAbsolutePath(), null, true);
                     android.util.Log.i("StradaCaso", "copia hecha en " + f + " frágil=" + Backup.fragile(f.getAbsolutePath()));
                 }
-                else if ("copia-auto".equals(v)) { h.removeCallbacks(autoBackup); autoBackup.run(); h.postDelayed(new Runnable() { public void run() { android.util.Log.i("StradaCaso", "copia automática frágil=" + Backup.autoFragile); } }, 4000); }
+                else if ("copia-auto".equals(v)) carLinks.turno.now(new Runnable() { public void run() { android.util.Log.i("StradaCaso", "copia automática frágil=" + Backup.autoFragile); } });
                 else if (v.startsWith("boton-musica:")) {
                     // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
                     int w = Integer.parseInt(v.substring(13));
@@ -20503,20 +20501,7 @@ public class Main extends Activity {
                 }})
                 .show();
         }});
-        LinearLayout bk = section(body, "Copia de seguridad");
-        long lastBk = prefs.getLong("backup_last", 0);
-        row(bk, "Guardar una copia", "Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet",
-            lastBk > 0 ? I18n.sdf("d MMM, HH:mm").format(new Date(lastBk)) : null, new Runnable() { public void run() { backupSave(); } });
-        row(bk, "Restaurar una copia", "Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla", null, new Runnable() { public void run() { backupRestore(); } });
-        final boolean bkOn = prefs.getBoolean("backup_auto", false);
-        toggle(bk, "Copia automática", bkOn && prefs.getBoolean("backup_fragile", false) ? "Ojo: Android borra esta copia si desinstalas StradaOS. Antes de desinstalarlo usa «Guardar una copia» → «Elegir otra carpeta…»" : Canal.PLAY && Store.saf() ? "Cada vez que cambias algo se actualiza una copia en la carpeta Download/StradaOS" : "Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada", prefs.getBoolean("backup_auto", false), new IntCb() { public void on(int i) {
-            prefs.edit().putBoolean("backup_auto", i == 1).apply();
-            // 2.60: Android 6 a 9 sin permiso la guardaba en una carpeta que se borra al desinstalar: se pide, como al guardar a mano
-            if (i == 1 && SDK >= 23 && SDK <= 28 && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
-                requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_BACKUP_A);
-            else if (i == 1) { h.removeCallbacks(autoBackup); h.postDelayed(autoBackup, 500); }
-            showSettings(settingsCat);
-        }});
+        carLinks.copia.section(body);   // fork: automática sin datos personales y completa con contraseña
         LinearLayout hm = section(body, "Al encender");
         final boolean def = isDefaultHome();
         row(hm, "Launcher predeterminado", "La que aparece al encender y al tocar Inicio", def ? "StradaAuto ✓" : "Otra · toca para cambiar", new Runnable() { public void run() {
@@ -20625,7 +20610,7 @@ public class Main extends Activity {
     // Idea de ashoksoft (Reddit): su pantalla hay que restablecerla de fábrica cada tanto y perdía el cambio de aceite,
     // el seguro y los mantenimientos. Todo va a un archivo en la memoria de la pantalla o en una USB; nada a la nube.
 
-    private static final int REQ_BACKUP_W = 81, REQ_BACKUP_R = 82, REQ_BACKUP_CREATE = 83, REQ_BACKUP_OPEN = 84, REQ_BACKUP_A = 91;
+    static final int REQ_BACKUP_W = 81, REQ_BACKUP_R = 82, REQ_BACKUP_CREATE = 83, REQ_BACKUP_OPEN = 84, REQ_BACKUP_A = 91;
     private boolean askedBackupRead;
 
     /** Selector de archivos de Android (4.4+), para guardar o abrir la copia en cualquier carpeta o memoria. */
@@ -20634,11 +20619,11 @@ public class Main extends Activity {
         Intent i = new Intent(create ? "android.intent.action.CREATE_DOCUMENT" : "android.intent.action.OPEN_DOCUMENT");
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType(create ? "application/json" : "*/*");
-        if (create) i.putExtra(Intent.EXTRA_TITLE, Backup.name());
+        if (create) i.putExtra(Intent.EXTRA_TITLE, carLinks.copia.name());
         try { return getPackageManager().resolveActivity(i, 0) != null ? i : null; } catch (Throwable e) { return null; }
     }
 
-    private void backupSave() {
+    void backupSave() {
         // Android 6 a 9: permiso para escribir en la memoria (en Android 10+ se usa el selector de archivos)
         if (SDK >= 23 && SDK <= 28 && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_BACKUP_W);
@@ -20674,7 +20659,7 @@ public class Main extends Activity {
         new Thread(new Runnable() { public void run() {
             File f = null;
             String err = null;
-            try { f = Backup.save(Main.this, root, Backup.name(), Backup.build(Main.this)); }
+            try { f = Backup.save(Main.this, root, carLinks.copia.name(), carLinks.copia.text()); }
             catch (Throwable e) { err = String.valueOf(e.getMessage() != null ? e.getMessage() : e); }
             final File ff = f;
             final String fe = err;
@@ -20708,7 +20693,7 @@ public class Main extends Activity {
         new Thread(new Runnable() { public void run() {
             String text = null, err = null;
             try {
-                if (create) Backup.write(getContentResolver().openOutputStream(uri), Backup.build(Main.this));
+                if (create) { String made = carLinks.copia.text(); Backup.write(getContentResolver().openOutputStream(uri), made); }
                 else text = new String(Backup.readAll(getContentResolver().openInputStream(uri)), "UTF-8");
             } catch (Throwable e) { err = String.valueOf(e.getMessage() != null ? e.getMessage() : e); }
             final String ft = text, fe = err;
@@ -20726,7 +20711,7 @@ public class Main extends Activity {
         }}).start();
     }
 
-    private void backupRestore() {
+    void backupRestore() {
         if (!(Canal.PLAY && Store.saf()) && SDK >= 23 && !askedBackupRead && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             askedBackupRead = true;
             requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_BACKUP_R);
@@ -20758,7 +20743,7 @@ public class Main extends Activity {
         java.text.DateFormat df = I18n.sdf("d MMM yyyy, HH:mm");
         for (Backup.Info i : found) {
             items.add(df.format(new Date(i.created)) + "  ·  StradaOS " + i.version
-                + (Backup.AUTO.equals(i.file.getName()) ? "  ·  " + I18n.t("automática") : "") + "\n" + i.file.getParent());
+                + CopiaPage.label(i) + "\n" + i.file.getParent());
         }
         if (doc != null) items.add(I18n.t("Buscar el archivo…") + (Canal.PLAY && Store.saf()
             ? "\n" + I18n.t("Si la guardaste antes de reinstalar StradaOS, Android no la muestra aquí: búscala en la carpeta StradaOS de la memoria o en tu USB") : ""));
@@ -20776,7 +20761,8 @@ public class Main extends Activity {
             .show();
     }
 
-    private void confirmRestore(final String json) {
+    void confirmRestore(final String json) {
+        if (json != null && carLinks.copia.restore(json)) return;
         Backup.Info i = json == null ? null : Backup.peek(json);
         if (i == null) {
             new TB(this, dlg()).setTitle("No se pudo restaurar")
@@ -20792,16 +20778,20 @@ public class Main extends Activity {
             .setTitle(I18n.t("¿Restaurar esta copia?"))
             .setMessage(msg)
             .setPositiveButton(I18n.t("Restaurar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                String err = Backup.apply(Main.this, json);
-                if (err != null) {
-                    new TB(Main.this, dlg()).setTitle("No se pudo restaurar").setMessage(err).setPositiveButton("OK", null).show();
-                    return;
-                }
-                reloadAll();
-                if (!licLost()) toast("Copia restaurada");
+                applyBackup(json);
             }})
             .setNegativeButton(I18n.t("Cancelar"), null)
             .show();
+    }
+
+    void applyBackup(String json) {
+        String err = Backup.apply(this, json);
+        if (err != null) {
+            new TB(this, dlg()).setTitle("No se pudo restaurar").setMessage(err).setPositiveButton("OK", null).show();
+            return;
+        }
+        reloadAll();
+        if (!licLost()) toast("Copia restaurada");
     }
 
     /** 2.60 (Nicholas): la copia trae temas activados con otro ID. Antes no volvían y StradaOS no decía nada. */
@@ -20838,28 +20828,6 @@ public class Main extends Activity {
         rebuild();
         maybeWeather();
     }
-
-    /** Copia automática: se actualiza poco después de cada cambio (y cada media hora si solo avanzó el kilometraje). */
-    private long backupDue;
-    private final Runnable autoBackup = new Runnable() { public void run() {
-        backupDue = 0;
-        if (!prefs.getBoolean("backup_auto", false)) return;
-        new Thread(new Runnable() { public void run() {
-            final boolean was = prefs.getBoolean("backup_fragile", false);
-            if (Backup.auto(Main.this) > 0) prefs.edit().putLong("backup_last", System.currentTimeMillis()).putBoolean("backup_fragile", Backup.autoFragile).apply();
-            if (was != prefs.getBoolean("backup_fragile", false)) h.post(new Runnable() { public void run() { if (!isFinishing() && settingsView != null && settingsCat == C_SYS) showSettings(settingsCat); } });
-        }}).start();
-    }};
-    private final SharedPreferences.OnSharedPreferenceChangeListener backupWatch = new SharedPreferences.OnSharedPreferenceChangeListener() {
-        public void onSharedPreferenceChanged(SharedPreferences sp, String key) {
-            if (key == null || Backup.skip(key) || !sp.getBoolean("backup_auto", false)) return;
-            long delay = "odo_gps_m".equals(key) ? 30 * 60000L : 8000L, due = SystemClock.uptimeMillis() + delay;
-            if (backupDue != 0 && backupDue <= due) return;   // ya hay una programada para antes
-            backupDue = due;
-            h.removeCallbacks(autoBackup);
-            h.postDelayed(autoBackup, delay);
-        }
-    };
 
     // ───────────────────────── app al encender (2.21, #15) ─────────────────────────
 

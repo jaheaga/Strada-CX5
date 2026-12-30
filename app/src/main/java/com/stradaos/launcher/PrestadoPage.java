@@ -121,12 +121,15 @@ final class PrestadoPage {
     }
 
     /** Un aviso solo en la pantalla, en el lugar de los ajustes. */
-    private static void page(Main m, Aviso a, int wide) {
+    private static void page(Main m, Aviso a, int wide) { page(m, a, wide, Main.C_VEHICLE); }
+
+    /** cat: la página de Ajustes a la que pertenece. */
+    static void page(Main m, Aviso a, int wide, int cat) {
         if (m.settingsView != null) m.leaveSettings();
         m.settingsView = new FrameLayout(m);
         m.settingsView.setBackgroundColor(Main.BG);
         m.settingsView.setClickable(true);
-        m.settingsCat = Main.C_VEHICLE;
+        m.settingsCat = cat;
         m.board.setVisibility(View.INVISIBLE);
         a.in(m.settingsView, wide);
         m.rootBox().addView(m.settingsView, new FrameLayout.LayoutParams(-1, -1));

@@ -29,5 +29,6 @@ final class Contrast {
 
     /** Fork: el acento como fondo de un texto blanco, y como texto sobre una tarjeta. */
     static int accentFill() { return readable(Main.RED, 0xFFFFFFFF); }
+    static int amber() { return readable(ObdDialogs.AMBER, Main.CARD); }
     static int accentText() { return readable(Main.RED, Main.CARD); }
 }

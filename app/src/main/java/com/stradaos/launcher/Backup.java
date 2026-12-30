@@ -52,6 +52,7 @@ public class Backup {
         String version, device;
         int settings;
         boolean photo;
+        String kind = "";   // fork: "" las de siempre, sin protección; CopiaAuto.KIND o CopiaCompleta.KIND
     }
 
     // ───────────────────────── crear ─────────────────────────
@@ -218,10 +219,26 @@ public class Backup {
         throw first;
     }
 
+    /** Fork: la carpeta de esa memoria donde se puede escribir, con el mismo orden de save. */
+    static File dir(Context c, File root) throws Exception {
+        Exception first = null;
+        ArrayList<File> l = new ArrayList<File>();
+        l.add(new File(root, "StradaOS"));
+        for (File d : appDirs(c)) if (d != null && canon(d).startsWith(canon(root))) l.add(d);
+        for (File d : l) try {
+            if (!d.isDirectory() && !d.mkdirs() && !d.isDirectory()) throw new java.io.IOException("no se pudo crear " + d);
+            File t = new File(d, ".prueba-copia");
+            new FileOutputStream(t).close();
+            t.delete();
+            return d;
+        } catch (Exception e) { if (first == null) first = e; }
+        throw first;
+    }
+
     /** 2.60: quedó en la carpeta propia de StradaOS (Android/data/…), que Android borra al desinstalar. */
     static boolean fragile(String path) { return path != null && path.contains("/Android/data/"); }
 
-    private static synchronized File writeFile(File dir, String name, String json) throws Exception {
+    static synchronized File writeFile(File dir, String name, String json) throws Exception {
         if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new java.io.IOException("no se pudo crear " + dir);
         File tmp = new File(dir, name + ".tmp"), f = new File(dir, name);
         byte[] data = json.getBytes("UTF-8");
@@ -247,20 +264,22 @@ public class Backup {
     static volatile boolean autoFragile;
 
     /**
-     * Copia automática: un solo archivo (siempre el mismo nombre) en la memoria de la pantalla y en cada USB conectada.
+     * Copia automática: en la memoria de la pantalla y en cada USB conectada.
      * Devuelve cuántas se guardaron.
      */
-    static int auto(Context c) {
+    static synchronized int auto(Context c) {
         int ok = 0;
         boolean safe = false;
         try {
-            String json = build(c);
+            if (Prestado.on(c)) return 0;   // fork: con el carro prestado no se copia
+            JSONObject copy = CopiaAuto.build(c, System.currentTimeMillis());   // fork: sin datos personales
+            String day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
             ArrayList<File> roots = new ArrayList<File>();
             roots.add(primary());
             roots.addAll(removable(c));
             for (File r : roots) {
                 try {
-                    File f = save(c, r, AUTO, json);
+                    File f = CopiaAuto.save(c, r, copy, day);
                     ok++;
                     safe |= !fragile(f.getAbsolutePath());
                 } catch (Throwable ignored) { }
@@ -345,6 +364,7 @@ public class Backup {
             i.version = root.optString("version", "");
             i.device = root.optString("device", "");
             i.settings = pr.length();
+            i.kind = root.optInt("format", 1) == CopiaAuto.FORMAT ? root.optString("kind") : "";
             i.photo = root.optString("photo", "").length() > 0;
             return i;
         } catch (Throwable e) { return null; }
@@ -363,6 +383,8 @@ public class Backup {
             pr = root.optJSONObject("prefs");
         } catch (Throwable e) { return "Este archivo no es una copia de seguridad de StradaOS"; }
         if (!"StradaOS".equals(root.optString("app")) || pr == null) return "Este archivo no es una copia de seguridad de StradaOS";
+        if (Prestado.on(c)) return PrestadoApps.SAY;   // fork: ni restaurar
+        if (CopiaAuto.is(root)) { return CopiaAuto.apply(c, root); }
         if (root.optInt("format", 1) > FORMAT) return "Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo";
         try {
             SharedPreferences p = c.getSharedPreferences("launcher", 0);
