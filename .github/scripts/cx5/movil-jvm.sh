@@ -41,7 +41,7 @@ import java.io.*;import java.net.*;import java.util.*;import java.util.concurren
 import javax.crypto.*;import javax.crypto.spec.*;
 class Guard {static void log(String s){System.out.println("  "+s);}}
 public class Check {
- static int n;static Phone fono;static volatile Runnable before;   // lo que pasa justo entre escoger a quién llamar y llamarlo
+ static int n;static Phone fono;static volatile Socket cable;static volatile Runnable before;   // lo que pasa justo entre escoger a quién llamar y llamarlo
  static void ok(String msg, boolean status){if(!status){new AssertionError(msg).printStackTrace();for(Map.Entry<Thread,StackTraceElement[]> t:Thread.getAllStackTraces().entrySet())if(!t.getKey().getName().matches("Reference Handler|Finalizer|Signal Dispatcher|Common-Cleaner|Notification Thread|main")){System.err.println("  hilo "+t.getKey().getName());for(StackTraceElement x:t.getValue())System.err.println("    "+x);}if(fono!=null)System.err.println("  llamadas "+fono.calls+", truco «"+fono.trick+"», últimos saludos "+fono.greetings.subList(Math.max(0,fono.greetings.size()-12),fono.greetings.size()));System.exit(1);}System.out.println(++n+" PASS "+msg);}
  interface Ask {boolean yes() throws Exception;}
  static boolean soon(Ask a) throws Exception {for(int i=0;i<900;i++){if(a.yes())return true;Thread.sleep(20);}return false;}
@@ -107,7 +107,7 @@ public class Check {
   bad=false;try{new MovilCifra(r,r,new byte[32],true).open(m2);}catch(Exception e){bad=true;}ok("our own frame sent back does not open",bad);
 
   final Context c=new Context();final Phone p=fono=new Phone();final Ear ear=new Ear();MovilConexion.oyente=ear;
-  MovilConexion.Red red=new MovilConexion.Red(){public String puerta(){return "127.0.0.1";}public Socket enchufe(){Runnable r=before;before=null;if(r!=null)r.run();return new Socket();}public int puerto(){return p.s.getLocalPort();}};
+  MovilConexion.Red red=new MovilConexion.Red(){public String puerta(){return "127.0.0.1";}public Socket enchufe(){Runnable r=before;before=null;if(r!=null)r.run();Socket s=cable;cable=null;return s!=null?s:new Socket();}public int puerto(){return p.s.getLocalPort();}};
   MovilConexion.start(c,red,"1.5.0");Thread.sleep(300);ok("nothing runs without phones or QR",p.calls==0);
   MovilClaves.Phone o=MovilClaves.offer();String q=MovilClaves.link(o,"Strada Auto·1");
   ok("QR as in the protocol",q.matches("stradamobile://emparejar\\?v=1&id=[0-9a-f]{16}&k=[A-Za-z0-9_-]{43}&n=Strada%20Auto%C2%B71"));
@@ -148,6 +148,11 @@ public class Check {
   before=()->{MovilConexion.delete(c,o.id);};final byte[] so=p.saved.get(o.id);final Object ko=c.v.get("k_"+o.id),no=c.v.get("n_"+o.id),to=c.v.get("t_"+o.id);soon(()->{MovilConexion.start(c,red,"1.5.0");return before==null;});Thread.sleep(500);
   ok("removed just as it was calling: it does not stay connected",MovilConexion.connected()==null&&p.met==null);c.v.put("k_"+o.id,ko);c.v.put("n_"+o.id,no);c.v.put("t_"+o.id,to);c.v.put("ids",o.id);
   ok("and back",soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;}));
+  // hang() cierra desde otro hilo justo cuando connect() ya vio que estaba abierto: Java lo da por cerrado y la conexión queda abierta y muda
+  final int[] shut={0};p.c.close();soon(()->MovilConexion.connected()==null);final Socket[] mine=new Socket[1];
+  cable=mine[0]=new Socket(){boolean in;public void connect(SocketAddress a,int ms) throws IOException {in=true;super.connect(a,ms);}public boolean isClosed(){boolean r=super.isClosed();if(in&&shut[0]++==0)try{close();}catch(IOException e){}return r;}};
+  soon(()->{MovilConexion.start(c,red,"1.5.0");return shut[0]>0;});long tq=System.nanoTime();boolean again=soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected())&&p.met!=null;});tq=(System.nanoTime()-tq)/1000000;
+  ok("let go right while calling: no mute connection is left open ("+tq+" ms to come back)",again&&tq<3000);
   p.name="Otro";p.trick="allá-no-guarda";                                     // antes del QR: lo escoge al recibir la conexión, y al revés podría emparejar de verdad
   MovilClaves.Phone o2=MovilClaves.offer();MovilConexion.start(c,red,"1.5.0");
   ok("showing a QR lets go of the first phone",soon(()->MovilConexion.connected()==null));
