@@ -15,7 +15,10 @@ pista() { adb logcat -c; adb shell am start -n $A --es prueba pista-visible >/de
 ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 | $p"; else echo "FALLA | $2 | $p (se esperaba $1)"; fi | tee -a "$R"; }
 # pasa al mapa propio y cuenta las horas de arriba a la izquierda: la de Strada y la de la barra de Android nunca van juntas.
 # Vale lo que anota ese mismo gancho; otro gancho después haría que Android quitara su barra y la falla no se vería.
-hora() { local e; adb logcat -c; hook ventana:cambiar 6; e=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -oE 'abierta=[a-z]+|horas=[0-9]' | tail -2 | tr '\n' ' '); case "$e" in "abierta=false horas=1 ") echo "BIEN  | $1 | $e";; *) echo "FALLA | $1 | $e";; esac | tee -a "$R"; }
+# Al irse la barra, la hora propia puede tardar hasta 1,5 s (BarWatch mira cada tanto): vale si el registro dice que volvió sola.
+hora() { local l e v; adb logcat -c; hook ventana:cambiar 6; l=$(adb logcat -d -s StradaVentana:I | tr -d '\r'); e=$(echo "$l" | grep -oE 'abierta=[a-z]+|horas=[0-9]' | tail -2 | tr '\n' ' ')
+  v=$(echo "$l" | sed -n '/horas=0/,$p' | grep -oE 'hora propia: se (muestra|esconde)' | tail -1)
+  case "$e$v" in "abierta=false horas=1 ") echo "BIEN  | $1 | $e";; "abierta=false horas=0 hora propia: se muestra") echo "BIEN  | $1 | volvió sola un momento después";; *) echo "FALLA | $1 | $e$v";; esac | tee -a "$R"; }
 # el mapa propio mide lo mismo que la ventana de Waze o Maps (se perdona 1 px de redondeo)
 tarjeta() { adb logcat -d -s StradaVentana:I | tr -d '\r' | grep 'estado quiere' | tail -1 | python3 -c '
 import re,sys
