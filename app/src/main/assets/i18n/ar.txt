@@ -2657,6 +2657,7 @@ Al día	لا شيء مستحق
 Pronto	قريبًا
 Consumo del viaje, con el escáner	استهلاك الرحلة، باستخدام الماسح
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	تم التعرف عليها تلقائيًا: {}. يُستخدم اختيارك هنا عندما يتعذر التعرف عليها
+Se reconoció solo: {}. Si no es, escógelo aquí	تم التعرف تلقائياً: {}. إن لم تكن هي فاخترها هنا
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	لم يتم التعرف عليها تلقائيًا. عند الاختيار يدويًا لا تُرسل أي أوامر إلى السيارة
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	صندوق السيارة والماسح غير متطابقين: لا تُرسل أي أوامر إلى السيارة
 Este es mi carro	هذه سيارتي

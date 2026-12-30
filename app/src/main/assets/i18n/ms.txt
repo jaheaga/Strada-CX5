@@ -2657,6 +2657,7 @@ Al día	Terkini
 Pronto	Tidak lama lagi
 Consumo del viaje, con el escáner	Penggunaan bahan api perjalanan, dengan pengimbas
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Dikenali secara automatik: {}. Pilihan anda di sini digunakan apabila ia tidak dikenali
+Se reconoció solo: {}. Si no es, escógelo aquí	Dikenali secara automatik: {}. Jika salah, pilih di sini
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Tidak dikenali secara automatik. Jika dipilih sendiri, tiada arahan dihantar ke kereta
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Kotak kereta dan pengimbas tidak sepadan: tiada arahan dihantar ke kereta
 Este es mi carro	Ini kereta saya

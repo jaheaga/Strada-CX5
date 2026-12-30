@@ -612,6 +612,7 @@ public class Obd {
             elm.protocol(prefs(app).getString("obd_protocol", "auto"));
             elm.noReset = addr.equals(prefs(app).getString("obd_noreset", ""));
             try {
+                CarProfile.ended(app);   // fork: aunque el ciclo anterior se haya quedado colgado sin avisar
                 elm.open(addr);
                 if (!alive(g)) break;       // se conectó tarde: ya hay otro ciclo
                 adapterInfo = elm.version + " · " + elm.protocol;
@@ -636,8 +637,10 @@ public class Obd {
                 wasLive = true;
                 liveAt = android.os.SystemClock.elapsedRealtime();
                 changed();
-                try { vin = elm.vin(); } catch (Throwable ignored) { }
-                if (!"demo".equals(addr)) CarProfile.heard(app, vin);   // fork: solo la marca
+                String read = null;     // fork: si falla la lectura, no vale el del carro de antes
+                try { read = elm.vin(); } catch (Throwable ignored) { }
+                vin = read;
+                if (!"demo".equals(addr)) CarProfile.heard(app, read);   // fork: solo la marca
                 poll(g);
             } catch (Throwable t) {
                 if (!alive(g)) break;

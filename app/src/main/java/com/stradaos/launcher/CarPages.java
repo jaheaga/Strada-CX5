@@ -53,7 +53,7 @@ final class CarPages {
             if (cars[i] == CarProfile.chosen(m)) sel = i;
         }
         String sub = CarProfile.conflict(m) ? "La caja del carro y el escáner no coinciden: no se le dan órdenes al carro"
-            : CarProfile.found(m) ? I18n.t("Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca").replace("{}", CarProfile.NAMES[CarProfile.current(m)])
+            : CarProfile.found(m) ? I18n.t(CarProfile.byBox(m) ? "Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca" : "Se reconoció solo: {}. Si no es, escógelo aquí").replace("{}", CarProfile.NAMES[CarProfile.current(m)])
             : "No se reconoció solo. Escogido a mano, no se le dan órdenes al carro";
         m.choice(card, "Vehículo", sub, names, sel, new Main.IntCb() { public void on(int i) {
             CarProfile.choose(m, cars[i]);

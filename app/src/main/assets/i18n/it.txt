@@ -2657,6 +2657,7 @@ Al día	In regola
 Pronto	Presto
 Consumo del viaje, con el escáner	Consumo del viaggio, con lo scanner
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Riconosciuto automaticamente: {}. Ciò che scegli qui si usa quando non viene riconosciuto
+Se reconoció solo: {}. Si no es, escógelo aquí	Riconosciuta automaticamente: {}. Se non è lei, sceglila qui
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Non riconosciuto automaticamente. Se lo scegli a mano, non si inviano comandi all'auto
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	La centralina dell'auto e lo scanner non coincidono: non si inviano comandi all'auto
 Este es mi carro	Questa è la mia auto

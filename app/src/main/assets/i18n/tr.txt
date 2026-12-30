@@ -2659,6 +2659,7 @@ Al día	Güncel
 Pronto	Yakında
 Consumo del viaje, con el escáner	Tarayıcıyla yolculuk tüketimi
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Otomatik tanındı: {}. Buradaki seçimin, araç tanınmadığında kullanılır
+Se reconoció solo: {}. Si no es, escógelo aquí	Otomatik tanındı: {}. Doğru değilse buradan seç
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Otomatik tanınmadı. Elle seçilirse araca hiçbir komut gönderilmez
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Aracın kutusu ile tarayıcı uyuşmuyor: araca hiçbir komut gönderilmez
 Este es mi carro	Bu benim arabam

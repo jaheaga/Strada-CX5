@@ -2661,6 +2661,7 @@ Al día	Up to date
 Pronto	Soon
 Consumo del viaje, con el escáner	Trip fuel use, with the scanner
 Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Recognized automatically: {}. What you choose here is used when it can't be recognized
+Se reconoció solo: {}. Si no es, escógelo aquí	Recognized automatically: {}. If that is wrong, choose it here
 No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Not recognized automatically. If you choose it by hand, no commands are sent to the car
 La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	The car's box and the scanner don't match: no commands are sent to the car
 Este es mi carro	This is my car
