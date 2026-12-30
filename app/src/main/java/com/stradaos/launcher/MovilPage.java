@@ -68,7 +68,7 @@ final class MovilPage {
         row.addView(says, new LinearLayout.LayoutParams(0, -2, 1));
         final AlertDialog d = new TB(m, Main.dlg()).wide().setView(row).setNegativeButton("Cancelar", (DialogInterface.OnClickListener) null).show();
         Movil.start(m);
-        m.h.post(new Runnable() { public void run() {
+        m.h.post(new Runnable() { private String said = ""; public void run() {
             if (!d.isShowing()) { MovilClaves.withdraw(); return; }
             if (MovilClaves.has(m, o.id)) {
                 d.dismiss();
@@ -78,8 +78,10 @@ final class MovilPage {
             }
             long ms = MovilClaves.offered() == o ? MovilClaves.offerLeft() : 0;
             if (ms <= 0) { d.dismiss(); m.toast("El código se venció. Pide otro"); return; }
-            left.setText((MovilConexion.outdated ? I18n.t("Actualiza StradaMobile en el celular y lee el código otra vez.") + "\n"
-                : MovilConexion.knocked ? I18n.t("Mira el celular: lee el código y, si lo pide, permite esta red.") + "\n" : "") + I18n.t("Sirve por {}").replace("{}", ms / 60000 + ":" + (ms / 1000 % 60 < 10 ? "0" : "") + ms / 1000 % 60));
+            String say = MovilConexion.outdated ? "Actualiza StradaMobile en el celular y lee el código otra vez."
+                : MovilConexion.knocked ? "Mira el celular: lee el código y, si lo pide, permite esta red." : "";
+            if (!say.equals(said)) android.util.Log.i("StradaMovil", "aviso del código: " + (said = say));   // el reloj no deja leer la pantalla en las pruebas
+            left.setText((say.length() > 0 ? I18n.t(say) + "\n" : "") + I18n.t("Sirve por {}").replace("{}", ms / 60000 + ":" + (ms / 1000 % 60 < 10 ? "0" : "") + ms / 1000 % 60));
             m.h.postDelayed(this, 500);
         } });
     }
