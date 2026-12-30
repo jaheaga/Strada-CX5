@@ -28,6 +28,8 @@ final class Tw {
     static final String REV = "TW 2.55.2 r4";
     static final String GET_ID3 = "com.unisound.intent.action.GET_ID3_INFO";
     static final String SEND_ID3 = "com.unisound.intent.action.SEND_ID3_INFO";
+    /** Fork: cada cambio de una llamada (dato «state»: 0 = libre). */
+    static final String CALL = "com.unisound.intent.action.SEND_CALL_INFO";
     static final String BT_CONNECTED = "com.android.bt.connected";
     private static final String XT_PKG = "com.tw.service.xt", XT_CLS = "com.tw.service.xt.CommandService";
     private static final String XT_IFACE = "com.tw.service.xt.aidl.ITWCommandAidl";

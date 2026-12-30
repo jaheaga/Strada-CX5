@@ -885,7 +885,7 @@ public class Main extends Activity {
         if ("pista-visible".equals(v)) {
             // 2.56.1: qué muestra la tarjeta en este instante (antes de que volver al frente la refresque), para la regresión
             android.util.Log.i("StradaPista", "«" + curTitle + "» — «" + curArtist + "» · " + curOrigin + " / " + curSource
-                + " · " + (Boolean.TRUE.equals(playingState) ? "suena" : "pausa") + " · carátula " + (curArt != null ? "sí" : "no"));
+                + " · " + (Boolean.TRUE.equals(playingState) ? "suena" : "pausa") + " · carátula " + (curArt != null ? "sí" : "no") + " · tiempo [" + (timePosTv == null ? "" : timePosTv.getText()) + "]");
             return;
         }
         if ("saltar".equals(v)) {
@@ -1954,6 +1954,7 @@ public class Main extends Activity {
                 Modern.rebindListener(Main.this);
                 if (mediaWatcher != null) mediaWatcher.start();
             }
+            if (TwSuena.look(Main.this)) twSounds();   // fork
             updatePlayIcon();
             updateStatusIcons();
             if (++themeTick % 30 == 0) {
@@ -16166,7 +16167,7 @@ public class Main extends Activity {
             if (Boolean.FALSE.equals(playingState)) TwSource.wanted();   // solo al reproducir, no al pausar
             // con la radio puesta, com.tw.bt no atiende la pausa y el celular no se oye: el toque pide el cambio
             if (TwSource.isRadio() && TwSource.takeBt(this)) return true;
-            if (Boolean.TRUE.equals(playingState)) TwSource.paused();
+            if (Boolean.TRUE.equals(playingState)) { TwSource.paused(); TwSuena.tapped(SystemClock.elapsedRealtime()); }
         }
         // 2.55.2: en el registro, qué mostraba la tarjeta al tocar (para el diagnóstico de esa pantalla)
         if (Tw.present) BtBridge.log("TW: la tarjeta mostraba " + curOrigin + " / " + curSource);
@@ -16211,6 +16212,16 @@ public class Main extends Activity {
 
     /** Fork: la canción es del celular, pero la unidad tiene puesta otra fuente: el botón ofrece reproducir, no pausar. */
     private boolean btSilent() { return "Bluetooth".equals(curSource) && TwSource.isRadio(); }
+
+    /** Fork: se supo si la música del celular suena, sin que com.tw.bt avisara (ver TwSuena). */
+    private void twSounds() {
+        if (!"bt".equals(curOrigin) && !("ms".equals(curOrigin) && mediaWatcher != null && mediaWatcher.twBt())) return;
+        posBaseMs = currentPos();
+        posBaseAt = SystemClock.elapsedRealtime();
+        playingState = TwSuena.on();
+        if (TwSuena.on()) posKnown = false;   // no se sabe por dónde va
+        renderTrack();
+    }
 
     private void updatePlayIcon() {
         if (playIc == null) return;
@@ -16915,7 +16926,7 @@ public class Main extends Activity {
             if (crWave != null) crWave.set(p / (float) durMs);
         } else if (durMs > 0) {
             playerArt.setProgress(-1);
-            timePosTv.setText(fmt(durMs));
+            timePosTv.setText(Tw.present ? "" : fmt(durMs));   // fork: en Topway el total solo parecía el tiempo que va
             if (faroBar != null) faroBar.set(-1);
         } else {
             playerArt.setProgress(-1);

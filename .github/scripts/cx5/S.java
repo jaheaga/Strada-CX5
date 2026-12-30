@@ -26,6 +26,9 @@ public class S extends Service {
     private final Handler h = new Handler();
     private int song, pos = 30000;
     private boolean bt, playing, used;
+    /** Como com.tw.bt en el carro: 1 = su sesión dice «pausa» mientras suena; 2 = además deja de mandar el tiempo. */
+    private int lie;
+    private android.media.AudioTrack audio;
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -52,6 +55,7 @@ public class S extends Service {
         session.setActive(true);
         if (bt) {
             registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) {
+                if (x.hasExtra("miente")) { lie = x.getIntExtra("miente", 0); sound(lie == 2 && x.getIntExtra("audio", 1) == 1); state(); return; }
                 int w = x.getIntExtra("tecla", 0);
                 Log.i("TWSIM", "llega al celular: " + w);
                 if (w == 23) playing = !playing;
@@ -59,11 +63,22 @@ public class S extends Service {
                 state();
             } }, new IntentFilter("falso.tecla"));
             h.post(new Runnable() { public void run() {
-                if (playing) { pos += 1000; state(); id3(); }
+                if (playing && lie < 2) { pos += 1000; state(); id3(); }
                 h.postDelayed(this, 1000);
             } });
         }
         return START_NOT_STICKY;
+    }
+
+    /** Audio de verdad, en silencio, para que Android diga que hay música sonando. */
+    private void sound(boolean on) {
+        if (audio != null) { audio.stop(); audio.release(); audio = null; }
+        if (!on) return;
+        int n = 44100 * 2;   // 1 s
+        audio = new android.media.AudioTrack(android.media.AudioManager.STREAM_MUSIC, 44100, android.media.AudioFormat.CHANNEL_OUT_MONO, android.media.AudioFormat.ENCODING_PCM_16BIT, n, android.media.AudioTrack.MODE_STATIC);
+        audio.write(new byte[n], 0, n);
+        audio.setLoopPoints(0, n / 2, -1);
+        audio.play();
     }
 
     /** Al sonar una app, la unidad suelta la radio o el Bluetooth. */
@@ -80,7 +95,7 @@ public class S extends Service {
     }
 
     private void state() {
-        session.setPlaybackState(new PlaybackState.Builder().setState(playing ? PlaybackState.STATE_PLAYING : bt || used ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_NONE, bt ? pos : 0, 1f).build());
+        session.setPlaybackState(new PlaybackState.Builder().setState(playing && lie == 0 ? PlaybackState.STATE_PLAYING : bt || used ? PlaybackState.STATE_PAUSED : PlaybackState.STATE_NONE, bt ? pos : 0, 1f).build());
     }
 
     private void id3() {
