@@ -16,7 +16,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 class Mem : Almacen { val t = ConcurrentHashMap<String, String>(); override fun leer(nombre: String) = t[nombre]; override fun guardar(nombre: String, texto: String) { t[nombre] = texto }; override fun borrar(nombre: String) { t.remove(nombre) }; override fun nombres() = t.keys.toList() }
 var fallas = 0; var bien = 0
 fun ok(q: String, si: Boolean) { println((if (si) "BIEN  | " else "FALLA | ") + q); if (si) bien++ else fallas++ }
-suspend fun hasta(q: () -> Boolean): Boolean { repeat(300) { if (q()) return true; delay(20) }; return false }
+suspend fun hasta(segundos: Int = 6, q: () -> Boolean): Boolean { repeat(segundos * 50) { if (q()) return true; delay(20) }; return false }
 fun fin() { println("bien $bien · fallas $fallas"); System.exit(if (fallas == 0) 0 else 1) }
 
 /** Nuestro lado. Lo del préstamo lo decide Prestado de verdad; lo demás, que en la app necesita la pantalla, solo se anota. */
@@ -175,6 +175,17 @@ suspend fun clave(falso: String, amb: CoroutineScope) {
         ok("corte entre los dos guardados, $modo: queda a medias, se repite y vale la última", medio && junto && !aqui(x.id).contentEquals(vieja))
         ok("y el QR deja de valer", hasta { MovilClaves.offered() == null }); suelta(x.id)
     }
+
+    println("== el celular no reconoce su red y cuelga sin saludar, hasta que tocan «Permitir esta red»")
+    val permitida = java.util.concurrent.atomic.AtomicBoolean(false); val colgadas = java.util.concurrent.atomic.AtomicInteger(); val otroPuerto = CompletableDeferred<Int>()
+    amb.launch { escuchar(movil.central, 0, { permitida.get().also { si -> if (!si) colgadas.incrementAndGet() } }) { otroPuerto.complete(it) } }
+    MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; val red = Pantalla(c, otroPuerto.await()); val y = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(y, "x")); red.busca()
+    ok("al emparejar insiste sola y dice que miren el celular", hasta { colgadas.get() >= 4 && MovilConexion.knocked })
+    var desde = System.nanoTime(); permitida.set(true); val entro = hasta { listos(y.id) && igual(y) }; println("     al permitirla tardó ${(System.nanoTime() - desde) / 1_000_000} ms")
+    ok("al permitirla se empareja sola, y el aviso se quita", entro && !MovilConexion.knocked)
+    MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; permitida.set(false); val antes = colgadas.get(); red.busca(); hasta(12) { colgadas.get() >= antes + 2 }
+    desde = System.nanoTime(); permitida.set(true); val volvio = hasta(15) { listos(y.id) }; val ms = (System.nanoTime() - desde) / 1_000_000; println("     ya emparejado tardó $ms ms")
+    ok("ya emparejado también vuelve sola, en menos de 12 segundos", volvio && ms < 12_000); suelta(y.id)
 
     println("== su pantalla de mentira y nuestro celular de mentira")
     val pan = PantallaDeMentira(amb); val par = pan.mostrarQr(); val g = Falso(falso, Qr.escribir(par)); hasta { g.dijo("espera") }
