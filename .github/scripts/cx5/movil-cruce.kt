@@ -20,11 +20,11 @@ suspend fun hasta(segundos: Int = 6, q: () -> Boolean): Boolean { repeat(segundo
 fun fin() { println("bien $bien · fallas $fallas"); System.exit(if (fallas == 0) 0 else 1) }
 
 /** Nuestro lado. Lo del préstamo lo decide Prestado de verdad; lo demás, que en la app necesita la pantalla, solo se anota. */
-class Pantalla(val c: Context, val puerto: Int) : MovilConexion.Oyente, MovilConexion.Red {
+class Pantalla(val c: Context, val puerto: Int, val host: String = "127.0.0.1") : MovilConexion.Oyente, MovilConexion.Red {
     val oidos = CopyOnWriteArrayList<String>()
     override fun funciones() = arrayOf("destinos", "copiloto", "estado", "viajes", "reuniones")
     override fun cambio() {}
-    override fun puerta() = "127.0.0.1"
+    override fun puerta() = host
     override fun enchufe() = Socket()
     override fun puerto() = puerto
     override fun mensaje(id: String, t: String, n: Long, d: JSONObject) {
@@ -126,10 +126,10 @@ class Falso(guion: String, qr: String, vararg mas: String) {
 /** Un tubo entre la pantalla y el celular que corta en un punto exacto. Las tramas de cada lado: 1 el saludo, 2 su «hola». */
 class Tubo(val real: Int) {
     @Volatile var corta = ""; private val s = java.net.ServerSocket(0, 50, java.net.InetAddress.getByName("127.0.0.1")); val puerto get() = s.localPort; @Volatile var saludos = CopyOnWriteArrayList<String>()
-    init { hilo { while (true) { val a = s.accept(); hilo { une(a, Socket("127.0.0.1", real), corta) } } } }
+    init { hilo { while (true) { val a = s.accept(); val m = corta; if (m == "sin el vivo del celular") corta = ""; hilo { une(a, Socket("127.0.0.1", real), m) } } } }
     private fun hilo(f: () -> Unit) = Thread { try { f() } catch (_: Exception) {} }.apply { isDaemon = true }.start()
     private fun une(carro: Socket, cel: Socket, modo: String) {
-        hilo { pasa(carro, cel, if (modo == "el celular no guarda") 2 else 0, true) }; hilo { pasa(cel, carro, if (modo == "la pantalla no guarda") 2 else 0, false) }
+        hilo { pasa(carro, cel, if (modo == "el celular no guarda") 2 else 0, true) }; hilo { pasa(cel, carro, when (modo) { "la pantalla no guarda" -> 2; "sin el vivo del celular" -> 3; else -> 0 }, false) }
     }
     /** La trama número «pierde» no llega, y medio segundo después se corta. */
     private fun pasa(de: Socket, a: Socket, pierde: Int, saludo: Boolean) = try {
@@ -178,7 +178,7 @@ suspend fun clave(falso: String, amb: CoroutineScope) {
 
     println("== el celular no reconoce su red y cuelga sin saludar, hasta que tocan «Permitir esta red»")
     val permitida = java.util.concurrent.atomic.AtomicBoolean(false); val colgadas = java.util.concurrent.atomic.AtomicInteger(); val otroPuerto = CompletableDeferred<Int>()
-    amb.launch { escuchar(movil.central, 0, { permitida.get().also { si -> if (!si) colgadas.incrementAndGet() } }) { otroPuerto.complete(it) } }
+    amb.launch { escuchar(movil.central, 0, { _, _ -> permitida.get().also { si -> if (!si) colgadas.incrementAndGet() } }) { otroPuerto.complete(it) } }
     MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; val red = Pantalla(c, otroPuerto.await()); val y = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(y, "x")); red.busca()
     ok("al emparejar insiste sola y dice que miren el celular", hasta { colgadas.get() >= 4 && MovilConexion.knocked })
     var desde = System.nanoTime(); permitida.set(true); val entro = hasta { listos(y.id) && igual(y) }; println("     al permitirla tardó ${(System.nanoTime() - desde) / 1_000_000} ms")
@@ -186,6 +186,39 @@ suspend fun clave(falso: String, amb: CoroutineScope) {
     MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; permitida.set(false); val antes = colgadas.get(); red.busca(); hasta(12) { colgadas.get() >= antes + 2 }
     desde = System.nanoTime(); permitida.set(true); val volvio = hasta(15) { listos(y.id) }; val ms = (System.nanoTime() - desde) / 1_000_000; println("     ya emparejado tardó $ms ms")
     ok("ya emparejado también vuelve sola, en menos de 12 segundos", volvio && ms < 12_000); suelta(y.id)
+
+    println("== corte después de que el celular oyó nuestro «vivo» y antes de que llegue el suyo (punto 22)")
+    var entraron = 0; var enOrden = 0; var olvidadas = 0; var peor = 0L; val veces = 30
+    repeat(veces) {
+        MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; tubo.saludos.clear(); tubo.corta = "sin el vivo del celular"
+        val x = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(x, "x")); p.busca()
+        hasta { tubo.saludos.size >= 2 }; val t = System.nanoTime(); if (hasta(15) { tubo.saludos.size >= 2 && listos(x.id) && igual(x) }) entraron++
+        peor = maxOf(peor, (System.nanoTime() - t) / 1_000_000); if (hasta(1) { MovilClaves.offered() == null }) olvidadas++
+        val orden = tubo.saludos.map { it.contains("\"ec\"") }; if (orden == listOf(true, false)) enOrden++ else println("     vez ${it + 1}: ec=$orden"); suelta(x.id)
+    }
+    println("     lo que más tardó en entrar, desde el segundo saludo: $peor ms")
+    ok("$veces cortes: entra siempre ($entraron)", entraron == veces); ok("y siempre al primer reintento, con la guardada ($enOrden)", enOrden == veces); ok("y ahí mismo olvida la del QR ($olvidadas)", olvidadas == veces)
+
+    println("== un emparejamiento de la alfa 1 o la 2")
+    MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }; val v = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(v, "x")); p.busca(); hasta { listos(v.id) && MovilClaves.offered() == null }
+    MovilConexion.stop(); hasta { movil.central.carros.value.conectado == null }
+    val viejo = Mem(); alm.t.forEach { (n, d) -> viejo.t[n] = if (n.endsWith(".pareja")) d.replace(Regex(",\"v\":2"), "") else d }   // así quedaba guardado antes de la alfa 3
+    val cambio = viejo.t[v.id + ".pareja"] != alm.t[v.id + ".pareja"]
+    val nuevo = strada.Movil(viejo, RelojJvm, amb, "prueba", plazo = 3000); val puertoN = CompletableDeferred<Int>(); amb.launch { escuchar(nuevo.central, 0) { puertoN.complete(it) } }; val pn = Pantalla(c, puertoN.await())
+    ok("su app no usa esa clave y pide emparejar otra vez", cambio && nuevo.central.carros.value.let { it.general.repetir && it.parejas.isEmpty() })
+    pn.busca(); ok("nuestra pantalla no entra, y lo dice", hasta(25) { MovilConexion.refused } && MovilConexion.connected() == null && nuevo.central.carros.value.conectado == null)
+    val w = MovilClaves.offer(); nuevo.central.leerQr(MovilClaves.link(w, "x")); pn.busca()
+    ok("al emparejar otra vez entra, y los dos avisos se quitan", hasta(10) { MovilConexion.connected() == w.id && nuevo.central.carros.value.conectado == w.id } && !MovilConexion.refused && !nuevo.central.carros.value.general.repetir)
+    MovilConexion.delete(c, v.id); MovilConexion.delete(c, w.id); MovilConexion.stop()
+
+    println("== el filtro de la misma subred, con su propia cuenta")
+    for ((prefijo, entra) in listOf(24 to false, 8 to true)) {                 // 127.0.0.1 le habla a 127.0.1.1: con 24 son dos redes; con 8, la misma
+        val pu = CompletableDeferred<Int>(); val vistas = CopyOnWriteArrayList<String>(); val escucha = amb.launch { escuchar(movil.central, 0, { a, b -> vistas += "$a $b"; mismaRed(a, b, prefijo) }) { pu.complete(it) } }
+        val ps = Pantalla(c, pu.await(), "127.0.1.1"); val z = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(z, "x")); ps.busca()
+        if (entra) ok("en la misma subred se empareja y queda conectada", hasta { listos(z.id) && igual(z) }) else ok("desde otra subred no entra, y la ventana del código lo dice", hasta { vistas.size >= 3 && MovilConexion.knocked } && MovilConexion.connected() == null)
+        if (vistas.none { it.contains("127.0.1.1") && it.contains("127.0.0.1") }) ok("direcciones de la prueba: $vistas", false)
+        MovilConexion.stop(); suelta(z.id); MovilClaves.withdraw(); escucha.cancelAndJoin()
+    }
 
     println("== su pantalla de mentira y nuestro celular de mentira")
     val pan = PantallaDeMentira(amb); val par = pan.mostrarQr(); val g = Falso(falso, Qr.escribir(par)); hasta { g.dijo("espera") }
