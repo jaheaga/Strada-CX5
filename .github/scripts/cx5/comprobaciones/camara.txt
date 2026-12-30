@@ -1,0 +1,18 @@
+# camara.sh
+Ajustes dice por qué se apagó
+Conexión trae la cámara frontal
+a la segunda queda apagada
+cámara apagada: el botón no la abre
+cámara mpeg4: la encontró sola y se ve
+cámara: andando no abre
+cámara: en reversa se cierra
+cámara: la encuentra sola y reconoce H.264
+cámara: la encuentra sola y reconoce H.265
+cámara: no se reabre sola
+cámara: se cierra al andar
+cámara: sin velocidad no abre
+el dueño la vuelve a encender
+se cayó el reproductor: lo dice y se cierra
+si ya no está, la vuelve a buscar y lo dice
+sigue abierta: cámara frontal
+sin cámara lo dice y ayuda
