@@ -312,7 +312,11 @@ else
   echo "FALLA | copia: no se verificó la restauración" >> "$R"
 fi
 kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
-grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
+grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; # uiautomator, con lo que se lee la pantalla, a veces se cae solo: Android lo anota sin «Process:», que sí llevan las apps. Queda en cierres.txt
+python3 -c '
+import re,sys
+t=re.split(r"(?m)^(?=.*FATAL EXCEPTION)",open(sys.argv[1],encoding="utf8",errors="replace").read())
+sys.exit(any("FATAL EXCEPTION" in b and not ("FATAL EXCEPTION: UiAutomation" in b and "Process:" not in b) for b in t))' "$OUT/cierres.txt" || echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
 python3 "$(dirname "$0")/comprobaciones.py" "$R" > "$OUT/faltan.txt" || echo "FALLA | no se pudo revisar la lista de comprobaciones" >> "$R"; cat "$OUT/faltan.txt" >> "$R"
 echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"
