@@ -85,7 +85,9 @@ final class MovilConexion {
     static void send(final String t, final JSONObject d, final Done done) {
         final Worker w;
         synchronized (MovilConexion.class) { w = worker; }
-        if (w != null && w.with != null) MAIL.execute(new Runnable() { public void run() { w.post(t, d, done); } });
+        final String to = w == null ? null : w.with;
+        // al salir se mira otra vez: si mientras tanto se cortó, no puede caer en el saludo de la siguiente
+        if (to != null) MAIL.execute(new Runnable() { public void run() { if (to.equals(w.with)) w.post(t, d, done); } });
     }
 
     private static final class Worker extends Thread {
@@ -153,6 +155,8 @@ final class MovilConexion {
             boolean reached = false, greeted = false, met = false;
             try {
                 s = sock = red.enchufe();
+                // desde aquí hang() ya puede cortarla; lo que pasó antes de tener cable se mira ahora, o se quedaría con el celular de antes
+                if (!running || !pairing && MovilClaves.waiting(c) != null) return NOBODY;
                 s.connect(new InetSocketAddress(at, red.puerto()), CONNECT);
                 reached = true;
                 s.setTcpNoDelay(true);
@@ -188,9 +192,10 @@ final class MovilConexion {
                     MovilClaves.confirmed(f.id);                    // entró con la guardada: allá también quedó (punto 22)
                 }
                 if (pairing) post("vivo", new JSONObject(), null);   // aquí ya quedó guardada (punto 21)
+                with = f.id;
+                if (!MovilClaves.has(c, f.id)) return NOT_IT;       // lo quitaron mientras se saludaban: delete() todavía no lo veía conectado
                 met = true;
                 refused = false;
-                with = f.id;
                 boolean beats = d != null && String.valueOf(d.optJSONArray("funciones")).contains("\"vivo\"");   // una app vieja no lo manda: no se le corta
                 s.setSoTimeout(beats ? QUIET : 0);
                 tell();
