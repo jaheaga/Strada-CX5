@@ -1342,6 +1342,8 @@ Refrigerante alto: {}	冷却液温度高：{}
 El refrigerante sube rápido: {}	冷却液温度快速上升：{}
 Voltaje alto: {}	电压过高：{}
 Voltaje bajo: {}	电压过低：{}
+Batería baja con el motor apagado: {}	发动机熄火时电瓶电量低: {}
+Enciende el motor o apaga la pantalla para no descargarla.	请启动发动机或关闭屏幕，以免电瓶耗尽。
 RPM muy altas: {}	转速过高：{}
 Motor muy exigido: {}	发动机负荷过大：{}
 Aire de admisión muy caliente: {}	进气温度过高：{}

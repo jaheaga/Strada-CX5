@@ -1342,6 +1342,8 @@ Refrigerante alto: {}	Kühlmittel hoch: {}
 El refrigerante sube rápido: {}	Kühlmittel steigt schnell: {}
 Voltaje alto: {}	Spannung hoch: {}
 Voltaje bajo: {}	Spannung niedrig: {}
+Batería baja con el motor apagado: {}	Batterie schwach bei ausgeschaltetem Motor: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Starte den Motor oder schalte den Bildschirm aus, damit sich die Batterie nicht entlädt.
 RPM muy altas: {}	Drehzahl sehr hoch: {}
 Motor muy exigido: {}	Motor stark belastet: {}
 Aire de admisión muy caliente: {}	Ansaugluft sehr heiß: {}

@@ -1342,6 +1342,8 @@ Refrigerante alto: {}	Penyejuk tinggi: {}
 El refrigerante sube rápido: {}	Penyejuk naik dengan cepat: {}
 Voltaje alto: {}	Voltan tinggi: {}
 Voltaje bajo: {}	Voltan rendah: {}
+Batería baja con el motor apagado: {}	Bateri lemah dengan enjin dimatikan: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Hidupkan enjin atau matikan skrin supaya bateri tidak habis.
 RPM muy altas: {}	RPM sangat tinggi: {}
 Motor muy exigido: {}	Enjin bekerja sangat kuat: {}
 Aire de admisión muy caliente: {}	Udara masuk sangat panas: {}

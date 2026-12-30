@@ -1342,6 +1342,8 @@ Refrigerante alto: {}	Liquide de refroidissement élevé : {}
 El refrigerante sube rápido: {}	Le liquide de refroidissement monte vite : {}
 Voltaje alto: {}	Tension élevée : {}
 Voltaje bajo: {}	Tension basse : {}
+Batería baja con el motor apagado: {}	Batterie faible, moteur éteint : {}
+Enciende el motor o apaga la pantalla para no descargarla.	Démarrez le moteur ou éteignez l'écran pour ne pas décharger la batterie.
 RPM muy altas: {}	Régime très élevé : {}
 Motor muy exigido: {}	Moteur très sollicité : {}
 Aire de admisión muy caliente: {}	Air d'admission très chaud : {}

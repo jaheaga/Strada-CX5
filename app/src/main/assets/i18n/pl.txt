@@ -1247,6 +1247,8 @@ Refrigerante alto: {}	Wysoka temperatura płynu chłodzącego: {}
 El refrigerante sube rápido: {}	Płyn chłodzący szybko się nagrzewa: {}
 Voltaje alto: {}	Wysokie napięcie: {}
 Voltaje bajo: {}	Niskie napięcie: {}
+Batería baja con el motor apagado: {}	Słaby akumulator przy wyłączonym silniku: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Uruchom silnik lub wyłącz ekran, aby nie rozładować akumulatora.
 RPM muy altas: {}	Bardzo wysokie obroty: {}
 Motor muy exigido: {}	Silnik pracuje bardzo ciężko: {}
 Aire de admisión muy caliente: {}	Bardzo gorące powietrze dolotowe: {}

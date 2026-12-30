@@ -1265,6 +1265,8 @@ Refrigerante alto: {}	Высокая температура охлаждающе
 El refrigerante sube rápido: {}	Охлаждающая жидкость быстро нагревается: {}
 Voltaje alto: {}	Высокое напряжение: {}
 Voltaje bajo: {}	Низкое напряжение: {}
+Batería baja con el motor apagado: {}	Низкий заряд аккумулятора при выключенном двигателе: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Заведите двигатель или выключите экран, чтобы не разрядить аккумулятор.
 RPM muy altas: {}	Очень высокие обороты: {}
 Motor muy exigido: {}	Двигатель сильно нагружен: {}
 Aire de admisión muy caliente: {}	Впускной воздух очень горячий: {}

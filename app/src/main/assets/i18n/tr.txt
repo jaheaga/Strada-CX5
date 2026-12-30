@@ -1342,6 +1342,8 @@ Refrigerante alto: {}	Soğutma suyu yüksek: {}
 El refrigerante sube rápido: {}	Soğutma suyu hızla yükseliyor: {}
 Voltaje alto: {}	Voltaj yüksek: {}
 Voltaje bajo: {}	Voltaj düşük: {}
+Batería baja con el motor apagado: {}	Motor kapalıyken akü zayıf: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Akünün boşalmaması için motoru çalıştır veya ekranı kapat.
 RPM muy altas: {}	Devir çok yüksek: {}
 Motor muy exigido: {}	Motor çok zorlanıyor: {}
 Aire de admisión muy caliente: {}	Emme havası çok sıcak: {}

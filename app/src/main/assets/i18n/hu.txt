@@ -1326,6 +1326,8 @@ Refrigerante alto: {}	Magas hűtőfolyadék-hőmérséklet: {}
 El refrigerante sube rápido: {}	A hűtőfolyadék gyorsan melegszik: {}
 Voltaje alto: {}	Magas feszültség: {}
 Voltaje bajo: {}	Alacsony feszültség: {}
+Batería baja con el motor apagado: {}	Alacsony akkufeszültség álló motornál: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Indítsd be a motort, vagy kapcsold ki a kijelzőt, hogy ne merüljön le az akkumulátor.
 RPM muy altas: {}	Nagyon magas fordulatszám: {}
 Motor muy exigido: {}	A motor nagyon meg van terhelve: {}
 Aire de admisión muy caliente: {}	Nagyon forró beszívott levegő: {}

@@ -1265,6 +1265,8 @@ Refrigerante alto: {}	冷却水温が高い：{}
 El refrigerante sube rápido: {}	冷却水温が急上昇中：{}
 Voltaje alto: {}	電圧が高い：{}
 Voltaje bajo: {}	電圧低下: {}
+Batería baja con el motor apagado: {}	エンジン停止中のバッテリー電圧低下: {}
+Enciende el motor o apaga la pantalla para no descargarla.	バッテリー上がりを防ぐため、エンジンをかけるか画面を消してください。
 RPM muy altas: {}	RPMが高すぎます: {}
 Motor muy exigido: {}	エンジン高負荷: {}
 Aire de admisión muy caliente: {}	吸気温度が高すぎます: {}
