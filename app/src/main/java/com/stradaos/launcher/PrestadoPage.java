@@ -46,16 +46,26 @@ final class PrestadoPage {
     // ── empezar ──
 
     private static void start(final Main m) {
+        Aviso a = new Aviso(m);
+        a.say("Presté el carro", ABOUT, true);
         boolean has = Prestado.hasPin(m);
-        TB b = new TB(m, Main.dlg());
-        b.setTitle("Presté el carro").setMessage(ABOUT).setNegativeButton("Cancelar", null);
-        DialogInterface.OnClickListener other = new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { choose(m); } };
-        if (has) b.setPositiveButton("Prestarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { go(m, null); } }).setNeutralButton("Cambiar el PIN", other);
-        else b.setPositiveButton("Escoger el PIN", other);
-        b.show();
+        if (has) a.button("Prestarlo", true, new Runnable() { public void run() { go(m, null); } });
+        a.button(has ? "Cambiar el PIN" : "Escoger el PIN", !has, new Runnable() { public void run() { choose(m); } });
+        a.button("Ver la lista", false, new Runnable() { public void run() { list(m); } });
+        a.button("Cancelar", false, new Runnable() { public void run() { m.showSettings(Main.C_VEHICLE); } });
+        page(m, a, 900);
     }
 
-    private static final String ABOUT = "Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS ni la app de Bluetooth de fábrica. Waze, Maps, la música, la radio y el video siguen: muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.";
+    private static void list(final Main m) {
+        Aviso a = new Aviso(m);
+        a.say("Qué se esconde", LIST, true);
+        a.button("Volver", true, new Runnable() { public void run() { start(m); } });
+        page(m, a, 900);
+    }
+
+    /** Primero lo que no cubre: es lo que el dueño no puede dejar de leer. */
+    private static final String ABOUT = "No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.";
+    private static final String LIST = "En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y el video. Muestran tu cuenta si la tienen.";
 
     private static void go(Main m, String pin) {
         if (!Prestado.start(m, pin)) { m.toast("No se pudo empezar"); return; }
@@ -78,19 +88,24 @@ final class PrestadoPage {
     /** Prestado, va en lugar de todos los ajustes: así ninguna página muestra lo personal. true si se puso. */
     static boolean instead(final Main m) {
         if (!Prestado.on(m)) return false;
+        Aviso a = new Aviso(m);
+        a.say("El carro está prestado", "Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.", true);
+        a.button("Volver al inicio", true, new Runnable() { public void run() { m.leaveSettings(); } });
+        a.button("Terminar con el PIN", false, new Runnable() { public void run() { finish(m); } });
+        page(m, a, 660);
+        return true;
+    }
+
+    /** Un aviso solo en la pantalla, en el lugar de los ajustes. */
+    private static void page(Main m, Aviso a, int wide) {
         if (m.settingsView != null) m.leaveSettings();
         m.settingsView = new FrameLayout(m);
         m.settingsView.setBackgroundColor(Main.BG);
         m.settingsView.setClickable(true);
         m.settingsCat = Main.C_VEHICLE;
         m.board.setVisibility(View.INVISIBLE);
-        Aviso a = new Aviso(m);
-        a.say("El carro está prestado", "Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.", true);
-        a.button("Volver al inicio", true, new Runnable() { public void run() { m.leaveSettings(); } });
-        a.button("Terminar con el PIN", false, new Runnable() { public void run() { finish(m); } });
-        a.in(m.settingsView);
+        a.in(m.settingsView, wide);
         m.rootBox().addView(m.settingsView, new FrameLayout.LayoutParams(-1, -1));
-        return true;
     }
 
     /** Empezó o terminó: fuera lo que estaba a la vista, y el inicio se arma de nuevo. */

@@ -2670,7 +2670,6 @@ Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al s
 Prestar el carro	車を貸す
 Presté el carro	車を貸した
 Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	PINを入力するまで、目的地・名前・書類・設定を隠します
-Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nStradaAuto tampoco abre contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS ni la app de Bluetooth de fábrica. Waze, Maps, la música, la radio y el video siguen: muestran tu cuenta si la tienen.\n\nNo cubre lo que se abra por fuera de StradaAuto: los ajustes de Android, las apps recientes, o la app de Bluetooth si sale sola en una llamada.\n\nTermina con un PIN de 4 a 8 números. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	目的地、名前、ラベル、書類、StradaAutoの設定を隠します。ルートは停止し、借りた人の行き先は保存されません。\n\n連絡先、電話、メッセージ、写真、ファイル、メール、カレンダー、ブラウザ、Google、アプリストア、カメラのアプリ、StradaOS、純正のBluetoothアプリもStradaAutoからは開きません。Waze、マップ、音楽、ラジオ、動画は使えます。アカウントがあれば表示されます。\n\nStradaAutoの外で開くもの（Androidの設定、最近使ったアプリ、着信時に自動で出るBluetoothアプリ）は対象外です。\n\n4～8桁のPINで終了します。忘れた場合はStradaAutoのデータを消去するしかありません。
 Escoger el PIN	PINを決める
 PIN para terminar	終了用のPIN
 Escríbelo otra vez	もう一度入力してください
@@ -2693,3 +2692,7 @@ Escríbelo y toca OK	入力してOKをタップ
 Prestarlo	貸す
 Cambiar el PIN	PINを変更
 Oculto mientras el carro está prestado	貸出中は非表示です
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	最近使ったアプリ、Androidのバー、着信時に自動で出るBluetoothアプリは対象外です。\n\n目的地、名前、書類、設定、個人の内容が出るアプリを隠します。\n\n貸す前に相手のスマホを接続してください。4～8桁のPINで終了します。忘れるとStradaAutoのデータを消去するしかありません。
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, archivos, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y el video. Muestran tu cuenta si la tienen.	StradaAuto内：目的地、名前、ラベル、書類、設定。ルートは停止し、借りた人の行き先は保存されません。\n\nここからは開きません：連絡先、電話、メッセージ、写真、ファイル、メール、カレンダー、ブラウザ、Google、アプリストア、カメラのアプリ、StradaOS、Androidの設定、純正のBluetoothアプリ。\n\nそのまま使えます：Waze、マップ、音楽、ラジオ、動画。アカウントがあれば表示されます。
+Ver la lista	一覧を見る
+Qué se esconde	隠されるもの

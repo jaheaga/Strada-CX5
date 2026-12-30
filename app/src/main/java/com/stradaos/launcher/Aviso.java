@@ -4,6 +4,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 /** Fork: una tarjeta en el centro de la pantalla con un título, una explicación y botones para seguir. Usa la medida de los Ajustes. */
@@ -30,7 +31,9 @@ final class Aviso extends LinearLayout {
             text.setSingleLine(false);
             text.setLineSpacing(0, 1.2f);
             text.setPadding(0, px(10), 0, px(18));
-            addView(text);
+            ScrollView roll = new ScrollView(m);   // solo se mueve si no cabe: los botones nunca se salen
+            roll.addView(text);
+            addView(roll, new LayoutParams(-1, -2, 1));
             addView(buttons = new LinearLayout(m));
         } finally { m.s = keep; }
     }
@@ -60,8 +63,10 @@ final class Aviso extends LinearLayout {
         buttons.addView(b, lp);
     }
 
-    void in(FrameLayout page) {
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(px(m.vertical ? 540 : 660), -2);
+    void in(FrameLayout page) { in(page, 660); }
+
+    void in(FrameLayout page, int wide) {
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(px(m.vertical ? 540 : wide), -2);
         lp.gravity = Gravity.CENTER;
         page.addView(this, lp);
     }
