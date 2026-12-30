@@ -7,6 +7,13 @@ hook pref:user_name=Prueba 2; hook pref:car_tag=ABC123 2
 hook "'pref:nav_home=s:{\"n\":\"Casa inventada\",\"la\":4.5,\"lo\":-74.0}'" 2
 hook "'pref:nav_recents=s:[{\"n\":\"Sitio inventado\",\"la\":4.6,\"lo\":-74.1}]'" 2; hook "'pref:nav_favs=s:[{\"n\":\"Favorito inventado\",\"la\":4.7,\"lo\":-74.2}]'" 2
 es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "antes de prestar, todo a la vista"
+# lo mismo sin prestar y prestado: sin prestar tiene que abrirse, que es como se sabe que la prueba ve las ventanas
+atras() { local i; for i in $(seq 1 $1); do adb shell input keyevent BACK; sleep 1; done; }
+menus() { adb logcat -c; hook prestado:menus 3; foto "prestado-menus-$1" 0; adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'ventanas: .*' | tail -1; atras "$2"; }
+cierto() { [ "$1" = "$2" ] && echo "BIEN  | $3 | $1" | tee -a "$R" || echo "FALLA | $3 | $1 (se esperaba $2)" | tee -a "$R"; }
+M=$(menus sin 4 | tail -1); cierto "$M" "ventanas: foto abre, escoger foto abre, app de música abre, botón de la barra abre" "sin prestar, los menús que cambian algo se abren"
+hook menu-aceite 3; pagina "sin prestar, el menú del aceite se abre" "ambio de aceite"; atras 1
+hook cajon 4; adb shell input swipe 488 190 488 190 1200; sleep 2; foto prestado-mantener-sin 0; pagina "sin prestar, mantener una app ofrece desinstalarla" "Desinstalar"; atras 2
 hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; foto prestado-fila 0; pagina "Tu vehículo ofrece «Presté el carro»" "Presté el carro" "El carro está prestado"
 texto "Presté el carro" 3; foto prestado-aviso 0; pagina "dice qué no cubre, qué esconde y el PIN" "No cubre las apps recientes|Conecta el otro celular|si lo olvidas"; cabe "No cubre las apps recientes" "el aviso cabe entero"
 texto "Ver la lista" 3; foto prestado-lista 0; pagina "la lista completa" "Qué se esconde|los ajustes de Android|Waze, Maps"; texto Volver 3
@@ -14,7 +21,10 @@ texto "Escoger el PIN" 3; foto prestado-de-quien 0; pagina "pregunta de quién e
 marca 4071 2; marca 4071 6; foto prestado-inicio 0
 es 'prestado=true nombre=0 etiqueta=0 recientes=0 favoritos=0 casa=false ruta=false' "prestado: nada personal a la vista"
 tema prestado 'prestado=1, invitado=0' "StradaCaller sabe del préstamo, y que el celular no es del invitado" | tee -a "$R"
-hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador no trae los lugares del dueño" "" "inventad|Toca para guardar GPS"; adb shell input keyevent BACK; adb shell input keyevent HOME; sleep 4
+hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador abre y no trae los lugares del dueño" "A dónde vamos|Buscar" "inventad|Toca para guardar GPS"; adb shell input keyevent BACK; adb shell input keyevent HOME; sleep 4
+M=$(menus si 0 | tail -1); cierto "$M" "ventanas: foto cerrada, escoger foto cerrada, app de música cerrada, botón de la barra cerrada" "prestado, los menús que cambian algo no se abren"
+adb logcat -c; hook menu-aceite 3; cierto "$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -oE 'ventana cerrada: Main.oil' | tail -1)" "ventana cerrada: Main.oil" "prestado, el menú del aceite no se abre"
+hook cajon 4; adb shell input swipe 488 190 488 190 1200; sleep 2; foto prestado-mantener 0; pagina "prestado, mantener una app no ofrece nada" "Aplicaciones" "Desinstalar|Ocultar del cajón"; atras 1
 # desde el cajón: nombre, dónde está y si se abre
 abre() { hook cajon 4; adb logcat -c; toca $2 $3 3; local n=$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'no se abre .*' | tail -1) f=$(arriba | sed 's/.*u0 //; s/}.*//')
   if [ "$4" = no ]; then [ -n "$n" ] && echo "$f" | grep -q "$P"; else [ -z "$n" ] && ! echo "$f" | grep -q "$P/"; fi && echo "BIEN  | prestado, $1: $4 | $n $f" | tee -a "$R" || echo "FALLA | prestado, $1 (debía: $4) | $n $f" | tee -a "$R"; adb shell input keyevent HOME; sleep 3; }

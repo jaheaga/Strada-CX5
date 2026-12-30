@@ -21,7 +21,7 @@ final class Prestado {
 
     static final int SHORT = 4, LONG = 8;            // cuántos números puede tener el PIN
     static final int FREE = 5;                      // intentos antes de tener que esperar
-    private static final long WAIT = 60000L, MAX = 60 * 60000L;
+    private static final long WAIT = 60000L, MAX = 10 * 60000L;
     private static final int ROUNDS = 4000;
 
     private static SharedPreferences p;
@@ -91,14 +91,19 @@ final class Prestado {
         return WRONG;
     }
 
-    /** Lo que falta para poder probar otra vez. Cuenta con el reloj de encendido: cambiar la hora no sirve, y al reiniciar empieza de nuevo. */
+    /**
+     * Lo que falta para poder probar otra vez. Cuenta con el reloj de encendido, así que cambiar la hora no sirve. Se va guardando lo que
+     * falta: al reiniciar sigue desde ahí, y el tiempo apagada no cuenta porque no hay cómo saberlo.
+     */
     static synchronized long holdMs(Context c) {
         open(c);
         long hold = p.getLong("hold", 0);
         if (hold <= 0) return 0;
         long at = p.getLong("holdAt", 0), now = SystemClock.elapsedRealtime();
-        if (now < at) { p.edit().putLong("holdAt", now).commit(); at = now; }
-        return Math.max(0, hold - (now - at));
+        long waited = now < at ? now : now - at;            // un reloj menor es que se reinició: solo cuenta lo de este encendido
+        long left = Math.max(0, hold - waited);
+        if (now < at || left == 0 || waited >= 5000) p.edit().putLong("hold", left).putLong("holdAt", now).commit();
+        return left;
     }
 
     /**

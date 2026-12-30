@@ -16,7 +16,7 @@ final class CarLinks {
     CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); estado = new MovilEstado(m); }
 
     /** StradaAuto vuelve a estar a la vista. */
-    void back() { llamadas.now(); Movil.start(m); }
+    void back() { llamadas.now(); Movil.start(m); PrestadoPage.back(m); PrestadoPage.watch(m); }
 
     void start() {
         movil = new Runnable() { public void run() { if (m.isFinishing()) return; estado.look(); MovilPage.changed(m); } };

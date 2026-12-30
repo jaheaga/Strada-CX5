@@ -73,6 +73,7 @@ class Dlg extends AlertDialog {
      */
     @Override public void show() {
         if (gone(getContext())) { Guard.note("ventana que no se abrió: la pantalla ya estaba cerrada"); return; }
+        if (PrestadoPuerta.shuts(getContext())) return;   // fork: con el carro prestado, solo las de su lista
         try { super.show(); }
         catch (android.view.WindowManager.BadTokenException e) { Guard.note("ventana que no se abrió: " + e.getMessage()); }
     }
