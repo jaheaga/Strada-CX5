@@ -18,6 +18,7 @@ final class BarWatch implements Runnable {
 
     /** Android cambió sus barras: solo esconde; mostrarla otra vez le toca a la revisión de siempre. */
     private final Runnable onBars = new Runnable() { public void run() {
+        drawer();
         try { if (m.premium && Prem.aauto() && m.barsHidden() && MapWin.possible() && Bars.statusShown(m.getWindow())) clock(View.INVISIBLE); }
         catch (Throwable ignored) { }
     } };
@@ -42,6 +43,7 @@ final class BarWatch implements Runnable {
      */
     public void run() {
         m.h.removeCallbacks(this);
+        drawer();
         boolean over = Main.SDK >= 30 && MapWin.possible() && m.premium && Prem.aauto() && m.barsHidden();
         // cambió el modo claro u oscuro
         if (((m.getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) m.hideBars();
@@ -58,10 +60,17 @@ final class BarWatch implements Runnable {
 
     /** Lo que tapa arriba la barra de Android si está a la vista, o si ya viene con la ventana del mapa; en píxeles. */
     int room() {
-        if (Main.SDK < 30 || !m.premium || !Prem.aauto() || !MapWin.possible()) return 0;
+        if (Main.SDK < 30 || !m.premium || !Prem.aauto() || !MapWin.possible() || !m.barsHidden()) return 0;   // con la barra fija, Android ya deja el espacio
         try {
             return Bars.statusShown(m.getWindow()) || m.winWant && m.winReady() ? m.aautoLayout.statusBarPx() : 0;
         } catch (Throwable e) { return 0; }
+    }
+
+    /** La barra puede llegar o irse con el cajón de apps abierto. */
+    private void drawer() {
+        if (m.drawer == null) return;
+        int r = room();
+        if (m.drawer.getPaddingTop() != r) m.drawer.setPadding(0, r, 0, 0);
     }
 
     private void clock(int v) {

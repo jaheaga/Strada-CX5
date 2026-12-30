@@ -104,7 +104,7 @@ public class Main extends Activity {
 
     private FrameLayout root;
     FrameLayout board;
-    private FrameLayout drawer;
+    FrameLayout drawer;
     float s = 1f;
     private int builtW, builtH;
     /** Ancho extra (en unidades de 1024x600) en pantallas más anchas. */
