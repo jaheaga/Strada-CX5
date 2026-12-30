@@ -6,6 +6,8 @@ P=com.stradacx5.launcher.debug; A=$P/com.stradaos.launcher.Main; N=0
 espera() { adb wait-for-device; for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 8; }
 foto() { sleep "${2:-1}"; N=$((N+1)); adb exec-out screencap -p > "$OUT/$(printf %02d $N)-$1.png"; echo "== $1"; }
 hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-3}"; }
+# un byte raro en el registro y grep lo toma por binario: diría «coincide» sin mostrar el renglón, o nada
+grep() { command grep -a "$@"; }
 toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
 sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
 # los dos botones de ajustes de la barra (uiautomator no los ve: el foco lo tiene la ventana del mapa)
