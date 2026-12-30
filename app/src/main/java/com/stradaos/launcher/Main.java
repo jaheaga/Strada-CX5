@@ -564,6 +564,7 @@ public class Main extends Activity {
             if (winShown && SDK < 29 && SystemClock.elapsedRealtime() - winTouchAt > 1200) { h.removeCallbacks(winClosed); h.postDelayed(winClosed, 900); }
         }
         if (videoCard != null) videoCard.onResume();
+        botonCelular.back();   // fork
         Obd.addListener(obdWatch);
         obdEnsure("de vuelta en StradaOS", true);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
@@ -1599,6 +1600,7 @@ public class Main extends Activity {
                 else if (Canal.PLAY && "saf-foto".equals(v)) browseImages();
                 // P6: carpeta de videos (quitar una carpeta elegida), Android Auto sin app y diagnóstico
                 else if ("carpeta-videos".equals(v)) pickVideoDir();
+                else if ("celular".equals(v)) botonCelular.say();   // fork
                 else if ("abrir-aa".equals(v)) openAndroidAuto();
                 else if (Canal.PLAY && "diag-exportar".equals(v)) runDiag();
                 else if ("mapa-diag".equals(v)) showMapDiag();
@@ -18639,6 +18641,8 @@ public class Main extends Activity {
     final RadioCard radioCard = new RadioCard(this);
     final SourcePicker sourcePicker = new SourcePicker(this);
     final DockList dockList = new DockList(this);
+    final CelularBt celularBt = new CelularBt(this);
+    final BotonCelular botonCelular = new BotonCelular(this);
     final AautoLayout aautoLayout = new AautoLayout(this);
     final AautoDock aautoDock = new AautoDock(this);
     final AautoMedia aautoMedia = new AautoMedia(this);
@@ -18651,6 +18655,7 @@ public class Main extends Activity {
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     void renderAautoWx() { aautoWx.renderAautoWx(weatherNow, weatherNow != null ? deg(weatherNow.temp) : null); }
+    boolean has(String pkg) { return installed(pkg); }
     boolean mapAppSet() { return winPkg() != null; }
     FrameLayout strokeBtn(int type, float box, float ic, int bg) { return faroIconBtn(type, box, ic, bg); }
     boolean barsHidden() { return !hlOpen && !noImmersive; }
@@ -19601,6 +19606,7 @@ public class Main extends Activity {
             final boolean aaDock = premium && Prem.aauto();   // fork: se ponen, se quitan y se ordenan
             final Runnable dockBack = new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } };
             if (aaDock) {
+                botonCelular.row(c, dockBack);   // fork
                 row(c, "Agregar un botón", "Cualquier app instalada o una función de StradaOS", null, new Runnable() { public void run() { dockList.aaDockPick(-1, dockBack); } });
                 if (!vertical) toggle(c, "Botón del mapa", "Cambia entre nuestro mapa y Waze o Google Maps", prefs.getBoolean("aa_map_btn", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("aa_map_btn", i == 1).apply(); rebuild(); showSettings(settingsCat);

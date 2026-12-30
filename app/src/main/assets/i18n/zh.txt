@@ -2648,3 +2648,9 @@ Cambiar	更改
 Solo con el carro detenido	仅限停车时
 Sin velocidad del GPS: no se puede cambiar	没有 GPS 速度：无法更改
 Balance	平衡
+Android Auto o CarPlay	Android Auto 或 CarPlay
+Celular conectado	已连接的手机
+Conecta un celular por Bluetooth para ver si se reconoce	通过蓝牙连接手机，看看能否识别
+Lo escogiste tú	由你选择
+No se reconoció. Si quieres, escógelo aquí	未识别。可在此选择
+Se reconoció solo. Si no es, cámbialo aquí	已自动识别。如不正确，请在此更改

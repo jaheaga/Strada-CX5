@@ -2633,3 +2633,9 @@ Cambiar	Módosítás
 Solo con el carro detenido	Csak álló autóval
 Sin velocidad del GPS: no se puede cambiar	Nincs GPS-sebesség: nem módosítható
 Balance	Balansz
+Android Auto o CarPlay	Android Auto vagy CarPlay
+Celular conectado	Csatlakoztatott telefon
+Conecta un celular por Bluetooth para ver si se reconoce	Csatlakoztass egy telefont Bluetoothon, hogy kiderüljön, felismerhető-e
+Lo escogiste tú	Te választottad
+No se reconoció. Si quieres, escógelo aquí	Nem ismerhető fel. Itt kiválaszthatod
+Se reconoció solo. Si no es, cámbialo aquí	Automatikusan felismerve. Ha téves, itt módosíthatod

@@ -2648,3 +2648,9 @@ Cambiar	Cambia
 Solo con el carro detenido	Solo con l'auto ferma
 Sin velocidad del GPS: no se puede cambiar	Senza velocità GPS: non si può cambiare
 Balance	Bilanciamento
+Android Auto o CarPlay	Android Auto o CarPlay
+Celular conectado	Telefono collegato
+Conecta un celular por Bluetooth para ver si se reconoce	Collega un telefono via Bluetooth per vedere se viene riconosciuto
+Lo escogiste tú	Scelto da te
+No se reconoció. Si quieres, escógelo aquí	Non riconosciuto. Se vuoi, sceglilo qui
+Se reconoció solo. Si no es, cámbialo aquí	Riconosciuto da solo. Se non è giusto, cambialo qui

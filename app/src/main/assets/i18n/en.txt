@@ -2652,3 +2652,9 @@ Cambiar	Change
 Solo con el carro detenido	Only with the car stopped
 Sin velocidad del GPS: no se puede cambiar	No GPS speed: it can't be changed
 Balance	Balance
+Android Auto o CarPlay	Android Auto or CarPlay
+Celular conectado	Connected phone
+Conecta un celular por Bluetooth para ver si se reconoce	Connect a phone over Bluetooth to see if it is recognized
+Lo escogiste tú	You chose it
+No se reconoció. Si quieres, escógelo aquí	Not recognized. You can choose it here
+Se reconoció solo. Si no es, cámbialo aquí	Recognized automatically. If it is wrong, change it here

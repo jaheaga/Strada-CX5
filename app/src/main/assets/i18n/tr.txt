@@ -2650,3 +2650,9 @@ Cambiar	Değiştir
 Solo con el carro detenido	Yalnızca araç dururken
 Sin velocidad del GPS: no se puede cambiar	GPS hızı yok: değiştirilemez
 Balance	Denge
+Android Auto o CarPlay	Android Auto veya CarPlay
+Celular conectado	Bağlı telefon
+Conecta un celular por Bluetooth para ver si se reconoce	Tanınıp tanınmadığını görmek için Bluetooth ile bir telefon bağla
+Lo escogiste tú	Sen seçtin
+No se reconoció. Si quieres, escógelo aquí	Tanınmadı. İstersen buradan seç
+Se reconoció solo. Si no es, cámbialo aquí	Otomatik tanındı. Yanlışsa buradan değiştir

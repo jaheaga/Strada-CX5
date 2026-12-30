@@ -2648,3 +2648,9 @@ Cambiar	Tukar
 Solo con el carro detenido	Hanya semasa kereta berhenti
 Sin velocidad del GPS: no se puede cambiar	Tiada kelajuan GPS: tidak boleh ditukar
 Balance	Imbangan
+Android Auto o CarPlay	Android Auto atau CarPlay
+Celular conectado	Telefon yang disambung
+Conecta un celular por Bluetooth para ver si se reconoce	Sambungkan telefon melalui Bluetooth untuk melihat sama ada ia dikenali
+Lo escogiste tú	Anda yang pilih
+No se reconoció. Si quieres, escógelo aquí	Tidak dikenali. Anda boleh pilih di sini
+Se reconoció solo. Si no es, cámbialo aquí	Dikenali secara automatik. Jika salah, tukar di sini

@@ -37,26 +37,32 @@ final class DockList {
     }
 
     /** Su app está instalada. Si falta, el botón no sale, pero sigue en la lista: puede ser solo por un rato. */
-    boolean aaDockOk(String[] b) { return !b[0].startsWith("app:") || m.compOk(b[0].substring(4)); }
+    boolean aaDockOk(String[] b) { return BotonCelular.ID.equals(b[0]) ? CelularBt.possible(m) : !b[0].startsWith("app:") || m.compOk(b[0].substring(4)); }
 
     void aaDockSave(List<String[]> l, Runnable after) {
+        aaDockPut(l);
+        m.dockChanged(after);
+    }
+
+    void aaDockPut(List<String[]> l) {
         org.json.JSONArray a = new org.json.JSONArray();
         for (String[] b : l) a.put(new org.json.JSONArray(java.util.Arrays.asList(b)));
         m.prefs.edit().putString("aa_dock", a.toString()).apply();
-        m.dockChanged(after);
     }
 
     String aaDockName(String[] b) {
         if (b[1].length() > 0) return b[1];
         if (b[0].startsWith("app:")) return m.labelOf(b[0].substring(4));
+        if (BotonCelular.ID.equals(b[0])) return I18n.t(BotonCelular.NAME);
         for (String[] f : aaFnRows()) if (f[0].equals(b[0])) return I18n.t(f[1]);
         return b[0].substring(3);
     }
 
     /** Las funciones que se pueden poner: todas menos Apps y los ajustes de StradaOS, que ya están fijos abajo. */
-    private static List<String[]> aaFnRows() {
+    private List<String[]> aaFnRows() {
         List<String[]> l = new ArrayList<String[]>();
         for (String[] f : Main.fnRows()) if (!"fn:apps".equals(f[0]) && !"fn:strada".equals(f[0])) l.add(f);
+        if (CelularBt.possible(m)) l.add(new String[]{BotonCelular.ID, BotonCelular.NAME, "phone_android"});
         return l;
     }
 
