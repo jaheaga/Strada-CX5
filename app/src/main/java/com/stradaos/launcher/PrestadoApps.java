@@ -18,18 +18,22 @@ final class PrestadoApps {
 
     static final String SAY = "Oculto mientras el carro está prestado";
 
-    /** Por su nombre: las de la unidad Topway y StradaOS, que tiene sus propios datos; la de Bluetooth guarda contactos y llamadas. */
+    /** Por su nombre: las de la unidad Topway y StradaOS, que tiene sus propios datos; la de Bluetooth guarda contactos y llamadas,
+     *  y la de VIOFO, los videos grabados. */
     private static final String[] HIDDEN = {Tw.PKG, "com.tw.twfileexplore", "com.stradaos.launcher", "com.android.documentsui", "com.google.android.documentsui",
         "com.google.android.apps.photos", "com.google.android.apps.nbu.files", "com.google.android.gm", "com.google.android.contacts", "com.google.android.dialer",
-        "com.google.android.apps.messaging", "com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger"};
+        "com.google.android.apps.messaging", "com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger",
+        "com.viofo.viofo", "com.google.android.googlequicksearchbox", "com.android.vending", "com.google.android.calendar"};
 
     /** Estas siguen aunque también sepan marcar o abrir una página: StradaCaller esconde lo suyo. Además, los mapas y la música de Main. */
     private static final String[] STAY = {"com.topwayllamadas.app", "com.topwayllamadas.app.debug"};
 
-    /** Por lo que hacen, para las demás unidades: contactos, teléfono, mensajes, fotos, archivos, correo y navegador. */
+    /** Por lo que hacen, para las demás unidades: contactos, teléfono, mensajes, fotos, archivos, correo, navegador, calendario, tienda y búsquedas. */
     private static final String[] ROLES = {"android.intent.category.APP_CONTACTS", "android.intent.category.APP_MESSAGING", "android.intent.category.APP_GALLERY",
-        "android.intent.category.APP_EMAIL", "android.intent.category.APP_BROWSER", "android.intent.category.APP_FILES"};
-    private static final String[][] DOES = {{Intent.ACTION_DIAL, "tel:"}, {Intent.ACTION_SENDTO, "smsto:"}, {Intent.ACTION_SENDTO, "mailto:"}, {Intent.ACTION_VIEW, "http://example.com"}};
+        "android.intent.category.APP_EMAIL", "android.intent.category.APP_BROWSER", "android.intent.category.APP_FILES",
+        "android.intent.category.APP_CALENDAR", "android.intent.category.APP_MARKET"};
+    private static final String[][] DOES = {{Intent.ACTION_DIAL, "tel:"}, {Intent.ACTION_SENDTO, "smsto:"}, {Intent.ACTION_SENDTO, "mailto:"}, {Intent.ACTION_VIEW, "http://example.com"},
+        {Intent.ACTION_WEB_SEARCH, ""}};
 
     static boolean hidden(Context c, String pkg) { return pkg != null && Prestado.on(c) && personal(c, pkg); }
 
@@ -37,7 +41,7 @@ final class PrestadoApps {
         if (pkg.equals(c.getPackageName()) || in(STAY, pkg) || in(Main.NAV_PKGS, pkg) || in(Main.MUSIC_PKGS, pkg)) return false;
         if (in(HIDDEN, pkg)) return true;
         for (String r : ROLES) if (handles(c, new Intent(Intent.ACTION_MAIN).addCategory(r), pkg)) return true;
-        for (String[] d : DOES) if (handles(c, new Intent(d[0], Uri.parse(d[1])), pkg)) return true;
+        for (String[] d : DOES) if (handles(c, d[1].length() == 0 ? new Intent(d[0]) : new Intent(d[0], Uri.parse(d[1])), pkg)) return true;
         return false;
     }
 
