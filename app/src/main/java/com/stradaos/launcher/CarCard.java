@@ -28,6 +28,11 @@ final class CarCard {
     }
 
     static final int TILES = 4;
+    /**
+     * Va después de cada dato. Android 11+ recorta la última letra («Pronto», «min») justo en el borde del texto, y el relleno no sirve
+     * porque también recorta ahí. Un espacio común no cuenta al alinear a la derecha; este sí.
+     */
+    private static final String END = "\u00A0";
 
     private final Context c;
     private final float s, font;
@@ -77,13 +82,12 @@ final class CarCard {
         for (int i = 0; i < TILES; i++) {
             LinearLayout b = box[i] = new LinearLayout(c);
             b.setGravity(Gravity.CENTER_VERTICAL);
-            b.setPadding(px(10), 0, px(7), 0);
+            b.setPadding(px(10), 0, px(6), 0);   // lo que falta hasta 10 lo pone END
             b.setBackground(tile());
             label[i] = tv(12.5f, soft, false, 2);
             b.addView(label[i], new LinearLayout.LayoutParams(0, -2, 1f));
             value[i] = tv(17, text, true, 1);
             value[i].setGravity(Gravity.RIGHT);
-            value[i].setPadding(0, 0, px(3), 0);   // si no, la última letra sale recortada; el borde del texto queda donde estaba
             value[i].setMaxWidth(px(tw * 0.62f));   // con letra grande, que al nombre le quede sitio
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(-2, -2);
             vl.leftMargin = px(6);
@@ -106,7 +110,7 @@ final class CarCard {
         shown[i] = key;
         if (it == null) return;
         set(label[i], it.label);
-        set(value[i], it.value);
+        set(value[i], it.value + END);
         fit(i);
         value[i].setTextColor(it.level > 0 ? color(it.level) : text);
         if (!other) return;
@@ -170,7 +174,7 @@ final class CarCard {
     /** Lo que se lee en los cuadros, para la prueba; «—vacío—» = quedó un hueco. */
     String text() {
         StringBuilder o = new StringBuilder();
-        for (int i = 0; i < TILES; i++) o.append(i > 0 ? "|" : "").append(shown[i] == null ? "—vacío—" : label[i].getText() + ": " + value[i].getText());
+        for (int i = 0; i < TILES; i++) o.append(i > 0 ? "|" : "").append(shown[i] == null ? "—vacío—" : label[i].getText() + ": " + value[i].getText().toString().replace(END, ""));
         return o.toString();
     }
 
