@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Fork: la tarjeta del carro del tema Aauto. Arriba, un renglón con el estado del carro y el viaje; abajo, la velocidad y cuatro
- * cuadros con el nombre a la izquierda (en dos líneas si es largo) y el dato a la derecha. Solo dibuja: qué se muestra lo decide Cx5Card.
+ * cuadros con el nombre a la izquierda (en dos líneas si es largo) y el dato a la derecha. Solo dibuja: qué se muestra lo decide CarCardData.
  * El color es únicamente para avisar: ámbar, poner atención; rojo, grave. Lo demás va en los grises del tema.
  */
 final class CarCard {
@@ -77,13 +77,13 @@ final class CarCard {
         for (int i = 0; i < TILES; i++) {
             LinearLayout b = box[i] = new LinearLayout(c);
             b.setGravity(Gravity.CENTER_VERTICAL);
-            b.setPadding(px(10), 0, px(10), 0);
+            b.setPadding(px(10), 0, px(7), 0);
             b.setBackground(tile());
             label[i] = tv(12.5f, soft, false, 2);
             b.addView(label[i], new LinearLayout.LayoutParams(0, -2, 1f));
             value[i] = tv(17, text, true, 1);
             value[i].setGravity(Gravity.RIGHT);
-            value[i].setPadding(0, 0, px(1), 0);   // si no, la última letra sale recortada
+            value[i].setPadding(0, 0, px(3), 0);   // si no, la última letra sale recortada; el borde del texto queda donde estaba
             value[i].setMaxWidth(px(tw * 0.62f));   // con letra grande, que al nombre le quede sitio
             LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(-2, -2);
             vl.leftMargin = px(6);
@@ -165,6 +165,13 @@ final class CarCard {
         }
         for (int i = n; i < TILES; i++) if (r[i] == null) r[i] = after(rest, shown[i], r);
         for (int i = 0; i < TILES; i++) put(i, r[i]);
+    }
+
+    /** Lo que se lee en los cuadros, para la prueba; «—vacío—» = quedó un hueco. */
+    String text() {
+        StringBuilder o = new StringBuilder();
+        for (int i = 0; i < TILES; i++) o.append(i > 0 ? "|" : "").append(shown[i] == null ? "—vacío—" : label[i].getText() + ": " + value[i].getText());
+        return o.toString();
     }
 
     private static boolean has(Item[] r, Item x) { for (Item i : r) if (i == x) return true; return false; }

@@ -1,7 +1,6 @@
 package com.stradaos.launcher;
 
 import android.content.Context;
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
@@ -17,10 +16,10 @@ import java.util.Locale;
  * La caja CAN le cuenta al sistema de la pantalla lo que pasa en el carro y {@code android.tw.john.TWUtil} (parte del
  * Android de Topway) lo reparte a quien se suscriba: mensaje 0x501, arg1 = código, obj = byte[]. El significado sale de
  * los archivos CarServiceConfig.xml y CarSettingConfig.xml del perfil. Aparte de
- * preguntar el estado (ver {@link #ask}), solo se envían las órdenes de Bose y las de comodidad de {@link Cx5Options#allowed}, y solo
+ * preguntar el estado (ver {@link #ask}), solo se envían las órdenes de Bose y las de comodidad de {@link MazdaOptions#allowed}, y solo
  * cuando el usuario las toca. Nada de frenado, carril, punto ciego ni límite de velocidad. En cualquier otra pantalla no hace nada.
  */
-final class Cx5Car {
+final class MazdaCar {
     private static final String TAG = "Cx5Car", NAME = "stradacx5";
     private static final int MSG = 0x501;
 
@@ -38,33 +37,21 @@ final class Cx5Car {
     private static Object tw;
     private static final Handler handler = new Handler(Looper.getMainLooper()) {
         @Override public void handleMessage(Message m) {
-            if (m.what != MSG || !(m.obj instanceof byte[])) return;
+            if (m.what != MSG || !(m.obj instanceof byte[]) || !CarProfile.has(app, CarProfile.CAN)) return;
             try { read(m.arg1 & 0xFF, (byte[]) m.obj); } catch (Throwable e) { Log.w(TAG, "mensaje: " + e); }
         }
     };
 
-    private Cx5Car() { }
+    private MazdaCar() { }
 
-    private static boolean told;
-
-    /** Solo en Topway y con el perfil CAN 558: en otro carro los mismos códigos pueden significar otra cosa. */
-    static boolean present(Context c) {
-        if (Build.VERSION.SDK_INT < 21) return false;
-        try {
-            c.getPackageManager().getPackageInfo("com.tw.service", 0);
-            String id = android.provider.Settings.System.getString(c.getContentResolver(), "MCUID");
-            boolean ok = "558".equals(id);
-            if (!ok && !told) { told = true; state = "perfil CAN no reconocido: " + id; Log.w(TAG, state); }
-            return ok;
-        } catch (Throwable e) {
-            if (!told) { told = true; Log.w(TAG, "sin Topway o sin perfil CAN: " + e); }
-            return false;
-        }
-    }
+    /** Para preguntar, antes de cada envío, si este sigue siendo el CX-5. */
+    private static Context app;
 
     /** Se suscribe a los mensajes del carro. Si Android no lo permite, queda anotado en {@link #state}. */
     static synchronized void start(Context c) {
-        if (tw != null || !present(c)) return;
+        if (!CarProfile.orders(c)) return;   // en otro carro los mismos códigos pueden significar otra cosa
+        if (tw != null) { ask(); return; }   // se había olvidado lo que dijo el carro: se le pregunta ya, sin esperar el minuto
+        app = c.getApplicationContext();
         try {
             Class<?> k = Class.forName("android.tw.john.TWUtil");
             Object t = k.getConstructor().newInstance();
@@ -118,25 +105,12 @@ final class Cx5Car {
         Log.i(TAG, String.format(Locale.US, "0x%02X consumo=%.1f temp=%.0f km=%d bose=%d", code, avgFuel, coolant, distanceKm, bose));
     }
 
-    /** Unidades del consumo (preferencia «cx5_fuel»). El galón es el de Estados Unidos, que es el que se usa en Colombia. */
-    static final String[] FUEL_UNITS = {"km/L", "km/gal", "L/100 km"};
-    private static final float GALLON = 3.785412f;
-
     // Dos consultas de un minuto más margen para la respuesta.
     static boolean live(int code) { return recent(code, 150000); }
 
     static String fuelText(int unit) {
-        return fuelText(live(0x0B) ? avgFuel : Float.NaN, unit);
+        return CarFuel.text(live(0x0B) ? avgFuel : Float.NaN, unit);
     }
-
-    /** l100: litros cada 100 km. */
-    static String fuelText(float l100, int unit) {
-        if (Float.isNaN(l100) || l100 <= 0) return "Sin dato";
-        float kml = 100 / l100, v = unit == 1 ? kml * GALLON : unit == 2 ? l100 : kml;
-        return String.format(I18n.loc, "%.1f %s", v, FUEL_UNITS[unit < 0 || unit > 2 ? 0 : unit]);
-    }
-    /** De la unidad elegida a litros cada 100 km. */
-    static float toL100(float v, int unit) { return v <= 0 ? Float.NaN : unit == 2 ? v : 100 / (unit == 1 ? v / GALLON : v); }
 
     static String coolantText() { return !live(0x11) || Float.isNaN(coolant) ? "Sin dato" : Math.round(coolant) + " °C"; }
 
@@ -189,9 +163,9 @@ final class Cx5Car {
         handler.postDelayed(new Runnable() { public void run() { send(0x83, code, 0); } }, delay);
     }
 
-    /** Escribe {código, valor}. Privado: solo lo usan la consulta y las órdenes permitidas. */
+    /** Escribe {código, valor}. Privado: solo lo usan la consulta y las órdenes permitidas. Sin el CX-5 confirmado no sale nada. */
     private static synchronized boolean send(int to, int code, int value) {
-        if (tw == null) return false;
+        if (tw == null || !CarProfile.orders(app)) return false;
         try {
             Object r = tw.getClass().getMethod("write", int.class, int.class, int.class, Object.class).invoke(tw, MSG, to, 2, new byte[]{(byte) code, (byte) value});
             return !(r instanceof Integer) || (Integer) r > 0;
@@ -225,7 +199,7 @@ final class Cx5Car {
 
     /** Cambia una opción de comodidad. Lo que no esté en la lista se rechaza. Quien llama comprueba que el carro esté detenido. */
     static boolean set(int code, int value) {
-        if (!Cx5Options.allowed(code, value)) { Log.w(TAG, "opción no permitida: " + code); return false; }
+        if (!MazdaOptions.allowed(code, value)) { Log.w(TAG, "opción no permitida: " + code); return false; }
         boolean ok = send(0x84, code, value);
         Log.i(TAG, String.format(Locale.US, "opción 0x%02X = %d -> %b", code, value, ok));
         return ok;
@@ -240,6 +214,9 @@ final class Cx5Car {
 
     /** Vuelve a preguntar por las puertas: si se perdió el mensaje de una que se cerró, se corrige. */
     static void askDoors() { query(0x02, 0); }
+
+    /** Resultó ser otro carro: lo que se leyó ya no vale. */
+    static void forget() { doors = flags = bose = -1; seen.clear(); sets.clear(); }
 
     static String doorsText() {
         if (doors < 0 || !live(0x02)) return "Sin confirmar";

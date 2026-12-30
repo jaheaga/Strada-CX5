@@ -612,6 +612,7 @@ public class Obd {
             elm.protocol(prefs(app).getString("obd_protocol", "auto"));
             elm.noReset = addr.equals(prefs(app).getString("obd_noreset", ""));
             try {
+                CarProfile.ended(app);   // fork: aunque el ciclo anterior se haya quedado colgado sin avisar
                 elm.open(addr);
                 if (!alive(g)) break;       // se conectó tarde: ya hay otro ciclo
                 adapterInfo = elm.version + " · " + elm.protocol;
@@ -636,7 +637,10 @@ public class Obd {
                 wasLive = true;
                 liveAt = android.os.SystemClock.elapsedRealtime();
                 changed();
-                try { vin = elm.vin(); } catch (Throwable ignored) { }
+                String read = null;     // fork: si falla la lectura, no vale el del carro de antes
+                try { read = elm.vin(); } catch (Throwable ignored) { }
+                vin = read;
+                if (!"demo".equals(addr)) CarProfile.heard(app, read);   // fork: solo la marca
                 poll(g);
             } catch (Throwable t) {
                 if (!alive(g)) break;
@@ -677,6 +681,7 @@ public class Obd {
                 changed();
             } finally {
                 elm.close();
+                if (g == gen) CarProfile.ended(app);   // fork: el próximo puede estar en otro carro
             }
             if (!alive(g)) break;
             beat();
@@ -725,7 +730,7 @@ public class Obd {
             long t0 = System.currentTimeMillis();
             if (scanRequested) { scanRequested = false; doScan(); }
             if (freezeRequested) { freezeRequested = false; readFreeze(); }
-            Cx5Scan.poll(app, elm);   // fork
+            CarScan.poll(app, elm);   // fork
             int got = 0;
             boolean grouped = elm.multi;
             if (grouped) got = readGrouped(round);
@@ -767,7 +772,7 @@ public class Obd {
             }
             if (empty >= 3) { status = LIVE; statusMsg = "Conectado"; }
             empty = 0;
-            if (app != null) Cx5Gearbox.poll(app, elm);   // fork
+            if (app != null) MazdaGearbox.poll(app, elm);   // fork
             evaluate();
             if (clearRequested) {
                 clearRequested = false;
@@ -829,7 +834,7 @@ public class Obd {
 
     /** El viaje que iba (si el auto se apagó hace menos de {@link #TRIP_GAP_MS}, sigue; si no, empieza de cero). */
     private static void tripLoad() {
-        try { if (Cx5Car.present(app)) tripGap = 3 * 60000L; } catch (Throwable ignored) { }
+        try { if (CarProfile.has(app, CarProfile.CAN)) tripGap = 3 * 60000L; } catch (Throwable ignored) { }
         synchronized (TRIP) {
             SharedPreferences p = prefs(app);
             long t = p.getLong("obd_trip_t", 0), now = System.currentTimeMillis();

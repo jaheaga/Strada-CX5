@@ -209,7 +209,8 @@ for MODO in oscuro claro; do
   hook ajustes:9 3; pagina "$MODO: Sistema llama a la app por su nombre" "Launcher predeterminado|Abrir StradaAuto al encender" "StradaOS ✓|Abrir StradaOS"
   # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
   FILAS="Estado y consumo|Revisión con escáner|Avisos por voz"; VOLVER="‹  Tu vehículo"
-  hook ajustes:1 4; foto $MODO-vehiculo 0; pagina "$MODO: «Tu vehículo» trae las tres páginas del carro" "$FILAS" "CX-5|‹"
+  hook ajustes:1 4; foto $MODO-vehiculo 0; pagina "$MODO: «Tu vehículo» trae las tres páginas del carro" "$FILAS|Ajustes del carro|Sonido" "Mi CX-5|‹"
+  pagina "$MODO: reconoce el CX-5 por su caja" "Vehículo|Automático|Se reconoció solo: Mazda CX-5" "No se reconoció"
   texto "Estado y consumo"; foto $MODO-vehiculo-estado 0; pagina "$MODO: Estado y consumo" "$VOLVER|Consumo promedio|Unidad de consumo" "Escáner OBD-II|Monitor del motor|Probar la voz"
   adb shell input keyevent BACK; sleep 3; foto $MODO-vehiculo-atras 0; pagina "$MODO: Atrás vuelve a «Tu vehículo»" "$FILAS" "‹"
   texto "Revisión con escáner"; foto $MODO-vehiculo-escaner 0; pagina "$MODO: Revisión con escáner" "$VOLVER|Fallas de todo el carro|Presión de llantas" "Escáner OBD-II|Monitor del motor|Unidad de consumo"
@@ -270,6 +271,38 @@ sim marcha 1 2; tema reversa 'sabida=1, reversa=1' "la reversa puesta se cuenta"
 adb shell input keyevent 223; sleep 4; sim marcha 0 1; tema reversa 'sabida=0, reversa=0' "un aviso atrasado con la pantalla apagada no se cree" | tee -a "$R"; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 4; tema reversa 'sabida=0, reversa=0' "tras apagar la pantalla, la reversa no se sabe" | tee -a "$R"
 adb shell content query --uri content://$P.tema/otra 2>&1 | grep -q 'Row:' && echo "FALLA | el tema entrega algo más" | tee -a "$R"
 vivo "pantalla apagada y encendida"
+# Una unidad sin caja CAN: no se reconoce el carro, no se le manda nada y solo se ve lo que hay. «al carro» lo anota la unidad simulada
+reinicia() { adb shell am force-stop $P; sleep 1; [ -n "$1" ] && adb shell settings put system MCUID $1 || adb shell settings delete system MCUID >/dev/null; adb shell am start -n $A >/dev/null; sleep 14; }
+cuadros() { local e; adb logcat -c; hook tarjeta-carro 2; e=$(adb logcat -d -s Cx5Car:I | tr -d '\r' | grep 'tarjeta en pantalla: ' | tail -1 | sed 's/.*en pantalla: //'); echo "$e" | grep -qE "$1" && ! echo "$e" | grep -qE 'vacío|Puertas|Luces' && echo "BIEN  | $2 | $e" || echo "FALLA | $2 | $e (se esperaba $1)"; }
+escoge() { hook ajustes:1 4; texto "Vehículo" 2; texto "$1" 4; }
+nada() { local e; e=$(tail -n +$DESDE "$OUT/registro.txt" | grep -c 'al carro'); [ "$e" = 0 ] && echo "BIEN  | $1 | nada" || echo "FALLA | $1 | $e envíos"; }
+grep -q 'al carro 0x84' "$OUT/registro.txt" && echo "BIEN  | con la caja 558 sí se anotan las órdenes al carro" >> "$R" || echo "FALLA | la unidad simulada no anota las órdenes al carro" >> "$R"
+hook barra:$B 6; reinicia; DESDE=$(($(wc -l < "$OUT/registro.txt")+1))
+foto sin-caja-inicio 0; cuadros '^foto$' "sin caja: el inicio lleva la foto del carro, como en StradaOS" | tee -a "$R"
+SOBRA="Revisión con escáner|Avisos por voz|Ajustes del carro|Sonido|Se reconoció solo"
+hook ajustes:1 4; foto sin-caja-vehiculo 0; pagina "sin caja: «Tu vehículo» solo trae lo que hay" "Vehículo|Automático|No se reconoció solo|Estado y consumo" "$SOBRA"
+for p in 13 14; do hook ajustes:$p 4; pagina "sin caja: la página $p no se abre" "Estado y consumo" "$SOBRA|Bose|Bloqueo"; done
+hook fallas 4; pagina "sin caja: no hay revisión de computadores" "Estado y consumo" "Fallas de todo el carro"
+for C in "Renault Logan" "Mazda CX-5" "Otro"; do
+  escoge "$C"; foto "sin-caja-${C// /-}" 0; pagina "a mano, $C: los menús siguen sin aparecer" "$C|No se reconoció solo|Estado y consumo" "$SOBRA"
+  hook ajustes:12 4; foto "sin-caja-${C// /-}-estado" 0; pagina "a mano, $C: Estado y consumo sin datos del carro" "Consumo de este viaje|Unidad de consumo" "Consumo promedio|Puertas y baúl|Conexión con el carro"
+  hook video-vel:0 2; hook carro:0,3,0 3; hook ajustes:0 3; sim puertas 128 2
+  [ "$C" = Otro ] && Q='^foto$' || Q='Distancia del viaje: .*Tiempo de viaje: .*Velocidad promedio: .*Mantenimientos: [A-Z]'
+  cuadros "$Q" "a mano, $C: la tarjeta del inicio sin huecos" | tee -a "$R"; foto "sin-caja-${C// /-}-inicio" 0; sim puertas 0; hook video-vel:x 1
+  vivo "a mano, $C"
+done
+escoge "Renault Logan"; hook tema:claro 7; foto sin-caja-logan-claro 0; hook diseno:letra-3 6; foto sin-caja-logan-letra 0; cuadros 'Mantenimientos: [A-Z]' "Logan con la letra grande" | tee -a "$R"; hook diseno:letra-1 6
+nada "sin la caja 558 no salió nada hacia el carro, ni escogiendo el CX-5 a mano" | tee -a "$R"
+# otra vez el CX-5, con el Logan todavía escogido: manda la caja
+DESDE=$(($(wc -l < "$OUT/registro.txt")+1)); reinicia 558; hook ajustes:1 4; foto de-vuelta-cx5 0; pagina "con la caja, el CX-5 vuelve completo" "$FILAS|Ajustes del carro|Sonido|Se reconoció solo: Mazda CX-5" "No se reconoció"
+tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | con la caja vuelve a preguntarle al carro" >> "$R" || echo "FALLA | con la caja no le preguntó al carro" >> "$R"
+escoge "Automático"; vivo "perfil del carro"
+# el escáner quedó en el carro de al lado (VIN inventado de un Renault): se frena, se dice por qué y hay cómo volver
+CONFLICTO="no coinciden|Este es mi carro"
+hook vin:9FBXX00X0X0000001 5; hook ajustes:1 4; foto escaner-ajeno 0; pagina "el VIN dice otra marca: lo dice y ofrece volver" "$CONFLICTO" "Ajustes del carro|Revisión con escáner"
+DESDE=$(($(wc -l < "$OUT/registro.txt")+1)); texto "Este es mi carro" 6; foto escaner-ajeno-vuelve 0; pagina "«Este es mi carro» devuelve los menús" "$FILAS|Ajustes del carro|Sonido|Se reconoció solo: Mazda CX-5" "$CONFLICTO"
+tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | y le pregunta al carro enseguida" >> "$R" || echo "FALLA | al volver no le preguntó al carro" >> "$R"
+hook ajustes:0 3
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"

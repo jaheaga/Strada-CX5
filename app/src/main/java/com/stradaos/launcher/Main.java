@@ -509,7 +509,7 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
-        cx5Settings.cancelScan();
+        carInfo.cancelScan();
         if (winSeen != null) winSeen.stop();
         carLinks.stop();
         try { stopGps(); } catch (Throwable ignored) { }   // 2.47.2: onPause ya no lo apaga al instante
@@ -523,7 +523,7 @@ public class Main extends Activity {
             try { if (o1 != null) cres.unregisterContentObserver(o1); } catch (Throwable ignored) { }
             try { if (o2 != null) cres.unregisterContentObserver(o2); } catch (Throwable ignored) { }
         }}, "StradaObsOff").start();
-        h.removeCallbacks(cx5Card.aaCx5Tick);
+        h.removeCallbacks(carCardData.aaCx5Tick);
         h.removeCallbacks(updTick);
         WinCorners.hide();
         h.removeCallbacks(themeRecheck);
@@ -580,8 +580,8 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, 4000);
         h.removeCallbacks(updTick);
         h.postDelayed(updTick, 20000);
-        h.removeCallbacks(cx5Card.aaCx5Tick);
-        h.postDelayed(cx5Card.aaCx5Tick, 1500);
+        h.removeCallbacks(carCardData.aaCx5Tick);
+        h.postDelayed(carCardData.aaCx5Tick, 1500);
         updateClock();
         refreshStates();
         startGps();
@@ -797,7 +797,7 @@ public class Main extends Activity {
 
     private void pauseAll() {
         h.removeCallbacks(updTick);
-        h.removeCallbacks(cx5Card.aaCx5Tick);
+        h.removeCallbacks(carCardData.aaCx5Tick);
         resumed = false;
         front = false;
         if (videoCard != null) videoCard.onPause();
@@ -949,6 +949,7 @@ public class Main extends Activity {
                 else if ("al-encender".equals(v)) runBootApp(300);
                 else if ("obd-demo".equals(v)) obdDialogs().choose("demo", I18n.t("Auto simulado"));
                 else if (v.startsWith("obd-repite:")) Elm.Demo.repeat = v.endsWith("1");   // fork: el escáner repite lo último
+                else if (v.startsWith("vin:")) CarProfile.heard(Main.this, v.substring(4));   // fork: uno inventado, como si lo leyera el escáner
                 else if ("obd-off".equals(v)) obdDialogs().turnOff();
                 else if ("obd-matar".equals(v)) ObdService.stop(Main.this);          // como la radio que cierra servicios
                 else if ("obd-colgar".equals(v)) { Obd.testHang = true; obdDialogs().reconnect(); }
@@ -1450,12 +1451,13 @@ public class Main extends Activity {
                 else if (v.startsWith("bt-probar:")) { prefs.edit().putString("btaudio", v.substring(10)).apply(); openBtAudioApp(true); }
                 else if ("clima".equals(v)) showWeatherDetail();
                 else if (v.startsWith("vel:")) { float kv = Float.parseFloat(v.substring(4)); setGps(true, kv); }
-                else if ("fallas".equals(v)) { CarPages.open(Main.this, CarPages.SCAN); cx5Settings.carFaults(); }
+                else if ("fallas".equals(v)) { CarPages.open(Main.this, CarPages.SCAN); carInfo.carFaults(); }
                 else if (v.matches("carro:[0-9]+,[0-9]+,[0-9]+")) { String[] q = v.substring(6).split(","); carSettings.carSet(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2])); }
+                else if ("tarjeta-carro".equals(v)) android.util.Log.i("Cx5Car", "tarjeta en pantalla: " + (carCardData.aaCarCard == null ? "foto" : carCardData.aaCarCard.text()));
                 else if (v.startsWith("carro-ver:")) {   // lo que dice la página de esa opción
                     String[] q = v.substring(10).split(",");
                     int g = Integer.parseInt(q[0]), k = Integer.parseInt(q[1]);
-                    android.util.Log.i("Cx5Car", "opción en pantalla: " + Cx5Options.choice(g, k) + "|" + CarSets.note(g, k));
+                    android.util.Log.i("Cx5Car", "opción en pantalla: " + MazdaOptions.choice(g, k) + "|" + CarSets.note(g, k));
                 }
                 else if (v.startsWith("barra:")) {   // barra:fn:radio,fn:files=Documentos,app:paquete/Actividad
                     List<String[]> l = new ArrayList<String[]>();
@@ -2748,7 +2750,7 @@ public class Main extends Activity {
     }
 
     /** Fork: también se cuenta para el viaje de la tarjeta del carro, aunque no haya mantenimientos por kilómetros. */
-    private boolean odoOrTrip() { return odoNeeded() || premium && Prem.aauto() && cx5Card.aaCarCard != null; }
+    private boolean odoOrTrip() { return odoNeeded() || premium && Prem.aauto() && carCardData.aaCarCard != null; }
 
     /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
     private void odoAdd(float d) {
@@ -5373,7 +5375,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
-        cx5Card.aaCarCard = null; aautoDock.aaMapIv = null; aautoDock.aaMapTv = null; aautoDock.aaMapHit = null; aautoDock.aaRailList = null; sourcePicker.aaSrc = null; aautoDock.aaRailClock = null; aautoWx.clear();   // fork
+        carCardData.aaCarCard = null; aautoDock.aaMapIv = null; aautoDock.aaMapTv = null; aautoDock.aaMapHit = null; aautoDock.aaRailList = null; sourcePicker.aaSrc = null; aautoDock.aaRailClock = null; aautoWx.clear();   // fork
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.aauto()) { buildAauto(); setGps(false, 0); return; }
         if (Prem.halo()) { buildHalo(); setGps(false, 0); return; }
@@ -13380,7 +13382,7 @@ public class Main extends Activity {
         if (showPlayer) aautoMedia.buildAautoMedia(aautoLayout.aaPlX, aautoLayout.aaPlY, aautoLayout.aaPlW, aautoLayout.aaPlH);
         else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
         if (showCar && aautoLayout.aaSpW > 0) {
-            if (Cx5Car.present(this) && !vertical) cx5Card.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
+            if (CarProfile.card(this) && !vertical) carCardData.buildAautoCx5(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);   // fork: los datos del carro
             else aautoCar.buildAautoCar(aautoLayout.aaSpX, aautoLayout.aaSpY, aautoLayout.aaSpW, aautoLayout.aaSpH);
         }
         aautoWx.aaWxLook();
@@ -16003,7 +16005,7 @@ public class Main extends Activity {
     private float speedSim = Float.NaN;   // solo el gancho de prueba «vel-alerta» (StradaOS Prueba)
 
     private void showSpeed() {
-        if (Cx5Car.doors >= 0) Cx5Alerts.check(this, prefs, currentKmh());
+        if (MazdaCar.doors >= 0) CarAlerts.check(this, prefs, currentKmh());
         float ob = obdKmh();
         boolean fromObd = !Float.isNaN(ob);
         speedFromObd = fromObd;
@@ -18277,6 +18279,7 @@ public class Main extends Activity {
     private void showSettings0(int cat) {
         if (cat == 0) { closeSettings(); return; }
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
+        if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;
         Obd.removeListener(obdSettingsL);
         obdLive.clear();
@@ -18325,7 +18328,7 @@ public class Main extends Activity {
         side.addView(brand);
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if ((i == C_SOUND || i == C_CAR) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
+            if (!CarPages.category(this, i)) continue;   // fork: solo si el carro la tiene
             final int idx = i;
             boolean sel = i == cat;
             String grp = catGroup(i);
@@ -18417,7 +18420,7 @@ public class Main extends Activity {
         final View[] chosen = new View[1];
         for (int k = 0; k < CAT_ORDER.length; k++) {
             final int i = CAT_ORDER[k];
-            if ((i == C_SOUND || i == C_CAR) && !Cx5Car.present(this)) continue;   // fork: solo en el Mazda
+            if (!CarPages.category(this, i)) continue;   // fork: solo si el carro la tiene
             final int idx = i;
             boolean sel = i == cat;
             LinearLayout it = new LinearLayout(this);
@@ -18651,10 +18654,10 @@ public class Main extends Activity {
     }
 
     // ── fork: lo del carro y del tema Aauto, cada cosa en su archivo ──
-    final Cx5Settings cx5Settings = new Cx5Settings(this);
+    final CarInfo carInfo = new CarInfo(this);
     final CarSettings carSettings = new CarSettings(this);
     final SoundSettings soundSettings = new SoundSettings(this);
-    final Cx5Card cx5Card = new Cx5Card(this);
+    final CarCardData carCardData = new CarCardData(this);
     final RadioCard radioCard = new RadioCard(this);
     final SourcePicker sourcePicker = new SourcePicker(this);
     final DockList dockList = new DockList(this);
@@ -18748,7 +18751,7 @@ public class Main extends Activity {
     }
 
     /** Fila que muestra la opción elegida y abre una lista para cambiarla (cuando las opciones no caben en botones). */
-    private void choice(LinearLayout card, final String title, String sub, final String[] opts, final int sel, final IntCb cb) {
+    void choice(LinearLayout card, final String title, String sub, final String[] opts, final int sel, final IntCb cb) {
         row(card, title, sub, I18n.t(opts[Math.max(0, Math.min(opts.length - 1, sel))]), new Runnable() { public void run() {
             String[] tr = new String[opts.length];
             for (int i = 0; i < opts.length; i++) tr[i] = I18n.t(opts[i]);
