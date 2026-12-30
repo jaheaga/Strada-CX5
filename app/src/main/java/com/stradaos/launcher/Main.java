@@ -23911,7 +23911,7 @@ public class Main extends Activity {
             int nc = Obd.dtcs.size();
             for (String x : Obd.pending) if (!Obd.dtcs.contains(x)) nc++;
             LinearLayout dg = section(body, "Diagnóstico");
-            row(dg, "Alertas", "Qué vigila StradaOS y cuándo avisa por voz",
+            row(dg, "Alertas", "Qué vigila StradaOS y cuándo avisa",
                 al.isEmpty() ? I18n.t("Todo normal") : I18n.t(al.size() == 1 ? "1 activa" : al.size() + " activas"), obdGo("obd_alerts"));
             row(dg, "Códigos de falla", "Qué significan y qué hacer; borrarlos con el motor apagado",
                 nc == 0 ? I18n.t(Obd.lastDtcCheck > 0 ? "Ninguno" : "—") : String.valueOf(nc), obdGo("obd_codes"));
@@ -23957,7 +23957,7 @@ public class Main extends Activity {
             for (final Obd.Alert a : al) row(now, a.title(), a.advice(), I18n.t(a.level == Obd.CRIT ? "Alerta" : "Aviso"),
                 new Runnable() { public void run() { d.showAlert(a); } });
             LinearLayout av = section(body, "Avisos");
-            toggle(av, "Avisos por voz", "Habla aunque estés en Waze o con música", prefs.getBoolean("obd_voice", true), new IntCb() { public void on(int i) {
+            toggle(av, "Sonido de las alertas", "Voz y pitido. Apagado, solo se ven en la pantalla", ObdCalma.sound(prefs), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("obd_voice", i == 1).apply(); Obd.reloadPrefs(Main.this); showSettings(C_VEHICLE); }});
             toggle(av, "Abrir el panel con una alerta grave", "Por ejemplo, el motor muy caliente o la batería que no carga",
                 prefs.getBoolean("obd_panel_auto", true), new IntCb() { public void on(int i) {
@@ -23965,7 +23965,7 @@ public class Main extends Activity {
             toggle(av, "Subida rápida del refrigerante", "Más de 4 °C por minuto con el motor caliente",
                 prefs.getBoolean("obd_alert_coolant_rise", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("obd_alert_coolant_rise", i == 1).apply(); Obd.reloadPrefs(Main.this); showSettings(C_VEHICLE); }});
-            toggle(av, "Códigos de falla nuevos (aviso por voz)", null,
+            toggle(av, "Avisar de códigos de falla nuevos", null,
                 prefs.getBoolean("obd_alert_dtc", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("obd_alert_dtc", i == 1).apply(); Obd.reloadPrefs(Main.this); showSettings(C_VEHICLE); }});
             LinearLayout th = section(body, "Cuándo avisa cada dato");

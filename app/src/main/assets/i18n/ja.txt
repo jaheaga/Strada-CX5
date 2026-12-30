@@ -1280,6 +1280,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	負荷を下げてください。低いギアを使い、エアコンを切り、電動ファンが作動するか確認してください。
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	オルタネーターが過充電しており、バッテリーを損傷するおそれがあります。早めに点検してください。
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	オルタネーターが十分に充電できていません。不要なもの（エアコン、追加ライト）を切り、バッテリーが上がる前に整備工場へ行ってください。ベルトも確認してください。
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	バッテリーが数分間充電されていません。不要なものを切り、都合のよいときに点検してください。
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	速度を落とすか、高いギアを使ってください。下り坂ではレッドゾーンに入らないようエンジンブレーキを使ってください。
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	エンジンが高負荷の状態が続いています。長い上り坂では低いギアを使い、エンジンとトランスミッションを休ませてください。
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	エンジンに入る空気が熱すぎるため、出力が低下します。停車中なら、空気が流れるよう少し走行してください。
@@ -1343,6 +1344,7 @@ Mi vehículo (para la IA)	自分の車両（AI用）
 Inteligencia artificial	人工知能
 Sin configurar	未設定
 Avisos por voz	音声通知
+Sonido de las alertas	通知音
 Sí	はい
 Encender el monitor al iniciar StradaOS	StradaOS起動時にモニターをオンにする
 Registro de la conexión	接続ログ
@@ -1412,7 +1414,7 @@ Preguntar a la IA	AIに質問
 Ajustar esta alerta	この警告を調整
 Alertas a vigilar	監視する警告
 Subida rápida del refrigerante	冷却水温の急上昇
-Códigos de falla nuevos (aviso por voz)	新しい故障コード（音声通知）
+Avisar de códigos de falla nuevos	新しい故障コードを知らせる
 aviso	警告
 alerta	アラート
 bajo	低い
@@ -1543,7 +1545,7 @@ Estado	状態
 Abrir el panel del vehículo	車両パネルを開く
 Medidores, alertas y códigos encima del tema que tengas	使用中のテーマの上にメーター、警告、コードを表示
 Diagnóstico	診断
-Qué vigila StradaOS y cuándo avisa por voz	StradaOSが監視する項目と、音声で知らせるタイミング
+Qué vigila StradaOS y cuándo avisa	StradaOSが監視する項目と知らせるタイミング
 Todo normal	すべて正常
 Qué significan y qué hacer; borrarlos con el motor apagado	意味と対処法。消去はエンジン停止時に
 Cada dato que entrega tu auto, con gráficos	車が提供するすべてのデータをグラフで表示
@@ -1562,7 +1564,7 @@ Todo normal por ahora	今のところすべて正常
 Alerta	警告
 Aviso	注意
 Avisos	お知らせ
-Habla aunque estés en Waze o con música	Waze使用中や音楽再生中でも音声で知らせます
+Voz y pitido. Apagado, solo se ven en la pantalla	音声とビープ音。オフのときは画面表示のみ
 Abrir el panel con una alerta grave	重大な警告でパネルを開く
 Por ejemplo, el motor muy caliente o la batería que no carga	例：エンジンの過熱やバッテリーが充電されない場合
 Más de 4 °C por minuto con el motor caliente	エンジンが温まった状態で1分あたり4 °C超の上昇

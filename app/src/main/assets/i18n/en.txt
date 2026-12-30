@@ -1280,6 +1280,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Ease off: use a lower gear, turn off the A/C and check that the radiator fan turns on.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	The alternator is overcharging and may damage the battery. Have it checked soon.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	The alternator isn't charging properly: turn off what you don't need (A/C, extra lights) and get to a garage before the battery runs flat. Check the belt.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	The battery hasn't been charging for several minutes. Turn off what you don't need and have it checked when you can.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Slow down or use a higher gear. On descents, engine-brake without entering the red zone.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	The engine has been at full load for a while. On long climbs use a lower gear and let the engine and transmission rest.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	The air entering the engine is very hot, so it loses power. If you're stopped, move so air can flow.
@@ -1343,6 +1344,7 @@ Mi vehículo (para la IA)	My vehicle (for the AI)
 Inteligencia artificial	Artificial intelligence
 Sin configurar	Not set up
 Avisos por voz	Voice alerts
+Sonido de las alertas	Alert sound
 Sí	Yes
 Encender el monitor al iniciar StradaOS	Start the monitor when StradaOS starts
 Registro de la conexión	Connection log
@@ -1412,7 +1414,7 @@ Preguntar a la IA	Ask the AI
 Ajustar esta alerta	Adjust this alert
 Alertas a vigilar	Alerts to watch
 Subida rápida del refrigerante	Fast coolant rise
-Códigos de falla nuevos (aviso por voz)	New trouble codes (voice alert)
+Avisar de códigos de falla nuevos	Alert me to new trouble codes
 aviso	warning
 alerta	alert
 bajo	low
@@ -1543,7 +1545,7 @@ Estado	Status
 Abrir el panel del vehículo	Open the vehicle panel
 Medidores, alertas y códigos encima del tema que tengas	Gauges, alerts and codes on top of your theme
 Diagnóstico	Diagnostics
-Qué vigila StradaOS y cuándo avisa por voz	What StradaOS watches and when it speaks up
+Qué vigila StradaOS y cuándo avisa	What StradaOS watches and when it alerts you
 Todo normal	All normal
 Qué significan y qué hacer; borrarlos con el motor apagado	What they mean and what to do; clear them with the engine off
 Cada dato que entrega tu auto, con gráficos	Every value your car provides, with charts
@@ -1562,7 +1564,7 @@ Todo normal por ahora	All normal for now
 Alerta	Alert
 Aviso	Warning
 Avisos	Notices
-Habla aunque estés en Waze o con música	Speaks even while you're in Waze or playing music
+Voz y pitido. Apagado, solo se ven en la pantalla	Voice and beep. When off, alerts only show on screen
 Abrir el panel con una alerta grave	Open the panel on a serious alert
 Por ejemplo, el motor muy caliente o la batería que no carga	For example, the engine very hot or the battery not charging
 Más de 4 °C por minuto con el motor caliente	More than 4 °C per minute with the engine warm

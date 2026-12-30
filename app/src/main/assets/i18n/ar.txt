@@ -1228,7 +1228,7 @@ Estado	الحالة
 Abrir el panel del vehículo	فتح لوحة المركبة
 Medidores, alertas y códigos encima del tema que tengas	مؤشرات وتنبيهات ورموز فوق السمة التي تستخدمها
 Diagnóstico	التشخيص
-Qué vigila StradaOS y cuándo avisa por voz	ما يراقبه StradaOS ومتى ينبّه بالصوت
+Qué vigila StradaOS y cuándo avisa	ما يراقبه StradaOS ومتى ينبّه
 Todo normal	كل شيء طبيعي
 Qué significan y qué hacer; borrarlos con el motor apagado	ما معناها وما العمل؛ امسحها والمحرك مطفأ
 Cada dato que entrega tu auto, con gráficos	كل قيمة تقدمها سيارتك، مع الرسوم البيانية
@@ -1247,7 +1247,7 @@ Todo normal por ahora	كل شيء طبيعي حتى الآن
 Alerta	تنبيه
 Aviso	تحذير
 Avisos	تحذيرات
-Habla aunque estés en Waze o con música	يتحدث حتى وأنت في Waze أو تستمع إلى الموسيقى
+Voz y pitido. Apagado, solo se ven en la pantalla	صوت ناطق وصافرة. عند إيقافه تظهر على الشاشة فقط
 Abrir el panel con una alerta grave	فتح اللوحة عند تنبيه خطير
 Por ejemplo, el motor muy caliente o la batería que no carga	مثلًا، المحرك ساخن جدًا أو البطارية لا تشحن
 Más de 4 °C por minuto con el motor caliente	أكثر من 4 °م في الدقيقة والمحرك ساخن
@@ -1355,6 +1355,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	خفف الحمل: استخدم ترسًا أدنى وأطفئ المكيف وتأكد من تشغيل مروحة الرادياتير.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	الدينامو يشحن أكثر من اللازم وقد يتلف البطارية. افحصه قريبًا.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	الدينامو لا يشحن جيدًا: أطفئ ما لا تحتاجه (المكيف، الأضواء الإضافية) وتوجّه إلى ورشة قبل أن تفرغ البطارية. افحص السير.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	البطارية لا تُشحن منذ عدة دقائق. أطفئ ما لا تحتاجه وافحصها عندما يتسنى لك.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	خفف السرعة أو استخدم ترسًا أعلى. في المنحدرات استخدم فرامل المحرك دون دخول المنطقة الحمراء.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	المحرك تحت حمل كامل منذ مدة. في الصعود الطويل استخدم ترسًا أدنى وأرح المحرك وناقل الحركة.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	الهواء الداخل إلى المحرك ساخن جدًا فيفقد قوته. إذا كنت متوقفًا، انتقل إلى مكان يجري فيه الهواء.
@@ -1405,6 +1406,7 @@ Escáner	الماسح
 Inteligencia artificial	الذكاء الاصطناعي
 Sin configurar	غير مُعد
 Avisos por voz	التنبيهات الصوتية
+Sonido de las alertas	صوت التنبيهات
 Sí	نعم
 Registro de la conexión	سجل الاتصال
 Ajustes del vehículo	إعدادات المركبة
@@ -1455,7 +1457,7 @@ Preguntar a la IA	اسأل الذكاء الاصطناعي
 Ajustar esta alerta	ضبط هذا التنبيه
 Alertas a vigilar	تنبيهات للمراقبة
 Subida rápida del refrigerante	ارتفاع سريع لسائل التبريد
-Códigos de falla nuevos (aviso por voz)	رموز أعطال جديدة (تنبيه صوتي)
+Avisar de códigos de falla nuevos	التنبيه إلى رموز الأعطال الجديدة
 aviso	تحذير
 alerta	تنبيه
 bajo	منخفض

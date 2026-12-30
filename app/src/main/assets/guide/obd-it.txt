@@ -41,7 +41,7 @@ Sotto ci sono tre dati piccoli (per esempio velocità, carico del motore o carbu
 >> panel | Apri il pannello del veicolo
 
 == alertas | Gli avvisi e i loro limiti | Quando StradaOS avvisa e come cambiarlo
-StradaOS controlla i dati mentre guidi e avvisa sullo schermo e a voce, anche mentre usi Waze o ascolti musica.
+StradaOS controlla i dati mentre guidi e avvisa sullo schermo. Il suono è disattivato: attivalo in Avvisi → «Suono degli avvisi» per sentire un bip e la voce, anche mentre usi Waze o ascolti musica.
 - Avviso (ambra): qualcosa è fuori dal normale; per esempio, il liquido di raffreddamento sopra 100 °C.
 - Allarme (rosso): bisogna intervenire; per esempio, il liquido di raffreddamento sopra 106 °C o la batteria che non si carica. Se è attivo, il pannello si apre da solo.
 - Avvisa anche se il liquido di raffreddamento sale molto in fretta e quando compare un nuovo codice di guasto.

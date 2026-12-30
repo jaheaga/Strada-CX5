@@ -1212,7 +1212,7 @@ Estado	Állapot
 Abrir el panel del vehículo	A járműpanel megnyitása
 Medidores, alertas y códigos encima del tema que tengas	Műszerek, riasztások és kódok a témád felett
 Diagnóstico	Diagnosztika
-Qué vigila StradaOS y cuándo avisa por voz	Mit figyel a StradaOS, és mikor szól hangosan
+Qué vigila StradaOS y cuándo avisa	Mit figyel a StradaOS, és mikor figyelmeztet
 Todo normal	Minden rendben
 Qué significan y qué hacer; borrarlos con el motor apagado	Mit jelentenek és mit tegyél; leállított motornál töröld őket
 Cada dato que entrega tu auto, con gráficos	Minden adat, amit az autód ad, grafikonokkal
@@ -1231,7 +1231,7 @@ Todo normal por ahora	Egyelőre minden rendben
 Alerta	Riasztás
 Aviso	Figyelmeztetés
 Avisos	Figyelmeztetések
-Habla aunque estés en Waze o con música	Akkor is beszél, ha Waze-t használsz vagy zenét hallgatsz
+Voz y pitido. Apagado, solo se ven en la pantalla	Beszéd és sípolás. Kikapcsolva csak a kijelzőn látszanak
 Abrir el panel con una alerta grave	A panel megnyitása súlyos riasztáskor
 Por ejemplo, el motor muy caliente o la batería que no carga	Például nagyon forró motor vagy nem töltő akkumulátor
 Más de 4 °C por minuto con el motor caliente	Meleg motornál percenként több mint 4 °C
@@ -1339,6 +1339,7 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Csökkentsd a terhelést: kapcsolj vissza, kapcsold ki a klímát, és ellenőrizd, hogy bekapcsol-e a hűtőventilátor.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	A generátor túltölt, és károsíthatja az akkumulátort. Hamarosan ellenőriztesd.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	A generátor nem tölt rendesen: kapcsold ki, ami nem kell (klíma, extra lámpák), és menj szervizbe, mielőtt lemerül az akkumulátor. Ellenőrizd a szíjat.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Az akkumulátor percek óta nem töltődik. Kapcsold ki, ami nem kell, és nézesd meg, amikor tudod.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Lassíts vagy kapcsolj feljebb. Lejtőn motorféket használj a piros tartomány elérése nélkül.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	A motor egy ideje teljes terhelésen jár. Hosszú emelkedőn kapcsolj vissza, és pihentesd a motort és a váltót.
 El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	A motorba jutó levegő nagyon forró, ezért veszít a teljesítményéből. Ha állsz, állj olyan helyre, ahol jár a levegő.
@@ -1389,6 +1390,7 @@ Escáner	Szkenner
 Inteligencia artificial	Mesterséges intelligencia
 Sin configurar	Nincs beállítva
 Avisos por voz	Hangos riasztások
+Sonido de las alertas	Riasztások hangja
 Sí	Igen
 Registro de la conexión	Kapcsolatnapló
 Ajustes del vehículo	Jármű beállításai
@@ -1439,7 +1441,7 @@ Preguntar a la IA	Kérdezd az MI-t
 Ajustar esta alerta	A riasztás beállítása
 Alertas a vigilar	Figyelendő riasztások
 Subida rápida del refrigerante	A hűtőfolyadék gyors melegedése
-Códigos de falla nuevos (aviso por voz)	Új hibakódok (hangos figyelmeztetés)
+Avisar de códigos de falla nuevos	Figyelmeztetés új hibakódokra
 aviso	figyelmeztetés
 alerta	riasztás
 bajo	alacsony

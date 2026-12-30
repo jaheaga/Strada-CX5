@@ -41,7 +41,7 @@ Below are three small values (for example speed, engine load or fuel): tap them 
 >> panel | Open the vehicle panel
 
 == alertas | Alerts and their limits | When StradaOS warns you and how to change it
-StradaOS watches the data while you drive and warns you on screen and by voice, even while you're in Waze or playing music.
+StradaOS watches the data while you drive and warns you on screen. Sound comes turned off: turn it on in Alerts → «Alert sound» to get a beep and voice, even while you're in Waze or playing music.
 - Warning (amber): something is out of the ordinary; for example, coolant above 100 °C.
 - Alert (red): you need to act; for example, coolant above 106 °C or a battery that isn't charging. If enabled, the panel opens by itself.
 - It also warns you if the coolant rises very fast and when a new trouble code appears.
