@@ -1,0 +1,13 @@
+# movil.sh
+Conexión trae StradaMobile
+a un StradaMobile viejo le pide actualizarse
+al irse deja de decir conectado
+al volver se conecta solo, sin otro código
+el celular sale con su nombre y conectado
+quitado: no vuelve a conectarse
+quitado: ya no está
+si el celular cuelga sin saludar, dice que lo miren
+si el celular ya no lo conoce, dice qué hacer
+sigue abierta: StradaMobile
+uno: el celular queda conectado
+uno: el código se lee de la pantalla

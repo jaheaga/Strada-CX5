@@ -24,11 +24,11 @@ ok=len(q)==2 and len(q[0])==4 and all(abs(a-b)<=1 for a,b in zip(*q))
 print(("BIEN " if ok else "FALLA")+" | '"$1"' | mapa y ventana: "+str(q))' | tee -a "$R"; }
 # lo que se lee en la pantalla. pagina: qué se comprueba, qué debe verse (separado por |) y qué no
 ui() { adb shell rm -f /data/local/tmp/ui.xml; adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb exec-out cat /data/local/tmp/ui.xml 2>/dev/null; }
-pagina() { ui | python3 -c '
+pagina() { ui | { python3 -c '
 import re,sys
-t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in sys.argv[2:4]]
+t=re.findall(r" text=\"([^\"]+)\"",sys.stdin.read()); si,no=[[x for x in a.split("|") if x] for a in (sys.argv+[""])[2:4]]
 mal=["falta «%s»"%x for x in si if not any(x in y for y in t)]+["sobra «%s»"%x for x in no if any(x in y for y in t)]
-print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" | tee -a "$R"; }
+print(("FALLA" if mal else "BIEN ")+" | "+sys.argv[1]+" | "+(", ".join(mal) if mal else "se ve "+", ".join(si)))' "$@" || echo "FALLA | $1 | la comprobación misma se dañó"; } | tee -a "$R"; }
 # toca el renglón que dice exactamente eso
 texto() { local c; c=$(ui | python3 -c '
 import re,sys
@@ -314,6 +314,7 @@ fi
 kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
 grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
+python3 "$(dirname "$0")/comprobaciones.py" "$R" > "$OUT/faltan.txt" || echo "FALLA | no se pudo revisar la lista de comprobaciones" >> "$R"; cat "$OUT/faltan.txt" >> "$R"
 echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"
 # en rojo si algo falló o si no llegó a comprobar nada: antes salía en verde siempre
 grep -q '^BIEN' "$R" && ! grep -q '^FALLA' "$R"
