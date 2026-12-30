@@ -304,6 +304,11 @@ public class Obd {
     private static Elm elm;
     private static TextToSpeech tts;
     private static boolean ttsReady;
+    /** El motor de voz no arrancó (no hay ninguno, o aún no estaba listo): se intenta otra vez con el próximo aviso. */
+    private static boolean ttsFailed;
+    /** Lo que se iba a decir cuando se volvió a intentar: suena apenas la voz esté lista. */
+    private static String ttsText;
+    private static int ttsLevel;
     private static java.util.Locale ttsLoc;
     private static ToneGenerator tone;
     private static final HashMap<String, Long> lastSaid = new HashMap<String, Long>();
@@ -1196,12 +1201,34 @@ public class Obd {
         if (!Fyt.detect(app)) try {
             tone = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 90);
         } catch (Throwable ignored) { }
+        openVoice();
+    }
+
+    private static void openVoice() {
         try {
             tts = new TextToSpeech(app, new TextToSpeech.OnInitListener() { public void onInit(int st) {
                 ttsReady = st == TextToSpeech.SUCCESS;
-                if (ttsReady) try { tts.setLanguage(I18n.loc); ttsLoc = I18n.loc; } catch (Throwable ignored) { }
+                if (!ttsReady) synchronized (Obd.class) { ttsFailed = true; }
+                String text = ttsText;
+                ttsText = null;
+                if (!ttsReady) return;
+                try { tts.setLanguage(I18n.loc); ttsLoc = I18n.loc; } catch (Throwable ignored) { }
+                if (text != null) speak(ttsLevel, text);
             }});
-        } catch (Throwable t) { log("sin voz: " + t); }
+        } catch (Throwable t) { synchronized (Obd.class) { ttsFailed = true; } log("sin voz: " + t); }
+    }
+
+    /** true una sola vez por falla: avisan desde varios hilos y basta un intento. */
+    private static synchronized boolean voiceFailed() { boolean f = ttsFailed; ttsFailed = false; return f; }
+
+    /** Instalaron o activaron la voz con StradaOS abierta: antes no hablaba hasta reiniciarla. */
+    private static void retryVoice(final int level, final String text) {
+        ui.post(new Runnable() { public void run() {
+            try { if (tts != null) tts.shutdown(); } catch (Throwable ignored) { }
+            ttsText = text;
+            ttsLevel = level;
+            openVoice();
+        } });
     }
 
     /** Avisa con tono y voz, sin repetir la misma alerta muy seguido (críticas cada 20 s, el resto cada 2 min). */
@@ -1219,7 +1246,13 @@ public class Obd {
             final int kind = level == CRIT ? Beep.TWO : Beep.ONE, ms = level == CRIT ? 600 : 300;
             new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { Beep.play(app, kind, ms); } });
         }
-        if (app == null || !prefs(app).getBoolean("obd_voice", true) || tts == null || !ttsReady) return;
+        if (app == null || !prefs(app).getBoolean("obd_voice", true)) return;
+        if (voiceFailed()) { retryVoice(level, text); return; }
+        speak(level, text);
+    }
+
+    private static void speak(int level, String text) {
+        if (tts == null || !ttsReady) return;
         try {
             // la voz toma el idioma de StradaOS de ahora: si el usuario cambió de idioma, leía los números en el anterior
             if (!I18n.loc.equals(ttsLoc)) { ttsLoc = I18n.loc; tts.setLanguage(I18n.loc); }

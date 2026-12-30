@@ -155,6 +155,7 @@ public class Nav {
     private static TextToSpeech tts;
     private static boolean ttsReady;
     private static String ttsLang;
+    private static int ttsTry;
     private static AudioManager duckAm;
     private static boolean hasAudioFocus;
     private static int speakSeq;
@@ -2493,10 +2494,12 @@ public class Nav {
             if (tts == null || !I18n.lang.equals(ttsLang)) {
                 shutdownTts();
                 ttsLang = I18n.lang;
+                final int id = ++ttsTry;
                 tts = new TextToSpeech(app, new TextToSpeech.OnInitListener() {
                     public void onInit(final int status) {
                         Runnable initTask = new Runnable() {
                             public void run() {
+                                if (id != ttsTry) return;   // contestó uno anterior (cambió el idioma): ya hay otro
                                 if (status == TextToSpeech.SUCCESS && tts != null) {
                                     try {
                                         int res = tts.setLanguage(I18n.loc);
@@ -2515,7 +2518,7 @@ public class Nav {
                                     } catch (Throwable ignored) { }
                                     ttsReady = true;
                                     doSpeak(app, text);
-                                }
+                                } else shutdownTts();   // sin voz: se intenta otra vez con la próxima indicación, por si la instalan
                             }
                         };
                         if (tts != null) initTask.run();
