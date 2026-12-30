@@ -67,6 +67,14 @@ final class CarTrip {
         p.edit().putFloat("car_trip_m", (float) m).putLong("car_trip_ms", ms).putLong("car_trip_at", System.currentTimeMillis()).apply();
     }
 
+    /** Se apaga el carro: lo de los últimos segundos, sin esperar. La hora es la de lo último que anduvo, no la de ahora. */
+    static void save(SharedPreferences p) {
+        SharedPreferences.Editor e = p.edit();
+        if (movedAt != Long.MIN_VALUE)
+            e.putFloat("car_trip_m", (float) m).putLong("car_trip_ms", ms).putLong("car_trip_at", System.currentTimeMillis() - (SystemClock.elapsedRealtime() - movedAt));
+        e.commit();
+    }
+
     private static boolean moving(float meters, long gap) {
         float kmh = meters * 3600f / gap;
         return kmh >= MOVING && kmh <= IMPOSSIBLE;

@@ -29,7 +29,7 @@ final class MovilEstado {
         if (id == null) { to = null; return; }            // sin celular no se sigue mirando
         // cada cosa por su lado: un dato raro no puede cerrar la app ni dejar de contar lo demás
         try {
-            if (!id.equals(to)) { to = id; state = song = ""; trips(false); loan(); }
+            if (!id.equals(to)) { to = id; state = song = ""; trips(MovilViajes.still()); loan(); }   // lo que no alcanzó a salir al apagar
             JSONObject s = state();
             if (!s.toString().equals(state)) { state = s.toString(); MovilConexion.send("estado", s.put("hora", System.currentTimeMillis()), null); }
         } catch (Throwable e) { broke("estado", e); }
@@ -49,10 +49,12 @@ final class MovilEstado {
     /** Se conectó o se fue. */
     void look() { m.h.removeCallbacks(tick); m.h.post(tick); }
 
-    private final BroadcastReceiver off = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) { bye(); } };
+    private final BroadcastReceiver off = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) {
+        if (!((android.os.PowerManager) m.getSystemService(Context.POWER_SERVICE)).isScreenOn()) bye.run();   // dormida, la unidad lo entrega al despertar
+    } };
 
     void start() {
-        m.registerReceiver(off, new IntentFilter(Intent.ACTION_SCREEN_OFF));   // al quitar el contacto, la unidad apaga la pantalla
+        m.registerReceiver(off, new IntentFilter(Intent.ACTION_SCREEN_OFF));   // al quitar el contacto, otras unidades apagan la pantalla; la Topway, ver ViajeSeguro
         look();
     }
 
@@ -62,13 +64,13 @@ final class MovilEstado {
     }
 
     /** Se apaga la pantalla: lo último que se sabe, antes de perder el Wi-Fi. */
-    private void bye() {
+    final Runnable bye = new Runnable() { public void run() {
         if (MovilConexion.connected() == null) return;
         try {
             trips(true);
             MovilConexion.send("apagando", new JSONObject().put("estado", state().put("hora", System.currentTimeMillis())), null);
         } catch (Throwable e) { Guard.log("StradaMobile, al apagar: " + e); }
-    }
+    } };
 
     // ── el carro ──
 

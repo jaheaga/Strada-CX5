@@ -12,8 +12,9 @@ final class CarLinks {
 
     private final CuidaLlamadas llamadas;
     final MovilEstado estado;      // lo que se le cuenta a StradaMobile
+    private final ViajeSeguro viaje;
 
-    CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); estado = new MovilEstado(m); }
+    CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); estado = new MovilEstado(m); viaje = new ViajeSeguro(m, estado.bye); }
 
     /** StradaAuto vuelve a estar a la vista. */
     void back() { llamadas.now(); Movil.start(m); PrestadoPage.back(m); PrestadoPage.watch(m); }
@@ -23,6 +24,7 @@ final class CarLinks {
         Movil.onChange = movil;
         Movil.screen = m;
         estado.start();
+        viaje.start();
         llamadas.start();
         MazdaCar.start(m);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { CarAlerts.check(m, m.prefs, m.currentKmh()); m.carCardData.aaCx5Paint(); } };
@@ -46,6 +48,7 @@ final class CarLinks {
     void stop() {
         llamadas.stop();
         estado.stop();
+        viaje.stop();
         if (Movil.onChange == movil) { Movil.onChange = null; Movil.screen = null; }
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
         if (CarProfile.onChange == profile) CarProfile.onChange = null;

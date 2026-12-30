@@ -16,6 +16,7 @@ final class MovilViajes {
     private MovilViajes() { }
 
     private static final int KEEP = 60;
+    private static final long STILL = 3 * 60000L;
     private static final float SHORT = 300;           // metros: mover el carro en el parqueadero no es un viaje
 
     private static SharedPreferences p;
@@ -79,6 +80,15 @@ final class MovilViajes {
             savedAt = t;
             p.edit().putString("ahora", now.toString()).apply();
         } catch (JSONException e) { now = null; }
+    }
+
+    /** Se apaga el carro: lo de los últimos segundos, sin esperar. */
+    static synchronized void save() { if (p != null && now != null) p.edit().putString("ahora", now.toString()).commit(); }
+
+    /** El que está en curso lleva rato quieto: el carro se apagó, o está parado. Si sigue andando, se manda otra vez con el mismo id. */
+    static synchronized boolean still() {
+        long d = now == null ? 0 : System.currentTimeMillis() - now.optLong("fin");
+        return d >= STILL;
     }
 
     /** Al prestar el carro y al devolverlo: lo de otro no es un viaje del dueño. */

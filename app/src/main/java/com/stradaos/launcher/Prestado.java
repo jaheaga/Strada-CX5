@@ -166,6 +166,11 @@ final class Prestado {
         p.edit().putFloat("m", (float) meters).putLong("ms", ms).putInt("trips", trips).apply();
     }
 
+    /** Se apaga el carro: lo de los últimos segundos, sin esperar. */
+    static synchronized void save() {
+        if (on && p != null) p.edit().putFloat("m", (float) meters).putLong("ms", ms).putInt("trips", trips).commit();
+    }
+
     static final class Summary { long from, to, ms; float km; int trips; }
 
     /** El resumen del último préstamo, una sola vez; null si ya se mostró. */
