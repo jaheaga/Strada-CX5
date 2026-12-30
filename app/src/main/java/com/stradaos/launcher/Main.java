@@ -7180,7 +7180,7 @@ public class Main extends Activity {
     boolean winWant, winShown, winStarted, winHeld;
     private String winLast;                 // la app que está en la ventana
     private android.graphics.Rect winSent;
-    private long winAt, winOtherAt, winTouchAt;
+    long winAt; private long winOtherAt, winTouchAt;
     private int winFails, winOpens;
     private FrameLayout winBtn;
     private boolean winBtnApp;              // qué muestra el botón: la app (estamos en nuestro mapa) o el mapa
@@ -18647,7 +18647,7 @@ public class Main extends Activity {
     final AautoPerilla aautoPerilla = new AautoPerilla(this);
     private final UpdTick updTick = new UpdTick(this);
     private final CarLinks carLinks = new CarLinks(this);
-    private final BarWatch barWatch = new BarWatch(this);
+    final BarWatch barWatch = new BarWatch(this);
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     void renderAautoWx() { aautoWx.renderAautoWx(weatherNow, weatherNow != null ? deg(weatherNow.temp) : null); }
