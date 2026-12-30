@@ -41,8 +41,8 @@ import java.io.*;import java.net.*;import java.util.*;import java.util.concurren
 import javax.crypto.*;import javax.crypto.spec.*;
 class Guard {static void log(String s){System.out.println("  "+s);}}
 public class Check {
- static int n;
- static void ok(String msg, boolean status){if(!status){new AssertionError(msg).printStackTrace();System.exit(1);}System.out.println(++n+" PASS "+msg);}
+ static int n;static Phone fono;
+ static void ok(String msg, boolean status){if(!status){new AssertionError(msg).printStackTrace();for(Map.Entry<Thread,StackTraceElement[]> t:Thread.getAllStackTraces().entrySet())if(!t.getKey().getName().matches("Reference Handler|Finalizer|Signal Dispatcher|Common-Cleaner|Notification Thread|main")){System.err.println("  hilo "+t.getKey().getName());for(StackTraceElement x:t.getValue())System.err.println("    "+x);}if(fono!=null)System.err.println("  llamadas "+fono.calls+", truco «"+fono.trick+"», últimos saludos "+fono.greetings.subList(Math.max(0,fono.greetings.size()-12),fono.greetings.size()));System.exit(1);}System.out.println(++n+" PASS "+msg);}
  interface Ask {boolean yes() throws Exception;}
  static boolean soon(Ask a) throws Exception {for(int i=0;i<900;i++){if(a.yes())return true;Thread.sleep(20);}return false;}
  static byte[] hex(String s){byte[] b=new byte[s.length()/2];for(int i=0;i<b.length;i++)b[i]=(byte)Integer.parseInt(s.substring(2*i,2*i+2),16);return b;}
@@ -105,7 +105,7 @@ public class Check {
   ph=new MovilCifra(r,r,new byte[32],false);m1[2]^=1;bad=false;try{ph.open(m1);}catch(Exception e){bad=true;}ok("a changed frame does not open",bad);
   bad=false;try{new MovilCifra(r,r,new byte[32],true).open(m2);}catch(Exception e){bad=true;}ok("our own frame sent back does not open",bad);
 
-  final Context c=new Context();final Phone p=new Phone();final Ear ear=new Ear();MovilConexion.oyente=ear;
+  final Context c=new Context();final Phone p=fono=new Phone();final Ear ear=new Ear();MovilConexion.oyente=ear;
   MovilConexion.Red red=new MovilConexion.Red(){public String puerta(){return "127.0.0.1";}public Socket enchufe(){return new Socket();}public int puerto(){return p.s.getLocalPort();}};
   MovilConexion.start(c,red,"1.5.0");Thread.sleep(300);ok("nothing runs without phones or QR",p.calls==0);
   MovilClaves.Phone o=MovilClaves.offer();String q=MovilClaves.link(o,"Strada Auto·1");
