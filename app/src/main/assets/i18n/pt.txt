@@ -1500,6 +1500,8 @@ Refrigerante alto: {}	Motor esquentando: {}
 El refrigerante sube rápido: {}	A temperatura sobe rápido: {}
 Voltaje alto: {}	Tensão alta: {}
 Voltaje bajo: {}	Tensão baixa: {}
+Batería baja con el motor apagado: {}	Bateria fraca com o motor desligado: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Ligue o motor ou desligue a tela para não descarregar a bateria.
 RPM muy altas: {}	RPM muito altas: {}
 Motor muy exigido: {}	Motor muito exigido: {}
 Aire de admisión muy caliente: {}	Ar de admissão muito quente: {}
@@ -2651,5 +2653,3 @@ Cambiar	Mudar
 Solo con el carro detenido	Só com o carro parado
 Sin velocidad del GPS: no se puede cambiar	Sem velocidade do GPS: não dá para mudar
 Balance	Balanço
-Batería baja con el motor apagado: {}	Bateria fraca com o motor desligado: {}
-Enciende el motor o apaga la pantalla para no descargarla.	Ligue o motor ou desligue a tela para não descarregar a bateria.

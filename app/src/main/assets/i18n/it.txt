@@ -1341,6 +1341,8 @@ Refrigerante alto: {}	Refrigerante alto: {}
 El refrigerante sube rápido: {}	Il refrigerante sale veloce: {}
 Voltaje alto: {}	Tensione alta: {}
 Voltaje bajo: {}	Tensione bassa: {}
+Batería baja con el motor apagado: {}	Batteria scarica a motore spento: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Avvia il motore o spegni lo schermo per non scaricare la batteria.
 RPM muy altas: {}	Giri molto alti: {}
 Motor muy exigido: {}	Motore molto sotto sforzo: {}
 Aire de admisión muy caliente: {}	Aria aspirata molto calda: {}
@@ -2648,5 +2650,3 @@ Cambiar	Cambia
 Solo con el carro detenido	Solo con l'auto ferma
 Sin velocidad del GPS: no se puede cambiar	Senza velocità GPS: non si può cambiare
 Balance	Bilanciamento
-Batería baja con el motor apagado: {}	Batteria scarica a motore spento: {}
-Enciende el motor o apaga la pantalla para no descargarla.	Avvia il motore o spegni lo schermo per non scaricare la batteria.

@@ -1325,6 +1325,8 @@ Refrigerante alto: {}	Magas hűtőfolyadék-hőmérséklet: {}
 El refrigerante sube rápido: {}	A hűtőfolyadék gyorsan melegszik: {}
 Voltaje alto: {}	Magas feszültség: {}
 Voltaje bajo: {}	Alacsony feszültség: {}
+Batería baja con el motor apagado: {}	Alacsony akkufeszültség álló motornál: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Indítsd be a motort, vagy kapcsold ki a kijelzőt, hogy ne merüljön le az akkumulátor.
 RPM muy altas: {}	Nagyon magas fordulatszám: {}
 Motor muy exigido: {}	A motor nagyon meg van terhelve: {}
 Aire de admisión muy caliente: {}	Nagyon forró beszívott levegő: {}
@@ -2633,5 +2635,3 @@ Cambiar	Módosítás
 Solo con el carro detenido	Csak álló autóval
 Sin velocidad del GPS: no se puede cambiar	Nincs GPS-sebesség: nem módosítható
 Balance	Balansz
-Batería baja con el motor apagado: {}	Alacsony akkufeszültség álló motornál: {}
-Enciende el motor o apaga la pantalla para no descargarla.	Indítsd be a motort, vagy kapcsold ki a kijelzőt, hogy ne merüljön le az akkumulátor.

@@ -1264,6 +1264,8 @@ Refrigerante alto: {}	Coolant high: {}
 El refrigerante sube rápido: {}	Coolant rising fast: {}
 Voltaje alto: {}	Voltage high: {}
 Voltaje bajo: {}	Voltage low: {}
+Batería baja con el motor apagado: {}	Battery low with the engine off: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Start the engine or turn off the screen so the battery doesn't drain.
 RPM muy altas: {}	RPM very high: {}
 Motor muy exigido: {}	Engine working very hard: {}
 Aire de admisión muy caliente: {}	Intake air very hot: {}
@@ -2652,5 +2654,3 @@ Cambiar	Change
 Solo con el carro detenido	Only with the car stopped
 Sin velocidad del GPS: no se puede cambiar	No GPS speed: it can't be changed
 Balance	Balance
-Batería baja con el motor apagado: {}	Battery low with the engine off: {}
-Enciende el motor o apaga la pantalla para no descargarla.	Start the engine or turn off the screen so the battery doesn't drain.

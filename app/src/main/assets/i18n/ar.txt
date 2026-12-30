@@ -1341,6 +1341,8 @@ Refrigerante alto: {}	سائل التبريد مرتفع: {}
 El refrigerante sube rápido: {}	سائل التبريد يرتفع بسرعة: {}
 Voltaje alto: {}	الجهد مرتفع: {}
 Voltaje bajo: {}	الجهد منخفض: {}
+Batería baja con el motor apagado: {}	البطارية ضعيفة والمحرك متوقف: {}
+Enciende el motor o apaga la pantalla para no descargarla.	شغّل المحرك أو أطفئ الشاشة حتى لا تفرغ البطارية.
 RPM muy altas: {}	دورات المحرك مرتفعة جدًا: {}
 Motor muy exigido: {}	المحرك يعمل بجهد كبير: {}
 Aire de admisión muy caliente: {}	هواء السحب ساخن جدًا: {}
@@ -2648,5 +2650,3 @@ Cambiar	تغيير
 Solo con el carro detenido	فقط والسيارة متوقفة
 Sin velocidad del GPS: no se puede cambiar	لا توجد سرعة من GPS: لا يمكن التغيير
 Balance	التوازن
-Batería baja con el motor apagado: {}	البطارية ضعيفة والمحرك متوقف: {}
-Enciende el motor o apaga la pantalla para no descargarla.	شغّل المحرك أو أطفئ الشاشة حتى لا تفرغ البطارية.
