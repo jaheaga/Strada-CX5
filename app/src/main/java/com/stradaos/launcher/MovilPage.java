@@ -18,13 +18,15 @@ final class MovilPage {
     static void rows(final Main m, LinearLayout body) {
         LinearLayout c = m.section(body, "StradaMobile");
         if (!Movil.can()) { m.row(c, "No disponible en esta pantalla", "Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo", null, null); return; }
+        Movil.check();
         String now = MovilConexion.connected();
-        if (now == null && MovilConexion.refused && !MovilClaves.all(m).isEmpty())
-            m.row(c, "El celular no aceptó esta pantalla", "Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo", null, null);
         for (final MovilClaves.Phone f : MovilClaves.all(m))
             m.row(c, name(f), f.id.equals(now) ? "Conectado" : I18n.t("La última vez:") + " " + DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, I18n.loc).format(new Date(f.last)), I18n.t("Quitar"),
                 new Runnable() { public void run() { remove(m, f); } });
         m.row(c, "Agregar un celular", "Muestra un código para leerlo con la app StradaMobile", null, new Runnable() { public void run() { pair(m); } });
+        // de último: aparece solo, y arriba correría los botones justo cuando se van a tocar
+        if (now == null && MovilConexion.refused && !MovilClaves.all(m).isEmpty())
+            m.row(c, "El celular no aceptó esta pantalla", "Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo", null, null);
     }
 
     private static String name(MovilClaves.Phone f) { return f.name.length() > 0 ? f.name : I18n.t("Celular"); }
@@ -70,7 +72,8 @@ final class MovilPage {
         final AlertDialog d = new TB(m, Main.dlg()).wide().setView(row).setNegativeButton("Cancelar", (DialogInterface.OnClickListener) null).show();
         Movil.start(m);
         m.h.post(new Runnable() { private String said = ""; public void run() {
-            if (!d.isShowing()) { MovilClaves.withdraw(); return; }
+            if (!d.isShowing() || m.isFinishing() || m.isDestroyed()) { withdraw(o); return; }
+            if (!Movil.can()) { withdraw(o); d.dismiss(); m.toast("No disponible en esta pantalla"); m.showSettings(Main.C_CONN); return; }
             if (MovilClaves.has(m, o.id)) {
                 d.dismiss();
                 m.toast("Celular emparejado");
@@ -86,6 +89,9 @@ final class MovilPage {
             m.h.postDelayed(this, 500);
         } });
     }
+
+    /** Solo el código de esta ventana: si la pantalla se rehízo, puede haber otro a la vista. */
+    private static void withdraw(MovilClaves.Phone o) { if (MovilClaves.offered() == o) MovilClaves.withdraw(); }
 
     private static TextView line(Main m, LinearLayout to, String t, float size, int color, boolean bold) {
         TextView v = m.tv(t, size, color, bold);

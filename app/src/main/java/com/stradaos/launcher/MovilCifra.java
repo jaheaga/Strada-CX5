@@ -60,7 +60,10 @@ final class MovilCifra {
         return o;
     }
 
-    private static Boolean can;
+    private static volatile Boolean can;
+
+    /** Lo que ya se sabe, sin hacer la prueba: null si todavía no. Sirve en el hilo de la pantalla. */
+    static Boolean known() { return can; }
 
     /** ¿Esta pantalla puede cifrar? Se prueba de verdad, no por la versión, y una sola vez. */
     static synchronized boolean available() { return can != null ? can : (can = works()); }

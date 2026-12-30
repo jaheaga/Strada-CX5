@@ -16,8 +16,13 @@ empareja() { hook ajustes:6 3; hook movil-qr 3; foto "movil-qr-$1" 0; QR=$(zbari
 hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; foto movil-vacio 0; pagina "Conexión trae StradaMobile" "Agregar un celular"
 empareja uno "Celular de prueba"
 adb shell input swipe 1100 600 1100 100 500; sleep 2; foto movil-conectado 0; pagina "el celular sale con su nombre y conectado" "Celular de prueba|Conectado|Quitar"
+# las claves, en la carpeta que Android no copia
+adb shell run-as $P cat no_backup/movil.json | grep -q '"k":' && ! adb shell run-as $P ls shared_prefs | grep -q '^movil'; mira $? "las claves quedan fuera de la copia de Android"
 pkill -f movil-falso.py; sleep 3; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; pagina "al irse deja de decir conectado" "Celular de prueba|La última vez" "Conectado|no aceptó"
-cuelga; sleep 40; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; foto movil-no-acepta 0; pagina "si el celular ya no lo conoce, dice qué hacer" "El celular no aceptó esta pantalla|Celular de prueba"; hook diseno:letra-3 6; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; foto movil-no-acepta-letra 0; hook diseno:letra-1 6; kill $CIERRA; sleep 1
+cuelga; sleep 40; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; foto movil-no-acepta 0; pagina "si el celular ya no lo conoce, dice qué hacer" "El celular no aceptó esta pantalla|Celular de prueba"
+# aparece solo: tiene que ir después de los botones, o los correría
+ui | python3 -c 'import re,sys; t=sys.stdin.read(); y=lambda s: int(re.search(r"text=\"%s\"[^>]*bounds=\"\[\d+,(\d+)"%s,t).group(1)); sys.exit(not y("Quitar")<y("Agregar un celular")<y("El celular no aceptó esta pantalla"))'; mira $? "ese aviso sale debajo de los botones"
+hook diseno:letra-3 6; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; foto movil-no-acepta-letra 0; hook diseno:letra-1 6; kill $CIERRA; sleep 1
 rm -f /tmp/movil.fifo; mkfifo /tmp/movil.fifo; python3 "$(dirname "$0")/movil-falso.py" "$QR" "Celular de prueba" < /tmp/movil.fifo > "$OUT/movil.txt" 2>&1 & exec 7> /tmp/movil.fifo
 espera_por 'oye hola' "$OUT/movil.txt" 70; mira $? "al volver se conecta solo, sin otro código"
 hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; texto "Celular de prueba" 3; foto movil-quitar 0; texto Quitar 4; hook ajustes:6 2; adb shell input swipe 1100 600 1100 100 500; sleep 1; pagina "quitado: ya no está" "Agregar un celular" "Celular de prueba"
@@ -27,3 +32,6 @@ adb logcat -c; hook ajustes:6 3; hook movil-qr 3; foto movil-qr-viejo 0; QR=$(zb
 foto movil-actualiza 0; avisa "Actualiza StradaMobile en el celular"; mira $? "a un StradaMobile viejo le pide actualizarse"; adb shell input keyevent BACK; sleep 1
 adb logcat -c; hook ajustes:6 3; hook movil-qr 2; pkill -f movil-falso.py; cuelga; sleep 8; foto movil-mira 0; avisa "Mira el celular"; mira $? "si el celular cuelga sin saludar, dice que lo miren"; kill $CIERRA; adb shell input keyevent BACK; sleep 1
 pkill -f movil-falso.py; exec 7>&-; vivo "StradaMobile"
+# una copia de Android de verdad, con el celular emparejado. No se cuenta: depende del emulador. Queda en copia-android.txt
+copia_android() { adb shell bmgr enable true; adb shell bmgr transport com.android.localtransport/.LocalTransport; timeout 90 adb shell bmgr backupnow $P; adb shell bmgr enable false
+  adb shell 'su 0 sh -c "for f in \$(find /data/data/com.android.localtransport /data/user_de/0/com.android.localtransport -type f 2>/dev/null | grep '$P'); do echo \"== \$f\"; tar tf \$f 2>/dev/null; done"'; }
