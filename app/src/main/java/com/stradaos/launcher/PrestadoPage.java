@@ -138,6 +138,7 @@ final class PrestadoPage {
         m.leaveDrawer();
         m.endRoute();
         CarTrip.reset(m.prefs);
+        MovilDestino.cancel();
         MovilViajes.cut();
         m.carLinks.estado.again();
         m.rebuild();

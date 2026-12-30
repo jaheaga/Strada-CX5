@@ -43,6 +43,28 @@ final class MovilDestino {
     // ── abrirlo ──
 
     private static int turn;
+    private static android.app.AlertDialog asking;
+
+    static final int WAIT = 0, GO = 1, ASK = 2, DROP = 3;
+    /** Sin saber de la reversa se espera un poco, por si llega el aviso. En reversa, después de LONG ya no se abre solo. */
+    private static final long BLIND = 15000, LONG = 180000, END = 30 * 60000L;
+
+    /**
+     * Qué hacer con un destino que lleva «waited» esperando. Nunca se abre el mapa sin saber que la reversa está quitada: puede tapar la
+     * cámara. Si no se sabe, se pregunta con una ventana de StradaAuto, que queda debajo de la cámara: quien la toca la está viendo.
+     */
+    static int next(int reverse, long waited) {
+        if (reverse == ReversaSabida.ON) return waited > END ? DROP : WAIT;
+        if (reverse == ReversaSabida.OFF) return waited > LONG ? ASK : GO;
+        return waited < BLIND ? WAIT : ASK;
+    }
+
+    /** Empezó o terminó un préstamo: lo que estaba esperando ya no va. */
+    static void cancel() {
+        turn++;
+        if (asking != null) try { asking.dismiss(); } catch (Throwable ignored) { }
+        asking = null;
+    }
 
     /** null si se va a abrir; si no, la razón. En reversa espera: nada se pone encima de la cámara. */
     static String open(final Main m, final Place p) {
@@ -50,18 +72,42 @@ final class MovilDestino {
         ComponentName cn = saved == null || "internal".equals(saved) ? null : ComponentName.unflattenFromString(saved);
         final String pkg = win != null ? win : cn != null ? cn.getPackageName() : "internal".equals(saved) ? null : m.installedOf(Main.NAV_PKGS);
         if (pkg == null && !p.point()) { if (!m.prefs.getBoolean("map_live", true)) return "sin mapa"; }
-        final int mine = ++turn;                       // si llega otro mientras se espera, vale el último
-        final long until = SystemClock.elapsedRealtime() + 180000;
-        new Runnable() { public void run() {
-            if (mine != turn || m.isFinishing() || SystemClock.elapsedRealtime() > until) return;
-            if (TwSource.reverse()) { m.h.postDelayed(this, 500); return; }
-            go(m, pkg, p);
-        } }.run();
+        cancel();                                      // si llega otro mientras se espera, vale el último
+        hold(m, pkg, p);
         return null;
     }
 
+    private static void hold(final Main m, final String pkg, final Place p) {
+        final int mine = turn;
+        final long from = SystemClock.elapsedRealtime();
+        new Runnable() { public void run() {
+            if (mine != turn || m.isFinishing() || Prestado.on(m)) return;
+            int what = next(ReversaSabida.state(), SystemClock.elapsedRealtime() - from);
+            if (what == GO) go(m, pkg, p);
+            else if (what == ASK && m.resumed) ask(m, pkg, p);
+            else if (what == DROP) Guard.log("Destino del celular: media hora en reversa, no se abrió");
+            else m.h.postDelayed(this, 500);
+        } }.run();
+    }
+
+    private static void ask(final Main m, final String pkg, final Place p) {
+        android.util.Log.i("StradaMovil", "destino: se pregunta");
+        asking = new TB(m, Main.dlg()).raw().setTitle(I18n.t("Destino del celular")).setMessage(name(p))
+            .setPositiveButton(I18n.t("Ir ahora"), new android.content.DialogInterface.OnClickListener() { public void onClick(android.content.DialogInterface d, int w) {
+                asking = null;
+                if (ReversaSabida.state() == ReversaSabida.ON) hold(m, pkg, p); else go(m, pkg, p);
+            } })
+            .setNegativeButton(I18n.t("Cancelar"), null).show();
+    }
+
+    /** Corto, para un aviso o una ventana. */
+    static String name(Place p) {
+        String s = p.title.length() > 0 ? p.title : p.text.length() > 0 ? p.text : I18n.t("un punto en el mapa");
+        return s.length() > 60 ? s.substring(0, 59).trim() + "…" : s;
+    }
+
     private static void go(Main m, String pkg, Place p) {
-        m.toast(I18n.t("Destino del celular") + ": " + (p.title.length() > 0 ? p.title : p.text.length() > 0 ? p.text : I18n.t("un punto en el mapa")));
+        m.toast(I18n.t("Destino del celular") + ": " + name(p));
         if (pkg == null) {
             if (!p.point()) { m.findPlace(p.text); return; }
             Nav.Place to = new Nav.Place();
