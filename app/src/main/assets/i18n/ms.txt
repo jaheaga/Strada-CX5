@@ -2663,3 +2663,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Kot
 Este es mi carro	Ini kereta saya
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Pengimbas membaca kereta jenama lain. Jika ia dipasang pada kereta lain, putuskan sambungannya; jika pada kereta ini, ketuk di sini
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Dikira oleh pengimbas. Untuk melaraskannya: sifarkan purata papan pemuka semasa bertolak dan, apabila tiba, ketik di sini dan tulis nilai yang dipaparkan
+Prestar el carro	Pinjamkan kereta
+Presté el carro	Saya pinjamkan kereta
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Menyembunyikan destinasi, nama, dokumen dan tetapan sehingga anda masukkan PIN
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Destinasi, nama, label, dokumen dan tetapan StradaAuto disembunyikan. Laluan dihentikan dan tempat yang dituju peminjam tidak disimpan.\n\nWaze, muzik dan aplikasi lain tidak berubah: jika ada akaun anda, ia masih kelihatan.\n\nIa tamat dengan PIN yang anda pilih sekarang. Jika terlupa, satu-satunya cara ialah memadam data StradaAuto.
+Escoger el PIN	Pilih PIN
+PIN para terminar	PIN untuk tamat
+Escoge cuatro números	Pilih empat nombor
+Escríbelo otra vez	Masukkan sekali lagi
+No coinciden. Escoge cuatro números	Tidak sepadan. Pilih empat nombor
+No se pudo empezar	Tidak dapat bermula
+El carro quedó prestado	Kereta kini dipinjamkan
+El carro está prestado	Kereta sedang dipinjamkan
+Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	Tetapan dan data peribadi pemilik disembunyikan. Ditamatkan dari telefonnya.
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Tetapan dan data peribadi pemilik disembunyikan. Ditamatkan dengan PINnya.
+Terminar con el PIN	Tamatkan dengan PIN
+PIN del dueño	PIN pemilik
+Escribe los cuatro números	Masukkan empat nombor
+Ese no es	Bukan yang itu
+Demasiados intentos. Prueba otra vez en {} min	Terlalu banyak cubaan. Cuba lagi dalam {} min
+Mientras estuvo prestado	Semasa dipinjamkan
+No se registró ningún recorrido.	Tiada perjalanan direkodkan.
+Andando	Memandu
+Viajes	Perjalanan
+Con el carro prestado no se guardan lugares	Tempat tidak disimpan semasa kereta dipinjamkan
+Carro prestado	Kereta dipinjamkan

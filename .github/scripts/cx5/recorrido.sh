@@ -300,6 +300,7 @@ hook vin:9FBXX00X0X0000001 5; hook ajustes:1 4; foto escaner-ajeno 0; pagina "el
 DESDE=$(($(wc -l < "$OUT/registro.txt")+1)); texto "Este es mi carro" 6; foto escaner-ajeno-vuelve 0; pagina "«Este es mi carro» devuelve los menús" "$FILAS|Ajustes del carro|Sonido|Se reconoció solo: Mazda CX-5" "$CONFLICTO"
 tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | y le pregunta al carro enseguida" >> "$R" || echo "FALLA | al volver no le preguntó al carro" >> "$R"
 hook ajustes:0 3
+. "$(dirname "$0")/prestado.sh"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
 adb shell "run-as $P cat files/fallos.txt" | grep 'PRUEBA copia:' | tail -1 > "$OUT/copia.txt"

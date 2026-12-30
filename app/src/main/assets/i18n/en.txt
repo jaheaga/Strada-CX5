@@ -2667,3 +2667,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	The
 Este es mi carro	This is my car
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	The scanner read a car of another make. If it is plugged into another car, disconnect it; if it is in this one, tap here
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculated by the scanner. To adjust it: reset the dashboard average when you leave and, on arrival, tap here and type what it shows
+Prestar el carro	Lend the car
+Presté el carro	I lent the car
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Hides your destinations, your name, the paperwork and the settings until you enter your PIN
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Your destinations, name, tag, paperwork and StradaAuto's settings are hidden. The route stops, and where the other driver goes isn't saved.\n\nWaze, music and other apps don't change: if they have your account, it can still be seen.\n\nIt ends with a PIN you choose now. If you forget it, the only way out is to clear StradaAuto's data.
+Escoger el PIN	Choose the PIN
+PIN para terminar	PIN to end it
+Escoge cuatro números	Choose four digits
+Escríbelo otra vez	Enter it again
+No coinciden. Escoge cuatro números	They don't match. Choose four digits
+No se pudo empezar	Couldn't start
+El carro quedó prestado	The car is now on loan
+El carro está prestado	The car is on loan
+Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	The owner's settings and personal data are hidden. It ends from their phone.
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	The owner's settings and personal data are hidden. It ends with their PIN.
+Terminar con el PIN	End with the PIN
+PIN del dueño	Owner's PIN
+Escribe los cuatro números	Enter the four digits
+Ese no es	That's not it
+Demasiados intentos. Prueba otra vez en {} min	Too many tries. Try again in {} min
+Mientras estuvo prestado	While it was on loan
+No se registró ningún recorrido.	No driving was recorded.
+Andando	Driving
+Viajes	Trips
+Con el carro prestado no se guardan lugares	Places aren't saved while the car is on loan
+Carro prestado	Car on loan

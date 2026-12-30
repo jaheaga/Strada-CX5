@@ -1,0 +1,163 @@
+package com.stradaos.launcher;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
+
+/**
+ * Fork: «Presté el carro». Mientras está puesto, StradaAuto no muestra ni guarda lo personal (destinos, nombre, etiqueta, papeles, ajustes) y
+ * TemaProvider se lo dice a StradaCaller. Termina con el PIN que se escogió al empezar, o desde el celular emparejado; nunca con un toque.
+ * Los datos no se borran ni se mueven: solo se dejan de leer. Va en su propio archivo, fuera de las copias de seguridad: restaurar
+ * una copia no lo quita ni lo pone.
+ */
+final class Prestado {
+    private Prestado() { }
+
+    static final int PIN = 4;                       // cuántos números
+    static final int FREE = 5;                      // intentos antes de tener que esperar
+    private static final long WAIT = 60000L, MAX = 60 * 60000L;
+    private static final int ROUNDS = 4000;
+
+    private static SharedPreferences p;
+    private static volatile boolean on;
+
+    private static synchronized SharedPreferences open(Context c) {
+        if (p == null && c != null) {
+            SharedPreferences f = c.getSharedPreferences("prestado", 0);
+            on = f.getBoolean("on", false);
+            meters = f.getFloat("m", 0);
+            ms = f.getLong("ms", 0);
+            trips = f.getInt("trips", 0);
+            p = f;
+        }
+        return p;
+    }
+
+    static boolean on(Context c) { open(c); return on; }
+
+    /** Para lo que solo tiene las preferencias a mano; Main lo carga al abrir. */
+    static boolean on() { return on; }
+
+    // ── empezar y terminar ──
+
+    /** pin: null solo si lo pidió el celular emparejado; entonces solo él lo termina. */
+    static synchronized boolean start(Context c, String pin) {
+        if (on(c) || pin != null && !valid(pin)) return false;
+        SharedPreferences.Editor e = p.edit().clear();
+        if (pin != null) {
+            byte[] salt = new byte[16];
+            new SecureRandom().nextBytes(salt);
+            String h = hash(pin, salt);
+            if (h == null) return false;             // sin poder guardar el PIN no se empieza: no habría cómo terminar
+            e.putString("salt", hex(salt)).putString("pin", h);
+        }
+        meters = 0; ms = 0; trips = 0;
+        if (!e.putBoolean("on", true).putLong("from", System.currentTimeMillis()).commit()) return false;
+        on = true;
+        TemaProvider.lentChanged(c);
+        return true;
+    }
+
+    static final int OK = 0, WRONG = 1, HOLD = 2;
+
+    /** Un intento con el PIN. Con HOLD no se miró: hay que esperar holdMs(). */
+    static synchronized int tryPin(Context c, String pin) {
+        if (!on(c)) return OK;
+        if (holdMs(c) > 0) return HOLD;
+        String saved = p.getString("pin", null), salt = p.getString("salt", null);
+        String h = saved == null || salt == null || !valid(pin) ? null : hash(pin, unhex(salt));
+        if (h != null && MessageDigest.isEqual(h.getBytes(), saved.getBytes())) { end(c); return OK; }
+        int bad = p.getInt("bad", 0) + 1;
+        SharedPreferences.Editor e = p.edit().putInt("bad", bad);
+        if (bad >= FREE) e.putLong("hold", Math.min(MAX, WAIT << Math.min(6, bad - FREE))).putLong("holdAt", SystemClock.elapsedRealtime());
+        e.commit();
+        return WRONG;
+    }
+
+    /** Lo que falta para poder probar otra vez. Cuenta con el reloj de encendido: cambiar la hora no sirve, y al reiniciar empieza de nuevo. */
+    static synchronized long holdMs(Context c) {
+        open(c);
+        long hold = p.getLong("hold", 0);
+        if (hold <= 0) return 0;
+        long at = p.getLong("holdAt", 0), now = SystemClock.elapsedRealtime();
+        if (now < at) { p.edit().putLong("holdAt", now).commit(); at = now; }
+        return Math.max(0, hold - (now - at));
+    }
+
+    static synchronized boolean byPhone(Context c) { return on(c) && p.getString("pin", null) == null; }
+
+    /** Termina sin PIN: solo lo llaman tryPin y, cuando exista, el celular emparejado ya identificado. */
+    static synchronized void end(Context c) {
+        if (!on(c)) return;
+        p.edit().clear()
+            .putLong("lastFrom", p.getLong("from", 0)).putLong("lastTo", System.currentTimeMillis())
+            .putFloat("lastM", (float) meters).putLong("lastMs", ms).putInt("lastTrips", trips).putBoolean("lastNew", true).commit();
+        on = false;
+        TemaProvider.lentChanged(c);
+    }
+
+    // ── cuánto anduvo ──
+
+    private static double meters;      // del préstamo en curso
+    private static long ms, savedAt;
+    private static int trips;
+
+    /** Un tramo, contado con lo mismo que el viaje de la tarjeta. */
+    static synchronized void rode(float m, long time, boolean newTrip) {
+        if (!on || p == null) return;
+        boolean first = trips == 0;
+        if (first || newTrip) trips++;
+        if (m > 0) meters += m;
+        if (time > 0) ms += time;
+        long now = SystemClock.elapsedRealtime();
+        if (!first && !newTrip && now - savedAt < 20000) return;   // si se corta la corriente se pierden 20 s, no el viaje
+        savedAt = now;
+        p.edit().putFloat("m", (float) meters).putLong("ms", ms).putInt("trips", trips).apply();
+    }
+
+    static final class Summary { long from, to, ms; float km; int trips; }
+
+    /** El resumen del último préstamo, una sola vez; null si ya se mostró. */
+    static synchronized Summary takeSummary(Context c) {
+        open(c);
+        if (on || !p.getBoolean("lastNew", false)) return null;
+        p.edit().putBoolean("lastNew", false).apply();
+        Summary s = new Summary();
+        s.from = p.getLong("lastFrom", 0); s.to = p.getLong("lastTo", 0);
+        s.km = p.getFloat("lastM", 0) / 1000; s.ms = p.getLong("lastMs", 0); s.trips = p.getInt("lastTrips", 0);
+        return s;
+    }
+
+    // ── lo personal que está en las preferencias ──
+
+    static String name(SharedPreferences main) { return on ? "" : main.getString("user_name", "").trim(); }
+    static String tag(SharedPreferences main) { return on ? "" : main.getString("car_tag", "").trim(); }
+
+    // ── el PIN ──
+
+    static boolean valid(String pin) { return pin != null && pin.matches("[0-9]{" + PIN + "}"); }
+
+    private static String hash(String pin, byte[] salt) {
+        try {
+            return hex(SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1").generateSecret(new PBEKeySpec(pin.toCharArray(), salt, ROUNDS, 160)).getEncoded());
+        } catch (Exception e) { Guard.log("Prestado: " + e); return null; }
+    }
+
+    private static String hex(byte[] b) {
+        StringBuilder s = new StringBuilder();
+        for (byte x : b) s.append(Character.forDigit((x >> 4) & 15, 16)).append(Character.forDigit(x & 15, 16));
+        return s.toString();
+    }
+
+    private static byte[] unhex(String s) {
+        byte[] b = new byte[s.length() / 2];
+        for (int i = 0; i < b.length; i++) b[i] = (byte) Integer.parseInt(s.substring(2 * i, 2 * i + 2), 16);
+        return b;
+    }
+}

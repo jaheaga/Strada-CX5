@@ -2663,3 +2663,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	车
 Este es mi carro	这是我的车
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	扫描仪读到了其他品牌的车。如果它插在别的车上，请断开；如果在这辆车上，请点这里
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	由扫描仪计算。如需校准：出发时将仪表盘平均油耗清零，到达后点按此处并输入仪表盘显示的数值
+Prestar el carro	借出车辆
+Presté el carro	我把车借出去了
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	在输入 PIN 之前，隐藏你的目的地、姓名、证件和设置
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	将隐藏你的目的地、姓名、标签、证件和 StradaAuto 的设置。路线会停止，也不会保存借车人去的地方。\n\nWaze、音乐和其他应用不变：如果登录了你的账号，仍然可以看到。\n\n用你现在选择的 PIN 结束。如果忘记，只能清除 StradaAuto 的数据。
+Escoger el PIN	选择 PIN
+PIN para terminar	结束用的 PIN
+Escoge cuatro números	选择四位数字
+Escríbelo otra vez	再输入一次
+No coinciden. Escoge cuatro números	不一致。请选择四位数字
+No se pudo empezar	无法开始
+El carro quedó prestado	车辆已借出
+El carro está prestado	车辆正在借出
+Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	车主的设置和个人信息已隐藏。由车主的手机结束。
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	车主的设置和个人信息已隐藏。用车主的 PIN 结束。
+Terminar con el PIN	用 PIN 结束
+PIN del dueño	车主的 PIN
+Escribe los cuatro números	输入四位数字
+Ese no es	不正确
+Demasiados intentos. Prueba otra vez en {} min	尝试次数过多。请在 {} 分钟后重试
+Mientras estuvo prestado	借出期间
+No se registró ningún recorrido.	没有行驶记录。
+Andando	行驶时间
+Viajes	行程
+Con el carro prestado no se guardan lugares	车辆借出期间不保存地点
+Carro prestado	已借出

@@ -138,7 +138,7 @@ public class Main extends Activity {
     private boolean tallPlayer;
     /** Escala de 1024x600 para Ajustes, el cajón y sus ventanas: con la barra lateral el inicio se agranda, pero
      *  esas pantallas deben conservar su tamaño (en un S23 con barra lateral Ajustes quedaba cortado arriba). */
-    private float uiS = 1f;
+    float uiS = 1f;
     static final int[] SIM_W = {0, 1024, 1280, 1920, 2000, 1280, 768, 1080, 768};
     static final int[] SIM_H = {0, 600, 720, 720, 1200, 480, 1024, 1920, 880};   // 8: tipo Tesla con barra de clima (casi cuadrada)
 
@@ -209,6 +209,7 @@ public class Main extends Activity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
         prefs = getSharedPreferences("launcher", MODE_PRIVATE);
+        Prestado.on(this);   // fork: antes de dibujar nada personal
         I18n.init(this, prefs);
         Mirage.init(this, prefs);
         Trial.refresh(this, false);              // 2.51: interruptor de la prueba de temas (prueba.json)
@@ -914,6 +915,7 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
+                else if (v.startsWith("prestado:")) PrestadoPage.test(Main.this, v.substring(9));   // fork
                 else if ("cajon".equals(v)) { openDrawer(); barWatch.drawerTop(); }
                 // 2.56 (#141, #155): accesos propios. acceso-apps | acceso-pantallas:PAQUETE | acceso-nuevo | acceso-ajustes | acceso-borrar |
                 // acceso-crear:NOMBRE:PAQUETE/ACTIVIDAD (con su ícono) | acceso-otra:PAQUETE/ACTIVIDAD (se lo pide a la app) |
@@ -2592,11 +2594,11 @@ public class Main extends Activity {
         final float dy = cardH - 380 + (carSpeed ? 0 : 130) - gx;
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 20, TEXT, true);
         place(card, carTv, 20, 16, 260, 26);
-        TextView chip = tv(prefs.getString("car_tag", ""), 11, Color.WHITE, true);
+        TextView chip = tv(Prestado.tag(prefs), 11, Color.WHITE, true);
         chipTv = chip;
         chip.setPadding((int) (8 * s), (int) (3 * s), (int) (8 * s), (int) (3 * s));
         chip.setBackground(round(RED, 8));
-        chip.setVisibility(prefs.getString("car_tag", "").trim().length() == 0 ? View.GONE : View.VISIBLE);
+        chip.setVisibility(Prestado.tag(prefs).length() == 0 ? View.GONE : View.VISIBLE);
         placeWrap(card, chip, 20, 46);
 
         Bitmap photo = CarPhoto.load(this);
@@ -5557,7 +5559,7 @@ public class Main extends Activity {
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 12, MUTED, true);
         carTv.setMaxWidth((int) ((w - 2 * m - 80) * 0.6f * s));
         nameRow.addView(carTv);
-        String tag = prefs.getString("car_tag", "").trim();
+        String tag = Prestado.tag(prefs);
         TextView chip = tv(tag, 10, Color.WHITE, true);
         chip.setPadding((int) (7 * s), (int) (2 * s), (int) (7 * s), (int) (2 * s));
         chip.setBackground(round(RED, 7));
@@ -12656,7 +12658,7 @@ public class Main extends Activity {
         nameRow.setGravity(Gravity.CENTER_VERTICAL);
         carTv.setEllipsize(TextUtils.TruncateAt.END);
         nameRow.addView(carTv, new LinearLayout.LayoutParams(-2, -2, 0f));
-        String tag = prefs.getString("car_tag", "").trim();
+        String tag = Prestado.tag(prefs);
         TextView chip = tv(tag, 11, Arco.onAccent(RED), true);
         chip.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
         chip.setBackground(round(RED, 8));
@@ -15010,6 +15012,7 @@ public class Main extends Activity {
 
     private void addQuickSlot(LinearLayout parent, final String key, final String label, boolean leftMarginRight,
                               final android.app.AlertDialog[] dref, final boolean insertActive, final boolean[] addStopMode) {
+        if (Prestado.on()) return;   // fork: ni ver ni guardar la casa y el trabajo del dueño
         final Nav.Place saved = Nav.savedPlace(this, key);
         LinearLayout slot = new LinearLayout(this);
         slot.setOrientation(LinearLayout.VERTICAL);
@@ -15136,6 +15139,7 @@ public class Main extends Activity {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) startInternalNav(p);
                     else if (w == 1) handlePickedPlace(p, false, true);
+                    else if (PrestadoPage.noSave(Main.this)) return;
                     else if (w == 2) {
                         boolean added = Nav.toggleFavorite(Main.this, p);
                         toast(added ? "Añadido a favoritos" : "Quitado de favoritos");
@@ -15467,6 +15471,7 @@ public class Main extends Activity {
         labels.add(I18n.t(favNow ? "Quitar de favoritos" : "Añadir a favoritos"));
         actions.add(new Runnable() {
             public void run() {
+                if (PrestadoPage.noSave(Main.this)) return;
                 boolean added = Nav.toggleFavorite(Main.this, curDest);
                 toast(added ? "Añadido a favoritos" : "Quitado de favoritos");
             }
@@ -15474,6 +15479,7 @@ public class Main extends Activity {
         labels.add(I18n.t("Guardar como Casa"));
         actions.add(new Runnable() {
             public void run() {
+                if (PrestadoPage.noSave(Main.this)) return;
                 Nav.setSavedPlace(Main.this, "nav_home", curDest);
                 toast("Guardado en Casa");
             }
@@ -15481,6 +15487,7 @@ public class Main extends Activity {
         labels.add(I18n.t("Guardar como Trabajo"));
         actions.add(new Runnable() {
             public void run() {
+                if (PrestadoPage.noSave(Main.this)) return;
                 Nav.setSavedPlace(Main.this, "nav_work", curDest);
                 toast("Guardado en Trabajo");
             }
@@ -15685,7 +15692,7 @@ public class Main extends Activity {
     private String greetingText() {
         int hr = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String saludo = I18n.t(hr >= 5 && hr < 12 ? "Buenos días" : (hr >= 12 && hr < 19 ? "Buenas tardes" : "Buenas noches"));
-        String nombre = prefs.getString("user_name", "").trim();
+        String nombre = Prestado.name(prefs);
         return nombre.length() > 0 ? saludo + ", " + nombre : saludo;
     }
 
@@ -18270,6 +18277,16 @@ public class Main extends Activity {
         if (board != null) board.setVisibility(View.VISIBLE);
     }
 
+    /** Fork: empezó o terminó «Presté el carro»: fuera lo que estaba a la vista, y el inicio se arma de nuevo. */
+    void lentChanged() {
+        if (settingsView != null) closeSettings();
+        closeDrawer();
+        pendingStops.clear();
+        stopInternalNav();
+        CarTrip.reset(prefs);
+        rebuild();
+    }
+
     void showSettings(int cat) {
         float keep = s;
         s = uiS;
@@ -18278,6 +18295,8 @@ public class Main extends Activity {
 
     private void showSettings0(int cat) {
         if (cat == 0) { closeSettings(); return; }
+        if (Prestado.on(this)) cat = C_VEHICLE;   // fork: con el carro prestado hay una sola página
+        if (Prestado.on()) settingsSub = null;
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
         if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;
@@ -18299,6 +18318,7 @@ public class Main extends Activity {
         // la pantalla de inicio no se dibuja detrás de los Ajustes: en algunas pantallas (Picanto, Android 4.2) se
         // colaba un borde de las tarjetas a través del fondo, y además ahorra trabajo mientras los Ajustes están abiertos
         if (board != null) board.setVisibility(View.INVISIBLE);
+        if (Prestado.on()) { settingsScroll = null; PrestadoPage.draw(this, settingsView); return; }
 
         FrameLayout panel = new FrameLayout(this);
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) ((vertical ? 720 : 1024) * s), (int) ((vertical ? boardH : 600) * s));

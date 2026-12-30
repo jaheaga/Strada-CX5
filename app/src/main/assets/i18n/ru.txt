@@ -2664,3 +2664,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Б�
 Este es mi carro	Это моя машина
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Сканер считал машину другой марки. Если он подключён к другой машине, отключите его; если к этой, нажмите здесь
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Рассчитывает сканер. Чтобы настроить: при выезде сбросьте средний расход на приборной панели, а по прибытии нажмите здесь и введите её показание
+Prestar el carro	Одолжить машину
+Presté el carro	Я одолжил машину
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Скрывает ваши места, имя, документы и настройки, пока вы не введёте PIN
+Se esconden tus destinos, tu nombre, la etiqueta, los papeles y los ajustes de StradaAuto. Se detiene la ruta y no se guarda a dónde vaya quien lo use.\n\nWaze, la música y las demás apps no cambian: si tienen tu cuenta, se siguen viendo.\n\nTermina con un PIN que escoges ahora. Si lo olvidas, solo se quita borrando los datos de StradaAuto.	Ваши места, имя, метка, документы и настройки StradaAuto будут скрыты. Маршрут остановится, а поездки другого водителя не сохранятся.\n\nWaze, музыка и другие приложения не меняются: если в них ваш аккаунт, он останется виден.\n\nЗавершается PIN-кодом, который вы выберете сейчас. Если забудете его, поможет только удаление данных StradaAuto.
+Escoger el PIN	Выбрать PIN
+PIN para terminar	PIN для завершения
+Escoge cuatro números	Выберите четыре цифры
+Escríbelo otra vez	Введите ещё раз
+No coinciden. Escoge cuatro números	Не совпадают. Выберите четыре цифры
+No se pudo empezar	Не удалось начать
+El carro quedó prestado	Машина одолжена
+El carro está prestado	Машина одолжена другому
+Los ajustes y lo personal del dueño están escondidos. Se quita desde su celular.	Настройки и личные данные владельца скрыты. Завершается с его телефона.
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Настройки и личные данные владельца скрыты. Завершается его PIN-кодом.
+Terminar con el PIN	Завершить PIN-кодом
+PIN del dueño	PIN владельца
+Escribe los cuatro números	Введите четыре цифры
+Ese no es	Неверно
+Demasiados intentos. Prueba otra vez en {} min	Слишком много попыток. Повторите через {} мин
+Mientras estuvo prestado	Пока машина была одолжена
+No se registró ningún recorrido.	Поездок не записано.
+Andando	В пути
+Viajes	Поездки
+Con el carro prestado no se guardan lugares	Пока машина одолжена, места не сохраняются
+Carro prestado	Машина одолжена

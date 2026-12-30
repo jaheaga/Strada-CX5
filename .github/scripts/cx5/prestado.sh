@@ -1,0 +1,23 @@
+# «Presté el carro», de punta a punta y con toques de verdad. Se carga desde recorrido.sh; todos los datos son inventados.
+dato() { adb logcat -c; hook prestado:info 2; adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'prestado=.*' | tail -1; }
+es() { local d; d=$(dato); echo "$d" | grep -qE "$1" && echo "BIEN  | $2 | $d" | tee -a "$R" || echo "FALLA | $2 | $d" | tee -a "$R"; }
+marca() { local k; for k in $(echo "$1" | grep -o .); do texto "$k" 0; done; sleep "${2:-3}"; }
+hook pref:user_name=Prueba 2; hook pref:car_tag=ABC123 2
+hook "'pref:nav_home=s:{\"n\":\"Casa inventada\",\"la\":4.5,\"lo\":-74.0}'" 2
+hook "'pref:nav_recents=s:[{\"n\":\"Sitio inventado\",\"la\":4.6,\"lo\":-74.1}]'" 2; hook "'pref:nav_favs=s:[{\"n\":\"Favorito inventado\",\"la\":4.7,\"lo\":-74.2}]'" 2
+es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "antes de prestar, todo a la vista"
+hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; foto prestado-fila 0; pagina "Tu vehículo ofrece «Presté el carro»" "Presté el carro" "El carro está prestado"
+texto "Presté el carro" 3; foto prestado-aviso 0; pagina "dice qué esconde y qué no" "Waze, la música y las demás apps no cambian|Si lo olvidas"
+texto "Escoger el PIN" 3; foto prestado-pin 0; marca 4071 2; pagina "pide el PIN dos veces" "Escríbelo otra vez"; marca 4072 2; pagina "si no coinciden, empieza de nuevo" "No coinciden"
+marca 4071 2; marca 4071 6; foto prestado-inicio 0
+es 'prestado=true nombre=0 etiqueta=0 recientes=0 favoritos=0 casa=false ruta=false' "prestado: nada personal a la vista"
+hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador no trae los lugares del dueño" "" "inventad|Toca para guardar GPS"; adb shell input keyevent BACK; adb shell input keyevent HOME; sleep 4
+toca $STRADA 4; foto prestado-ajustes 0; pagina "el botón Strada solo muestra el préstamo" "El carro está prestado|Terminar con el PIN" "Personalización|Tu nombre|Prueba|ABC123"
+for p in 1 2 6 9 10 13 14; do hook ajustes:$p 2; ui > /tmp/a.xml; grep -q 'El carro está prestado' /tmp/a.xml && ! grep -qE 'Personalización|Copia de seguridad|Tu nombre' /tmp/a.xml || echo "FALLA | prestado: la página $p de Ajustes se abrió" | tee -a "$R"; done; echo "BIEN  | prestado: ninguna página de Ajustes se abre por su gancho (las fallas van arriba)" >> "$R"
+adb shell am force-stop $P; sleep 1; hook ajustes:1 14; pagina "sigue prestado al volver a encender" "El carro está prestado" "Tu nombre"
+hook prestado:andar 2; hook ajustes:1 3; texto "Terminar con el PIN" 3; marca 1111 2; pagina "un PIN malo no lo quita" "Ese no es"
+for i in 1 2 3 4; do marca 2222 2; done; foto prestado-espera 0; pagina "a los cinco intentos toca esperar" "Demasiados intentos"; marca 4071 2; pagina "esperando, ni con el bueno" "Demasiados intentos"
+texto Cancelar 2; sleep 62; hook ajustes:1 3; texto "Terminar con el PIN" 3; marca 4071 5; foto prestado-resumen 0; pagina "el PIN lo termina y dice cuánto anduvo" "Mientras estuvo prestado|12,6 km|33 min|Viajes: 2"
+texto Listo 3; es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "al terminar vuelve todo, y no se perdió nada"
+hook tema:claro 7; hook diseno:letra-3 6; hook prestado:4071 7; foto prestado-claro-inicio 0; hook ajustes:1 4; foto prestado-claro-letra 0; texto "Terminar con el PIN" 3; foto prestado-claro-pin 0; marca 4071 5; foto prestado-claro-resumen 0; texto Listo 2
+hook diseno:letra-1 6; hook tema:oscuro 7; for k in user_name car_tag nav_home nav_recents nav_favs; do hook pref:$k= 2; done; vivo "Presté el carro"
