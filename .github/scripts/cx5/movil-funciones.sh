@@ -13,7 +13,7 @@ adb logcat -c; dile 'destino {"texto":"Calle inventada 1 # 2-3"}' 5; pidio 'waze
 dile 'destino {"lat":400,"lon":2}'; oyo 'oye no .*sin lugar'; mira $? "uno sin lugar se rechaza"
 adb logcat -c; sim marcha 1 2; dile 'destino {"lat":4.6,"lon":-74.2,"texto":"x"}' 4; ! pidio 'waze://?ll=4.600000'; mira $? "en reversa no se abre nada"; sim marcha 0 4; pidio 'waze://?ll=4.600000'; mira $? "y al quitarla, sí"
 vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE 'volume is [0-9]+' | grep -oE '[0-9]+'; }
-V=$(vol); dile 'volumen {"paso":-1}'; W=$(vol); [ -n "$V" ] && [ "$W" = $((V-1)) ]; mira $? "volumen: un paso menos ($V a $W)"; dile 'volumen {"paso":1}'; dile 'volumen {"paso":50}'; oyo 'oye no .*ilegible' && [ "$(vol)" = "$V" ]; mira $? "volumen: solo de a un paso"
+V=$(vol); dile 'volumen {"paso":-1}'; W=$(vol); [ -n "$V" ] && [ "$W" = $((V-1)) ]; mira $? "volumen: un paso menos"; dile 'volumen {"paso":1}'; dile 'volumen {"paso":50}'; oyo 'oye no .*ilegible' && [ "$(vol)" = "$V" ]; mira $? "volumen: solo de a un paso"
 adb logcat -c; dile 'musica {"orden":"siguiente"}'; oyo 'oye listo' && adb logcat -d -s TWSIM:I | grep -q 'llega al celular: 25'; mira $? "música: siguiente"
 dile 'reunion {"app":"Zoom","titulo":"Reunión inventada","activa":true}'; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[1, Zoom, Reunión inventada\]'; mira $? "el nombre de la reunión queda para StradaCaller"
 dile 'mensaje {"id":"1","app":"x","de":"y","texto":"z"}'; oyo 'oye no .*todavia no'; mira $? "lo que falta lo dice"; dile 'archivo {"id":"1","nombre":"../../x.apk","tamano":3,"sha256":"0","parte":0,"partes":1,"datos":"AAAA"}'; oyo 'oye no .*apagada'; mira $? "todavía no recibe archivos, y lo dice"
