@@ -27,6 +27,11 @@ propio() { # nunca cerrar un emulador que no sea el de las pruebas
   ! adb devices | grep -q "^$ANDROID_SERIAL" || [ "$(adb emu avd name 2>/dev/null | head -1 | tr -d '\r')" = "$AVD" ] || muere "en $ANDROID_SERIAL hay otro emulador, que no es $AVD: no se toca"
 }
 propio
+# lo que usa la parte de StradaMobile: sin eso falla al final, después de una hora
+if [ $QUE = auto ] && grep -qs zbarimg "$DIR"/.github/scripts/cx5/*.sh; then
+  command -v zbarimg >/dev/null || muere "falta zbarimg, que lee los códigos QR (en Ubuntu, el paquete zbar-tools)"
+  python3 -c 'import cryptography' 2>/dev/null || muere "falta el módulo cryptography de Python"
+fi
 [ "$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)" -ge 12 ] || muere "hay menos de 12 GB de memoria libres (4 del emulador y 8 de reserva)"
 
 SHA=$(git -C "$DIR" rev-parse --short=8 HEAD); [ -z "$(git -C "$DIR" status --porcelain)" ] || SHA=$SHA-con-cambios

@@ -8,6 +8,8 @@ export ANDROID_HOME=…            # el SDK, con cmdline-tools, platform-tools, 
 ./probar.sh auto CARPETA         # StradaAuto: pruebas de lógica y recorrido completo, más de una hora
 ```
 
+Las ramas con StradaMobile necesitan además `zbarimg` (en Ubuntu, el paquete `zbar-tools`) y el módulo `cryptography` de Python. `probar.sh` revisa que estén antes de empezar.
+
 `probar.sh` compila lo que haya en CARPETA, abre un emulador **que borra antes**, corre el recorrido y deja `resultado.txt`, `recorrido.log` y `capturas/` en `~/stradaauto-pruebas` (o en `STRADA_SALIDA`). Sale bien solo si no hubo ninguna falla; las capturas hay que mirarlas. Pide 12 GB de memoria libres. Con `caller` y `conjunta` prueba StradaCaller, que está en otro repositorio.
 
 Imágenes: `system-images;android-31;default;x86_64` para el carro y `system-images;android-37.0;default;x86_64` para el celular.
