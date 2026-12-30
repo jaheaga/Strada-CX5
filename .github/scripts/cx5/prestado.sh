@@ -2,12 +2,14 @@
 dato() { adb logcat -c; hook prestado:info 2; adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'prestado=.*' | tail -1; }
 es() { local d; d=$(dato); echo "$d" | grep -qE "$1" && echo "BIEN  | $2 | $d" | tee -a "$R" || echo "FALLA | $2 | $d" | tee -a "$R"; }
 marca() { local k; for k in $(echo "$1" | grep -o .) OK; do texto "$k" 0; done; sleep "${2:-3}"; }
+cabe() { local x; x=$(ui); echo "$x" | grep -q "$1" && ! echo "$x" | grep -q 'scrollable="true"' && echo "BIEN  | $2" | tee -a "$R" || echo "FALLA | $2 (no está, o hay que desplazarla)" | tee -a "$R"; }
 hook pref:user_name=Prueba 2; hook pref:car_tag=ABC123 2
 hook "'pref:nav_home=s:{\"n\":\"Casa inventada\",\"la\":4.5,\"lo\":-74.0}'" 2
 hook "'pref:nav_recents=s:[{\"n\":\"Sitio inventado\",\"la\":4.6,\"lo\":-74.1}]'" 2; hook "'pref:nav_favs=s:[{\"n\":\"Favorito inventado\",\"la\":4.7,\"lo\":-74.2}]'" 2
 es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "antes de prestar, todo a la vista"
 hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; foto prestado-fila 0; pagina "Tu vehículo ofrece «Presté el carro»" "Presté el carro" "El carro está prestado"
-texto "Presté el carro" 3; foto prestado-aviso 0; pagina "dice qué esconde y qué no" "No cubre lo que se abra por fuera de StradaAuto|Si lo olvidas"
+texto "Presté el carro" 3; foto prestado-aviso 0; pagina "dice qué no cubre, qué esconde y el PIN" "No cubre las apps recientes|Conecta el otro celular|si lo olvidas"; cabe "No cubre las apps recientes" "el aviso cabe entero"
+texto "Ver la lista" 3; foto prestado-lista 0; pagina "la lista completa" "Qué se esconde|los ajustes de Android|Waze, Maps"; texto Volver 3
 texto "Escoger el PIN" 3; foto prestado-pin 0; marca 4071 2; pagina "pide el PIN dos veces" "Escríbelo otra vez"; marca 4072 2; pagina "si no coinciden, empieza de nuevo" "No coinciden"
 marca 4071 2; marca 4071 6; foto prestado-inicio 0
 es 'prestado=true nombre=0 etiqueta=0 recientes=0 favoritos=0 casa=false ruta=false' "prestado: nada personal a la vista"
@@ -16,9 +18,10 @@ hook nav-buscar 4; foto prestado-buscar 0; pagina "el buscador no trae los lugar
 abre() { hook cajon 4; adb logcat -c; toca $2 $3 3; local n=$(adb logcat -d -s StradaPrestado:I | tr -d '\r' | grep -o 'no se abre .*' | tail -1) f=$(arriba | sed 's/.*u0 //; s/}.*//')
   if [ "$4" = no ]; then [ -n "$n" ] && echo "$f" | grep -q "$P"; else [ -z "$n" ] && ! echo "$f" | grep -q "$P/"; fi && echo "BIEN  | prestado, $1: $4 | $n $f" | tee -a "$R" || echo "FALLA | prestado, $1 (debía: $4) | $n $f" | tee -a "$R"; adb shell input keyevent HOME; sleep 3; }
 adb logcat -c; toca 41 289 1; foto prestado-bluetooth 0; adb logcat -d -s StradaPrestado:I | grep -q 'no se abre com.tw.bt' && echo "BIEN  | prestado: el botón de la barra no abre la app de Bluetooth" | tee -a "$R" || echo "FALLA | prestado: el botón de Bluetooth la abrió" | tee -a "$R"
-hook cajon 4; foto prestado-cajon 0; abre Bluetooth 488 190 no; abre Archivos 175 190 no; abre Mensajes 1114 190 no; abre Contactos 175 319 no; abre Galería 801 319 no; abre Teléfono 488 448 no; abre Navegador 1427 448 no; abre Calendario 801 190 no; abre Buscador 1740 319 no; abre "YouTube Music" 1740 448 si
+hook cajon 4; foto prestado-cajon 0; abre Bluetooth 488 190 no; abre Archivos 175 190 no; abre Mensajes 1114 190 no; abre Contactos 175 319 no; abre Galería 801 319 no; abre Teléfono 488 448 no; abre Navegador 1427 448 no; abre Calendario 801 190 no; abre Buscador 1740 319 no; abre Configuración 1740 190 no; abre "YouTube Music" 1740 448 si
 adb shell pidof com.tw.bt >/dev/null && echo "BIEN  | prestado: la de Bluetooth sigue trabajando por detrás" >> "$R" || echo "FALLA | prestado: com.tw.bt ya no está" | tee -a "$R"
 hook cajon 4; adb logcat -c; toca 1114 448 4; adb logcat -d -s StradaVentana:I | grep -q 'abrir com.waze' && echo "BIEN  | prestado: Waze se abre igual" | tee -a "$R" || echo "FALLA | prestado: Waze no abrió | $(arriba)" | tee -a "$R"; adb shell input keyevent HOME; sleep 3
+adb logcat -c; toca $ANDROID 2; foto prestado-android 0; adb logcat -d -s StradaPrestado:I | grep -q 'no se abre com.android.settings' && ! arriba | grep -q com.android.settings && echo "BIEN  | prestado: el botón Android no abre los ajustes de Android" | tee -a "$R" || echo "FALLA | prestado: el botón Android | $(arriba)" | tee -a "$R"
 toca $STRADA 4; foto prestado-ajustes 0; pagina "el botón Strada solo muestra el préstamo" "El carro está prestado|Terminar con el PIN" "Personalización|Tu nombre|Prueba|ABC123"
 for p in 1 2 6 9 10 13 14; do hook ajustes:$p 2; ui > /tmp/a.xml; grep -q 'El carro está prestado' /tmp/a.xml && ! grep -qE 'Personalización|Copia de seguridad|Tu nombre' /tmp/a.xml || echo "FALLA | prestado: la página $p de Ajustes se abrió" | tee -a "$R"; done; echo "BIEN  | prestado: ninguna página de Ajustes se abre por su gancho (las fallas van arriba)" >> "$R"
 adb shell am force-stop $P; sleep 1; hook ajustes:1 14; pagina "sigue prestado al volver a encender" "El carro está prestado" "Tu nombre"
@@ -27,4 +30,7 @@ for i in 1 2 3 4; do marca 2222 2; done; foto prestado-espera 0; pagina "a los c
 texto Cancelar 2; sleep 62; hook ajustes:1 3; texto "Terminar con el PIN" 3; marca 4071 5; foto prestado-resumen 0; pagina "el PIN lo termina y dice cuánto anduvo" "Mientras estuvo prestado|12,6 km|33 min|Viajes: 2"
 texto Listo 3; es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "al terminar vuelve todo, y no se perdió nada"
 hook tema:claro 7; hook diseno:letra-3 6; hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; texto "Presté el carro" 3; foto prestado-otra-vez 0; pagina "la segunda vez no pide escoger el PIN" "Prestarlo|Cambiar el PIN"; texto Cancelar 2; hook prestado:otra 7; foto prestado-claro-inicio 0; hook ajustes:1 4; foto prestado-claro-letra 0; texto "Terminar con el PIN" 3; foto prestado-claro-pin 0; marca 4071 5; foto prestado-claro-resumen 0; texto Listo 2
-hook diseno:letra-1 6; hook tema:oscuro 7; for k in user_name car_tag nav_home nav_recents nav_favs; do hook pref:$k= 2; done; vivo "Presté el carro"
+for T in claro oscuro; do hook tema:$T 7; hook diseno:letra-3 6; hook prestado:fila 3; foto prestado-aviso-xl-$T 0; cabe "No cubre las apps recientes" "letra más grande, $T: el aviso cabe entero"; texto "Ver la lista" 3; foto prestado-lista-xl-$T 0; cabe "Siguen: Waze" "letra más grande, $T: la lista cabe entera"; done
+hook diseno:letra-1 6; hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; foto prestado-oscuro-fila 0; texto "Presté el carro" 3; foto prestado-oscuro-aviso 0; texto Cancelar 2
+hook prestado:otra 7; foto prestado-oscuro-inicio 0; hook ajustes:1 4; foto prestado-oscuro-ajustes 0; texto "Terminar con el PIN" 3; foto prestado-oscuro-pin 0; marca 4071 5; foto prestado-oscuro-resumen 0; texto Listo 2
+for k in user_name car_tag nav_home nav_recents nav_favs; do hook pref:$k= 2; done; vivo "Presté el carro"

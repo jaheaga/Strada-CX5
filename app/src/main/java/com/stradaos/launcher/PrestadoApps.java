@@ -11,7 +11,7 @@ import java.util.Arrays;
 /**
  * Fork: qué apps no abre StradaAuto con el carro prestado, porque muestran cosas del dueño. Toda la lista está aquí. Solo deja de
  * abrirlas: no las cierra, no las detiene ni las cambia. La de Bluetooth de fábrica sigue trabajando por detrás, que de ella dependen
- * las llamadas y la música. Lo que se abra por otro lado (ajustes de Android, recientes, una llamada que la saque) no pasa por aquí.
+ * las llamadas y la música. Lo que se abra por otro lado (la barra de Android, recientes, una llamada que la saque) no pasa por aquí.
  */
 final class PrestadoApps {
     private PrestadoApps() { }
@@ -23,17 +23,18 @@ final class PrestadoApps {
     private static final String[] HIDDEN = {Tw.PKG, "com.tw.twfileexplore", "com.stradaos.launcher", "com.android.documentsui", "com.google.android.documentsui",
         "com.google.android.apps.photos", "com.google.android.apps.nbu.files", "com.google.android.gm", "com.google.android.contacts", "com.google.android.dialer",
         "com.google.android.apps.messaging", "com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger",
-        "com.viofo.viofo", "com.google.android.googlequicksearchbox", "com.android.vending", "com.google.android.calendar"};
+        "com.viofo.viofo", "com.google.android.googlequicksearchbox", "com.android.vending", "com.google.android.calendar", "com.android.settings"};
 
     /** Estas siguen aunque también sepan marcar o abrir una página: StradaCaller esconde lo suyo. Además, los mapas y la música de Main. */
     private static final String[] STAY = {"com.topwayllamadas.app", "com.topwayllamadas.app.debug"};
 
-    /** Por lo que hacen, para las demás unidades: contactos, teléfono, mensajes, fotos, archivos, correo, navegador, calendario, tienda y búsquedas. */
+    /** Por lo que hacen, para las demás unidades: contactos, teléfono, mensajes, fotos, archivos, correo, navegador, calendario, tienda, búsquedas y ajustes de Android. */
     private static final String[] ROLES = {"android.intent.category.APP_CONTACTS", "android.intent.category.APP_MESSAGING", "android.intent.category.APP_GALLERY",
         "android.intent.category.APP_EMAIL", "android.intent.category.APP_BROWSER", "android.intent.category.APP_FILES",
         "android.intent.category.APP_CALENDAR", "android.intent.category.APP_MARKET"};
     private static final String[][] DOES = {{Intent.ACTION_DIAL, "tel:"}, {Intent.ACTION_SENDTO, "smsto:"}, {Intent.ACTION_SENDTO, "mailto:"}, {Intent.ACTION_VIEW, "http://example.com"},
-        {Intent.ACTION_WEB_SEARCH, ""}};
+        {Intent.ACTION_WEB_SEARCH, ""},
+        {android.provider.Settings.ACTION_SETTINGS, ""}};   // desde los ajustes de Android, Apps › Abrir llega a todas las demás
 
     static boolean hidden(Context c, String pkg) { return pkg != null && Prestado.on(c) && personal(c, pkg); }
 
