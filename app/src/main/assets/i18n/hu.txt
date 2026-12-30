@@ -2648,3 +2648,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Az 
 Este es mi carro	Ez az én autóm
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Az olvasó más márkájú autót olvasott. Ha másik autóba van dugva, válaszd le; ha ebben van, koppints ide
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	A szkenner számolja. A beállításhoz: induláskor nullázd a műszerfal átlagát, érkezéskor pedig koppints ide, és írd be, amit mutat
+En reversa manda la cámara de atrás	Tolatáskor a hátsó kamera az irányadó
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	A kamera álló autónál látszik, és most nem ismert a sebesség
+La cámara solo se ve con el carro quieto	A kamera csak álló autónál látszik
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	A kamera válaszolt, de lassú. Akár fél percig is tarthat.
+Buscando la cámara	Kamera keresése
+Sin Wi-Fi	Nincs Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	Ez a képernyő nem csatlakozik hálózathoz. Csatlakoztasd a telefon hotspotjához, ugyanahhoz, mint a kamera.
+No encuentro la cámara	Nem találom a kamerát
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	Ellenőrizd, hogy be van-e kapcsolva és Wi-Fi Station módban van-e (A119 Mini 2: REC és Wi-Fi nyomva tartása), ugyanazon a hotspoton, mint ez a képernyő.\n\nEgyes telefonok nem engedik, hogy a csatlakozott eszközök lássák egymást.
+Conectando con la cámara	Csatlakozás a kamerához
+La cámara no mandó imagen	A kamera nem küldött képet
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	Válaszol a hálózaton, de a videó nem érkezett meg. Kapcsold ki és be a Wi-Fijét, majd próbáld újra.
+No contestó en la dirección que escribiste.	A beírt címen nem válaszolt semmi.
+Buscar otra vez	Keresés újra
+Escribir la dirección	Cím beírása
+Llega con varios segundos de retraso: no sirve para dar reversa	Több másodperc késéssel érkezik: tolatáshoz nem használható
+Cámara frontal	Első kamera
+Ver la cámara	Kamera megtekintése
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	VIOFO Wi-Fi Station módban, ugyanazon a hotspoton, mint ez a képernyő. Csak álló autónál
+Dirección de la cámara	A kamera címe
+La busca sola. Escríbela solo si no la encuentra	Magától megtalálja. Csak akkor írd be, ha nem
+La última vez que se vio	Utoljára látva
+Tamaño, formato y lo que tardó en salir	Méret, formátum és a megjelenés ideje
+Dirección de la cámara (vacío: buscarla sola)	A kamera címe (üres: automatikus keresés)
+Escríbela como 192.168.43.20	Így írd be: 192.168.43.20

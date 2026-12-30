@@ -2664,3 +2664,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Б�
 Este es mi carro	Это моя машина
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Сканер считал машину другой марки. Если он подключён к другой машине, отключите его; если к этой, нажмите здесь
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Рассчитывает сканер. Чтобы настроить: при выезде сбросьте средний расход на приборной панели, а по прибытии нажмите здесь и введите её показание
+En reversa manda la cámara de atrás	При заднем ходе работает задняя камера
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	Камера видна на стоянке, а скорость сейчас неизвестна
+La cámara solo se ve con el carro quieto	Камера видна только на стоянке
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	Камера ответила, но медлит. Это может занять полминуты.
+Buscando la cámara	Поиск камеры
+Sin Wi-Fi	Нет Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	Экран не подключён ни к одной сети. Подключите его к точке доступа телефона, той же, что и камера.
+No encuentro la cámara	Камера не найдена
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	Проверьте, что она включена и в режиме Wi-Fi Station (A119 Mini 2: удерживать REC и Wi-Fi) и в той же точке доступа, что и экран.\n\nНекоторые телефоны не дают подключённым устройствам видеть друг друга.
+Conectando con la cámara	Подключение к камере
+La cámara no mandó imagen	Камера не прислала изображение
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	Она отвечает в сети, но видео не пришло. Выключите и включите её Wi-Fi и повторите.
+No contestó en la dirección que escribiste.	По введённому адресу никто не ответил.
+Buscar otra vez	Искать снова
+Escribir la dirección	Ввести адрес
+Llega con varios segundos de retraso: no sirve para dar reversa	Приходит с задержкой в несколько секунд: не для заднего хода
+Cámara frontal	Передняя камера
+Ver la cámara	Смотреть камеру
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	VIOFO в режиме Wi-Fi Station, в той же точке доступа, что и экран. Только на стоянке
+Dirección de la cámara	Адрес камеры
+La busca sola. Escríbela solo si no la encuentra	Находится сам. Введите, только если не найден
+La última vez que se vio	Когда видели в последний раз
+Tamaño, formato y lo que tardó en salir	Размер, формат и время до появления
+Dirección de la cámara (vacío: buscarla sola)	Адрес камеры (пусто: искать автоматически)
+Escríbela como 192.168.43.20	Введите как 192.168.43.20

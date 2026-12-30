@@ -102,7 +102,7 @@ public class Main extends Activity {
     private final List<ResolveInfo> apps = new ArrayList<ResolveInfo>();
     private final HashMap<String, Bitmap> iconCache = new HashMap<String, Bitmap>();
 
-    private FrameLayout root;
+    FrameLayout root;
     FrameLayout board;
     FrameLayout drawer;
     float s = 1f;
@@ -138,7 +138,7 @@ public class Main extends Activity {
     private boolean tallPlayer;
     /** Escala de 1024x600 para Ajustes, el cajón y sus ventanas: con la barra lateral el inicio se agranda, pero
      *  esas pantallas deben conservar su tamaño (en un S23 con barra lateral Ajustes quedaba cortado arriba). */
-    private float uiS = 1f;
+    float uiS = 1f;
     static final int[] SIM_W = {0, 1024, 1280, 1920, 2000, 1280, 768, 1080, 768};
     static final int[] SIM_H = {0, 600, 720, 720, 1200, 480, 1024, 1920, 880};   // 8: tipo Tesla con barra de clima (casi cuadrada)
 
@@ -914,6 +914,8 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
+                else if ("camara".equals(v)) camara.show();   // fork
+                else if ("camara-info".equals(v)) CamaraFrontal.log("abierta=" + camara.open());
                 else if ("cajon".equals(v)) { openDrawer(); barWatch.drawerTop(); }
                 // 2.56 (#141, #155): accesos propios. acceso-apps | acceso-pantallas:PAQUETE | acceso-nuevo | acceso-ajustes | acceso-borrar |
                 // acceso-crear:NOMBRE:PAQUETE/ACTIVIDAD (con su ícono) | acceso-otra:PAQUETE/ACTIVIDAD (se lo pide a la app) |
@@ -1797,6 +1799,7 @@ public class Main extends Activity {
     private void goDashboard() {
         try {
             if (welcome != null) return;   // la bienvenida termina sola
+            camara.close();
             if (mirageWallOpen()) closeMirageWall();
             if (videoBig != null && videoCard != null) videoMode(videoCard, 0);
             if (liveMap != null && liveMap.isExploring()) liveMap.follow();
@@ -1810,6 +1813,7 @@ public class Main extends Activity {
     @Override
     public void onBackPressed() {
         if (welcome != null) { welcome.skip(); return; }   // 2.38: Atrás salta la bienvenida
+        if (camara.open()) { camara.close(); return; }
         if (hlTray != null) { hlUnpick(); return; }
         if (mirageWallOpen()) { closeMirageWall(); return; }   // 2.46: la ventana del fondo de Mirage Glass
         if (videoBig != null && videoCard != null) { videoMode(videoCard, 0); return; }
@@ -1997,6 +2001,7 @@ public class Main extends Activity {
 
     private void build0(int W, int H) {
         if (getPackageName().endsWith(".debug")) android.util.Log.i("StradaCristal", "armar " + W + "x" + H);
+        camara.close();   // fork
         root.removeAllViews();
         idleView = null; idleClock = idleDate = idleSpeedTv = null; idleGauge = null;
         // versión de prueba: simular otra pantalla (p. ej. una ancha de 1920x720 en una tablet)
@@ -4849,7 +4854,7 @@ public class Main extends Activity {
         {"music", "Música", "music_note"}, {"nav", "Navegación", "map"}, {"aa", "Android Auto", "navigation"},
         {"carplay", "CarPlay", "phone_iphone"}, {"web", "Navegador web", "public"}, {"files", "Archivos", "folder"},
         {"nav_home", "Ir a Casa", "location_on"}, {"nav_work", "Ir a Trabajo", "directions_car"},
-        {"obd", "Vehículo (OBD-II)", "car_repair"}, {"phone", "Celular", "phone_android"},
+        {"obd", "Vehículo (OBD-II)", "car_repair"}, {"dashcam", "Cámara frontal", "photo_camera"}, {"phone", "Celular", "phone_android"},
         {"settings", "Ajustes", "settings"}, {"strada", "Ajustes de StradaAuto", "settings"}, {"apps", "Apps", "apps"},
     };
 
@@ -7214,7 +7219,7 @@ public class Main extends Activity {
 
     /** Algo de StradaOS está abierto encima del inicio. */
     private boolean winBusy() {
-        return settingsView != null || drawer != null || Dlg.open > 0 || welcome != null || videoBig != null || idleView != null
+        return camara.open() || settingsView != null || drawer != null || Dlg.open > 0 || welcome != null || videoBig != null || idleView != null
             || (vpanel != null && vpanel.isOpen()) || (ppanel != null && ppanel.isOpen()) || mirageWallOpen();
     }
 
@@ -7492,6 +7497,7 @@ public class Main extends Activity {
     @Override protected void onStop() {
         super.onStop();
         winStarted = false;
+        camara.close();   // fork
         h.removeCallbacks(barWatch);
         WinCorners.hide();
         MapKeys.hide();
@@ -14613,6 +14619,7 @@ public class Main extends Activity {
         else if ("nav_work".equals(id)) navigateSavedSlot("nav_work", "Trabajo");
         else if ("obd".equals(id)) openVehiclePanel();
         else if ("phone".equals(id)) openPhonePanel();
+        else if ("dashcam".equals(id)) camara.show();
         else openDrawer();
     }
 
@@ -18670,6 +18677,7 @@ public class Main extends Activity {
     private final UpdTick updTick = new UpdTick(this);
     private final CarLinks carLinks = new CarLinks(this);
     final BarWatch barWatch = new BarWatch(this);
+    final CamaraFrontal camara = new CamaraFrontal(this);   // fork
 
     // lo que esos archivos necesitan y en StradaOS es privado (sus líneas no se tocan, para poder traer sus versiones)
     void renderAautoWx() { aautoWx.renderAautoWx(weatherNow, weatherNow != null ? deg(weatherNow.temp) : null); }
@@ -18680,6 +18688,7 @@ public class Main extends Activity {
     boolean updBlocked() { return updBusy || welcome != null || settingsView != null || drawer != null; }
     void checkNow() { checkUpdates(false); }
     void winLater(long ms) { winSoon(ms); }
+    void camaraChanged() { winSoon(0); }   // fork: la ventana de Waze o Maps se pinta por encima: se esconde mientras se ve la cámara
     void playIconLook() { updatePlayIcon(); }
     void trackLook(NowPlaying.Track t) { showTrack(t); }
     boolean homeBusy() { return winBusy(); }
@@ -19543,6 +19552,7 @@ public class Main extends Activity {
         }
         row(ph, "Descargar StradaOS Link", "La app gratis para el celular (Android 5 o más nuevo)", null,
             new Runnable() { public void run() { linkDialog("StradaOS Link", I18n.t("Instala StradaOS Link en tu celular Android para ver su pantalla aquí."), PhonePanel.DOWNLOAD_URL); } });
+        CamaraPage.rows(this, body);
         LinearLayout hl = section(body, "Ayuda");
         row(hl, "El celular dice «Ninguna aplic. funciona…»", "Cómo evitar que EasyConnection tome el USB", null,
             new Runnable() { public void run() { usbHelp(); } });

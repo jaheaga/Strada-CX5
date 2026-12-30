@@ -2667,3 +2667,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	車
 Este es mi carro	これは私の車です
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	スキャナーが別のメーカーの車を読み取りました。別の車に接続されている場合は切断し、この車の場合はここをタップしてください
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	スキャナーが計算します。調整するには、出発時にメーターの平均燃費をリセットし、到着したらここをタップして表示された値を入力してください
+En reversa manda la cámara de atrás	後退時はバックカメラを使います
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	カメラは停車中に表示します。今は速度が不明です
+La cámara solo se ve con el carro quieto	カメラは停車中のみ表示します
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	カメラは応答しましたが時間がかかっています。30秒ほどかかることがあります。
+Buscando la cámara	カメラを探しています
+Sin Wi-Fi	Wi-Fiなし
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	この画面はネットワークに接続していません。カメラと同じスマホのテザリングに接続してください。
+No encuentro la cámara	カメラが見つかりません
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	電源が入りWi-Fi Stationモード（A119 Mini 2はRECとWi-Fiを長押し）で、この画面と同じテザリングに接続しているか確認してください。\n\n接続機器どうしの通信を許可しないスマホもあります。
+Conectando con la cámara	カメラに接続中
+La cámara no mandó imagen	カメラから映像が届きません
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	ネットワークでは応答しますが映像が届きませんでした。カメラのWi-Fiを入れ直してもう一度お試しください。
+No contestó en la dirección que escribiste.	入力したアドレスから応答がありません。
+Buscar otra vez	もう一度探す
+Escribir la dirección	アドレスを入力
+Llega con varios segundos de retraso: no sirve para dar reversa	数秒遅れて表示されます。後退には使えません
+Cámara frontal	フロントカメラ
+Ver la cámara	カメラを見る
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	この画面と同じテザリングに接続したWi-Fi StationモードのVIOFO。停車中のみ
+Dirección de la cámara	カメラのアドレス
+La busca sola. Escríbela solo si no la encuentra	自動で見つけます。見つからない場合だけ入力してください
+La última vez que se vio	前回の表示
+Tamaño, formato y lo que tardó en salir	サイズ、形式、表示までの時間
+Dirección de la cámara (vacío: buscarla sola)	カメラのアドレス（空欄：自動で探す）
+Escríbela como 192.168.43.20	192.168.43.20のように入力してください

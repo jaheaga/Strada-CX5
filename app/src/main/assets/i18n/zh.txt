@@ -2663,3 +2663,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	车
 Este es mi carro	这是我的车
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	扫描仪读到了其他品牌的车。如果它插在别的车上，请断开；如果在这辆车上，请点这里
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	由扫描仪计算。如需校准：出发时将仪表盘平均油耗清零，到达后点按此处并输入仪表盘显示的数值
+En reversa manda la cámara de atrás	倒车时以后置摄像头为准
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	摄像头仅在停车时显示，目前车速未知
+La cámara solo se ve con el carro quieto	摄像头仅在停车时显示
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	摄像头已响应但较慢，可能需要半分钟。
+Buscando la cámara	正在查找摄像头
+Sin Wi-Fi	没有 Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	此屏幕未连接任何网络。请连接到与摄像头相同的手机热点。
+No encuentro la cámara	找不到摄像头
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	请确认它已开机并处于 Wi-Fi Station 模式（A119 Mini 2：长按 REC 和 Wi-Fi），且与此屏幕使用同一热点。\n\n有些手机不允许已连接的设备互相访问。
+Conectando con la cámara	正在连接摄像头
+La cámara no mandó imagen	摄像头没有传来画面
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	它在网络上有响应，但视频没有到达。请关闭并重新打开它的 Wi-Fi 后再试。
+No contestó en la dirección que escribiste.	你输入的地址没有响应。
+Buscar otra vez	重新查找
+Escribir la dirección	输入地址
+Llega con varios segundos de retraso: no sirve para dar reversa	画面延迟数秒：不能用于倒车
+Cámara frontal	前置摄像头
+Ver la cámara	查看摄像头
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	处于 Wi-Fi Station 模式并与此屏幕使用同一热点的 VIOFO。仅限停车时
+Dirección de la cámara	摄像头地址
+La busca sola. Escríbela solo si no la encuentra	会自动查找。找不到时才需输入
+La última vez que se vio	上次看到
+Tamaño, formato y lo que tardó en salir	尺寸、格式和出现所用时间
+Dirección de la cámara (vacío: buscarla sola)	摄像头地址（留空：自动查找）
+Escríbela como 192.168.43.20	请按 192.168.43.20 的格式输入

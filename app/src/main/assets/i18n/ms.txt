@@ -2663,3 +2663,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Kot
 Este es mi carro	Ini kereta saya
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Pengimbas membaca kereta jenama lain. Jika ia dipasang pada kereta lain, putuskan sambungannya; jika pada kereta ini, ketuk di sini
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Dikira oleh pengimbas. Untuk melaraskannya: sifarkan purata papan pemuka semasa bertolak dan, apabila tiba, ketik di sini dan tulis nilai yang dipaparkan
+En reversa manda la cámara de atrás	Semasa mengundur, kamera belakang digunakan
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	Kamera dipaparkan semasa kereta berhenti, dan kelajuan tidak diketahui sekarang
+La cámara solo se ve con el carro quieto	Kamera hanya dipaparkan semasa kereta berhenti
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	Kamera menjawab tetapi mengambil masa. Boleh sampai setengah minit.
+Buscando la cámara	Mencari kamera
+Sin Wi-Fi	Tiada Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	Skrin ini tidak disambungkan ke mana-mana rangkaian. Sambungkan ke hotspot telefon yang sama dengan kamera.
+No encuentro la cámara	Kamera tidak ditemui
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	Pastikan ia hidup dan dalam mod Wi-Fi Station (A119 Mini 2: tahan REC dan Wi-Fi), pada hotspot yang sama dengan skrin ini.\n\nSesetengah telefon tidak membenarkan peranti yang disambung melihat satu sama lain.
+Conectando con la cámara	Menyambung ke kamera
+La cámara no mandó imagen	Kamera tidak menghantar imej
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	Ia menjawab di rangkaian, tetapi video tidak sampai. Matikan dan hidupkan Wi-Finya dan cuba lagi.
+No contestó en la dirección que escribiste.	Tiada jawapan di alamat yang anda masukkan.
+Buscar otra vez	Cari lagi
+Escribir la dirección	Masukkan alamat
+Llega con varios segundos de retraso: no sirve para dar reversa	Lewat beberapa saat: tidak sesuai untuk mengundur
+Cámara frontal	Kamera depan
+Ver la cámara	Lihat kamera
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	VIOFO dalam mod Wi-Fi Station, pada hotspot yang sama dengan skrin ini. Hanya semasa kereta berhenti
+Dirección de la cámara	Alamat kamera
+La busca sola. Escríbela solo si no la encuentra	Ia dicari sendiri. Masukkan hanya jika tidak ditemui
+La última vez que se vio	Kali terakhir dilihat
+Tamaño, formato y lo que tardó en salir	Saiz, format dan masa untuk muncul
+Dirección de la cámara (vacío: buscarla sola)	Alamat kamera (kosong: cari sendiri)
+Escríbela como 192.168.43.20	Masukkan seperti 192.168.43.20

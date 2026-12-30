@@ -2666,3 +2666,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	A c
 Este es mi carro	Este é o meu carro
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	O scanner leu um carro de outra marca. Se estiver ligado em outro, desconecte-o; se estiver neste, toque aqui
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculado pelo scanner. Para ajustar: zere a média do painel ao sair e, ao chegar, toque aqui e escreva o que ele marca
+En reversa manda la cámara de atrás	Em ré, vale a câmera de trás
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	A câmera aparece com o carro parado, e agora não se sabe a velocidade
+La cámara solo se ve con el carro quieto	A câmera só aparece com o carro parado
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	A câmera respondeu e está demorando. Pode levar até meio minuto.
+Buscando la cámara	Procurando a câmera
+Sin Wi-Fi	Sem Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	Esta tela não está conectada a nenhuma rede. Conecte-a ao ponto de acesso do celular, o mesmo da câmera.
+No encuentro la cámara	Não encontro a câmera
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	Verifique se está ligada e em Wi-Fi Station (na A119 Mini 2: segurar REC e Wi-Fi), e no mesmo ponto de acesso desta tela.\n\nAlguns celulares não deixam os aparelhos conectados se verem.
+Conectando con la cámara	Conectando à câmera
+La cámara no mandó imagen	A câmera não enviou imagem
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	Responde na rede, mas o vídeo não chegou. Desligue e ligue o Wi-Fi dela e tente de novo.
+No contestó en la dirección que escribiste.	Nada respondeu no endereço que você digitou.
+Buscar otra vez	Procurar de novo
+Escribir la dirección	Digitar o endereço
+Llega con varios segundos de retraso: no sirve para dar reversa	Chega com vários segundos de atraso: não serve para dar ré
+Cámara frontal	Câmera frontal
+Ver la cámara	Ver a câmera
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	Uma VIOFO em Wi-Fi Station, no mesmo ponto de acesso desta tela. Só com o carro parado
+Dirección de la cámara	Endereço da câmera
+La busca sola. Escríbela solo si no la encuentra	Ela é encontrada sozinha. Digite só se não for encontrada
+La última vez que se vio	A última vez que apareceu
+Tamaño, formato y lo que tardó en salir	Tamanho, formato e quanto demorou para aparecer
+Dirección de la cámara (vacío: buscarla sola)	Endereço da câmera (vazio: procurar sozinha)
+Escríbela como 192.168.43.20	Digite como 192.168.43.20

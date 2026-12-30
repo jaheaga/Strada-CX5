@@ -2663,3 +2663,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	ص�
 Este es mi carro	هذه سيارتي
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	قرأ الماسح سيارة من ماركة أخرى. إذا كان موصولاً بسيارة أخرى فافصله، وإذا كان في هذه السيارة فاضغط هنا
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	يحسبه الماسح. لضبطه: صفّر متوسط لوحة العدادات عند الانطلاق، وعند الوصول المس هنا واكتب القيمة المعروضة
+En reversa manda la cámara de atrás	عند الرجوع للخلف تعمل الكاميرا الخلفية
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	تظهر الكاميرا والسيارة متوقفة، والسرعة غير معروفة الآن
+La cámara solo se ve con el carro quieto	تظهر الكاميرا فقط والسيارة متوقفة
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	ردّت الكاميرا لكنها تتأخر. قد يستغرق ذلك نصف دقيقة.
+Buscando la cámara	جارٍ البحث عن الكاميرا
+Sin Wi-Fi	لا يوجد Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	هذه الشاشة غير متصلة بأي شبكة. صلها بنقطة اتصال الهاتف نفسها التي تستخدمها الكاميرا.
+No encuentro la cámara	لم أجد الكاميرا
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	تأكد أنها تعمل وفي وضع Wi-Fi Station (في A119 Mini 2: اضغط مطولًا REC و Wi-Fi) وعلى نقطة الاتصال نفسها.\n\nبعض الهواتف لا تسمح للأجهزة المتصلة برؤية بعضها.
+Conectando con la cámara	جارٍ الاتصال بالكاميرا
+La cámara no mandó imagen	لم ترسل الكاميرا صورة
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	ترد على الشبكة لكن الفيديو لم يصل. أطفئ Wi-Fi الخاص بها وشغّله ثم حاول مجددًا.
+No contestó en la dirección que escribiste.	لا رد من العنوان الذي أدخلته.
+Buscar otra vez	البحث مجددًا
+Escribir la dirección	إدخال العنوان
+Llega con varios segundos de retraso: no sirve para dar reversa	تصل متأخرة عدة ثوانٍ: لا تصلح للرجوع للخلف
+Cámara frontal	الكاميرا الأمامية
+Ver la cámara	عرض الكاميرا
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	كاميرا VIOFO في وضع Wi-Fi Station على نقطة الاتصال نفسها. فقط والسيارة متوقفة
+Dirección de la cámara	عنوان الكاميرا
+La busca sola. Escríbela solo si no la encuentra	تجده وحدها. أدخله فقط إن لم تجده
+La última vez que se vio	آخر مرة ظهرت
+Tamaño, formato y lo que tardó en salir	الحجم والصيغة والوقت حتى الظهور
+Dirección de la cámara (vacío: buscarla sola)	عنوان الكاميرا (فارغ: بحث تلقائي)
+Escríbela como 192.168.43.20	اكتبه هكذا 192.168.43.20

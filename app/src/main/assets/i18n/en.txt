@@ -2667,3 +2667,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	The
 Este es mi carro	This is my car
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	The scanner read a car of another make. If it is plugged into another car, disconnect it; if it is in this one, tap here
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculated by the scanner. To adjust it: reset the dashboard average when you leave and, on arrival, tap here and type what it shows
+En reversa manda la cámara de atrás	In reverse, the rear camera takes over
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	The camera shows with the car stopped, and the speed isn't known right now
+La cámara solo se ve con el carro quieto	The camera only shows with the car stopped
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	The camera answered and is taking a while. It can take up to half a minute.
+Buscando la cámara	Looking for the camera
+Sin Wi-Fi	No Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	This screen isn't connected to any network. Connect it to the phone's hotspot, the same one as the camera.
+No encuentro la cámara	Can't find the camera
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	Check that it's on and in Wi-Fi Station mode (on the A119 Mini 2: hold REC and Wi-Fi), and on the same hotspot as this screen.\n\nSome phones don't let connected devices see each other.
+Conectando con la cámara	Connecting to the camera
+La cámara no mandó imagen	The camera sent no picture
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	It answers on the network, but the video didn't arrive. Turn its Wi-Fi off and on and try again.
+No contestó en la dirección que escribiste.	Nothing answered at the address you entered.
+Buscar otra vez	Search again
+Escribir la dirección	Enter the address
+Llega con varios segundos de retraso: no sirve para dar reversa	It arrives several seconds late: don't use it for reversing
+Cámara frontal	Front camera
+Ver la cámara	View the camera
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	A VIOFO in Wi-Fi Station mode, on the same hotspot as this screen. Only with the car stopped
+Dirección de la cámara	Camera address
+La busca sola. Escríbela solo si no la encuentra	It's found automatically. Enter it only if it isn't found
+La última vez que se vio	Last time it was seen
+Tamaño, formato y lo que tardó en salir	Size, format and how long it took to appear
+Dirección de la cámara (vacío: buscarla sola)	Camera address (empty: find it automatically)
+Escríbela como 192.168.43.20	Enter it like 192.168.43.20

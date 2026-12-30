@@ -2665,3 +2665,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Ara
 Este es mi carro	Bu benim arabam
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Tarayıcı başka marka bir araç okudu. Başka bir araca takılıysa bağlantısını kes; bu araçtaysa buraya dokun
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Tarayıcı hesaplar. Ayarlamak için: yola çıkarken gösterge ortalamasını sıfırla; varınca buraya dokun ve gösterdiği değeri yaz
+En reversa manda la cámara de atrás	Geri viteste arka kamera geçerlidir
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	Kamera araç dururken görünür, şu an hız bilinmiyor
+La cámara solo se ve con el carro quieto	Kamera yalnızca araç dururken görünür
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	Kamera yanıt verdi ama gecikiyor. Yarım dakika sürebilir.
+Buscando la cámara	Kamera aranıyor
+Sin Wi-Fi	Wi-Fi yok
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	Bu ekran hiçbir ağa bağlı değil. Kamerayla aynı telefon erişim noktasına bağla.
+No encuentro la cámara	Kamera bulunamadı
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	Açık ve Wi-Fi Station modunda olduğunu (A119 Mini 2: REC ve Wi-Fi'yi basılı tut) ve bu ekranla aynı erişim noktasında olduğunu kontrol et.\n\nBazı telefonlar bağlı cihazların birbirini görmesine izin vermez.
+Conectando con la cámara	Kameraya bağlanılıyor
+La cámara no mandó imagen	Kamera görüntü göndermedi
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	Ağda yanıt veriyor ama video gelmedi. Wi-Fi'sini kapatıp aç ve tekrar dene.
+No contestó en la dirección que escribiste.	Girdiğin adreste yanıt yok.
+Buscar otra vez	Tekrar ara
+Escribir la dirección	Adresi gir
+Llega con varios segundos de retraso: no sirve para dar reversa	Birkaç saniye gecikmeli gelir: geri gitmek için kullanılmaz
+Cámara frontal	Ön kamera
+Ver la cámara	Kamerayı gör
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	Wi-Fi Station modunda, bu ekranla aynı erişim noktasında bir VIOFO. Yalnızca araç dururken
+Dirección de la cámara	Kamera adresi
+La busca sola. Escríbela solo si no la encuentra	Kendisi bulur. Yalnızca bulamazsa gir
+La última vez que se vio	Son görülme
+Tamaño, formato y lo que tardó en salir	Boyut, biçim ve görünme süresi
+Dirección de la cámara (vacío: buscarla sola)	Kamera adresi (boş: otomatik ara)
+Escríbela como 192.168.43.20	192.168.43.20 gibi yaz

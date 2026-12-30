@@ -18,7 +18,7 @@ final class RailNames {
     static float cap(float font) { return Math.max(15, SIZE * font * 1.2f + 0.5f); }
 
     private static final String[][] SHORT = {
-        {"fn:web", "Navegador"}, {"fn:nav_home", "Casa"}, {"fn:nav_work", "Trabajo"}, {"fn:obd", "Vehículo"}, {"fn:aa", "A. Auto"}, {"fn:settings", "Android"},
+        {"fn:web", "Navegador"}, {"fn:nav_home", "Casa"}, {"fn:nav_work", "Trabajo"}, {"fn:obd", "Vehículo"}, {"fn:aa", "A. Auto"}, {"fn:settings", "Android"}, {"fn:dashcam", "Cámara"},
     };
 
     /** El nombre que se escribe en la barra. El que puso la persona no se toca. */

@@ -2642,3 +2642,28 @@ La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Mod
 Este es mi carro	To mój samochód
 El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Skaner odczytał samochód innej marki. Jeśli jest podłączony do innego, odłącz go; jeśli do tego, dotknij tutaj
 Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Oblicza to skaner. Aby skorygować: wyzeruj średnią na desce rozdzielczej przy wyjeździe, a po przyjeździe dotknij tutaj i wpisz wskazaną wartość
+En reversa manda la cámara de atrás	Na wstecznym obowiązuje kamera cofania
+La cámara se ve con el carro quieto, y ahora no se sabe la velocidad	Kamera działa na postoju, a prędkość jest teraz nieznana
+La cámara solo se ve con el carro quieto	Kamera działa tylko na postoju
+La cámara contestó y se está tardando. Puede llegar a medio minuto.	Kamera odpowiedziała, ale to trwa. Może potrwać pół minuty.
+Buscando la cámara	Szukanie kamery
+Sin Wi-Fi	Brak Wi-Fi
+Esta pantalla no está conectada a ninguna red. Conéctala al punto de acceso del celular, el mismo de la cámara.	Ten ekran nie jest połączony z żadną siecią. Połącz go z hotspotem telefonu, tym samym co kamera.
+No encuentro la cámara	Nie znaleziono kamery
+Revisa que esté encendida y en Wi-Fi Station (en la A119 Mini 2: mantener REC y Wi-Fi), y en el mismo punto de acceso que esta pantalla.\n\nAlgunos celulares no dejan que los aparatos conectados se vean entre ellos.	Sprawdź, czy jest włączona i w trybie Wi-Fi Station (A119 Mini 2: przytrzymaj REC i Wi-Fi) oraz w tym samym hotspocie co ekran.\n\nNiektóre telefony nie pozwalają połączonym urządzeniom się widzieć.
+Conectando con la cámara	Łączenie z kamerą
+La cámara no mandó imagen	Kamera nie wysłała obrazu
+Contesta en la red, pero el video no llegó. Apaga y enciende su Wi-Fi e inténtalo otra vez.	Odpowiada w sieci, ale obraz nie dotarł. Wyłącz i włącz jej Wi-Fi i spróbuj ponownie.
+No contestó en la dirección que escribiste.	Pod wpisanym adresem nic nie odpowiada.
+Buscar otra vez	Szukaj ponownie
+Escribir la dirección	Wpisz adres
+Llega con varios segundos de retraso: no sirve para dar reversa	Obraz jest opóźniony o kilka sekund: nie nadaje się do cofania
+Cámara frontal	Kamera przednia
+Ver la cámara	Pokaż kamerę
+Una VIOFO en Wi-Fi Station, en el mismo punto de acceso que esta pantalla. Solo con el carro quieto	VIOFO w trybie Wi-Fi Station, w tym samym hotspocie co ekran. Tylko na postoju
+Dirección de la cámara	Adres kamery
+La busca sola. Escríbela solo si no la encuentra	Znajdowany sam. Wpisz go tylko, gdy nie zostanie znaleziony
+La última vez que se vio	Ostatnio widziana
+Tamaño, formato y lo que tardó en salir	Rozmiar, format i czas do pojawienia się
+Dirección de la cámara (vacío: buscarla sola)	Adres kamery (puste: szukaj samodzielnie)
+Escríbela como 192.168.43.20	Wpisz jak 192.168.43.20
