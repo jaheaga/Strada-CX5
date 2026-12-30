@@ -195,7 +195,10 @@ for MODO in oscuro claro; do
   toca $STRADA 3; foto $MODO-boton-strada 0
   adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb shell cat /data/local/tmp/ui.xml | grep -q 'Volver al inicio' && echo "BIEN  | $MODO: el botón Strada abre los ajustes de Strada" >> "$R" || echo "FALLA | $MODO: el botón Strada no abrió sus ajustes" >> "$R"
   adb shell input keyevent BACK; sleep 3
-  toca $ANDROID 3; sleep 2; foto $MODO-boton-android 0
+  adb logcat -b all -c; toca $ANDROID 3; sleep 2
+  # a veces este toque no abre nada y no se sabe por qué: si pasa, queda todo guardado
+  arriba | grep -q settings || { adb logcat -b all -d > "$OUT/boton-android-$MODO.txt"; { adb shell dumpsys window windows; adb shell dumpsys activity activities; adb shell dumpsys input; } > "$OUT/boton-android-$MODO-estado.txt"; }
+  foto $MODO-boton-android 0
   arriba | grep -q settings && echo "BIEN  | $MODO: el botón Android abre los ajustes de Android" >> "$R" || echo "FALLA | $MODO: el botón Android abrió $(arriba)" >> "$R"
   # al volver de otra app: las fotos son del momento en que la hora propia se encimaba con el botón Atrás; ya quieto, queda una sola
   adb logcat -c; adb shell input keyevent HOME; for i in 1 2 3 4; do foto $MODO-volviendo-$i 0; done; sleep 4
