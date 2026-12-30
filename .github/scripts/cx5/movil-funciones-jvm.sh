@@ -26,6 +26,8 @@ public class Check {
  static int n;
  static void ok(String msg, boolean status){if(!status) throw new AssertionError(msg);System.out.println(++n+" PASS "+msg);}
  static MovilDestino.Place p(String j){return MovilDestino.read(new JSONObject(j));}
+ /** La unidad se apaga y vuelve; erase: además se borraron los datos de StradaAuto. */
+ static void restart(Context c, boolean erase) throws Exception {if(erase)c.v.clear();for(String f:new String[]{"p","now"}){java.lang.reflect.Field x=MovilViajes.class.getDeclaredField(f);x.setAccessible(true);x.set(null,null);}MovilViajes.open(c);}
  public static void main(String[] a) throws Exception {
   MovilDestino.Place x=p("{\"lat\":4.7123456,\"lon\":-74.1,\"texto\":\"Sitio, uno\",\"titulo\":\"A&B (1)\"}");
   ok("Waze goes to the point",MovilDestino.uri("com.waze",x).equals("waze://?ll=4.712346,-74.100000&navigate=yes"));
@@ -49,6 +51,9 @@ public class Check {
   for(int i=0;i<80;i++)MovilViajes.rode(1000,60000,true,"bb",w+=10000);MovilViajes.cut();ok("sixty at most, the newest",MovilViajes.pending("bb",false).length()==60);
   MovilViajes.done("bb",null);ok("removed phone: its trips go too",MovilViajes.pending("bb",true).length()==0);
   MovilViajes.rode(1000,60000,true,"aa",w);MovilViajes.rode(1000,60000,false,"aa",w-5000000);MovilViajes.cut();t=MovilViajes.pending("aa",false);ok("the clock went back: another trip, never one that ends before it starts",t.length()==2&&t.getJSONObject(0).getLong("fin")>=t.getJSONObject(0).getLong("inicio")&&t.getJSONObject(1).getLong("fin")>=t.getJSONObject(1).getLong("inicio"));
+  java.util.Set<String> ids=new java.util.HashSet<String>();boolean form=true;for(int i=0;i<500;i++){restart(c,i%50==0);MovilViajes.rode(1000,60000,true,"aa",1000000);String s=MovilViajes.pending("aa",true).getJSONObject(0).getString("id");form&=s.matches("[0-9a-f]{16}");ids.add(s);MovilViajes.cut();MovilViajes.done("aa",null);}
+  ok("500 trips that start at the same wrong date, also after erasing the data: 500 ids",ids.size()==500&&form);
+  MovilViajes.rode(1000,60000,true,"aa",w);id=MovilViajes.pending("aa",true).getJSONObject(0).getString("id");restart(c,false);MovilViajes.rode(1000,60000,false,"aa",w+1000);t=MovilViajes.pending("aa",true);ok("the same trip keeps its id when the unit restarts",t.length()==1&&t.getJSONObject(0).getString("id").equals(id));
   System.exit(0);
  }
 }

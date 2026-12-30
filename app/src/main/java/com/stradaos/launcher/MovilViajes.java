@@ -28,12 +28,15 @@ final class MovilViajes {
         try { String s = p.getString("ahora", null); now = s == null ? null : new JSONObject(s); } catch (JSONException e) { now = null; }
     }
 
+    /** Al azar y no por la hora: la unidad puede encender siempre con la misma fecha equivocada, y el celular guarda uno por id. */
+    private static String newId() { return new java.math.BigInteger(64, new java.security.SecureRandom()).setBit(64).toString(16).substring(1); }
+
     /** Un tramo, contado con lo mismo que la tarjeta del carro. */
     static synchronized void rode(float m, long ms, boolean fresh, String phone, long wall) {
         if (p == null) return;
         try {
             if (now != null && (fresh || wall < now.getLong("inicio"))) finish();
-            if (now == null) now = new JSONObject().put("id", Long.toHexString(wall)).put("inicio", wall).put("m", 0).put("ms", 0);
+            if (now == null) now = new JSONObject().put("id", newId()).put("inicio", wall).put("m", 0).put("ms", 0);
             now.put("m", now.getDouble("m") + Math.max(0, m)).put("ms", now.getLong("ms") + Math.max(0, ms)).put("fin", wall);
             if (phone != null && !now.has("de")) now.put("de", phone);
             long t = SystemClock.elapsedRealtime();
