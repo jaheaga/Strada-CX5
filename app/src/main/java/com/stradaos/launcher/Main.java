@@ -948,6 +948,8 @@ public class Main extends Activity {
                 // 2.41 (#60): lo que pasa al encender con «Abrir una app al encender» (y «Reproducir al abrir»)
                 else if ("al-encender".equals(v)) runBootApp(300);
                 else if ("obd-demo".equals(v)) obdDialogs().choose("demo", I18n.t("Auto simulado"));
+                else if (v.startsWith("obd-aire:")) Elm.Demo.air = Integer.parseInt(v.substring(9));   // fork: qué tan caliente va el aire de admisión
+                else if (v.startsWith("obd-dato:")) for (Obd.Sensor x : Obd.ALL) { if (x.key.equals(v.substring(9))) android.util.Log.i("StradaOBD", "dato " + x.key + ": " + x.full() + ", nivel " + x.level); }   // fork
                 else if (v.startsWith("obd-repite:")) Elm.Demo.repeat = v.endsWith("1");   // fork: el escáner repite lo último
                 else if (v.startsWith("vin:")) CarProfile.heard(Main.this, v.substring(4));   // fork: uno inventado, como si lo leyera el escáner
                 else if ("obd-off".equals(v)) obdDialogs().turnOff();
