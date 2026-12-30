@@ -56,6 +56,14 @@ final class BarWatch implements Runnable {
         clock(over ? View.INVISIBLE : View.VISIBLE);
     }
 
+    /** Lo que tapa arriba la barra de Android si está a la vista, o si ya viene con la ventana del mapa; en píxeles. */
+    int room() {
+        if (Main.SDK < 30 || !m.premium || !Prem.aauto() || !MapWin.possible()) return 0;
+        try {
+            return Bars.statusShown(m.getWindow()) || m.winWant && m.winReady() ? m.aautoLayout.statusBarPx() : 0;
+        } catch (Throwable e) { return 0; }
+    }
+
     private void clock(int v) {
         if (m.aautoDock.aaRailClock == null || m.aautoDock.aaRailClock.getVisibility() == v) return;
         m.aautoDock.aaRailClock.setVisibility(v);
