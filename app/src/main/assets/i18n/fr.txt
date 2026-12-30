@@ -2699,3 +2699,19 @@ Qué se esconde	Ce qui est masqué
 ¿El celular conectado es de quien se lleva el carro?	Le téléphone connecté est-il à la personne qui prend la voiture ?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Avec « Oui », cette personne voit dans StradaCaller les contacts et les appels de ce téléphone.\n\nSi c'est le tien, ou si aucun n'est connecté, touche « Non ».
 Sí, es de esa persona	Oui, c'est le sien
+No disponible en esta pantalla	Indisponible sur cet écran
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Son Android n'a pas le chiffrement nécessaire. Il faut Android 5 ou plus récent
+La última vez:	Dernière fois :
+Agregar un celular	Ajouter un téléphone
+Muestra un código para leerlo con la app StradaMobile	Affiche un code à lire avec l'appli StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Si tu le retires, il ne pourra plus se connecter à cet écran. Pour le réutiliser, il faudra lire un autre code.
+Código para emparejar	Code d'association
+1. Conecta esta pantalla al punto de acceso del celular.	1. Connecte cet écran au point d'accès du téléphone.
+2. Abre StradaMobile y lee este código.	2. Ouvre StradaMobile et lis ce code.
+Celular emparejado	Téléphone associé
+El código se venció. Pide otro	Le code a expiré. Demandes-en un autre
+Sirve por {}	Valable {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Mets à jour StradaMobile sur le téléphone et lis le code à nouveau.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Regarde le téléphone : lis le code et, s'il le demande, autorise ce réseau.
+El celular no aceptó esta pantalla	Le téléphone n'a pas accepté cet écran
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Ouvre StradaMobile. S'il demande d'autoriser ce réseau, touche-le. S'il demande d'associer à nouveau, retire le téléphone ici et ajoute-le de nouveau

@@ -32,6 +32,7 @@ jobs:
       - run: bash .github/scripts/cx5/restore-jvm.sh
       - run: bash .github/scripts/cx5/escaner-jvm.sh
       - run: bash .github/scripts/cx5/prestado-jvm.sh
+      - run: bash .github/scripts/cx5/movil-jvm.sh
       - run: bash .github/scripts/cx5/build.sh /tmp/apps
       - name: Activar KVM
         run: |

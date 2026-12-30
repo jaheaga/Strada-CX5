@@ -30,7 +30,8 @@ final class CarHooks {
             List<String[]> l = new ArrayList<String[]>();
             for (String b : v.substring(6).split(",")) l.add(new String[]{b.split("=")[0], b.contains("=") ? b.split("=")[1] : ""});
             m.dockList.aaDockSave(l, null);
-        } else if (v.startsWith("prestado:")) PrestadoPage.test(m, v.substring(9));
+        } else if ("movil-qr".equals(v)) MovilPage.pair(m);
+        else if (v.startsWith("prestado:")) PrestadoPage.test(m, v.substring(9));
         else return false;
         return true;
     }

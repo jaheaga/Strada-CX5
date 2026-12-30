@@ -2701,3 +2701,19 @@ Qué se esconde	Neler gizlenir
 ¿El celular conectado es de quien se lleva el carro?	Bağlı telefon, arabayı alan kişinin mi?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	“Evet” dersen bu kişi StradaCaller'da o telefonun kişilerini ve aramalarını görür.\n\nTelefon seninse ya da bağlı telefon yoksa “Hayır”a dokun.
 Sí, es de esa persona	Evet, onun
+No disponible en esta pantalla	Bu ekranda kullanılamıyor
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Android'inde gereken şifreleme yok. Android 5 veya üstü gerekir
+La última vez:	Son kez:
+Agregar un celular	Telefon ekle
+Muestra un código para leerlo con la app StradaMobile	StradaMobile uygulamasıyla okutmak için kod gösterir
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Kaldırırsan bu ekrana artık bağlanamaz. Yeniden kullanmak için başka bir kod okutmak gerekir.
+Código para emparejar	Eşleştirme kodu
+1. Conecta esta pantalla al punto de acceso del celular.	1. Bu ekranı telefonun erişim noktasına bağla.
+2. Abre StradaMobile y lee este código.	2. StradaMobile'ı aç ve bu kodu okut.
+Celular emparejado	Telefon eşleştirildi
+El código se venció. Pide otro	Kodun süresi doldu. Yenisini iste
+Sirve por {}	Geçerlilik: {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Telefondaki StradaMobile'ı güncelle ve kodu yeniden okut.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Telefona bak: kodu okut ve sorarsa bu ağa izin ver.
+El celular no aceptó esta pantalla	Telefon bu ekranı kabul etmedi
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	StradaMobile'ı aç. Bu ağa izin vermeni isterse dokun. Yeniden eşleştirmeni isterse telefonu buradan kaldırıp tekrar ekle

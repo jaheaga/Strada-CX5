@@ -8,15 +8,19 @@ final class CarLinks {
     private Runnable profile;   // el VIN dijo qué carro es
     private NowPlaying.Listener twRadio;   // la emisora que informa la unidad
 
+    private Runnable movil;      // se conectó o se fue el celular de StradaMobile
+
     private final CuidaLlamadas llamadas;
 
     CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); }
 
     /** StradaAuto vuelve a estar a la vista. */
-    void back() { llamadas.now(); PrestadoPage.back(m); PrestadoPage.watch(m); }
+    void back() { llamadas.now(); Movil.start(m); PrestadoPage.back(m); PrestadoPage.watch(m); }
 
     void start() {
         PhoneTab.offOnce(m.prefs);
+        movil = new Runnable() { public void run() { if (!m.isFinishing()) MovilPage.changed(m); } };
+        Movil.onChange = movil;
         llamadas.start();
         MazdaCar.start(m);   // fork: datos del carro por la caja CAN
         cx5Doors = new Runnable() { public void run() { CarAlerts.check(m, m.prefs, m.currentKmh()); m.carCardData.aaCx5Paint(); } };
@@ -39,6 +43,7 @@ final class CarLinks {
 
     void stop() {
         llamadas.stop();
+        if (Movil.onChange == movil) Movil.onChange = null;
         if (TwSource.onReverse == twReverse) TwSource.onReverse = null;
         if (CarProfile.onChange == profile) CarProfile.onChange = null;
         if (TwSource.onSource == twSrc) TwSource.onSource = null;

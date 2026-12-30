@@ -2678,3 +2678,19 @@ Qué se esconde	Co zostanie ukryte
 ¿El celular conectado es de quien se lleva el carro?	Czy połączony telefon należy do osoby, która bierze auto?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Po wybraniu „Tak” ta osoba zobaczy w StradaCaller kontakty i połączenia z tego telefonu.\n\nJeśli to twój telefon albo żaden nie jest połączony, dotknij „Nie”.
 Sí, es de esa persona	Tak, to jej telefon
+No disponible en esta pantalla	Niedostępne na tym ekranie
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Jego Android nie ma potrzebnego szyfrowania. Wymagany jest Android 5 lub nowszy
+La última vez:	Ostatnio:
+Agregar un celular	Dodaj telefon
+Muestra un código para leerlo con la app StradaMobile	Pokazuje kod do odczytania w aplikacji StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Po usunięciu nie połączy się już z tym ekranem. Aby użyć go ponownie, trzeba odczytać inny kod.
+Código para emparejar	Kod parowania
+1. Conecta esta pantalla al punto de acceso del celular.	1. Połącz ten ekran z hotspotem telefonu.
+2. Abre StradaMobile y lee este código.	2. Otwórz StradaMobile i odczytaj ten kod.
+Celular emparejado	Telefon sparowany
+El código se venció. Pide otro	Kod wygasł. Poproś o nowy
+Sirve por {}	Ważny przez {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Zaktualizuj StradaMobile w telefonie i odczytaj kod ponownie.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Spójrz na telefon: odczytaj kod i, jeśli zapyta, zezwól na tę sieć.
+El celular no aceptó esta pantalla	Telefon nie przyjął tego ekranu
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Otwórz StradaMobile. Jeśli prosi o zezwolenie na tę sieć, dotknij. Jeśli prosi o ponowne parowanie, usuń tu telefon i dodaj go od nowa

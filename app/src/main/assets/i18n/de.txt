@@ -2699,3 +2699,19 @@ Qué se esconde	Was verborgen wird
 ¿El celular conectado es de quien se lleva el carro?	Gehört das verbundene Handy der Person, die das Auto nimmt?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Bei „Ja“ sieht diese Person in StradaCaller die Kontakte und Anrufe dieses Handys.\n\nIst es deins oder keines verbunden, tippe auf „Nein“.
 Sí, es de esa persona	Ja, es gehört ihr
+No disponible en esta pantalla	Auf diesem Bildschirm nicht verfügbar
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Seinem Android fehlt die nötige Verschlüsselung. Android 5 oder neuer ist erforderlich
+La última vez:	Zuletzt:
+Agregar un celular	Handy hinzufügen
+Muestra un código para leerlo con la app StradaMobile	Zeigt einen Code zum Scannen mit der App StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Wenn du es entfernst, kann es sich nicht mehr mit diesem Bildschirm verbinden. Dafür muss ein neuer Code gescannt werden.
+Código para emparejar	Kopplungscode
+1. Conecta esta pantalla al punto de acceso del celular.	1. Verbinde diesen Bildschirm mit dem Hotspot des Handys.
+2. Abre StradaMobile y lee este código.	2. Öffne StradaMobile und scanne diesen Code.
+Celular emparejado	Handy gekoppelt
+El código se venció. Pide otro	Der Code ist abgelaufen. Fordere einen neuen an
+Sirve por {}	Gültig für {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Aktualisiere StradaMobile auf dem Handy und scanne den Code erneut.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Schau aufs Handy: Scanne den Code und erlaube dieses Netz, falls es fragt.
+El celular no aceptó esta pantalla	Das Handy hat diesen Bildschirm nicht angenommen
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Öffne StradaMobile. Fragt es nach der Erlaubnis für dieses Netz, tippe darauf. Verlangt es eine neue Kopplung, entferne das Handy hier und füge es neu hinzu

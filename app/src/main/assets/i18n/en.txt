@@ -2703,3 +2703,19 @@ Qué se esconde	What is hidden
 ¿El celular conectado es de quien se lleva el carro?	Does the connected phone belong to the person taking the car?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	With “Yes”, that person sees that phone's contacts and calls in StradaCaller.\n\nIf it's yours, or none is connected, tap “No”.
 Sí, es de esa persona	Yes, it's theirs
+No disponible en esta pantalla	Not available on this screen
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Its Android lacks the encryption this needs. Android 5 or newer is required
+La última vez:	Last time:
+Agregar un celular	Add a phone
+Muestra un código para leerlo con la app StradaMobile	Shows a code to scan with the StradaMobile app
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	If you remove it, it can no longer connect to this screen. To use it again you have to scan another code.
+Código para emparejar	Pairing code
+1. Conecta esta pantalla al punto de acceso del celular.	1. Connect this screen to the phone's hotspot.
+2. Abre StradaMobile y lee este código.	2. Open StradaMobile and scan this code.
+Celular emparejado	Phone paired
+El código se venció. Pide otro	The code expired. Ask for another one
+Sirve por {}	Valid for {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Update StradaMobile on the phone and scan the code again.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Look at the phone: scan the code and, if it asks, allow this network.
+El celular no aceptó esta pantalla	The phone didn't accept this screen
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Open StradaMobile. If it asks to allow this network, tap it. If it asks to pair again, remove the phone here and add it again

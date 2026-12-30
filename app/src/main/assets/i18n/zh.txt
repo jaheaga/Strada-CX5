@@ -2699,3 +2699,19 @@ Qué se esconde	隐藏的内容
 ¿El celular conectado es de quien se lleva el carro?	已连接的手机是借车人的吗？
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	选择“是”后，此人可在 StradaCaller 中看到该手机的联系人和通话。\n\n如果是你的手机，或没有连接手机，请点按“否”。
 Sí, es de esa persona	是，是他的手机
+No disponible en esta pantalla	此屏幕不可用
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	其 Android 缺少所需的加密功能，需要 Android 5 或更高版本
+La última vez:	上次：
+Agregar un celular	添加手机
+Muestra un código para leerlo con la app StradaMobile	显示供 StradaMobile 应用扫描的代码
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	移除后，它将无法再连接此屏幕。再次使用需要扫描新的代码。
+Código para emparejar	配对代码
+1. Conecta esta pantalla al punto de acceso del celular.	1. 将此屏幕连接到手机热点。
+2. Abre StradaMobile y lee este código.	2. 打开 StradaMobile 并扫描此代码。
+Celular emparejado	手机已配对
+El código se venció. Pide otro	代码已过期，请重新获取
+Sirve por {}	有效时间 {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	请在手机上更新 StradaMobile，然后重新扫描代码。
+Mira el celular: lee el código y, si lo pide, permite esta red.	请看手机：扫描代码，如有提示，请允许此网络。
+El celular no aceptó esta pantalla	手机没有接受此屏幕
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	请打开 StradaMobile。如果提示允许此网络，请点按。如果提示重新配对，请在此移除手机并重新添加

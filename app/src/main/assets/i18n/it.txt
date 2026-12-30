@@ -2699,3 +2699,19 @@ Qué se esconde	Cosa si nasconde
 ¿El celular conectado es de quien se lleva el carro?	Il telefono connesso è di chi prende l'auto?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Con «Sì», quella persona vede in StradaCaller i contatti e le chiamate di quel telefono.\n\nSe è il tuo, o non ce n'è nessuno connesso, tocca «No».
 Sí, es de esa persona	Sì, è suo
+No disponible en esta pantalla	Non disponibile su questo schermo
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Il suo Android non ha la cifratura necessaria. Serve Android 5 o più recente
+La última vez:	Ultima volta:
+Agregar un celular	Aggiungi un telefono
+Muestra un código para leerlo con la app StradaMobile	Mostra un codice da leggere con l'app StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Se lo rimuovi, non potrà più connettersi a questo schermo. Per riusarlo bisogna leggere un altro codice.
+Código para emparejar	Codice di abbinamento
+1. Conecta esta pantalla al punto de acceso del celular.	1. Collega questo schermo all'hotspot del telefono.
+2. Abre StradaMobile y lee este código.	2. Apri StradaMobile e leggi questo codice.
+Celular emparejado	Telefono abbinato
+El código se venció. Pide otro	Il codice è scaduto. Chiedine un altro
+Sirve por {}	Valido per {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Aggiorna StradaMobile sul telefono e leggi di nuovo il codice.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Guarda il telefono: leggi il codice e, se lo chiede, consenti questa rete.
+El celular no aceptó esta pantalla	Il telefono non ha accettato questo schermo
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Apri StradaMobile. Se chiede di consentire questa rete, toccalo. Se chiede di associare di nuovo, rimuovi qui il telefono e aggiungilo ancora

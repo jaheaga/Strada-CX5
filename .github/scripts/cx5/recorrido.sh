@@ -6,6 +6,8 @@ P=com.stradacx5.launcher.debug; A=$P/com.stradaos.launcher.Main; N=0
 espera() { adb wait-for-device; for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 8; }
 foto() { sleep "${2:-1}"; N=$((N+1)); adb exec-out screencap -p > "$OUT/$(printf %02d $N)-$1.png"; echo "== $1"; }
 hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-3}"; }
+# un byte raro en el registro y grep lo toma por binario: diría «coincide» sin mostrar el renglón, o nada
+grep() { command grep -a "$@"; }
 toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
 sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
 # los dos botones de ajustes de la barra (uiautomator no los ve: el foco lo tiene la ventana del mapa)
@@ -304,6 +306,7 @@ DESDE=$(($(wc -l < "$OUT/registro.txt")+1)); texto "Este es mi carro" 6; foto es
 tail -n +$DESDE "$OUT/registro.txt" | grep -q 'al carro 0x83' && echo "BIEN  | y le pregunta al carro enseguida" >> "$R" || echo "FALLA | al volver no le preguntó al carro" >> "$R"
 hook ajustes:0 3
 . "$(dirname "$0")/pestana.sh"
+. "$(dirname "$0")/movil.sh"
 . "$(dirname "$0")/prestado.sh"
 # Solo datos de demostración del emulador. Debe ser lo último porque cambia la configuración.
 hook copia-prueba 7
@@ -313,8 +316,13 @@ if grep -q 'PRUEBA copia: ok=true' "$OUT/copia.txt"; then
 else
   echo "FALLA | copia: no se verificó la restauración" >> "$R"
 fi
+[ "$(type -t copia_android)" = function ] && copia_android > "$OUT/copia-android.txt" 2>&1
 kill -0 "$LOG" || echo "FALLA | se cortó el registro de cierres" >> "$R"
-grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; [ -s "$OUT/cierres.txt" ] && echo "FALLA | hubo cierres" >> "$R"
+grep -A12 'AndroidRuntime.*FATAL EXCEPTION' "$OUT/registro.txt" > "$OUT/cierres.txt"; # uiautomator, con lo que se lee la pantalla, a veces se cae solo: Android lo anota sin «Process:», que sí llevan las apps. Queda en cierres.txt
+python3 -c '
+import re,sys
+t=re.split(r"(?m)^(?=.*FATAL EXCEPTION)",open(sys.argv[1],encoding="utf8",errors="replace").read())
+sys.exit(any("FATAL EXCEPTION" in b and not ("FATAL EXCEPTION: UiAutomation" in b and "Process:" not in b) for b in t))' "$OUT/cierres.txt" || echo "FALLA | hubo cierres" >> "$R"
 kill $GEO $LOG; adb shell dumpsys window > "$OUT/ventanas.txt"
 python3 "$(dirname "$0")/comprobaciones.py" "$R" > "$OUT/faltan.txt" || echo "FALLA | no se pudo revisar la lista de comprobaciones" >> "$R"; cat "$OUT/faltan.txt" >> "$R"
 echo; cat "$R"; echo "bien $(grep -c '^BIEN' "$R") · fallas $(grep -c '^FALLA' "$R")"

@@ -2702,3 +2702,19 @@ Qué se esconde	O que fica escondido
 ¿El celular conectado es de quien se lleva el carro?	O celular conectado é de quem vai levar o carro?
 Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Com «Sim», essa pessoa vê no StradaCaller os contatos e as chamadas desse celular.\n\nSe é o seu, ou se não há nenhum conectado, toque em «Não».
 Sí, es de esa persona	Sim, é dessa pessoa
+No disponible en esta pantalla	Indisponível nesta tela
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	O Android dela não tem a criptografia necessária. É preciso Android 5 ou mais novo
+La última vez:	Última vez:
+Agregar un celular	Adicionar um celular
+Muestra un código para leerlo con la app StradaMobile	Mostra um código para ler com o app StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Se remover, ele não poderá mais se conectar a esta tela. Para usar de novo é preciso ler outro código.
+Código para emparejar	Código para emparelhar
+1. Conecta esta pantalla al punto de acceso del celular.	1. Conecte esta tela ao ponto de acesso do celular.
+2. Abre StradaMobile y lee este código.	2. Abra o StradaMobile e leia este código.
+Celular emparejado	Celular emparelhado
+El código se venció. Pide otro	O código venceu. Peça outro
+Sirve por {}	Vale por {}
+Actualiza StradaMobile en el celular y lee el código otra vez.	Atualize o StradaMobile no celular e leia o código de novo.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Olhe o celular: leia o código e, se ele pedir, permita esta rede.
+El celular no aceptó esta pantalla	O celular não aceitou esta tela
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Abra o StradaMobile. Se pedir para permitir esta rede, toque. Se pedir para emparelhar de novo, remova o celular aqui e adicione-o outra vez

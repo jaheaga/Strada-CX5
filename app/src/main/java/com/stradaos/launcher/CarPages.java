@@ -65,7 +65,9 @@ final class CarPages {
     }
 
     /** Lo nuestro en «Conexión»: cada función agrega aquí su sección. */
-    static void connection(Main m, LinearLayout body) { }
+    static void connection(Main m, LinearLayout body) {
+        MovilPage.rows(m, body);
+    }
 
     static void open(Main m, String sub) {
         m.settingsSub = available(m, sub) ? sub : null;

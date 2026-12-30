@@ -18682,6 +18682,8 @@ public class Main extends Activity {
     void leaveDrawer() { closeDrawer(); }
     void endRoute() { pendingStops.clear(); stopInternalNav(); }
     @Override public void startActivityForResult(Intent i, int code, Bundle o) { if (!PrestadoApps.stops(this, i)) super.startActivityForResult(i, code, o); }
+    String screenName() { return linkName(); }
+    static Bitmap qr(String text, int size) { return qrBitmap(text, size); }
     void carPhotoMenu() { photoMenu(); }
     void carPhotoPick() { pickPhoto(); }
     void oilStrip(FrameLayout box, float x, float y, float w, float hh) { buildOilStrip(box, x, y, w, hh); }
