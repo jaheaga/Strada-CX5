@@ -54,7 +54,8 @@ final class MovilDestino {
      * cámara. Si no se sabe, se pregunta con una ventana de StradaAuto, que queda debajo de la cámara: quien la toca la está viendo.
      */
     static int next(int reverse, long waited) {
-        if (reverse == ReversaSabida.ON) return waited > END ? DROP : WAIT;
+        if (waited > END) return DROP;                 // preguntar por algo de hace media hora ya no ayuda
+        if (reverse == ReversaSabida.ON) return WAIT;
         if (reverse == ReversaSabida.OFF) return waited > LONG ? ASK : GO;
         return waited < BLIND ? WAIT : ASK;
     }
@@ -85,7 +86,7 @@ final class MovilDestino {
             int what = next(ReversaSabida.state(), SystemClock.elapsedRealtime() - from);
             if (what == GO) go(m, pkg, p);
             else if (what == ASK && m.resumed) ask(m, pkg, p);
-            else if (what == DROP) Guard.log("Destino del celular: media hora en reversa, no se abrió");
+            else if (what == DROP) Guard.log("Destino del celular: media hora esperando, no se abrió");
             else m.h.postDelayed(this, 500);
         } }.run();
     }

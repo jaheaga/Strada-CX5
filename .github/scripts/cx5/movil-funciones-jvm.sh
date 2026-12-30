@@ -40,8 +40,9 @@ public class Check {
   StringBuilder l=new StringBuilder();for(int i=0;i<5000;i++)l.append('x');ok("endless text is cut",p("{\"texto\":\""+l+"\"}").text.length()==300);
   final int un=ReversaSabida.UNKNOWN,off=ReversaSabida.OFF,on=ReversaSabida.ON;
   ok("reverse off: it opens",MovilDestino.next(off,0)==MovilDestino.GO&&MovilDestino.next(off,179000)==MovilDestino.GO);
-  ok("reverse not known: it waits 15 s and then asks, it never opens by itself",MovilDestino.next(un,0)==MovilDestino.WAIT&&MovilDestino.next(un,14000)==MovilDestino.WAIT&&MovilDestino.next(un,15000)==MovilDestino.ASK&&MovilDestino.next(un,9999999)==MovilDestino.ASK);
-  ok("in reverse: it waits and says nothing; after three minutes it asks once reverse is off",MovilDestino.next(on,0)==MovilDestino.WAIT&&MovilDestino.next(on,600000)==MovilDestino.WAIT&&MovilDestino.next(off,181000)==MovilDestino.ASK&&MovilDestino.next(on,1900000)==MovilDestino.DROP);
+  ok("reverse not known: it waits 15 s and then asks, it never opens by itself",MovilDestino.next(un,0)==MovilDestino.WAIT&&MovilDestino.next(un,14000)==MovilDestino.WAIT&&MovilDestino.next(un,15000)==MovilDestino.ASK&&MovilDestino.next(un,1700000)==MovilDestino.ASK);
+  ok("in reverse: it waits and says nothing; after three minutes it asks once reverse is off",MovilDestino.next(on,0)==MovilDestino.WAIT&&MovilDestino.next(on,600000)==MovilDestino.WAIT&&MovilDestino.next(off,181000)==MovilDestino.ASK);
+  ok("after half an hour it is too late for any of them",MovilDestino.next(on,1900000)==MovilDestino.DROP&&MovilDestino.next(un,1900000)==MovilDestino.DROP&&MovilDestino.next(off,1900000)==MovilDestino.DROP);
   ok("the notice is short",MovilDestino.name(p("{\"texto\":\""+l+"\"}")).length()==60&&MovilDestino.name(p("{\"texto\":\"Casa\"}")).equals("Casa"));
   final Context c=new Context();long w=1000000;
   MovilViajes.rode(5000,60000,true,"aa",w);ok("without phones nothing is kept",c.v.isEmpty());
