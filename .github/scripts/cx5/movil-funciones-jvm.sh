@@ -95,6 +95,8 @@ public class Check {
   java.nio.file.Files.write(new java.io.File(c.getNoBackupFilesDir(),"movil.json").toPath(),"[{\"id\":\"aa\",\"n\":\"\",\"t\":1,\"k\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"}]".getBytes());
   java.lang.reflect.Constructor<Movil> mk=Movil.class.getDeclaredConstructor(Context.class);mk.setAccessible(true);Movil link=mk.newInstance(c);JSONObject meet=new JSONObject("{\"activa\":true,\"app\":\"Zoom\"}");
   link.mensaje("aa","reunion",1,meet);while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();boolean did=MovilReunion.row()[0].equals(1);MovilReunion.set(c,false,"","");
+  Prestado.on(c);java.lang.reflect.Field lent=Prestado.class.getDeclaredField("on");lent.setAccessible(true);lent.set(null,true);link.mensaje("aa","reunion",2,meet);while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();
+  ok("lent: the owner's meeting is not shown",Prestado.on(c)&&MovilReunion.row()[0].equals(0));lent.set(null,false);
   link.mensaje("aa","reunion",2,meet);boolean gone=MovilClaves.delete(c,"aa");while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();
   ok("what a phone asked is done, but not if it was removed while it waited",did&&gone&&MovilReunion.row()[0].equals(0));
   System.exit(0);
