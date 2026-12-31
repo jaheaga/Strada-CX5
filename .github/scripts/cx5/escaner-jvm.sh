@@ -170,11 +170,11 @@ public class Escaner {
   try{Obd.class.getDeclaredMethod("tripSave").invoke(null);}catch(NoSuchMethodException e){}Object fuel=values.get("obd_trip_l");
   ok("switching off: the last seconds of fuel are kept",fuel!=null&&Math.abs((Float)fuel-(Double)field("tripL"))<0.001);
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
-  Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
-  Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
   if(Own.on(c.prefs).length==0){ok("own data list is read",false);System.exit(1);}
   Obd.Sensor own=Own.on(c.prefs)[0];ok("own data: read from another module while the engine keeps answering",until(8000,()->own.has()&&own.value==17)&&Obd.status==Obd.LIVE&&Obd.RPM.has());
-  Fyt.yes=true;Beep.n=0;own.hi1=5;own.holdS=0;ok("own data over the limit someone set: shown, without a sound",until(8000,()->alert(own.key))&&Beep.n==0);Fyt.yes=false;own.hi1=Float.NaN;
+  Fyt.yes=true;Beep.n=0;values.put("obd_thr_"+own.key+"_hi1",5f);Obd.reloadPrefs(c);own.holdS=0;ok("own data over the limit someone set: shown, without a sound",until(8000,()->alert(own.key))&&Beep.n==0);Fyt.yes=false;values.remove("obd_thr_"+own.key+"_hi1");Obd.reloadPrefs(c);
+  Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
+  Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
   Elm.Demo.repeat=true;Thread.sleep(1500);Obd.RPM.hi1=500;Obd.RPM.holdS=1;
   ok("the frozen reading does raise the false alarm at first",until(5000,()->alert("rpm")));
   until(9000,()->Obd.status!=Obd.LIVE);

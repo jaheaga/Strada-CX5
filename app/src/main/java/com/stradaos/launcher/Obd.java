@@ -86,8 +86,8 @@ public class Obd {
         /** Umbrales guardados por el usuario (o los de fábrica). */
         void load(SharedPreferences p) {
             if (def == null) def = new float[]{hi1, hi2, lo1, lo2, abs1, abs2};
-            // fork: sin límites de fábrica no da alertas, diga lo que diga una preferencia de antes o de una copia (el aire de admisión tenía)
-            if (Float.isNaN(def[0]) && Float.isNaN(def[2]) && Float.isNaN(def[4])) return;
+            // fork: sin límites de fábrica no da alertas, diga lo que diga una preferencia de antes o de una copia (el aire de admisión tenía). Un dato propio sí: lo pone la persona
+            if (!own && Float.isNaN(def[0]) && Float.isNaN(def[2]) && Float.isNaN(def[4])) return;
             enabled = p.getBoolean("obd_alert_" + key, true);
             hi1 = p.getFloat("obd_thr_" + key + "_hi1", def[0]); hi2 = p.getFloat("obd_thr_" + key + "_hi2", def[1]);
             lo1 = p.getFloat("obd_thr_" + key + "_lo1", def[2]); lo2 = p.getFloat("obd_thr_" + key + "_lo2", def[3]);
