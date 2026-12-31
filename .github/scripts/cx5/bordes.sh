@@ -38,10 +38,14 @@ riel() { adb exec-out screencap -p > "$OUT/riel-$1.png"; }
 # la barra igual que antes; se perdonan 12 niveles de 255, que cambian solos entre una captura y otra
 igual() { sleep 2; riel despues; python3 -c 'import sys;from PIL import Image,ImageChops as I;a,b=[Image.open(f).convert("RGB").crop((4,170,78,700)) for f in sys.argv[1:]];sys.exit(max(m for _,m in I.difference(a,b).getextrema())>12)' "$OUT/riel-antes.png" "$OUT/riel-despues.png" && echo "BIEN  | $1: ningún botón queda oprimido" >> "$R" || { echo "FALLA | $1: la barra no quedó como estaba" | tee -a "$R"; foto oprimido 0; }; }
 llamada() { adb shell am broadcast -a com.unisound.intent.action.SEND_CALL_INFO --ei state $1 >/dev/null; sleep 1; }
-quieta; franjas 0 "sin saber de la reversa no se ponen"; sim marcha 0 2; franjas 2 "con la reversa quitada, una a cada lado"; F=$(arriba | grep -o "u0 .*")
-sim marcha 1 1; franjas 0 "con la reversa puesta no hay"; sim marcha 0 2; franjas 2 "se quitó la reversa"
-llamada 2; franjas 0 "en una llamada no hay"; llamada 0; franjas 2 "terminó la llamada"
+quieta; franjas 2 "recién encendido, sin ningún aviso de reversa"
+borde "Recién encendido, Android Auto" 213 $TODOS; borde "Recién encendido, Apps" 652 $TODOS; borde "Recién encendido, junto a la música" 640 1320 1335
+adb logcat -d -s TwSource:I | grep -q "reversa " && echo "FALLA | llegó un aviso de reversa y la prueba no vale" | tee -a "$R" || echo "BIEN  | hasta aquí no hubo ningún aviso de reversa" >> "$R"
+sim marcha 0 2; franjas 2 "con la reversa quitada, una a cada lado"; F=$(arriba | grep -o "u0 .*")
+sim marcha 1 1; franjas 0 "con la reversa puesta no hay"; adb logcat -c; adb shell input tap 66 652; sleep 2; adb shell dumpsys window windows | grep -q "Window #.*StradaBorde" && echo "FALLA | con la reversa puesta la franja recibió el toque" | tee -a "$R"; sim marcha 0 2; franjas 2 "se quitó la reversa"
+llamada 2; franjas 0 "en una llamada no hay"; llamada 0; sleep 2; franjas 2 "terminó la llamada"
 adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; franjas 0 "con otra app en pantalla completa"; adb shell input keyevent HOME; quieta; franjas 2 "de vuelta en el inicio"
+adb shell am start -n com.waze/falso.T >/dev/null; sleep 2; franjas 0 "con algo translúcido de otra app delante"; adb shell input keyevent BACK; sleep 2; quieta; franjas 2 "se quitó lo translúcido"
 hook ajustes:1 2; franjas 0 "con los Ajustes de StradaAuto"; adb shell input keyevent HOME; quieta; franjas 2 "se cerraron los Ajustes"
 adb logcat -d -s StradaCelular:I >> $OUT/celular.txt; adb logcat -c; adb shell input tap 66 567; sleep 2; n=$(adb logcat -d | grep -a "START u0" | grep -c "settings"); [ $n = 1 ] && echo "BIEN  | un toque abre una sola vez" >> "$R" || echo "FALLA | un toque abrió $n veces" | tee -a "$R"; vuelve x; quieta
 riel antes; adb shell input swipe 66 298 66 640 400; igual "deslizar"

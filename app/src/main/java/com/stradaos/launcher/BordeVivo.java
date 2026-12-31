@@ -21,8 +21,9 @@ import android.view.WindowManager;
  * pasan a StradaAuto donde cayeron.
  *
  * Se ponen y se quitan con las esquinas (WinCorners): solo con la ventana puesta y StradaAuto a la vista, y con el permiso «Mostrar
- * sobre otras apps». Además, solo si se sabe que la reversa está quitada (encima de la cámara no va nada) y sin llamadas, porque la
- * tarjeta de StradaCaller también va encima. Si StradaAuto se cierra de golpe, Android las quita con ella.
+ * sobre otras apps». Se quitan con la reversa puesta, en una llamada (la tarjeta de StradaCaller también va encima) y si otra app
+ * pone algo translúcido delante. Sin saber de la reversa sí van (el dueño, 31 dic. 2026): la unidad solo avisa los cambios, y la
+ * barra tiene que responder desde que enciende el carro. Si StradaAuto se cierra de golpe, Android las quita con ella.
  */
 final class BordeVivo {
     private BordeVivo() { }
@@ -35,7 +36,7 @@ final class BordeVivo {
     private static WindowManager wm;
     private static Activity owner;   // de quién son los botones; null = no se quieren
     private static Rect want, at;
-    private static boolean call, inside;
+    private static boolean call, inside, covered;
     private static Activity held;    // a quién se le está pasando un toque
     private static View touched;     // por cuál franja
 
@@ -43,13 +44,24 @@ final class BordeVivo {
     static void want(Activity a, Rect r) { owner = r == null ? null : a; want = r == null ? null : new Rect(r); look(); }
 
     /** Aviso de llamada de com.tw.bt: 0 = libre. */
-    static void call(int state) { call = state != 0; look(); }
+    static void call(int state) {
+        ui.removeCallbacks(callEnd);
+        if (state != 0) { call = true; look(); } else ui.postDelayed(callEnd, 2000);   // la tarjeta de la llamada puede seguir un momento
+    }
 
-    static boolean allowed(int reverse, boolean call) { return reverse == ReversaSabida.OFF && !call; }
+    private static final Runnable callEnd = new Runnable() { public void run() { call = false; look(); } };
+
+    /** StradaAuto en pausa: hay algo de otra app delante, aunque se vea por detrás. Antes de Android 10 no se sabe: también pasa con Waze. */
+    static void covered(boolean on) { covered = on && Build.VERSION.SDK_INT >= 29; look(); }
+
+    static boolean allowed(int reverse, boolean call, boolean covered) { return reverse != ReversaSabida.ON && !call && !covered; }
+
+    /** Cada toque que recibe StradaAuto. Otro dedo, por fuera de la franja, se queda con el gesto: lo que siga por ella ya no cuenta. */
+    static void touch(MotionEvent e) { if (!inside && e.getActionMasked() == MotionEvent.ACTION_DOWN) { held = null; touched = null; } }
 
     /** Cambió la ventana, la reversa o la llamada. */
     static void look() {
-        if (want == null || Build.VERSION.SDK_INT < 26 || !allowed(ReversaSabida.state(), call) || !Modern.canOverlay(owner)) { remove(); return; }
+        if (want == null || Build.VERSION.SDK_INT < 26 || !allowed(ReversaSabida.state(), call, covered) || !Modern.canOverlay(owner)) { remove(); return; }
         if (want.equals(at)) return;
         remove();
         try {
@@ -106,17 +118,21 @@ final class BordeVivo {
         at = null;
         final Activity a = held;
         held = null;
+        touched = null;
         for (int i = 0; i < 2; i++) {
             View v = views[i];
             views[i] = null;
             if (v != null) try { if (inside) wm.removeView(v); else wm.removeViewImmediate(v); } catch (Throwable ignored) { }
         }
         // con el dedo puesto: ya no llegará cuando se levante, y el botón quedaría oprimido
-        if (a != null) ui.post(new Runnable() { public void run() {
-            long now = SystemClock.uptimeMillis();
-            MotionEvent c = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0, 0, 0);
-            a.dispatchTouchEvent(c);
-            c.recycle();
-        } });
+        if (a == null) return;
+        if (inside) ui.post(new Runnable() { public void run() { cancel(a); } }); else cancel(a);
+    }
+
+    private static void cancel(Activity a) {
+        long now = SystemClock.uptimeMillis();
+        MotionEvent c = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0, 0, 0);
+        a.dispatchTouchEvent(c);
+        c.recycle();
     }
 }
