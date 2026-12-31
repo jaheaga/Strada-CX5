@@ -82,7 +82,7 @@ suspend fun todo(falso: String, amb: CoroutineScope) {
 
     println("== el PIN y el préstamo, con nuestro Prestado de verdad")
     suspend fun resumen(): Boolean { val s = Prestado.summaryFor(c, o.id) ?: return false; var t = false
-        MovilConexion.send("resumenPrestado", JSONObject().put("desde", s.from).put("hasta", s.to).put("km", 12.6).put("minutos", s.ms / 60000).put("viajes", 2)) { Prestado.summaryTold(c); t = true }
+        MovilConexion.send("resumenPrestado", JSONObject().put("desde", s.from).put("hasta", s.to).put("km", 12.6).put("minutos", s.ms / 60000).put("viajes", 2)) { Prestado.summaryTold(c, s.number); t = true }
         return hasta { t && movil.prestamo.estado.de(o.id).resumen?.viajes == 2 } && Prestado.summaryFor(c, o.id) == null }
     movil.prestamo.prestar(o.id, true)
     ok("18: pantalla sin PIN y celular sin PIN: «sin pin», y nadie queda prestado", hasta { movil.prestamo.estado.de(o.id).rechazo == Razon.SIN_PIN } && !Prestado.on(c) && !movil.central.callado(o.id))
