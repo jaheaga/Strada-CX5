@@ -45,10 +45,10 @@ final class CuidaLlamadas implements Runnable {
             f.addAction(Intent.ACTION_SCREEN_ON);
             app.registerReceiver(new BroadcastReceiver() {
                 @Override public void onReceive(Context x, Intent i) {
-                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(); return; }
+                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(); ZlinkSuena.awake(SystemClock.elapsedRealtime()); return; }
                     told = false;
                     ReversaSabida.forget();
-                    ZlinkSuena.asleep();
+                    ZlinkSuena.asleep(SystemClock.elapsedRealtime());
                 }
             }, f);
             // la app arrancó con la pantalla apagada (Android la había cerrado): es lo mismo que haberla visto apagarse

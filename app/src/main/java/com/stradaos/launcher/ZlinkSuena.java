@@ -20,7 +20,7 @@ final class ZlinkSuena {
 
     static final String ACTION = "com.zjinnova.zlink", ORIGIN = "zlink";
     /** SURE: sin que ZLINK lo diga, más que una frase del mapa (como en TwSuena). QUIET: en pausa se sigue mostrando ese rato. */
-    private static final long SURE = 20000, QUIET = 10 * 60 * 1000L, GAP = 5000, AGAIN = 10000, FRESH = 3000, HUSH = 12000;
+    private static final long SURE = 20000, QUIET = 10 * 60 * 1000L, GAP = 5000, AGAIN = 10000, FRESH = 3000, HUSH = 12000, TOUCH = 15000, BREATH = 6000, NAP = 10 * 60 * 1000L;
     private static final int[] TRIES = {0, 2000, 5000};
 
     // ── pedir la canción ──
@@ -56,7 +56,7 @@ final class ZlinkSuena {
 
     // ── «Música del celular» ──
 
-    private static long since, heardAt, lookedAt, hushAt;
+    private static long since, heardAt, lookedAt, hushAt, playAt, sleptAt;
     /** linked: hay un celular en ZLINK. said: ZLINK dijo que suena su música. */
     private static boolean linked, said, shown, playing, retell;
     private static int quiet;
@@ -76,8 +76,9 @@ final class ZlinkSuena {
 
     private static void gone() { linked = said = false; retell = true; since = heardAt = 0; }
 
-    /** Se apagó la pantalla: ZLINK puede irse sin avisar mientras la unidad duerme. */
-    static void asleep() { stop(); gone(); }
+    /** Se apagó la pantalla: ZLINK puede irse sin avisar mientras la unidad duerme. Si duerme más de 10 min, se olvida. */
+    static void asleep(long now) { stop(); said = false; since = 0; sleptAt = now; }
+    static void awake(long now) { if (sleptAt > 0 && now - sleptAt > NAP) gone(); sleptAt = 0; }
 
     /**
      * Se tocó play o pausa con esto en la tarjeta: se le cree al dedo. Android tarda hasta 12 s en decir que la música se calló, y el
@@ -85,10 +86,12 @@ final class ZlinkSuena {
      */
     static Integer tapped(long now) {
         if (!shown) return null;
-        if (!playing) { said = true; hushAt = 0; return null; }   // apenas suene, se cree
+        if (!playing) { playAt = now; hushAt = 0; return null; }   // si suena pronto, se cree
         playing = said = false;
         since = 0;
         hushAt = now;
+        heardAt = Math.min(heardAt, now - BREATH);
+        playAt = 0;
         return 0;
     }
 
@@ -103,13 +106,14 @@ final class ZlinkSuena {
     static Integer tick(int card, boolean ready, boolean active, long now) {
         if (now - lookedAt > GAP) since = 0;   // con el inicio tapado no se miraba
         lookedAt = now;
-        boolean was = shown && playing;   // en pausa, una frase del mapa no la da por sonando
+        // en pausa, una frase del mapa no la da por sonando; un silencio corto entre dos canciones no es una pausa
+        boolean was = shown && (playing || heardAt > 0 && now - heardAt < BREATH) || playAt > 0 && now - playAt < TOUCH;
         if (hushAt > 0 && now - hushAt < HUSH) active = false; else hushAt = 0;
         if (card != 1) shown = playing = false;   // la pantalla se pudo armar otra vez, vacía
         if (card == 2) { since = 0; return null; }
         if (!ready || !active) since = 0; else if (since == 0) since = now;
         boolean on = ready && active && (said || was || now - since >= SURE);
-        if (on) { heardAt = now; quiet = 0; }
+        if (on) { heardAt = now; quiet = 0; playAt = 0; }
         else if (playing && ready && ++quiet < 2) return null;   // entre dos canciones hay un instante callado
         if (on) { if (shown && playing && !retell) return null; shown = playing = true; retell = false; return 1; }
         if (!shown) return null;

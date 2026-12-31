@@ -358,6 +358,8 @@ public class Check {
   ok("zlink sounds again",ZlinkSuena.said("MAIN_AUDIO_START","auto_wireless")&&ZlinkSuena.tick(1,true,true,z0+18000)==1);
   ok("zlink pause touched: believed while android goes quiet",ZlinkSuena.tapped(z0+18100)==0&&ZlinkSuena.tick(1,true,true,z0+18200)==null&&ZlinkSuena.tick(1,true,false,z0+18300)==null);
   ok("zlink play touched: shown as soon as it sounds",ZlinkSuena.tapped(z0+18400)==null&&ZlinkSuena.tick(1,true,true,z0+18500)==1);
+  ok("zlink play touched and nothing sounded: a later phrase is not music",ZlinkSuena.tapped(z0+18600)==0&&ZlinkSuena.tapped(z0+18700)==null&&ZlinkSuena.tick(1,true,false,z0+18800)==null&&ZlinkSuena.tick(1,true,true,z0+34000)==null&&ZlinkSuena.tick(1,true,false,z0+36000)==null);
+  ZlinkSuena.asleep(z0+36100);ZlinkSuena.awake(z0+96100);ok("zlink a short nap keeps the phone",ZlinkSuena.linked());z0+=100000;
   ok("zlink real song wins",ZlinkSuena.tick(2,true,true,z0+20000)==null&&ZlinkSuena.linked());
   ZlinkSuena.said("MAIN_AUDIO_STOP","auto_wireless");boolean voice=false;
   for(int i=1;i<=60;i++)voice|=ZlinkSuena.tick(0,true,i%9<6,z0+20000+i*2000)!=null;ok("zlink map voice is not music",!voice);
@@ -366,6 +368,7 @@ public class Check {
   ok("zlink left, asks again",ZlinkSuena.said("DISCONNECT",null)&&!ZlinkSuena.linked());
   ok("zlink left and silent: removed",ZlinkSuena.tick(1,false,false,z0+22000)==-1&&ZlinkSuena.tick(0,false,false,z0+24000)==null);
   ok("zlink other source: removed",ZlinkSuena.said("MAIN_AUDIO_START","")&&ZlinkSuena.tick(0,true,true,z0+26000)==1&&ZlinkSuena.tick(1,false,true,z0+28000)==-1);
+  ZlinkSuena.said("CONNECTED",null);ZlinkSuena.asleep(z0);ZlinkSuena.awake(z0+3600000);ok("zlink a long nap forgets it",!ZlinkSuena.linked());
   ZlinkSuena.said("DISCONNECT",null);
   long a0=5000000;
   TwSuena.lies(false,a0);ok("bt paused, nothing else known",!TwSuena.lies(false,a0+5000));
