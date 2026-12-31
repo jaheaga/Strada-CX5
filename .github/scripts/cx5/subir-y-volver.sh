@@ -3,6 +3,7 @@
 # Uso: subir-y-volver.sh SERIE CARPETA_APK SALIDA raiz|usuario VIEJA NUEVA VUELTA CALLER      ej.: … raiz 236 239 240 38
 # En CARPETA_APK van, firmados todos con la MISMA llave de prueba: a<código>.apk (StradaAuto), c<código>.apk (StradaCaller) y sim.apk (com.tw.bt de build.sh; el simulador de
 # StradaCaller no sirve: trae un proveedor con el nombre del de StradaAuto y Android no deja tener los dos).
+# CALLER_NUEVA y CALLER_VUELTA (ej.: 40 y 41): también se sube y se devuelve StradaCaller, a la vez que la otra.
 # PUERTAS=true: con la voz de «Puerta o baúl abierto» prendida por la persona, que debe conservarse.
 # VUELTA es la versión vieja tal cual, con un código mayor que la nueva: la unidad es «user» y puede rechazar un código menor.
 # raiz: emulador «default»; pone ajustes de ejemplo y los compara uno por uno. usuario: emulador «google_apis_playstore», tipo user como la unidad;
@@ -64,8 +65,10 @@ adb shell cmd notification allow_listener $S/com.stradaos.launcher.MediaListener
 abre; [ $MODO = usuario ] && { T=3 toca Español; T=4 toca Después; }
 adb shell am start -n $C/.Principal >/dev/null; sleep 3; abre; vive partida; retrato antes; cat "$O/antes.fijo"
 
-ok "sube a $NUEVA" pone -r a$NUEVA; ok "quedó $NUEVA" es $S $NUEVA; etapa sube-$NUEVA
-ok "vuelta: $VIEJA como $VUELTA" pone -r a$VUELTA; ok "quedó $VUELTA" es $S $VUELTA; etapa vuelta-$VUELTA
+ok "sube a $NUEVA" pone -r a$NUEVA; ok "quedó $NUEVA" es $S $NUEVA
+[ -z "${CALLER_NUEVA:-}" ] || { ok "sube StradaCaller a $CALLER_NUEVA" pone -r c$CALLER_NUEVA; ok "quedó $CALLER_NUEVA" es $C $CALLER_NUEVA; }; etapa sube-$NUEVA
+ok "vuelta: $VIEJA como $VUELTA" pone -r a$VUELTA; ok "quedó $VUELTA" es $S $VUELTA
+[ -z "${CALLER_VUELTA:-}" ] || { ok "vuelta de StradaCaller: $CALLER como $CALLER_VUELTA" pone -r c$CALLER_VUELTA; ok "quedó $CALLER_VUELTA" es $C $CALLER_VUELTA; }; etapa vuelta-$VUELTA
 # la barra con NavRadio+, como en el carro: el botón del celular toma su puesto, y la versión vieja la vuelve a mostrar. Pide radio.apk y zlink.apk
 # (build.sh); las capturas hay que mirarlas
 if [ $MODO = raiz ] && [ -f "$V/radio.apk" ] && [ -f "$V/zlink.apk" ]; then
