@@ -367,6 +367,7 @@ public class Check {
   ok("zlink left and silent: removed",ZlinkSuena.tick(1,false,false,z0+22000)==-1&&ZlinkSuena.tick(0,false,false,z0+24000)==null);
   ok("zlink other source: removed",ZlinkSuena.said("MAIN_AUDIO_START","")&&ZlinkSuena.tick(0,true,true,z0+26000)==1&&ZlinkSuena.tick(1,false,true,z0+28000)==-1);
   ZlinkSuena.said("DISCONNECT",null);
+  ok("edge strips: only a known reverse, a call or something in front",BordeVivo.allowed(ReversaSabida.UNKNOWN,false,false)&&BordeVivo.allowed(ReversaSabida.OFF,false,false)&&!BordeVivo.allowed(ReversaSabida.ON,false,false)&&!BordeVivo.allowed(ReversaSabida.UNKNOWN,true,false)&&!BordeVivo.allowed(ReversaSabida.OFF,false,true));
   long a0=5000000;
   TwSuena.lies(false,a0);ok("bt paused, nothing else known",!TwSuena.lies(false,a0+5000));
   TwSuena.moved(a0+1000);ok("bt last second arriving after a real pause",!TwSuena.lies(false,a0+1100));
