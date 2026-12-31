@@ -28,11 +28,20 @@ final class ZlinkSuena {
     private static final Handler ui = new Handler(Looper.getMainLooper());
     private static long askedAt = -AGAIN;
     private static int turn;
+    private static boolean later;
 
-    /** Una ronda de tres pedidos. No se repite antes de 10 s, ni si la canción ya está llegando; al llegar, los que falten sobran. */
+    /** Una ronda de tres pedidos: sobran los que falten cuando la canción llega. Antes de 10 s no se empieza otra: queda una sola, aplazada. */
     static void ask(final Context c) {
         final long now = SystemClock.elapsedRealtime();
-        if (!Tw.present || !due(now, askedAt, Tw.lastAt)) return;
+        if (!Tw.present || later) return;
+        long w = wait(now, askedAt);
+        if (w > 0) {
+            later = true;
+            final int mine = turn;
+            ui.postDelayed(new Runnable() { public void run() { if (mine == turn) { later = false; ask(c); } } }, w);
+            return;
+        }
+        if (Tw.lastAt > 0 && now - Tw.lastAt < FRESH) return;   // ya está llegando
         askedAt = now;
         final int mine = ++turn;
         for (final int ms : TRIES) ui.postDelayed(new Runnable() { public void run() {
@@ -40,9 +49,10 @@ final class ZlinkSuena {
         } }, ms);
     }
 
-    static boolean due(long now, long asked, long got) { return now - asked >= AGAIN && (got == 0 || now - got >= FRESH); }
+    /** Cuánto falta para poder empezar otra ronda. */
+    static long wait(long now, long asked) { return Math.max(0, asked + AGAIN - now); }
 
-    static void stop() { turn++; }
+    static void stop() { turn++; later = false; }
 
     // ── «Música del celular» ──
 
@@ -54,7 +64,10 @@ final class ZlinkSuena {
     /** Lo que avisa ZLINK. true = hay que volver a pedir la canción. */
     static boolean said(String status, String phone) {
         if (status == null) return false;
-        if (phone != null && phone.length() > 0 || "CONNECTED".equals(status) || "MAIN_AUDIO_START".equals(status)) linked = true;
+        if (!linked && !"DISCONNECT".equals(status) && (phone != null && phone.length() > 0 || "CONNECTED".equals(status) || "MAIN_AUDIO_START".equals(status))) {
+            linked = true;
+            playing = false;   // si ya decía «Música del celular», que diga por dónde
+        }
         if ("MAIN_AUDIO_START".equals(status)) { said = true; return true; }
         if ("MAIN_AUDIO_STOP".equals(status)) { said = false; since = 0; return false; }
         if ("DISCONNECT".equals(status)) { gone(); return true; }   // la música puede seguir por Bluetooth

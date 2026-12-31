@@ -275,10 +275,10 @@ miente 0 1 5; ve "suena" "vuelve lo normal"
 zlink() { adb shell am broadcast -a com.zjinnova.zlink --es status $1 --es phoneMode auto_wireless >/dev/null; sleep "${2:-3}"; }
 muda() { adb shell am broadcast -a falso.tecla --ei muda $1 --ei audio ${2:-1} >/dev/null; sleep "${3:-3}"; }
 pedidos() { local n; sleep $1; n=$(adb logcat -d -s TWSIM:I | grep -c 'le piden la canción'); [ $n -ge 1 ] && [ $n -le $2 ] && echo "BIEN  | $3 | $n" >> "$R" || echo "FALLA | $3 | $n (de 1 a $2)" | tee -a "$R"; }
-sim fuente 8 3; zlink DISCONNECT 12; muda 99; ve '«null»' "sin canción y sin ZLINK no se inventa nada"
-adb logcat -c; zlink MAIN_AUDIO_START 0; pedidos 14 3 "a com.tw.bt se le pide la canción tres veces, no sin parar"; ve 'Música del celular.*suena' "suena por ZLINK y no se sabe qué canción"; foto zlink-sin-cancion 0
+sim fuente 8 3; zlink DISCONNECT 12; muda 99 1 12; ve '«null»' "sin canción y sin ZLINK no se inventa nada"
+sleep 11; adb logcat -c; zlink MAIN_AUDIO_START 0; pedidos 14 3 "a com.tw.bt se le pide la canción hasta tres veces, no sin parar"; ve 'Música del celular.*suena' "suena por ZLINK y no se sabe qué canción"; foto zlink-sin-cancion 0
 adb shell am broadcast -a falso.tecla --ei audio 0 >/dev/null; sleep 18; ve 'Música del celular.*pausa' "se calló: queda en pausa"; zlink DISCONNECT 6; ve '«null».*pausa' "se desconectó ZLINK: no queda nada pegado"; foto zlink-desconectado 0
-zlink CONNECTED 12; muda 0; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 12; adb shell am start -n $A >/dev/null; sleep 5; ve 'Te Voy hacer Falta.*suena|Crossing Field.*suena|título larguísimo.*suena' "al volver al inicio, la canción sale en 5 s"
+zlink CONNECTED 12; muda 0 1 8; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 12; adb shell am start -n $A >/dev/null; sleep 5; ve 'Te Voy hacer Falta.*suena|Crossing Field.*suena|título larguísimo.*suena' "al volver al inicio, la canción sale en 5 s"
 zlink DISCONNECT 5; ve 'Te Voy hacer Falta.*suena|Crossing Field.*suena|título larguísimo.*suena' "se va ZLINK y la canción sigue por Bluetooth"
 # <<<
 # lo que lee StradaCaller: el tema y la reversa, que se olvida al apagar la pantalla

@@ -61,7 +61,7 @@ public class S extends Service {
                 if (x.hasExtra("miente")) { lie = x.getIntExtra("miente", 0); sound(lie == 2 && x.getIntExtra("audio", 1) == 1); state(); return; }
                 if (x.hasExtra("muda")) {
                     mute = true; lie = 0; playing = false; deaf = x.getIntExtra("muda", 0); sound(x.getIntExtra("audio", 1) == 1);
-                    session.setMetadata(null); state();
+                    meta("Not Provided", ""); state();
                     sendBroadcast(new Intent("com.unisound.intent.action.SEND_ID3_INFO").putExtra("musicTitle", "").putExtra("musicArtist", ""));
                     return;
                 }
