@@ -158,6 +158,8 @@ final class CopiaAuto {
                 if (safe == null || old != null && old.getClass() != safe.getClass()) return "La copia está dañada o incompleta";
                 now.put(k, safe);
             }
+            // sin nada que se conozca, lo de abajo solo borraría lo que hay hoy
+            if (now.isEmpty()) return "La copia está dañada o incompleta";
             HashSet<String> left = new HashSet<String>();
             JSONArray l = root.optJSONArray("left");
             if (l != null) for (int i = 0; i < l.length(); i++) left.add(l.optString(i));
