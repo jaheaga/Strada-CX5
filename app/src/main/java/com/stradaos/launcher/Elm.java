@@ -556,7 +556,7 @@ public class Elm {
         try {
             if (header.length() == 0) return OwnPid.parse(soft(c, 3000, true), c);
             boolean std = std(header), moved = true;
-            cf = cm = false;
+            cf = cm = fc = false;
             try {
                 moved = !cmd("ATSH" + (header.length() == 8 ? header.substring(2) : header), 1500).contains("?");   // fork: con «?» no la cambió
                 if (std) return OwnPid.parse(soft(c, 3000, true), c);
@@ -574,7 +574,7 @@ public class Elm {
                 return r;
             } finally {
                 // fork: se comprueba en cada vuelta. Si no quedara mirando otra vez al motor, las alertas se callarían sin que se note
-                boolean back = (!cf || home("ATCF7E8")) & (!cm || home("ATCM7F8"));
+                boolean back = (!cf || home("ATCF7E8")) & (!cm || home("ATCM7F8")) & (!fc || home("ATFCSM0"));
                 if (!(home(can29 ? "ATSHDB33F1" : "ATSH7DF") || !moved) || !back) throw new NoReturn();
             }
         } catch (IOException e) {
@@ -587,17 +587,15 @@ public class Elm {
     static final class NoReturn extends IOException { NoReturn() { super("El escáner no volvió a leer el motor"); } }
 
     /** Fork: qué parte del filtro pudo cambiar en esta consulta (con «?» el escáner no la entendió y sigue como estaba). */
-    private boolean cf, cm;
+    private boolean cf, cm, fc;
 
     /** Fork: una orden para volver a la lectura normal, hasta dos veces; false si el escáner no la confirmó. */
     private boolean home(String c) throws IOException { return cmd(c, 1500).contains("OK") || cmd(c, 1500).contains("OK"); }
 
     private OwnPid.Reply answer(String header, String c) throws IOException {
         boolean f = flow.contains(header);
-        if (f) { cmd("ATFCSH" + header, 1500); cmd("ATFCSD300000", 1500); cmd("ATFCSM1", 1500); }
-        OwnPid.Reply r = OwnPid.parse(soft(c, 3000, true), c);
-        if (f) cmd("ATFCSM0", 1500);
-        return r;
+        if (f) { fc = true; cmd("ATFCSH" + header, 1500); cmd("ATFCSD300000", 1500); cmd("ATFCSM1", 1500); }
+        return OwnPid.parse(soft(c, 3000, true), c);   // fork: el control de flujo lo devuelve «ask», y lo comprueba
     }
 
     /** Escuchar solo «cabecera + 8» o, con «open», toda la zona (6xx o 7xx). false si el escáner no lo entiende. */

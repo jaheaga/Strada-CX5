@@ -245,6 +245,9 @@ final class Own {
         try { r = elm.ask(x.header, x.cmd); }
         catch (Elm.NoReturn e) {   // fork: a la segunda no se insiste; el motor y sus alertas van primero
             elm.ownStuck = true;
+            long t = SystemClock.elapsedRealtime();
+            if (t - lostAt > 600000) lostHome = 0;   // un tropiezo suelto no cuenta para siempre
+            lostAt = t;
             if (++lostHome >= 2) { paused = true; Obd.log("el escáner no confirma que vuelve al motor: los datos propios quedan en pausa"); }
             throw e;
         }
@@ -261,6 +264,7 @@ final class Own {
     }
 
     private static int strikes, lostHome;
+    private static long lostAt;
 
     // ───────────────────────── archivos de Torque Pro ─────────────────────────
 

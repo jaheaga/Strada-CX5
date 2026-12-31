@@ -22,7 +22,7 @@ import android.content.SharedPreferences;
 class Obd {
  static final int OK=0,OWN=99; static final List<String> LOG=new ArrayList<>();
  static void beat(){} static void log(String s){LOG.add(s);}
- static class Sensor {String key;boolean own,oneDecimal;float value=Float.NaN;int level,pushes;long at,badSince;
+ static class Sensor {String key;boolean own,oneDecimal;float value=Float.NaN;int level;long at,badSince,pushes;
   Sensor(String k,String n,String u,int pid,boolean x,float a,float b){key=k;} void load(SharedPreferences p){} void clearHistory(){} boolean has(){return !Float.isNaN(value);}
   void push(float v){value=v;at=android.os.SystemClock.elapsedRealtime();pushes++;}}
 }
@@ -42,18 +42,20 @@ public class Datos {
   return n.equals("apply")?null:n.equals("commit")?(Object)true:p;});}
  /** El escáner: contesta según la cabecera y el filtro que tenga puestos. */
  static class Fake {
-  String head="7DF",cf="7E8",cm="7F8"; List<String> sent=new ArrayList<>(); Set<String> dead=new HashSet<>(); int deaf; boolean noFilter; Map<String,String> car=new HashMap<>(); ByteArrayOutputStream line=new ByteArrayOutputStream(); byte[] buf={}; int at;
+  String head="7DF",cf="7E8",cm="7F8",fc="0"; List<String> sent=new ArrayList<>(); Set<String> dead=new HashSet<>(); int deaf; boolean noFilter; Map<String,String> car=new HashMap<>(); ByteArrayOutputStream line=new ByteArrayOutputStream(); byte[] buf={}; int at;
   String answer(String c){sent.add(c);
    if(dead.contains(c)&&deaf>0){deaf--;return "";}
    if(c.startsWith("ATSH")){head=c.substring(4);return "OK";}
    if(c.startsWith("ATCF")&&!c.startsWith("ATCFC")){if(noFilter)return "?";cf=c.substring(4);return "OK";}
    if(c.startsWith("ATCM")){if(noFilter)return "?";cm=c.substring(4);return "OK";}
+   if(c.startsWith("ATFCSM")){fc=c.substring(6);return "OK";}
    if(c.startsWith("AT"))return "OK";
+   if(c.equals("222000")&&head.equals("726"))return fc.equals("1")?"00A\r0:622000010203\r1:04050607000000":"00A\r0:622000010203";
    String from=head.equals("7DF")?"7E8":String.format("%03X",Integer.parseInt(head,16)+8);int m=Integer.parseInt(cm,16);
    if((Integer.parseInt(from,16)&m)!=(Integer.parseInt(cf,16)&m))return "NO DATA";
    if(c.equals("0100"))return "41 00 BE 3F A8 13";
    return car.getOrDefault((head.equals("7DF")?"7E0":head)+c,"7F 22 31");}
-  boolean home(){return head.equals("7DF")&&cf.equals("7E8")&&cm.equals("7F8");}
+  boolean home(){return head.equals("7DF")&&cf.equals("7E8")&&cm.equals("7F8")&&fc.equals("0");}
   Elm elm()throws Exception{Elm e=new Elm();set(e,"can",true);
    set(e,"in",new InputStream(){public int available(){return buf.length-at;}public int read(){return at<buf.length?buf[at++]&255:-1;}});
    set(e,"out",new OutputStream(){public void write(int b){if(b!='\r'){line.write(b);return;}String c=line.toString();line.reset();byte[] r=(answer(c)+"\r>").getBytes();byte[] n=Arrays.copyOfRange(buf,at,buf.length+r.length);System.arraycopy(r,0,n,buf.length-at,r.length);buf=n;at=0;}});return e;}
@@ -86,6 +88,14 @@ public class Datos {
    f.deaf=2;ok(c+" sin confirmar dos veces: se reconecta, no sigue a ciegas",cut(e,"726","22402A")&&e.ownDied);}
   f=new Fake();f.dead.add("ATSH7DF");f.deaf=2;e=f.elm();ok("con la caja se cuida igual",cut(e,"7E1","221E1C"));
   f=new Fake();f.noFilter=true;e=f.elm();r=e.ask("726","22402A");ok("escáner sin filtros: lo dice, sin cortar, y sigue en el motor",Elm.NO_FILTER.equals(r.why)&&f.home()&&!e.ownDied);
+  f=new Fake();e=f.elm();r=e.ask("726","222000");ok("una respuesta larga llega entera y todo vuelve",r.data!=null&&r.data.length==7&&!r.cut&&f.home());
+  f.dead.add("ATFCSM0");f.deaf=1;ok("ATFCSM0 sin confirmar una vez: se repite y vuelve",!cut(e,"726","222000")&&f.home());
+  f.deaf=2;ok("ATFCSM0 sin confirmar dos veces: se reconecta",cut(e,"726","222000"));
+  Own.save(p,new ArrayList<>(Arrays.asList(pid("7E1","221E1C","A"))));Own.reset(p);
+  f=new Fake();f.car.put("7E1221E1C","62 1E 1C 04 D4");e=f.elm();android.os.SystemClock.skip+=60000;Own.step(e,p,"x");Obd.Sensor s=Own.on(p)[0];ok("el dato llega a su lugar",s.value==4);
+  f.car.clear();android.os.SystemClock.skip+=40000;Own.step(e,p,"x");ok("si deja de contestar 30 s, se borra",!s.has());
+  for(int i=0;i<3;i++){f=new Fake();f.dead.add("ATSH7DF");f.deaf=2;e=f.elm();android.os.SystemClock.skip+=700000;try{Own.step(e,p,"x");}catch(IOException x){}}
+  ok("tropiezos sueltos, cada 12 minutos, no los dejan en pausa",!Own.paused);android.os.SystemClock.skip+=700000;
   // si no confirma dos veces en total, se dejan en pausa
   Own.save(p,new ArrayList<>(Arrays.asList(pid("7E1","221E1C","A"))));Own.reset(p);int cuts=0;
   for(int i=0;i<4;i++){f=new Fake();f.dead.add("ATSH7DF");f.deaf=2;e=f.elm();android.os.SystemClock.skip+=60000;try{Own.step(e,p,"x");}catch(IOException x){cuts++;ok("no se confunde con un corte del escáner",e.ownStuck);}}
