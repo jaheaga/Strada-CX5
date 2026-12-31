@@ -44,10 +44,10 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         if (!can()) return;
         Context app = c.getApplicationContext();
         if (MovilClaves.offered() == null && MovilClaves.all(app).isEmpty()) return;
-        MovilClaves.retry(app);
         if (one == null) one = new Movil(app);
         MovilConexion.oyente = one;
         if (!MovilClaves.all(app).isEmpty()) MovilViajes.open(app);
+        MovilClaves.retry(app);   // después de abrir los viajes: los de ese celular también se van
         String v = "";
         try { v = app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName; } catch (Exception ignored) { }
         MovilConexion.start(app, one, v);
