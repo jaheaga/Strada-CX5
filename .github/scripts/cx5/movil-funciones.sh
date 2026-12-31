@@ -35,7 +35,7 @@ dile 'reunion {"app":"Zoom","titulo":"Reunión inventada","activa":true}'; adb l
 dile 'mensaje {"id":"1","app":"x","de":"y","texto":"z"}'; oyo 'oye no .*todavia no'; mira $? "lo que falta lo dice"; dile 'archivo {"id":"1","nombre":"../../x.apk","tamano":3,"sha256":"0","parte":0,"partes":1,"datos":"AAAA"}'; oyo 'oye no .*apagada'; mira $? "todavía no recibe archivos, y lo dice"
 dile 'seguros {"abrir":true}'; ! oyo 'oye (listo|no) '; X=$?; dile 'carro {"orden":"luces"}'; [ $X = 0 ] && ! oyo 'oye (listo|no) '; mira $? "una orden inventada al carro se ignora"
 hook movil-andar 2; hook movil-andar:otro 2; hook movil-andar:otro 2
-adb shell input keyevent KEYCODE_SLEEP; sleep 4; grep -q 'oye apagando .*"estado"' "$OUT/movil.txt" && [ "$(grep -c 'oye viaje' "$OUT/movil.txt")" -ge 3 ]; mira $? "al apagarse la pantalla manda los viajes y el estado"; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5
+adb shell input keyevent KEYCODE_SLEEP; sleep 4; grep -q 'oye apagando .*"estado".*"pronto": \["Seguro todo riesgo' "$OUT/movil.txt" && [ "$(grep -c 'oye viaje' "$OUT/movil.txt")" -ge 3 ]; mira $? "al apagarse la pantalla manda los viajes y el estado"; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 5
 # recién encendida la pantalla nadie ha dicho nada de la reversa: se abre de una, sin preguntar
 dijo() { [ "$(adb logcat -d -s StradaMovil:I | tr -d '\r' | grep -c "destino: $1")" = "$2" ]; }
 adb logcat -c; sabida 0; X=$?; dile 'destino {"lat":4.8,"lon":-74.3,"texto":"Sitio sin saber"}' 3; [ $X = 0 ] && sabida 0 && pidio 'waze://?ll=4.800000' && dijo 'se pregunta' 0; mira $? "sin saber de la reversa se abre de una"; foto movil-sin-saber 0; hook ajustes:0 4

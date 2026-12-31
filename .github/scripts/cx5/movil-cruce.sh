@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prueba cruzada: nuestra conexión contra el núcleo de StradaMobile, y su pantalla de mentira contra nuestro celular de mentira.
 # Uso: movil-cruce.sh REPO_DE_STRADAMOBILE [REF]     REF: origin/alfa si no se dice. No toca ese repositorio: saca una copia.
+# Desde «pronto» necesita StradaMobile alfa-16 (d3f3d1f) o posterior: con la 14 o antes no compila.
 # Necesita CLASES (lo que deja comprobar_java.sh), SDK_JAR, java y python3 con cryptography. No va en GitHub Actions: ese repositorio es
 # privado. Lo que baja queda en CACHE para la próxima vez.
 set -eu
