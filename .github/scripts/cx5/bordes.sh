@@ -33,7 +33,7 @@ vuelve() { adb shell input keyevent HOME; sleep 1; case $1 in Mapa) hook ventana
 borde() { local n=$1 y=$2 x no= si=0; shift 2; for x in "$@"; do quieta || { no="$no $x(sin mapa)"; continue; }; if abre $x $y; then si=$((si+1)); vuelve "$n"; else no="$no $x"; fi; done
   [ -z "$no" ] && echo "BIEN  | $n: responde en los $si puntos" >> "$R" || echo "FALLA | $n: no responde en$no" | tee -a "$R"; }
 TODOS="8 20 30 41 48 52 56 60 66 70 74 77"
-franjas() { local n i; for i in $(seq 12); do n=$(adb shell dumpsys window windows | grep -cE 'Window #.*StradaBorde'); [ $n = $1 ] && break; sleep .5; done; [ $n = $1 ] && echo "BIEN  | franjas: $2" >> "$R" || echo "FALLA | franjas: $2 | hay $n y van $1" | tee -a "$R"; }
+franjas() { local n i; for i in $(seq 12); do n=$(adb shell dumpsys window windows | grep -cE 'Window #.*StradaBorde'); [ $n = $1 ] && break; sleep .5; done; [ $n = $1 ] && echo "BIEN  | franjas: $2" >> "$R" || echo "FALLA | franjas: $2 | hay $n y van $1" | tee -a "$R"; [ $n = $1 ] || { date; adb shell date; adb shell dumpsys activity activities | grep -E "mResumed|Hist|state="; adb logcat -d -b events | grep -E "wm_|input_focus" | tail -60; adb logcat -d -s StradaVentana:I | tail -20; adb shell dumpsys window windows | grep -E "Window #"; } > "$OUT/franjas-falla-$(grep -c ^FALLA "$R").txt" 2>&1; }
 riel() { adb exec-out screencap -p > "$OUT/riel-$1.png"; }
 # la barra igual que antes; se perdonan 12 niveles de 255, que cambian solos entre una captura y otra
 igual() { sleep 2; riel despues; python3 -c 'import sys;from PIL import Image,ImageChops as I;a,b=[Image.open(f).convert("RGB").crop((4,170,78,700)) for f in sys.argv[1:]];sys.exit(max(m for _,m in I.difference(a,b).getextrema())>12)' "$OUT/riel-antes.png" "$OUT/riel-despues.png" && echo "BIEN  | $1: ningún botón queda oprimido" >> "$R" || { echo "FALLA | $1: la barra no quedó como estaba" | tee -a "$R"; foto oprimido 0; }; }
@@ -64,9 +64,10 @@ borde "Android Auto" 213 $TODOS; borde Bluetooth 298 $TODOS; borde Mapa 382 $TOD
 borde "Velocidad, junto a la música" 640 1320 1325 1330 1335 1340 1390
 adb shell input swipe 66 652 66 652 2500 & sleep 1; adb exec-out screencap -p > $OUT/tocado-oscuro.png; wait; vuelve x
 hook tema:claro 9; adb shell input swipe 66 652 66 652 2500 & sleep 1; adb exec-out screencap -p > $OUT/tocado-claro.png; wait; vuelve x
-sim marcha 0 1; quieta; adb shell appops set $P SYSTEM_ALERT_WINDOW deny; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; adb shell input keyevent HOME; sleep 5; franjas 0 "sin el permiso"; adb shell appops set $P SYSTEM_ALERT_WINDOW allow
-adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; adb shell input keyevent HOME; quieta; franjas 2 "vuelve el permiso"
-adb shell am start --windowingMode 1 -n com.waze/falso.A >/dev/null; sleep 3; franjas 0 "Waze en pantalla completa"; adb shell input keyevent HOME; sleep 6
+# StradaOS cree que Waze se abrió a pantalla completa si otra app lo tapa antes de 6 s; por eso los sleep 7
+sim marcha 0 1; quieta; sleep 7; adb shell appops set $P SYSTEM_ALERT_WINDOW deny; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; adb shell input keyevent HOME; sleep 5; franjas 0 "sin el permiso"; adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+sleep 2; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; adb shell input keyevent HOME; quieta; franjas 2 "vuelve el permiso"
+sleep 7; adb shell am start --windowingMode 1 -n com.waze/falso.A >/dev/null; sleep 3; franjas 0 "Waze en pantalla completa"; adb shell input keyevent HOME; sleep 6
 adb shell am force-stop com.waze; sleep 4; franjas 0 "se cerró Waze"; hook ventana:cambiar 4; quieta || { hook ventana:cambiar 4; quieta; }; franjas 2 "se abrió Waze otra vez"
 adb shell kill -9 $(adb shell pidof $P); sleep .5; n=$(adb shell dumpsys window windows | grep -cE 'Window #.*StradaBorde'); [ $n = 0 ] && echo "BIEN  | se cerró de golpe y no quedó ninguna franja" >> "$R" || echo "FALLA | se cerró de golpe y quedaron $n" | tee -a "$R"
 adb logcat -d -b crash > $OUT/cierres.txt; adb logcat -d -s StradaCelular:I StradaVentana:I > $OUT/ventana.txt
