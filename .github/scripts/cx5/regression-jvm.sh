@@ -354,12 +354,15 @@ public class Check {
   ok("zlink screen rebuilt: shown again",ZlinkSuena.tick(0,true,true,z0+6000)==1);
   ok("zlink gap between songs is not a pause",ZlinkSuena.tick(1,true,false,z0+8000)==null&&ZlinkSuena.tick(1,true,true,z0+10000)==null);
   ok("zlink paused",ZlinkSuena.tick(1,true,false,z0+12000)==null&&ZlinkSuena.tick(1,true,false,z0+14000)==0&&ZlinkSuena.tick(1,true,false,z0+16000)==null);
-  ok("zlink sounds again",ZlinkSuena.tick(1,true,true,z0+18000)==1);
+  ok("zlink paused: a map phrase is not music",ZlinkSuena.tick(1,true,true,z0+16500)==null&&ZlinkSuena.tick(1,true,false,z0+17000)==null);
+  ok("zlink sounds again",ZlinkSuena.said("MAIN_AUDIO_START","auto_wireless")&&ZlinkSuena.tick(1,true,true,z0+18000)==1);
+  ok("zlink pause touched: believed while android goes quiet",ZlinkSuena.tapped(z0+18100)==0&&ZlinkSuena.tick(1,true,true,z0+18200)==null&&ZlinkSuena.tick(1,true,false,z0+18300)==null);
+  ok("zlink play touched: shown as soon as it sounds",ZlinkSuena.tapped(z0+18400)==null&&ZlinkSuena.tick(1,true,true,z0+18500)==1);
   ok("zlink real song wins",ZlinkSuena.tick(2,true,true,z0+20000)==null&&ZlinkSuena.linked());
   ZlinkSuena.said("MAIN_AUDIO_STOP","auto_wireless");boolean voice=false;
   for(int i=1;i<=60;i++)voice|=ZlinkSuena.tick(0,true,i%9<6,z0+20000+i*2000)!=null;ok("zlink map voice is not music",!voice);
   z0+=200000;Integer z=null;int zat=0;for(int i=0;i<=12;i++){z=ZlinkSuena.tick(0,true,true,z0+i*2000);if(z!=null&&zat==0)zat=i*2000;if(zat>0)break;}ok("sound that goes on, after "+zat,zat==20000);
-  ok("zlink connects while the card already says it: told again",ZlinkSuena.said("DISCONNECT",null)&&ZlinkSuena.tick(1,true,true,z0+20500)==null&&!ZlinkSuena.said("REFRESH_JEPG","auto_wireless")&&ZlinkSuena.tick(1,true,true,z0+21000)==1);
+  ok("zlink connects while the card already says it: told again",ZlinkSuena.said("DISCONNECT",null)&&ZlinkSuena.tick(1,true,true,z0+20500)==1&&ZlinkSuena.tick(1,true,true,z0+20600)==null&&!ZlinkSuena.said("REFRESH_JEPG","auto_wireless")&&ZlinkSuena.tick(1,true,true,z0+21000)==1);
   ok("zlink left, asks again",ZlinkSuena.said("DISCONNECT",null)&&!ZlinkSuena.linked());
   ok("zlink left and silent: removed",ZlinkSuena.tick(1,false,false,z0+22000)==-1&&ZlinkSuena.tick(0,false,false,z0+24000)==null);
   ok("zlink other source: removed",ZlinkSuena.said("MAIN_AUDIO_START","")&&ZlinkSuena.tick(0,true,true,z0+26000)==1&&ZlinkSuena.tick(1,false,true,z0+28000)==-1);

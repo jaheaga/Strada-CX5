@@ -16249,6 +16249,8 @@ public class Main extends Activity {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
                 if (TwRadio.ORIGIN.equals(curOrigin) && TwRadio.command(which)) return;   // fork: la emisora de la unidad
+                final NowPlaying.Track zl = which == 0 && ZlinkSuena.ORIGIN.equals(curOrigin) ? ZlinkSuena.tapped() : null;   // fork
+                if (zl != null) h.post(new Runnable() { public void run() { showTrack(zl); } });
                 boolean fixed = SDK >= 21 && mediaWatcher != null && MediaWatcher.holds();   // 2.60: los botones van a la app elegida
 
                 // 2.55.2 (Phil Gable): SOPORTE SOLO PARA PANTALLAS TW (com.tw.bt). Con una app de música de la pantalla
@@ -16333,6 +16335,7 @@ public class Main extends Activity {
         try {
             if (aaRunning()) return true;
             if (aaUsbState() == 1) return true;
+            if (ZlinkSuena.linked()) return true;   // fork
             return !Projection.media.isEmpty();
         } catch (Throwable e) {
             return false;

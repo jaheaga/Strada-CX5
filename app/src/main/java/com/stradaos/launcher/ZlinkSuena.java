@@ -20,7 +20,7 @@ final class ZlinkSuena {
 
     static final String ACTION = "com.zjinnova.zlink", ORIGIN = "zlink";
     /** SURE: sin que ZLINK lo diga, más que una frase del mapa (como en TwSuena). QUIET: en pausa se sigue mostrando ese rato. */
-    private static final long SURE = 20000, QUIET = 10 * 60 * 1000L, GAP = 5000, AGAIN = 10000, FRESH = 3000;
+    private static final long SURE = 20000, QUIET = 10 * 60 * 1000L, GAP = 5000, AGAIN = 10000, FRESH = 3000, HUSH = 12000;
     private static final int[] TRIES = {0, 2000, 5000};
 
     // ── pedir la canción ──
@@ -56,9 +56,9 @@ final class ZlinkSuena {
 
     // ── «Música del celular» ──
 
-    private static long since, heardAt, lookedAt;
+    private static long since, heardAt, lookedAt, hushAt;
     /** linked: hay un celular en ZLINK. said: ZLINK dijo que suena su música. */
-    private static boolean linked, said, shown, playing;
+    private static boolean linked, said, shown, playing, retell;
     private static int quiet;
 
     /** Lo que avisa ZLINK. true = hay que volver a pedir la canción. */
@@ -66,7 +66,7 @@ final class ZlinkSuena {
         if (status == null) return false;
         if (!linked && !"DISCONNECT".equals(status) && (phone != null && phone.length() > 0 || "CONNECTED".equals(status) || "MAIN_AUDIO_START".equals(status))) {
             linked = true;
-            playing = false;   // si ya decía «Música del celular», que diga por dónde
+            retell = true;   // si ya decía «Música del celular», que diga por dónde
         }
         if ("MAIN_AUDIO_START".equals(status)) { said = true; return true; }
         if ("MAIN_AUDIO_STOP".equals(status)) { said = false; since = 0; return false; }
@@ -74,7 +74,25 @@ final class ZlinkSuena {
         return "CONNECTED".equals(status);
     }
 
-    private static void gone() { linked = said = false; since = heardAt = 0; }
+    private static void gone() { linked = said = false; retell = true; since = heardAt = 0; }
+
+    /** Se apagó la pantalla: ZLINK puede irse sin avisar mientras la unidad duerme. */
+    static void asleep() { stop(); gone(); }
+
+    /**
+     * Se tocó play o pausa con esto en la tarjeta: se le cree al dedo. Android tarda hasta 12 s en decir que la música se calló, y el
+     * botón seguiría ofreciendo la pausa. Devuelve lo que hay que mostrar, o null.
+     */
+    static Integer tapped(long now) {
+        if (!shown) return null;
+        if (!playing) { said = true; hushAt = 0; return null; }   // apenas suene, se cree
+        playing = said = false;
+        since = 0;
+        hushAt = now;
+        return 0;
+    }
+
+    static NowPlaying.Track tapped() { Integer r = tapped(SystemClock.elapsedRealtime()); return r == null ? null : track(r); }
 
     static boolean linked() { return linked; }
 
@@ -85,18 +103,19 @@ final class ZlinkSuena {
     static Integer tick(int card, boolean ready, boolean active, long now) {
         if (now - lookedAt > GAP) since = 0;   // con el inicio tapado no se miraba
         lookedAt = now;
-        boolean was = shown;
+        boolean was = shown && playing;   // en pausa, una frase del mapa no la da por sonando
+        if (hushAt > 0 && now - hushAt < HUSH) active = false; else hushAt = 0;
         if (card != 1) shown = playing = false;   // la pantalla se pudo armar otra vez, vacía
         if (card == 2) { since = 0; return null; }
         if (!ready || !active) since = 0; else if (since == 0) since = now;
         boolean on = ready && active && (said || was || now - since >= SURE);
         if (on) { heardAt = now; quiet = 0; }
         else if (playing && ready && ++quiet < 2) return null;   // entre dos canciones hay un instante callado
-        if (on) { if (shown && playing) return null; shown = playing = true; return 1; }
+        if (on) { if (shown && playing && !retell) return null; shown = playing = true; retell = false; return 1; }
         if (!shown) return null;
         if (!ready || heardAt == 0 || now - heardAt > QUIET) { shown = playing = false; return -1; }
         if (!playing) return null;
-        playing = false;
+        playing = said = false;
         return 0;
     }
 
@@ -108,16 +127,19 @@ final class ZlinkSuena {
             boolean ready = (linked || TwSource.isBt()) && !TwSource.radioOn() && !TwSuena.calling() && a.getMode() == AudioManager.MODE_NORMAL
                 && (Main.SDK < 21 || !MediaWatcher.otherPlaying(Tw.PKG));
             Integer r = tick(origin == null ? 0 : ORIGIN.equals(origin) ? 1 : 2, ready, ready && a.isMusicActive(), SystemClock.elapsedRealtime());
-            if (r == null) return null;
-            NowPlaying.Track t = new NowPlaying.Track();
-            t.origin = ORIGIN;
-            t.playing = r == 1;
-            t.artSet = true;
-            if (r < 0) t.clear = true;
-            else { t.title = I18n.t("Música del celular"); t.artist = ""; t.source = linked ? MediaWatcher.ZLINK_SRC : "Bluetooth"; }
-            android.util.Log.i("ZlinkSuena", r < 0 ? "se quita" : r == 1 ? "suena sin canción" : "en pausa sin canción");
-            return t;
+            return r == null ? null : track(r);
         } catch (Throwable e) { return null; }
+    }
+
+    private static NowPlaying.Track track(int r) {
+        NowPlaying.Track t = new NowPlaying.Track();
+        t.origin = ORIGIN;
+        t.playing = r == 1;
+        t.artSet = true;
+        if (r < 0) t.clear = true;
+        else { t.title = I18n.t("Música del celular"); t.artist = ""; t.source = linked ? MediaWatcher.ZLINK_SRC : "Bluetooth"; }
+        android.util.Log.i("ZlinkSuena", r < 0 ? "se quita" : r == 1 ? "suena sin canción" : "en pausa sin canción");
+        return t;
     }
 
     static void cast(Context c, String action, Bundle x) {
