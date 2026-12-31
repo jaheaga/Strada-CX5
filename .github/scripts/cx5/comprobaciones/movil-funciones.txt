@@ -35,10 +35,11 @@ y al quitarla, sí
 se rehace la pantalla y el destino que esperaba se abre en la nueva
 de la reunión se pueden pedir solo algunas columnas
 si lo presta el celular, no hay invitado
-sin saber de la reversa no se abre solo
-a los 15 segundos pregunta
+sin saber de la reversa se abre de una
+después de tres minutos en reversa pregunta
 y se abre al tocarlo
 sin decir qué se quiere no se termina el préstamo
 entra la reversa: la pregunta se quita y no se abre nada
-sale la reversa: se abre solo
+con la cámara a la vista no se abre
+y al irse la cámara, sí
 cancelado, ya no se abre ni vuelve a preguntar

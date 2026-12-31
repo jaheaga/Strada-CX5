@@ -47,12 +47,12 @@ final class MovilDestino {
     private static android.app.AlertDialog asking;
 
     static final int WAIT = 0, GO = 1, ASK = 2, DROP = 3;
-    /** Sin saber de la reversa se espera un poco, por si llega el aviso. Después de LONG seguidos en reversa ya no se abre solo. */
-    private static final long BLIND = 15000, LONG = 180000, END = 30 * 60000L;
+    /** Después de LONG seguidos en reversa ya no se abre solo: se pregunta. */
+    private static final long LONG = 180000, END = 30 * 60000L;
 
     /**
-     * Un destino que espera. Nunca se abre el mapa sin saber que la reversa está quitada: puede tapar la cámara. Si no se sabe, se pregunta
-     * con una ventana de StradaAuto, que queda debajo de la cámara: quien la toca la está viendo. Se sigue mirando mientras pregunta.
+     * Un destino que espera a que se quite la reversa. Si no se sabe cómo está, se abre de una: la unidad solo avisa los cambios, y nada
+     * puede depender de usarla (el dueño, 31 dic. 2026). La pregunta queda debajo de la cámara, y se sigue mirando mientras pregunta.
      */
     static final class Turn {
         private long since = -1;                           // desde cuándo está en reversa
@@ -67,8 +67,7 @@ final class MovilDestino {
                 return WAIT;
             }
             since = -1;
-            if (reverse == ReversaSabida.OFF) return late ? ASK : GO;
-            return waited < BLIND ? WAIT : ASK;
+            return late ? ASK : GO;
         }
     }
 
@@ -108,7 +107,9 @@ final class MovilDestino {
                 close();
                 last = m;
             }
-            int what = w.step(ReversaSabida.state(), SystemClock.elapsedRealtime() - from);
+            int reverse = CamaraVista.reverse();
+            if (reverse == ReversaSabida.UNKNOWN && ReversaSabida.asleep()) { m.h.postDelayed(this, 500); return; }   // la pantalla está apagada
+            int what = w.step(reverse, SystemClock.elapsedRealtime() - from);
             if (what == ASK) { if (asking == null && m.resumed) ask(m, pkg, p); }
             else close();
             if (what == GO) { turn++; go(m, pkg, p); return; }
@@ -121,7 +122,7 @@ final class MovilDestino {
         android.util.Log.i("StradaMovil", "destino: se pregunta");
         final android.app.AlertDialog d = new TB(m, Main.dlg()).raw().setTitle(I18n.t("Destino del celular")).setMessage(name(p))
             .setPositiveButton(I18n.t("Ir ahora"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface x, int w) {
-                if (ReversaSabida.state() == ReversaSabida.ON) return;      // acaba de entrar: se cierra y sigue esperando
+                if (CamaraVista.reverse() == ReversaSabida.ON) return;      // acaba de entrar: se cierra y sigue esperando
                 turn++;
                 go(m, pkg, p);
             } })

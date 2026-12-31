@@ -21,7 +21,7 @@ import android.view.WindowManager;
  * pasan a StradaAuto donde cayeron.
  *
  * Se ponen y se quitan con las esquinas (WinCorners): solo con la ventana puesta y StradaAuto a la vista, y con el permiso «Mostrar
- * sobre otras apps». Se quitan con la reversa puesta, en una llamada (la tarjeta de StradaCaller también va encima) y si otra app
+ * sobre otras apps». Se quitan con la reversa puesta o la cámara a la vista, en una llamada (la tarjeta de StradaCaller también va encima) y si otra app
  * pone algo translúcido delante. Sin saber de la reversa sí van (el dueño, 31 dic. 2026): la unidad solo avisa los cambios, y la
  * barra tiene que responder desde que enciende el carro. Si StradaAuto se cierra de golpe, Android las quita con ella.
  */
@@ -61,7 +61,7 @@ final class BordeVivo {
 
     /** Cambió la ventana, la reversa o la llamada. */
     static void look() {
-        if (want == null || Build.VERSION.SDK_INT < 26 || !allowed(ReversaSabida.state(), call, covered) || !Modern.canOverlay(owner)) { remove(); return; }
+        if (want == null || Build.VERSION.SDK_INT < 26 || !allowed(CamaraVista.reverse(), call, covered) || !Modern.canOverlay(owner)) { remove(); return; }
         if (want.equals(at)) return;
         remove();
         try {

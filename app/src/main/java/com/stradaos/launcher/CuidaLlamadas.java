@@ -34,6 +34,7 @@ final class CuidaLlamadas implements Runnable {
         if (ready) return;
         ready = true;
         final Context app = c.getApplicationContext();
+        CamaraVista.start(app);
         ReversaSabida.onChange = new Runnable() { public void run() {
             BordeVivo.look();
             TemaProvider.reverseChanged(app);
@@ -46,7 +47,7 @@ final class CuidaLlamadas implements Runnable {
             f.addAction(Intent.ACTION_SCREEN_ON);
             app.registerReceiver(new BroadcastReceiver() {
                 @Override public void onReceive(Context x, Intent i) {
-                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(SystemClock.elapsedRealtime()); ZlinkSuena.awake(SystemClock.elapsedRealtime()); return; }
+                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(SystemClock.elapsedRealtime()); ZlinkSuena.awake(SystemClock.elapsedRealtime()); CamaraVista.look(); return; }
                     told = false;
                     ReversaSabida.forget();
                     ZlinkSuena.asleep(SystemClock.elapsedRealtime());

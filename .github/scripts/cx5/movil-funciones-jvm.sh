@@ -50,12 +50,13 @@ public class Check {
   StringBuilder l=new StringBuilder();for(int i=0;i<5000;i++)l.append('x');ok("endless text is cut",p("{\"texto\":\""+l+"\"}").text.length()==300);
   final int un=ReversaSabida.UNKNOWN,off=ReversaSabida.OFF,on=ReversaSabida.ON;
   ok("reverse off: it opens",new MovilDestino.Turn().step(off,0)==MovilDestino.GO);
-  MovilDestino.Turn u=new MovilDestino.Turn();ok("reverse not known: it waits 15 s and then asks, it never opens by itself",u.step(un,0)==MovilDestino.WAIT&&u.step(un,14000)==MovilDestino.WAIT&&u.step(un,15000)==MovilDestino.ASK&&u.step(un,1700000)==MovilDestino.ASK);
-  u=new MovilDestino.Turn();u.step(un,0);ok("while it asks, reverse is known to be off: it closes and opens the place, also minutes later",u.step(un,16000)==MovilDestino.ASK&&u.step(un,400000)==MovilDestino.ASK&&u.step(off,400500)==MovilDestino.GO);
-  u=new MovilDestino.Turn();u.step(un,0);ok("while it asks, reverse goes in: it closes and waits; when it comes out, it opens",u.step(un,16000)==MovilDestino.ASK&&u.step(on,20000)==MovilDestino.WAIT&&u.step(on,60000)==MovilDestino.WAIT&&u.step(off,61000)==MovilDestino.GO);
-  u=new MovilDestino.Turn();ok("more than three minutes in reverse: it asks when it comes out",u.step(on,0)==MovilDestino.WAIT&&u.step(on,181000)==MovilDestino.WAIT&&u.step(off,181500)==MovilDestino.ASK&&u.step(off,300000)==MovilDestino.ASK);
-  u=new MovilDestino.Turn();boolean many=true;for(int i=0;i<6;i++)many&=u.step(on,i*60000)==MovilDestino.WAIT&&u.step(un,i*60000+50000)!=MovilDestino.GO;ok("several short ones do not add up",many&&u.step(off,360000)==MovilDestino.GO);
+  ok("reverse not known: it opens at once",new MovilDestino.Turn().step(un,0)==MovilDestino.GO);
+  MovilDestino.Turn u=new MovilDestino.Turn();ok("in reverse it waits, and opens when it comes out",u.step(on,0)==MovilDestino.WAIT&&u.step(on,60000)==MovilDestino.WAIT&&u.step(off,61000)==MovilDestino.GO);
+  u=new MovilDestino.Turn();ok("also when nobody knows any more",u.step(on,0)==MovilDestino.WAIT&&u.step(un,5000)==MovilDestino.GO);
+  u=new MovilDestino.Turn();ok("more than three minutes in reverse: it asks when it comes out",u.step(on,0)==MovilDestino.WAIT&&u.step(on,181000)==MovilDestino.WAIT&&u.step(off,181500)==MovilDestino.ASK&&u.step(un,300000)==MovilDestino.ASK);
+  ok("while it asks, reverse goes in: it closes, and asks again when it comes out",u.step(on,310000)==MovilDestino.WAIT&&u.step(off,320000)==MovilDestino.ASK);
   ok("after half an hour it is dropped, asking or not",u.step(on,1900000)==MovilDestino.DROP&&u.step(un,1900000)==MovilDestino.DROP&&u.step(off,1900000)==MovilDestino.DROP);
+  ok("the camera on screen counts as reverse only while the unit says nothing, and not for ever",CamaraVista.mix(un,true,0)==on&&CamaraVista.mix(un,true,CamaraVista.OLD)==un&&CamaraVista.mix(un,false,0)==un&&CamaraVista.mix(off,true,0)==off&&CamaraVista.mix(on,false,0)==on);
   ok("the notice is short",MovilDestino.name(p("{\"texto\":\""+l+"\"}")).length()==60&&MovilDestino.name(p("{\"texto\":\"Casa\"}")).equals("Casa"));
   final Context c=new Context();long w=1000000;
   MovilViajes.rode(5000,60000,true,"aa",w);ok("without phones nothing is kept",c.v.isEmpty());
