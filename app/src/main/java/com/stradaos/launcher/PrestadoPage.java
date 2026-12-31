@@ -137,6 +137,8 @@ final class PrestadoPage {
 
     /** Empezó o terminó: fuera lo que estaba a la vista, y el inicio se arma de nuevo. */
     static void changed(Main m) {
+        if (Prestado.on(m)) Dlg.closeAll();          // lo pudo pedir el celular con el buscador o un menú a la vista
+        else if (Prestado.unsaved()) m.toast("Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez");
         if (m.settingsView != null) m.leaveSettings();
         m.leaveDrawer();
         m.endRoute();
@@ -171,6 +173,7 @@ final class PrestadoPage {
 
     /** StradaAuto vuelve a estar a la vista: el resumen que falte, si el préstamo lo terminó el celular. */
     static void back(final Main m) {
+        Prestado.unsaved();
         m.h.postDelayed(new Runnable() { public void run() { if (!m.isFinishing() && m.hasWindowFocus() && !Prestado.on(m)) summary(m); } }, 1500);
     }
 

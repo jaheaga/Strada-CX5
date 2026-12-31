@@ -81,9 +81,10 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
      */
     public void mensaje(final String id, final String t, final long n, final JSONObject d) {
         h.post(new Runnable() { public void run() {
+            if (!MovilClaves.has(c, id)) return;       // lo quitaron mientras esto esperaba su turno
             String no;
             try { no = act(id, t, d); } catch (RuntimeException e) { Guard.log("StradaMobile, " + t + ": " + e); no = "fallo"; }
-            if (IGNORED.equals(no)) return;
+            if (IGNORED.equals(no) || !id.equals(MovilConexion.connected())) return;   // la respuesta es de quien preguntó
             try { MovilConexion.send(no == null ? "listo" : "no", no == null ? new JSONObject().put("n", n) : new JSONObject().put("n", n).put("razon", no), null); }
             catch (org.json.JSONException ignored) { }
         } });

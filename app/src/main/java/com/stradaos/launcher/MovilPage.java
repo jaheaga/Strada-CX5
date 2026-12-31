@@ -35,6 +35,7 @@ final class MovilPage {
         new TB(m, Main.dlg()).raw().setTitle(name(f)).setMessage(I18n.t("Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código."))
             .setPositiveButton(I18n.t("Quitar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 if (MovilConexion.delete(m, f.id)) MovilViajes.done(f.id, null);
+                else m.toast("No quedó quitado: no se pudo guardar. Prueba otra vez");
                 m.showSettings(Main.C_CONN);
             } })
             .setNegativeButton(I18n.t("Cancelar"), null).show();

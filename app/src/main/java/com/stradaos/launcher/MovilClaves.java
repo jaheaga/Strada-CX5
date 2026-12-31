@@ -104,13 +104,24 @@ final class MovilClaves {
         return s.toString();
     }
 
-    /** Con el carro prestado no se quita ni se agrega ninguno: false. */
-    static synchronized boolean delete(Context c, String id) {
-        if (Prestado.on(c)) return false;
-        confirmed(id);
-        Map<String, Phone> m = new LinkedHashMap<String, Phone>(open(c));
-        if (m.remove(id) != null && !save(c, m)) phones = m;      // sin espacio para escribir, por lo menos deja de valer ahora
-        return true;
+    /** Los que se quisieron quitar y no se pudo guardar: siguen en la lista, para volver a intentarlo, pero ya no valen. */
+    private static final java.util.Set<String> out = new java.util.HashSet<String>();
+
+    /**
+     * false = no quedó quitado: con el carro prestado no se quita ni se agrega ninguno, y sin poder escribir volvería al reiniciar.
+     * Prestado va siempre por fuera y MovilClaves por dentro, como en Prestado.start: al revés, los dos hilos se esperan para siempre.
+     */
+    static boolean delete(Context c, String id) {
+        synchronized (Prestado.class) {
+            if (Prestado.on(c)) return false;
+            synchronized (MovilClaves.class) {
+                confirmed(id);
+                Map<String, Phone> m = new LinkedHashMap<String, Phone>(open(c));
+                if (m.remove(id) != null && !save(c, m)) { out.add(id); return false; }
+                out.remove(id);
+                return true;
+            }
+        }
     }
 
     /** Se conectó: cuándo y cómo dice que se llama. */
@@ -122,7 +133,7 @@ final class MovilClaves {
         save(c, m);
     }
 
-    static synchronized boolean has(Context c, String id) { return open(c).containsKey(id); }
+    static synchronized boolean has(Context c, String id) { return open(c).containsKey(id) && !out.contains(id); }
 
     // ── el QR ──
 
@@ -154,12 +165,17 @@ final class MovilClaves {
      * {@link #confirmed} diga que el celular también guardó, o hasta que venza: si se corta en medio, se repite y vale la última.
      * false si se venció o se cambió mientras tanto.
      */
-    static synchronized boolean accept(Context c, String id, String name, byte[] key) {
-        Phone o = offered();
-        if (o == null || !o.id.equals(id) || Prestado.on(c)) return false;
-        Map<String, Phone> m = new LinkedHashMap<String, Phone>(open(c));
-        m.put(id, new Phone(id, name == null ? "" : name, key, System.currentTimeMillis()));
-        return save(c, m);
+    static boolean accept(Context c, String id, String name, byte[] key) {
+        synchronized (Prestado.class) {              // en el mismo orden que delete
+            if (Prestado.on(c)) return false;
+            synchronized (MovilClaves.class) {
+                Phone o = offered();
+                if (o == null || !o.id.equals(id)) return false;
+                Map<String, Phone> m = new LinkedHashMap<String, Phone>(open(c));
+                m.put(id, new Phone(id, name == null ? "" : name, key, System.currentTimeMillis()));
+                return save(c, m);
+            }
+        }
     }
 
     /** El celular ya habló con la clave nueva: el QR no vale más. */

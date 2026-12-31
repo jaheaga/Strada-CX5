@@ -79,9 +79,10 @@ final class MovilConexion {
     static synchronized String connected() { Line l = worker == null ? null : worker.line; return l == null ? null : l.id; }
 
     static boolean delete(Context c, String id) {
-        if (!MovilClaves.delete(c, id)) return false;
-        synchronized (MovilConexion.class) { if (id.equals(connected())) worker.hang(); }
-        return true;
+        boolean gone = MovilClaves.delete(c, id);
+        // sin poder guardarlo tampoco vale más: se corta igual
+        if (!MovilClaves.has(c, id)) synchronized (MovilConexion.class) { if (id.equals(connected())) worker.hang(); }
+        return gone;
     }
 
     /** Se manda en orden y fuera del hilo de la pantalla; sin celular conectado, no se guarda ni se manda después. */

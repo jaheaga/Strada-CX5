@@ -2688,6 +2688,8 @@ Escoger el PIN	Choisir le PIN
 PIN para terminar	PIN pour terminer
 Escríbelo otra vez	Saisis-le à nouveau
 No se pudo empezar	Impossible de commencer
+No quedó quitado: no se pudo guardar. Prueba otra vez	Il n'a pas été retiré : impossible d'enregistrer. Réessayez
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	C'est terminé, mais impossible d'enregistrer. Si la voiture est encore prêtée au démarrage, saisissez à nouveau le PIN
 El carro quedó prestado	La voiture est maintenant prêtée
 El carro está prestado	La voiture est prêtée
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Les réglages et les données du propriétaire sont masqués. Cela se termine avec son PIN.

@@ -94,14 +94,23 @@ class Dlg extends AlertDialog {
     static int open;
     static Runnable onChange;
     private boolean counted;
+    /** Fork: las que están a la vista. Sin sujetarlas: una pantalla que se destruyó no se queda en memoria por esto. */
+    private static final java.util.Set<Dlg> SHOWN = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<Dlg, Boolean>());
+
+    /** Fork: cierra todas, sin que cuente como un toque en «Cancelar». */
+    static void closeAll() {
+        for (Dlg d : new java.util.ArrayList<Dlg>(SHOWN)) if (d != null) try { d.dismiss(); } catch (Throwable e) { Guard.note("ventana que no se cerró: " + e.getMessage()); }
+    }
 
     @Override protected void onStart() {
         super.onStart();
+        SHOWN.add(this);
         if (!counted) { counted = true; open++; changed(); }
     }
 
     @Override protected void onStop() {
         super.onStop();
+        SHOWN.remove(this);
         if (counted) { counted = false; open = Math.max(0, open - 1); changed(); }
     }
 

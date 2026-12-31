@@ -25,7 +25,10 @@ public class Context { public final java.io.File dir=tmp();
 
  // un archivo de preferencias por nombre, como en Android; clear() se aplica antes que los put
  public Map<String,Map<String,Object>> files=new HashMap<String,Map<String,Object>>();
- public SharedPreferences getSharedPreferences(String name,int mode){
+ /** Lo que de verdad quedó escrito. Lleno, no se escribe nada, pero la memoria sí cambia, como en Android. */
+ public Map<String,Map<String,Object>> disk=new HashMap<String,Map<String,Object>>();public volatile boolean full;
+ public void reboot(){files.clear();for(Map.Entry<String,Map<String,Object>> e:disk.entrySet())files.put(e.getKey(),new HashMap<String,Object>(e.getValue()));}
+ public synchronized SharedPreferences getSharedPreferences(final String name,int mode){
   if(!files.containsKey(name))files.put(name,new HashMap<String,Object>());
   final Map<String,Object> v=files.get(name);
   return (SharedPreferences)java.lang.reflect.Proxy.newProxyInstance(Context.class.getClassLoader(),new Class[]{SharedPreferences.class},(p,m,a)->{
@@ -36,7 +39,7 @@ public class Context { public final java.io.File dir=tmp();
     return self[0]=java.lang.reflect.Proxy.newProxyInstance(Context.class.getClassLoader(),new Class[]{SharedPreferences.Editor.class},(q,k,b)->{
      String o=k.getName();
      if(o.equals("clear"))wipe[0]=true;else if(o.equals("remove"))gone.add((String)b[0]);else if(o.startsWith("put"))put.put((String)b[0],b[1]);
-     else{if(wipe[0])v.clear();for(String g:gone)v.remove(g);for(Map.Entry<String,Object> x:put.entrySet())if(x.getValue()==null)v.remove(x.getKey());else v.put(x.getKey(),x.getValue());return o.equals("commit")?(Object)Boolean.TRUE:null;}
+     else{if(wipe[0])v.clear();for(String g:gone)v.remove(g);for(Map.Entry<String,Object> x:put.entrySet())if(x.getValue()==null)v.remove(x.getKey());else v.put(x.getKey(),x.getValue());if(!full)disk.put(name,new HashMap<String,Object>(v));return o.equals("commit")?(Object)!full:null;}
      return self[0];});}
    if(n.startsWith("get"))return v.containsKey(a[0])?v.get(a[0]):a[1];
    throw new RuntimeException(n);});
@@ -103,7 +106,7 @@ public class Check {
   MovilClaves.Phone o=MovilClaves.offer();ok("nor paired",!MovilClaves.accept(c,o.id,"x",new byte[32])&&MovilClaves.all(c).size()==3);
   restart();ok("and that survives a restart",Prestado.canEnd(c,"bb")&&!Prestado.canEnd(c,"cc"));
   Prestado.end(c);ok("the summary is only for the phone that was there",Prestado.summaryFor(c,"aa")!=null&&Prestado.summaryFor(c,"bb")==null&&Prestado.summaryFor(c,"cc")==null);
-  Prestado.summaryTold(c);ok("and it is told once",Prestado.summaryFor(c,"aa")==null);
+  Prestado.summaryTold(c,Prestado.summaryFor(c,"aa").number);ok("and it is told once",Prestado.summaryFor(c,"aa")==null);
   phones(c,"aa","bb");Prestado.start(c,null,null,false);Prestado.end(c);
   ok("with none connected, one from before",Prestado.summaryFor(c,"bb")!=null&&Prestado.summaryFor(c,"cc")==null);
   ok("removing works again",MovilClaves.delete(c,"bb")&&MovilClaves.all(c).size()==1);
@@ -127,6 +130,17 @@ public class Check {
    &&!PrestadoPuerta.opens("Main.taskMenu")&&!PrestadoPuerta.opens("Main.dockMenu")&&!PrestadoPuerta.opens("Main.openDrawer0")&&!PrestadoPuerta.opens("Main$12.onLongClick")&&!PrestadoPuerta.opens(""));
   for(String x:new String[]{"com.dofun.carsetting","com.dofun.market","com.tw.carapps","com.tw.twfileexplore","com.android.settings","com.syu.settings","com.sprd.engineermode","com.android.packageinstaller"})if(!PrestadoApps.byName(x))throw new AssertionError("se abre "+x);
   for(String x:new String[]{"com.waze","com.google.android.apps.maps","com.tw.radio","com.tw.music","com.tw.eq","com.navimods.radio","com.topwayllamadas.app","com.zjinnova.zlink"})if(PrestadoApps.byName(x))throw new AssertionError("no se abre "+x);ok("hidden by name: settings, stores and files of each brand; maps, radio and music are not",true);
+  // sin espacio para escribir
+  Prestado.start(c,null,null,false);c.full=true;Prestado.end(c);ok("ended with the storage full: it ends, and it is known that it was not written",!Prestado.on(c)&&Prestado.unsaved());
+  c.full=false;Prestado.save();c.reboot();restart();ok("it is written as soon as it can be: after a restart it is still ended",!Prestado.on(c)&&!Prestado.unsaved()&&Prestado.takeSummary(c)!=null);
+  c.full=true;boolean began=Prestado.start(c,null,null,false);c.full=false;c.getSharedPreferences("prestado",0).edit().putInt("x",1).commit();c.reboot();restart();ok("a loan that could not begin does not show up later",!began&&!Prestado.on(c));
+  // la confirmación atrasada de otro préstamo
+  phones(c,"aa");Prestado.start(c,null,"aa",false);Prestado.end(c);long first=Prestado.summaryFor(c,"aa").number;Prestado.start(c,null,"aa",false);Prestado.end(c);Prestado.summaryTold(c,first);
+  ok("a late answer about one loan does not clear the summary of the next",Prestado.summaryFor(c,"aa")!=null);Prestado.summaryTold(c,Prestado.summaryFor(c,"aa").number);ok("its own does",Prestado.summaryFor(c,"aa")==null);
+  // prestar en un hilo y emparejar o quitar en el otro
+  final Context k=c;final long until=System.currentTimeMillis()+4000;phones(c,"aa");
+  Thread lend=new Thread(){public void run(){while(System.currentTimeMillis()<until){Prestado.start(k,null,null,false);Prestado.end(k);}}},pair=new Thread(){public void run(){while(System.currentTimeMillis()<until){MovilClaves.delete(k,"zz");MovilClaves.accept(k,"zz","",new byte[32]);}}};
+  lend.setDaemon(true);pair.setDaemon(true);lend.start();pair.start();lend.join(9000);pair.join(3000);ok("lending while a phone is being paired does not lock up",!lend.isAlive()&&!pair.isAlive());
   Prestado.start(c,null,null,false);Prestado.end(c);ok("no driving, zero trips",!Prestado.on(c)&&Prestado.takeSummary(c).trips==0);
  }
 }

@@ -90,18 +90,20 @@ final class MovilDestino {
         final String pkg = win != null ? win : cn != null ? cn.getPackageName() : "internal".equals(saved) ? null : m.installedOf(Main.NAV_PKGS);
         if (pkg == null && !p.point()) { if (!m.prefs.getBoolean("map_live", true)) return "sin mapa"; }
         cancel();                                      // si llega otro mientras se espera, vale el último
-        hold(m, pkg, p);
+        hold(pkg, p);
         return null;
     }
 
     /** Mira cada medio segundo hasta que se abre, se cancela o se descarta; ahí se acaba. */
-    private static void hold(final Main m, final String pkg, final Place p) {
+    private static void hold(final String pkg, final Place p) {
         final int mine = turn;
         final long from = SystemClock.elapsedRealtime();
         final Turn w = new Turn();
-        new Runnable() { public void run() {
-            if (mine != turn) return;
-            if (m.isFinishing() || Prestado.on(m)) { cancel(); return; }
+        new Runnable() { private Main last = Movil.screen; public void run() {
+            if (mine != turn) { last = null; return; }
+            Main m = Movil.screen;                     // si la pantalla se rehízo, sigue con la de ahora
+            if (m == null || m.isFinishing() || Prestado.on(m)) { cancel(); return; }
+            if (m != last) { close(); last = m; }      // la pregunta era de la de antes
             int what = w.step(ReversaSabida.state(), SystemClock.elapsedRealtime() - from);
             if (what == ASK) { if (asking == null && m.resumed) ask(m, pkg, p); }
             else close();

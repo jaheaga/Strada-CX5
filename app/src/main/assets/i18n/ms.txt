@@ -2688,6 +2688,8 @@ Escoger el PIN	Pilih PIN
 PIN para terminar	PIN untuk tamat
 Escríbelo otra vez	Masukkan sekali lagi
 No se pudo empezar	Tidak dapat bermula
+No quedó quitado: no se pudo guardar. Prueba otra vez	Tidak dibuang: tidak dapat disimpan. Cuba lagi
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	Sudah tamat, tetapi tidak dapat disimpan. Jika masih dipinjamkan semasa dihidupkan, masukkan PIN sekali lagi
 El carro quedó prestado	Kereta kini dipinjamkan
 El carro está prestado	Kereta sedang dipinjamkan
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Tetapan dan data peribadi pemilik disembunyikan. Ditamatkan dengan PINnya.

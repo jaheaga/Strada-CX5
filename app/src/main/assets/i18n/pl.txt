@@ -2667,6 +2667,8 @@ Escoger el PIN	Wybierz PIN
 PIN para terminar	PIN do zakończenia
 Escríbelo otra vez	Wpisz jeszcze raz
 No se pudo empezar	Nie udało się rozpocząć
+No quedó quitado: no se pudo guardar. Prueba otra vez	Nie usunięto: nie udało się zapisać. Spróbuj ponownie
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	Zakończono, ale nie udało się zapisać. Jeśli po włączeniu auto nadal jest pożyczone, wpisz PIN ponownie
 El carro quedó prestado	Auto jest teraz pożyczone
 El carro está prestado	Auto jest pożyczone
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Ustawienia i dane właściciela są ukryte. Kończy się jego PIN-em.

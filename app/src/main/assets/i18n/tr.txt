@@ -2690,6 +2690,8 @@ Escoger el PIN	PIN seç
 PIN para terminar	Bitirme PIN'i
 Escríbelo otra vez	Tekrar gir
 No se pudo empezar	Başlatılamadı
+No quedó quitado: no se pudo guardar. Prueba otra vez	Kaldırılmadı: kaydedilemedi. Tekrar dene
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	Bitti ama kaydedilemedi. Açılışta hâlâ ödünç verilmiş görünürse PIN'i tekrar gir
 El carro quedó prestado	Araba ödünç verildi
 El carro está prestado	Araba ödünçte
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Sahibinin ayarları ve kişisel verileri gizli. Onun PIN'iyle biter.

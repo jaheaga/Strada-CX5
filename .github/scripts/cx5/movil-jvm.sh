@@ -178,6 +178,9 @@ public class Check {
   p.trick="foto";p.saved.clear();int fotos=p.photo;p.c.close();int kf=p.calls;ok("a photo of the QR used later gets nothing, and is never offered «ec»",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>=kf+4;})&&MovilConexion.connected()==null&&p.photo==fotos&&MovilClaves.all(c).size()==2);p.trick="";p.saved.put(o2.id,MovilClaves.all(c).get(0).key);
   ok("the real one still comes back",soon(()->{MovilConexion.start(c,red,"1.5.0");return o2.id.equals(MovilConexion.connected());}));
   p.saved.remove(o2.id);p.saved.put(o.id,s1);p.c.close();ok("whichever is there is the one found",soon(()->{MovilConexion.start(c,red,"1.5.0");return o.id.equals(MovilConexion.connected());}));
+  File block=new File(c.dir,"movil.json.nuevo");block.mkdir();new File(block,"x").createNewFile();boolean took=MovilConexion.delete(c,o.id);
+  ok("removed with the storage full: it says no, it is cut off and it stays on the list to try again",!took&&soon(()->MovilConexion.connected()==null)&&!MovilClaves.has(c,o.id)&&MovilClaves.all(c).size()==2);
+  int tried=p.calls;for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(150);}ok("and it cannot come back",p.calls>tried&&MovilConexion.connected()==null);new File(block,"x").delete();block.delete();
   MovilConexion.delete(c,o.id);ok("deleted: cut off at once and its key is gone",soon(()->MovilConexion.connected()==null)&&!disk(c).contains(MovilCifra.b64(s1))&&MovilClaves.all(c).size()==1);
   int k1=p.calls;ear.got.clear();for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(150);}ok("a deleted phone cannot come back",p.calls>k1&&MovilConexion.connected()==null&&MovilClaves.all(c).size()==1);
   p.trick="impostor";int k2=p.calls;ok("someone else on the hotspot, without the key, gets nowhere",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>k2+2;})&&MovilConexion.connected()==null&&ear.got.isEmpty());p.trick="";
