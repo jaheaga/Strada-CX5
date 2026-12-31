@@ -9,7 +9,7 @@
 # VUELTA es la versión vieja tal cual, con un código mayor que la nueva: la unidad es «user» y puede rechazar un código menor.
 # raiz: emulador «default»; pone ajustes de ejemplo y los compara uno por uno. usuario: emulador «google_apis_playstore», tipo user como la unidad;
 # ahí no se pueden leer los ajustes ni instalar el simulador. BORRA las dos apps del emulador.
-set -u; export ANDROID_SERIAL=$1; V=$2; O=$3; MODO=$4; VIEJA=$5 NUEVA=$6 VUELTA=$7 CALLER=$8; mkdir -p "$O"; R=$O/resumen.txt; : > "$R"
+set -u; export ANDROID_SERIAL=$1; . "$(dirname "$0")/solo-emulador.sh"; V=$2; O=$3; MODO=$4; VIEJA=$5 NUEVA=$6 VUELTA=$7 CALLER=$8; mkdir -p "$O"; R=$O/resumen.txt; : > "$R"
 S=com.stradacx5.launcher; C=com.topwayllamadas.app; M=$S/com.stradaos.launcher.Main; N=0
 ok() { local n=$1; shift; if "$@" >/dev/null 2>&1; then echo "BIEN  | $n"; else echo "FALLA | $n"; fi | tee -a "$R"; }
 nota() { echo "NOTA  | $*" | tee -a "$R"; }

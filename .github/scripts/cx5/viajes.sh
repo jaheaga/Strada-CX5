@@ -3,6 +3,7 @@
 # después cierra todas las apps a la fuerza, StradaAuto renace, a los diez segundos DO_SLEEP y otro cierre. Con otra app a pantalla completa.
 # Uso: viajes.sh APK SALIDA   Con varios emuladores, ANDROID_SERIAL dice en cuál. Emulador «default» de 1920x720. BORRA la app.
 # No probado aquí: que la señal le llegue de verdad a la app en la unidad.
+. "$(dirname "$0")/solo-emulador.sh"
 APK=$1; OUT=$2; mkdir -p "$OUT"; R=$OUT/viajes.txt; : > "$R"; HERE=$(cd "$(dirname "$0")" && pwd)
 APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); P=$("$APT/aapt2" dump packagename "$APK"); A=$P/com.stradaos.launcher.Main
 FIFO=$OUT/movil.fifo; CEL=$OUT/movil.txt

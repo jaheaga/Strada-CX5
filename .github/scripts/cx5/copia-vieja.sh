@@ -1,6 +1,7 @@
 #!/bin/bash
 # Una versión vieja de verdad tiene que rechazar las dos copias nuevas sin cambiar nada. Uso: copia-vieja.sh SALIDA APK_VIEJO...
 # SALIDA es la carpeta que dejó copia.sh. Las publicadas no aceptan órdenes de prueba: todo va con toques. BORRA la app y /sdcard/StradaOS.
+. "$(dirname "$0")/solo-emulador.sh"
 OUT=$1; shift; HERE=$(cd "$(dirname "$0")" && pwd); R=$OUT/vieja.txt; : > "$R"
 . <(sed -n '/^APT=/,/^CLAVE=/p' "$HERE/copia.sh")
 for V in "$@"; do

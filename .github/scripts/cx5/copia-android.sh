@@ -3,6 +3,7 @@
 # Uso: copia-android.sh APK SALIDA [APK_DE_ANTES]
 # APK_DE_ANTES: una versión sin la regla, con la misma firma. Con ella se comprueba primero que ahí sí salía (si no, la prueba no ve nada)
 # y que restaurar esa copia vieja no toca un préstamo en curso. Hace falta un emulador «default», que deja mirar con «su».
+. "$(dirname "$0")/solo-emulador.sh"
 APK=$1; OUT=$2; VIEJO=${3:-}; mkdir -p "$OUT"; R=$OUT/copia.txt; : > "$R"
 APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2; P=$($APT dump packagename "$APK"); A=$P/com.stradaos.launcher.Main; API=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
 grep() { command grep -a "$@"; }

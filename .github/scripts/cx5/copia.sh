@@ -2,6 +2,7 @@
 # La copia de seguridad en un emulador, con toques de verdad: la automática, la completa con contraseña, restaurar, limpiar y prestado.
 # Uso: copia.sh APK SALIDA   Después, copia-vieja.sh comprueba que las versiones viejas rechacen las copias que quedan en SALIDA.
 # Con varios emuladores abiertos, ANDROID_SERIAL dice en cuál. Necesita uno «default» de 1920x720 (usa «su»). BORRA la app y /sdcard/StradaOS.
+. "$(dirname "$0")/solo-emulador.sh"
 APK=$1; OUT=$2; mkdir -p "$OUT"; R=$OUT/copia.txt; : > "$R"; HERE=$(cd "$(dirname "$0")" && pwd)
 APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); pon() { P=$("$APT/aapt2" dump packagename "$1"); A=$P/com.stradaos.launcher.Main; }
 mira() { if [ "$1" = 0 ]; then echo "BIEN  | $2" | tee -a "$R"; else echo "FALLA | $2" | tee -a "$R"; foto "falla-$((++M))"; fi; }

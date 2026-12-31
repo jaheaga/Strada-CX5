@@ -2,6 +2,7 @@
 # La página de alertas y las alertas de verdad, con el carro simulado (se calienta y se queda sin carga): deben verse y no sonar.
 # Uso: alertas.sh APK SALIDA   Con varios emuladores, ANDROID_SERIAL dice en cuál. Emulador «default» de 1920x720. Tarda unos 6 minutos. BORRA la app.
 # Las capturas hay que mirarlas. Que de verdad no suene solo se oye en el carro: aquí se mira el registro; la lógica la prueba escaner-jvm.sh.
+. "$(dirname "$0")/solo-emulador.sh"
 APK=$1; OUT=$2; mkdir -p "$OUT"; R=$OUT/alertas.txt; : > "$R"
 APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); P=$("$APT/aapt2" dump packagename "$APK"); A=$P/com.stradaos.launcher.Main
 mira() { [ "$1" = 0 ] && echo "BIEN  | $2" | tee -a "$R" || echo "FALLA | $2" | tee -a "$R"; }

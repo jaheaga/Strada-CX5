@@ -1,7 +1,7 @@
 #!/bin/bash
 # «Datos propios» con el auto simulado: se importan las listas del Mazda, se ven, el que pase su límite se ve y no suena, y el motor sigue contestando.
 # Uso: datos-propios.sh APK SALIDA   Con varios emuladores, ANDROID_SERIAL dice en cuál. Emulador «default» de 1920x720. BORRA la app. Las capturas hay que mirarlas.
-case "$(adb shell getprop ro.hardware | tr -d '\r')" in ranchu|goldfish) ;; *) echo "Esto BORRA la app: solo en un emulador"; exit 1;; esac
+. "$(dirname "$0")/solo-emulador.sh"
 APK=$1; OUT=$2; mkdir -p "$OUT"; R=$OUT/propios.txt; : > "$R"; L=$(cd "$(dirname "$0")/../../.." && pwd)/docs/datos-mazda-cx5
 APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); P=$("$APT/aapt2" dump packagename "$APK"); A=$P/com.stradaos.launcher.Main
 mira() { [ "$1" = 0 ] && echo "BIEN  | $2" | tee -a "$R" || echo "FALLA | $2" | tee -a "$R"; }
