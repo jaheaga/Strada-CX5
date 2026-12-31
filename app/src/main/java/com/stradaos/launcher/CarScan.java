@@ -10,6 +10,7 @@ final class CarScan {
     final boolean tires;
     private final long until;
     private boolean claimed;
+    private Thread by;              // el hilo del escáner que la tomó
     volatile boolean moving, cancelled, finished;
     volatile String result;
 
@@ -38,10 +39,15 @@ final class CarScan {
         CarScan job;
         synchronized (CarScan.class) {
             job = active;
+            // solo pregunta el hilo de ahora: si la tomó otro, ese se quedó colgado y ya lo reemplazaron
+            if (job != null && job.claimed && job.by != Thread.currentThread()) active = null;
             if (job == null || job.claimed) return;
             job.claimed = true;
+            job.by = Thread.currentThread();
         }
         try {
+            // desde que se pidió, el escáner pudo volver a conectarse en otro carro
+            if (!CarProfile.has(c, CarProfile.MODULES)) job.cancelled = true;
             if (job.stop()) return;
             if (job.tires) MazdaTires.read(elm, job);
             else CarFaults.read(c, elm, job);
@@ -49,7 +55,7 @@ final class CarScan {
             synchronized (CarScan.class) {
                 if (job.expired()) job.result = null;
                 job.finished = true;
-                active = null;
+                if (active == job) active = null;      // el que estaba colgado puede volver tarde: la de ahora no es suya
             }
         }
     }
