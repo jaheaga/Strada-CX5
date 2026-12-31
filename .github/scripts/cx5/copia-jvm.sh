@@ -138,7 +138,7 @@ public class Copia {
   mira(CopiaAuto.build(ctx(cero),1).getJSONObject("prefs").getJSONObject("maint").getString("v").contains("own"),"y ese nombre de relleno cuenta como propio");
   // dañadas y a la mitad
   int w=0;Map<String,Object> antes=lleno();
-  String[] malas={"{\"accent\":{\"t\":\"s\",\"v\":\"x\"}}","{\"theme\":{\"t\":\"s\",\"v\":\"http://x y\"}}","{\"odo_base_km\":{\"t\":\"f\",\"v\":\"NaN\"}}","{\"maint\":{\"t\":\"s\",\"v\":\"no\"}}","{\"theme\":1}","{}"};
+  String[] malas={"{\"accent\":{\"t\":\"s\",\"v\":\"x\"}}","{\"theme\":{\"t\":\"s\",\"v\":\"http://x y\"}}","{\"odo_base_km\":{\"t\":\"f\",\"v\":\"NaN\"}}","{\"maint\":{\"t\":\"s\",\"v\":\"no\"}}","{\"theme\":1}","{}","{\"de_otra_version\":{\"t\":\"s\",\"v\":\"x\"}}","{\"de_otra_version\":{\"t\":\"i\",\"v\":1},\"user_name\":{\"t\":\"s\",\"v\":\"x\"}}"};
   for(String x:malas){Map<String,Object> q=lleno();if(Backup.apply(ctx(q),"{\"app\":\"StradaOS\",\"format\":2,\"kind\":\"ajustes\",\"prefs\":"+x+"}")!=null&&q.equals(antes))w++;}
   mira(w==malas.length,"una copia dañada no cambia nada ("+w+" de "+malas.length+")");
   Map<String,Object> q=lleno();q.put("theme","light");antes=new HashMap<>(q);rejectCommit=true;
