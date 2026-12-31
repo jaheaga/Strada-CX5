@@ -155,6 +155,9 @@ public class Escaner {
   values.put("obd_voice",true);Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("not lent: a serious alert beeps",Beep.n==1);
   Field lent=Prestado.class.getDeclaredField("on");lent.setAccessible(true);lent.set(null,true);Obd.say("prueba2",Obd.CRIT,"x");ok("lent: nothing sounds",Beep.n==1);
   lent.set(null,false);Obd.say("prueba3",Obd.WARN,"x");ok("given back: sounds again",Beep.n==2);Fyt.yes=false;values.remove("obd_voice");
+  until(5000,()->{try{return (Double)field("tripL")>0;}catch(Exception e){return false;}});values.remove("obd_trip_l");
+  try{Obd.class.getDeclaredMethod("tripSave").invoke(null);}catch(NoSuchMethodException e){}Object fuel=values.get("obd_trip_l");
+  ok("switching off: the last seconds of fuel are kept",fuel!=null&&Math.abs((Float)fuel-(Double)field("tripL"))<0.001);
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
   Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
   Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
@@ -183,5 +186,6 @@ public class Escaner {
  }
 }
 JAVA
+javap -p -c -cp "$classes:$sdk" com.stradaos.launcher.ViajeSeguro | grep -q 'Obd.tripSave' && echo "PASS switching off calls it" || { echo "FAIL switching off does not save the fuel"; exit 1; }
 javac -nowarn -cp "$classes:$sdk" -d . *.java 2>&1 | grep -v '^Note' || true
 java -Xmx192m -cp ".:$classes:$sdk" com.stradaos.launcher.Escaner ${SOLO_AUTO:+x}

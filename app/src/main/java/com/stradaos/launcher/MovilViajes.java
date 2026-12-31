@@ -82,6 +82,11 @@ final class MovilViajes {
         } catch (JSONException e) { now = null; }
     }
 
+    /** Metros del viaje en curso que se supieron tarde, después de una parada larga: son suyos, y no cambian a qué hora terminó. */
+    static synchronized void late(float m) {
+        if (p != null && now != null) try { now.put("m", now.getDouble("m") + Math.max(0, m)); } catch (JSONException e) { now = null; }
+    }
+
     /** Se apaga el carro: lo de los últimos segundos, sin esperar. */
     static synchronized void save() { if (p != null && now != null) p.edit().putString("ahora", now.toString()).commit(); }
 
