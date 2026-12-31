@@ -15692,6 +15692,7 @@ public class Main extends Activity {
             if (!validLoc(l)) return;   // 0,0 sin señal (#37): cuenta como «sin GPS»
             lastFix = SystemClock.elapsedRealtime();
             lastFixAny = lastFix;
+            HoraGps.fix(l);   // fork
             lastAccuracy = l.hasAccuracy() ? l.getAccuracy() : 0;   // fork
             setGps(true, l.hasSpeed() ? l.getSpeed() * 3.6f : 0);
             feedMap(l);

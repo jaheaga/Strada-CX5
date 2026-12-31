@@ -45,7 +45,7 @@ final class CuidaLlamadas implements Runnable {
             f.addAction(Intent.ACTION_SCREEN_ON);
             app.registerReceiver(new BroadcastReceiver() {
                 @Override public void onReceive(Context x, Intent i) {
-                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(); return; }
+                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(SystemClock.elapsedRealtime()); return; }
                     told = false;
                     ReversaSabida.forget();
                 }
@@ -74,7 +74,7 @@ final class CuidaLlamadas implements Runnable {
     /** Con el escáner de demostración, ninguna. */
     private void look(long now) {
         if (Obd.running() && "demo".equals(m.prefs.getString("obd_addr", "demo"))) return;
-        ReversaSabida.speeds(m.gpsKmh(), m.gpsAt(), m.gpsAccuracy(), Obd.SPEED.value, Obd.SPEED.has() ? Obd.SPEED.at : 0, now);
+        ReversaSabida.speeds(m.gpsKmh(), m.gpsAt() > 0 ? HoraGps.at() : 0, m.gpsAccuracy(), Obd.SPEED.value, Obd.SPEED.has() ? Obd.SPEED.at : 0, now);
     }
 
     void start() {

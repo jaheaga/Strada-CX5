@@ -2,7 +2,7 @@
 # After assembleDebug run from the project root or pass the project path.
 set -eu
 root=$(cd "${1:-.}" && pwd)
-classes=$root/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes
+classes=${CLASES:-$root/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes}
 sdk=${ANDROID_HOME:-$HOME/android-sdk}/platforms/android-35/android.jar
 test -f "$sdk" && test -d "$classes" || { echo "Need API 35 and assembleDebug"; exit 1; }
 tmp=$(mktemp -d)
@@ -312,7 +312,7 @@ public class Check {
   CarTrip.speed(80,SystemClock.now);SystemClock.now+=1000;CarTrip.speed(80,SystemClock.now);CarTrip.add(c.prefs,22);
   ok("a ten-minute stop during that silence is not a new trip",CarTrip.minutes()-m0==0&&CarTrip.km()>k0);
   int[] told={0};ReversaSabida.onChange=()->told[0]++;
-  ReversaSabida.forget();ReversaSabida.message(true,false);ok("started with the screen off: a late «out» is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);ReversaSabida.awake();
+  ReversaSabida.forget();ReversaSabida.message(true,false);ok("started with the screen off: a late «out» is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==0);ReversaSabida.awake(0);
   long t0=1000000;
   for(int i=0;i<20;i++)ReversaSabida.speed(90,t0,t0+i*400);
   ok("one bad reading repeated is one reading",ReversaSabida.state()==ReversaSabida.UNKNOWN);
@@ -337,9 +337,9 @@ public class Check {
   ReversaSabida.forget();ok("screen off forgets and tells",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==4);
   ReversaSabida.message(true,false);ReversaSabida.message(false,false);ok("a late «out» while asleep is not believed",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==4);
   for(int i=20;i<30;i++)ReversaSabida.speed(60,t0+i*1000,t0+i*1000+100);ok("nor speed",ReversaSabida.state()==ReversaSabida.UNKNOWN);
-  ReversaSabida.message(true,true);ReversaSabida.awake();ok("reverse noticed while waking survives the screen on",ReversaSabida.state()==ReversaSabida.ON&&told[0]==5);
+  ReversaSabida.message(true,true);ReversaSabida.awake(t0);ok("reverse noticed while waking survives the screen on",ReversaSabida.state()==ReversaSabida.ON&&told[0]==5);
   ReversaSabida.message(true,false);ok("and «out» after the screen on is believed",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==6);
-  ReversaSabida.forget();ReversaSabida.awake();ok("waking by itself says nothing",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==7);
+  ReversaSabida.forget();ReversaSabida.awake(t0);ok("waking by itself says nothing",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==7);
   t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(Float.NaN,0,10,90,t0+i*1000,t0+i*1000+100);
   ok("scanner alone never decides",ReversaSabida.state()==ReversaSabida.UNKNOWN);
   t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(0,t0+i*1000,10,90,t0+i*1000,t0+i*1000+100);
@@ -347,13 +347,21 @@ public class Check {
   t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(90,t0+i*1000,10,0,t0+i*1000,t0+i*1000+100);
   ok("GPS and scanner must agree",ReversaSabida.state()==ReversaSabida.UNKNOWN);
   t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,10,58,t0+i*1000,t0+i*1000+100);
-  ok("both agree",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==8);ReversaSabida.forget();ReversaSabida.awake();
+  ok("both agree",ReversaSabida.state()==ReversaSabida.OFF&&told[0]==8);ReversaSabida.forget();ReversaSabida.awake(t0);
   t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,10,0,t0-60000,t0+i*1000+100);
-  ok("GPS alone, with an old scanner reading",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake();told[0]=4;t0+=60000;
+  ok("GPS alone, with an old scanner reading",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake(t0);told[0]=4;t0+=60000;
   for(float acc:new float[]{0,-1,41,Float.NaN}){t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(60,t0+i*1000,acc,0,0,t0+i*1000+100);ok("GPS with accuracy "+acc+" does not decide",ReversaSabida.state()==ReversaSabida.UNKNOWN);}
-  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,40,0,0,t0+i*1000+100);ok("GPS at 40 m does",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake();
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,40,0,0,t0+i*1000+100);ok("GPS at 40 m does",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake(t0);
+  // la hora de medida que trae el GPS: 0 = la buena; las demás, lo que podría entregar una unidad
+  String[] clocks={"right","missing","fixed","behind, another clock","ahead, another clock","from before the screen came on, all at once"};
+  for(int k=0;k<6;k++){t0+=60000;ReversaSabida.awake(t0);
+   for(int i=1;i<=20;i++){long now=t0+i*1000+100,ms=now-100;if(k==1)ms=0;if(k==2)ms=t0+500;if(k==3)ms=now-3600000;if(k==4)ms=now+1700000000000L;if(k==5)ms=t0-20000+i*1000;
+    ReversaSabida.speeds(60,HoraGps.measured(ms*1000000,now),10,0,0,now);}
+   ok("GPS clock "+clocks[k],ReversaSabida.state()==(k==0?ReversaSabida.OFF:ReversaSabida.UNKNOWN));if(k==0)ReversaSabida.forget();}
+  t0+=60000;ReversaSabida.awake(t0);for(int i=0;i<6;i++)ReversaSabida.speeds(60,t0-1500+i*1000,10,0,0,t0+100+Math.max(0,i*1000-1500));
+  ok("readings measured with the screen off do not count",ReversaSabida.state()==ReversaSabida.UNKNOWN);ReversaSabida.awake(t0+5000);t0+=60000;
   ReversaSabida.message(false,true);boolean k1=ReversaSabida.state()==ReversaSabida.ON;ReversaSabida.message(false,false);ok("0x020B on and off goes back to unknown, awake",k1&&ReversaSabida.state()==ReversaSabida.UNKNOWN&&!ReversaSabida.asleep());
-  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,10,0,0,t0+i*1000+100);ok("and driving settles it again",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake();told[0]=4;t0+=60000;
+  t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,10,0,0,t0+i*1000+100);ok("and driving settles it again",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake(t0);told[0]=4;t0+=60000;
   ReversaSabida.speed(60,t0+20000,t0+20100);ok("one reading after waking is not enough",ReversaSabida.state()==ReversaSabida.UNKNOWN);
   ReversaSabida.message(true,true);ReversaSabida.forget();ok("reverse is also forgotten",ReversaSabida.state()==ReversaSabida.UNKNOWN&&told[0]==6);
   long a0=5000000;
