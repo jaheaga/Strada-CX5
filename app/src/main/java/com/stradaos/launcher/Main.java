@@ -18475,7 +18475,7 @@ public class Main extends Activity {
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
         if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;
-        VocesPage.from = -1;   // fork
+        if (cat != settingsCat) VocesPage.from = -1;   // fork: redibujar la misma página no olvida de dónde se vino
         Obd.removeListener(obdSettingsL);
         obdLive.clear();
         // al cambiar un ajuste se redibuja la página: que se quede donde estaba, no que vuelva arriba

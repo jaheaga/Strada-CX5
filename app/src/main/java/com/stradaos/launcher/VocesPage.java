@@ -110,7 +110,7 @@ final class VocesPage {
         for (int i = 0; i < mg.length; i++) names[i] = "+" + mg[i] + (mph ? " mph" : " km/h");
         m.choice(card, "Pitido repetido desde", "Cada 5 s mientras vayas así de rápido por encima del límite", names, java.util.Arrays.asList(mg).indexOf(now), new Main.IntCb() { public void on(int i) {
             EnSuUnidad.margin(m.prefs, mph, Integer.parseInt(mg[i]));
-            again(m);
+            m.showSettings(Main.C_VOICES);
         }});
     }
 
@@ -129,20 +129,12 @@ final class VocesPage {
     }
 
     private static Main.IntCb set(final Main m, final String key) {
-        return new Main.IntCb() { public void on(int i) { m.prefs.edit().putInt(key, i).apply(); again(m); } };
+        return new Main.IntCb() { public void on(int i) { m.prefs.edit().putInt(key, i).apply(); m.showSettings(Main.C_VOICES); } };
     }
 
     private static void changed(Main m, int i, String who) {
         if (i == 0) Sonidos.hush(who);
-        again(m);
-    }
-
-    /** Dibuja otra vez la página sin olvidar de dónde se vino. */
-    private static void again(Main m) {
-        int cat = from, y = fromY;
-        String sub = fromSub;
         m.showSettings(Main.C_VOICES);
-        from = cat; fromSub = sub; fromY = y;
     }
 
     /** Con el general apagado se ve lo escogido, más tenue, y al tocarlo dice qué falta: un interruptor encendido que no suena engaña. */
