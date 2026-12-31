@@ -10,7 +10,8 @@ package com.stradaos.launcher;
  * Android avise que se encendió, un «quitada» no se cree (pudo salir de antes de dormir) y un «puesta» sí, y al encenderse no se
  * borra: una reversa recién puesta nunca se pierde, y «quitada» solo vale si llega después. El ajuste
  * REVERSE_STATUS_FOR_PROTOCOL no sirve para saberlo: solo dice si com.tw.reverse tiene puesta la ventana de la cámara, y nadie
- * lo pone al día al arrancar.
+ * lo pone al día al arrancar. CamaraVista lo usa aparte, y solo para no estorbarle a la cámara. En StradaAuto, no saber vale igual
+ * que «quitada» (el dueño, 31 dic. 2026): nada espera a que se use la reversa.
  */
 final class ReversaSabida {
     private ReversaSabida() { }

@@ -43,6 +43,8 @@ quieta; sabida 0 "recién encendido no se sabe de la reversa"; franjas 2 "recié
 borde "Recién encendido, Android Auto" 213 $TODOS; borde "Recién encendido, Apps" 652 $TODOS; borde "Recién encendido, junto a la música" 640 1320 1335
 sabida 0 "y al terminar esos toques seguía sin saberse"
 sim reversa 1 1; franjas 0 "con la reversa puesta, por el otro aviso (0x020B)"; sim reversa 0 2; quieta; franjas 2 "se quitó, por el otro aviso"
+vista() { adb shell settings put system REVERSE_STATUS_FOR_PROTOCOL $1; sleep 1; }
+sabida 0 "sigue sin saberse"; vista 1; franjas 0 "con la cámara a la vista y sin aviso de la unidad"; vista 0; quieta; franjas 2 "se fue la cámara"
 sim marcha 0 2; franjas 2 "con la reversa quitada, una a cada lado"; F=$(arriba | grep -o "u0 .*")
 sim marcha 1 1; franjas 0 "con la reversa puesta no hay"; adb shell input tap 66 652; franjas 0 "y no vuelve por un toque"; sim marcha 0 2; vuelve x; quieta; franjas 2 "se quitó la reversa"
 llamada 2; franjas 0 "en una llamada no hay"; llamada 0; sleep 2; franjas 2 "terminó la llamada"
