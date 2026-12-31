@@ -1325,8 +1325,13 @@ public class Obd {
             ttsText = text;
             ttsLevel = level;
             openVoice();
+            opening = false;
         } });
     }
+
+    /** Fork: true para el primero que lo pide. Si llegan dos alertas seguidas, no se abren dos motores. */
+    private static synchronized boolean claim() { if (opening) return false; opening = true; return true; }
+    private static volatile boolean opening;
 
     /** Avisa con tono y voz, sin repetir la misma alerta muy seguido (críticas cada 20 s, el resto cada 2 min). */
     static void say(String key, int level, String text) {
@@ -1338,7 +1343,7 @@ public class Obd {
         lastSaid.put(key, now);
         log("aviso: " + text);
         if (app == null || !Sonidos.can(app, Sonidos.SCANNER)) return;   // fork: ni voz ni pitido
-        boolean first = tts == null;
+        boolean first = tts == null, open = first && claim();
         if (first && tone == null) openTone();   // fork: la encendieron con el escáner andando
         try {
             if (tone != null && level > OK) Sonidos.tone(app, Sonidos.SCANNER, tone, level == CRIT ? ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK : ToneGenerator.TONE_PROP_BEEP2, level == CRIT ? 900 : 300);
@@ -1347,7 +1352,7 @@ public class Obd {
             final int kind = level == CRIT ? Beep.TWO : Beep.ONE, ms = level == CRIT ? 600 : 300;
             new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { Beep.play(app, Sonidos.SCANNER, kind, ms); } });
         }
-        if (voiceFailed() || first) { retryVoice(level, text); return; }
+        if (voiceFailed() || open) { retryVoice(level, text); return; }
         speak(level, text);
     }
 

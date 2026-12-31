@@ -16,21 +16,26 @@ final class VocesPage {
         boolean any = false;
         for (String w : who) any |= Sonidos.can(m.prefs, w);
         m.row(card, "Alertas con sonido", sub, any ? "Encendido" : "Apagado", new Runnable() { public void run() {
-            int cat = m.settingsCat;
+            int cat = m.settingsCat, y = m.settingsScroll == null ? 0 : m.settingsScroll.getScrollY();
             String sub = m.settingsSub;
             m.showSettings(Main.C_VOICES);
             from = cat;
             fromSub = sub;
+            fromY = y;
         } });
     }
 
     /** De qué página se llegó por una de esas filas, para que Atrás vuelva a ella; -1 si se entró por el menú. */
     static int from = -1;
     private static String fromSub;
+    private static int fromY;
 
     static boolean back(Main m) {
         if (m.settingsCat != Main.C_VOICES || from < 0) return false;
         m.settingsSub = fromSub;
+        m.settingsScrollCat = from;                    // y al mismo punto de esa página
+        m.settingsScrollSub = fromSub == null ? "" : fromSub;
+        m.settingsPendingY = fromY;
         m.showSettings(from);
         return true;
     }
@@ -41,7 +46,7 @@ final class VocesPage {
         m.toggle(g, "Dejar que suenen", on ? "Suenan solo las que enciendas aquí abajo" : "Apagado, ninguna suena. Se siguen viendo en la pantalla",
             on, new Main.IntCb() { public void on(int i) {
                 m.prefs.edit().putBoolean("voces_on", i == 1).apply();
-                changed(m, i);
+                changed(m, i, null);
             }});
         TextView n = m.tv("La voz de navegación se maneja en Mapa y clima. La música, los videos, las llamadas y los sensores de reversa no cambian.", 13, Main.MUTED, false);
         n.setSingleLine(false);
@@ -105,31 +110,39 @@ final class VocesPage {
         for (int i = 0; i < mg.length; i++) names[i] = "+" + mg[i] + (mph ? " mph" : " km/h");
         m.choice(card, "Pitido repetido desde", "Cada 5 s mientras vayas así de rápido por encima del límite", names, java.util.Arrays.asList(mg).indexOf(now), new Main.IntCb() { public void on(int i) {
             EnSuUnidad.margin(m.prefs, mph, Integer.parseInt(mg[i]));
-            m.showSettings(Main.C_VOICES);
+            again(m);
         }});
     }
 
     private static void one(final Main m, LinearLayout card, String title, String sub, final String who) {
         m.toggle(card, title, sub, Sonidos.chosen(m.prefs, who) > 0, new Main.IntCb() { public void on(int i) {
             m.prefs.edit().putBoolean(who, i == 1).apply();
-            changed(m, i);
+            changed(m, i, who);
         }});
     }
 
     private static void some(final Main m, LinearLayout card, String title, String sub, final String who, String... opts) {
         m.choice(card, title, sub, opts, Sonidos.chosen(m.prefs, who), new Main.IntCb() { public void on(int i) {
             m.prefs.edit().putInt(who, i).apply();
-            changed(m, i);
+            changed(m, i, who);
         }});
     }
 
     private static Main.IntCb set(final Main m, final String key) {
-        return new Main.IntCb() { public void on(int i) { m.prefs.edit().putInt(key, i).apply(); m.showSettings(Main.C_VOICES); } };
+        return new Main.IntCb() { public void on(int i) { m.prefs.edit().putInt(key, i).apply(); again(m); } };
     }
 
-    private static void changed(Main m, int i) {
-        if (i == 0) Sonidos.hush();
+    private static void changed(Main m, int i, String who) {
+        if (i == 0) Sonidos.hush(who);
+        again(m);
+    }
+
+    /** Dibuja otra vez la página sin olvidar de dónde se vino. */
+    private static void again(Main m) {
+        int cat = from, y = fromY;
+        String sub = fromSub;
         m.showSettings(Main.C_VOICES);
+        from = cat; fromSub = sub; fromY = y;
     }
 
     /** Con el general apagado se ve lo escogido, más tenue, y al tocarlo dice qué falta: un interruptor encendido que no suena engaña. */

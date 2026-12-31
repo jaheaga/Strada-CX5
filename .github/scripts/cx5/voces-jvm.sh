@@ -11,7 +11,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 J=app/src/main/java/com/stradaos/launcher
 colado() { rm -rf "$tmp/r"; mkdir -p "$tmp/r/$J"; cp "$root/$J"/*.java "$tmp/r/$J/"; echo "class Colado { void x(){ $1 } }" > "$tmp/r/$J/Colado.java"
   if python3 "$here/voces-unico.py" "$tmp/r" >/dev/null; then echo "FAIL no se nota: $1"; exit 1; else echo "PASS se nota: $1"; fi; }
-colado 'tts.speak("x", 0, null);'; colado 'voz . speak ( texto, 0, null, "a");'; colado 'tg.startTone(1, 2);'; colado 'new android.media.ToneGenerator(1, 2);'; colado 'nm.setSound(uri);'; colado 'e.putBoolean("voces_on", true);'
+colado 'tts.speak("x", 0, null);'; colado 'voz . speak ( texto, 0, null, "a");'; colado 'tg.startTone(1, 2);'; colado 'new android.media.ToneGenerator(1, 2);'; colado 'nm.setSound(uri);'; colado 'Beep.play(c, Sonidos.TEST, 1, 2);'; colado 'e.putBoolean("voces_on", true);'
 mkdir "$tmp/j"; cd "$tmp/j"
 cat > SystemClock.java <<'JAVA'
 package android.os;
@@ -57,7 +57,7 @@ public class TextToSpeech {
  public interface OnInitListener {void onInit(int s);}
  public static class Engine {}
  public static List<String> said=new ArrayList<>(); public static int made,stops; public static OnInitListener late; public static boolean slow;
- public TextToSpeech(android.content.Context c,OnInitListener l){made++;if(slow)late=l;else l.onInit(0);}
+ public TextToSpeech(android.content.Context c,OnInitListener l){made++;late=l;if(!slow)new android.os.Handler().post(()->l.onInit(0));}
  public int setLanguage(Locale l){return 1;} public int isLanguageAvailable(Locale l){return 1;}
  public int setOnUtteranceProgressListener(UtteranceProgressListener l){return 0;}
  public int speak(String s,int q,HashMap<String,String> p){said.add(s);return 0;}
@@ -132,6 +132,13 @@ public class Voces {
   // el motor de voz tarda y mientras tanto lo apagan
   CarAlerts.stop();TextToSpeech.slow=true;CarAlerts.speak(c,CarAlerts.DOOR,"Tarde");s=TextToSpeech.said.size();v.put("voces_on",false);TextToSpeech.late.onInit(0);android.os.Handler.drain();ok("switched off while the voice was loading: silent",TextToSpeech.said.size()==s);TextToSpeech.slow=false;
   v.put("voces_on",true);Prestado.lent=true;ok("lent: no beep",heard(()->Beep.play(c,Sonidos.SPEED,Beep.TWO,260))==0);Prestado.lent=false;
+  // el escáner habla, y con dos alertas seguidas al abrir la voz se abre un solo motor
+  all(true);Field ot=Obd.class.getDeclaredField("tts");ot.setAccessible(true);ot.set(null,null);SystemClock.t+=3600000;s=TextToSpeech.said.size();int m0=TextToSpeech.made;
+  Obd.say("u1",Obd.CRIT,"Uno");Obd.say("u2",Obd.CRIT,"Dos");android.os.Handler.drain();ok("the scanner speaks, with a single engine",TextToSpeech.made==m0+1&&TextToSpeech.said.subList(s,TextToSpeech.said.size()).equals(Arrays.asList("Uno")));
+  Obd.say("u3",Obd.CRIT,"Tres");ok("and speaks the next one with that same engine",TextToSpeech.made==m0+1&&TextToSpeech.said.contains("Tres"));
+  // un motor que contesta después de cerrado no daña al siguiente
+  CarAlerts.stop();TextToSpeech.slow=true;CarAlerts.speak(c,CarAlerts.DOOR,"Viejo");TextToSpeech.OnInitListener old=TextToSpeech.late;CarAlerts.stop();old.onInit(0);CarAlerts.speak(c,CarAlerts.DOOR,"Nuevo");TextToSpeech.OnInitListener next=TextToSpeech.late;old.onInit(-1);s=TextToSpeech.said.size();next.onInit(0);ok("a late answer from a closed engine is ignored",TextToSpeech.said.size()==s+1&&TextToSpeech.said.get(s).equals("Nuevo"));TextToSpeech.slow=false;
+  st=TextToSpeech.stops;v.put(Sonidos.ROAD,2);poi(RoadInfo.CAM);Sonidos.hush(CarAlerts.BELT);ok("switching one off does not cut another",TextToSpeech.stops==st);
   // copias: ninguna lo enciende
   ok("no backup carries the main switch",Backup.skip("voces_on")&&CopiaDatos.type("voces_on")==0);
   ok("the chosen ones do travel",CopiaDatos.type(Sonidos.SCANNER)=='b'&&CopiaDatos.type(Sonidos.ROAD)=='i'&&!Backup.skip(Sonidos.WELCOME));
@@ -139,6 +146,7 @@ public class Voces {
   SharedPreferences p=c.prefs;ok("untouched margin is 5 in either unit",EnSuUnidad.margin(p,false)==5&&EnSuUnidad.margin(p,true)==5&&!v.containsKey("road_limit_margin_unit"));
   v.put("road_limit_margin",10);v.put("speed_offset","+5");EnSuUnidad.note(p,false);ok("old +10 km/h is seen as 6 mph, not 10",EnSuUnidad.margin(p,true)==6&&EnSuUnidad.margin(p,false)==10&&v.get("road_limit_margin").equals(10));
   ok("old +5 km/h correction is seen as +3 mph",EnSuUnidad.offset(p,true).equals("+3")&&EnSuUnidad.offset(p,false).equals("+5"));
+  v.put("road_limit_margin",3);ok("changed in an older version: worth what it showed",EnSuUnidad.margin(p,true)==3);
   EnSuUnidad.margin(p,true,5);ok("chosen in mph and seen in km/h",EnSuUnidad.margin(p,false)==8&&EnSuUnidad.margin(p,true)==5);
   EnSuUnidad.offset(p,false,"-3");ok("a negative one",EnSuUnidad.offset(p,true).equals("-2")&&EnSuUnidad.offset(p,false).equals("-3"));
   EnSuUnidad.offset(p,false,"+2%");ok("a percentage is the same",EnSuUnidad.offset(p,true).equals("+2%"));EnSuUnidad.offset(p,false,"0");ok("none is none",EnSuUnidad.offset(p,true).equals("0"));

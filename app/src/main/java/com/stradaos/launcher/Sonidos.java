@@ -48,12 +48,13 @@ final class Sonidos {
         if (can(c, who)) t.startTone(type, ms);
     }
 
-    /** Se apagó algo: la alerta que esté sonando se calla ya. */
-    static void hush() {
-        Beep.stop();
-        CarAlerts.stop();
-        Nav.hushAlert();
-        Obd.hush();
-        Welcome.Voice.hush();
+    /** Se apagó esa alerta, o todas con null: si está sonando se calla ya. Una indicación de la ruta sigue. */
+    static void hush(String who) {
+        boolean all = who == null;
+        if (all || SPEED.equals(who) || LIMIT.equals(who) || ROAD.equals(who)) Beep.stop();
+        if (all || ROAD.equals(who)) Nav.hushAlert();
+        if (all || SCANNER.equals(who)) Obd.hush();
+        if (all || WELCOME.equals(who)) Welcome.Voice.hush();
+        if (all || who.startsWith("cx5_al_")) CarAlerts.stop();
     }
 }

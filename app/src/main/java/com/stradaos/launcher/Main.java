@@ -18446,10 +18446,10 @@ public class Main extends Activity {
     /** Título del grupo que empieza en esta categoría (barra lateral de Ajustes), o null. */
     static String catGroup(int c) { return c == C_STYLE ? "Pantalla" : c == C_VEHICLE ? "Tu carro" : c == C_SYS ? "StradaAuto" : null; }
 
-    private android.widget.ScrollView settingsScroll;
-    private int settingsScrollCat = -1;
-    private String settingsScrollSub = "";
-    private int settingsPendingY = -1;   // posición por restaurar en una página que aún no se ha acomodado
+    android.widget.ScrollView settingsScroll;
+    int settingsScrollCat = -1;
+    String settingsScrollSub = "";
+    int settingsPendingY = -1;   // posición por restaurar en una página que aún no se ha acomodado
 
     private void closeSettings() {
         settingsCat = -1;
@@ -18475,7 +18475,7 @@ public class Main extends Activity {
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
         if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;
-        if (cat != C_VOICES) VocesPage.from = -1;   // fork
+        VocesPage.from = -1;   // fork
         Obd.removeListener(obdSettingsL);
         obdLive.clear();
         // al cambiar un ajuste se redibuja la página: que se quede donde estaba, no que vuelva arriba

@@ -96,7 +96,9 @@ final class CarAlerts {
         waitingWho = who;
         if (tts != null) { if (ready) begin(); return true; }
         failed = false;
+        final int id = ++opened;
         TextToSpeech t = new TextToSpeech(c.getApplicationContext(), new TextToSpeech.OnInitListener() { public void onInit(int st) {
+            if (id != opened) return;     // contestó uno que ya se había cerrado
             if (st != TextToSpeech.SUCCESS) { failed = true; Log.w("Cx5Car", "sin motor de voz"); stop(); return; }
             ready = true;
             if (tts == null) return;      // contestó antes de terminar el constructor: sigue abajo
@@ -108,6 +110,7 @@ final class CarAlerts {
         return true;
     }
 
+    private static int opened;
     private static boolean failed;
     private static AudioManager am;
     private static final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -135,6 +138,7 @@ final class CarAlerts {
 
     static void stop() {
         TextToSpeech t = tts;
+        opened++;
         tts = null; ready = false; waiting = null;
         ui.removeCallbacks(release);
         release.run();

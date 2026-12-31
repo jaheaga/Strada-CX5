@@ -62,6 +62,6 @@ final class CarLinks {
         if (TwSource.onSource == twSrc) TwSource.onSource = null;
         if (Main.SDK >= 21 && MediaWatcher.onApp == twSrc) MediaWatcher.onApp = null;
         if (TwRadio.listener == twRadio) TwRadio.listener = null;
-        if (MazdaCar.onDoors == cx5Doors) { MazdaCar.onDoors = null; CarAlerts.stop(); }   // si ya hay otra pantalla, es de ella
+        if (MazdaCar.onDoors == cx5Doors || MazdaCar.onDoors == null) { MazdaCar.onDoors = null; CarAlerts.stop(); }   // si ya hay otra pantalla, es de ella
     }
 }
