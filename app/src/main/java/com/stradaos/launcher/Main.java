@@ -564,6 +564,7 @@ public class Main extends Activity {
             if (winShown && SDK < 29 && SystemClock.elapsedRealtime() - winTouchAt > 1200) { h.removeCallbacks(winClosed); h.postDelayed(winClosed, 900); }
         }
         if (videoCard != null) videoCard.onResume();
+        BordeVivo.covered(false);   // fork
         botonCelular.back();   // fork
         Obd.addListener(obdWatch);
         obdEnsure("de vuelta en StradaOS", true);
@@ -647,6 +648,7 @@ public class Main extends Activity {
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent e) {
+        BordeVivo.touch(e);   // fork
         if (perilla != null && e.getAction() == MotionEvent.ACTION_DOWN) perilla.hide();
         if (e.getAction() == MotionEvent.ACTION_DOWN) MapKeys.again(80);
         if (idleView != null || idleSwallow) {
@@ -791,6 +793,7 @@ public class Main extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        BordeVivo.covered(true);   // fork
         // Con Waze o Maps en el lugar del mapa, en algunos Android StradaOS queda «en pausa» aunque se siga viendo: todo
         // sigue andando y se detiene de verdad en onStop
         if ((winShown || haloOn() && hlWin != null && hlWin.any()) && !isFinishing()) { winHeld = true; return; }
