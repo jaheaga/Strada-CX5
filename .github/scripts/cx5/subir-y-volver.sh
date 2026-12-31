@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Ensayo de instalar una versión encima de la otra y de volver atrás sin perder nada, con compilaciones release y una llave de prueba.
 # Uso: subir-y-volver.sh SERIE CARPETA_APK SALIDA raiz|usuario VIEJA NUEVA VUELTA CALLER      ej.: … raiz 236 239 240 38
-# En CARPETA_APK van, firmados todos con la MISMA llave de prueba: a<código>.apk (StradaAuto), c<código>.apk (StradaCaller) y sim.apk (Bluetooth simulado).
+# En CARPETA_APK van, firmados todos con la MISMA llave de prueba: a<código>.apk (StradaAuto), c<código>.apk (StradaCaller) y sim.apk (com.tw.bt de build.sh; el simulador de
+# StradaCaller no sirve: trae un proveedor con el nombre del de StradaAuto y Android no deja tener los dos).
+# PUERTAS=true: con la voz de «Puerta o baúl abierto» prendida por la persona, que debe conservarse.
 # VUELTA es la versión vieja tal cual, con un código mayor que la nueva: la unidad es «user» y puede rechazar un código menor.
 # raiz: emulador «default»; pone ajustes de ejemplo y los compara uno por uno. usuario: emulador «google_apis_playstore», tipo user como la unidad;
 # ahí no se pueden leer los ajustes ni instalar el simulador. BORRA las dos apps del emulador.
@@ -51,9 +53,9 @@ etapa() { abre; vive "$1"; retrato "$1"; igual "$1"; }
 nota "Android $(adb shell getprop ro.build.version.release | tr -d '\r'), tipo $(adb shell getprop ro.build.type | tr -d '\r'), ro.debuggable=$(adb shell getprop ro.debuggable | tr -d '\r')"
 [ $MODO = raiz ] && { adb root >/dev/null; sleep 3; adb wait-for-device; }
 for p in $S $C com.tw.bt; do adb uninstall $p >/dev/null 2>&1; done; adb shell wm density 240; adb logcat -c
-pone "-r -g" a$VIEJA; pone -r sim; pone "-r -g" c$CALLER; ok "partida: $VIEJA y $CALLER" bash -c "[ $(cod $S) = $VIEJA ] && [ $(cod $C) = $CALLER ]"
+pone "-r -g" a$VIEJA; pone -r sim; ok "partida: la app de Bluetooth simulada" bash -c "adb shell pm path com.tw.bt"; pone "-r -g" c$CALLER; ok "partida: $VIEJA y $CALLER" bash -c "[ $(cod $S) = $VIEJA ] && [ $(cod $C) = $CALLER ]"
 if [ $MODO = raiz ]; then
-  printf '%s' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><boolean name="setup_done" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><string name="name">Prueba</string><int name="cx5_fuel" value="1"/><string name="cx5_radio_favs">[[8810,"Una"],[9550,"Dos"],[10110,"Tres"]]</string><string name="aa_dock">[["fn:radio",""],["fn:bt","Azul"],["fn:settings",""]]</string><boolean name="oil_on" value="true"/><float name="odo_base_km" value="50000.0"/><float name="oil_last_km" value="43500.0"/><float name="oil_interval_km" value="10000.0"/><boolean name="obd_voice" value="false"/><boolean name="obd_alert_intake" value="false"/><boolean name="obd_alert_volt" value="false"/><boolean name="cx5_al_door" value="false"/><boolean name="road_alerts" value="false"/></map>' > "$O/launcher.xml"
+  printf '%s' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><boolean name="setup_done" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><string name="name">Prueba</string><int name="cx5_fuel" value="1"/><string name="cx5_radio_favs">[[8810,"Una"],[9550,"Dos"],[10110,"Tres"]]</string><string name="aa_dock">[["fn:radio",""],["fn:bt","Azul"],["fn:settings",""]]</string><boolean name="oil_on" value="true"/><float name="odo_base_km" value="50000.0"/><float name="oil_last_km" value="43500.0"/><float name="oil_interval_km" value="10000.0"/><boolean name="obd_voice" value="false"/><boolean name="obd_alert_intake" value="false"/><boolean name="obd_alert_volt" value="false"/><boolean name="cx5_al_door" value="'${PUERTAS:-false}'"/><boolean name="road_alerts" value="false"/></map>' > "$O/launcher.xml"
   printf '%s' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><boolean name="encendida" value="true"/><boolean name="contactos" value="true"/><boolean name="volante" value="false"/><int name="colores" value="2"/><boolean name="fotos" value="false"/><boolean name="diagnostico" value="true"/></map>' > "$O/ajustes.xml"
   for f in $S:launcher $C:ajustes; do p=${f%%:*}; adb shell am force-stop $p; adb push "$O/${f##*:}.xml" /data/local/tmp/x.xml >/dev/null; u=$(adb shell stat -c %u /data/data/$p | tr -d '\r'); adb shell "mkdir -p /data/data/$p/shared_prefs; cp /data/local/tmp/x.xml /data/data/$p/shared_prefs/${f##*:}.xml; chown -R $u:$u /data/data/$p/shared_prefs; chmod 771 /data/data/$p/shared_prefs; restorecon -R /data/data/$p"; done
 fi
@@ -67,14 +69,23 @@ ok "vuelta: $VIEJA como $VUELTA" pone -r a$VUELTA; ok "quedó $VUELTA" es $S $VU
 # la barra con NavRadio+, como en el carro: el botón del celular toma su puesto, y la versión vieja la vuelve a mostrar. Pide radio.apk y zlink.apk
 # (build.sh); las capturas hay que mirarlas
 if [ $MODO = raiz ] && [ -f "$V/radio.apk" ] && [ -f "$V/zlink.apk" ]; then
+  # el primer puesto de la barra, en dos capturas
+  puesto() { python3 - "$O"/*-$1.png "$O"/*-$2.png $3 <<'Q'
+import sys
+from PIL import Image, ImageChops
+a,b=(Image.open(p).convert('L').crop((4,165,68,250)) for p in sys.argv[1:3])
+n=sum(ImageChops.difference(a,b).histogram()[40:]); print(n); sys.exit((n<60)!=(sys.argv[3]=='igual'))
+Q
+  }
   X=/data/data/$S/shared_prefs/launcher.xml; lista() { adb shell cat $X | grep '"aa_dock"' | tr -d '\\'; }
-  pone "-r -d" a$NUEVA; pone -r radio; pone -r zlink; adb shell am force-stop $S
+  pone "-r -d" a$NUEVA && pone -r radio && pone -r zlink; ok "barra: quedó $NUEVA" es $S $NUEVA; ok "barra: NavRadio+ y ZLINK simuladas" bash -c "adb shell pm path com.navimods.radio && adb shell pm path com.zjinnova.zlink"; adb shell am force-stop $S
   adb shell "sed -i -e '/name=\"aa_dock\"/d' -e '/aa_celular_puesto/d' -e 's#</map>#<string name=\"dock_0\">app:com.navimods.radio/falso.A</string></map>#' $X"
-  adb shell am broadcast -f 32 -n com.tw.bt/.Falsa -a falsa.CELULAR --es nombre "''" --es direccion "''" >/dev/null; abre; foto barra-sin-celular; ok "barra: sin celular, NavRadio+ sigue" bash -c "! adb shell cat $X | grep -q fn:celular"
-  adb shell am broadcast -f 32 -n com.tw.bt/.Falsa -a falsa.CELULAR --es nombre "'Galaxy de Prueba'" --es direccion "00:00:0C:01:02:03" >/dev/null; adb shell am broadcast -a com.android.bt.connected >/dev/null; sleep 9; foto barra-con-celular
-  L=$(lista); ok "barra: con celular, el botón toma su puesto" grep -q 'app:com.navimods.radio/falso.A&quot;,&quot;&quot;,&quot;fn:celular' <<< "$L"
-  pone -r a$VUELTA; abre; foto barra-vuelta; ok "barra: al volver, la lista sigue igual" [ "$(lista)" = "$L" ]
-  pone "-r -d" a$NUEVA; abre; sleep 5; foto barra-sube-otra-vez; ok "barra: y al subir otra vez" [ "$(lista)" = "$L" ]
+  adb shell am broadcast -f 32 -n com.tw.bt/falso.R -a falso.CELULAR --es n "''" --es m "''" >/dev/null; abre; foto barra-sin-celular; ok "barra: sin celular, NavRadio+ sigue" bash -c "! adb shell cat $X | grep -q fn:celular"
+  adb shell am broadcast -f 32 -n com.tw.bt/falso.R -a falso.CELULAR --es n "'Galaxy de Prueba'" --es m "00:00:0C:01:02:03" >/dev/null; adb shell am broadcast -a com.android.bt.connected >/dev/null; sleep 9; foto barra-con-celular
+  ok "barra: el puesto cambia a la vista" puesto barra-sin-celular barra-con-celular distinto; L=$(lista); ok "barra: con celular, el botón toma su puesto" grep -q 'app:com.navimods.radio/falso.A&quot;,&quot;&quot;,&quot;fn:celular' <<< "$L"
+  pone -r a$VUELTA; ok "barra: quedó $VUELTA" es $S $VUELTA; abre; foto barra-vuelta; ok "barra: la versión vieja muestra NavRadio+" puesto barra-sin-celular barra-vuelta igual; ok "barra: al volver, la lista sigue igual" [ "$(lista)" = "$L" ]
+  pone "-r -d" a$NUEVA; ok "barra: quedó $NUEVA otra vez" es $S $NUEVA; abre; sleep 5; foto barra-sube-otra-vez; ok "barra: y la nueva, el botón" puesto barra-con-celular barra-sube-otra-vez igual; ok "barra: y al subir otra vez" [ "$(lista)" = "$L" ]
+elif [ $MODO = raiz ]; then nota "barra: SIN PROBAR, faltan radio.apk y zlink.apk en $V"
 fi
 echo "bien $(grep -c ^BIEN "$R") · fallas $(grep -c ^FALLA "$R")" | tee -a "$R"
 [ "$(grep -c ^FALLA "$R")" = 0 ]
