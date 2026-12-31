@@ -1,0 +1,11 @@
+Name,ShortName,ModeAndPID,Equation,Min Value,Max Value,Units,Header
+Llanta trasera izquierda bar,Ll 05,222A05,A*1373/100000,0,3.5,bar,720
+Llanta delantera izquierda bar,Ll 06,222A06,A*1373/100000,0,3.5,bar,720
+Llanta trasera derecha bar,Ll 07,222A07,A*1373/100000,0,3.5,bar,720
+Llanta delantera derecha bar,Ll 08,222A08,A*1373/100000,0,3.5,bar,720
+Llanta trasera izquierda °C,Lt 0A,222A0A,A-50,-50,100,°C,720
+Llanta delantera izquierda °C,Lt 0B,222A0B,A-50,-50,100,°C,720
+Llanta trasera derecha °C,Lt 0C,222A0C,A-50,-50,100,°C,720
+Llanta delantera derecha °C,Lt 0D,222A0D,A-50,-50,100,°C,720
+Freno de parqueo,Freno,222B00,BIT(A:7),0,1,,760
+# Datos: OBDb/Mazda-CX-5 (CC BY-SA 4.0)

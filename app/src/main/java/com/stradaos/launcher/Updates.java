@@ -22,7 +22,7 @@ public class Updates {
      * Fork StradaAuto: las versiones salen de nuestro repositorio. OWNER y REPO siguen siendo los de StradaOS (créditos,
      * estrella y donaciones son para su autor).
      */
-    public static final String BASE = "2.60.0";   // versión de StradaOS de la que parte
+    public static final String BASE = "2.61.0";   // versión de StradaOS de la que parte
     public static final String FORK = "jaheaga/StradaAuto", FORK_URL = "https://github.com/" + FORK;
     public static final String RELEASES_URL = FORK_URL + "/releases/latest";
     /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */

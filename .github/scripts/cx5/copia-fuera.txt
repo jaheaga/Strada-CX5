@@ -102,6 +102,16 @@ map_win_proved
 map_win_tip
 map_win_tip_n
 obd_speed_demo
+
+# StradaOS 2.61: los datos propios del escáner van solo en la copia completa (los nombres los escribe la persona); lo demás es de esta pantalla
+obd_own
+obd_own_std
+phone_tip
+try_free
+try_free_min
+try_used_
+
+# De esta pantalla (sigue)
 opens
 sim_screen
 theme_last_dark
@@ -123,6 +133,7 @@ obd_alert_
 obd_alert_coolant_rise
 obd_alert_dtc
 obd_thr_
+obd_thr_own_
 
 # De otros archivos (préstamo, celulares, viajes) o mensajes: no son ajustes
 ahora
