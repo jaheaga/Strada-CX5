@@ -32,6 +32,7 @@ volumen: solo de a un paso
 volumen: un paso menos
 y Waze sigue en su ventana
 y al quitarla, sí
+se rehace la pantalla y el destino que esperaba se abre en la nueva
 de la reunión se pueden pedir solo algunas columnas
 si lo presta el celular, no hay invitado
 sin saber de la reversa no se abre solo
