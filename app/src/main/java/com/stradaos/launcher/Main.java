@@ -2022,6 +2022,8 @@ public class Main extends Activity {
                 if (mediaWatcher != null) mediaWatcher.start();
             }
             if (TwSuena.look(Main.this)) twSounds();   // fork
+            NowPlaying.Track zl = ZlinkSuena.look(Main.this, curOrigin);
+            if (zl != null) showTrack(zl);
             updatePlayIcon();
             updateStatusIcons();
             if (++themeTick % 30 == 0) {
@@ -16420,7 +16422,7 @@ public class Main extends Activity {
     private void updatePlayIcon() {
         if (playIc == null) return;
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-        boolean on = (playingState != null ? playingState : am.isMusicActive()) && !btSilent();
+        boolean on = (playingState != null ? playingState : !Tw.present && am.isMusicActive()) && !btSilent();   // fork: en la Topway sin canción lo dice ZlinkSuena
         playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
         if (premium && Prem.aauto()) playIc.setTag(on ? "pause" : "play");   // Aauto: la ola de la línea de tiempo se mueve solo si suena
         if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
@@ -17019,7 +17021,7 @@ public class Main extends Activity {
         }
         if (playIc != null) {
             boolean on = (playingState != null ? playingState
-                    : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive()) && !btSilent();
+                    : !Tw.present && ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive()) && !btSilent();
             playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
             if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
             crPlaying();

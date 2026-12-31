@@ -34,6 +34,8 @@ final class TwSuena {
     /** Aviso de llamada de com.tw.bt: 0 = libre; lo demás, timbra, marca o se habla. */
     static void call(int state) { call = state != 0; since = 0; }
 
+    static boolean calling() { return call; }
+
     /** Suena aunque com.tw.bt diga que no y ya no mande el tiempo. */
     static boolean on() { return on; }
 
