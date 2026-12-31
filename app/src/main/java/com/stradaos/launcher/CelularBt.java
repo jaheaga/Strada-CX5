@@ -53,6 +53,7 @@ final class CelularBt {
 
     private final BroadcastReceiver heard = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
+            if (!TELL.equals(i.getAction())) BordeVivo.call(0);   // el celular se fue o llegó otro: una llamada a medias ya no avisa que terminó
             if (TELL.equals(i.getAction())) {
                 waiting = 0;
                 is(i.getStringExtra("pairName"), i.getStringExtra("pairMac"));

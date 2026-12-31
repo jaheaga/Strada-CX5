@@ -347,6 +347,7 @@ public class Check {
   CarTrip.add(c.prefs,1000);ok("fresh trip",CarTrip.km()==1 && CarTrip.minutes()==0);
   SystemClock.now+=60000;CarTrip.add(c.prefs,1000);ok("normal travel",CarTrip.km()==2 && CarTrip.minutes()==1);
   SystemClock.now+=181000;CarTrip.add(c.prefs,1000);ok("exclude long stop",CarTrip.minutes()==1);
+  ok("edge strips: only a known reverse, a call or something in front",BordeVivo.allowed(ReversaSabida.UNKNOWN,false,false)&&BordeVivo.allowed(ReversaSabida.OFF,false,false)&&!BordeVivo.allowed(ReversaSabida.ON,false,false)&&!BordeVivo.allowed(ReversaSabida.UNKNOWN,true,false)&&!BordeVivo.allowed(ReversaSabida.OFF,false,true));
   long a0=5000000;
   TwSuena.lies(false,a0);ok("bt paused, nothing else known",!TwSuena.lies(false,a0+5000));
   TwSuena.moved(a0+1000);ok("bt last second arriving after a real pause",!TwSuena.lies(false,a0+1100));
