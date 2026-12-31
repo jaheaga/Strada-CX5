@@ -46,11 +46,11 @@ sim reversa 1 1; franjas 0 "con la reversa puesta, por el otro aviso (0x020B)"; 
 vista() { adb shell settings put system REVERSE_STATUS_FOR_PROTOCOL $1; sleep 1; }
 sabida 0 "sigue sin saberse"; vista 1; franjas 0 "con la cámara a la vista y sin aviso de la unidad"; vista 0; quieta; franjas 2 "se fue la cámara"
 sim marcha 0 2; franjas 2 "con la reversa quitada, una a cada lado"; F=$(arriba | grep -o "u0 .*")
-sim marcha 1 1; franjas 0 "con la reversa puesta no hay"; adb shell input tap 66 652; franjas 0 "y no vuelve por un toque"; sim marcha 0 2; vuelve x; quieta; franjas 2 "se quitó la reversa"
+sim marcha 1 1; franjas 0 "con la reversa puesta no hay"; adb shell input tap 66 652; sleep 2; franjas 0 "y no vuelve por un toque"; sim marcha 0 2; vuelve x; quieta; franjas 2 "se quitó la reversa"
 llamada 2; franjas 0 "en una llamada no hay"; llamada 0; sleep 2; franjas 2 "terminó la llamada"
 adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; franjas 0 "con otra app en pantalla completa"; adb shell input keyevent HOME; quieta; franjas 2 "de vuelta en el inicio"
-adb shell am start -n com.waze/falso.T >/dev/null; sleep 2; franjas 0 "con algo translúcido de otra app delante"; adb shell input keyevent BACK; sleep 2; quieta; franjas 2 "se quitó lo translúcido"
-llamada 2; adb shell am broadcast -a com.android.bt.disconnected >/dev/null; sleep 3; franjas 2 "se fue el celular en plena llamada"; adb shell am broadcast -a com.android.bt.connected >/dev/null; sleep 5
+adb shell am start -n com.navimods.radio/falso.T >/dev/null; sleep 2; franjas 0 "con algo translúcido de otra app delante"; adb shell am force-stop com.navimods.radio; sleep 2; quieta; franjas 2 "se quitó lo translúcido"
+llamada 2; franjas 0 "otra llamada"; adb shell am broadcast -a com.android.bt.disconnected >/dev/null; sleep 3; franjas 2 "se fue el celular en plena llamada"; adb shell am broadcast -a com.android.bt.connected >/dev/null; sleep 5
 adb shell input keyevent 223; sleep 4; franjas 0 "con la pantalla apagada"; adb shell input keyevent 224; sleep 2; adb shell wm dismiss-keyguard; sleep 3; quieta; franjas 2 "se encendió la pantalla"
 hook ajustes:1 2; franjas 0 "con los Ajustes de StradaAuto"; adb shell input keyevent HOME; quieta; franjas 2 "se cerraron los Ajustes"
 adb logcat -d -s StradaCelular:I >> $OUT/celular.txt; adb logcat -c; adb shell input tap 66 567; sleep 2; n=$(adb logcat -d | grep -a "START u0" | grep -c "settings"); [ $n = 1 ] && echo "BIEN  | un toque abre una sola vez" >> "$R" || echo "FALLA | un toque abrió $n veces" | tee -a "$R"; vuelve x; quieta

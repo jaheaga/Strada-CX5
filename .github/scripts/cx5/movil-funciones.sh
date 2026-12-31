@@ -33,7 +33,7 @@ adb logcat -c; sabida 0; X=$?; dile 'destino {"lat":4.8,"lon":-74.3,"texto":"Sit
 adb shell settings put system REVERSE_STATUS_FOR_PROTOCOL 1; sleep 1; adb logcat -c; dile 'destino {"lat":4.83,"lon":-74.3,"texto":"x"}' 5; sabida 0 && ! pidio 'waze://?ll=4.830000'; mira $? "con la cámara a la vista no se abre"
 adb shell settings put system REVERSE_STATUS_FOR_PROTOCOL 0; sleep 3; pidio 'waze://?ll=4.830000'; mira $? "y al irse la cámara, sí"; adb shell settings delete system REVERSE_STATUS_FOR_PROTOCOL >/dev/null; hook ajustes:0 4
 # más de tres minutos en reversa: pregunta. Por el registro: con la música sonando la pantalla no siempre se deja leer
-larga() { adb logcat -c; sim marcha 1 2; dile "destino {\"lat\":$1,\"lon\":-74.3,\"texto\":\"Sitio que esperó\"}" 185; sim marcha 0 3; }
+larga() { adb logcat -c; sim marcha 1 2; dile "destino {\"lat\":$1,\"lon\":-74.3,\"texto\":\"Sitio que esperó\"}" 190; sim marcha 0 3; }
 larga 4.81; foto movil-pregunta 0; pagina "después de tres minutos en reversa pregunta" "Destino del celular|Sitio que esperó|Ir ahora|Cancelar"
 dijo 'se pregunta' 1; X=$?; sim marcha 1 2; [ $X = 0 ] && dijo 'se quita la pregunta' 1 && ! pidio 'waze://?ll=4.810000'; mira $? "entra la reversa: la pregunta se quita y no se abre nada"; foto movil-pregunta-reversa 0
 sim marcha 0 4; dijo 'se pregunta' 2 && ! pidio 'waze://?ll=4.810000'; X=$?; texto "Ir ahora" 4; [ $X = 0 ] && pidio 'waze://?ll=4.810000'; mira $? "y se abre al tocarlo"; hook ajustes:0 4

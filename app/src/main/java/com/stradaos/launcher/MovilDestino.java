@@ -108,7 +108,7 @@ final class MovilDestino {
                 last = m;
             }
             int reverse = CamaraVista.reverse();
-            if (reverse == ReversaSabida.UNKNOWN && ReversaSabida.asleep()) { m.h.postDelayed(this, 500); return; }   // la pantalla está apagada
+            if (reverse == ReversaSabida.UNKNOWN && ReversaSabida.asleep() && !awake(m)) { m.h.postDelayed(this, 500); return; }   // la pantalla está apagada
             int what = w.step(reverse, SystemClock.elapsedRealtime() - from);
             if (what == ASK) { if (asking == null && m.resumed) ask(m, pkg, p); }
             else close();
@@ -116,6 +116,12 @@ final class MovilDestino {
             if (what == DROP) { turn++; Guard.log("Destino del celular: media hora esperando, no se abrió"); return; }
             m.h.postDelayed(this, 500);
         } }.run();
+    }
+
+    /** Se le pregunta a Android: si se perdiera el aviso de pantalla encendida, el destino no se queda esperando. */
+    private static boolean awake(Main m) {
+        android.os.PowerManager p = (android.os.PowerManager) m.getSystemService(android.content.Context.POWER_SERVICE);
+        return Main.SDK >= 20 ? p.isInteractive() : p.isScreenOn();
     }
 
     private static void ask(final Main m, final String pkg, final Place p) {
