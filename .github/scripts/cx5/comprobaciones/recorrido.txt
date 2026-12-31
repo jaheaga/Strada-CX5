@@ -233,5 +233,12 @@ tras apagar la pantalla, la reversa no se sabe
 un aviso atrasado con la pantalla apagada no se cree
 un sonido corto no la da por sonando
 vuelve lo normal
+sin canción y sin ZLINK no se inventa nada
+a com.tw.bt se le pide la canción hasta tres veces, no sin parar
+suena por ZLINK y no se sabe qué canción
+se calló: queda en pausa
+se desconectó ZLINK: no queda nada pegado
+al volver al inicio, la canción sale en 5 s
+se va ZLINK y la canción sigue por Bluetooth
 y le pregunta al carro enseguida
 «Este es mi carro» devuelve los menús
