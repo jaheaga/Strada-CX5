@@ -54,6 +54,7 @@ final class BotonCelular {
         label = m.dockLabels ? m.tv("", RailNames.SIZE, Main.SOFT, true) : null;
         RailNames.put(slot, tile, (int) (size * m.s), label);
         if (label != null) { label.setSingleLine(false); label.setLines(2); label.setEllipsize(null); label.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP); }
+        AautoDock.answers(slot, m.s);
         paint();
         m.celularBt.look();
         return slot;

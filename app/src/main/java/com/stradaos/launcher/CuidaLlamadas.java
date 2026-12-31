@@ -35,6 +35,7 @@ final class CuidaLlamadas implements Runnable {
         ready = true;
         final Context app = c.getApplicationContext();
         ReversaSabida.onChange = new Runnable() { public void run() {
+            BordeVivo.look();
             TemaProvider.reverseChanged(app);
             CuidaLlamadas now = current;   // se volvió a no saber con la pantalla encendida: a mirar otra vez la velocidad
             if (now != null && ReversaSabida.state() == ReversaSabida.UNKNOWN && !ReversaSabida.asleep()) now.watch.run();

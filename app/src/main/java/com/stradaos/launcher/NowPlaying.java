@@ -432,7 +432,7 @@ public class NowPlaying {
     /** Avisos propios de la pantalla (Bluetooth Autochips y widget multimedia Clinkway). */
     private boolean handleVendor(String a, Bundle x) {
         if (Tw.SEND_ID3.equals(a)) return handleTw(x);
-        if (Tw.CALL.equals(a)) { TwSuena.call(x.getInt("state", 0)); return true; }   // fork: solo si hay llamada; no se lee de quién
+        if (Tw.CALL.equals(a)) { TwSuena.call(x.getInt("state", 0)); BordeVivo.call(x.getInt("state", 0)); return true; }   // fork: solo si hay llamada; no se lee de quién
         if (Tw.BT_CONNECTED.equals(a)) {
             ui.postDelayed(new Runnable() { public void run() { Tw.ask(ctx); } }, 1500);
             return true;

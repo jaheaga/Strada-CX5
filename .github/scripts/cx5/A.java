@@ -37,6 +37,10 @@ public class A extends Activity {
             p.setStrokeWidth(4);
             p.setColor(0xFFE53935);
             c.drawRect(2, 2, w - 2, h - 2, p);
+        }
+        @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            if (map && e.getAction() == android.view.MotionEvent.ACTION_DOWN) android.util.Log.i("TWSIM", "mapa tocado");
+            return true;
         } });
     }
 }
