@@ -50,3 +50,6 @@ sin prestar, mantener una app ofrece desinstalarla
 prestado, los menús que cambian algo no se abren
 prestado, el menú del aceite no se abre
 prestado, mantener una app no ofrece nada
+el buscador, con los lugares del dueño
+una ventana del dueño abierta
+al prestarlo se cierra lo que estaba abierto
