@@ -45,7 +45,7 @@ final class CuidaLlamadas implements Runnable {
             f.addAction(Intent.ACTION_SCREEN_ON);
             app.registerReceiver(new BroadcastReceiver() {
                 @Override public void onReceive(Context x, Intent i) {
-                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(); return; }
+                    if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) { ReversaSabida.awake(SystemClock.elapsedRealtime()); return; }
                     told = false;
                     ReversaSabida.forget();
                 }
@@ -53,6 +53,7 @@ final class CuidaLlamadas implements Runnable {
             // la app arrancó con la pantalla apagada (Android la había cerrado): es lo mismo que haberla visto apagarse
             android.os.PowerManager p = (android.os.PowerManager) app.getSystemService(Context.POWER_SERVICE);
             if (!(Main.SDK >= 20 ? p.isInteractive() : p.isScreenOn())) ReversaSabida.forget();
+            else ReversaSabida.awake(SystemClock.elapsedRealtime());   // lo medido antes de arrancar no cuenta
         } catch (Throwable ignored) { }
     }
 
@@ -74,7 +75,7 @@ final class CuidaLlamadas implements Runnable {
     /** Con el escáner de demostración, ninguna. */
     private void look(long now) {
         if (Obd.running() && "demo".equals(m.prefs.getString("obd_addr", "demo"))) return;
-        ReversaSabida.speeds(m.gpsKmh(), m.gpsAt(), m.gpsAccuracy(), Obd.SPEED.value, Obd.SPEED.has() ? Obd.SPEED.at : 0, now);
+        ReversaSabida.speeds(m.gpsKmh(), m.gpsAt() > 0 ? HoraGps.at() : 0, m.gpsAccuracy(), Obd.SPEED.value, Obd.SPEED.has() ? Obd.SPEED.at : 0, now);
     }
 
     void start() {
