@@ -3,7 +3,7 @@
 set -eu
 root=$(cd "${1:-.}" && pwd)
 python3 "$root/.github/scripts/cx5/copia-claves.py" "$root"
-classes=$root/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes
+classes=${CLASES:-$root/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes}
 sdk=${ANDROID_HOME:-$HOME/android-sdk}/platforms/android-35/android.jar
 test -f "$sdk" && test -d "$classes" || exit 1
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT; cd "$tmp"
