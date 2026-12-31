@@ -18,11 +18,21 @@ bad=$(javap -p -c -cp "$classes:$sdk" Movil*.class | grep -E 'com/stradaos/launc
 echo "  PASS nothing StradaMobile touches can send an order to the car"
 cd "$tmp"
 sed -n '/^cat > Context.java/,/^JAVA$/p;/^cat > SystemClock.java/,/^JAVA$/p' "$root/.github/scripts/cx5/movil-jvm.sh" > stubs.sh; bash stubs.sh
+cat > Looper.java <<'JAVA'
+package android.os;
+public class Looper { public static Looper getMainLooper(){return null;} }
+JAVA
+cat > Handler.java <<'JAVA'
+package android.os;
+/** El hilo de la pantalla está ocupado: lo que se le pide espera hasta que la prueba lo suelte. */
+public class Handler { public static java.util.List<Runnable> queue=new java.util.ArrayList<Runnable>(); public Handler(Looper l){} public final boolean post(Runnable r){return queue.add(r);} }
+JAVA
 cat > Check.java <<'JAVA'
 package com.stradaos.launcher;
 import android.content.Context;
 import android.content.SharedPreferences;
 import org.json.*;
+class TemaProvider {static void lentChanged(Context c){} static void meetingChanged(Context c){}}
 public class Check {
  static int n;
  static void ok(String msg, boolean status){if(!status) throw new AssertionError(msg);System.out.println(++n+" PASS "+msg);}
@@ -81,6 +91,12 @@ public class Check {
   c.v.put("cola",bad.toString());restart(c,false);ok("a damaged entry is skipped and does not block the rest",good==2&&MovilViajes.pending("aa",false).length()==2);
   ok("and it is set aside, not erased",String.valueOf(c.v.get("aparte")).contains("roto")&&!String.valueOf(c.v.get("cola")).contains("roto"));
   c.v.put("cola","[{\"id\":\"cor");restart(c,false);MovilViajes.rode(3000,60000,true,"aa",e);MovilViajes.cut();ok("a whole damaged list: kept aside, and it goes on",MovilViajes.pending("aa",false).length()==1&&String.valueOf(c.v.get("aparte")).contains("cor"));
+  // lo que un celular pidió antes de que lo quitaran y todavía no se había hecho
+  java.nio.file.Files.write(new java.io.File(c.getNoBackupFilesDir(),"movil.json").toPath(),"[{\"id\":\"aa\",\"n\":\"\",\"t\":1,\"k\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"}]".getBytes());
+  java.lang.reflect.Constructor<Movil> mk=Movil.class.getDeclaredConstructor(Context.class);mk.setAccessible(true);Movil link=mk.newInstance(c);JSONObject meet=new JSONObject("{\"activa\":true,\"app\":\"Zoom\"}");
+  link.mensaje("aa","reunion",1,meet);while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();boolean did=MovilReunion.row()[0].equals(1);MovilReunion.set(c,false,"","");
+  link.mensaje("aa","reunion",2,meet);boolean gone=MovilClaves.delete(c,"aa");while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();
+  ok("what a phone asked is done, but not if it was removed while it waited",did&&gone&&MovilReunion.row()[0].equals(0));
   System.exit(0);
  }
  static SharedPreferences prefs(Context c){return c.getSharedPreferences("launcher",0);}
