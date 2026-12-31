@@ -56,6 +56,9 @@ final class MovilConexion {
     /** Cuánto esperar después de no lograrlo. near: había un celular. */
     static long after(long pause, boolean near) { return Math.min(near ? NEAR : SLOWEST, pause * 2); }
 
+    /** Cambia con cada saludo: lo que se pidió en una conexión no se contesta en la siguiente. Solo la cambia el hilo de la conexión. */
+    static volatile int session;
+
     private static Worker worker;
     private static final ExecutorService MAIL = Executors.newSingleThreadExecutor();
 
@@ -153,6 +156,7 @@ final class MovilConexion {
                     answered = false;
                     if (at != null) for (MovilClaves.Phone f : l) {
                         if (!running) break;
+                        if (f != o && !MovilClaves.has(c, f.id)) continue;   // se quiso quitar y no se pudo guardar
                         int r = talk(at, f, f == o);
                         if (r == MET) { pause = FIRST; in = true; break; }
                         near |= r == NOT_IT;
@@ -218,6 +222,7 @@ final class MovilConexion {
                     MovilClaves.confirmed(f.id);                    // entró con la guardada: allá también quedó (punto 22)
                 }
                 if (pairing) l.post("vivo", new JSONObject(), null);   // aquí ya quedó guardada (punto 21)
+                session++;
                 line = l;
                 if (!MovilClaves.has(c, f.id)) return NOT_IT;       // lo quitaron mientras se saludaban: delete() todavía no lo veía conectado
                 met = true;

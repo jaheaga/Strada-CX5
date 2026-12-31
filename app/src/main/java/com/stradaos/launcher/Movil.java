@@ -44,6 +44,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
         if (!can()) return;
         Context app = c.getApplicationContext();
         if (MovilClaves.offered() == null && MovilClaves.all(app).isEmpty()) return;
+        MovilClaves.retry(app);
         if (one == null) one = new Movil(app);
         MovilConexion.oyente = one;
         if (!MovilClaves.all(app).isEmpty()) MovilViajes.open(app);
@@ -80,11 +81,12 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
      * carro. Ninguna de estas llega al carro, y no se debe agregar una que llegue.
      */
     public void mensaje(final String id, final String t, final long n, final JSONObject d) {
+        final int session = MovilConexion.session;
         h.post(new Runnable() { public void run() {
             if (!MovilClaves.has(c, id)) return;       // lo quitaron mientras esto esperaba su turno
             String no;
             try { no = act(id, t, d); } catch (RuntimeException e) { Guard.log("StradaMobile, " + t + ": " + e); no = "fallo"; }
-            if (IGNORED.equals(no) || !id.equals(MovilConexion.connected())) return;   // la respuesta es de quien preguntó
+            if (IGNORED.equals(no) || session != MovilConexion.session) return;   // la respuesta es solo de esa conexión
             try { MovilConexion.send(no == null ? "listo" : "no", no == null ? new JSONObject().put("n", n) : new JSONObject().put("n", n).put("razon", no), null); }
             catch (org.json.JSONException ignored) { }
         } });
