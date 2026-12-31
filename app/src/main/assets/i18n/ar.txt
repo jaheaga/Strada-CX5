@@ -2682,6 +2682,8 @@ Escoger el PIN	اختيار الرمز
 PIN para terminar	رمز الإنهاء
 Escríbelo otra vez	أدخله مرة أخرى
 No se pudo empezar	تعذّر البدء
+No quedó quitado: no se pudo guardar. Prueba otra vez	لم تتم الإزالة: تعذّر الحفظ. حاول مرة أخرى
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	انتهت الإعارة، لكن تعذّر الحفظ. إذا بقيت السيارة معارة عند التشغيل، فأدخل رمز PIN مرة أخرى
 El carro quedó prestado	أصبحت السيارة معارة
 El carro está prestado	السيارة معارة
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	إعدادات المالك وبياناته الشخصية مخفية. تنتهي برمزه.

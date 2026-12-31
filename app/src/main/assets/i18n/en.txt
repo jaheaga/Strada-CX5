@@ -2686,6 +2686,8 @@ Escoger el PIN	Choose the PIN
 PIN para terminar	PIN to end it
 Escríbelo otra vez	Enter it again
 No se pudo empezar	Couldn't start
+No quedó quitado: no se pudo guardar. Prueba otra vez	It wasn't removed: it couldn't be saved. Try again
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	It ended, but couldn't be saved. If the car is still lent when it starts, enter the PIN again
 El carro quedó prestado	The car is now on loan
 El carro está prestado	The car is on loan
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	The owner's settings and personal data are hidden. It ends with their PIN.

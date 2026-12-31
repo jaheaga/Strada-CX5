@@ -132,7 +132,7 @@ final class MovilEstado {
         final Prestado.Summary s = Prestado.summaryFor(m, id);
         if (s == null) return;
         MovilConexion.send("resumenPrestado", new JSONObject().put("desde", s.from).put("hasta", s.to).put("km", Math.round(s.km * 10) / 10.0)
-            .put("minutos", s.ms / 60000).put("viajes", s.trips), new MovilConexion.Done() { public void done() { Prestado.summaryTold(m); } });
+            .put("minutos", s.ms / 60000).put("viajes", s.trips), new MovilConexion.Done() { public void done() { Prestado.summaryTold(m, s.number); } });
     }
 
     /** Terminó el préstamo con el celular conectado. */

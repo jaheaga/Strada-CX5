@@ -78,7 +78,11 @@ final class Prestado {
         }
         meters = 0; ms = 0; trips = 0;
         if (!p.edit().clear().putString("salt", salt).putString("pin", h).putString("phone", phone).putString("ends", asked ? phone : MovilClaves.ids(c))
-            .putBoolean("on", true).putBoolean("guest", guest).putLong("number", newNumber()).putLong("from", System.currentTimeMillis()).commit()) return false;
+            .putBoolean("on", true).putBoolean("guest", guest).putLong("number", newNumber()).putLong("from", System.currentTimeMillis()).commit()) {
+            p.edit().putBoolean("on", false).commit();         // Android ya lo tiene en memoria: con otra cosa que se guarde quedaría prestado al reiniciar
+            return false;
+        }
+        unsaved = false;
         on = true;
         TemaProvider.lentChanged(c);
         return true;
@@ -137,11 +141,19 @@ final class Prestado {
 
     private static boolean has(String key, String phone) { return phone.length() > 0 && java.util.Arrays.asList(p.getString(key, "").split(",")).contains(phone); }
 
+    private static boolean unsaved;
+
+    /** Terminó, pero no se pudo escribir: si se apaga ahora, al encender vuelve a estar prestado, con el mismo PIN. Se sigue intentando. */
+    static synchronized boolean unsaved() {
+        if (unsaved && !on && p != null) unsaved = !p.edit().putLong("retry", SystemClock.elapsedRealtime()).commit();
+        return unsaved;
+    }
+
     /** Termina sin PIN: solo lo llaman tryPin y, cuando exista, el celular emparejado ya identificado. */
     static synchronized void end(Context c) {
         if (!on(c)) return;
-        p.edit().clear().putString("salt", p.getString("salt", null)).putString("pin", p.getString("pin", null))
-            .putBoolean("lastTell", true).putString("lastFor", p.getString("phone", p.getString("ends", ""))).putLong("lastFrom", p.getLong("from", 0)).putLong("lastTo", System.currentTimeMillis())
+        unsaved = !p.edit().clear().putString("salt", p.getString("salt", null)).putString("pin", p.getString("pin", null))
+            .putLong("lastNumber", p.getLong("number", 0)).putBoolean("lastTell", true).putString("lastFor", p.getString("phone", p.getString("ends", ""))).putLong("lastFrom", p.getLong("from", 0)).putLong("lastTo", System.currentTimeMillis())
             .putFloat("lastM", (float) meters).putLong("lastMs", ms).putInt("lastTrips", trips).putBoolean("lastNew", true).commit();
         on = false;
         TemaProvider.lentChanged(c);
@@ -168,10 +180,11 @@ final class Prestado {
 
     /** Se apaga el carro: lo de los últimos segundos, sin esperar. */
     static synchronized void save() {
+        unsaved();
         if (on && p != null) p.edit().putFloat("m", (float) meters).putLong("ms", ms).putInt("trips", trips).commit();
     }
 
-    static final class Summary { long from, to, ms; float km; int trips; }
+    static final class Summary { long number, from, to, ms; float km; int trips; }
 
     /** El resumen del último préstamo, una sola vez; null si ya se mostró. */
     static synchronized Summary takeSummary(Context c) {
@@ -187,10 +200,12 @@ final class Prestado {
         return !on && p.getBoolean("lastTell", false) && has("lastFor", phone) ? last() : null;
     }
 
-    static synchronized void summaryTold(Context c) { open(c); p.edit().remove("lastTell").apply(); }
+    /** number: el de ese resumen. Una confirmación atrasada no borra el de otro préstamo. */
+    static synchronized void summaryTold(Context c, long number) { open(c); if (p.getLong("lastNumber", 0) == number) p.edit().remove("lastTell").apply(); }
 
     private static Summary last() {
         Summary s = new Summary();
+        s.number = p.getLong("lastNumber", 0);
         s.from = p.getLong("lastFrom", 0); s.to = p.getLong("lastTo", 0);
         s.km = p.getFloat("lastM", 0) / 1000; s.ms = p.getLong("lastMs", 0); s.trips = p.getInt("lastTrips", 0);
         return s;

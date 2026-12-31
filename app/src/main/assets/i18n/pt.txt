@@ -2685,6 +2685,8 @@ Escoger el PIN	Escolher o PIN
 PIN para terminar	PIN para terminar
 Escríbelo otra vez	Digite de novo
 No se pudo empezar	Não foi possível começar
+No quedó quitado: no se pudo guardar. Prueba otra vez	Não foi removido: não foi possível salvar. Tente de novo
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	Terminou, mas não foi possível salvar. Se ao ligar continuar emprestado, digite o PIN outra vez
 El carro quedó prestado	O carro ficou emprestado
 El carro está prestado	O carro está emprestado
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Os ajustes e os dados pessoais do dono estão escondidos. Termina com o PIN dele.

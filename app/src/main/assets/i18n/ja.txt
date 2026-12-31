@@ -2686,6 +2686,8 @@ Escoger el PIN	PINを決める
 PIN para terminar	終了用のPIN
 Escríbelo otra vez	もう一度入力してください
 No se pudo empezar	開始できませんでした
+No quedó quitado: no se pudo guardar. Prueba otra vez	削除できませんでした：保存できません。もう一度お試しください
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	終了しましたが、保存できませんでした。起動後もまだ貸出中の場合は、もう一度PINを入力してください
 El carro quedó prestado	車を貸出中にしました
 El carro está prestado	車は貸出中です
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	所有者の設定と個人情報は隠されています。所有者のPINで終了します。

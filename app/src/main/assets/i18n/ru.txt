@@ -2683,6 +2683,8 @@ Escoger el PIN	Выбрать PIN
 PIN para terminar	PIN для завершения
 Escríbelo otra vez	Введите ещё раз
 No se pudo empezar	Не удалось начать
+No quedó quitado: no se pudo guardar. Prueba otra vez	Не удалено: не удалось сохранить. Попробуйте ещё раз
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	Завершено, но сохранить не удалось. Если после включения режим останется, введите PIN ещё раз
 El carro quedó prestado	Машина одолжена
 El carro está prestado	Машина одолжена другому
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Настройки и личные данные владельца скрыты. Завершается его PIN-кодом.

@@ -2682,6 +2682,8 @@ Escoger el PIN	选择 PIN
 PIN para terminar	结束用的 PIN
 Escríbelo otra vez	再输入一次
 No se pudo empezar	无法开始
+No quedó quitado: no se pudo guardar. Prueba otra vez	未能移除：无法保存。请重试
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	已结束，但无法保存。如果开机后仍为借出状态，请再次输入 PIN
 El carro quedó prestado	车辆已借出
 El carro está prestado	车辆正在借出
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	车主的设置和个人信息已隐藏。用车主的 PIN 结束。

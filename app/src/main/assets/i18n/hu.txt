@@ -2667,6 +2667,8 @@ Escoger el PIN	PIN választása
 PIN para terminar	PIN a befejezéshez
 Escríbelo otra vez	Írd be újra
 No se pudo empezar	Nem sikerült elindítani
+No quedó quitado: no se pudo guardar. Prueba otra vez	Nem lett eltávolítva: nem sikerült menteni. Próbáld újra
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	Befejeződött, de nem sikerült menteni. Ha bekapcsoláskor még kölcsönadva szerepel, írd be újra a PIN-kódot
 El carro quedó prestado	Az autó mostantól kölcsönben van
 El carro está prestado	Az autó kölcsönben van
 Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	A tulajdonos beállításai és adatai rejtve vannak. A PIN-jével fejezhető be.
