@@ -43,3 +43,4 @@ entra la reversa: la pregunta se quita y no se abre nada
 con la cámara a la vista no se abre
 y al irse la cámara, sí
 cancelado, ya no se abre ni vuelve a preguntar
+de los mantenimientos, dice cuáles están pronto

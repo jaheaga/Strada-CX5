@@ -7,6 +7,16 @@ sim puertas 0; empareja dos "Celular de prueba"; hook ajustes:0 4
 sabida() { adb shell content query --uri content://$P.tema/reversa | tr -d '\r' | grep -q "sabida=$1"; }
 ORD=$(wc -l < "$OUT/registro.txt")
 espera_por 'oye estado .*"puertas": \[\]' "$OUT/movil.txt" 15; mira $? "el celular recibe cómo está el carro"
+# van todos los mantenimientos; en «pronto», con el mismo texto, solo los que la pantalla avisa (los datos inventados están en recorrido.sh)
+python3 - "$OUT/movil.txt" <<'PY'
+import json, re, sys
+e = [l for l in open(sys.argv[1], encoding='utf8') if 'oye estado ' in l][-1]
+v = json.loads(e[e.index('{', e.index('oye estado')):])
+t, p = v['mantenimientos'], v['pronto']
+print('mantenimientos', t, 'pronto', p)
+sys.exit(not (len(t) == 4 and len(p) == 1 and p[0] in t and re.match(r'Seguro todo riesgo del carro: \d+ días$', p[0])))
+PY
+mira $? "de los mantenimientos, dice cuáles están pronto"
 sim puertas 128 4; espera_por 'oye estado .*"puertas": \["conductor"\]' "$OUT/movil.txt" 8; mira $? "se abre una puerta y le llega"; sim puertas 0 3
 espera_por 'oye musica .*"titulo"' "$OUT/movil.txt" 8; mira $? "le llega la canción"
 adb logcat -c; dile 'destino {"lat":4.7,"lon":-74.1,"texto":"Sitio inventado","titulo":"Prueba"}' 5; foto movil-destino 0; pidio 'waze://?ll=4.700000,-74.100000&navigate=yes' && oyo 'oye listo'; mira $? "un destino se abre en Waze"

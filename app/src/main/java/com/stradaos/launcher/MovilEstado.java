@@ -19,7 +19,7 @@ final class MovilEstado {
     private final Main m;
     private String to, state = "", song = "";
     private final java.util.Set<String> broken = new java.util.HashSet<String>();
-    private JSONArray due = new JSONArray();
+    private JSONArray due = new JSONArray(), soon = new JSONArray();
     private long dueAt = Long.MIN_VALUE;
 
     MovilEstado(Main m) { this.m = m; }
@@ -85,13 +85,21 @@ final class MovilEstado {
         if (MazdaCar.live(0x02) && MazdaCar.flags >= 0) o.put("luces", (MazdaCar.flags & MazdaCar.LIGHTS) != 0);
         long t = android.os.SystemClock.elapsedRealtime();
         if (dueAt == Long.MIN_VALUE || t - dueAt > 60000) {     // cambian en días o en kilómetros: con una vez por minuto basta
-            JSONArray l = new JSONArray();
-            for (Object[] x : d.due()) l.put(x[2] + ": " + x[3]);
-            due = l;
+            java.util.List<Object[]> l = d.due();
+            due = texts(l, false);
+            soon = texts(l, true);
             dueAt = t;
         }
         if (due.length() > 0) o.put("mantenimientos", due);
+        o.put("pronto", soon);     // siempre, también vacía: si falta, el celular sabe que esta pantalla es de una versión vieja
         return o;
+    }
+
+    /** Los mantenimientos como se leen en la pantalla. soon: solo los que ella avisa, con el mismo texto (CarCardData.due). */
+    static JSONArray texts(java.util.List<Object[]> due, boolean soon) {
+        JSONArray a = new JSONArray();
+        for (Object[] x : due) if (!soon || (Boolean) x[4] || (Double) x[0] <= 0) a.put(x[2] + ": " + x[3]);
+        return a;
     }
 
     /** Las abiertas; vacía = todas cerradas. */

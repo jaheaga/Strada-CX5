@@ -106,6 +106,10 @@ public class Check {
   ok("lent: the owner's meeting is not shown",Prestado.on(c)&&MovilReunion.row()[0].equals(0));lent.set(null,false);
   link.mensaje("aa","reunion",2,meet);MovilViajes.rode(5000,600000,true,"aa",1000000);boolean had=MovilViajes.pending("aa",true).length()>0,gone=MovilConexion.delete(c,"aa");ok("removing a phone also removes its trips",had&&gone&&MovilViajes.pending("aa",true).length()==0);while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();
   ok("what a phone asked is done, but not if it was removed while it waited",did&&gone&&MovilReunion.row()[0].equals(0));
+  java.util.List<Object[]> due=new java.util.ArrayList<Object[]>();
+  ok("maintenance: none is an empty list, not a missing one",MovilEstado.texts(due,true).toString().equals("[]"));
+  due.add(new Object[]{-.1,"oil","Aceite","¡Ya toca!",true});due.add(new Object[]{.06,"m0","Seguro","20 días",true});due.add(new Object[]{.9,"m1","SOAT","11 meses",false});due.add(new Object[]{0d,"m2","Otro","¡Ya toca!",false});
+  ok("maintenance: all of them, and the near or due ones with the same text",MovilEstado.texts(due,false).length()==4&&MovilEstado.texts(due,true).toString().equals("[\"Aceite: ¡Ya toca!\",\"Seguro: 20 días\",\"Otro: ¡Ya toca!\"]"));
   System.exit(0);
  }
  static SharedPreferences prefs(Context c){return c.getSharedPreferences("launcher",0);}
