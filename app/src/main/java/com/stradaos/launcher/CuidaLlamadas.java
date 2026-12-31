@@ -53,6 +53,7 @@ final class CuidaLlamadas implements Runnable {
             // la app arrancó con la pantalla apagada (Android la había cerrado): es lo mismo que haberla visto apagarse
             android.os.PowerManager p = (android.os.PowerManager) app.getSystemService(Context.POWER_SERVICE);
             if (!(Main.SDK >= 20 ? p.isInteractive() : p.isScreenOn())) ReversaSabida.forget();
+            else ReversaSabida.awake(SystemClock.elapsedRealtime());   // lo medido antes de arrancar no cuenta
         } catch (Throwable ignored) { }
     }
 

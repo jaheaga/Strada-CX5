@@ -353,9 +353,9 @@ public class Check {
   for(float acc:new float[]{0,-1,41,Float.NaN}){t0+=60000;for(int i=0;i<30;i++)ReversaSabida.speeds(60,t0+i*1000,acc,0,0,t0+i*1000+100);ok("GPS with accuracy "+acc+" does not decide",ReversaSabida.state()==ReversaSabida.UNKNOWN);}
   t0+=60000;for(int i=0;i<7;i++)ReversaSabida.speeds(60,t0+i*1000,40,0,0,t0+i*1000+100);ok("GPS at 40 m does",ReversaSabida.state()==ReversaSabida.OFF);ReversaSabida.forget();ReversaSabida.awake(t0);
   // la hora de medida que trae el GPS: 0 = la buena; las demás, lo que podría entregar una unidad
-  String[] clocks={"right","missing","fixed","behind, another clock","ahead, another clock","from before the screen came on, all at once"};
+  String[] clocks={"right","missing","fixed","behind, another clock","ahead, another clock","twenty seconds late"};
   for(int k=0;k<6;k++){t0+=60000;ReversaSabida.awake(t0);
-   for(int i=1;i<=20;i++){long now=t0+i*1000+100,ms=now-100;if(k==1)ms=0;if(k==2)ms=t0+500;if(k==3)ms=now-3600000;if(k==4)ms=now+1700000000000L;if(k==5)ms=t0-20000+i*1000;
+   for(int i=1;i<=20;i++){long now=t0+i*1000+100,ms=now-100;if(k==1)ms=0;if(k==2)ms=t0+500;if(k==3)ms=now-600000;if(k==4)ms=now+1700000000000L;if(k==5)ms=t0-20000+i*1000;
     ReversaSabida.speeds(60,HoraGps.measured(ms*1000000,now),10,0,0,now);}
    ok("GPS clock "+clocks[k],ReversaSabida.state()==(k==0?ReversaSabida.OFF:ReversaSabida.UNKNOWN));if(k==0)ReversaSabida.forget();}
   t0+=60000;ReversaSabida.awake(t0);for(int i=0;i<6;i++)ReversaSabida.speeds(60,t0-1500+i*1000,10,0,0,t0+100+Math.max(0,i*1000-1500));
