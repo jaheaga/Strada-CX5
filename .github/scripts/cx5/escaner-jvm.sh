@@ -100,6 +100,12 @@ public class Escaner {
   q=new ObdQuieto();run(q,1000,40,2412,0,0);int n=0;for(long t=41000;t<24*3600000L;t+=2000)if(q.retry(t))n++;
   ok("one reconnection at most in a day",n==1);
   ok("raw answers for the log",q.raws().contains("0C=096C x"));
+  // volvió sin las revoluciones: las demás cambian de verdad y ya nadie contesta esa
+  q=new ObdQuieto();run(q,1000,40,2412,0,0);long w=q.on()?41000:0;boolean soon=false;
+  for(int i=0;i<4;i++){w+=2000;q.feed(0x05,b(80+i),w);q.feed(0x0D,b(30+i),w);q.feed(0x42,b(50,i),w);soon|=q.check(w);}ok("rpm not answered for a few seconds: not yet",w>0&&!soon&&q.on());
+  int k=0;for(;k<30&&q.on();k++){w+=2000;q.feed(0x05,b(90+k),w);q.feed(0x0D,b(40+k),w);q.feed(0x42,b(51,k),w);q.check(w);}ok("the scanner is back without rpm: it does not stay frozen forever ("+k+")",!q.on());
+  q=new ObdQuieto();run(q,1000,40,2412,0,0);w=41000;for(int i=0;i<60;i++){w+=2000;q.feed(0x0C,b(0x09,0x6C),w);q.feed(0x05,b(80+i),w);q.feed(0x0D,b(30+i),w);q.feed(0x42,b(50,i),w);q.check(w);}ok("rpm still repeated: still frozen",q.on());
+  q=new ObdQuieto();run(q,1000,40,2412,0,0);w=41000;for(int i=0;i<60;i++){w+=2000;q.feed(0x05,b(80+i/20),w);q.feed(0x42,b(50,i/15),w);q.check(w);}ok("a slow drift of two readings is not enough",q.on());
  }
  static void engineOff()throws Exception{
   Method e=Obd.class.getDeclaredMethod("evaluate");e.setAccessible(true);

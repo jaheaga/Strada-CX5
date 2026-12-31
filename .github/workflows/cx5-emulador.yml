@@ -31,4 +31,5 @@ jobs:
       - run: bash .github/scripts/cx5/movil-funciones-jvm.sh
       - run: bash .github/scripts/cx5/prestado-jvm.sh
       - run: bash .github/scripts/cx5/celular-jvm.sh
+      - run: bash .github/scripts/cx5/consulta-jvm.sh
       - run: bash .github/scripts/cx5/build.sh /tmp/apps

@@ -31,6 +31,8 @@ final class ObdQuieto {
     private final Map<Integer, Seen> seen = new TreeMap<Integer, Seen>();
     /** Congelado: cuándo cambió cada uno por última vez. */
     private final Map<Integer, Long> woke = new TreeMap<Integer, Long>();
+    /** Congelado: cuántas veces ha cambiado cada uno. */
+    private final Map<Integer, Integer> turns = new TreeMap<Integer, Integer>();
     /** Los cambios tienen que venir juntos: con el escáner congelado hay una vuelta cada 2 s. */
     private static final long TOGETHER = 10000;
     private long changedAt, since;
@@ -54,7 +56,12 @@ final class ObdQuieto {
         s.raw = raw.clone();
         s.times = 1;
         if (first) return;
-        if (on) { woke.put(pid, now); return; }
+        if (on) {
+            Integer n = turns.get(pid);
+            turns.put(pid, n == null ? 1 : n + 1);
+            woke.put(pid, now);
+            return;
+        }
         changedAt = now;
         for (Seen x : seen.values()) x.times = Math.min(x.times, 1);
     }
@@ -66,7 +73,7 @@ final class ObdQuieto {
             Long r = woke.get(RPM);
             boolean other = false;
             for (Map.Entry<Integer, Long> e : woke.entrySet()) if (e.getKey() != RPM && r != null && Math.abs(e.getValue() - r) <= TOGETHER) other = true;
-            if (!other) return false;
+            if (!other && !withoutRpm(now)) return false;
             restart(now);
             return true;
         }
@@ -80,13 +87,27 @@ final class ObdQuieto {
         since = now;
         retried = false;
         woke.clear();
+        turns.clear();
         return true;
+    }
+
+    /**
+     * El escáner volvió, pero sin las revoluciones: si ya no las contesta, esperarlas sería quedarse así para siempre. Hacen falta tres
+     * datos distintos, cada uno con dos cambios, y casi a la vez. Si las sigue repitiendo, todavía está congelado.
+     */
+    private boolean withoutRpm(long now) {
+        Seen r = seen.get(RPM);
+        if (r != null && now - r.at < FOR) return false;
+        int n = 0;
+        for (Map.Entry<Integer, Long> e : woke.entrySet()) if (now - e.getValue() <= TOGETHER && turns.get(e.getKey()) >= 2) n++;
+        return n >= KINDS;
     }
 
     private void restart(long now) {
         on = false;
         seen.clear();
         woke.clear();
+        turns.clear();
         changedAt = now;
     }
 
