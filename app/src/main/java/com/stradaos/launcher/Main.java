@@ -210,6 +210,7 @@ public class Main extends Activity {
         getWindow().setBackgroundDrawable(new ColorDrawable(BG));
         prefs = getSharedPreferences("launcher", MODE_PRIVATE);
         I18n.init(this, prefs);
+        EnSuUnidad.note(prefs, useMph());   // fork
         Mirage.init(this, prefs);
         Trial.refresh(this, false);              // 2.51: interruptor de la prueba de temas (prueba.json)
         if (Trial.theme(this) != null) h.postDelayed(trialTick, 15000);
@@ -1938,7 +1939,7 @@ public class Main extends Activity {
      */
     private float speedFix(float v) {
         if (v < 1) return v;
-        String o = prefs.getString("speed_offset", "0").trim();
+        String o = EnSuUnidad.offset(prefs, useMph());   // fork
         try {
             if (o.endsWith("%")) v *= 1f + Float.parseFloat(o.substring(0, o.length() - 1).replace("+", "")) / 100f;
             else v += Float.parseFloat(o.replace("+", ""));
@@ -3095,6 +3096,7 @@ public class Main extends Activity {
             .setTitle("¿Tu tablero marca kilómetros o millas?")
             .setItems(new String[]{"Kilómetros (km)", "Millas (mi)"}, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 // la del tablero queda fija para los mantenimientos (#87) y, como antes, también para la velocidad (#7)
+                EnSuUnidad.note(prefs, useMph());   // fork
                 prefs.edit().putString("speed_unit", w == 1 ? "mph" : "kmh").putString("maint_unit", w == 1 ? "mi" : "km").apply();
                 next.run();
             }})
@@ -16123,7 +16125,7 @@ public class Main extends Activity {
         int snd = prefs.getInt("road_limit_sound", 0);   // 0 sin sonido, 1 un pitido, 2 pitido y luego repetido
         long now = SystemClock.elapsedRealtime();
         if (over && snd > 0) {
-            int margin = prefs.getInt("road_limit_margin", 5);
+            int margin = EnSuUnidad.margin(prefs, useMph());   // fork
             if (!limitOver && now - limitBeepAt > 8000) { limitBeepAt = now; limitTone(Beep.ONE, 220); }
             else if (snd == 2 && v >= lim + margin && now - limitBeepAt > 5000) { limitBeepAt = now; limitTone(Beep.TWO, 280); }
         }
@@ -18433,7 +18435,7 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Estado y consumo", "Sonido", "Ajustes del carro", "Voces y sonidos"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Estado y consumo", "Sonido", "Ajustes del carro", "Alertas con sonido"};
     static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "speed", "tune", "build", "volume_up"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
         C_STYLE = 11, C_STATE = 12, C_SOUND = 13, C_CAR = 14, C_VOICES = 15;
@@ -19172,6 +19174,7 @@ public class Main extends Activity {
         String su = prefs.getString("speed_unit", "auto");
         segmented(un, "Velocidad", "Automático: mph en EE. UU. y Reino Unido", new String[]{"Auto", "km/h", "mph"}, "kmh".equals(su) ? 1 : "mph".equals(su) ? 2 : 0,
             new IntCb() { public void on(int i) {
+                EnSuUnidad.note(prefs, useMph());   // fork
                 prefs.edit().putString("speed_unit", i == 1 ? "kmh" : i == 2 ? "mph" : "auto").apply(); rebuild(); showSettings(settingsCat);
             }});
         // #87 (RGalindo2004): unidad del tablero para el aceite y los mantenimientos, aparte de la velocidad
@@ -19182,12 +19185,13 @@ public class Main extends Activity {
                 prefs.edit().putString("maint_unit", i == 1 ? "km" : i == 2 ? "mi" : "same").apply(); rebuild(); showSettings(settingsCat);
             }});
         final String unitLbl = useMph() ? " mph" : " km/h";
-        String[] offLbl = new String[SPEED_OFFSETS.length];
+        final String[] offs = EnSuUnidad.with(SPEED_OFFSETS, EnSuUnidad.offset(prefs, useMph()));   // fork
+        String[] offLbl = new String[offs.length];
         for (int i = 0; i < offLbl.length; i++)
-            offLbl[i] = i == 0 ? I18n.t("Ninguna") : SPEED_OFFSETS[i].endsWith("%") ? SPEED_OFFSETS[i].replace("%", " %") : SPEED_OFFSETS[i] + unitLbl;
+            offLbl[i] = "0".equals(offs[i]) ? I18n.t("Ninguna") : offs[i].endsWith("%") ? offs[i].replace("%", " %") : offs[i] + unitLbl;
         choice(un, "Corrección del velocímetro", "Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro",
-            offLbl, Math.max(0, java.util.Arrays.asList(SPEED_OFFSETS).indexOf(prefs.getString("speed_offset", "0"))), new IntCb() { public void on(int i) {
-                prefs.edit().putString("speed_offset", SPEED_OFFSETS[i]).apply(); rebuild(); showSettings(settingsCat);
+            offLbl, java.util.Arrays.asList(offs).indexOf(EnSuUnidad.offset(prefs, useMph())), new IntCb() { public void on(int i) {
+                EnSuUnidad.offset(prefs, useMph(), offs[i]); rebuild(); showSettings(settingsCat);
             }});
         // 2.47.2 (#121): alerta de velocidad ajustable (se guarda en km/h; se elige en la unidad de la velocidad)
         final int[] warnOpts = useMph() ? WARN_MPH : WARN_KMH;

@@ -5,17 +5,17 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Fork: Ajustes → «Voces y sonidos». El único sitio donde se encienden o se apagan las alertas que suenan (Sonidos). */
+/** Fork: Ajustes → «Alertas con sonido». El único sitio donde se encienden o se apagan las alertas que suenan (Sonidos). */
 final class VocesPage {
     private VocesPage() { }
 
-    private static final String FIRST = "Primero enciende «Alertas con voz y sonido»";
+    private static final String FIRST = "Primero enciende «Dejar que suenen»";
 
     /** En la página de cada función, la fila que trae aquí y dice si hoy suena. */
     static void link(final Main m, LinearLayout card, String sub, String... who) {
         boolean any = false;
         for (String w : who) any |= Sonidos.can(m.prefs, w);
-        m.row(card, "Voces y sonidos", sub, any ? "Encendido" : "Apagado", new Runnable() { public void run() {
+        m.row(card, "Alertas con sonido", sub, any ? "Encendido" : "Apagado", new Runnable() { public void run() {
             int cat = m.settingsCat;
             String sub = m.settingsSub;
             m.showSettings(Main.C_VOICES);
@@ -38,7 +38,7 @@ final class VocesPage {
     static void draw(final Main m, LinearLayout body) {
         final boolean on = Sonidos.on(m.prefs);
         LinearLayout g = m.section(body, "Interruptor general");
-        m.toggle(g, "Alertas con voz y sonido", on ? "Suena solo lo que enciendas aquí abajo" : "Apagado, ninguna alerta suena. Se siguen viendo en la pantalla",
+        m.toggle(g, "Dejar que suenen", on ? "Suenan solo las que enciendas aquí abajo" : "Apagado, ninguna suena. Se siguen viendo en la pantalla",
             on, new Main.IntCb() { public void on(int i) {
                 m.prefs.edit().putBoolean("voces_on", i == 1).apply();
                 changed(m, i);
@@ -98,12 +98,13 @@ final class VocesPage {
     }
 
     private static void margin(final Main m, LinearLayout card) {
-        final int[] mg = {3, 5, 10};
+        final boolean mph = m.useMph();
+        String now = String.valueOf(EnSuUnidad.margin(m.prefs, mph));
+        final String[] mg = EnSuUnidad.with(new String[]{"3", "5", "10"}, now);
         String[] names = new String[mg.length];
-        int sel = 1, cur = m.prefs.getInt("road_limit_margin", 5);
-        for (int i = 0; i < mg.length; i++) { names[i] = "+" + mg[i] + (m.useMph() ? " mph" : " km/h"); if (mg[i] == cur) sel = i; }
-        m.choice(card, "Pitido repetido desde", "Cada 5 s mientras vayas así de rápido por encima del límite", names, sel, new Main.IntCb() { public void on(int i) {
-            m.prefs.edit().putInt("road_limit_margin", mg[i]).apply();
+        for (int i = 0; i < mg.length; i++) names[i] = "+" + mg[i] + (mph ? " mph" : " km/h");
+        m.choice(card, "Pitido repetido desde", "Cada 5 s mientras vayas así de rápido por encima del límite", names, java.util.Arrays.asList(mg).indexOf(now), new Main.IntCb() { public void on(int i) {
+            EnSuUnidad.margin(m.prefs, mph, Integer.parseInt(mg[i]));
             m.showSettings(Main.C_VOICES);
         }});
     }

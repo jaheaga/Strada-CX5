@@ -36,7 +36,7 @@ final class CopiaDatos {
     static final HashSet<String> WORD = set("aa apps_manual apps_order ar_dock boot_app bt btaudio cam carb_car carb_dock cards_dock cards_player carplay center_card ck_dock "
         + "ck_player clock conn_app conn_buttons cr_side cr_tab dock_mode dock_style faro_car files hidden_apps hl_bg hl_data hl_dir hl_in0 hl_in1 icon_pack lang layout_mode "
         + "maint_unit map_gauge_corner map_home map_theme mg_wall mg_win music_app nav_app nav_btn_side obd_bar_items obd_panel_side obd_protocol obd_units player_app "
-        + "player_side premium_theme radio rail_side settings speed_offset speed_unit temp_unit theme video_moving");
+        + "player_side premium_theme radio rail_side settings speed_offset speed_offset_unit road_limit_margin_unit speed_unit temp_unit theme video_moving");
     /** Los que llevan un número o el nombre de un dato al final. */
     private static final Pattern WORD_N = Pattern.compile("(dock|cards_app|cr_app|link_app)_\\d{1,2}|mapbtn_(aauto|cristal)_[hv]"),
         YES_NO_N = Pattern.compile("obd_alert_[a-z0-9_]{1,30}"), DECIMAL_N = Pattern.compile("obd_thr_[a-z0-9_]{1,30}");

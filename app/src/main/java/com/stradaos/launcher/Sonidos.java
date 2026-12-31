@@ -12,7 +12,7 @@ import java.util.HashMap;
  * voces-jvm.sh falla si aparece una voz o un tono por fuera. No tiene que ver con la música, los videos, las llamadas ni los sensores de reversa.
  *
  * El interruptor general es de las alertas y viene apagado para todos, también al actualizar. Lo que cada uno había escogido queda guardado debajo. Solo lo enciende
- * la persona en «Voces y sonidos» (VocesPage): no va en ninguna copia, así que restaurar una no lo cambia (Backup.SKIP, copia-fuera.txt).
+ * la persona en «Alertas con sonido» (VocesPage): no va en ninguna copia, así que restaurar una no lo cambia (Backup.SKIP, copia-fuera.txt).
  */
 final class Sonidos {
     private Sonidos() { }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# «Voces y sonidos»: con el código de verdad y un motor de voz de mentira que anota lo que dice. Después de assembleDebug.
+# «Alertas con sonido»: con el código de verdad y un motor de voz de mentira que anota lo que dice. Después de assembleDebug.
 # Primero, que nada suene por fuera de Sonidos (y que esa revisión sí encuentre una voz y un tono colados).
 set -eu
 here=$(cd "$(dirname "$0")" && pwd); root=$(cd "${1:-.}" && pwd)
@@ -135,6 +135,15 @@ public class Voces {
   // copias: ninguna lo enciende
   ok("no backup carries the main switch",Backup.skip("voces_on")&&CopiaDatos.type("voces_on")==0);
   ok("the chosen ones do travel",CopiaDatos.type(Sonidos.SCANNER)=='b'&&CopiaDatos.type(Sonidos.ROAD)=='i'&&!Backup.skip(Sonidos.WELCOME));
+  // el número no cambia de unidad en silencio
+  SharedPreferences p=c.prefs;ok("untouched margin is 5 in either unit",EnSuUnidad.margin(p,false)==5&&EnSuUnidad.margin(p,true)==5&&!v.containsKey("road_limit_margin_unit"));
+  v.put("road_limit_margin",10);v.put("speed_offset","+5");EnSuUnidad.note(p,false);ok("old +10 km/h is seen as 6 mph, not 10",EnSuUnidad.margin(p,true)==6&&EnSuUnidad.margin(p,false)==10&&v.get("road_limit_margin").equals(10));
+  ok("old +5 km/h correction is seen as +3 mph",EnSuUnidad.offset(p,true).equals("+3")&&EnSuUnidad.offset(p,false).equals("+5"));
+  EnSuUnidad.margin(p,true,5);ok("chosen in mph and seen in km/h",EnSuUnidad.margin(p,false)==8&&EnSuUnidad.margin(p,true)==5);
+  EnSuUnidad.offset(p,false,"-3");ok("a negative one",EnSuUnidad.offset(p,true).equals("-2")&&EnSuUnidad.offset(p,false).equals("-3"));
+  EnSuUnidad.offset(p,false,"+2%");ok("a percentage is the same",EnSuUnidad.offset(p,true).equals("+2%"));EnSuUnidad.offset(p,false,"0");ok("none is none",EnSuUnidad.offset(p,true).equals("0"));
+  ok("the list always has the current one",Arrays.asList(EnSuUnidad.with(new String[]{"3","5"},"8")).indexOf("8")==0&&EnSuUnidad.with(new String[]{"3","5"},"5").length==2);
+  ok("both units travel in backups",CopiaDatos.type("road_limit_margin_unit")=='s'&&CopiaDatos.type("speed_offset_unit")=='s');
   System.out.println("bad "+bad);System.exit(bad==0?0:1);
  }
 }

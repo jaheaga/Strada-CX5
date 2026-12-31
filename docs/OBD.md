@@ -31,7 +31,7 @@ pantalla de inicio: el vehículo se ve en un **panel que se despliega encima de 
 - **Datos en vivo con gráfico** (último minuto y medio): refrigerante, voltaje de batería, RPM, velocidad, carga del
   motor y combustible. Si el auto los tiene, también aire de admisión, corrección de mezcla corta y larga,
   acelerador, flujo de aire (MAF), aceite y temperatura exterior.
-- **Alertas en pantalla**, y con tono y voz si se encienden «Alertas con voz y sonido» y «Alertas del escáner» en *Voces y sonidos* (de fábrica, apagadas), aunque esté abierta otra app (Waze, música): corre en un servicio en primer plano con
+- **Alertas en pantalla**, y con tono y voz si se encienden «Dejar que suenen» y «Alertas del escáner» en *Alertas con sonido* (de fábrica, apagadas), aunque esté abierta otra app (Waze, música): corre en un servicio en primer plano con
   una notificación. Una alerta salta solo si el valor sigue fuera de rango un rato, para que un pico de un segundo
   no la dispare.
 

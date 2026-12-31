@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nada puede hablar ni pitar sin pasar por Sonidos.java, y nadie más que la página «Voces y sonidos» enciende el general.
+"""Nada puede hablar ni pitar sin pasar por Sonidos.java, y nadie más que la página «Alertas con sonido» enciende el general.
 Uso: voces-unico.py [carpeta del repositorio]. Lo que sigue es todo lo que hoy puede sonar; para agregar algo, que pase por Sonidos."""
 import pathlib, re, sys
 src = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.') / 'app/src/main'

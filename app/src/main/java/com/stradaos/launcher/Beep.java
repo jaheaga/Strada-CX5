@@ -17,7 +17,7 @@ import android.os.Looper;
  * y la radio se queda callada hasta volver a abrirla (#129). Ahora, de fábrica, suenan como la voz de la navegación: se
  * pide el audio un momento («baja el volumen y luego sigue»), se espera un poco para que el equipo cambie de canal, suena
  * el pitido en el canal de la música (Android 5+: como guía de navegación) y se devuelve el audio, así la radio o la
- * música vuelven solas. En Ajustes → Voces y sonidos → «Cómo suenan los pitidos» se puede volver a lo de antes.
+ * música vuelven solas. En Ajustes → Alertas con sonido → «Cómo suenan los pitidos» se puede volver a lo de antes.
  */
 final class Beep {
     private Beep() { }

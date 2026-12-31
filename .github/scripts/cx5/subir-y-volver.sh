@@ -45,7 +45,7 @@ for k in b:
     if k not in a: print('nuevo',k,b[k][1][:60])
 P
   done
-  ok "$1: el general de «Voces y sonidos» no se enciende solo" bash -c "! grep -q 'voces_on' '$O/$1.launcher.xml'"
+  ok "$1: el general de «Alertas con sonido» no se enciende solo" bash -c "! grep -q 'voces_on' '$O/$1.launcher.xml'"
   ok "$1: no se perdió ningún ajuste" bash -c "! grep -q 'SE PERDIÓ' '$O/$1.launcher.dif' '$O/$1.ajustes.dif'"
   for k in cx5_radio_favs aa_dock name lang premium_theme oil_last_km places theme obd_voice obd_alert_intake obd_alert_volt cx5_al_door road_alerts nav_voice welcome_voice ra_how oil_interval_km odo_base_km; do ok "$1: sigue igual «$k»" bash -c "! grep -qE '(SE PERDIÓ|CAMBIÓ) $k ' '$O/$1.launcher.dif'"; done
   for k in contactos volante colores fotos; do ok "$1: StradaCaller, sigue igual «$k»" bash -c "! grep -qE '(SE PERDIÓ|CAMBIÓ) $k ' '$O/$1.ajustes.dif'"; done; }
