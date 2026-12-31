@@ -235,6 +235,7 @@ public class NowPlaying {
         FytSound.stop();
         FactoryBt.stop();
         ui.removeCallbacks(twAsk);
+        ZlinkSuena.stop();
         ui.removeCallbacks(twPause);
         ui.removeCallbacks(nwdMusicAsk);
         ui.removeCallbacks(nwdMusicQuiet);
@@ -249,7 +250,7 @@ public class NowPlaying {
                 if (Tw.BT_CONNECTED.equals(i.getAction())) { handleVendor(Tw.BT_CONNECTED, null); return; }   // sin extras
                 Bundle x = i.getExtras();
                 String a = i.getAction();
-                for (String k : CASTS) if (k.equals(a)) { Projection.cast(a, x); return; }
+                for (String k : CASTS) if (k.equals(a)) { Projection.cast(a, x); ZlinkSuena.cast(ctx, a, x); return; }
                 if (NWD_ID3.equals(a) || NWD_ON.equals(a) || NWD_OFF.equals(a)) { handleNwd(a, x); return; }
                 if (NwdMusic.present && NwdMusic.DIED.equals(a)) { emit(NwdMusic.onDied()); return; }
                 if (x == null) return;

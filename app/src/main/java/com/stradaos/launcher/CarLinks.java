@@ -19,7 +19,7 @@ final class CarLinks {
     CarLinks(Main m) { this.m = m; llamadas = new CuidaLlamadas(m); estado = new MovilEstado(m); copia = new CopiaPage(m); turno = new CopiaTurno(m); viaje = new ViajeSeguro(m, estado.bye); }
 
     /** StradaAuto vuelve a estar a la vista. */
-    void back() { llamadas.now(); Movil.start(m); PrestadoPage.back(m); PrestadoPage.watch(m); }
+    void back() { ZlinkSuena.ask(m.getApplicationContext()); llamadas.now(); Movil.start(m); PrestadoPage.back(m); PrestadoPage.watch(m); }
 
     void start() {
         PhoneTab.offOnce(m.prefs);

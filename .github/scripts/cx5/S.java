@@ -29,6 +29,9 @@ public class S extends Service {
     /** Como com.tw.bt en el carro: 1 = su sesión dice «pausa» mientras suena; 2 = además deja de mandar el tiempo. */
     private int lie;
     private android.media.AudioTrack audio;
+    /** Como com.tw.bt con ZLINK sonando: no cuenta la canción hasta que se la piden, y no contesta los primeros «deaf» pedidos. */
+    private boolean mute;
+    private int deaf;
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -56,12 +59,24 @@ public class S extends Service {
         if (bt) {
             registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) {
                 if (x.hasExtra("miente")) { lie = x.getIntExtra("miente", 0); sound(lie == 2 && x.getIntExtra("audio", 1) == 1); state(); return; }
+                if (x.hasExtra("muda")) {
+                    mute = true; lie = 0; playing = false; deaf = x.getIntExtra("muda", 0); sound(x.getIntExtra("audio", 1) == 1);
+                    session.setMetadata(null); state();
+                    sendBroadcast(new Intent("com.unisound.intent.action.SEND_ID3_INFO").putExtra("musicTitle", "").putExtra("musicArtist", ""));
+                    return;
+                }
+                if (x.hasExtra("audio")) { sound(x.getIntExtra("audio", 0) == 1); return; }
                 int w = x.getIntExtra("tecla", 0);
                 Log.i("TWSIM", "llega al celular: " + w);
                 if (w == 23) playing = !playing;
                 else { song = (song + (w == 25 ? 1 : SONGS.length - 1)) % SONGS.length; pos = 0; meta(SONGS[song][0], SONGS[song][1]); }
                 state();
             } }, new IntentFilter("falso.tecla"));
+            registerReceiver(new BroadcastReceiver() { @Override public void onReceive(Context c, Intent x) {
+                Log.i("TWSIM", "le piden la canción");
+                if (!mute || deaf-- > 0) return;
+                mute = false; playing = true; sound(false); meta(SONGS[song][0], SONGS[song][1]); state();
+            } }, new IntentFilter("com.unisound.intent.action.GET_ID3_INFO"));
             h.post(new Runnable() { public void run() {
                 if (playing && lie < 2) { pos += 1000; state(); id3(); }
                 h.postDelayed(this, 1000);
