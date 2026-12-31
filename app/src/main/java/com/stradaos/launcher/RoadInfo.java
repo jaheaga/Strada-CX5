@@ -326,12 +326,13 @@ final class RoadInfo {
 
     private static void announce(Context c, SharedPreferences sp, Poi p) {
         if (Prestado.on(c)) return;   // fork
-        int how = sp.getInt("ra_how", 1);   // 0 solo en la pantalla, 1 pitido, 2 voz
-        if (how == 2 && sp.getBoolean("nav_voice", true)) {
-            try { Nav.speakRaw(c, I18n.t(voice(p.type))); return; } catch (Throwable ignored) { }
+        if (!Sonidos.can(sp, Sonidos.ROAD)) return;   // fork
+        int how = Sonidos.chosen(sp, Sonidos.ROAD);   // 0 solo en la pantalla, 1 pitido, 2 voz
+        if (how == 2) {
+            try { Nav.speakRaw(c, Sonidos.ROAD, I18n.t(voice(p.type))); return; } catch (Throwable ignored) { }
         }
         if (how >= 1) {
-            Beep.play(c, Beep.UP, 300);   // 2.49 (#129): ver Beep
+            Beep.play(c, Sonidos.ROAD, Beep.UP, 300);   // 2.49 (#129): ver Beep
         }
     }
 

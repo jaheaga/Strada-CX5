@@ -1588,7 +1588,7 @@ public class Main extends Activity {
                 // 2.49: «pitido:0|1» (como la navegación / como notificación) y suena uno
                 else if (v.startsWith("pitido:")) {
                     prefs.edit().putInt("beep_route", v.endsWith("1") ? 1 : 0).apply();
-                    Beep.play(Main.this, Beep.TWO, 260);
+                    Beep.play(Main.this, Sonidos.TEST, Beep.TWO, 260);
                 }
                 // 2.49: «zoom-velocidad:0|1|2» (automático, siempre, nunca)
                 else if (v.startsWith("zoom-velocidad:")) {
@@ -1880,6 +1880,7 @@ public class Main extends Activity {
         if (ppanel != null && ppanel.isOpen()) { if (ppanel.isExpanded()) ppanel.setExpanded(false); else ppanel.close(); return; }
         if (settingsView != null) {
             if (settingsSub != null && settingsCat == C_VEHICLE) { settingsBack(); return; }
+            if (VocesPage.back(this)) return;   // fork
             closeSettings(); return;
         }
         closeDrawer(); // es la pantalla de inicio: atrás no la cierra
@@ -16085,9 +16086,9 @@ public class Main extends Activity {
         speedWarnTv.setVisibility(View.VISIBLE);
         speedWarnTv.bringToFront();
         long now = SystemClock.elapsedRealtime();
-        if ((!speedWarnOn || now - speedWarnBeepAt > 15000) && prefs.getBoolean("speed_warn_sound", true)) {
+        if ((!speedWarnOn || now - speedWarnBeepAt > 15000) && Sonidos.can(prefs, Sonidos.SPEED)) {
             speedWarnBeepAt = now;
-            Beep.play(this, Beep.TWO, 260);   // 2.49 (#129): con el audio pedido, ver Beep
+            Beep.play(this, Sonidos.SPEED, Beep.TWO, 260);   // 2.49 (#129): con el audio pedido, ver Beep
         }
         if (!speedWarnOn) speedWarnBeepAt = now;
         speedWarnOn = true;
@@ -16131,7 +16132,7 @@ public class Main extends Activity {
     }
 
     private void limitTone(int kind, int ms) {
-        Beep.play(this, kind, ms);   // 2.49 (#129, Critical-Signal): ver Beep
+        Beep.play(this, Sonidos.LIMIT, kind, ms);   // 2.49 (#129, Critical-Signal): ver Beep
     }
 
     /** La señal redonda del límite sobre el mapa (con y sin ruta). */
@@ -18432,14 +18433,14 @@ public class Main extends Activity {
 
     // 2.20: Ajustes reordenados (Andrés): cada opción en el apartado donde uno la busca
     static final String[] CAT_NAMES = {"Volver al inicio", "Tu vehículo", "Mantenimientos", "Pantalla de inicio", "Barra de apps", "Apariencia",
-        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Estado y consumo", "Sonido", "Ajustes del carro"};
-    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "speed", "tune", "build"};
+        "Conexión", "Mapa y clima", "Música", "Sistema", "Acerca de", "Personalización", "Estado y consumo", "Sonido", "Ajustes del carro", "Voces y sonidos"};
+    static final String[] CAT_ICONS = {"arrow_back", "directions_car", "car_repair", "dehaze", "apps", "palette", "usb", "map", "music_note", "tune", "info", "star", "speed", "tune", "build", "volume_up"};
     static final int C_VEHICLE = 1, C_MAINT = 2, C_HOME = 3, C_DOCK = 4, C_LOOK = 5, C_CONN = 6, C_MAP = 7, C_MUSIC = 8, C_SYS = 9, C_ABOUT = 10,
-        C_STYLE = 11, C_STATE = 12, C_SOUND = 13, C_CAR = 14;
+        C_STYLE = 11, C_STATE = 12, C_SOUND = 13, C_CAR = 14, C_VOICES = 15;
     /** Orden en pantalla (los números de categoría no cambian: los usan los ganchos de prueba «ajustes:N»). */
     // 2.42 (Bloque 28): en tres grupos: Pantalla · Tu carro · StradaOS
     // fork: la 12 no está en la lista; abre «Estado y consumo» dentro de «Tu vehículo» (CarPages)
-    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CAR, C_SOUND, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
+    static final int[] CAT_ORDER = {0, C_STYLE, C_LOOK, C_HOME, C_DOCK, C_VEHICLE, C_CAR, C_SOUND, C_VOICES, C_MAINT, C_MAP, C_MUSIC, C_CONN, C_SYS, C_ABOUT};
     /** Título del grupo que empieza en esta categoría (barra lateral de Ajustes), o null. */
     static String catGroup(int c) { return c == C_STYLE ? "Pantalla" : c == C_VEHICLE ? "Tu carro" : c == C_SYS ? "StradaAuto" : null; }
 
@@ -18450,6 +18451,7 @@ public class Main extends Activity {
 
     private void closeSettings() {
         settingsCat = -1;
+        VocesPage.from = -1;
         styleTab = -1;
         styleFlip.clear();
         settingsSub = null;
@@ -18471,6 +18473,7 @@ public class Main extends Activity {
         if (cat == C_STATE) { cat = C_VEHICLE; settingsSub = CarPages.STATE; }
         if (!CarPages.category(this, cat)) cat = C_VEHICLE;   // fork: este carro no la tiene
         if (cat != C_VEHICLE) settingsSub = null;
+        if (cat != C_VOICES) VocesPage.from = -1;   // fork
         Obd.removeListener(obdSettingsL);
         obdLive.clear();
         // al cambiar un ajuste se redibuja la página: que se quede donde estaba, no que vuelva arriba
@@ -18590,6 +18593,7 @@ public class Main extends Activity {
             case C_VEHICLE: if (settingsSub == null) catVehicle(body); else if (!CarPages.draw(this, body, settingsSub)) obdPage(body, settingsSub); break;
             case C_MAINT: catMaint(body); break;
             case C_SOUND: soundSettings.catSound(body); break;
+            case C_VOICES: VocesPage.draw(this, body); break;   // fork
             case C_CAR: carSettings.catCar(body); break;
             case C_HOME: catHome(body); break;
             case C_DOCK: catDock(body); break;
@@ -19101,7 +19105,7 @@ public class Main extends Activity {
         r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toast(why); } });
     }
 
-    private static void lockTree(View v) {
+    static void lockTree(View v) {
         v.setOnClickListener(null);
         v.setOnLongClickListener(null);
         v.setClickable(false);
@@ -19199,8 +19203,7 @@ public class Main extends Activity {
                 prefs.edit().putFloat("speed_warn_kmh", km).apply(); showSpeed(); showSettings(settingsCat);
             }});
         if (warnNow > 0)
-            toggle(un, "Sonido de la alerta", "Un pitido al pasarla y cada 15 s mientras sigas por encima", prefs.getBoolean("speed_warn_sound", true),
-                new IntCb() { public void on(int i) { prefs.edit().putBoolean("speed_warn_sound", i == 1).apply(); showSettings(settingsCat); }});
+            VocesPage.link(this, un, "Pitido de esta alerta", Sonidos.SPEED);
         if (warnNow > 0) {
             int hs = prefs.getInt("speed_warn_hide", 0);
             choice(un, "Quitar la alerta", "Se quita sola (y deja de pitar) tras este tiempo por encima; vuelve si bajas y la pasas otra vez",
@@ -20091,21 +20094,6 @@ public class Main extends Activity {
             limOn, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("road_limit", i == 1).apply(); paintLimitSign(); showSpeed(); showSettings(settingsCat);
             }});
-        if (limOn) {
-            final int snd = prefs.getInt("road_limit_sound", 0);
-            choice(v, "Sonido al pasarte del límite", "La señal se pone roja al pasarte", new String[]{"Sin sonido", "Un pitido", "Un pitido y luego repetido"},
-                snd, new IntCb() { public void on(int i) { prefs.edit().putInt("road_limit_sound", i).apply(); showSettings(settingsCat); }});
-            if (snd == 2) {
-                final int[] mg = {3, 5, 10};
-                String u = useMph() ? " mph" : " km/h";
-                String[] ml = new String[mg.length];
-                int sel = 1, cur = prefs.getInt("road_limit_margin", 5);
-                for (int i = 0; i < mg.length; i++) { ml[i] = "+" + mg[i] + u; if (mg[i] == cur) sel = i; }
-                choice(v, "Pitido repetido desde", "Cada 5 s mientras vayas así de rápido por encima del límite", ml, sel, new IntCb() { public void on(int i) {
-                    prefs.edit().putInt("road_limit_margin", mg[i]).apply(); showSettings(settingsCat);
-                }});
-            }
-        }
         final boolean alOn = prefs.getBoolean("road_alerts", false);
         toggle(v, "Alertas de vía", "Un aviso antes de llegar a radares, pasos de tren y otros puntos de la vía, con o sin ruta (OpenStreetMap, con internet)",
             alOn, new IntCb() { public void on(int i) {
@@ -20118,20 +20106,13 @@ public class Main extends Activity {
                 toggle(v, t[1], "ra_bump".equals(t[0]) ? (useMph() ? "Solo cuando vas a más de 15 mph" : "Solo cuando vas a más de 25 km/h") : null, prefs.getBoolean(t[0], "1".equals(t[2])),
                     new IntCb() { public void on(int i) { prefs.edit().putBoolean(t[0], i == 1).apply(); showSettings(settingsCat); }});
             }
-            choice(v, "Cómo avisar", "El aviso siempre sale en la pantalla", new String[]{"Solo en la pantalla", "Con un pitido", "Con voz"},
-                prefs.getInt("ra_how", 1), new IntCb() { public void on(int i) { prefs.edit().putInt("ra_how", i).apply(); showSettings(settingsCat); }});
             segmented(v, "Cuándo avisar", "Según tu velocidad: unos segundos antes de llegar", new String[]{"Normal", "Antes"},
                 prefs.getBoolean("ra_early", false) ? 1 : 0, new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("ra_early", i == 1).apply(); showSettings(settingsCat);
                 }});
         }
         if (limOn || alOn) {
-            // 2.49 (#129, Critical-Signal): por dónde suenan los pitidos, y un botón para probarlo
-            choice(v, "Cómo suenan los pitidos", "Como la navegación: baja la música o la radio un momento y luego sigue. Si no oyes el pitido o la radio se calla, prueba la otra",
-                new String[]{"Como la navegación", "Como notificación (antes)"}, prefs.getInt("beep_route", 0), new IntCb() { public void on(int i) {
-                    prefs.edit().putInt("beep_route", i).apply(); Beep.play(Main.this, Beep.TWO, 260); showSettings(settingsCat);
-                }});
-            row(v, "Probar el pitido", "Suena como al pasarte del límite", null, new Runnable() { public void run() { Beep.play(Main.this, Beep.TWO, 260); } });
+            VocesPage.link(this, v, "Al pasarte del límite y en las alertas de vía", Sonidos.LIMIT, Sonidos.ROAD);
             int n = RoadInfo.cachedTiles(this);
             if (n > 0) row(v, "Vías guardadas", "Para usarlas sin internet. Toca para borrarlas", n == 1 ? I18n.t("1 zona") : I18n.t("{} zonas").replace("{}", String.valueOf(n)),
                 new Runnable() { public void run() {
@@ -20754,34 +20735,16 @@ public class Main extends Activity {
                 prefs.getBoolean("boot_play", false), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("boot_play", i == 1).apply(); showSettings(settingsCat);
                 }});
-        // 2.38 (#80, #48): bienvenida con el logo y saludo por voz; al activarla la voz viene encendida y se muestra una vez
+        // 2.38 (#80, #48): bienvenida con el logo y saludo por voz; al activarla se muestra una vez
         final boolean wOn = prefs.getBoolean("welcome_on", false);
         toggle(hm, "Bienvenida al encender", "Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla",
             wOn, new IntCb() { public void on(int i) {
-                SharedPreferences.Editor e = prefs.edit().putBoolean("welcome_on", i == 1);
-                if (i == 1) e.putBoolean("welcome_voice", true);
-                e.apply();
+                prefs.edit().putBoolean("welcome_on", i == 1).apply();   // fork: no enciende la voz
                 showSettings(settingsCat);
                 if (i == 1) showWelcome(-1);
             }});
         if (wOn) {
-            String note = Welcome.voiceNote;
-            toggle(hm, "Saludo por voz", note != null ? note : "Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto",
-                prefs.getBoolean("welcome_voice", true), new IntCb() { public void on(int i) {
-                    prefs.edit().putBoolean("welcome_voice", i == 1).apply(); showSettings(settingsCat);
-                }});
-            // 2.50 (#118, zer0bytz): en algunas pantallas la voz no suena como música; como navegación va por otro canal
-            if (prefs.getBoolean("welcome_voice", true) && android.os.Build.VERSION.SDK_INT >= 21) {
-                String vs = Welcome.Voice.lastState;
-                String vsub = vs == null ? "Si el saludo no suena, prueba «Como la navegación» y toca «Ver la bienvenida»"
-                    : I18n.t("Última vez: {}").replace("{}", I18n.t(vs)
-                        + (Welcome.Voice.lastEndAt > Welcome.Voice.lastStartAt && Welcome.Voice.lastStartAt > 0
-                            ? " (" + Math.max(1, Math.round((Welcome.Voice.lastEndAt - Welcome.Voice.lastStartAt) / 1000f)) + " s)" : ""));
-                choice(hm, "Sonido del saludo", vsub, new String[]{"Como la música", "Como la navegación"},
-                    prefs.getInt("welcome_voice_route", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
-                        prefs.edit().putInt("welcome_voice_route", i).apply(); showSettings(settingsCat);
-                    }});
-            }
+            VocesPage.link(this, hm, "Saludo por voz", Sonidos.WELCOME);
             row(hm, "Ver la bienvenida", prefs.getString("user_name", "").trim().length() == 0
                     ? "Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre" : null, null,
                 new Runnable() { public void run() { showWelcome(-1); } });
@@ -21052,7 +21015,7 @@ public class Main extends Activity {
         String g = greetingText();
         final Welcome w = new Welcome(this, g);
         w.freezeAt = freeze;
-        if (freeze < 0 && prefs.getBoolean("welcome_voice", true)) {
+        if (freeze < 0 && Sonidos.can(prefs, Sonidos.WELCOME)) {
             try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
             Welcome.Voice.route = prefs.getInt("welcome_voice_route", 0);   // 2.50 (#118)
             final Welcome.Voice v = new Welcome.Voice(this, g + ".", I18n.loc);
@@ -24259,8 +24222,7 @@ public class Main extends Activity {
             for (final Obd.Alert a : al) row(now, a.title(), a.advice(), I18n.t(a.level == Obd.CRIT ? "Alerta" : "Aviso"),
                 new Runnable() { public void run() { d.showAlert(a); } });
             LinearLayout av = section(body, "Avisos");
-            toggle(av, "Sonido de las alertas", "Voz y pitido. Apagado, solo se ven en la pantalla", ObdCalma.sound(prefs), new IntCb() { public void on(int i) {
-                prefs.edit().putBoolean("obd_voice", i == 1).apply(); Obd.reloadPrefs(Main.this); showSettings(C_VEHICLE); }});
+            VocesPage.link(this, av, "Voz y pitido de estas alertas", Sonidos.SCANNER);
             toggle(av, "Abrir el panel con una alerta grave", "Por ejemplo, el motor muy caliente o la batería que no carga",
                 prefs.getBoolean("obd_panel_auto", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("obd_panel_auto", i == 1).apply(); showSettings(C_VEHICLE); }});

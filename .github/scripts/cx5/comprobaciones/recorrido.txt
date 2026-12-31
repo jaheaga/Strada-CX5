@@ -13,7 +13,8 @@ a mano, Renault Logan: la tarjeta del inicio sin huecos
 a mano, Renault Logan: los menús siguen sin aparecer
 anota las respuestas repetidas
 claro: Atrás vuelve a «Tu vehículo»
-claro: Avisos por voz
+claro: Voces y sonidos
+claro: las voces vienen apagadas
 claro: Estado y consumo
 claro: Revisión con escáner
 claro: Sistema llama a la app por su nombre
@@ -125,7 +126,8 @@ la sesión dice pausa y el tiempo avanza (1)
 la sesión dice pausa y el tiempo avanza (2)
 la sesión dice pausa y el tiempo avanza (3)
 oscuro: Atrás vuelve a «Tu vehículo»
-oscuro: Avisos por voz
+oscuro: Voces y sonidos
+oscuro: las voces vienen apagadas
 oscuro: Estado y consumo
 oscuro: Revisión con escáner
 oscuro: Sistema llama a la app por su nombre

@@ -31,7 +31,7 @@ pantalla de inicio: el vehículo se ve en un **panel que se despliega encima de 
 - **Datos en vivo con gráfico** (último minuto y medio): refrigerante, voltaje de batería, RPM, velocidad, carga del
   motor y combustible. Si el auto los tiene, también aire de admisión, corrección de mezcla corta y larga,
   acelerador, flujo de aire (MAF), aceite y temperatura exterior.
-- **Alertas en pantalla**, y con tono y voz si se enciende «Sonido de las alertas» (de fábrica, apagado), aunque esté abierta otra app (Waze, música): corre en un servicio en primer plano con
+- **Alertas en pantalla**, y con tono y voz si se encienden «Alertas con voz y sonido» y «Alertas del escáner» en *Voces y sonidos* (de fábrica, apagadas), aunque esté abierta otra app (Waze, música): corre en un servicio en primer plano con
   una notificación. Una alerta salta solo si el valor sigue fuera de rango un rato, para que un pico de un segundo
   no la dispare.
 
@@ -267,7 +267,7 @@ Nombre del archivo de preferencias: `launcher` (modo `MODE_PRIVATE`).
 | `obd_name` | String | — | Nombre legible del dispositivo (solo informativo) |
 | `obd_protocol` | String | `"auto"` | Protocolo CAN: `"auto"`, `"6"`, `"7"`, `"8"`, `"9"` |
 | `obd_displacement` | float | `2.4` | Cilindrada del motor en litros (para el cálculo del consumo por MAP) |
-| `obd_voice` | boolean | `false` | Sonido de las alertas: voz (TTS) y pitido |
+| `obd_voice` | boolean | `false` | Voz (TTS) y pitido de las alertas; suena solo si además está encendido `voces_on` (general, `false`) |
 | `obd_autostart` | boolean | `true` | Iniciar el monitor automáticamente al abrir StradaOS |
 | `obd_vehicle` | String | `""` | Descripción del vehículo para la IA (ej: `"Kia Sorento 2010 2.4"`) |
 | `obd_panel_side` | String | `"auto"` | Lado del panel: `auto` (el del reproductor), `left`, `right` |

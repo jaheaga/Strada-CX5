@@ -215,17 +215,18 @@ for MODO in oscuro claro; do
   if grep -q 'abrir com.waze' /tmp/vuelta.txt && ! grep -q 'hora propia: se muestra' /tmp/vuelta.txt; then echo "BIEN  | $MODO: la hora propia no asoma al reabrir la ventana del mapa" | tee -a "$R"; else echo "FALLA | $MODO: al reabrir la ventana del mapa asomó la hora propia, o no se vio abrir" | tee -a "$R"; fi
   [ "$H" = horas=1 ] && echo "BIEN  | $MODO: una sola hora al volver de otra app" | tee -a "$R" || echo "FALLA | $MODO: al volver de otra app, $H" | tee -a "$R"
   for i in 1 2 3 4 5; do toca $STRADA 3; adb shell input keyevent BACK; sleep 2; done; foto $MODO-tras-ajustes; vivo "$MODO: Ajustes 5 veces"
-  for p in 1 2 3 4 5 6 7 8 9 11 12; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
+  for p in 1 2 3 4 5 6 7 8 9 11 12 15; do hook ajustes:$p 3; foto $MODO-ajustes-$p 0; done
   hook ajustes:9 3; pagina "$MODO: Sistema llama a la app por su nombre" "Launcher predeterminado|Abrir StradaAuto al encender" "StradaOS ✓|Abrir StradaOS"
   # las páginas del carro están dentro de «Tu vehículo»: se abren desde su fila y Atrás o «‹ Tu vehículo» vuelven allá
-  FILAS="Estado y consumo|Revisión con escáner|Avisos por voz"; VOLVER="‹  Tu vehículo"
+  FILAS="Estado y consumo|Revisión con escáner|Puertas, freno de mano, cinturones y luces"; VOLVER="‹  Tu vehículo"
   hook ajustes:1 4; foto $MODO-vehiculo 0; pagina "$MODO: «Tu vehículo» trae las tres páginas del carro" "$FILAS|Ajustes del carro|Sonido" "Mi CX-5|‹"
   pagina "$MODO: reconoce el CX-5 por su caja" "Vehículo|Automático|Se reconoció solo: Mazda CX-5" "No se reconoció"
   texto "Estado y consumo"; foto $MODO-vehiculo-estado 0; pagina "$MODO: Estado y consumo" "$VOLVER|Consumo promedio|Unidad de consumo" "Escáner OBD-II|Monitor del motor|Probar la voz"
   adb shell input keyevent BACK; sleep 3; foto $MODO-vehiculo-atras 0; pagina "$MODO: Atrás vuelve a «Tu vehículo»" "$FILAS" "‹"
   texto "Revisión con escáner"; foto $MODO-vehiculo-escaner 0; pagina "$MODO: Revisión con escáner" "$VOLVER|Fallas de todo el carro|Presión de llantas" "Escáner OBD-II|Monitor del motor|Unidad de consumo"
   texto "$VOLVER"; pagina "$MODO: «‹ Tu vehículo» vuelve" "$FILAS" "‹"
-  texto "Avisos por voz"; foto $MODO-vehiculo-voz 0; pagina "$MODO: Avisos por voz" "$VOLVER|Puerta o baúl abierto|Freno de mano puesto" "Escáner OBD-II|Monitor del motor|Unidad de consumo"
+  texto "Puertas, freno de mano, cinturones y luces"; foto $MODO-vehiculo-voz 0; pagina "$MODO: Voces y sonidos" "Alertas con voz y sonido|Puerta o baúl abierto|Freno de mano puesto|La voz de navegación se maneja en Mapa y clima" "‹|Voz de navegación|Unidad de consumo"
+  ui | python3 -c 'import re,sys; d=re.findall(r"content-desc=\"([^\"]+: (?:encendido|apagado))\"",sys.stdin.read()); print(("BIEN " if len(d)>4 and not [x for x in d if x.endswith("encendido")] else "FALLA")+" | '"$MODO"': las voces vienen apagadas | "+str(d))' | tee -a "$R"
   adb shell input keyevent BACK; sleep 3; pagina "$MODO: de los avisos también se vuelve" "$FILAS" "‹"
   hook ajustes:12 4; pagina "$MODO: el gancho 12 abre Estado y consumo" "$VOLVER|Consumo promedio" "Escáner OBD-II"
   hook fallas 4; pagina "$MODO: el gancho de fallas abre la revisión" "$VOLVER|Fallas de todo el carro" "Escáner OBD-II"
@@ -285,7 +286,7 @@ nada() { local e; e=$(tail -n +$DESDE "$OUT/registro.txt" | grep -c 'al carro');
 grep -q 'al carro 0x84' "$OUT/registro.txt" && echo "BIEN  | con la caja 558 sí se anotan las órdenes al carro" >> "$R" || echo "FALLA | la unidad simulada no anota las órdenes al carro" >> "$R"
 hook barra:$B 6; reinicia; DESDE=$(($(wc -l < "$OUT/registro.txt")+1))
 foto sin-caja-inicio 0; cuadros '^foto$' "sin caja: el inicio lleva la foto del carro, como en StradaOS" | tee -a "$R"
-SOBRA="Revisión con escáner|Avisos por voz|Ajustes del carro|Sonido|Se reconoció solo"
+SOBRA="Revisión con escáner|Puertas, freno de mano|Ajustes del carro|Sonido|Se reconoció solo"
 hook ajustes:1 4; foto sin-caja-vehiculo 0; pagina "sin caja: «Tu vehículo» solo trae lo que hay" "Vehículo|Automático|No se reconoció solo|Estado y consumo" "$SOBRA"
 for p in 13 14; do hook ajustes:$p 4; pagina "sin caja: la página $p no se abre" "Estado y consumo" "$SOBRA|Bose|Bloqueo"; done
 hook fallas 4; pagina "sin caja: no hay revisión de computadores" "Estado y consumo" "Fallas de todo el carro"

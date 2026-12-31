@@ -17,7 +17,7 @@ import android.os.Looper;
  * y la radio se queda callada hasta volver a abrirla (#129). Ahora, de fábrica, suenan como la voz de la navegación: se
  * pide el audio un momento («baja el volumen y luego sigue»), se espera un poco para que el equipo cambie de canal, suena
  * el pitido en el canal de la música (Android 5+: como guía de navegación) y se devuelve el audio, así la radio o la
- * música vuelven solas. En Ajustes → Mapa y clima → «Cómo suenan los pitidos» se puede volver a lo de antes.
+ * música vuelven solas. En Ajustes → Voces y sonidos → «Cómo suenan los pitidos» se puede volver a lo de antes.
  */
 final class Beep {
     private Beep() { }
@@ -35,13 +35,13 @@ final class Beep {
     private static final Runnable DONE = new Runnable() { public void run() { finish(); } };
 
     /** Un pitido: ONE (uno), TWO (doble) o UP (dos tonos subiendo), de unos ms milisegundos. */
-    static void play(Context c, int kind, int ms) {
-        if (c == null || Prestado.on(c)) return;   // fork: prestado, ningún pitido
+    static void play(Context c, String who, int kind, int ms) {
+        if (!Sonidos.can(c, who) || Prestado.on(c)) return;   // fork: prestado, ningún pitido
         int route = 0;
         try { route = c.getSharedPreferences("launcher", 0).getInt("beep_route", 0); } catch (Throwable ignored) { }
         // 2.58 (#129): solo pantallas FYT con la radio, el Bluetooth o el AUX sonando: al terminar se les devuelve el sonido
         boolean fyt = FytSound.hold(1400 + ms, null);
-        if (route == 1) { old(kind, ms); return; }
+        if (route == 1) { old(c, who, kind, ms); return; }
         try {
             if (am == null) am = (AudioManager) c.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
             UI.removeCallbacks(DONE);
@@ -60,9 +60,12 @@ final class Beep {
             UI.postDelayed(DONE, pcm.length * 1000L / RATE + 250);
         } catch (Throwable e) {
             finish();
-            old(kind, ms);   // si algo falla, como antes
+            old(c, who, kind, ms);   // si algo falla, como antes
         }
     }
+
+    /** Fork: se apagó el sonido en Ajustes. */
+    static void stop() { UI.removeCallbacks(DONE); finish(); }
 
     private static void stopTrack() {
         AudioTrack t = playing;
@@ -78,10 +81,10 @@ final class Beep {
     }
 
     /** Lo de antes (hasta 2.48): ToneGenerator en el canal de notificaciones. */
-    private static void old(int kind, int ms) {
+    private static void old(Context c, String who, int kind, int ms) {
         try {
             final ToneGenerator tg = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 80);
-            tg.startTone(kind == TWO ? ToneGenerator.TONE_PROP_BEEP2 : kind == UP ? ToneGenerator.TONE_PROP_ACK : ToneGenerator.TONE_PROP_BEEP, ms);
+            Sonidos.tone(c, who, tg, kind == TWO ? ToneGenerator.TONE_PROP_BEEP2 : kind == UP ? ToneGenerator.TONE_PROP_ACK : ToneGenerator.TONE_PROP_BEEP, ms);
             UI.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, ms + 160);
         } catch (Throwable ignored) { }
     }

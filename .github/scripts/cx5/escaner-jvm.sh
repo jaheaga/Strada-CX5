@@ -52,7 +52,7 @@ import java.lang.reflect.*;
 import android.content.*;
 class DtcInfo {static class Entry{String es,en,advice="";int severity;} static Entry get(Context c,String s){return new Entry();} static void autoExplain(Context c,String s){}}
 class Fyt {static volatile boolean yes; static boolean detect(Context c){return yes;}}
-class Beep {static final int ONE=1,TWO=2; static volatile int n; static void play(Context c,int k,int ms){n++;}}   // con Fyt.yes, el pitido pasa por aquí
+class Beep {static final int ONE=1,TWO=2; static volatile int n; static void play(Context c,String who,int k,int ms){n++;} static void stop(){}}   // con Fyt.yes, el pitido pasa por aquí
 class FytSound {static void hold(long ms,Object o){}}
 class CarProfile {static final int CAN=1; static boolean has(Context c,int w){return true;} static void heard(Context c,String vin){} static void ended(Context c){}}
 class CarScan {static void poll(Context c,Elm e){}}
@@ -153,9 +153,10 @@ public class Escaner {
   clear();calm(e,290,0,1,low);android.os.SystemClock.skip+=600000;t=calm(e,900,0,1,low);ok("battery: a silent scanner does not count as waiting ("+t+")",t>=295);
   clear();for(int i=0;i<4;i++)calm(e,10,0,1,high);until(17000,()->{try{calm(e,1,0,1,high);}catch(Exception x){}return alert("volt");});ok("battery: overcharging still alerts as before",alert("volt")&&Obd.VOLT.level==Obd.WARN);
   Map<String,Object> v=new HashMap<>(values);values.remove("obd_voice");SharedPreferences p=(SharedPreferences)mock(SharedPreferences.class);
-  ok("sound: off out of the box",!ObdCalma.sound(p));values.put("obd_voice",true);ok("sound: who had chosen yes keeps it",ObdCalma.sound(p));
+  values.remove("voces_on");String sc=Sonidos.SCANNER;ok("sound: off out of the box",!Sonidos.can(p,sc));values.put("obd_voice",true);ok("sound: who had chosen yes keeps it, but the main switch is off",Sonidos.chosen(p,sc)==1&&!Sonidos.can(p,sc));
+  Fyt.yes=true;Beep.n=0;Obd.say("prueba0",Obd.CRIT,"x");ok("sound: main switch off, not even the beep",Beep.n==0);values.put("voces_on",true);
   Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("sound: on, a serious alert beeps",Beep.n==1);
-  values.put("obd_voice",false);ok("sound: who had chosen no keeps it",!ObdCalma.sound(p));Obd.say("prueba2",Obd.CRIT,"x");ok("sound: off, not even the beep",Beep.n==1);Fyt.yes=false;values.clear();values.putAll(v);
+  values.put("obd_voice",false);ok("sound: who had chosen no keeps it",!Sonidos.can(p,sc));Obd.say("prueba2",Obd.CRIT,"x");ok("sound: off, not even the beep",Beep.n==1);Fyt.yes=false;values.clear();values.putAll(v);
  }
  public static void main(String[] args)throws Exception{
   if(args.length==0)rules();
@@ -163,7 +164,7 @@ public class Escaner {
   values.put("obd_own","[{\"id\":\"a1\",\"name\":\"Caja\",\"head\":\"7E1\",\"cmd\":\"21D9\",\"eq\":\"B\",\"unit\":\"°C\",\"min\":0,\"max\":100,\"on\":true}]");
   Obd.start(c);
   ok("simulated car is live",until(8000,()->Obd.status==Obd.LIVE&&Obd.RPM.has()&&Obd.INTAKE.has()&&Obd.MAF.has()));
-  values.put("obd_voice",true);Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("not lent: a serious alert beeps",Beep.n==1);
+  values.put("voces_on",true);values.put("obd_voice",true);Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("not lent: a serious alert beeps",Beep.n==1);
   Field lent=Prestado.class.getDeclaredField("on");lent.setAccessible(true);lent.set(null,true);Obd.say("prueba2",Obd.CRIT,"x");ok("lent: nothing sounds",Beep.n==1);
   lent.set(null,false);Obd.say("prueba3",Obd.WARN,"x");ok("given back: sounds again",Beep.n==2);Fyt.yes=false;values.remove("obd_voice");
   until(5000,()->{try{return (Double)field("tripL")>0;}catch(Exception e){return false;}});values.remove("obd_trip_l");

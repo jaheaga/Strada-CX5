@@ -1,6 +1,5 @@
 package com.stradaos.launcher;
 
-import android.content.SharedPreferences;
 import android.os.SystemClock;
 
 /**
@@ -19,9 +18,6 @@ final class ObdCalma {
     private static final long GAP_MS = 30000L;
 
     private static long low, veryLow, lowSeen;   // desde cuándo (elapsedRealtime); 0 = no está pasando
-
-    /** Un solo interruptor para la voz y el pitido. Quien ya había escogido conserva lo suyo. */
-    static boolean sound(SharedPreferences p) { return p.getBoolean("obd_voice", false); }
 
     /** true = la espera de este dato se lleva aquí. */
     static boolean own(Obd.Sensor s, int raw, boolean engineOn) { return lowVolt(s, raw) && engineOn; }

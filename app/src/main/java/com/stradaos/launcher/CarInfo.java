@@ -5,7 +5,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * Fork: lo que traen las páginas del carro (CarPages): el estado, el consumo del viaje, las fallas, las llantas y los avisos por voz.
+ * Fork: lo que traen las páginas del carro (CarPages): el estado, el consumo del viaje, las fallas y las llantas.
  * Se crea una vez con la pantalla (`Main`); aquí solo están sus filas, sus diálogos y sus preferencias.
  */
 final class CarInfo {
@@ -56,19 +56,6 @@ final class CarInfo {
         if (lastFaults.length() > 0) m.row(a, "Última lectura de fallas", lastFaults.substring(0, Math.max(0, lastFaults.indexOf('\n'))), "Ver", new Runnable() { public void run() {
             new TB(m, Main.dlg()).setTitle("Fallas de todo el carro").setMessage(lastFaults).setPositiveButton("OK", null).show(); } });
         m.row(a, "Presión de llantas", "Prueba: le pregunta al carro con el escáner. Solo lee", null, new Runnable() { public void run() { cx5Tires(); } });
-    }
-
-    void voicePage(LinearLayout body) {
-        LinearLayout v = m.section(body, "Avisos por voz");
-        cx5Alert(v, "Puerta o baúl abierto", "Al andar, mientras StradaAuto está en pantalla", CarAlerts.DOOR);
-        cx5Alert(v, "Freno de mano puesto", "Al andar · sin comprobar todavía", CarAlerts.BRAKE);
-        cx5Alert(v, "Cinturones", "Al andar · sin comprobar todavía", CarAlerts.BELT);
-        cx5Alert(v, "Luces encendidas", "Al abrir la puerta del conductor, aunque el motor siga encendido", CarAlerts.LIGHTS);
-        m.row(v, "Probar la voz", "No reemplazan los avisos del tablero", null, new Runnable() { public void run() { if (!CarAlerts.speak(m, "Los avisos por voz están listos")) m.toast("Falta un motor de voz en la pantalla"); } });
-    }
-
-    private void cx5Alert(LinearLayout card, String title, String sub, final String key) {
-        m.toggle(card, title, sub, CarAlerts.on(m.prefs, key), new Main.IntCb() { public void on(int i) { m.prefs.edit().putBoolean(key, i == 1).apply(); m.showSettings(m.settingsCat); } });
     }
 
     /**

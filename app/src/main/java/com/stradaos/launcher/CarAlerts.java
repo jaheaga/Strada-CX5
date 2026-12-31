@@ -25,7 +25,8 @@ final class CarAlerts {
 
     private static TextToSpeech tts;
     private static boolean ready;
-    private static String waiting;
+    private static Context app;
+    private static String waiting, waitingWho;
     private static int lastDoors = -1;
     private static int lastFlags = -1;
     private static final HashMap<String, Long> said = new HashMap<String, Long>();
@@ -33,7 +34,7 @@ final class CarAlerts {
 
     private CarAlerts() { }
 
-    static boolean on(SharedPreferences p, String key) { return p.getBoolean(key, false); }   // de fábrica nada habla (pedido del dueño, 30 dic. 2026); quien los prendió, los conserva
+    private static boolean on(SharedPreferences p, String key) { return Sonidos.can(p, key); }
 
     /** Con cada velocidad del GPS y con cada cambio de puertas. kmh = NaN si no se sabe. Siempre en el hilo principal. */
     static void check(Context c, SharedPreferences p, float kmh) {
@@ -82,16 +83,18 @@ final class CarAlerts {
         said.put(key, now);
         times.put(key, n == null ? 1 : n + 1);
         MazdaCar.askDoors();   // para la próxima vez, el estado fresco
-        speak(c, text);
+        speak(c, key, text);
         return true;
     }
 
     /** También lo usa «Probar la voz». false = la pantalla no tiene motor de voz. */
-    static boolean speak(Context c, String text) {
+    static boolean speak(Context c, String who, String text) {
         Log.i("Cx5Car", "aviso: " + text);
         am = (AudioManager) c.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
-        if (tts != null) { if (ready) out(text); else waiting = text; return true; }
+        app = c.getApplicationContext();
         waiting = text;
+        waitingWho = who;
+        if (tts != null) { if (ready) begin(); return true; }
         failed = false;
         TextToSpeech t = new TextToSpeech(c.getApplicationContext(), new TextToSpeech.OnInitListener() { public void onInit(int st) {
             if (st != TextToSpeech.SUCCESS) { failed = true; Log.w("Cx5Car", "sin motor de voz"); stop(); return; }
@@ -114,11 +117,11 @@ final class CarAlerts {
 
     private static void begin() {
         String w = waiting; waiting = null;
-        if (w != null) out(w);
+        if (w != null && Sonidos.can(app, waitingWho)) out(waitingWho, w);
     }
 
     @SuppressWarnings("deprecation")
-    private static void out(String text) {
+    private static void out(String who, String text) {
         HashMap<String, String> p = new HashMap<String, String>();
         p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
         try {
@@ -126,13 +129,15 @@ final class CarAlerts {
             am.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);   // baja la música un momento
             ui.removeCallbacks(release);
             ui.postDelayed(release, 4000);
-            tts.speak(I18n.t(text), TextToSpeech.QUEUE_FLUSH, p);
+            Sonidos.speak(app, who, tts, I18n.t(text), TextToSpeech.QUEUE_FLUSH, p);
         } catch (Throwable e) { Log.w("Cx5Car", "voz: " + e); }
     }
 
     static void stop() {
         TextToSpeech t = tts;
         tts = null; ready = false; waiting = null;
+        ui.removeCallbacks(release);
+        release.run();
         if (t != null) try { t.shutdown(); } catch (Throwable ignored) { }
     }
 }

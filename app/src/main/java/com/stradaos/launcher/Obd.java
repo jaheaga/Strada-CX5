@@ -515,7 +515,7 @@ public class Obd {
         reloadPrefs(app);
         Own.reset(prefs(app));
         tripLoad();
-        initVoice();
+        if (Sonidos.can(app, Sonidos.SCANNER)) initVoice();   // fork: con la voz apagada no se carga el motor de voz
         wasLive = false;
         quiet.reset();
         launch();
@@ -1290,11 +1290,15 @@ public class Obd {
 
     private static void initVoice() {
         if (tts != null) return;
+        openTone();
+        openVoice();
+    }
+
+    private static void openTone() {
         // 2.58 (#129): en las FYT ese canal calla la radio y el Bluetooth de la pantalla: ahí suena como los demás avisos (Beep)
         if (!Fyt.detect(app)) try {
             tone = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 90);
         } catch (Throwable ignored) { }
-        openVoice();
     }
 
     private static void openVoice() {
@@ -1333,15 +1337,17 @@ public class Obd {
         if (last != null && now - last < gap) return;
         lastSaid.put(key, now);
         log("aviso: " + text);
-        if (app == null || !ObdCalma.sound(prefs(app))) return;   // fork: ni voz ni pitido
+        if (app == null || !Sonidos.can(app, Sonidos.SCANNER)) return;   // fork: ni voz ni pitido
+        boolean first = tts == null;
+        if (first && tone == null) openTone();   // fork: la encendieron con el escáner andando
         try {
-            if (tone != null && level > OK) tone.startTone(level == CRIT ? ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK : ToneGenerator.TONE_PROP_BEEP2, level == CRIT ? 900 : 300);
+            if (tone != null && level > OK) Sonidos.tone(app, Sonidos.SCANNER, tone, level == CRIT ? ToneGenerator.TONE_CDMA_EMERGENCY_RINGBACK : ToneGenerator.TONE_PROP_BEEP2, level == CRIT ? 900 : 300);
         } catch (Throwable ignored) { }
         if (level > OK && app != null && Fyt.detect(app)) {
             final int kind = level == CRIT ? Beep.TWO : Beep.ONE, ms = level == CRIT ? 600 : 300;
-            new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { Beep.play(app, kind, ms); } });
+            new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() { Beep.play(app, Sonidos.SCANNER, kind, ms); } });
         }
-        if (voiceFailed()) { retryVoice(level, text); return; }
+        if (voiceFailed() || first) { retryVoice(level, text); return; }
         speak(level, text);
     }
 
@@ -1353,10 +1359,18 @@ public class Obd {
             HashMap<String, String> p = new HashMap<String, String>();
             p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
             sleepQuiet(level > OK ? 700 : 0);
+            if (!Sonidos.can(app, Sonidos.SCANNER)) return;
             FytSound.hold(2500 + text.length() * 70L, tts);   // solo FYT; en las demás no hace nada
             //noinspection deprecation (la versión con Bundle es API 21; StradaOS corre desde 4.1)
-            tts.speak(text, level == CRIT ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, p);
+            Sonidos.speak(app, Sonidos.SCANNER, tts, text, level == CRIT ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, p);
         } catch (Throwable ignored) { }
+    }
+
+    /** Fork: se apagó el sonido en Ajustes. */
+    static void hush() {
+        ttsText = null;
+        try { if (tone != null) tone.stopTone(); } catch (Throwable ignored) { }
+        try { if (tts != null) tts.stop(); } catch (Throwable ignored) { }
     }
 
     private static void sleepQuiet(long ms) { if (ms > 0 && Looper.myLooper() != Looper.getMainLooper()) sleep(ms); }
