@@ -48,7 +48,8 @@ import java.util.*;
 import java.lang.reflect.*;
 import android.content.*;
 class DtcInfo {static class Entry{String es,en,advice="";int severity;} static Entry get(Context c,String s){return new Entry();} static void autoExplain(Context c,String s){}}
-class Fyt {static boolean detect(Context c){return false;}}
+class Fyt {static volatile boolean yes; static boolean detect(Context c){return yes;}}
+class Beep {static final int ONE=1,TWO=2; static volatile int n; static void play(Context c,int k,int ms){n++;}}   // con Fyt.yes, el pitido pasa por aquí
 class FytSound {static void hold(long ms,Object o){}}
 class CarProfile {static final int CAN=1; static boolean has(Context c,int w){return true;} static void heard(Context c,String vin){} static void ended(Context c){}}
 class CarScan {static void poll(Context c,Elm e){}}
@@ -116,6 +117,9 @@ public class Escaner {
   Context c=new Context();c.prefs=(SharedPreferences)mock(SharedPreferences.class);
   Obd.start(c);
   ok("simulated car is live",until(8000,()->Obd.status==Obd.LIVE&&Obd.RPM.has()&&Obd.INTAKE.has()&&Obd.MAF.has()));
+  values.put("obd_voice",true);Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("not lent: a serious alert beeps",Beep.n==1);
+  Field lent=Prestado.class.getDeclaredField("on");lent.setAccessible(true);lent.set(null,true);Obd.say("prueba2",Obd.CRIT,"x");ok("lent: nothing sounds",Beep.n==1);
+  lent.set(null,false);Obd.say("prueba3",Obd.WARN,"x");ok("given back: sounds again",Beep.n==2);Fyt.yes=false;values.remove("obd_voice");
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
   Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
   Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);

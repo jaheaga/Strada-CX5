@@ -72,6 +72,7 @@ final class CarAlerts {
 
     /** true si habló. Entre un aviso y otro, sea cual sea, pasan al menos {@link #GAP_MS}. */
     private static boolean say(Context c, String key, String text) {
+        if (Prestado.on(c)) return false;   // nada suena: quien lo lleva ya tiene los avisos del tablero
         long now = SystemClock.elapsedRealtime();
         Long t = said.get(key);
         if (t != null && now - t < AGAIN_MS || !LIGHTS.equals(key) && lastSay > 0 && now - lastSay < GAP_MS) return false;   // el de luces tiene una sola oportunidad

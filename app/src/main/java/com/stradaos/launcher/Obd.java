@@ -1278,6 +1278,7 @@ public class Obd {
 
     /** Avisa con tono y voz, sin repetir la misma alerta muy seguido (críticas cada 20 s, el resto cada 2 min). */
     static void say(String key, int level, String text) {
+        if (app != null && Prestado.on(app)) return;   // fork: prestado, nada suena; la alerta sigue en la pantalla
         long now = System.currentTimeMillis();
         Long last = lastSaid.get(key);
         long gap = level == CRIT ? 20000 : level == WARN ? 120000 : 5000;
