@@ -181,7 +181,6 @@ public class Check {
   File block=new File(c.dir,"movil.json.nuevo");block.mkdir();new File(block,"x").createNewFile();boolean took=MovilConexion.delete(c,o.id);
   ok("removed with the storage full: it says no, it is cut off and it stays on the list to try again",!took&&soon(()->MovilConexion.connected()==null)&&!MovilClaves.has(c,o.id)&&MovilClaves.all(c).size()==2);
   int tried=p.calls;for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(150);}ok("and it cannot come back",p.calls>tried&&MovilConexion.connected()==null);new File(block,"x").delete();block.delete();MovilClaves.retry(c);reread();ok("with room again it is removed for good",MovilClaves.all(c).size()==1&&!disk(c).contains(MovilCifra.b64(s1)));
-  MovilConexion.delete(c,o.id);ok("deleted: cut off at once and its key is gone",soon(()->MovilConexion.connected()==null)&&!disk(c).contains(MovilCifra.b64(s1))&&MovilClaves.all(c).size()==1);
   int k1=p.calls;ear.got.clear();for(int i=0;i<3;i++){MovilConexion.start(c,red,"1.5.0");Thread.sleep(150);}ok("a deleted phone cannot come back",p.calls>k1&&MovilConexion.connected()==null&&MovilClaves.all(c).size()==1);
   p.trick="impostor";int k2=p.calls;ok("someone else on the hotspot, without the key, gets nowhere",soon(()->{MovilConexion.start(c,red,"1.5.0");return p.calls>k2+2;})&&MovilConexion.connected()==null&&ear.got.isEmpty());p.trick="";
 

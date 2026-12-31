@@ -85,6 +85,7 @@ final class MovilConexion {
         boolean gone = MovilClaves.delete(c, id);
         // sin poder guardarlo tampoco vale más: se corta igual
         if (!MovilClaves.has(c, id)) synchronized (MovilConexion.class) { if (id.equals(connected())) worker.hang(); }
+        if (gone) MovilViajes.done(id, null);
         return gone;
     }
 

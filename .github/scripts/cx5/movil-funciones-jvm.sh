@@ -97,7 +97,7 @@ public class Check {
   link.mensaje("aa","reunion",1,meet);while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();boolean did=MovilReunion.row()[0].equals(1);MovilReunion.set(c,false,"","");
   Prestado.on(c);java.lang.reflect.Field lent=Prestado.class.getDeclaredField("on");lent.setAccessible(true);lent.set(null,true);link.mensaje("aa","reunion",2,meet);while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();
   ok("lent: the owner's meeting is not shown",Prestado.on(c)&&MovilReunion.row()[0].equals(0));lent.set(null,false);
-  link.mensaje("aa","reunion",2,meet);boolean gone=MovilClaves.delete(c,"aa");while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();
+  link.mensaje("aa","reunion",2,meet);MovilViajes.rode(5000,600000,true,"aa",1000000);boolean had=MovilViajes.pending("aa",true).length()>0,gone=MovilConexion.delete(c,"aa");ok("removing a phone also removes its trips",had&&gone&&MovilViajes.pending("aa",true).length()==0);while(!android.os.Handler.queue.isEmpty())android.os.Handler.queue.remove(0).run();
   ok("what a phone asked is done, but not if it was removed while it waited",did&&gone&&MovilReunion.row()[0].equals(0));
   System.exit(0);
  }
