@@ -68,7 +68,7 @@ sim marcha 0 1; quieta; adb shell appops set $P SYSTEM_ALERT_WINDOW deny; adb sh
 adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; adb shell input keyevent HOME; quieta; franjas 2 "vuelve el permiso"
 adb shell am start --windowingMode 1 -n com.waze/falso.A >/dev/null; sleep 3; franjas 0 "Waze en pantalla completa"; adb shell input keyevent HOME; sleep 6
 adb shell am force-stop com.waze; sleep 4; franjas 0 "se cerró Waze"; hook ventana:cambiar 4; quieta || { hook ventana:cambiar 4; quieta; }; franjas 2 "se abrió Waze otra vez"
-adb shell kill -9 $(adb shell pidof $P); n=$(adb shell dumpsys window windows | grep -cE 'Window #.*StradaBorde'); [ $n = 0 ] && echo "BIEN  | se cerró de golpe y no quedó ninguna franja" >> "$R" || echo "FALLA | se cerró de golpe y quedaron $n" | tee -a "$R"
+adb shell kill -9 $(adb shell pidof $P); sleep .5; n=$(adb shell dumpsys window windows | grep -cE 'Window #.*StradaBorde'); [ $n = 0 ] && echo "BIEN  | se cerró de golpe y no quedó ninguna franja" >> "$R" || echo "FALLA | se cerró de golpe y quedaron $n" | tee -a "$R"
 adb logcat -d -b crash > $OUT/cierres.txt; adb logcat -d -s StradaCelular:I StradaVentana:I > $OUT/ventana.txt
 [ -s "$OUT/cierres.txt" ] && grep -q "$P" "$OUT/cierres.txt" && echo "FALLA | hubo un cierre inesperado" | tee -a "$R" || echo "BIEN  | ningún cierre inesperado" >> "$R"
 echo "bien $(grep -c ^BIEN "$R") · fallas $(grep -c ^FALLA "$R")"
