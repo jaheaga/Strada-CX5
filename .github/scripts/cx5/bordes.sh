@@ -67,8 +67,16 @@ hook tema:claro 9; adb shell input swipe 66 652 66 652 2500 & sleep 1; adb exec-
 # StradaOS cree que Waze se abrió a pantalla completa si otra app lo tapa antes de 6 s; por eso los sleep 7
 sim marcha 0 1; quieta; sleep 7; adb shell appops set $P SYSTEM_ALERT_WINDOW deny; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; adb shell input keyevent HOME; sleep 5; franjas 0 "sin el permiso"; adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 sleep 2; adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 2; adb shell input keyevent HOME; quieta; franjas 2 "vuelve el permiso"
-sleep 7; adb shell am start --windowingMode 1 -n com.waze/falso.A >/dev/null; sleep 3; franjas 0 "Waze en pantalla completa"; adb shell input keyevent HOME; sleep 6
-adb shell am force-stop com.waze; sleep 4; franjas 0 "se cerró Waze"; hook ventana:cambiar 4; quieta || { hook ventana:cambiar 4; quieta; }; franjas 2 "se abrió Waze otra vez"
+# como lo haría una persona: el botón de agrandar y la X de la ventana (am start no la pasa a pantalla completa si ya está abierta)
+modo() { adb shell dumpsys activity activities | grep -m1 -E '\* Task\{.*com.waze' | grep -oE 'mode=[a-z]+'; }
+abrir() { hook ventana:cambiar 4; quieta || { hook ventana:cambiar 4; quieta; }; }
+sleep 7; adb shell input tap 1195 90; sleep 3; [ "$(modo)" = mode=fullscreen ] && echo "BIEN  | Waze quedó en pantalla completa" >> "$R" || echo "FALLA | Waze no quedó en pantalla completa: $(modo)" | tee -a "$R"; franjas 0 "Waze en pantalla completa"
+adb shell input keyevent HOME; quieta; sleep 7; franjas 2 "vuelve de pantalla completa"; adb shell input tap 1258 90; sleep 3; [ -z "$(modo)" ] && echo "BIEN  | la X cerró Waze" >> "$R" || echo "FALLA | la X no cerró Waze" | tee -a "$R"; franjas 0 "se cerró Waze con su X"
+abrir; franjas 2 "se abrió Waze otra vez"
+# si Waze se cierra de golpe, Android no le avisa a nadie: las franjas siguen hasta el primer toque, que tiene que llegar a su botón
+sleep 7; adb shell am force-stop com.waze; sleep 4; adb logcat -d -s StradaCelular:I StradaVentana:I >> $OUT/celular.txt; adb logcat -c; adb shell input tap 66 567; sleep 3; n=$(adb logcat -d | grep "START u0" | grep -c settings)
+[ $n = 1 ] && echo "BIEN  | Waze se cerró de golpe: el primer toque abre su botón, una vez" >> "$R" || echo "FALLA | Waze se cerró de golpe y el toque abrió $n veces" | tee -a "$R"; franjas 0 "Waze cerrado de golpe, tras el primer toque"
+adb shell input keyevent HOME; quieta || abrir; franjas 2 "Waze otra vez, después del cierre de golpe"
 adb shell kill -9 $(adb shell pidof $P); sleep .5; n=$(adb shell dumpsys window windows | grep -cE 'Window #.*StradaBorde'); [ $n = 0 ] && echo "BIEN  | se cerró de golpe y no quedó ninguna franja" >> "$R" || echo "FALLA | se cerró de golpe y quedaron $n" | tee -a "$R"
 adb logcat -d -b crash > $OUT/cierres.txt; adb logcat -d -s StradaCelular:I StradaVentana:I > $OUT/ventana.txt
 [ -s "$OUT/cierres.txt" ] && grep -q "$P" "$OUT/cierres.txt" && echo "FALLA | hubo un cierre inesperado" | tee -a "$R" || echo "BIEN  | ningún cierre inesperado" >> "$R"
