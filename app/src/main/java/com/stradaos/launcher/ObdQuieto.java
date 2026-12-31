@@ -93,13 +93,13 @@ final class ObdQuieto {
 
     /**
      * El escáner volvió, pero sin las revoluciones: si ya no las contesta, esperarlas sería quedarse así para siempre. Hacen falta tres
-     * datos distintos, cada uno con dos cambios, y casi a la vez. Si las sigue repitiendo, todavía está congelado.
+     * datos distintos, cada uno con tres cambios (una respuesta dañada ya son dos: la ida y la vuelta), y casi a la vez. Si las sigue repitiendo, todavía está congelado.
      */
     private boolean withoutRpm(long now) {
         Seen r = seen.get(RPM);
         if (r != null && now - r.at < FOR) return false;
         int n = 0;
-        for (Map.Entry<Integer, Long> e : woke.entrySet()) if (now - e.getValue() <= TOGETHER && turns.get(e.getKey()) >= 2) n++;
+        for (Map.Entry<Integer, Long> e : woke.entrySet()) if (now - e.getValue() <= TOGETHER && turns.get(e.getKey()) >= 3) n++;
         return n >= KINDS;
     }
 

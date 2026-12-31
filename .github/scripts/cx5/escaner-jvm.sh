@@ -105,7 +105,8 @@ public class Escaner {
   for(int i=0;i<4;i++){w+=2000;q.feed(0x05,b(80+i),w);q.feed(0x0D,b(30+i),w);q.feed(0x42,b(50,i),w);soon|=q.check(w);}ok("rpm not answered for a few seconds: not yet",w>0&&!soon&&q.on());
   int k=0;for(;k<30&&q.on();k++){w+=2000;q.feed(0x05,b(90+k),w);q.feed(0x0D,b(40+k),w);q.feed(0x42,b(51,k),w);q.check(w);}ok("the scanner is back without rpm: it does not stay frozen forever ("+k+")",!q.on());
   q=new ObdQuieto();run(q,1000,40,2412,0,0);w=41000;for(int i=0;i<60;i++){w+=2000;q.feed(0x0C,b(0x09,0x6C),w);q.feed(0x05,b(80+i),w);q.feed(0x0D,b(30+i),w);q.feed(0x42,b(50,i),w);q.check(w);}ok("rpm still repeated: still frozen",q.on());
-  q=new ObdQuieto();run(q,1000,40,2412,0,0);w=41000;for(int i=0;i<60;i++){w+=2000;q.feed(0x05,b(80+i/20),w);q.feed(0x42,b(50,i/15),w);q.check(w);}ok("a slow drift of two readings is not enough",q.on());
+  q=new ObdQuieto();run(q,1000,40,2412,0,0);w=41000;for(int i=0;i<60;i++){w+=2000;q.feed(0x05,b(80+i/20),w);q.feed(0x42,b(50,i/15),w);q.feed(0x0F,b(60+i/18),w);q.check(w);}ok("a slow drift is not enough",q.on());
+  q=new ObdQuieto();run(q,1000,40,2412,0,0);w=41000;for(int i=0;i<60;i++){w+=2000;boolean x=i==30;q.feed(0x05,b(x?1:80),w);q.feed(0x42,b(50,x?1:0),w);q.feed(0x0D,b(x?9:0),w);q.check(w);}ok("nor one damaged round without rpm",q.on());
  }
  static void engineOff()throws Exception{
   Method e=Obd.class.getDeclaredMethod("evaluate");e.setAccessible(true);
