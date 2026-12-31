@@ -124,6 +124,13 @@ final class MovilClaves {
         }
     }
 
+    /** Vuelve a intentar los que no se pudieron quitar. */
+    static void retry(Context c) {
+        List<String> l;
+        synchronized (MovilClaves.class) { l = new ArrayList<String>(out); }
+        for (String id : l) MovilConexion.delete(c, id);
+    }
+
     /** Se conectó: cuándo y cómo dice que se llama. */
     static synchronized void seen(Context c, String id, String name) {
         Phone p = open(c).get(id);

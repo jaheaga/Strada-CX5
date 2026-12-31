@@ -45,7 +45,7 @@ texto Cancelar 2; sleep 62; hook ajustes:1 3; texto "Terminar con el PIN" 3; mar
 texto Listo 3; es 'prestado=false nombre=6 etiqueta=6 recientes=1 favoritos=1 casa=true' "al terminar vuelve todo, y no se perdió nada"
 hook tema:claro 7; hook diseno:letra-3 6; hook ajustes:1 4; adb shell input swipe 1100 600 1100 250 600; sleep 2; texto "Presté el carro" 3; foto prestado-otra-vez 0; pagina "la segunda vez no pide escoger el PIN" "Prestarlo|Cambiar el PIN"; texto Cancelar 2; hook prestado:otra 7; foto prestado-claro-inicio 0; hook ajustes:1 4; foto prestado-claro-letra 0; texto "Terminar con el PIN" 3; foto prestado-claro-pin 0; marca 4071 5; foto prestado-claro-resumen 0; texto Listo 2
 # lo presta el celular con una ventana del dueño a la vista: se cierra
-hook nav-buscar 4; pagina "el buscador, con los lugares del dueño" "Favorito inventado"; hook prestado:otra 6; foto prestado-ventana-abierta 0; pagina "al prestarlo se cierra lo que estaba abierto" "." "inventad|A dónde vamos"
+hook nav-buscar 4; pagina "el buscador, con los lugares del dueño" "Favorito inventado"; es 'prestado=false .* abiertas=1$' "una ventana del dueño abierta"; hook prestado:otra 6; foto prestado-ventana-abierta 0; es 'prestado=true .* abiertas=0$' "al prestarlo se cierra lo que estaba abierto"
 hook prestado:fin=4071 5; texto Listo 2
 # el celular es de quien se lo lleva: vale para ese préstamo y se acaba con él
 hook prestado:fila 3; texto Prestarlo 3; texto "Sí, es de esa persona" 6; prestamo 'prestado=1, invitado=1, numero=N' "el celular del invitado no se esconde" | tee -a "$R"

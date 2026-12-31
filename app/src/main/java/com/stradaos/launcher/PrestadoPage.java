@@ -41,7 +41,7 @@ final class PrestadoPage {
         else if (Prestado.start(m, "otra".equals(v) ? null : v, MovilConexion.connected(), false)) changed(m);
         android.util.Log.i("StradaPrestado", "prestado=" + Prestado.on(m) + " nombre=" + Prestado.name(m).length() + " etiqueta=" + Prestado.tag(m).length()
             + " recientes=" + Nav.recents(m).size() + " favoritos=" + Nav.favorites(m).size() + " casa=" + (Nav.savedPlace(m, "nav_home") != null) + " ruta=" + (Nav.active != null)
-            + " invitado=" + Prestado.guest(m) + " espera=" + (Prestado.holdMs(m) + 999) / 1000);
+            + " invitado=" + Prestado.guest(m) + " espera=" + (Prestado.holdMs(m) + 999) / 1000 + " abiertas=" + Dlg.open);
     }
 
     /** Pide las ventanas que cambian algo y anota cuáles se abrieron: sin prestar, todas; prestado, ninguna. */

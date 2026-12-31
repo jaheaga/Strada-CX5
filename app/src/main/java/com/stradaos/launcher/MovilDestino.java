@@ -103,7 +103,11 @@ final class MovilDestino {
             if (mine != turn) { last = null; return; }
             Main m = Movil.screen;                     // si la pantalla se rehízo, sigue con la de ahora
             if (m == null || m.isFinishing() || Prestado.on(m)) { cancel(); return; }
-            if (m != last) { close(); last = m; }      // la pregunta era de la de antes
+            if (m != last) {                           // la pregunta era de la de antes
+                android.util.Log.i("StradaMovil", "destino: sigue en la pantalla nueva");
+                close();
+                last = m;
+            }
             int what = w.step(ReversaSabida.state(), SystemClock.elapsedRealtime() - from);
             if (what == ASK) { if (asking == null && m.resumed) ask(m, pkg, p); }
             else close();

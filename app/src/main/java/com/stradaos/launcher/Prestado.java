@@ -24,7 +24,7 @@ final class Prestado {
     private static final long WAIT = 60000L, MAX = 10 * 60000L;
     private static final int ROUNDS = 4000;
 
-    private static SharedPreferences p;
+    private static volatile SharedPreferences p;
     private static volatile boolean on;
 
     private static synchronized SharedPreferences open(Context c) {
@@ -40,7 +40,8 @@ final class Prestado {
         return p;
     }
 
-    static boolean on(Context c) { open(c); return on; }
+    /** Ya cargado no espera a nadie: se pregunta a cada rato, y emparejar escribe con el candado puesto. */
+    static boolean on(Context c) { if (p == null) open(c); return on; }
 
     private static long newNumber() { return 1 + (new SecureRandom().nextLong() >>> 2); }
 
@@ -68,7 +69,7 @@ final class Prestado {
      */
     static synchronized boolean start(Context c, String pin, String phone, boolean asked, boolean guest) {
         if (on(c) || (pin == null ? !hasPin(c) : !valid(pin))) return false;
-        String salt = p.getString("salt", null), h = p.getString("pin", null);
+        String salt = p.getString("salt", null), h = p.getString("pin", null), oldSalt = salt, oldPin = h;
         if (pin != null) {
             byte[] s = new byte[16];
             new SecureRandom().nextBytes(s);
@@ -79,7 +80,7 @@ final class Prestado {
         meters = 0; ms = 0; trips = 0;
         if (!p.edit().clear().putString("salt", salt).putString("pin", h).putString("phone", phone).putString("ends", asked ? phone : MovilClaves.ids(c))
             .putBoolean("on", true).putBoolean("guest", guest).putLong("number", newNumber()).putLong("from", System.currentTimeMillis()).commit()) {
-            p.edit().putBoolean("on", false).commit();         // Android ya lo tiene en memoria: con otra cosa que se guarde quedaría prestado al reiniciar
+            p.edit().putBoolean("on", false).putString("salt", oldSalt).putString("pin", oldPin).commit();         // Android ya lo tiene en memoria: con otra cosa que se guarde quedaría prestado al reiniciar
             return false;
         }
         unsaved = false;

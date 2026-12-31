@@ -13,6 +13,9 @@ hook ventana:info 3; [ "$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -
 adb logcat -c; dile 'destino {"texto":"Calle inventada 1 # 2-3"}' 5; pidio 'waze://?q=Calle%20inventada%201%20%23%202-3&navigate=yes'; mira $? "una dirección escrita también"
 dile 'destino {"lat":400,"lon":2}'; oyo 'oye no .*sin lugar'; mira $? "uno sin lugar se rechaza"
 adb logcat -c; sim marcha 1 2; dile 'destino {"lat":4.6,"lon":-74.2,"texto":"x"}' 4; ! pidio 'waze://?ll=4.600000'; mira $? "en reversa no se abre nada"; sim marcha 0 4; pidio 'waze://?ll=4.600000'; mira $? "y al quitarla, sí"
+# Android rehace la pantalla mientras un destino espera: sigue en la nueva, y la de antes no se queda guardada
+adb logcat -c; sim marcha 1 2; dile 'destino {"lat":4.61,"lon":-74.2,"texto":"x"}' 2; adb shell wm density 239; sleep 8; adb logcat -d -s StradaMovil:I | grep -q 'sigue en la pantalla nueva' && ! pidio 'waze://?ll=4.610000'; X=$?
+sim marcha 0 4; [ $X = 0 ] && pidio 'waze://?ll=4.610000'; mira $? "se rehace la pantalla y el destino que esperaba se abre en la nueva"; adb shell wm density 240; sleep 6; espera_por 'oye estado' "$OUT/movil.txt" 5
 vol() { adb shell cmd media_session volume --stream 3 --get 2>/dev/null | grep -oE 'volume is [0-9]+' | grep -oE '[0-9]+'; }
 V=$(vol); dile 'volumen {"paso":-1}'; W=$(vol); [ -n "$V" ] && [ "$W" = $((V-1)) ]; mira $? "volumen: un paso menos"; dile 'volumen {"paso":1}'; dile 'volumen {"paso":50}'; oyo 'oye no .*ilegible' && [ "$(vol)" = "$V" ]; mira $? "volumen: solo de a un paso"
 adb logcat -c; dile 'musica {"orden":"siguiente"}'; oyo 'oye listo' && adb logcat -d -s TWSIM:I | grep -q 'llega al celular: 25'; mira $? "música: siguiente"

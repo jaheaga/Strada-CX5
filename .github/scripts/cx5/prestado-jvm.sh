@@ -133,7 +133,7 @@ public class Check {
   // sin espacio para escribir
   Prestado.start(c,null,null,false);c.full=true;Prestado.end(c);ok("ended with the storage full: it ends, and it is known that it was not written",!Prestado.on(c)&&Prestado.unsaved());
   c.full=false;Prestado.save();c.reboot();restart();ok("it is written as soon as it can be: after a restart it is still ended",!Prestado.on(c)&&!Prestado.unsaved()&&Prestado.takeSummary(c)!=null);
-  c.full=true;boolean began=Prestado.start(c,null,null,false);c.full=false;c.getSharedPreferences("prestado",0).edit().putInt("x",1).commit();c.reboot();restart();ok("a loan that could not begin does not show up later",!began&&!Prestado.on(c));
+  c.full=true;boolean began=Prestado.start(c,"9999",null,false);c.full=false;c.getSharedPreferences("prestado",0).edit().putInt("x",1).commit();c.reboot();restart();ok("a loan that could not begin does not show up later, nor changes the PIN",!began&&!Prestado.on(c)&&Prestado.start(c,null,null,false)&&Prestado.tryPin(c,"9999")==Prestado.WRONG&&Prestado.tryPin(c,"4071")==Prestado.OK);Prestado.takeSummary(c);
   // la confirmación atrasada de otro préstamo
   phones(c,"aa");Prestado.start(c,null,"aa",false);Prestado.end(c);long first=Prestado.summaryFor(c,"aa").number;Prestado.start(c,null,"aa",false);Prestado.end(c);Prestado.summaryTold(c,first);
   ok("a late answer about one loan does not clear the summary of the next",Prestado.summaryFor(c,"aa")!=null);Prestado.summaryTold(c,Prestado.summaryFor(c,"aa").number);ok("its own does",Prestado.summaryFor(c,"aa")==null);
