@@ -299,13 +299,14 @@ public class Check {
   ok("no fabricated byte",CarReply.value("621E1C04\rNO DATA",0x1e1c,1)==-1);
   ok("correct fourth tire",CarReply.value("62C901ABACADAE",0xc901,3)==174);
   ok("reject wrong DID",CarReply.value("62D923AA",0xd922)==-1);
-  CarScan job; Elm e=new Elm();job=CarScan.request(true);CarScan.poll(null,e);
+  Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class);
+  CarScan job; Elm e=new Elm();job=CarScan.request(true);CarScan.poll(c,e);
   ok("adapter rejected before reads",!e.sent.contains("22D922") && job.result.contains("escáner"));
   ok("engine restored after rejection",e.sent.containsAll(Arrays.asList("ATSH7DF","ATCRA","ATAR")));
-  e=new Elm();e.reject="ATCRA72E";job=CarScan.request(true);CarScan.poll(null,e);
+  e=new Elm();e.reject="ATCRA72E";job=CarScan.request(true);CarScan.poll(c,e);
   ok("filter rejection",!e.sent.contains("22D922") && e.sent.contains("ATSH7DF"));
-  e=new Elm();e.reject="";job=CarScan.request(true);CarScan.poll(null,e);ok("valid 34 psi",job.result.contains("34 psi"));
-  Context c=new Context(); c.prefs=(SharedPreferences)mock(SharedPreferences.class);
+  e=new Elm();e.reject="";job=CarScan.request(true);CarScan.poll(c,e);ok("valid 34 psi",job.result.contains("34 psi"));
+  
   values.put("found","");
   e=new Elm(){String cmd(String cmd,int t)throws IOException{return cmd.equals("1902FF")?"5902":super.cmd(cmd,t);}};
   job=CarScan.request(false);CarScan.poll(c,e);
@@ -315,9 +316,9 @@ public class Check {
   job=CarScan.request(false);CarScan.poll(c,e);ok("complete report clean",job.result.contains("Sin fallas guardadas"));
   e=new Elm(){String cmd(String cmd,int t)throws IOException{if(cmd.equals("22D922"))throw new IOException("test");return super.cmd(cmd,t);}};
   e.reject="";
-  try{job=CarScan.request(true);CarScan.poll(null,e);throw new AssertionError();}catch(IOException expected){ok("restore after failed data read",e.sent.contains("ATSH7DF"));}
+  try{job=CarScan.request(true);CarScan.poll(c,e);throw new AssertionError();}catch(IOException expected){ok("restore after failed data read",e.sent.contains("ATSH7DF"));}
   e=new Elm();e.reject="ATSH7DF";
-  try{job=CarScan.request(true);CarScan.poll(null,e);throw new AssertionError();}catch(IOException expected){ok("failed engine restoration reaches reconnect path",Collections.frequency(e.sent,"ATSH7DF")==2);}
+  try{job=CarScan.request(true);CarScan.poll(c,e);throw new AssertionError();}catch(IOException expected){ok("failed engine restoration reaches reconnect path",Collections.frequency(e.sent,"ATSH7DF")==2);}
   job=CarScan.request(false);
   ok("one request at a time",job!=null && CarScan.request(true)==null);
   job.cancel();CarScan next=CarScan.request(true);job.cancel();
