@@ -1664,7 +1664,7 @@ public class Main extends Activity {
                 else if (Canal.PLAY && "saf-foto".equals(v)) browseImages();
                 // P6: carpeta de videos (quitar una carpeta elegida), Android Auto sin app y diagnóstico
                 else if ("carpeta-videos".equals(v)) pickVideoDir();
-                else if ("celular".equals(v)) botonCelular.say();   // fork
+                else if ("boton-celular".equals(v)) botonCelular.say();   // fork
                 else if ("abrir-aa".equals(v)) openAndroidAuto();
                 else if (Canal.PLAY && "diag-exportar".equals(v)) runDiag();
                 else if ("mapa-diag".equals(v)) showMapDiag();
@@ -21961,6 +21961,7 @@ public class Main extends Activity {
      * tres. Las pantallas de carro no traen ese sensor, aunque tengan SIM, y las tablets son más grandes.
      */
     private boolean looksLikePhone() {
+        if (CarProfile.byBox(this)) return false;   // fork: la unidad del CX-5 tiene línea telefónica, y nada debe tapar el inicio
         try {
             if (getResources().getConfiguration().smallestScreenWidthDp >= 600) return false;
             if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) return false;

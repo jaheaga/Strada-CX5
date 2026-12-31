@@ -14,7 +14,7 @@ avisa() { adb shell am broadcast -a com.android.bt.$1 >/dev/null; }
 es() { pone "$1" "$2"; avisa connected; sleep 3; }
 ui() { local i; for i in 1 2 3 4 5 6; do adb shell "rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml" >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > "$OUT/u.xml" 2>/dev/null; grep -q "$1" "$OUT/u.xml" && return 0; sleep 1; done; return 1; }
 # el inicio no lo lee uiautomator (el mapa se mueve): lo cuenta la app
-estado() { local i n; n=$(grep -ac StradaCelular "$LOG"); S=; hook celular 1; for i in 1 2 3 4 5 6 7 8; do [ "$(grep -ac StradaCelular "$LOG")" -gt "$n" ] && { S=$(grep -a StradaCelular "$LOG" | tr -d '\r' | tail -1 | grep -ao '«.*'); break; }; sleep 1; done; }
+estado() { local i n; n=$(grep -ac StradaCelular "$LOG"); S=; hook boton-celular 1; for i in 1 2 3 4 5 6 7 8; do [ "$(grep -ac StradaCelular "$LOG")" -gt "$n" ] && { S=$(grep -a StradaCelular "$LOG" | tr -d '\r' | tail -1 | grep -ao '«.*'); break; }; sleep 1; done; }
 quietos() { local s=${S#*sigue=}; s=${s%% *}; : "${SIGUE:=$s}"; [ -n "$s" ] && [ "$s" = "$SIGUE" ]; mira $? "$1: los demás no se mueven ($s)"; case "$S" in *CORTADO*|"") false;; esac; mira $? "$1: el nombre no sale cortado"; }
 dice() { estado; case "$S" in "«$1»"*) true;; *) false;; esac; mira $? "$2: dice «$1» | $S"; quietos "$2"; }
 vacio() { dice "" "$1"; }
