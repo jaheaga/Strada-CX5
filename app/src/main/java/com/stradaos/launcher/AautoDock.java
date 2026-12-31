@@ -40,6 +40,7 @@ final class AautoDock {
         f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (m.winReady()) m.winToggle(); else m.winPick(); } });
         f.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.winPick(); return true; } });
         aaMapLook(m.winReady() && m.winWant);
+        answers(f, m.s);
         return f;
     }
 
@@ -54,6 +55,16 @@ final class AautoDock {
     }
 
     private void aaRailName(TextView t, String name) { RailNames.fit(t, name, RailNames.SIZE * m.s * Main.FONT, (m.aautoLayout.aaRailW - 2) * m.s); }
+
+    /** Todo el botón se aclara apenas se toca, sin animación: se nota que el toque llegó. */
+    static void answers(View b, float s) {
+        android.graphics.drawable.StateListDrawable d = new android.graphics.drawable.StateListDrawable();
+        GradientDrawable on = new GradientDrawable();
+        on.setColor(Main.LIGHT ? 0x33000000 : 0x40FFFFFF);
+        on.setCornerRadius(12 * s);
+        d.addState(new int[]{android.R.attr.state_pressed}, on);
+        b.setBackground(d);
+    }
 
     /** El círculo de los botones de la barra, con su borde. */
     private GradientDrawable circle(float size) {
@@ -90,6 +101,7 @@ final class AautoDock {
         b.addView(t, new LinearLayout.LayoutParams(-1, -2));
         b.setContentDescription(I18n.t(desc));
         m.place(m.board, b, x, y, w, hh);
+        answers(b, m.s);
         return b;
     }
 
@@ -267,6 +279,7 @@ final class AautoDock {
             if (nm != null) aaRailName(nm, RailNames.of(slot[0], slot[1], m.dockList.aaDockName(slot)));
             RailNames.put(b, inner, (int) (tsz * m.s), nm);
             b.setContentDescription(m.dockList.aaDockName(slot));
+            answers(b, m.s);
             list.addView(b, new LinearLayout.LayoutParams((int) (rw * m.s), (int) (item * m.s)));
             b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.runTarget(slot[0], m.dockList.aaDockName(slot)); } });
             b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.dockList.aaDockMenu(idx, null); return true; } });
