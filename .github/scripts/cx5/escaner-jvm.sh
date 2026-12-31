@@ -8,6 +8,9 @@ sdk=${SDK_JAR:-${ANDROID_HOME:-$HOME/android-sdk}/platforms/android-35/android.j
 test -f "$sdk" && test -d "$classes" || { echo "Need API 35 and assembleDebug"; exit 1; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+json=${JSON_JAR:-$tmp/json.jar}   # org.json de verdad: el de android.jar no hace nada
+test -f "$json" || curl -sSL -o "$json" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+echo "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed  $json" | sha256sum -c - >/dev/null
 cd "$tmp"
 # el reloj de Android corre 5 veces más rápido: los 30 s de espera son 6
 cat > SystemClock.java <<'JAVA'
@@ -157,6 +160,7 @@ public class Escaner {
  public static void main(String[] args)throws Exception{
   if(args.length==0)rules();
   Context c=new Context();c.prefs=(SharedPreferences)mock(SharedPreferences.class);
+  values.put("obd_own","[{\"id\":\"a1\",\"name\":\"Caja\",\"head\":\"7E1\",\"cmd\":\"21D9\",\"eq\":\"B\",\"unit\":\"°C\",\"min\":0,\"max\":100,\"on\":true}]");
   Obd.start(c);
   ok("simulated car is live",until(8000,()->Obd.status==Obd.LIVE&&Obd.RPM.has()&&Obd.INTAKE.has()&&Obd.MAF.has()));
   values.put("obd_voice",true);Fyt.yes=true;Beep.n=0;Obd.say("prueba1",Obd.CRIT,"x");ok("not lent: a serious alert beeps",Beep.n==1);
@@ -168,11 +172,14 @@ public class Escaner {
   Thread.sleep(7500);ok("changing data stays live",Obd.status==Obd.LIVE&&Obd.RPM.has());
   Obd.COOLANT.hi1=20;Obd.COOLANT.holdS=0;ok("a real overheating alert before",until(5000,()->alert("coolant")));Thread.sleep(1500);
   Obd.LOAD.hi1=1;Obd.LOAD.holdS=3;ok("load over its limit, still waiting",until(3000,()->Obd.LOAD.badSince!=0)&&!alert("load"));Thread.sleep(700);
+  if(Own.on(c.prefs).length==0){ok("own data list is read",false);System.exit(1);}
+  Obd.Sensor own=Own.on(c.prefs)[0];ok("own data: read from another module while the engine keeps answering",until(8000,()->own.has()&&own.value==17)&&Obd.status==Obd.LIVE&&Obd.RPM.has());
+  Fyt.yes=true;Beep.n=0;own.hi1=5;own.holdS=0;ok("own data over the limit someone set: shown, without a sound",until(8000,()->alert(own.key))&&Beep.n==0);Fyt.yes=false;own.hi1=Float.NaN;
   Elm.Demo.repeat=true;Thread.sleep(1500);Obd.RPM.hi1=500;Obd.RPM.holdS=1;
   ok("the frozen reading does raise the false alarm at first",until(5000,()->alert("rpm")));
   until(9000,()->Obd.status!=Obd.LIVE);
   ok("frozen data is not shown as live",Obd.status==Obd.WAITING&&Obd.statusMsg.contains("sin datos nuevos"));
-  ok("frozen values are blank",!Obd.RPM.has()&&!Obd.VOLT.has()&&!Obd.LOAD.has()&&!Obd.INTAKE.has());
+  ok("frozen values are blank",!Obd.RPM.has()&&!Obd.VOLT.has()&&!Obd.LOAD.has()&&!Obd.INTAKE.has()&&!own.has());
   Thread.sleep(2500);double l=(Double)field("tripL"),km=(Double)field("tripKm");
   until(15000,()->logged("conectado: ")>=2);Thread.sleep(3000);
   ok("no fuel or distance added while frozen",l==(Double)field("tripL")&&km==(Double)field("tripKm"));
@@ -194,5 +201,5 @@ public class Escaner {
 }
 JAVA
 javap -p -c -cp "$classes:$sdk" com.stradaos.launcher.ViajeSeguro | grep -q 'Obd.tripSave' && echo "PASS switching off calls it" || { echo "FAIL switching off does not save the fuel"; exit 1; }
-javac -nowarn -cp "$classes:$sdk" -d . *.java 2>&1 | grep -v '^Note' || true
-java -Xmx192m -cp ".:$classes:$sdk" com.stradaos.launcher.Escaner ${SOLO_AUTO:+x}
+javac -nowarn -cp "$json:$classes:$sdk" -d . *.java 2>&1 | grep -v '^Note' || true
+java -Xmx192m -cp ".:$json:$classes:$sdk" com.stradaos.launcher.Escaner ${SOLO_AUTO:+x}

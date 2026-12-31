@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Los datos propios del escáner (StradaOS 2.61) con un escáner de mentira que recuerda cabecera y filtro: que siempre vuelva al motor, que solo
-# lea, y que las listas del Mazda se importen y den lo que dice el catálogo. Después de assembleDebug. JSON_JAR es org.json.
+# lea, y que las listas del Mazda se importen y den lo que dice el catálogo. Después de assembleDebug; CLASES, SDK_JAR y JSON_JAR, para correrlo sin Gradle.
 set -eu
 root=$(cd "${1:-.}" && pwd)
 classes=${CLASES:-$root/app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes}
 sdk=${SDK_JAR:-${ANDROID_HOME:-$HOME/android-sdk}/platforms/android-35/android.jar}
-json=${JSON_JAR:?falta JSON_JAR (org.json)}
-test -f "$sdk" && test -d "$classes" && test -f "$json" || { echo "Faltan API 35, assembleDebug o org.json"; exit 1; }
-tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT; cd "$tmp"
+test -f "$sdk" && test -d "$classes" || { echo "Faltan API 35, assembleDebug"; exit 1; }
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+json=${JSON_JAR:-$tmp/json.jar}   # org.json de verdad
+test -f "$json" || curl -sSL -o "$json" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+echo "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed  $json" | sha256sum -c - >/dev/null
+cd "$tmp"
 cat > SystemClock.java <<'JAVA'
 package android.os;
 public class SystemClock {public static volatile long skip; static final long t0=System.nanoTime(); public static long elapsedRealtime(){return skip+1000000+(System.nanoTime()-t0)/50000;}}

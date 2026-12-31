@@ -145,7 +145,7 @@ final class Own {
 
     /** «Volver a intentar» o un cambio en la lista. */
     static void retry(SharedPreferences p) {
-        deaths = 0; paused = false;
+        deaths = lostHome = 0; paused = false;
         p.edit().remove("obd_own_std").apply();
         synchronized (asks) { asks.clear(); }
     }
@@ -241,7 +241,13 @@ final class Own {
             r.why = NO_RETURN;
             return r;
         }
-        OwnPid.Reply r = elm.ask(x.header, x.cmd);
+        OwnPid.Reply r;
+        try { r = elm.ask(x.header, x.cmd); }
+        catch (Elm.NoReturn e) {   // fork: a la segunda no se insiste; el motor y sus alertas van primero
+            elm.ownStuck = true;
+            if (++lostHome >= 2) { paused = true; Obd.log("el escáner no confirma que vuelve al motor: los datos propios quedan en pausa"); }
+            throw e;
+        }
         if (!std && !elm.ownChecked && !Elm.NO_FILTER.equals(r.why)) {
             elm.ownChecked = true;
             if (!elm.cmd("0100", 5000).contains("4100")) {
@@ -254,7 +260,7 @@ final class Own {
         return r;
     }
 
-    private static int strikes;
+    private static int strikes, lostHome;
 
     // ───────────────────────── archivos de Torque Pro ─────────────────────────
 
