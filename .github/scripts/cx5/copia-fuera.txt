@@ -145,6 +145,7 @@ lastFrom
 lastM
 lastMs
 lastNew
+lastNumber
 lastTell
 lastTo
 lastTrips
@@ -156,6 +157,7 @@ phone
 pin
 play_state
 playing
+retry
 salt
 state
 trips
