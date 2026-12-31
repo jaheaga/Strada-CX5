@@ -54,6 +54,7 @@ final class ViajeSeguro implements Obd.Listener {
             MovilViajes.save();
             Prestado.save();
             m.odoSave();
+            Obd.tripSave();
             CarTrip.save(m.prefs);   // de último: es el archivo grande, y escribe también lo de arriba
         } catch (Throwable e) { Guard.log("Viaje, al apagar: " + e); }
         bye.run();

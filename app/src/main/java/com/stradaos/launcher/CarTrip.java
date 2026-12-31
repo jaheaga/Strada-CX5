@@ -52,7 +52,12 @@ final class CarTrip {
         // si el GPS siguió contando, el que faltó fue el escáner, no el carro: no hubo parada.
         // Límite conocido: con el escáner callado, lo que el GPS se mueve solo estando quieto también cuenta, y una parada larga de verdad
         // puede no empezar otro viaje
-        if (other && gap >= NEW - 60000) { m = -Math.max(0, meters - after); ms = Math.min(measured, gap); before = 0; fresh = true; }   // solo lo andado después de esa parada
+        if (other && gap >= NEW - 60000) {   // solo lo andado después de esa parada; lo de antes, a su viaje
+            float old = (float) Math.max(0, meters - after);
+            if (old > 0) { Prestado.rode(old, 0, false); if (!Prestado.on()) MovilViajes.late(old); }
+            meters -= old;
+            m = 0; ms = Math.min(measured, gap); before = 0; fresh = true;
+        }
         else if (gap >= NEW && (measured == 0 || still >= NEW)) { m = 0; ms = 0; before = 0; fresh = true; }
         else if (gap <= STOP) ms += gap;
         else if (measured > 0) ms += Math.min(measured, gap);

@@ -72,6 +72,12 @@ public class Check {
   cold(c,14*hour);step(2000);MovilViajes.rode(0,0,false,"aa",System.currentTimeMillis());step(2000);t=MovilViajes.pending("aa",true);
   ok("the next morning is another trip, and yesterday's does not change",t.length()==2&&t.getJSONObject(0).toString().equals(y.toString())&&!t.getJSONObject(1).getString("id").equals(y.getString("id"))&&t.getJSONObject(1).getDouble("km")==4.0);
   ok("the card starts from zero, as always",Math.abs(CarTrip.km()-4)<0.01);
+  // ── una parada larga con otra app delante: los metros de antes y los de después llegan juntos ──
+  c.v.clear();cold(c,-1);step(1000);MovilViajes.rode(0,0,false,"aa",System.currentTimeMillis());
+  for(int i=0;i<=12;i++){android.os.SystemClock.now+=10000;CarTrip.speed(60,android.os.SystemClock.now);}   // 2 km
+  android.os.SystemClock.now+=40*60000;for(int i=0;i<=6;i++){android.os.SystemClock.now+=10000;CarTrip.speed(60,android.os.SystemClock.now);}   // 1 km
+  CarTrip.add(prefs(c),3000);MovilViajes.rode(0,0,false,"aa",System.currentTimeMillis());t=MovilViajes.pending("aa",true);
+  ok("driving before and after a long stop, told at once: each trip gets its own, the same as the card",t.length()==2&&Math.abs(t.getJSONObject(0).getDouble("km")-3)<0.11&&Math.abs(t.getJSONObject(1).getDouble("km")-1)<0.11&&Math.abs(CarTrip.km()-1)<0.11);
   // ── el reloj corregido a mitad de viaje ──
   c.v.clear();restart(c,true);long e=1000000000000L;MovilViajes.rode(1000,60000,true,"aa",e);android.os.SystemClock.now+=600000;MovilViajes.rode(5000,600000,false,"aa",e+600000);
   for(long jump:new long[]{16L*365*24*hour,-5*hour}){e+=jump;android.os.SystemClock.now+=60000;MovilViajes.rode(1000,60000,false,"aa",e+660000);t=MovilViajes.pending("aa",true);

@@ -882,11 +882,17 @@ public class Obd {
             long now = android.os.SystemClock.elapsedRealtime();
             if (now - tripSaved > 20000 && tripLast > 0 && app != null) {
                 tripSaved = now;
-                prefs(app).edit().putFloat("obd_trip_l", (float) tripL).putFloat("obd_trip_km", (float) tripKm)
-                    .putLong("obd_trip_t", tripLast).apply();
+                tripWrite();
             }
         }
     }
+
+    private static void tripWrite() {
+        prefs(app).edit().putFloat("obd_trip_l", (float) tripL).putFloat("obd_trip_km", (float) tripKm).putLong("obd_trip_t", tripLast).apply();
+    }
+
+    /** Fork: se apaga el carro: el consumo de los últimos segundos, sin esperar los 20. A la memoria lo escribe CarTrip.save, que va después. */
+    static void tripSave() { synchronized (TRIP) { if (tripLast > 0 && app != null) tripWrite(); } }
 
     /** Fork: el dato llegó hace poco (el valor se queda puesto aunque el auto deje de mandarlo). */
     private static boolean recent(Sensor s, long ms) { return android.os.SystemClock.elapsedRealtime() - s.at < ms; }
