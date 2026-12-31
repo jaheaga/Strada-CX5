@@ -42,12 +42,13 @@ public class Datos {
   return n.equals("apply")?null:n.equals("commit")?(Object)true:p;});}
  /** El escáner: contesta según la cabecera y el filtro que tenga puestos. */
  static class Fake {
-  String head="7DF",cf="7E8",cm="7F8",fc="0"; List<String> sent=new ArrayList<>(); Set<String> dead=new HashSet<>(); int deaf; boolean noFilter; Map<String,String> car=new HashMap<>(); ByteArrayOutputStream line=new ByteArrayOutputStream(); byte[] buf={}; int at;
+  String head="7DF",cf="7E8",cm="7F8",fc="0"; List<String> sent=new ArrayList<>(); Set<String> dead=new HashSet<>(); int deaf; boolean noFilter,noFlow; Map<String,String> car=new HashMap<>(); ByteArrayOutputStream line=new ByteArrayOutputStream(); byte[] buf={}; int at;
   String answer(String c){sent.add(c);
    if(dead.contains(c)&&deaf>0){deaf--;return "";}
    if(c.startsWith("ATSH")){head=c.substring(4);return "OK";}
    if(c.startsWith("ATCF")&&!c.startsWith("ATCFC")){if(noFilter)return "?";cf=c.substring(4);return "OK";}
    if(c.startsWith("ATCM")){if(noFilter)return "?";cm=c.substring(4);return "OK";}
+   if(c.startsWith("ATFC")&&noFlow)return "?";
    if(c.startsWith("ATFCSM")){fc=c.substring(6);return "OK";}
    if(c.startsWith("AT"))return "OK";
    if(c.equals("222000")&&head.equals("726"))return fc.equals("1")?"00A\r0:622000010203\r1:04050607000000":"00A\r0:622000010203";
@@ -90,7 +91,8 @@ public class Datos {
   f=new Fake();f.noFilter=true;e=f.elm();r=e.ask("726","22402A");ok("escáner sin filtros: lo dice, sin cortar, y sigue en el motor",Elm.NO_FILTER.equals(r.why)&&f.home()&&!e.ownDied);
   f=new Fake();e=f.elm();r=e.ask("726","222000");ok("una respuesta larga llega entera y todo vuelve",r.data!=null&&r.data.length==7&&!r.cut&&f.home());
   f.dead.add("ATFCSM0");f.deaf=1;ok("ATFCSM0 sin confirmar una vez: se repite y vuelve",!cut(e,"726","222000")&&f.home());
-  f.deaf=2;ok("ATFCSM0 sin confirmar dos veces: se reconecta",cut(e,"726","222000"));
+  f.deaf=2;ok("ATFCSM0 sin confirmar dos veces: se reconecta",cut(e,"726","222000")&&e.ownDied);
+  f=new Fake();f.noFlow=true;e=f.elm();r=e.ask("726","222000");ok("escáner sin control de flujo: la respuesta sale cortada, no se corta la conexión",r.cut&&f.home()&&!e.ownDied);
   Own.save(p,new ArrayList<>(Arrays.asList(pid("7E1","221E1C","A"))));Own.reset(p);
   f=new Fake();f.car.put("7E1221E1C","62 1E 1C 04 D4");e=f.elm();android.os.SystemClock.skip+=60000;Own.step(e,p,"x");Obd.Sensor s=Own.on(p)[0];ok("el dato llega a su lugar",s.value==4);
   f.car.clear();android.os.SystemClock.skip+=40000;Own.step(e,p,"x");ok("si deja de contestar 30 s, se borra",!s.has());

@@ -43,7 +43,8 @@ public class Build {public static class VERSION {public static int SDK_INT=31;}}
 JAVA
 cat > PackageManager.java <<'JAVA'
 package android.content.pm;
-public class PackageManager {public PackageInfo getPackageInfo(String p,int f){return null;}}
+public class PackageManager {public static boolean tw=true; public static class NameNotFoundException extends Exception {}
+ public PackageInfo getPackageInfo(String p,int f)throws NameNotFoundException{if(!tw)throw new NameNotFoundException();return null;}}
 JAVA
 cat > ContentResolver.java <<'JAVA'
 package android.content;
@@ -212,6 +213,9 @@ public class Check {
  }
  // qué carro es: caja CAN, marca del VIN y lo escogido a mano. Los VIN son inventados
  static void profile()throws Exception{
+  {java.lang.reflect.Field t=CarProfile.class.getDeclaredField("topway");t.setAccessible(true);Context c=new Context();String was=android.provider.Settings.System.id;
+   t.set(null,null);boolean yes=true;for(String b:new String[]{null,"","558","12"}){android.provider.Settings.System.id=b;yes&=CarProfile.headUnit(c);}ok("the car screen is known as one even before the box answers",yes);
+   android.content.pm.PackageManager.tw=false;t.set(null,null);ok("a phone is not",!CarProfile.headUnit(c));android.content.pm.PackageManager.tw=true;t.set(null,null);android.provider.Settings.System.id=was;}
   int O=CarProfile.OTHER,M=CarProfile.CX5,L=CarProfile.LOGAN,Z=CarProfile.MAZDA_ANY,A=CarProfile.AUTO; String mz=CarProfile.MAZDA,rn=CarProfile.RENAULT,fo=CarProfile.FOREIGN;
   Object[][] table={ // caja, marca, escogido -> carro, ¿órdenes?
    {"558",null,A,M,true},{"558",mz,A,M,true},{"558",null,L,M,true},{"558",null,O,M,true},

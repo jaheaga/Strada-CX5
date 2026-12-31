@@ -21961,7 +21961,7 @@ public class Main extends Activity {
      * tres. Las pantallas de carro no traen ese sensor, aunque tengan SIM, y las tablets son más grandes.
      */
     private boolean looksLikePhone() {
-        if (CarProfile.byBox(this)) return false;   // fork: la unidad del CX-5 tiene línea telefónica, y nada debe tapar el inicio
+        if (CarProfile.headUnit(this)) return false;   // fork: la unidad tiene línea telefónica, y nada debe tapar el inicio
         try {
             if (getResources().getConfiguration().smallestScreenWidthDp >= 600) return false;
             if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) return false;

@@ -594,7 +594,11 @@ public class Elm {
 
     private OwnPid.Reply answer(String header, String c) throws IOException {
         boolean f = flow.contains(header);
-        if (f) { fc = true; cmd("ATFCSH" + header, 1500); cmd("ATFCSD300000", 1500); cmd("ATFCSM1", 1500); }
+        if (f) {
+            cmd("ATFCSH" + header, 1500);
+            cmd("ATFCSD300000", 1500);
+            if (!cmd("ATFCSM1", 1500).contains("?")) fc = true;
+        }
         return OwnPid.parse(soft(c, 3000, true), c);   // fork: el control de flujo lo devuelve «ask», y lo comprueba
     }
 

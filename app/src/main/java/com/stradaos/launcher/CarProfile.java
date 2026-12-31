@@ -111,6 +111,8 @@ final class CarProfile {
     static boolean found(Context c) { return byBox(c) || chosen(c) == AUTO && current(c) != OTHER; }
     /** Lo dice la caja: escogerlo a mano no cambia nada. */
     static boolean byBox(Context c) { return orders(c); }
+    /** Es la pantalla de un carro (Topway), aunque todavía no se sepa cuál: ni la caja sin contestar ni el VIN de otro carro lo cambian. */
+    static boolean headUnit(Context c) { box(c); return Boolean.TRUE.equals(topway); }
     /** La caja dice CX-5 y el VIN dice otra marca. */
     static boolean conflict(Context c) { return BOX_CX5.equals(box(c)) && !orders(c); }
 

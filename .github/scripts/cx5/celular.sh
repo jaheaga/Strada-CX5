@@ -3,6 +3,7 @@
 # Uso: celular.sh APK CARPETA_DE_APPS SALIDA   (las apps: build.sh CARPETA "com.zjinnova.zlink ZLINK"). Emulador limpio de 1920x720;
 # con varios, ANDROID_SERIAL dice en cuál. BORRA la app. Los celulares son inventados y los avisos, los de com.tw.bt.
 # Las capturas hay que mirarlas. Que la unidad mande de verdad el nombre y la dirección solo se ve en el carro.
+case "$(adb shell getprop ro.hardware | tr -d '\r')" in ranchu|goldfish) ;; *) echo "Esto BORRA la app: solo en un emulador"; exit 1;; esac
 APK=$1; APPS=$2; OUT=$3; mkdir -p "$OUT"; R=$OUT/resumen.txt; : > "$R"; D=$(cd "$(dirname "$0")/../../.." && pwd)
 APT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); P=$("$APT/aapt2" dump packagename "$APK"); A=$P/com.stradaos.launcher.Main
 mira() { [ "$1" = 0 ] && echo "BIEN  | $2" | tee -a "$R" || echo "FALLA | $2" | tee -a "$R"; }
