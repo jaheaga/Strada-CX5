@@ -96,6 +96,7 @@ final class Movil implements MovilConexion.Oyente, MovilConexion.Red {
 
     /** null = hecho; si no, la razón. */
     private String act(String id, String t, JSONObject d) {
+        if ("reunion".equals(t) && Prestado.on(c) && d.optBoolean("activa")) return "prestado";     // el nombre de una reunión es del dueño
         if ("reunion".equals(t)) { MovilReunion.set(c, d.optBoolean("activa"), MovilConexion.clean(d.optString("app", "")), MovilConexion.clean(d.optString("titulo", ""), 120)); return null; }
         if ("mensaje".equals(t)) return "todavia no";
         if ("archivo".equals(t)) return "apagada";     // aquí todavía no se reciben archivos

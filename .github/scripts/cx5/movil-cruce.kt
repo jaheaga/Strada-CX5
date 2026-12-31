@@ -60,7 +60,7 @@ suspend fun todo(falso: String, amb: CoroutineScope) {
     p.busca()
     ok("se emparejan y se conectan", hasta { MovilConexion.connected() == o.id && movil.central.carros.value.conectado == o.id } && MovilClaves.all(c).size == 1)
     ok("12: aquí sale el nombre del celular", MovilClaves.all(c)[0].name == "Celular de prueba")
-    movil.destinos.mandar(Destino("Sitio inventado", 4.7, -74.1, "Prueba"))
+    movil.destinos.mandar(o.id, Destino("Sitio inventado", 4.7, -74.1, "Prueba"))
     ok("destino: llega y el celular recibe el «listo»", hasta { p.oidos.any { it.startsWith("destino") && it.contains("Sitio inventado") } } && hasta { movil.destinos.pendientes.de(o.id).isEmpty() })
     val m = MovilDestino.read(JSONObject(p.oidos.first { it.startsWith("destino") }.substringAfter(' ')))
     ok("y nuestro lector lo entiende", m != null && MovilDestino.uri("com.waze", m) == "waze://?ll=4.700000,-74.100000&navigate=yes")
@@ -77,7 +77,7 @@ suspend fun todo(falso: String, amb: CoroutineScope) {
     MovilConexion.send("viaje", viaje(9.9, 9000)) { listos++ }; ok("9: el mismo viaje, ya completo, reemplaza", hasta { movil.viajes.historial.de(o.id).singleOrNull()?.km == 9.9 })
     manda("apagando", JSONObject().put("estado", estado(c))); ok("apagando", hasta { movil.estado.ultimo.de(o.id)?.apagado == true })
     movil.central.ajustar { it.con(Funcion.ARCHIVOS, true) }
-    val r = movil.archivos.mandar("../../x.apk", 3, "0") { ByteArray(3) }
+    val r = movil.archivos.mandar(o.id, "../../x.apk", 3, "0") { ByteArray(3) }
     ok("19: un archivo, por ahora «apagada»", r is Respuesta.Rechazo && r.razon == Razon.APAGADA && p.oidos.any { it.startsWith("archivo") })
 
     println("== el PIN y el préstamo, con nuestro Prestado de verdad")
@@ -100,7 +100,7 @@ suspend fun todo(falso: String, amb: CoroutineScope) {
     manda("estado", estado(c)); ok("10: se entera y vuelve a hablar", hasta { !movil.central.callado(o.id) && !movil.prestamo.estado.de(o.id).activo }); ok("y recibe su resumen", resumen())
     Prestado.start(c, null, MovilConexion.connected(), false); manda("estado", estado(c)); ok("10: lo prestaron en la pantalla: el celular se calla", hasta { movil.central.callado(o.id) })
     movil.prestamo.prestar(o.id, false); ok("17: y, como estaba emparejado desde antes, lo puede terminar", hasta { !Prestado.on(c) && !movil.central.callado(o.id) })
-    movil.destinos.mandar(Destino("Después")); ok("después de todo, un destino llega", hasta { p.oidos.any { it.contains("Después") } && movil.destinos.pendientes.de(o.id).isEmpty() })
+    movil.destinos.mandar(o.id, Destino("Después")); ok("después de todo, un destino llega", hasta { p.oidos.any { it.contains("Después") } && movil.destinos.pendientes.de(o.id).isEmpty() })
 
     MovilConexion.delete(c, o.id); ok("borrado aquí: se corta allá", hasta { movil.central.carros.value.conectado == null })
     val o2 = MovilClaves.offer(); movil.central.leerQr(MovilClaves.link(o2, "x")); p.busca(); hasta { MovilConexion.connected() == o2.id }
