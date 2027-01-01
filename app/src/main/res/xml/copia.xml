@@ -7,4 +7,5 @@
 <full-backup-content>
     <exclude domain="sharedpref" path="prestado.xml"/>
     <exclude domain="sharedpref" path="prestado.xml.bak"/>
+    <exclude domain="external" path="carplay.png"/>
 </full-backup-content>

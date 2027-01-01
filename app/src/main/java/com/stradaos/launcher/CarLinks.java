@@ -53,6 +53,7 @@ final class CarLinks {
     void stop() {
         llamadas.stop();
         m.celularBt.stop();
+        m.botonCelular.stop();
         estado.stop();
         turno.stop();
         viaje.stop();

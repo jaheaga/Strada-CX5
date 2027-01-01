@@ -38,14 +38,36 @@ final class RadioFavs {
     /** Los ajustes cambiaron por fuera (se restauró una copia). */
     static void reset() { list = null; }
 
-    /** Guarda la emisora o, si ya estaba, la quita. false = no caben más. */
-    static boolean toggle(Context c, int freq, String name) {
-        Fav f = find(c, freq);
-        if (f != null) list.remove(f);
-        else if (list.size() >= MAX) return false;
-        else if (freq > 0) list.add(new Fav(freq, name));
+    /** Una que se acaba de quitar, con el puesto que tenía. */
+    static final class Gone {
+        final int freq, at;
+        private final Fav fav;
+        Gone(Fav fav, int at) { this.fav = fav; this.freq = fav.freq; this.at = at; }
+    }
+
+    /** La pone al final. false = no caben más. */
+    static boolean add(Context c, int freq, String name) {
+        if (freq <= 0 || has(c, freq)) return true;
+        if (list.size() >= MAX) return false;
+        list.add(new Fav(freq, name));
         save(c);
         return true;
+    }
+
+    /** null si no estaba. */
+    static Gone remove(Context c, int freq) {
+        Fav f = find(c, freq);
+        if (f == null) return null;
+        Gone g = new Gone(f, list.indexOf(f));
+        list.remove(f);
+        save(c);
+        return g;
+    }
+
+    static void putBack(Context c, Gone g) {
+        if (has(c, g.freq)) return;
+        list.add(Math.min(g.at, list.size()), g.fav);
+        save(c);
     }
 
     /** El nombre completo puede llegar después de guardarla. */

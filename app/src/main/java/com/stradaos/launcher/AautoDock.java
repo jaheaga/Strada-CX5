@@ -18,7 +18,9 @@ import java.util.List;
 final class AautoDock {
     private final Main m;
 
-    AautoDock(Main m) { this.m = m; }
+    final BarraQuieta quieta;
+
+    AautoDock(Main m) { this.m = m; quieta = new BarraQuieta(m); }
 
     /** Fork: el botón del mapa, en la barra: va y vuelve entre nuestro mapa y Waze o Maps; sostenido, se elige cuál. */
     ImageView aaMapIv;
@@ -27,16 +29,18 @@ final class AautoDock {
     LinearLayout aaRailList;
     TextView aaRailClock;   // la hora de la barra de apps
 
+    private FrameLayout aaMapTile;
+    private int aaMapPx;
+
     private FrameLayout aaMapBtn(float size) {
-        FrameLayout f = aaMapHit = new FrameLayout(m), tile = new FrameLayout(m);
-        tile.setBackground(circle(size));
+        FrameLayout f = aaMapHit = new FrameLayout(m);
+        aaMapTile = new FrameLayout(m);
+        aaMapPx = (int) (size * m.s);
         aaMapIv = new ImageView(m);
         aaMapIv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams((int) (size * 0.72f * m.s), (int) (size * 0.72f * m.s));
-        ip.gravity = Gravity.CENTER;
-        tile.addView(aaMapIv, ip);
+        aaMapTile.addView(aaMapIv, BarraColor.center(aaMapPx));
         aaMapTv = m.dockLabels ? m.tv("", RailNames.SIZE, Main.SOFT, true) : null;
-        RailNames.put(f, tile, (int) (size * m.s), aaMapTv);
+        RailNames.put(f, aaMapTile, aaMapPx, aaMapTv);
         f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (m.winReady()) m.winToggle(); else m.winPick(); } });
         f.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.winPick(); return true; } });
         aaMapLook(m.winReady() && m.winWant);
@@ -49,7 +53,9 @@ final class AautoDock {
         if (aaMapIv == null) return;
         Drawable app = on || !m.winReady() ? null : m.winIcon();
         if (app != null) { aaMapIv.clearColorFilter(); aaMapIv.setImageDrawable(app); }
-        else { aaMapIv.setImageBitmap(m.asset("ic/map.png")); aaMapIv.setColorFilter(Faro.pillIcon(Main.LIGHT)); }
+        else { aaMapIv.setImageBitmap(m.asset("ic/map.png")); aaMapIv.setColorFilter(0xFFFFFFFF); }
+        aaMapTile.setBackground(app != null ? null : BarraColor.circle(BarraColor.of("mapa")));
+        aaMapIv.setLayoutParams(BarraColor.center(app != null ? aaMapPx : (int) (aaMapPx * BarraColor.GLYPH)));   // el ícono de la app va entero, sin disco
         aaMapHit.setContentDescription(app != null ? m.winLabel() : I18n.t("Mapa de StradaAuto"));
         if (aaMapTv != null) aaRailName(aaMapTv, app != null ? RailNames.app(m.winLabel()) : I18n.t("Mapa"));
     }
@@ -64,13 +70,6 @@ final class AautoDock {
         on.setCornerRadius(12 * s);
         d.addState(new int[]{android.R.attr.state_pressed}, on);
         b.setBackground(d);
-    }
-
-    /** El círculo de los botones de la barra, con su borde. */
-    private GradientDrawable circle(float size) {
-        GradientDrawable d = m.round(Aauto.soft(Main.LIGHT), size / 2f);
-        d.setStroke(Math.max(1, (int) m.s), Aauto.glassEdge(Main.LIGHT));
-        return d;
     }
 
     /** Wi-Fi y Bluetooth, en la barra o en la fila de arriba (buildAautoTop, sin barra). Un poco más juntos: la celda de statusIcon mide 36dp con icono de 20dp. */
@@ -88,28 +87,24 @@ final class AautoDock {
         btBox.setLayoutParams(btp);
     }
 
-    /** Un botón fijo de abajo con su nombre; se toca en todo el espacio. */
-    private View aaSetBtn(View icon, float size, String name, String desc, float x, float y, float w, float hh) {
-        LinearLayout b = new LinearLayout(m);
-        b.setOrientation(LinearLayout.VERTICAL);
-        b.setGravity(Gravity.CENTER);
-        b.addView(icon, new LinearLayout.LayoutParams((int) (size * m.s), (int) (size * m.s)));
-        TextView t = m.tv(name, RailNames.SIZE, Main.SOFT, true);
-        t.setGravity(Gravity.CENTER);
+    /** Uno de los tres botones que siempre están, con su nombre; se toca en todo el espacio. */
+    private void fixed(LinearLayout to, String id, float size, float high, String name, String desc, View.OnClickListener tap) {
+        FrameLayout b = new FrameLayout(m);
+        TextView t = m.tv("", RailNames.SIZE, Main.SOFT, true);
         t.setSingleLine(true);
         aaRailName(t, I18n.t(name));
-        b.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        RailNames.put(b, BarraColor.disc(m, id, size), (int) (size * m.s), t);
         b.setContentDescription(I18n.t(desc));
-        m.place(m.board, b, x, y, w, hh);
         answers(b, m.s);
-        return b;
+        b.setOnClickListener(tap);
+        to.addView(b, new LinearLayout.LayoutParams(-1, (int) (high * m.s)));
     }
 
     /**
      * Barra de apps de Aauto: rail lateral (izquierda por defecto; Ajustes → Barra de apps → «Lado de la barra
      * lateral» la mueve). Arriba, como Android Auto: la fecha (día en letras y debajo día / mes) y, en una línea,
-     * Wi-Fi y Bluetooth. Abajo: los ajustes de Strada, los de Android y el cajón de apps. Entre medias, los botones de la barra de
-     * siempre (dock_count, dock_icon_size, dock_style).
+     * Wi-Fi y Bluetooth. Debajo, centrados todos juntos (pedido del dueño, 1 ene. 2027): los botones de la
+     * persona (dock_icon_size, dock_style), el del mapa, los ajustes de Strada, los de Android y el cajón de apps.
      */
     void buildAautoDock() {
         aaMapIv = null;
@@ -195,105 +190,90 @@ final class AautoDock {
         float ik = isz == 0 ? 0.86f : isz == 2 ? 1.12f : 1f;
         final boolean appStyle = "apps".equals(m.prefs.getString("dock_style", "circle"));
 
-        // Un solo tamaño para todos: el que deja caber los de la lista y los tres fijos sin deslizar. Si ni apretados caben, la lista se desliza.
+        // Un solo tamaño para todos: el que deja caber los de la lista y los tres fijos sin deslizar, contando siempre el del celular, para
+        // que conectarlo no cambie el tamaño de los demás. Si ni apretados caben, la lista se desliza y los fijos quedan abajo
         final float cap = RailNames.cap(Main.FONT);       // el nombre bajo los tres botones fijos
-        final float end = m.aautoLayout.aaMapCard ? m.aautoLayout.aaRailEnd - 2 : m.aautoLayout.aaRailEnd, slim = Math.min(rw, Main.RAIL * 0.6f);   // la tarjeta más ancha da aire, no íconos más grandes
+        final float end = m.aautoLayout.aaMapCard ? m.aautoLayout.aaRailEnd - 2 : m.aautoLayout.aaRailEnd;
         final float nameH = m.dockLabels ? cap : 0;    // y bajo los demás, si están puestos en Ajustes
         final float two = phone ? nameH : 0;           // «Android Auto» va en dos renglones
-        final float space = end - topBound - two, want = Math.min((slim - 12) * ik, slim - 6), least = Math.min(want, m.dockLabels ? 33 : 38);
-        float gap = 10, air = m.dockLabels ? 4 : 10;
-        float tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3);
-        if (tsz < 40) { gap = 4; air = m.dockLabels ? 1 : 10; tsz = (space - cap * 3 - gap * 2 - 12 - n * (nameH + air)) / (n + 3); }
-        if (tsz < least) { gap = 10; air = 10; tsz = 40; }
-        tsz = Math.min(tsz, want);
+        final int all = n + 3;
+        final float each = (end - topBound - two - cap * 3 - nameH * n) / all, want = Math.min(50 * ik, rw - 8), least = Math.min(want, m.dockLabels ? 33 : 38);
+        float gap = 6.5f, tsz = Math.min(want, each - gap);
+        if (tsz < 44) { gap = 3; tsz = Math.min(44, Math.min(want, each - gap)); }
+        final boolean fits = tsz >= least;
+        if (!fits) { gap = 8; tsz = Math.min(want, 40); }
+        else gap = Math.min(10, each - tsz);
+        final float item = tsz + nameH + gap, setH = tsz + cap + gap;
 
-        // ── 2. ABAJO: ajustes de Strada, ajustes de Android y cajón de apps respetando el tamaño (tsz / ik) ──
-        // fork: antes un solo engranaje abría unos con un toque y los otros sostenido, y eso no se adivina (27 dic. 2026). Se distinguen
-        // por color, forma y nombre: el logo de Strada, cuadrado, y el engranaje de siempre para Android. El nombre de estos tres va siempre.
-        final float btnSz = tsz;
-        final float bottomBound = end - (btnSz * 3 + cap * 3 + gap * 2 + 12), availH = Math.max(0, bottomBound - topBound);
-        final float item = Math.max(tsz + nameH + air, Math.min(m.dockLabels ? tsz + nameH + 10 : 66, (availH - two) / Math.max(1, n)));
-
-        float setH = btnSz + cap + gap, setY = bottomBound + 4 - gap / 2;
-        ImageView strada = new ImageView(m);
-        strada.setImageBitmap(m.asset("logo.png"));
-        int edge = (int) (btnSz * 0.06f * m.s);   // el cuadrado pesa más que el círculo: un poco más chico se ven iguales
-        strada.setPadding(edge, edge, edge, edge);
-        aaSetBtn(strada, btnSz, "Strada", "Ajustes de Strada", x, setY, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openSettings(); } });
-        FrameLayout gear = m.circleIcon("settings", btnSz, btnSz * 0.72f, 0);
-        gear.setBackground(circle(btnSz));
-        aaSetBtn(gear, btnSz, "Android", "Ajustes de Android", x, setY + setH, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openSlot(4); } });
-
-        FrameLayout apps = m.circleIcon("apps", btnSz, btnSz * 0.82f, 0);
-        apps.setBackground(circle(btnSz));
-        aaSetBtn(apps, btnSz, "Apps", "Apps", x, setY + setH * 2, rw, setH).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openDrawer(); } });
-
-        // ── 3. CENTRO: Botones de apps respetando el mismo tamaño (tsz) ──
-        if (n <= 0) return;
-
-        LinearLayout list = aaRailList = new LinearLayout(m);
+        LinearLayout list = aaRailList = new LinearLayout(m), last = list;
         list.setOrientation(LinearLayout.VERTICAL);
         list.setGravity(Gravity.CENTER);
-
         for (int i = 0; i < n; i++) {
             final int idx = slots.get(i);
-            if (idx < 0) { list.addView(aaMapBtn(tsz), new LinearLayout.LayoutParams((int) (rw * m.s), (int) (item * m.s))); continue; }
-            final String[] slot = dock.get(idx);
-            String t = slot[0];
-            if (BotonCelular.ID.equals(t)) {
-                View c = m.botonCelular.build(tsz, circle(tsz));
-                c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (!m.celularBt.here()) return false; m.dockList.aaDockMenu(idx, null); return true; } });
-                list.addView(c, new LinearLayout.LayoutParams((int) (rw * m.s), (int) ((item + two) * m.s)));
-                continue;
-            }
-            Drawable appIc = t.startsWith("app:") ? m.appIcon(t.substring(4)) : appStyle ? m.fnAppIcon(t.substring(3)) : null;
-            FrameLayout b = new FrameLayout(m);
-            View inner;
-            if (appIc != null) {
-                ImageView iv = new ImageView(m);
-                iv.setImageDrawable(appIc);
-                iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-                inner = iv;
-            } else {
-                String id = t.substring(t.indexOf(':') + 1);
-                FrameLayout tile = new FrameLayout(m);
-                // fork: el mismo círculo y el mismo tamaño de ícono que el engranaje de abajo
-                tile.setBackground(circle(tsz));
-                View g;
-                float gs;
-                if ("apps".equals(id)) {
-                    g = new Faro.Icon(m, Faro.I_APPS, Faro.pillIcon(Main.LIGHT));
-                    gs = tsz * 0.72f;
-                } else {
-                    ImageView iv = m.icon(m.dockFn(id)[2], tsz * 0.72f);
-                    iv.setColorFilter(Faro.pillIcon(Main.LIGHT));
-                    g = iv;
-                    gs = tsz * 0.72f;
-                }
-                FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams((int) (gs * m.s), (int) (gs * m.s));
-                glp.gravity = Gravity.CENTER;
-                tile.addView(g, glp);
-                inner = tile;
-            }
-            TextView nm = m.dockLabels ? m.tv("", RailNames.SIZE, Main.SOFT, true) : null;
-            if (nm != null) aaRailName(nm, RailNames.of(slot[0], slot[1], m.dockList.aaDockName(slot)));
-            RailNames.put(b, inner, (int) (tsz * m.s), nm);
-            b.setContentDescription(m.dockList.aaDockName(slot));
-            answers(b, m.s);
-            list.addView(b, new LinearLayout.LayoutParams((int) (rw * m.s), (int) (item * m.s)));
-            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.runTarget(slot[0], m.dockList.aaDockName(slot)); } });
-            b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.dockList.aaDockMenu(idx, null); return true; } });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, (int) (item * m.s));
+            if (idx < 0) { list.addView(aaMapBtn(tsz), lp); continue; }
+            if (BotonCelular.ID.equals(dock.get(idx)[0])) {
+                View c = m.botonCelular.build(tsz, lp.height, (int) (two * m.s));
+                c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.dockList.aaDockMenu(idx, null); return true; } });
+                list.addView(c);
+            } else list.addView(own(dock.get(idx), idx, tsz, appStyle), lp);
         }
+        if (fits) m.place(m.board, list, x, topBound, rw, end - topBound);
+        else {
+            last = new LinearLayout(m);
+            last.setOrientation(LinearLayout.VERTICAL);
+            m.place(m.board, last, x, end - setH * 3, rw, setH * 3);
+            android.widget.ScrollView sc = new android.widget.ScrollView(m);
+            sc.setVerticalScrollBarEnabled(false);
+            sc.setVerticalFadingEdgeEnabled(true);   // se desvanece en el borde: se nota que hay más
+            sc.setFadingEdgeLength((int) (24 * m.s));
+            sc.addView(list, new FrameLayout.LayoutParams(-1, -2));
+            m.place(m.board, sc, x, topBound, rw, Math.max(0, end - setH * 3 - topBound));
+        }
+        // fork: antes un solo engranaje abría unos ajustes con un toque y los otros sostenido, y eso no se adivina (27 dic. 2026). Se
+        // distinguen por color, dibujo y nombre, que en estos tres va siempre
+        fixed(last, "strada", tsz, setH, "Strada", "Ajustes de Strada", new View.OnClickListener() { public void onClick(View v) { m.openSettings(); } });
+        fixed(last, "settings", tsz, setH, "Android", "Ajustes de Android", new View.OnClickListener() { public void onClick(View v) { m.openSlot(4); } });
+        fixed(last, "apps", tsz, setH, "Apps", "Apps", new View.OnClickListener() { public void onClick(View v) { m.openDrawer(); } });
+    }
 
-        float listH = item * n + two;
-        float startY = topBound + Math.max(0, (availH - listH) / 2f);
-        if (listH <= availH + 0.5f) { m.place(m.board, list, x, startY, rw, listH); return; }
-        android.widget.ScrollView sc = new android.widget.ScrollView(m);
-        sc.setVerticalScrollBarEnabled(false);
-        sc.setVerticalFadingEdgeEnabled(true);   // se desvanece en el borde: se nota que hay más
-        sc.setFadingEdgeLength((int) (24 * m.s));
-        sc.addView(list, new FrameLayout.LayoutParams(-1, (int) (listH * m.s)));
-        m.place(m.board, sc, x, topBound, rw, availH);
+    /** Un botón que puso la persona: una app, con su ícono, o una función, con su disco de color. */
+    private View own(final String[] slot, final int idx, float size, boolean appStyle) {
+        String t = slot[0], id = t.substring(t.indexOf(':') + 1);
+        Drawable appIc = t.startsWith("app:") ? m.appIcon(id) : appStyle ? m.fnAppIcon(id) : null;
+        View inner;
+        if (appIc != null) {
+            ImageView iv = new ImageView(m);
+            iv.setImageDrawable(appIc);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            inner = iv;
+        } else inner = BarraColor.disc(m, id, size);
+        FrameLayout b = new FrameLayout(m);
+        TextView nm = m.dockLabels ? m.tv("", RailNames.SIZE, Main.SOFT, true) : null;
+        if (nm != null) aaRailName(nm, RailNames.of(slot[0], slot[1], m.dockList.aaDockName(slot)));
+        RailNames.put(b, inner, (int) (size * m.s), nm);
+        b.setContentDescription(m.dockList.aaDockName(slot));
+        answers(b, m.s);
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.runTarget(slot[0], m.dockList.aaDockName(slot)); } });
+        b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.dockList.aaDockMenu(idx, null); return true; } });
+        return b;
+    }
+
+    /** Pruebas: a qué altura de la pantalla está el centro de cada botón, en orden, y el aire que queda arriba y abajo de la lista. */
+    String where() {
+        if (aaRailList == null) return "";
+        StringBuilder t = new StringBuilder(" botones=");
+        View first = null, end = null;
+        int[] p = new int[2];
+        for (int i = 0; i < aaRailList.getChildCount(); i++) {
+            View c = aaRailList.getChildAt(i);
+            if (c.getVisibility() != View.VISIBLE) continue;
+            c.getLocationOnScreen(p);
+            t.append(first == null ? "" : ",").append(p[1] + c.getHeight() / 2);
+            if (first == null) first = c;
+            end = c;
+        }
+        return first == null ? "" : t + " aire=" + first.getTop() + "," + (aaRailList.getHeight() - end.getBottom());
     }
 
     /** La hora de la barra. */
