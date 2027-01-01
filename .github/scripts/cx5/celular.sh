@@ -82,6 +82,8 @@ foto perilla; [ $(veces) = $V ]; mira $? "con la perilla en la barra no sale"; s
 adb shell input swipe 45 620 45 620 50; adb shell input keyevent HOME; sleep 5; B0=$(donde); Y=$(echo $B0 | awk -F, '{print $(NF-1)}'); n=$(grep -ac "START u0" "$LOG"); c=$(grep -ac "venía en camino: no cuenta" "$LOG"); adb logcat -c
 pone "Cel de Prueba" $OTRO; adb shell "am broadcast -a com.android.bt.connected >/dev/null; logcat -s StradaBarra:I | while read l; do case \"\$l\" in *'entra el celular'*) input tap 45 $Y; break;; esac; done" & T=$!; sleep 9; kill $T 2>/dev/null
 [ "$(grep -ac "venía en camino: no cuenta" "$LOG")" -gt $c ] && [ "$(grep -ac "START u0" "$LOG")" = $n ]; mira $? "un toque justo cuando se corren no abre nada"
+# sin celular, al volver a arrancar: los cinco centrados, sin hueco y sin que vuelva NavRadio+
+pone "" ""; avisa disconnected; sleep 16; B0=$(donde); adb shell am force-stop $P; adb shell am start -n "$A" >/dev/null; sleep 16; vacio "arranca sin celular"; [ "$(donde | tr ',' '\n' | wc -l)" = 5 ] && [ "$(donde)" = "$B0" ]; mira $? "arranca sin celular: los cinco en el mismo sitio"; es "Cel de Prueba" $OTRO
 # de dónde sale el logo. Nada de esto es el de verdad
 logo() { estado; [ "$(campo logo)" = "$1" ]; mira $? "$2: logo de «$1» | $(campo logo)"; }
 logo app "Android Auto, con su app"; es "Cel de Prueba" $APPLE; logo zlink "CarPlay, sin archivo"; foto logo-zlink
