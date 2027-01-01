@@ -24,6 +24,7 @@ for n in CarPlayActivity AutoActivity CarPlayAutoActivity; do prende $n; done
 toca; abre CarPlayActivity "directo" "iPhone: directo a CarPlay"; echo "$ENCIMA" | grep -q "^$Z/"; mira $? "y ahí se queda | $ENCIMA"; foto 1-carplay
 casa; adb shell dumpsys activity activities | tr -d '\r' | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -qE "$P|com.waze"; mira $? "el botón de inicio vuelve a StradaAuto"; adb shell dumpsys window windows | grep -q StradaEsquina; mira $? "y vuelve la ventana del mapa"; foto 2-vuelve
 toca; abre CarPlayActivity directo "otra vez, con esa pantalla ya abierta por detrás"; echo "$ENCIMA" | grep -q "^$Z/"; mira $? "y pasa adelante | $ENCIMA"
+casa; d=$(($(wc -l < "$LOG")+1)); adb shell "input tap $C; sleep 3; input keyevent BACK"; sleep 5; tail -n +$d "$LOG" > "$OUT/atras.txt"; [ "$(grep -a 'START u0' "$OUT/atras.txt" | grep -c "cmp=$Z/")" = 1 ] && grep -aq 'StradaAuto volvió' "$OUT/atras.txt"; mira $? "«Atrás» después de ver CarPlay vuelve a StradaAuto y no abre el menú | $(grep -ao 'StradaZlink.*' "$OUT/atras.txt" | tr '\r\n' '  ')"
 toca 5 dos; [ "$(echo $ABRIO | tr ' ' '\n' | sort -u)" = CarPlayActivity ]; mira $? "dos toques: solo CarPlay | $ABRIO | $DIJO"; echo "$ENCIMA" | grep -q "^$Z/"; mira $? "y queda abierta"
 # ZLINK recién muerto y lento, con la ventana de Waze puesta: el respaldo no pone el menú encima
 lento() { casa; adb shell dumpsys window windows | grep -q StradaEsquina; mira $? "($1) la ventana del mapa estaba puesta"; adb shell am force-stop $Z; adb shell settings put system zlink_lento 4; }
