@@ -82,6 +82,7 @@ final class Perilla {
         root.removeCallbacks(hider);
         if (!shown) return;
         shown = false;
+        hidAt = android.os.SystemClock.uptimeMillis();
         root.getViewTreeObserver().removeOnPreDrawListener(follow);
         if (ring != null) root.getOverlay().remove(ring);
     }
@@ -93,7 +94,27 @@ final class Perilla {
         public boolean onPreDraw() { if (shown) place(); return true; }
     };
 
+    private View before;             // de dónde venía la perilla
+    private long beforeAt = -60000, hidAt = -60000;
+
+    /** Hasta cuándo estuvo la perilla en algo de esa parte de la ventana (uptimeMillis). */
+    long lastIn(Rect zone) {
+        if (shown && in(cur, zone)) return android.os.SystemClock.uptimeMillis();
+        return Math.max(in(cur, zone) ? hidAt : -60000, in(before, zone) ? beforeAt : -60000);
+    }
+
+    private static boolean in(View v, Rect zone) {
+        if (v == null) return false;
+        int[] p = new int[2];
+        v.getLocationInWindow(p);
+        return zone.contains(p[0] + v.getWidth() / 2, p[1] + v.getHeight() / 2);
+    }
+
+    /** Pruebas: en qué está, con lo que lee la accesibilidad. */
+    String at() { return shown && cur != null ? String.valueOf(cur.getContentDescription()).replace(' ', '_') : ""; }
+
     private void select(View v) {
+        if (shown && cur != v) { before = cur; beforeAt = android.os.SystemClock.uptimeMillis(); }
         cur = v;
         v.requestRectangleOnScreen(new Rect(0, 0, v.getWidth(), v.getHeight()), true);
         if (!shown) {

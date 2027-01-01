@@ -1,6 +1,6 @@
 package com.stradaos.launcher;
 
-import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -12,19 +12,29 @@ import java.util.List;
 
 /**
  * Fork: un botón de la barra de Aauto que dice «Android Auto» o «CarPlay» según el celular conectado (ver CelularBt), y los dos si no se sabe
- * cuál es: no se pregunta (pedido del dueño, 30 dic. 2026). Sin celular, el puesto queda vacío y los demás botones no se mueven. Nunca
- * abre nada solo: solo con el toque.
+ * cuál es: no se pregunta (pedido del dueño, 30 dic. 2026). Nunca abre nada solo: solo con el toque.
+ *
+ * Sin celular no está, y los demás quedan centrados (pedido del dueño, 1 ene. 2027). Para que un parpadeo del Bluetooth no los mueva,
+ * entra cuando el celular lleva 2 s y sale a los 10 s de haberse ido; y nunca mientras se usa la barra (BarraQuieta).
  */
 final class BotonCelular {
     static final String ID = "fn:celular", NAME = "Android Auto o CarPlay";
     private static final String ZLINK = "com.zjinnova.zlink", MOVED = "aa_celular_puesto", RADIO = "com.navimods.radio";
 
     private final Main m;
-    private FrameLayout slot;
+    private static final long ENTER = 2000, LEAVE = 10000, RETRY = 500;
+
+    private final IconoCelular icons;
+    private FrameLayout slot, tile;
     private ImageView pic;
     private TextView label;
+    private int tilePx, oneLine, more;   // lado del dibujo, alto del botón con un renglón de nombre y lo que agrega el segundo
+    private boolean shown;               // lo que dice la barra, que va detrás de lo que dice CelularBt
+    private int kind, nextKind;
+    private boolean next;
+    private long since;                  // desde cuándo es distinto; 0: es igual
 
-    BotonCelular(Main m) { this.m = m; }
+    BotonCelular(Main m) { this.m = m; icons = new IconoCelular(m); }
 
     /** Está en la barra que se ve: al cambiar de tema, la barra vieja queda suelta. */
     boolean placed() {
@@ -37,40 +47,51 @@ final class BotonCelular {
     boolean wanted() { return placed() || canTake(); }
 
     /** La barra se va a armar otra vez. */
-    void forget() { slot = null; pic = null; label = null; }
+    void forget() { slot = null; tile = null; pic = null; label = null; icons.forget(); }
 
-    /** El puesto, con el alto de siempre: dos renglones de nombre aunque el de ahora use uno, para que nada se mueva. */
-    View build(float size, Drawable circle) {
-        FrameLayout tile = new FrameLayout(m);
+    /** El botón, con su alto puesto; quien arma la barra solo lo agrega. */
+    View build(float size, int high, int second) {
         slot = new FrameLayout(m);
-        tile.setBackground(circle);
+        tile = new FrameLayout(m);
+        tilePx = (int) (size * m.s);
+        oneLine = high;
+        more = second;
         pic = new ImageView(m);
         pic.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        pic.setColorFilter(Faro.pillIcon(Main.LIGHT));
-        int px = (int) (size * 0.72f * m.s);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(px, px);
-        lp.gravity = Gravity.CENTER;
-        tile.addView(pic, lp);
+        tile.addView(pic, BarraColor.center(tilePx));
         label = m.dockLabels ? m.tv("", RailNames.SIZE, Main.SOFT, true) : null;
-        RailNames.put(slot, tile, (int) (size * m.s), label);
-        if (label != null) { label.setSingleLine(false); label.setLines(2); label.setEllipsize(null); label.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP); }
+        RailNames.put(slot, tile, tilePx, label);
+        if (label != null) { label.setSingleLine(false); label.setEllipsize(null); label.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP); }
         AautoDock.answers(slot, m.s);
+        slot.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { open(); } });
+        slot.setLayoutParams(new LinearLayout.LayoutParams(-1, high));
         paint();
+        m.h.removeCallbacks(tick);
+        m.h.post(tick);
         m.celularBt.look();
         return slot;
     }
 
     private void paint() {
         if (slot == null) return;
-        int k = m.celularBt.kind();
-        boolean on = m.celularBt.here();
-        slot.getChildAt(0).setVisibility(on ? View.VISIBLE : View.INVISIBLE);
-        slot.setOnClickListener(!on ? null : new View.OnClickListener() { public void onClick(View v) { open(); } });
-        slot.setClickable(on);
-        slot.setContentDescription(on ? k == CelularTipo.IPHONE ? "CarPlay" : k == CelularTipo.ANDROID ? "Android Auto" : I18n.t(NAME) : null);
-        if (!on) { if (m.perilla != null) m.perilla.gone(slot); return; }
-        pic.setImageBitmap(m.asset(k == CelularTipo.IPHONE ? "ic/play_circle.png" : k == CelularTipo.ANDROID ? "ic/navigation.png" : "ic/phone_android.png"));
-        if (label != null) name(k == CelularTipo.IPHONE ? "CarPlay" : k == CelularTipo.ANDROID ? "Android\nAuto" : "Android /\nCarPlay");
+        slot.setVisibility(shown ? View.VISIBLE : View.GONE);
+        slot.setContentDescription(!shown ? null : kind == CelularTipo.IPHONE ? "CarPlay" : kind == CelularTipo.ANDROID ? "Android Auto" : I18n.t(NAME));
+        if (!shown) { if (m.perilla != null) m.perilla.gone(slot); return; }
+        android.graphics.Bitmap logo = icons.of(kind, tilePx);
+        if (logo != null) { pic.clearColorFilter(); pic.setImageBitmap(logo); }
+        else {
+            pic.setImageBitmap(m.asset(kind == CelularTipo.IPHONE ? "ic/play_circle.png" : kind == CelularTipo.ANDROID ? "ic/navigation.png" : "ic/phone_android.png"));
+            pic.setColorFilter(0xFFFFFFFF);
+        }
+        tile.setBackground(logo != null ? null : BarraColor.circle(BarraColor.of(kind == CelularTipo.IPHONE ? "carplay" : "celular")));
+        pic.setLayoutParams(BarraColor.center(logo != null ? tilePx : (int) (tilePx * BarraColor.GLYPH)));
+        boolean one = label == null || kind == CelularTipo.IPHONE;
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) slot.getLayoutParams();
+        lp.height = oneLine + (one ? 0 : more);
+        slot.setLayoutParams(lp);
+        if (label == null) return;
+        label.setLines(one ? 1 : 2);
+        name(kind == CelularTipo.IPHONE ? "CarPlay" : kind == CelularTipo.ANDROID ? "Android\nAuto" : "Android /\nCarPlay");
     }
 
     /** Con letra grande el renglón más largo no cabría y se llevaría el de abajo: se achica lo justo. */
@@ -83,7 +104,7 @@ final class BotonCelular {
     }
 
     private void open() {
-        int k = m.celularBt.kind();
+        int k = m.celularBt.here() ? m.celularBt.kind() : kind;   // recién se fue y el botón sigue: lo que dice
         boolean iphone = k == CelularTipo.IPHONE;
         // la app que la persona haya escogido manda; si no, ZLINK, la que trae la unidad, sin preguntar entre las demás
         boolean own = k != CelularTipo.UNKNOWN && m.prefs.contains(iphone ? "carplay" : "aa") || !iphone && m.prefs.contains("conn_app");
@@ -92,25 +113,47 @@ final class BotonCelular {
     }
 
     /** Se conectó, se fue, cambió o se supo qué es. */
-    void changed() { paint(); }
+    void changed() { m.h.removeCallbacks(tick); tick.run(); }
+
+    /** Pone en la barra lo que dice CelularBt cuando ya pasó su tiempo y nadie la está usando. Solo corre mientras hay algo pendiente. */
+    private final Runnable tick = new Runnable() { public void run() {
+        boolean here = m.celularBt.here();
+        int k = here ? m.celularBt.kind() : 0;
+        if (here == shown && (!here || k == kind)) { since = 0; return; }
+        long now = SystemClock.uptimeMillis();
+        if (since == 0 || here != next || k != nextKind) { since = now; next = here; nextKind = k; }
+        long left = placed() ? left(here, now - since) : 0;   // fuera de la barra no mueve nada
+        if (left > 0 || placed() && !m.aautoDock.quieta.canMove()) { m.h.postDelayed(this, left > 0 ? left : RETRY); return; }
+        since = 0;
+        shown = here;
+        if (here) kind = k;
+        if (!placed()) return;
+        paint();
+        m.aautoDock.quieta.moved();
+        android.util.Log.i("StradaBarra", shown ? "entra el celular" : "sale el celular");
+    } };
+
+    /** Lo que falta para hacerle caso a un cambio que lleva ese tiempo. */
+    static long left(boolean here, long lasted) { return Math.max(0, (here ? ENTER : LEAVE) - lasted); }
+
+    /** La actividad se acaba. */
+    void stop() { m.h.removeCallbacks(tick); }
 
     /** StradaAuto vuelve a estar a la vista. */
     void back() { if (wanted()) m.celularBt.back(); }
 
-    /** Pruebas («celular»): qué dice el botón, dónde está y dónde queda el que sigue. Ni el nombre ni la dirección del celular. */
+    /** Pruebas («boton-celular»): qué dice el botón, de dónde salió su logo y dónde está; después, los demás. Ni el nombre ni la dirección del celular. */
     void say() {
         String s = "no está en la barra";
         if (placed()) {
-            android.view.ViewGroup l = (android.view.ViewGroup) slot.getParent();
-            View next = l.getChildAt(l.indexOfChild(slot) + 1);
-            int[] p = new int[2], q = new int[2];
+            int[] p = new int[2];
             slot.getLocationOnScreen(p);
-            if (next != null) next.getLocationOnScreen(q);
             boolean cut = label != null && label.getLayout() != null && (label.getLayout().getLineCount() > 2 || label.getLayout().getHeight() > label.getHeight());
             for (int i = 0; label != null && label.getLayout() != null && i < label.getLayout().getLineCount(); i++) cut |= label.getLayout().getLineWidth(i) > label.getWidth();
-            s = "«" + (slot.isClickable() ? slot.getContentDescription() : "") + "» toque=" + (p[0] + slot.getWidth() / 2) + "," + (p[1] + slot.getHeight() / 2) + " sigue=" + q[1] + (cut ? " CORTADO" : "");
+            s = "«" + (shown ? slot.getContentDescription() : "") + "» logo=" + (shown ? icons.from : "") + " toque=" + (p[0] + slot.getWidth() / 2) + "," + (p[1] + slot.getHeight() / 2)
+                + " lado=" + tilePx + (shown && cut ? " CORTADO" : "");
         }
-        android.util.Log.i("StradaCelular", s);
+        android.util.Log.i("StradaCelular", s + m.aautoDock.where() + " perilla=" + (m.perilla == null ? "" : m.perilla.at()));
     }
 
     // ── Ajustes → Barra de apps ──

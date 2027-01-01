@@ -22,7 +22,7 @@ final class SourcePicker {
         aaSrc = null;
         if (!Tw.present) return;
         aaSrc = new LinearLayout(m);
-        GradientDrawable g = m.round(0x99181A1E, 23);
+        GradientDrawable g = m.round(0xE01A1E24, 23);
         g.setStroke(Math.max(1, (int) m.s), 0x33FFFFFF);
         aaSrc.setBackground(g);
         aaSrcBt = aaSrcChip("bluetooth", "Bluetooth");

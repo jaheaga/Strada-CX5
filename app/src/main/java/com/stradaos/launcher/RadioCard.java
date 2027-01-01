@@ -12,30 +12,32 @@ import android.widget.TextView;
 import java.util.List;
 
 /**
- * Fork: la tarjeta cuando suena la radio: el dial en grande, las favoritas como las memorias de un radio de carro, y a los
- * lados de los botones la banda y guardar. Nada depende de dejar presionado: para quitar una favorita se toca otra vez «Guardada».
+ * Fork: la tarjeta cuando suena la radio: el dial en grande, las favoritas como las memorias de un radio de carro y, arriba, junto a
+ * las fuentes, la banda y la estrella (RadioEstrella). Los botones de abajo son los de la música, en el mismo sitio. Nada depende de
+ * dejar presionado.
  * Va encima de la carátula en la tarjeta de música de Aauto (AautoMedia), que la arma; `Main` la repinta con cada cambio.
  */
 final class RadioCard {
     private final Main m;
 
-    RadioCard(Main m) { this.m = m; }
+    RadioCard(Main m) { this.m = m; star = new RadioEstrella(m); }
 
     FrameLayout aaRadio;
-    private ImageView aaRadioLogo, aaRadioStar;
-    private TextView aaRadioDial, aaRadioUnit, aaRadioName, aaRadioHint, aaRadioSave;
+    private final RadioEstrella star;
+    private ImageView aaRadioLogo;
+    private TextView aaRadioDial, aaRadioUnit, aaRadioName, aaRadioHint;
     LinearLayout aaRadioFavs;
-    private LinearLayout aaRadioBand, aaRadioKeep;
+    private LinearLayout aaRadioBand;
     private TextView aaRadioFm, aaRadioAm;
     private String aaRadioKey;
     private RadioFondo aaRadioBg;
 
-    void aaRadioBuild(FrameLayout card, float w, float hh, float p, float by, float ps, float mid) {
+    void aaRadioBuild(FrameLayout card, float w, float hh, float p) {
         aaRadio = null;
-        float sw = (w - mid) / 2f - p - 12;
-        if (!Tw.present || sw < 90 || by < 250) return;   // en una tarjeta angosta o baja no cabe: queda la de siempre
+        float bandW = 113;
+        if (!Tw.present || w < 476 || hh < 342) return;   // en una tarjeta angosta o baja no cabe: queda la de siempre
         aaRadio = new FrameLayout(m);
-        aaRadio.setBackground(aaRadioBg = new RadioFondo(m.s, by - 42));
+        aaRadio.setBackground(aaRadioBg = new RadioFondo(m.s, hh - 134));
         m.place(card, aaRadio, 0, 0, w, hh);
         float lg = 88, ly = 66, tx = p + lg + 18;
         aaRadioLogo = new ImageView(m);
@@ -73,30 +75,17 @@ final class RadioCard {
         aaRadioFavs = new LinearLayout(m);
         sc.addView(aaRadioFavs, new FrameLayout.LayoutParams(-2, -1));
         m.place(aaRadio, sc, p, fy, w - 2 * p, fh);
-        aaRadioHint = m.tv(I18n.t("Toca Guardar y esta emisora queda aquí"), 14, 0xFFB4BAC4, false);
+        aaRadioHint = m.tv(I18n.t("Toca la estrella y esta emisora queda aquí"), 14, 0xFFB4BAC4, false);
         aaRadioHint.setGravity(Gravity.CENTER_VERTICAL);
         m.place(aaRadio, aaRadioHint, p, fy, w - 2 * p, fh);
-        // a los lados de los botones
-        float sh = 46, sy = by + (ps - sh) / 2f;
+        // en el renglón de las fuentes: con la radio, el clima no va en la tarjeta y ese renglón queda arriba (AautoWx)
+        float sh = 46, sy = 8;
         aaRadioBand = new LinearLayout(m);
         aaRadioBand.setBackground(m.round(0x24FFFFFF, sh / 2f));
-        aaRadioFm = aaRadioBandBtn("FM", false, sw / 2f);
-        aaRadioAm = aaRadioBandBtn("AM", true, sw / 2f);
-        m.place(aaRadio, aaRadioBand, p, sy, sw, sh);
-        aaRadioKeep = new LinearLayout(m);
-        aaRadioKeep.setGravity(Gravity.CENTER);
-        aaRadioKeep.setBackground(m.round(0x24FFFFFF, sh / 2f));
-        aaRadioStar = m.icon("star", 20);
-        aaRadioKeep.addView(aaRadioStar, new LinearLayout.LayoutParams((int) (20 * m.s), (int) (20 * m.s)));
-        aaRadioSave = m.tv("", 12.5f, 0xFFFFFFFF, true);
-        aaRadioSave.setSingleLine(true);
-        aaRadioSave.setPadding((int) (5 * m.s), 0, 0, 0);
-        aaRadioKeep.addView(aaRadioSave);
-        aaRadioKeep.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            if (!RadioFavs.toggle(m, TwRadio.freq(), TwRadio.name())) m.toast("Ya tienes " + RadioFavs.MAX + " favoritas: quita una primero");
-            aaRadioLook();
-        } });
-        m.place(aaRadio, aaRadioKeep, w - p - sw, sy, sw, sh);
+        aaRadioFm = aaRadioBandBtn("FM", false, bandW / 2f);
+        aaRadioAm = aaRadioBandBtn("AM", true, bandW / 2f);
+        m.place(aaRadio, aaRadioBand, w - RadioEstrella.ZONE - 2 - bandW, sy, bandW, sh);
+        star.build(aaRadio, w, p);
         aaRadioKey = null;
     }
 
@@ -138,8 +127,9 @@ final class RadioCard {
             m.artistTv.setVisibility(other);
             m.aautoWx.aaWxLook();
         }
-        if (!on) return;
         int f = TwRadio.freq();
+        star.now(on ? f : 0);
+        if (!on) return;
         String dial = TwRadio.dial(f), name = TwRadio.name();
         int sp = dial.indexOf(' ');
         aaRadioDial.setText(sp > 0 ? dial.substring(0, sp) : I18n.t("Radio"));
@@ -159,10 +149,7 @@ final class RadioCard {
         aaRadioLogo.setPadding(in, in, in, in);
         aaRadioOn(aaRadioFm, !TwRadio.am(), 23);
         aaRadioOn(aaRadioAm, TwRadio.am(), 23);
-        boolean kept = RadioFavs.has(m, f);
-        aaRadioStar.setColorFilter(kept ? 0xFFFFC44D : 0xFFB4BAC4);
-        aaRadioSave.setText(I18n.t(kept ? "Guardada" : "Guardar"));
-        aaRadioKeep.setContentDescription(I18n.t(kept ? "Quitar de favoritas" : "Guardar en favoritas"));
+        star.look(RadioFavs.has(m, f));
         aaRadioHint.setVisibility(favs.isEmpty() ? View.VISIBLE : View.GONE);
         // mismos diales: se repintan los botones que ya están, para que la perilla no pierda su lugar
         boolean same = aaRadioFavs.getChildCount() == favs.size();

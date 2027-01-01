@@ -11,8 +11,9 @@ hook() { adb shell am start -n $A --es prueba "$1" >/dev/null 2>&1; sleep "${2:-
 grep() { command grep -a "$@"; }
 toca() { adb shell input tap $1 $2; sleep "${3:-2}"; }
 sim() { adb shell am broadcast -a cx5.sim --ei $1 $2 >/dev/null; sleep "${3:-1}"; }
-# los dos botones de ajustes de la barra (uiautomator no los ve: el foco lo tiene la ventana del mapa)
-STRADA="41 482"; ANDROID="41 567"
+# los botones de la barra, contados desde abajo (uiautomator no los ve: el foco lo tiene la ventana del mapa). La app dice a qué altura quedaron
+boton() { local y; adb logcat -c; hook boton-celular 2; y=$(adb logcat -d -s StradaCelular:I | tr -d '\r' | grep -o 'botones=[0-9,]*' | tail -1 | sed 's/.*=//' | awk -F, -v n=$1 '{print $(NF-n+1)}'); echo "45 ${y:-0}"; }
+barra() { ANDROID=$(boton 2); STRADA=$(boton 3); BLUETOOTH=$(boton 5); echo "barra: $BLUETOOTH · $STRADA · $ANDROID"; }
 arriba() { adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus; }
 pista() { adb logcat -c; adb shell am start -n $A --es prueba pista-visible >/dev/null 2>&1; sleep 2; adb logcat -d -s StradaPista:I | tr -d '\r' | grep -o '«.*' | tail -1; }
 ve() { local p; p=$(pista); if echo "$p" | grep -qE "$1"; then echo "BIEN  | $2 | $p"; else echo "FALLA | $2 | $p (se esperaba $1)"; fi | tee -a "$R"; }
@@ -93,15 +94,15 @@ sim fuente 8 2
 hook ventana:info 3
 adb logcat -d -s StradaVentana:I | grep -q 'estado .*abierta=true' && echo 'BIEN  | el mapa simulado abrió en su ventana' >> "$R" || echo 'FALLA | el mapa simulado no abrió en su ventana' >> "$R"
 for MODO in oscuro claro; do
-  hook tema:$MODO 7
+  hook tema:$MODO 7; barra
   foto $MODO-inicio; ve "Rikarena|LiSA|larguísimo.* suena" "$MODO: canción del celular"
   toca 1608 468; ve "pausa" "$MODO: pausa del celular"; toca 1608 468; ve "suena" "$MODO: reanuda el celular"
-  toca 1712 468; toca 1712 468; foto $MODO-titulo-largo; toca 1712 468
+  toca 1812 475; toca 1812 475; foto $MODO-titulo-largo; toca 1812 475
   toca 1433 94 6; foto $MODO-radio; ve "FM.*twr / Radio.*suena" "$MODO: la tarjeta es de la radio"
   # favoritas: en oscuro se guardan las cinco; en claro ya están
-  [ $MODO = oscuro ] && toca 1831 467 1
+  [ $MODO = oscuro ] && toca 1867 95 1
   for i in 1 2 3 4 5; do
-    toca 1712 468 8; [ $MODO = oscuro ] && [ $i -lt 5 ] && toca 1831 467 1; foto $MODO-emisora-$i 0
+    toca 1812 475 8; [ $MODO = oscuro ] && [ $i -lt 5 ] && toca 1867 95 1; foto $MODO-emisora-$i 0
     pista | grep -q '102.9 FM' && ve 'Tropicana' "$MODO: Tropicana con su nombre completo"
   done
   O=$(adb shell cat /sdcard/Android/data/$P/files/emisoras-oidas.txt 2>/dev/null | tr -d '\r'); echo "$O" | grep -q 'CARACOL' && echo "BIEN  | $MODO: anota lo que mandan las emisoras | $(echo "$O" | tr '\t\n' ' ;' | cut -c1-140)" | tee -a "$R" || echo "FALLA | $MODO: no anotó las emisoras | $O" | tee -a "$R"
@@ -159,13 +160,13 @@ for MODO in oscuro claro; do
   # el volante: a la emisora que sigue en el dial y de vuelta
   A1=$(pista); sim tecla 19 5; A2=$(pista); sim tecla 21 5; A3=$(pista)
   [ -n "$A1" ] && [ "$A1" != "$A2" ] && [ "${A1%%FM*}" = "${A3%%FM*}" ] && echo "BIEN  | $MODO: el volante busca la emisora que sigue | ${A1%%FM*} → ${A2%%FM*} → ${A3%%FM*}" | tee -a "$R" || echo "FALLA | $MODO: el volante | $A1 → $A2 → $A3" | tee -a "$R"
-  toca 1418 467 4; ve '810 AM' "$MODO: cambia a AM"; foto $MODO-am 0
+  toca 1763 95 4; ve '810 AM' "$MODO: cambia a AM"; foto $MODO-am 0
   toca 1375 303 5; ve '100.9 FM' "$MODO: de AM a una favorita de FM"
-  [ $MODO = claro ] && { toca 1831 467 2; foto $MODO-quitada 0; toca 1831 467 1; }
+  [ $MODO = claro ] && { toca 1867 95 2; foto $MODO-quitada 0; toca 1867 95 1; }
   toca 1608 468; ve "twr / Radio · pausa" "$MODO: radio en pausa"; toca 1608 468; ve "twr / Radio · suena" "$MODO: radio reanudada"
   adb shell am start -n com.navimods.radio/falso.A >/dev/null; sleep 3; adb shell input keyevent HOME; sleep 6
   foto $MODO-con-navradio; ve "FM.*twr / Radio" "$MODO: con NavRadio+ sigue siendo la emisora"
-  toca 1712 468 7; ve "FM.*twr / Radio" "$MODO: siguiente con NavRadio+"
+  toca 1812 475 7; ve "FM.*twr / Radio" "$MODO: siguiente con NavRadio+"
   adb shell am force-stop com.navimods.radio
   # una emisora que no manda su nombre: el logo sale por el dial y el lugar (Blu Radio Bogotá)
   sim dial 8990 16; foto $MODO-sin-nombre 0; ve '89.9 FM.*carátula sí' "$MODO: logo sin nombre, por dial y ubicación"

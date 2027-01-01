@@ -664,7 +664,7 @@ public class Main extends Activity {
             winTouchAt = SystemClock.elapsedRealtime();
             if (e.getAction() == MotionEvent.ACTION_UP) { h.removeCallbacks(winAgain); h.postDelayed(winAgain, 80); }
         }
-        return super.dispatchTouchEvent(e);
+        return aautoDock.quieta.touch(e) || super.dispatchTouchEvent(e);   // fork
     }
 
     private int idleColor() {

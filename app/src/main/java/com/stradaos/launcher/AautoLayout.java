@@ -104,10 +104,11 @@ final class AautoLayout {
             aaRailTop = aaRailY; aaRailEnd = aaRailY + aaRailH;
             if (aaMapCard) {
                 // fork (idea del dueño): la barra es otra tarjeta, a la altura del mapa; la hora queda afuera, en la franja de los
-                // íconos de Android. Un poco más ancha, con parte del aire que se le deja a la ventana del mapa
+                // íconos de Android. Más ancha, con el aire que se le deja a la ventana del mapa: quedan 9 entre las dos, como al otro lado
                 aaRailTop = mapY; aaRailEnd = mapY + mapH;
                 if (aaMapPad(aaRailLeft) > 5) {   // con las otras tarjetas al lado no hay de dónde
-                    aaRailW = aaDockW + 6;
+                    // en otra pantalla ese aire mide distinto: nunca se mete bajo el mapa
+                    aaRailW = aaDockW + Math.max(0, Math.min(14, aaMapPad(aaRailLeft) * main.getResources().getDisplayMetrics().density / main.s - 6));
                     aaRailX = aaRailLeft ? 3 : W0 - 3 - aaRailW;
                 }
             }
