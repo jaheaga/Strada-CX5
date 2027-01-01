@@ -1,6 +1,7 @@
 // La pantalla de StradaAuto y StradaMobile, cada una con su código de verdad. Se corre con movil-cruce.sh; todos los datos son inventados.
 // Está en este paquete para poder usar nuestras clases, que no son públicas.
 package com.stradaos.launcher
+import strada.estado.porMirar
 import android.content.Context
 import android.os.SystemClock
 import kotlinx.coroutines.*
@@ -68,6 +69,20 @@ suspend fun todo(falso: String, amb: CoroutineScope) {
     ok("música y volumen", hasta { p.oidos.any { it.startsWith("musica") && it.contains("pausa") } && p.oidos.any { it.startsWith("volumen") && it.contains("1") } })
     manda("estado", estado(c))
     ok("estado: todos los datos, y las puertas con sus códigos", hasta { movil.estado.ultimo.de(o.id)?.carro?.let { it.gasolina == 62.0 && it.autonomia == 340.0 && it.puertas == listOf("conductor", "baul") && it.mantenimientos!!.size == 1 } == true })
+    run {
+        // Con el código de MovilEstado: vencida, cerca (la marca x[4]) y lejana.
+        val due = listOf(arrayOf<Any?>(-0.1, null, "Frenos", "¡Ya toca!", false), arrayOf<Any?>(0.4, null, "Lavar el carro", "1 día", true), arrayOf<Any?>(0.9, null, "SOAT", "20 días", false))
+        fun ultimo() = movil.estado.ultimo.de(o.id)?.carro
+        manda("estado", estado(c).put("mantenimientos", MovilEstado.texts(due, false)).put("pronto", MovilEstado.texts(due, true)))
+        ok("pronto: llegan los que dice la pantalla, idénticos", hasta { ultimo()?.pronto == listOf("Frenos: ¡Ya toca!", "Lavar el carro: 1 día") } && ultimo()!!.mantenimientos!!.containsAll(ultimo()!!.pronto!!))
+        ok("pronto: manda sobre los textos", ultimo()!!.porMirar() == listOf("Frenos: ¡Ya toca!", "Lavar el carro: 1 día"))
+        manda("estado", estado(c).put("mantenimientos", MovilEstado.texts(due.takeLast(1), false)).put("pronto", MovilEstado.texts(due.takeLast(1), true)))
+        ok("pronto vacío: nada que mirar", hasta { ultimo()?.pronto == emptyList<String>() } && ultimo()!!.porMirar().isEmpty())
+        val sin = estado(c).put("pronto", JSONArray()); sin.remove("mantenimientos"); manda("estado", sin)
+        ok("pronto vacío y sin mantenimientos: no quedan los viejos", hasta { ultimo()?.mantenimientos == null })
+        manda("estado", estado(c))
+        ok("sin pronto: se leen los textos", hasta { ultimo()?.let { it.pronto == null && it.porMirar() == listOf("Cambio de aceite: 300 km") } == true })
+    }
     manda("musica", JSONObject().put("titulo", "Canción").put("artista", "Grupo").put("sonando", true)); ok("canción completa", hasta { movil.copiloto.suena.value?.titulo == "Canción" })
     manda("musica", JSONObject().put("titulo", "Emisora").put("sonando", true)); ok("11: sin artista", hasta { movil.copiloto.suena.value?.titulo == "Emisora" })
     manda("musica", JSONObject()); ok("11: no suena nada", hasta { movil.copiloto.suena.value?.titulo == null })

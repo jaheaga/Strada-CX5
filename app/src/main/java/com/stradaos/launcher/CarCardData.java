@@ -216,6 +216,7 @@ final class CarCardData {
         int n = 0;
         for (org.json.JSONObject o : m.maint()) {
             double km = o.optDouble("km", 0);
+            if (m.taskDays(o) <= 0 && !(km > 0 && m.prefs.contains("odo_base_km"))) { n++; continue; }   // va por kilómetros y no se sabe el del tablero: no hay qué contar
             boolean near = m.taskDays(o) > 0 && m.taskDaysLeft(o) <= Math.min(30, m.taskDays(o) * 0.1) || km > 0 && m.prefs.contains("odo_base_km") && m.taskKmLeft(o) < 1000;
             String t = o.optString("t", ""), name = o.optString("n", "").length() > 0 ? m.taskName(o)
                 : "insurance".equals(t) ? "SOAT" : "inspection".equals(t) ? I18n.t("Revisión técnica") : m.taskName(o);
