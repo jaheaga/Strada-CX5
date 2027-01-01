@@ -5,6 +5,7 @@
 # StradaCaller no sirve: trae un proveedor con el nombre del de StradaAuto y Android no deja tener los dos).
 # CALLER_NUEVA y CALLER_VUELTA (ej.: 40 y 41): también se sube y se devuelve StradaCaller, a la vez que la otra.
 # BOTON_VIEJA=true: la vieja ya trae el botón del celular (de la 241 en adelante).
+# De la 252 en adelante la barra es otra: entre una de antes y una de esas, los botones se ven distintos.
 # PUERTAS=true: con la voz de «Puerta o baúl abierto» prendida por la persona, que debe conservarse.
 # VUELTA es la versión vieja tal cual, con un código mayor que la nueva: la unidad es «user» y puede rechazar un código menor.
 # raiz: emulador «default»; pone ajustes de ejemplo y los compara uno por uno. usuario: emulador «google_apis_playstore», tipo user como la unidad;
@@ -88,7 +89,7 @@ Q
   adb shell am broadcast -f 32 -n com.tw.bt/falso.R -a falso.CELULAR --es n "''" --es m "''" >/dev/null; abre; foto barra-sin-celular; ok "barra: sin celular, NavRadio+ sigue" bash -c "! adb shell cat $X | grep -q fn:celular"
   adb shell am broadcast -f 32 -n com.tw.bt/falso.R -a falso.CELULAR --es n "'Galaxy de Prueba'" --es m "00:00:0C:01:02:03" >/dev/null; adb shell am broadcast -a com.android.bt.connected >/dev/null; sleep 9; foto barra-con-celular
   ok "barra: el puesto cambia a la vista" puesto barra-sin-celular barra-con-celular distinto; L=$(lista); ok "barra: con celular, el botón toma su puesto" grep -q 'app:com.navimods.radio/falso.A&quot;,&quot;&quot;,&quot;fn:celular' <<< "$L"
-  pone -r a$VUELTA; ok "barra: quedó $VUELTA" es $S $VUELTA; abre; foto barra-vuelta; if [ "${BOTON_VIEJA:-}" = true ]; then ok "barra: la versión vieja también muestra el botón" puesto barra-con-celular barra-vuelta igual; else ok "barra: la versión vieja muestra NavRadio+" puesto barra-sin-celular barra-vuelta igual; fi; ok "barra: al volver, la lista sigue igual" [ "$(lista)" = "$L" ]
+  pone -r a$VUELTA; ok "barra: quedó $VUELTA" es $S $VUELTA; abre; foto barra-vuelta; if [ "${BOTON_VIEJA:-}" = true ]; then ok "barra: la versión vieja también muestra el botón" puesto barra-con-celular barra-vuelta $([ $VIEJA -lt 252 ] && [ $NUEVA -ge 252 ] && echo distinto || echo igual); else ok "barra: la versión vieja muestra NavRadio+" puesto barra-sin-celular barra-vuelta igual; fi; ok "barra: al volver, la lista sigue igual" [ "$(lista)" = "$L" ]
   pone "-r -d" a$NUEVA; ok "barra: quedó $NUEVA otra vez" es $S $NUEVA; abre; sleep 5; foto barra-sube-otra-vez; ok "barra: y la nueva, el botón" puesto barra-con-celular barra-sube-otra-vez igual; ok "barra: y al subir otra vez" [ "$(lista)" = "$L" ]
 elif [ $MODO = raiz ]; then nota "barra: SIN PROBAR, faltan radio.apk y zlink.apk en $V"
 fi
