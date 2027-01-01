@@ -15,12 +15,14 @@ import android.util.Log;
 final class ZlinkDirecto {
     static final String PKG = "com.zjinnova.zlink";
     private static final String SCREENS = "com.zjinnova.android.zlink.features.launcher.";
-    private static final long AGAIN = 800, CHECK = 1500;
+    private static final long AGAIN = 800, CHECK = 1500, COLD = 10000;
 
     private final Main m;
     private long at = -AGAIN;
     /** hidden: StradaAuto está en pausa. left: se puso en pausa después del toque, o ya lo estaba: lo que se pidió sí venía. */
     private boolean hidden, left;
+    /** Se pidió y todavía no tapó a StradaAuto: si vuelve así, se cerró sin mostrarse. */
+    private boolean waiting;
 
     ZlinkDirecto(Main m) { this.m = m; }
 
@@ -40,6 +42,7 @@ final class ZlinkDirecto {
         say(name, direct ? "directo" : "ZLINK como siempre: " + why);
         if (!direct && !m.launchPkg(PKG)) return false;
         at = now;
+        waiting = direct;
         if (direct) m.h.postDelayed(check, CHECK);
         return true;
     }
@@ -70,21 +73,29 @@ final class ZlinkDirecto {
     void hidden(boolean yes) {
         hidden = yes;
         if (yes) left = true;
-        else if (left && SystemClock.uptimeMillis() - at < 10000) Log.i("StradaZlink", "StradaAuto volvió a los " + (SystemClock.uptimeMillis() - at) + " ms");
+        else if (left && SystemClock.uptimeMillis() - at < COLD) {
+            Log.i("StradaZlink", "StradaAuto volvió a los " + (SystemClock.uptimeMillis() - at) + " ms");
+            // ZLINK recién muerto: tardó más que CHECK y se cerró sin mostrarse
+            if (waiting && SystemClock.uptimeMillis() - at >= CHECK) { m.h.removeCallbacks(check); m.h.post(check); }
+        }
     }
 
+    /** Otra pantalla ya tapó a StradaAuto del todo: lo que se pidió se vio. */
+    void covered() { waiting = false; }
+
     /** La persona volvió al inicio: no se abre nada más. */
-    void home() { m.h.removeCallbacks(check); }
+    void home() { stop(); }
 
     /** Se pidió y StradaAuto está delante: no abrió (nunca hubo pausa) o se cerró sola (hubo pausa y volvió). Si está detrás, sea de ZLINK
      *  o de otra app a la que la persona se fue, no se abre nada; en reversa tampoco. */
     private final Runnable check = new Runnable() { public void run() {
         if (hidden || m.isFinishing() || CamaraVista.reverse() == ReversaSabida.ON) return;
+        waiting = false;
         Log.i("StradaZlink", (left ? "se cerró sola" : "no abrió") + ": ZLINK como siempre");
         m.launchPkg(PKG);
     } };
 
-    void stop() { m.h.removeCallbacks(check); }
+    void stop() { waiting = false; m.h.removeCallbacks(check); }
 
     private static void say(String name, String how) { Log.i("StradaZlink", name.substring(SCREENS.length()) + ": " + how); }
 }

@@ -143,7 +143,8 @@ final class BotonCelular {
     /** StradaAuto vuelve a estar a la vista. */
     void back() { direct.hidden(false); if (wanted()) m.celularBt.back(); }
     void away() { direct.hidden(true); }
-    void home() { direct.home(); }
+    void covered() { direct.covered(); }
+    void home(android.content.Intent i) { if (i != null && i.hasCategory(android.content.Intent.CATEGORY_HOME)) direct.home(); }
 
     /** Pruebas («boton-celular»): qué dice el botón, de dónde salió su logo y dónde está; después, los demás. Ni el nombre ni la dirección del celular. */
     void say() {

@@ -28,21 +28,23 @@ toca 5 dos; [ "$(echo $ABRIO | tr ' ' '\n' | sort -u)" = CarPlayActivity ]; mira
 # ZLINK recién muerto y lento, con la ventana de Waze puesta: el respaldo no pone el menú encima
 lento() { casa; adb shell dumpsys window windows | grep -q StradaEsquina; mira $? "($1) la ventana del mapa estaba puesta"; adb shell am force-stop $Z; adb shell settings put system zlink_lento 4; }
 lento "ZLINK lento"; toca 9; [ "$ABRIO" = CarPlayActivity ]; mira $? "ZLINK recién muerto, tarda 4 s: solo CarPlay, sin menú encima | $ABRIO | $DIJO"; echo "$ENCIMA" | grep -q "^$Z/.*CarPlay"; mira $? "y queda CarPlay delante | $ENCIMA"
-lento "toques casi juntos"; d=$(($(wc -l < "$LOG")+1)); adb shell "input tap $C & sleep 0.25; input tap $C; wait"; sleep 9; tail -n +$d "$LOG" > "$OUT/juntos.txt"; [ "$(grep -a 'START u0' "$OUT/juntos.txt" | grep -c "cmp=$Z/")" = 1 ]; mira $? "dos toques casi juntos: se pide una sola vez | $(grep -ao 'StradaZlink.*' "$OUT/juntos.txt" | tr '\r\n' '  ')"
+lento "toques casi juntos"; d=$(($(wc -l < "$LOG")+1)); adb shell "input tap $C & input tap $C; wait"; sleep 9; tail -n +$d "$LOG" > "$OUT/juntos.txt"; [ "$(grep -a 'START u0' "$OUT/juntos.txt" | grep -c "cmp=$Z/")" = 1 ]; mira $? "dos toques casi juntos: se pide una sola vez | $(grep -ao 'StradaZlink.*' "$OUT/juntos.txt" | tr '\r\n' '  ')"
 # se va a otra app, o al inicio, antes de 1,5 s
-lento "otra app"; d=$(($(wc -l < "$LOG")+1)); adb shell "input tap $C; am start -n com.navimods.radio/falso.A >/dev/null"; sleep 9; tail -n +$d "$LOG" > "$OUT/otra.txt"; [ "$(grep -a 'START u0' "$OUT/otra.txt" | grep -c "cmp=$Z/")" = 1 ]; mira $? "se fue a otra app enseguida: no se abre ZLINK después | $(grep -a 'START u0' "$OUT/otra.txt" | grep -o 'cmp=[^ ]*' | tr '\n' ' ')"
+lento "otra app"; d=$(($(wc -l < "$LOG")+1)); adb shell "input tap $C; sleep 0.4; am start -n com.navimods.radio/falso.A >/dev/null"; sleep 9; tail -n +$d "$LOG" > "$OUT/otra.txt"; [ "$(grep -a 'START u0' "$OUT/otra.txt" | grep -c "cmp=$Z/")" = 1 ]; mira $? "se fue a otra app enseguida: no se abre ZLINK después | $(grep -a 'START u0' "$OUT/otra.txt" | grep -o 'cmp=[^ ]*' | tr '\n' ' ')"
 adb shell settings put system zlink_lento 0
-casa; d=$(($(wc -l < "$LOG")+1)); adb shell "input tap $C; input keyevent HOME"; sleep 6; tail -n +$d "$LOG" > "$OUT/inicio.txt"; [ "$(grep -a 'START u0' "$OUT/inicio.txt" | grep -c "cmp=$Z/")" = 1 ]; mira $? "volvió al inicio enseguida: no se abre ZLINK después | $(grep -ao 'StradaZlink.*' "$OUT/inicio.txt" | tr '\r\n' '  ')"
 casa; es "Galaxy de prueba" ""; lugar; toca; abre AutoActivity directo "Android: directo a Android Auto"
 casa; es "Cel" DA:A1:19:0A:0B:0C; lugar; toca; abre CarPlayAutoActivity directo "sin saber cuál: la de los dos"
 apaga CarPlayAutoActivity; toca; abre ZLINK "está apagada" "se apagó después: ZLINK de siempre"; prende CarPlayAutoActivity
 adb shell am force-stop $Z; adb shell settings put system zlink_cierra 1; toca 6; abre "CarPlayAutoActivity ZLINK" "se cerró sola" "se cierra sola: abre ZLINK"; adb shell settings put system zlink_cierra 0
+lento "frío y se cierra"; adb shell settings put system zlink_cierra 1; toca 10; abre "CarPlayAutoActivity ZLINK" "se cerró sola" "ZLINK recién muerto, tarda 4 s y se cierra sin mostrarse: abre ZLINK"; adb shell settings put system zlink_cierra 0; adb shell settings put system zlink_lento 0
 adb uninstall $Z >/dev/null; adb install -r -g "$TODAS/zlink-cerradas.apk" >/dev/null; for n in CarPlayActivity AutoActivity CarPlayAutoActivity; do prende $n; done; toca; abre ZLINK "no es para otras apps" "no exported: ZLINK de siempre"
 adb uninstall $Z >/dev/null; adb install -r -g "$TODAS/zlink-no.apk" >/dev/null; toca; abre ZLINK "no existe" "un ZLINK sin esas pantallas: el de siempre"
 # lo escogido en Ajustes manda
 adb uninstall $Z >/dev/null; adb install -r -g "$APPS/$Z.apk" >/dev/null; for n in CarPlayActivity AutoActivity CarPlayAutoActivity; do prende $n; done
 casa; es "Galaxy de prueba" ""; adb shell am force-stop $P; adb exec-out run-as $P cat shared_prefs/launcher.xml | sed 's#</map>#<string name="aa">com.navimods.radio/falso.A</string></map>#' > $OUT/p.xml; adb push $OUT/p.xml /data/local/tmp/p.xml >/dev/null; adb shell run-as $P cp /data/local/tmp/p.xml shared_prefs/launcher.xml
 adb shell am start -n $A >/dev/null; sleep 16; lugar; toca; [ -z "$ABRIO$DIJO" ] && grep -aq 'START u0.*com.navimods.radio' "$OUT/toque.txt"; mira $? "la app escogida en Ajustes manda | $ENCIMA"
+adb shell run-as $P cp /data/local/tmp/l.xml shared_prefs/launcher.xml; adb shell am force-stop $P; adb shell am start -n $A >/dev/null; sleep 16; lugar
+casa; d=$(($(wc -l < "$LOG")+1)); adb shell "input tap $C; sleep 0.4; input keyevent HOME"; sleep 6; tail -n +$d "$LOG" > "$OUT/inicio.txt"; [ "$(grep -a 'START u0' "$OUT/inicio.txt" | grep -c "cmp=$Z/")" = 1 ]; mira $? "volvió al inicio enseguida: no se abre ZLINK después | $(grep -ao 'StradaZlink.*' "$OUT/inicio.txt" | tr '\r\n' '  ')"
 ! grep -a 'StradaZlink' "$LOG" | grep -qaiE 'prueba|galaxy|iphone|0A:0B'; mira $? "el registro no dice nada del celular"
 ! grep -aqE "FATAL EXCEPTION|ANR in $P" "$LOG"; mira $? "ningún cierre inesperado"
 echo "bien $(grep -c ^BIEN "$R") · fallas $(grep -c ^FALLA "$R")"

@@ -851,7 +851,7 @@ public class Main extends Activity {
     @Override
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        botonCelular.home();   // fork
+        botonCelular.home(i);   // fork
         // 2.53: el botón Inicio trae StradaOS al frente y tapa la ventana de Waze o Maps: no es que la cerraran, se vuelve a poner
         if (winShown) { winShown = false; winOver = winFloats(); h.removeCallbacks(winClosed); winSoon(300); }
         if (hlWin != null) hlWin.onHome();
@@ -7609,6 +7609,7 @@ public class Main extends Activity {
 
     @Override protected void onStop() {
         super.onStop();
+        botonCelular.covered();   // fork
         winStarted = false;
         h.removeCallbacks(barWatch);
         WinCorners.hide();
