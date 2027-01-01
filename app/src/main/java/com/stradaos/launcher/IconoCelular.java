@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.ImageDecoder;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import android.graphics.drawable.AdaptiveIconDrawable;
@@ -94,7 +95,7 @@ final class IconoCelular {
 
     private boolean fromFile;
 
-    private Bitmap file(File f) {
+    private Bitmap file(final File f) throws java.io.IOException {
         if (!f.isFile() || f.length() > MAX_BYTES) return null;
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
@@ -102,9 +103,16 @@ final class IconoCelular {
         if (!fits(f.length(), o.outWidth, o.outHeight)) return null;
         o.inJustDecodeBounds = false;
         o.inScaled = false;
-        while (Math.min(o.outWidth, o.outHeight) / (Math.max(1, o.inSampleSize) * 2) >= px * 2) o.inSampleSize = Math.max(1, o.inSampleSize) * 2;
-        Bitmap b = BitmapFactory.decodeFile(f.getPath(), o);
+        // BitmapFactory da por buena una imagen a medias; ImageDecoder no: si está dañada, falla y se usa la de ZLINK
+        Bitmap b = Main.SDK >= 28 ? whole(f) : BitmapFactory.decodeFile(f.getPath(), o);
         return b == null ? null : alone(new BitmapDrawable(m.getResources(), b));
+    }
+
+    @android.annotation.TargetApi(28)
+    private static Bitmap whole(File f) throws java.io.IOException {
+        return ImageDecoder.decodeBitmap(ImageDecoder.createSource(f), new ImageDecoder.OnHeaderDecodedListener() {
+            @Override public void onHeaderDecoded(ImageDecoder d, ImageDecoder.ImageInfo i, ImageDecoder.Source s) { d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE); }
+        });
     }
 
     private Bitmap zlink() {
