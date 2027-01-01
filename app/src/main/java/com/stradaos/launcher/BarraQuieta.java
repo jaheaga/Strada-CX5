@@ -35,7 +35,12 @@ final class BarraQuieta {
     boolean touch(MotionEvent e) {
         int k = e.getActionMasked();
         long now = SystemClock.uptimeMillis();
-        if (k == MotionEvent.ACTION_DOWN) { finger = in(e, 0); downAt = now; eat = finger && late(now - moved); if (eat) android.util.Log.i("StradaBarra", "toque que venía en camino: no cuenta"); }
+        if (k == MotionEvent.ACTION_DOWN) {
+            finger = in(e, 0);
+            downAt = now;
+            eat = finger && late(now - moved) && !m.homeBusy();   // con los Ajustes encima, la barra no es la que se toca
+            if (eat) android.util.Log.i("StradaBarra", "toque que venía en camino: no cuenta");
+        }
         else if (k == MotionEvent.ACTION_POINTER_DOWN && in(e, e.getActionIndex())) { finger = true; downAt = now; }
         boolean mine = eat;
         if (k == MotionEvent.ACTION_UP || k == MotionEvent.ACTION_CANCEL) { if (finger) last = now; finger = false; eat = false; }

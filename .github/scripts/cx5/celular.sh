@@ -67,7 +67,7 @@ adb shell am start -a android.settings.SETTINGS >/dev/null; sleep 3; pone "" "" 
 # cuándo entra y sale. «nada» mira cada segundo, N segundos, que los botones sigan donde estaban
 donde() { estado; campo botones; }
 nada() { local i a=$1 b; for i in $(seq $2); do b=$(donde); [ "$b" = "$a" ] || return 1; done; }
-llega() { local i; for i in $(seq $2); do [ "$(donde)" != "$1" ] && return 0; done; return 1; }
+llega() { local i b; for i in $(seq $2); do b=$(donde); [ -n "$b" ] && [ "$b" != "$1" ] && return 0; done; return 1; }
 es "" ""; vacio "sin celular, otra vez"; B0=$(donde)
 pone "Cel de Prueba" $OTRO; avisa connected; sleep .8; pone "" ""; avisa disconnected; nada "$B0" 6; mira $? "se conecta menos de 2 s: no entra"
 pone "Cel de Prueba" $OTRO; avisa connected; llega "$B0" 7; mira $? "conectado, entra"; sleep 4; B1=$(donde)
@@ -79,9 +79,9 @@ V=$(veces); adb shell input swipe 45 300 45 300 9000 & sleep 1; pone "Cel de Pru
 adb shell am start -n "$A" >/dev/null; sleep 5; V=$(veces); pone "" ""; avisa disconnected; for i in 1 2 3 4 5 6 7 8; do adb shell input keyevent DPAD_DOWN; sleep .3; adb shell input keyevent DPAD_UP; sleep 1.7; done
 foto perilla; [ $(veces) = $V ]; mira $? "con la perilla en la barra no sale"; sleep 14; [ $(veces) = $((V+1)) ]; mira $? "después sí"
 # el dedo ya iba en camino: se toca apenas se corren, y ese toque no abre nada
-adb shell input swipe 45 620 45 620 50; adb shell input keyevent HOME; sleep 5; B0=$(donde); Y=$(echo $B0 | awk -F, '{print $(NF-1)}'); n=$(grep -ac "START u0" "$LOG"); adb logcat -c
+adb shell input swipe 45 620 45 620 50; adb shell input keyevent HOME; sleep 5; B0=$(donde); Y=$(echo $B0 | awk -F, '{print $(NF-1)}'); n=$(grep -ac "START u0" "$LOG"); c=$(grep -ac "venía en camino: no cuenta" "$LOG"); adb logcat -c
 pone "Cel de Prueba" $OTRO; adb shell "am broadcast -a com.android.bt.connected >/dev/null; logcat -s StradaBarra:I | while read l; do case \"\$l\" in *'entra el celular'*) input tap 45 $Y; break;; esac; done" & T=$!; sleep 9; kill $T 2>/dev/null
-grep -aq "venía en camino: no cuenta" "$LOG" && [ "$(grep -ac "START u0" "$LOG")" = $n ]; mira $? "un toque justo cuando se corren no abre nada"
+[ "$(grep -ac "venía en camino: no cuenta" "$LOG")" -gt $c ] && [ "$(grep -ac "START u0" "$LOG")" = $n ]; mira $? "un toque justo cuando se corren no abre nada"
 # de dónde sale el logo. Nada de esto es el de verdad
 logo() { estado; [ "$(campo logo)" = "$1" ]; mira $? "$2: logo de «$1» | $(campo logo)"; }
 logo app "Android Auto, con su app"; es "Cel de Prueba" $APPLE; logo zlink "CarPlay, sin archivo"; foto logo-zlink
