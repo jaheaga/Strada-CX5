@@ -19,6 +19,8 @@ final class ZlinkDirecto {
 
     private final Main m;
     private long at = -AGAIN;
+    /** hidden: StradaAuto está en pausa. left: se puso en pausa después del toque, o ya lo estaba: lo que se pidió sí venía. */
+    private boolean hidden, left;
 
     ZlinkDirecto(Main m) { this.m = m; }
 
@@ -29,8 +31,9 @@ final class ZlinkDirecto {
     /** false: ZLINK no está o no abre de ninguna forma. */
     boolean open(int kind) {
         long now = SystemClock.uptimeMillis();
-        if (now - at < AGAIN) return true;   // el segundo de dos toques seguidos: ya se está abriendo
+        if (now - at < AGAIN) { Log.i("StradaZlink", "otro toque: ya se está abriendo"); return true; }
         m.h.removeCallbacks(check);
+        left = hidden;
         String name = screen(kind), why = state(name);
         if (why == null) why = start(name);
         boolean direct = why == null;
@@ -62,10 +65,22 @@ final class ZlinkDirecto {
         } catch (RuntimeException e) { return e.getClass().getSimpleName(); }
     }
 
-    /** Se pidió y StradaAuto sigue delante: no abrió, o se cerró sola. */
+    /** StradaAuto se puso en pausa o volvió. No sirve Main.resumed: con Waze en su ventana sigue en true hasta que la otra pantalla termina de
+     *  dibujarse, y ZLINK recién muerto tarda más que CHECK. La pausa, en cambio, llega apenas Android acepta abrirla. */
+    void hidden(boolean yes) {
+        hidden = yes;
+        if (yes) left = true;
+        else if (left && SystemClock.uptimeMillis() - at < 10000) Log.i("StradaZlink", "StradaAuto volvió a los " + (SystemClock.uptimeMillis() - at) + " ms");
+    }
+
+    /** La persona volvió al inicio: no se abre nada más. */
+    void home() { m.h.removeCallbacks(check); }
+
+    /** Se pidió y StradaAuto está delante: no abrió (nunca hubo pausa) o se cerró sola (hubo pausa y volvió). Si está detrás, sea de ZLINK
+     *  o de otra app a la que la persona se fue, no se abre nada; en reversa tampoco. */
     private final Runnable check = new Runnable() { public void run() {
-        if (!m.resumed || m.isFinishing()) return;
-        Log.i("StradaZlink", "no se quedó abierta: ZLINK como siempre");
+        if (hidden || m.isFinishing() || CamaraVista.reverse() == ReversaSabida.ON) return;
+        Log.i("StradaZlink", (left ? "se cerró sola" : "no abrió") + ": ZLINK como siempre");
         m.launchPkg(PKG);
     } };
 

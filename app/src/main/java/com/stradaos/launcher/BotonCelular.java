@@ -141,7 +141,9 @@ final class BotonCelular {
     void stop() { m.h.removeCallbacks(tick); direct.stop(); }
 
     /** StradaAuto vuelve a estar a la vista. */
-    void back() { if (wanted()) m.celularBt.back(); }
+    void back() { direct.hidden(false); if (wanted()) m.celularBt.back(); }
+    void away() { direct.hidden(true); }
+    void home() { direct.home(); }
 
     /** Pruebas («boton-celular»): qué dice el botón, de dónde salió su logo y dónde está; después, los demás. Ni el nombre ni la dirección del celular. */
     void say() {
