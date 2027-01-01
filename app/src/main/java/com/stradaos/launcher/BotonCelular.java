@@ -19,12 +19,13 @@ import java.util.List;
  */
 final class BotonCelular {
     static final String ID = "fn:celular", NAME = "Android Auto o CarPlay";
-    private static final String ZLINK = "com.zjinnova.zlink", MOVED = "aa_celular_puesto", RADIO = "com.navimods.radio";
+    private static final String ZLINK = ZlinkDirecto.PKG, MOVED = "aa_celular_puesto", RADIO = "com.navimods.radio";
 
     private final Main m;
     private static final long ENTER = 2000, LEAVE = 10000, RETRY = 500;
 
     private final IconoCelular icons;
+    private final ZlinkDirecto direct;
     private FrameLayout slot, tile;
     private ImageView pic;
     private TextView label;
@@ -34,7 +35,7 @@ final class BotonCelular {
     private boolean next;
     private long since;                  // desde cuándo es distinto; 0: es igual
 
-    BotonCelular(Main m) { this.m = m; icons = new IconoCelular(m); }
+    BotonCelular(Main m) { this.m = m; icons = new IconoCelular(m); direct = new ZlinkDirecto(m); }
 
     /** Está en la barra que se ve: al cambiar de tema, la barra vieja queda suelta. */
     boolean placed() {
@@ -108,7 +109,7 @@ final class BotonCelular {
         boolean iphone = k == CelularTipo.IPHONE;
         // la app que la persona haya escogido manda; si no, ZLINK, la que trae la unidad, sin preguntar entre las demás
         boolean own = k != CelularTipo.UNKNOWN && m.prefs.contains(iphone ? "carplay" : "aa") || !iphone && m.prefs.contains("conn_app");
-        if (!own && m.has(ZLINK) && m.launchPkg(ZLINK)) return;
+        if (!own && m.has(ZLINK) && direct.open(k)) return;
         m.runTarget(iphone ? "fn:carplay" : "fn:aa", iphone ? "CarPlay" : "Android Auto");
     }
 
@@ -137,7 +138,7 @@ final class BotonCelular {
     static long left(boolean here, long lasted) { return Math.max(0, (here ? ENTER : LEAVE) - lasted); }
 
     /** La actividad se acaba. */
-    void stop() { m.h.removeCallbacks(tick); }
+    void stop() { m.h.removeCallbacks(tick); direct.stop(); }
 
     /** StradaAuto vuelve a estar a la vista. */
     void back() { if (wanted()) m.celularBt.back(); }
