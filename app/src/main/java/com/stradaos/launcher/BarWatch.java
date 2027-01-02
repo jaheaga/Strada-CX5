@@ -28,9 +28,13 @@ final class BarWatch implements Runnable {
 
     /**
      * El inicio deja libre esa franja por su cuenta: solo acostado, con la barra de apps (sin ella, «Apps» y el engranaje van arriba) y
-     * con Waze o Maps elegido. En los demás, Android tiene que correrlo todo.
+     * con Waze o Maps elegido. En los demás, Android tiene que correrlo todo. Se mira cómo está la pantalla y no m.vertical, que sale
+     * del alto que esto mismo cambia: en una casi cuadrada iría y vendría sin parar.
      */
-    boolean strip() { return over() && !m.vertical && !m.noDock && m.mapAppSet(); }
+    boolean strip() {
+        return over() && m.getResources().getConfiguration().orientation != android.content.res.Configuration.ORIENTATION_PORTRAIT
+            && !m.noDock && m.mapAppSet();
+    }
 
     static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
 

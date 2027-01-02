@@ -6,6 +6,7 @@
 # CALLER_NUEVA y CALLER_VUELTA (ej.: 40 y 41): también se sube y se devuelve StradaCaller, a la vez que la otra.
 # BOTON_VIEJA=true: la vieja ya trae el botón del celular (de la 241 en adelante).
 # De la 252 en adelante la barra es otra: entre una de antes y una de esas, los botones se ven distintos.
+# VUELTA_ES=258: qué versión es la vuelta, si no es la misma de partida.
 # PUERTAS=true: con la voz de «Puerta o baúl abierto» prendida por la persona, que debe conservarse.
 # VUELTA es la versión vieja tal cual, con un código mayor que la nueva: la unidad es «user» y puede rechazar un código menor.
 # raiz: emulador «default»; pone ajustes de ejemplo y los compara uno por uno. usuario: emulador «google_apis_playstore», tipo user como la unidad;
