@@ -26,8 +26,11 @@ final class BarWatch implements Runnable {
     /** La barra de Android va encima del inicio, que ya le deja su franja (Aauto con otra app en ventana). */
     boolean over() { return Main.SDK >= 30 && m.premium && Prem.aauto() && m.barsHidden() && MapWin.possible(); }
 
-    /** El inicio deja libre esa franja por su cuenta: solo con Waze o Maps elegido. Sin él, Android tiene que correr lo demás. */
-    boolean strip() { return over() && m.mapAppSet(); }
+    /**
+     * El inicio deja libre esa franja por su cuenta: solo acostado, con la barra de apps (sin ella, «Apps» y el engranaje van arriba) y
+     * con Waze o Maps elegido. En los demás, Android tiene que correrlo todo.
+     */
+    boolean strip() { return over() && !m.vertical && !m.noDock && m.mapAppSet(); }
 
     static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
 

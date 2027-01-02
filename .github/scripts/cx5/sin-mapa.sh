@@ -18,10 +18,13 @@ anota() { local a; a=$(mide); [ -z "$2" ] || [ "$a" = "1920x$2" ] && echo "BIEN 
 otra() { adb shell am start --windowingMode 5 -n com.navimods.radio/falso.A >/dev/null 2>&1; sleep 3; local t; t=$(adb shell am stack list | tr -d '\r' | grep -m1 navimods | grep -oE 'taskId=[0-9]+' | cut -d= -f2); adb shell am task resize "$t" 300 200 900 600; sleep 2; adb shell input tap 600 450; sleep 4; }
 noche() { adb shell cmd uimode night $1 >/dev/null; sleep ${2:-9}; }
 # caso NOMBRE MAPA AJUSTES QUÉ_SE_TOCA ALTO_AL_CAMBIAR_EL_TEMA
-caso() { noche yes 2; pone "$2" "$3"; anota "$1-antes" 720; $4; anota "$1-tocada"; adb logcat -c; noche no; anota "$1-amanece" $5; adb shell input keyevent HOME; sleep 7; anota "$1-inicio" 720; }
+caso() { noche yes 2; pone "$2" "$3"; anota "$1-antes" 720; $4; anota "$1-tocada"; adb logcat -c; noche no; anota "$1-amanece" $5; cajon "$1"; adb shell input keyevent HOME; sleep 7; anota "$1-inicio" 720; }
+# el cajón abierto con la otra ventana todavía ahí: la captura se mira; el botón «Apps» es el último de la barra
+cajon() { [ "$1" = sin-barra ] && return; adb shell input tap 45 665; sleep 4; foto "$1-cajon"; adb shell input keyevent 4; sleep 3; }
 waze() { adb shell input tap 700 450; sleep 4; }
 caso sin-mapa "" "" otra 661
 caso sin-musica "$W" '<boolean name="show_player" value="false"/>' waze 720
+caso sin-barra "$W" '<string name="dock_mode">none</string>' waze 661
 caso con-waze "$W" "" waze 720
 adb logcat -d -b crash | grep -q "$P" && echo "FALLA | hubo un cierre inesperado" >> "$R" || echo "BIEN  | ningún cierre inesperado" >> "$R"
 cat "$R"; echo "bien $(grep -c ^BIEN "$R") · fallas $(grep -c ^FALLA "$R")"; ! grep -q ^FALLA "$R"
