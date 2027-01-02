@@ -2658,7 +2658,7 @@ No disponible en esta pantalla	Ezen a képernyőn nem érhető el
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Az Androidjából hiányzik a szükséges titkosítás. Android 5 vagy újabb kell
 La última vez:	Utoljára:
 Agregar un celular	Telefon hozzáadása
-Muestra un código para leerlo con la app StradaMobile	Kódot mutat, amelyet a StradaMobile alkalmazás olvas be
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	Kódot mutat a StradaMobile számára; ez az alkalmazás még nem jelent meg
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Ha eltávolítod, többé nem csatlakozhat ehhez a képernyőhöz. Az újbóli használathoz másik kódot kell beolvasni.
 Código para emparejar	Párosító kód
 1. Conecta esta pantalla al punto de acceso del celular.	1. Csatlakoztasd ezt a képernyőt a telefon hotspotjához.

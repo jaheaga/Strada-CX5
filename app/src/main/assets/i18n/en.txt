@@ -2677,7 +2677,7 @@ No disponible en esta pantalla	Not available on this screen
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Its Android lacks the encryption this needs. Android 5 or newer is required
 La última vez:	Last time:
 Agregar un celular	Add a phone
-Muestra un código para leerlo con la app StradaMobile	Shows a code to scan with the StradaMobile app
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	Shows a code to scan with StradaMobile, an app that is not published yet
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	If you remove it, it can no longer connect to this screen. To use it again you have to scan another code.
 Código para emparejar	Pairing code
 1. Conecta esta pantalla al punto de acceso del celular.	1. Connect this screen to the phone's hotspot.

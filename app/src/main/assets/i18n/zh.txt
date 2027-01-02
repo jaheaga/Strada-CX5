@@ -2673,7 +2673,7 @@ No disponible en esta pantalla	此屏幕不可用
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	其 Android 缺少所需的加密功能，需要 Android 5 或更高版本
 La última vez:	上次：
 Agregar un celular	添加手机
-Muestra un código para leerlo con la app StradaMobile	显示供 StradaMobile 应用扫描的代码
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	显示供 StradaMobile 扫描的代码，该应用尚未发布
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	移除后，它将无法再连接此屏幕。再次使用需要扫描新的代码。
 Código para emparejar	配对代码
 1. Conecta esta pantalla al punto de acceso del celular.	1. 将此屏幕连接到手机热点。

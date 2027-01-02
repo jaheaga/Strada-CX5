@@ -2676,7 +2676,7 @@ No disponible en esta pantalla	Indisponível nesta tela
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	O Android dela não tem a criptografia necessária. É preciso Android 5 ou mais novo
 La última vez:	Última vez:
 Agregar un celular	Adicionar um celular
-Muestra un código para leerlo con la app StradaMobile	Mostra um código para ler com o app StradaMobile
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	Mostra um código para ler com o StradaMobile, um app que ainda não foi publicado
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Se remover, ele não poderá mais se conectar a esta tela. Para usar de novo é preciso ler outro código.
 Código para emparejar	Código para emparelhar
 1. Conecta esta pantalla al punto de acceso del celular.	1. Conecte esta tela ao ponto de acesso do celular.

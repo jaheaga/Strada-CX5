@@ -2673,7 +2673,7 @@ No disponible en esta pantalla	Non disponibile su questo schermo
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Il suo Android non ha la cifratura necessaria. Serve Android 5 o più recente
 La última vez:	Ultima volta:
 Agregar un celular	Aggiungi un telefono
-Muestra un código para leerlo con la app StradaMobile	Mostra un codice da leggere con l'app StradaMobile
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	Mostra un codice da leggere con StradaMobile, un’app non ancora pubblicata
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Se lo rimuovi, non potrà più connettersi a questo schermo. Per riusarlo bisogna leggere un altro codice.
 Código para emparejar	Codice di abbinamento
 1. Conecta esta pantalla al punto de acceso del celular.	1. Collega questo schermo all'hotspot del telefono.

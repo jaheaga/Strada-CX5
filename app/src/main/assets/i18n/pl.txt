@@ -2652,7 +2652,7 @@ No disponible en esta pantalla	Niedostępne na tym ekranie
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Jego Android nie ma potrzebnego szyfrowania. Wymagany jest Android 5 lub nowszy
 La última vez:	Ostatnio:
 Agregar un celular	Dodaj telefon
-Muestra un código para leerlo con la app StradaMobile	Pokazuje kod do odczytania w aplikacji StradaMobile
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	Pokazuje kod do odczytania w StradaMobile, aplikacji jeszcze nieopublikowanej
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Po usunięciu nie połączy się już z tym ekranem. Aby użyć go ponownie, trzeba odczytać inny kod.
 Código para emparejar	Kod parowania
 1. Conecta esta pantalla al punto de acceso del celular.	1. Połącz ten ekran z hotspotem telefonu.

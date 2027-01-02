@@ -2674,7 +2674,7 @@ No disponible en esta pantalla	Недоступно на этом экране
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	В его Android нет нужного шифрования. Требуется Android 5 или новее
 La última vez:	Последний раз:
 Agregar un celular	Добавить телефон
-Muestra un código para leerlo con la app StradaMobile	Показывает код для приложения StradaMobile
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	Показывает код для StradaMobile — это приложение ещё не опубликовано
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Если удалить, он больше не сможет подключиться к этому экрану. Чтобы снова его использовать, нужно считать другой код.
 Código para emparejar	Код сопряжения
 1. Conecta esta pantalla al punto de acceso del celular.	1. Подключите этот экран к точке доступа телефона.

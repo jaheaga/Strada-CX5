@@ -23,7 +23,7 @@ final class MovilPage {
         for (final MovilClaves.Phone f : MovilClaves.all(m))
             m.row(c, name(f), f.id.equals(now) ? "Conectado" : I18n.t("La última vez:") + " " + DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, I18n.loc).format(new Date(f.last)), I18n.t("Quitar"),
                 new Runnable() { public void run() { remove(m, f); } });
-        m.row(c, "Agregar un celular", "Muestra un código para leerlo con la app StradaMobile", null, new Runnable() { public void run() { pair(m); } });
+        m.row(c, "Agregar un celular", "Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada", null, new Runnable() { public void run() { pair(m); } });
         // de último: aparece solo, y arriba correría los botones justo cuando se van a tocar
         if (now == null && MovilConexion.refused && !MovilClaves.all(m).isEmpty())
             m.row(c, "El celular no aceptó esta pantalla", "Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo", null, null);

@@ -2675,7 +2675,7 @@ No disponible en esta pantalla	Bu ekranda kullanılamıyor
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Android'inde gereken şifreleme yok. Android 5 veya üstü gerekir
 La última vez:	Son kez:
 Agregar un celular	Telefon ekle
-Muestra un código para leerlo con la app StradaMobile	StradaMobile uygulamasıyla okutmak için kod gösterir
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	Henüz yayımlanmamış StradaMobile uygulamasıyla okutulacak kodu gösterir
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Kaldırırsan bu ekrana artık bağlanamaz. Yeniden kullanmak için başka bir kod okutmak gerekir.
 Código para emparejar	Eşleştirme kodu
 1. Conecta esta pantalla al punto de acceso del celular.	1. Bu ekranı telefonun erişim noktasına bağla.

@@ -2677,7 +2677,7 @@ No disponible en esta pantalla	この画面では使えません
 Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	必要な暗号化がAndroidにありません。Android 5以降が必要です
 La última vez:	前回：
 Agregar un celular	スマホを追加
-Muestra un código para leerlo con la app StradaMobile	StradaMobileアプリで読み取るコードを表示します
+Muestra un código para leerlo con StradaMobile, una app que todavía no está publicada	StradaMobile（未公開のアプリ）で読み取るコードを表示します
 Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	削除すると、この画面に接続できなくなります。もう一度使うには別のコードを読み取る必要があります。
 Código para emparejar	ペアリング用コード
 1. Conecta esta pantalla al punto de acceso del celular.	1. この画面をスマホのテザリングに接続します。
