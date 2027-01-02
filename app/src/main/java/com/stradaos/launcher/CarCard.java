@@ -114,8 +114,9 @@ final class CarCard {
         boolean fits = tr.length() > 0 && wide + px(12) + trip.getPaint().measureText(tr) < room;
         set(trip, fits ? tr : "");   // lo importante es lo primero; el viaje, si cabe
         // un aviso largo se lee entero, en dos renglones, y no recortado
-        boolean big = bad && wide * 0.85f > room;
-        size(state, wide > room ? z * Math.max(0.85f, room / wide) : z);
+        boolean big = bad && wide * 0.85f > room * 0.96f;
+        float lines = big ? room * 1.75f : room * 0.96f;   // entre dos renglones se pierde algo al partir por palabras
+        size(state, wide > lines ? z * Math.max(big ? 0.75f : 0.85f, lines / wide) : z);
         if (big == two) return;
         two = big;
         state.setSingleLine(!big);
