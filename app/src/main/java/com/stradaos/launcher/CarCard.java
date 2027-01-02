@@ -51,6 +51,7 @@ final class CarCard {
     private int alarm = -1;
     private boolean two;   // el aviso ocupa varios renglones: abajo queda sitio para dos datos y los cuatro se turnan, de a dos
     private int pair;      // cuáles se ven entonces: 0, los dos primeros; 1, los otros
+    private boolean fresh; // recién entró el aviso: se empieza por los dos primeros
 
     /** s: píxeles por unidad del tablero; w y h, en unidades. */
     CarCard(FrameLayout card, float w, float h, float s, float font, boolean light, int text, int soft, String unitName) {
@@ -114,13 +115,14 @@ final class CarCard {
         float wide = p.measureText(st) + 2;
         boolean fits = tr.length() > 0 && wide + px(12) + trip.getPaint().measureText(tr) < room;
         set(trip, fits ? tr : "");   // lo importante es lo primero; el viaje, si cabe
-        // un aviso largo se lee entero, en dos renglones, y no recortado
+        // un aviso largo se lee entero, en dos o tres renglones, y no recortado
         boolean big = bad && wide * 0.85f > room * 0.96f;
         float lines = big ? room * 2.5f : room * 0.96f;   // hasta tres renglones; algo se pierde al partir por palabras
         size(state, big ? z * Math.max(0.75f, Math.min(0.92f, lines / wide)) : wide > lines ? z * Math.max(0.85f, lines / wide) : z);
         if (big == two) return;
         two = big;
         pair = 0;
+        fresh = true;
         state.setSingleLine(!big);
         state.setMaxLines(big ? 3 : 1);
         state.setEllipsize(TextUtils.TruncateAt.END);
@@ -190,7 +192,8 @@ final class CarCard {
      * los sitios que queden se turnan los demás, de a uno. turn: toca cambiar. Sin repetir ninguno.
      */
     void show(List<Item> all, boolean turn) {
-        if (two && turn) { pair ^= 1; turn = pair == 0; }   // los últimos cambian mientras no se ven: así pasan todos
+        if (two && turn && !fresh) { pair ^= 1; turn = pair == 0; }   // los últimos cambian mientras no se ven: así pasan todos
+        fresh = false;
         List<Item> fix = new ArrayList<Item>(), rest = new ArrayList<Item>();
         for (int k = 2; k >= 0; k--) for (Item i : all) if (i.level == k && fixed(i)) fix.add(i);
         for (Item i : all) if (!fixed(i)) rest.add(i);
