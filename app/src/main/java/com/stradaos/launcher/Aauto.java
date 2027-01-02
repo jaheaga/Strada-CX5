@@ -14,12 +14,11 @@ import android.view.View;
  * Tema «Aauto», de vickoc911 (PR #142 de StradaOS), traído al fork StradaAuto sobre la 2.55.1; en oscuro, con los
  * colores neutros del boceto del fork. Gratis para todos (Prem.free, sin código ni donación).
  *
- * Diseño al estilo Android Auto: fondo azul noche con una luz que sube de abajo a la izquierda hasta arriba a la
- * derecha; en el lateral (izquierda por defecto) la barra de apps: la fecha arriba (día en letras y día / mes),
+ * Diseño al estilo Android Auto: fondo liso, negro o gris claro (pedido del dueño, 1 ene. 2027), y tarjetas planas; en el lateral (izquierda por defecto) la barra de apps, sin tarjeta detrás: la fecha arriba (día en letras y día / mes),
  * Wi-Fi y Bluetooth en una línea, y abajo Ajustes y el cajón de apps; el mapa con su buscador llena el resto; y a
  * la derecha la música que suena con la carátula a todo lo ancho de la tarjeta (la hora encima y los botones del
  * reproductor clásico) y la foto del carro de «Mi vehículo» (como el tema clásico) con el velocímetro digital,
- * analógico o mixto. En el modo claro, acero con tarjetas blancas.
+ * analógico o mixto. En el modo claro, tarjetas blancas.
  *
  * Reusa las piezas de Faro (tarjetas, íconos de trazo, línea de tiempo, buscador del mapa): Faro pregunta a
  * {@link Prem#aauto()} para devolver los colores de Aauto.
@@ -30,15 +29,17 @@ final class Aauto {
     static final String ID = "aauto";
 
     // ── colores (oscuro / claro) ──
-    static int base(boolean l) { return l ? 0xFFE7EDF5 : 0xFF0B0F14; }
-    /** Relleno de las tarjetas: negro al 35 % sobre el fondo azul en oscuro, blanco en claro. */
-    static int glass(boolean l) { return l ? 0xF5FFFFFF : 0xFF171D25; }
+    static int base(boolean l) { return l ? 0xFFE2E7ED : 0xFF000000; }
+    /** La esquina de todas las tarjetas, igual a la del mapa, en unidades del tablero. */
+    static final float R = 20;
+    /** Relleno de las tarjetas: lisas, gris neutro sobre negro o blanco sobre gris claro. */
+    static int glass(boolean l) { return l ? 0xFFFFFFFF : 0xFF1E2023; }
     static int glassEdge(boolean l) { return l ? 0xFFCCCCCC : 0x14FFFFFF; }
     static int pill(boolean l) { return l ? 0xF2FFFFFF : 0x66000000; }
     static int pillEdge(boolean l) { return l ? 0xFFE0E0E0 : 0x1AFFFFFF; }
     static int pillIcon(boolean l) { return l ? 0xFF1C1E23 : 0xFFE8ECF1; }
     static int soft(boolean l) { return l ? 0x0F000000 : 0x14FFFFFF; }
-    static int tile(boolean l) { return l ? 0xFFFFFFFF : 0xFF1F2731; }
+    static int tile(boolean l) { return l ? 0xFFFFFFFF : 0xFF2D3035; }
     static int track(boolean l) { return l ? 0xFFD8DBE0 : 0x33FFFFFF; }
     /** Acento: el botón de reproducir y los detalles. */
     static int accent(boolean l) { return l ? 0xFF1A5FD0 : 0xFF8AB4F8; }
@@ -47,26 +48,8 @@ final class Aauto {
 
     // ── fondo ──
 
-    /**
-     * Degradado de azul noche: abajo a la izquierda casi negro (navy) subiendo hasta un azul acero arriba a la
-     * derecha, con un resplandor suave en la esquina superior derecha. En claro, la versión invertida en blanco.
-     * Se pinta una vez a media resolución.
-     */
-
-     static void paint(Canvas c, float w, float h, boolean light, int accent) {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
-        p.setShader(new LinearGradient(0, h, w, 0,
-            light ? new int[]{0xFFB7C9DE, 0xFFDDE8F3, 0xFFF7FAFD} : new int[]{0xFF0B0F14, 0xFF0B0F14, 0xFF121922},
-            new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, w, h, p);
-        float gr = Math.min(w, h) * 0.8f;
-        p.setShader(new RadialGradient(w * 0.86f, h * 0.08f, gr,
-            new int[]{Aurora.a(light ? 0xFFFFFFFF : 0xFF6C93C4, light ? 0.50f : 0.06f),
-                Aurora.a(light ? 0xFFFFFFFF : 0xFF6C93C4, light ? 0.18f : 0.02f), 0},
-            new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, w, h, p);
-        p.setShader(null);
-    }
+    /** Liso, como Android Auto: las tarjetas se separan solas del fondo. */
+    static void paint(Canvas c, float w, float h, boolean light, int accent) { c.drawColor(base(light)); }
 
 /*    static void paint(Canvas c, float w, float h, boolean light, int accent) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
@@ -195,7 +178,6 @@ final class Aauto {
         /** Barra lateral: la fecha arriba (día en letras y día / mes), Wi-Fi y Bluetooth en una línea, los
          *  botones de apps y, abajo, Ajustes y el cajón de apps. */
         private void rail(Canvas c, float l, float t, float rt, float b, float crad, float u) {
-            card(c, l, t, rt, b, crad);
             float cx = (l + rt) / 2, rh = b - t;
             float bw = (rt - l) * 0.52f;
             rr(c, cx - bw / 2, t + rh * 0.05f, cx + bw / 2, t + rh * 0.05f + rh * 0.022f, rh * 0.011f, Aurora.a(pillIcon(light), 0.6f));

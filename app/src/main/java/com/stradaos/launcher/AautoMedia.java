@@ -35,7 +35,7 @@ final class AautoMedia {
 
         // Estilo 2 + modo claro: la tarjeta usa el fondo del tema (sin cristal ni borde) para integrarse con el resto
         if (Main.LIGHT && style == 1) {
-            card.setBackground(m.round(Aauto.base(Main.LIGHT), 18));
+            card.setBackground(m.round(Aauto.base(Main.LIGHT), Aauto.R));
         }
 
         float p = 16;
@@ -50,11 +50,12 @@ final class AautoMedia {
         m.playerArt = new PlayerArt(m, m.s, m.asset("ic/music_note.png"));
         if (full) {
             // ── Estilo actual: carátula a todo lo ancho de la tarjeta ──
-            m.playerArt.setFill(Main.LIGHT ? 0xFF3A3F47 : 0x26FFFFFF, 18 * m.s);   // en claro iba de gris claro a negro de golpe
+            m.playerArt.setFill(Main.LIGHT ? 0xFF3A3F47 : 0x26FFFFFF, Aauto.R * m.s);   // en claro iba de gris claro a negro de golpe
             m.place(card, m.playerArt, 0, 0, w, hh);
             View scrim = new View(m);
-            scrim.setBackground(VeloCaratula.of(18 * m.s, trackY * m.s, m.s));
+            scrim.setBackground(VeloCaratula.of(Aauto.R * m.s, trackY * m.s, m.s));
             m.place(card, scrim, 0, 0, w, hh);
+            m.aautoVacio.build(card, scrim, w, trackY);
         } else {
             // ── Estilo 2: carátula en disco (como Sport Cockpit). Anclado abajo a la línea de los textos, crece hacia arriba y hacia los
             // lados (no hacia abajo); el borde superior se detiene justo debajo del botón de clima, casi tocándolo. Se añade antes que el
@@ -242,6 +243,7 @@ final class AautoMedia {
         card.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.showPlayerDiag(); return true; } });
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openMusicApp(); } });
         m.sourcePicker.aaSrcBuild(card, p);
+        m.aautoVacio.buttons(full, prev, prevIv, play, next, nextIv);
         m.renderTrack();
     }
 

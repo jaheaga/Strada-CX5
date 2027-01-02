@@ -7829,7 +7829,7 @@ public class Main extends Activity {
         if (premium && Prem.aauto()) aautoWx.aaWinLook(on, mapCardView);
         barWatch.run();
         winBtnLook(ready, on);
-        if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical && !TwSource.reverse()) WinCorners.show(this, winSent, 18 * s, premBg, Aauto.base(LIGHT));
+        if (winShown && winStarted && winTheme() && Prem.aauto() && !vertical && !TwSource.reverse()) WinCorners.show(this, winSent, Aauto.R * s, premBg, Aauto.base(LIGHT));
         else WinCorners.hide();
     }
 
@@ -17036,6 +17036,7 @@ public class Main extends Activity {
             if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
             crPlaying();
         }
+        aautoVacio.look(curTitle == null && curArtist == null);   // fork
         radioCard.aaRadioLook();
     }
 
@@ -18875,6 +18876,7 @@ public class Main extends Activity {
     final AautoLayout aautoLayout = new AautoLayout(this);
     final AautoDock aautoDock = new AautoDock(this);
     final AautoMedia aautoMedia = new AautoMedia(this);
+    final AautoVacio aautoVacio = new AautoVacio(this);
     final AautoCar aautoCar = new AautoCar(this);
     final AautoWx aautoWx = new AautoWx(this);
     final AautoPerilla aautoPerilla = new AautoPerilla(this);

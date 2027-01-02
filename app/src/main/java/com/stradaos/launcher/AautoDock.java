@@ -101,7 +101,7 @@ final class AautoDock {
     }
 
     /**
-     * Barra de apps de Aauto: rail lateral (izquierda por defecto; Ajustes → Barra de apps → «Lado de la barra
+     * Barra de apps de Aauto, sin tarjeta detrás (pedido del dueño, 1 ene. 2027): rail lateral (izquierda por defecto; Ajustes → Barra de apps → «Lado de la barra
      * lateral» la mueve). Arriba, como Android Auto: la fecha (día en letras y debajo día / mes) y, en una línea,
      * Wi-Fi y Bluetooth. Debajo, centrados todos juntos (pedido del dueño, 1 ene. 2027): los botones de la
      * persona (dock_icon_size, dock_style), el del mapa, los ajustes de Strada, los de Android y el cajón de apps.
@@ -114,8 +114,7 @@ final class AautoDock {
         float rw = m.aautoLayout.aaRailW;
         float x = m.aautoLayout.aaRailX;
         float y = m.aautoLayout.aaRailY;
-        AautoCard.aautoCard(m, x, m.aautoLayout.aaRailTop, rw, m.aautoLayout.aaRailEnd - m.aautoLayout.aaRailTop);
-        final float dateY = m.aautoLayout.aaMapCard ? m.aautoLayout.aaRailTop + 7 : y + 38;   // lo primero dentro de la tarjeta; sin la app del mapa, la hora también va adentro
+        final float dateY = m.aautoLayout.aaMapCard ? m.aautoLayout.aaRailTop + 7 : y + 38;   // a la altura del mapa; sin la app del mapa, arriba va la hora
 
         // ── 1. ARRIBA: Hora (estilo Android Auto), fecha en 2 líneas e iconos de estado ──
         // fork: un texto normal que pone updateClock (TextClock es de Android 4.2 y no seguía el ajuste de 12 o 24 horas)

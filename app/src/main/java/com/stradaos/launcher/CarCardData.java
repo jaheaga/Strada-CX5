@@ -78,7 +78,7 @@ final class CarCardData {
         float km = CarTrip.km();
         int min = CarTrip.minutes();
         if (km >= 0.5f && can) tr = fmtTrip(km) + " · " + hours(min);
-        aaCarCard.head(st, level, level > 0 && st.length() > 34 ? "" : tr);   // un aviso largo usa todo el renglón
+        aaCarCard.head(st, level, aaHeadBusy, tr);
         return used == null || "motor".equals(used.key) || "fuel".equals(used.key) ? null : used;   // la temperatura conserva su cuadro
     }
 
