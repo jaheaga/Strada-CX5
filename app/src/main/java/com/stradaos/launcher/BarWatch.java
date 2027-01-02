@@ -11,7 +11,7 @@ final class BarWatch implements Runnable {
 
     private static final long SETTLE = 700, SETTLE_MAP = 4000;
     private long backAt = -SETTLE;
-    private boolean watching, wasOver;
+    private boolean watching, wasStrip;
 
     /** StradaOS vuelve a estar a la vista. */
     void back() { backAt = SystemClock.elapsedRealtime(); run(); }
@@ -25,6 +25,9 @@ final class BarWatch implements Runnable {
 
     /** La barra de Android va encima del inicio, que ya le deja su franja (Aauto con otra app en ventana). */
     boolean over() { return Main.SDK >= 30 && m.premium && Prem.aauto() && m.barsHidden() && MapWin.possible(); }
+
+    /** El inicio deja libre esa franja por su cuenta: solo con Waze o Maps elegido. Sin él, Android tiene que correr lo demás. */
+    boolean strip() { return over() && m.mapAppSet(); }
 
     static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
 
@@ -48,7 +51,8 @@ final class BarWatch implements Runnable {
         m.h.removeCallbacks(this);
         drawer();
         boolean over = over();
-        if (over != wasOver) { wasOver = over; if (watching) m.getWindow().getDecorView().requestApplyInsets(); }   // otro tema: Android vuelve a repartir
+        boolean strip = strip();
+        if (strip != wasStrip) { wasStrip = strip; if (watching) m.getWindow().getDecorView().requestApplyInsets(); }   // otro tema u otro mapa: Android vuelve a repartir
         // cambió el modo claro u oscuro
         if (((m.getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) m.hideBars();
         // se sigue mirando mientras StradaOS esté a la vista: al despertar la unidad o cerrar un aviso, la barra vuelve sin avisar

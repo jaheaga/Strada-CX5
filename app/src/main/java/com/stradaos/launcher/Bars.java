@@ -36,13 +36,13 @@ class Bars {
     /**
      * Fork: «b» se entera apenas Android muestra o quita una barra, antes de dibujar. Con otra app en ventana, Android muestra su
      * barra a la fuerza y a quien pidió pantalla completa le quita ese alto; cuándo lo hace depende del toque: tocar el mapa y que
-     * cambiara el tema, o Inicio, dejaba todo más abajo y más pequeño (1 ene. 2027). Aauto ya deja libre esa franja: no se le quita.
+     * cambiara el tema, o Inicio, dejaba todo más abajo y más pequeño (1 ene. 2027). Aauto con Waze o Maps ya deja libre esa franja: no se le quita.
      */
     static void watch(Window w, final BarWatch b) {
         w.getDecorView().setOnApplyWindowInsetsListener(new android.view.View.OnApplyWindowInsetsListener() {
             public WindowInsets onApplyWindowInsets(android.view.View v, WindowInsets in) {
                 b.onBars();
-                return v.onApplyWindowInsets(!b.over() ? in : new WindowInsets.Builder(in)
+                return v.onApplyWindowInsets(!b.strip() ? in : new WindowInsets.Builder(in)
                         .setInsets(WindowInsets.Type.statusBars(), android.graphics.Insets.NONE).build());
             }
         });
