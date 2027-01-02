@@ -14,7 +14,7 @@ import android.view.View;
  * Tema «Aauto», de vickoc911 (PR #142 de StradaOS), traído al fork StradaAuto sobre la 2.55.1; en oscuro, con los
  * colores neutros del boceto del fork. Gratis para todos (Prem.free, sin código ni donación).
  *
- * Diseño al estilo Android Auto: fondo liso, negro o gris claro (pedido del dueño, 1 ene. 2027), y tarjetas planas; en el lateral (izquierda por defecto) la barra de apps, sin tarjeta detrás: la fecha arriba (día en letras y día / mes),
+ * Diseño plano: fondo liso, negro o gris claro (pedido del dueño, 1 ene. 2027), y tarjetas planas; en el lateral (izquierda por defecto) la barra de apps, sin tarjeta detrás: la fecha arriba (día en letras y día / mes),
  * Wi-Fi y Bluetooth en una línea, y abajo Ajustes y el cajón de apps; el mapa con su buscador llena el resto; y a
  * la derecha la música que suena con la carátula a todo lo ancho de la tarjeta (la hora encima y los botones del
  * reproductor clásico) y la foto del carro de «Mi vehículo» (como el tema clásico) con el velocímetro digital,
@@ -48,7 +48,7 @@ final class Aauto {
 
     // ── fondo ──
 
-    /** Liso, como Android Auto: las tarjetas se separan solas del fondo. */
+    /** Liso: las tarjetas se separan solas del fondo. */
     static void paint(Canvas c, float w, float h, boolean light, int accent) { c.drawColor(base(light)); }
 
 /*    static void paint(Canvas c, float w, float h, boolean light, int accent) {
