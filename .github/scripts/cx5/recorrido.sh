@@ -3,6 +3,8 @@
 # Uso: recorrido.sh APK CARPETA_DE_APPS SALIDA
 adb wait-for-device; . "$(dirname "$0")/solo-emulador.sh"
 APK=$1; APPS=$2; OUT=$3; mkdir -p "$OUT"; R=$OUT/resumen.txt; : > "$R"
+# carpeta de esta corrida: con varias a la vez, una en /tmp le cambiaba a otra el lugar del GPS (1 ene. 2027)
+PROPIA=$(mktemp -d); cp "$(dirname "$0")/movil-falso.py" "$PROPIA/"; trap 'rm -rf "$PROPIA"' EXIT
 P=com.stradacx5.launcher.debug; A=$P/com.stradaos.launcher.Main; N=0
 espera() { adb wait-for-device; for i in $(seq 1 80); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 8; }
 foto() { sleep "${2:-1}"; N=$((N+1)); adb exec-out screencap -p > "$OUT/$(printf %02d $N)-$1.png"; echo "== $1"; }
@@ -70,21 +72,21 @@ adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 adb shell cmd notification allow_listener $P/com.stradaos.launcher.MediaListener
 adb shell settings put system MCUID 558
 adb shell cmd package set-home-activity $A >/dev/null
-printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="setup_done" value="true"/><boolean name="cover_online" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><int name="cx5_fuel" value="1"/></map>\n' > /tmp/launcher.xml
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><boolean name="setup_done" value="true"/><boolean name="cover_online" value="true"/><string name="premium_theme">aauto</string><string name="map_home">com.waze</string><string name="theme">dark</string><string name="lang">es</string><int name="cx5_fuel" value="1"/></map>\n' > $PROPIA/launcher.xml
 # vencimientos y un viaje a medias, para la tarjeta del carro (nombres largos y uno por vencer, inventados)
-python3 - <<'PY'
-import time,json
+python3 - "$PROPIA/launcher.xml" <<'PY'
+import sys,time,json
 from xml.sax.saxutils import escape
 now=int(time.time()*1000); d=86400000
 m=[{"t":"insurance","km":0,"mo":12,"ld":now-20*d},{"t":"inspection","km":0,"mo":12,"ld":now-295*d},{"t":"x","n":"Seguro todo riesgo del carro","km":0,"mo":12,"ld":now-340*d}]
 x='<string name="maint">'+escape(json.dumps(m))+'</string><boolean name="oil_on" value="true"/><float name="odo_base_km" value="50000"/><float name="oil_last_km" value="43500"/><float name="oil_interval_km" value="10000"/>'
 x+='<float name="car_trip_m" value="12400"/><long name="car_trip_ms" value="1500000"/><long name="car_trip_at" value="%d"/>'%now
-s=open('/tmp/launcher.xml').read(); open('/tmp/launcher.xml','w').write(s.replace('</map>',x+'</map>'))
+s=open(sys.argv[1]).read(); open(sys.argv[1],'w').write(s.replace('</map>',x+'</map>'))
 PY
-adb push /tmp/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
+adb push $PROPIA/launcher.xml /data/local/tmp/launcher.xml >/dev/null; adb shell chmod 644 /data/local/tmp/launcher.xml
 adb shell run-as $P sh -c "'mkdir -p shared_prefs; cp /data/local/tmp/launcher.xml shared_prefs/launcher.xml'"
-echo "-74.08 4.65" > /tmp/lugar
-( while true; do adb emu geo fix $(cat /tmp/lugar) >/dev/null 2>&1; sleep 3; done ) & GEO=$!
+echo "-74.08 4.65" > $PROPIA/lugar
+( while true; do adb emu geo fix $(cat $PROPIA/lugar) >/dev/null 2>&1; sleep 3; done ) & GEO=$!
 adb logcat -v time -s StradaVentana:I StradaMusica:I TwSource:V TwRadio:V RadioLogo:V Cx5Car:V TWSIM:I AndroidRuntime:E > "$OUT/registro.txt" & LOG=$!
 
 adb shell am start -n com.google.android.apps.youtube.music/falso.A >/dev/null; sleep 2
@@ -175,10 +177,10 @@ for MODO in oscuro claro; do
     # todas las de Bogotá, para mirar logos y colores; y las de Zipaquirá estando allá (la app mira dónde está cada minuto)
     for d in 8890 8990 9040 9090 9190 9240 9290 9340 9390 9490 9590 9690 9740 9790 9850 9910 9990 10040 10090 10190 10290 10390 10440 10490 10540 10590 10690 10790; do sim dial $d 2; foto logo-$d 0; done
     ve '107.9 FM.*Minuto de Dios.*carátula sí' "la lista de Bogotá pone nombre y logo"
-    echo "-74.00 5.02" > /tmp/lugar; sleep 66
+    echo "-74.00 5.02" > $PROPIA/lugar; sleep 66
     for d in 10740 9630 10340 10640 9950 8830; do sim dial $d 2; foto zipa-$d 0; done; sim dial 10740 2; ve '107.4 FM.*Catedral.*carátula sí' "en Zipaquirá, 107.4 es Catedral Stereo"
-    echo "-74.22 4.58" > /tmp/lugar; sleep 66; sim dial 9000 2; sim dial 10740 2; ve '107.4 FM.*Radio Rumbo' "en Soacha, 107.4 es Radio Rumbo"
-    echo "-74.08 4.65" > /tmp/lugar
+    echo "-74.22 4.58" > $PROPIA/lugar; sleep 66; sim dial 9000 2; sim dial 10740 2; ve '107.4 FM.*Radio Rumbo' "en Soacha, 107.4 es Radio Rumbo"
+    echo "-74.08 4.65" > $PROPIA/lugar
   fi
   # la tercera fuente: una app de la pantalla
   adb shell am broadcast -a falso.app --ei suena 1 >/dev/null; sleep 4; foto $MODO-app 0; ve 'Vale la Pena.*suena' "$MODO: la app de la pantalla en la tarjeta"

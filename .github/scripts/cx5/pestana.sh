@@ -5,14 +5,14 @@ hook pref:link_on=true 2; hook pref:link_handle=true 2; hook pref:link_tab_mig= 
 arranca() { adb shell am force-stop $P; sleep 1; hook vistas-en:960,300 14; adb shell input keyevent HOME; sleep 5; }
 # espera a que la app conteste: con otra app delante tarda más
 bajo() { local i; adb logcat -c; hook "vistas-en:$1,$2" 0; for i in $(seq 1 30); do adb logcat -d -s StradaVistas:I | grep -q DecorView && break; sleep 0.3; done; sleep 0.3; adb logcat -d -s StradaVistas:I | tr -d '\r'; }
-borde() { local y n=0 mal=""; for y in $(seq 70 30 700); do for x in 2 30; do n=$((n+1)); bajo $x $y > /tmp/borde.txt; grep -q DecorView /tmp/borde.txt || mal="$mal $x,$y:sin-dato"; grep -qE 'Handle|PhonePanel' /tmp/borde.txt && mal="$mal $x,$y"; done; done
+borde() { local y n=0 mal=""; for y in $(seq 70 30 700); do for x in 2 30; do n=$((n+1)); bajo $x $y > $PROPIA/borde.txt; grep -q DecorView $PROPIA/borde.txt || mal="$mal $x,$y:sin-dato"; grep -qE 'Handle|PhonePanel' $PROPIA/borde.txt && mal="$mal $x,$y"; done; done
   if [ -z "$mal" ]; then echo "BIEN  | $1 | $n puntos libres"; else echo "FALLA | $1 | tapados:$mal"; fi | tee -a "$R"; }
 arranca; foto pestana-inicio 0
 borde "sin pestaña sobre la barra"
 # un toque cerca del borde en cada botón: nunca sale el panel del celular
 for B in Radio:205 Bluetooth:289 Mapa:373 Strada:482 Android:567 Apps:651; do
-  toca 14 ${B#*:} 4; F=$(arriba | sed 's/.*u0 //; s/}.*//'); bajo 960 300 > /tmp/panel.txt; foto pestana-${B%:*} 0
-  if ! grep -q DecorView /tmp/panel.txt; then echo "FALLA | tocar ${B%:*} en el borde | no se pudo mirar la pantalla"; elif grep -q 'PhonePanel' /tmp/panel.txt; then echo "FALLA | tocar ${B%:*} en el borde | salió el panel del celular"; else echo "BIEN  | tocar ${B%:*} en el borde no abre el panel del celular | $F"; fi | tee -a "$R"
+  toca 14 ${B#*:} 4; F=$(arriba | sed 's/.*u0 //; s/}.*//'); bajo 960 300 > $PROPIA/panel.txt; foto pestana-${B%:*} 0
+  if ! grep -q DecorView $PROPIA/panel.txt; then echo "FALLA | tocar ${B%:*} en el borde | no se pudo mirar la pantalla"; elif grep -q 'PhonePanel' $PROPIA/panel.txt; then echo "FALLA | tocar ${B%:*} en el borde | salió el panel del celular"; else echo "BIEN  | tocar ${B%:*} en el borde no abre el panel del celular | $F"; fi | tee -a "$R"
   hook celular-cerrar 1; adb shell input keyevent HOME; sleep 4
 done
 hook diseno:letra-3 7; adb shell input keyevent HOME; sleep 4; foto pestana-letra 0; borde "con la letra más grande, sin pestaña sobre la barra"; hook diseno:letra-1 7

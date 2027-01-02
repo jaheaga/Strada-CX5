@@ -1,6 +1,6 @@
 # StradaMobile: lo que pide el celular y lo que le cuenta la pantalla. Usa las funciones de movil.sh; todo es inventado.
-dile() { : > /tmp/antes; wc -l < "$OUT/movil.txt" > /tmp/antes; echo "$1" >&7; sleep "${2:-3}"; }
-oyo() { tail -n +$(($(cat /tmp/antes)+1)) "$OUT/movil.txt" | grep -qE "$1"; }
+dile() { : > $PROPIA/antes; wc -l < "$OUT/movil.txt" > $PROPIA/antes; echo "$1" >&7; sleep "${2:-3}"; }
+oyo() { tail -n +$(($(cat $PROPIA/antes)+1)) "$OUT/movil.txt" | grep -qE "$1"; }
 pidio() { adb logcat -d -s TWSIM:I | tr -d '\r' | grep -qF "destino $1"; }
 sim puertas 0; empareja dos "Celular de prueba"; hook ajustes:0 4
 # la reversa: sabida N = 0 nadie ha dicho nada
@@ -57,5 +57,5 @@ hook prestado:andar 2; dile 'prestado {"si":false}' 8; foto movil-devuelto 0; oy
 dile 'prestado {"si":true}' 6; oyo 'oye listo'; mira $? "la segunda vez sirve el PIN guardado"; hook ajustes:1 3; texto "Terminar con el PIN" 3; for k in 2 4 6 8 0 OK; do texto $k 0; done; sleep 6; foto movil-con-pin 0; pagina "lo que prestó el celular también termina con el PIN" "Mientras estuvo prestado"; texto Listo 2
 ! grep 24680 "$OUT/registro.txt" && ! adb shell run-as $P cat files/fallos.txt 2>/dev/null | grep 24680 && ! adb shell run-as $P cat shared_prefs/prestado.xml | grep 24680; mira $? "el PIN no queda escrito en la pantalla"
 ! tail -n +$((ORD+1)) "$OUT/registro.txt" | grep 'al carro' | grep -qv 'al carro 0x83'; mira $? "nada de esto le mandó una orden al carro"
-pkill -f movil-falso.py; exec 7>&-; sleep 3; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[0, , \]'; mira $? "al irse el celular se borra la reunión"
+pkill -f "$PROPIA/movil-falso.py"; exec 7>&-; sleep 3; adb logcat -c; hook movil-info 2; adb logcat -d -s StradaMovil:I | grep -q 'reunión \[0, , \]'; mira $? "al irse el celular se borra la reunión"
 hook ajustes:6 3; adb shell input swipe 1100 600 1100 100 500; sleep 2; texto "Celular de prueba" 3; texto Quitar 4; adb shell am force-stop $P; adb shell run-as $P rm shared_prefs/prestado.xml; hook ajustes:0 12; vivo "funciones de StradaMobile"
