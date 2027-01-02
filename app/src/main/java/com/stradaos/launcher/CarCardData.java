@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Fork: qué se muestra en la tarjeta del carro del tema Aauto: el renglón de arriba, los datos de los cuadros y cuándo se refrescan.
+ * Fork: qué se muestra en la tarjeta del carro del tema Aauto: el renglón de arriba, los cuatro datos y cuándo se refrescan.
  * El dibujo está en CarCard. Vive con la pantalla: `Main` arma la tarjeta y arranca o para el refresco.
  */
 final class CarCardData {
@@ -46,9 +46,9 @@ final class CarCardData {
         List<CarCard.Item> all = aaItems();
         CarCard.Item top = aaHead(all, aaTurn);
         if (top != null) all.remove(top);   // ya se lee arriba
-        // los que ya casi vencen avisan arriba; si ahí hay algo mal, se turnan en los cuadros
+        // los que ya casi vencen avisan arriba; si ahí hay algo mal, se turnan abajo
         if (!aaHeadBusy) for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).key.startsWith("maint!")) all.remove(i);
-        // con pocos datos (sin escáner) quedaría un cuadro vacío
+        // con pocos datos (sin escáner) quedaría un hueco
         if (all.size() < CarCard.TILES && MazdaCar.live(0x02) && MazdaCar.doors >= 0) aaAdd(all, "doors", "Puertas", (MazdaCar.doors & MazdaCar.ANY) == 0 ? "Cerradas" : "Abiertas", 0);
         aaCarCard.show(all, turn && (rotate || aaHeadBusy));   // con algo mal arriba, los vencimientos solo caben por turnos abajo
     }
@@ -56,7 +56,7 @@ final class CarCardData {
     /** El renglón de arriba: lo que está mal se queda hasta que se resuelva; si no, se turnan «Todo en orden» y lo que está por vencer; a la derecha, el viaje. Devuelve el dato que no hay que repetir abajo. */
     private CarCard.Item aaHead(List<CarCard.Item> all, int turn) {
         int d = MazdaCar.live(0x02) ? MazdaCar.doors : -1, level = 0;
-        boolean can = CarProfile.has(m, CarProfile.CAN);   // sin ella, arriba va el nombre del carro y el viaje, en los cuadros
+        boolean can = CarProfile.has(m, CarProfile.CAN);   // sin ella, arriba va el nombre del carro y el viaje, abajo
         String st = Prestado.on(m) ? I18n.t("Carro prestado") : !can ? m.prefs.getString("car_name", CarProfile.NAMES[CarProfile.current(m)]) : I18n.t(d >= 0 && MazdaCar.live(0x11) && !Float.isNaN(MazdaCar.coolant) ? "Todo en orden" : "Esperando los datos del carro");
         CarCard.Item worst = null, used = null;
         List<CarCard.Item> soon = new ArrayList<CarCard.Item>();
@@ -79,7 +79,7 @@ final class CarCardData {
         int min = CarTrip.minutes();
         if (km >= 0.5f && can) tr = fmtTrip(km) + " · " + hours(min);
         aaCarCard.head(st, level, aaHeadBusy, tr);
-        return used == null || "motor".equals(used.key) || "fuel".equals(used.key) ? null : used;   // la temperatura conserva su cuadro
+        return used == null || "motor".equals(used.key) || "fuel".equals(used.key) ? null : used;   // la temperatura conserva su sitio
     }
 
     private static String aaDoorsText(int d) {
@@ -146,7 +146,7 @@ final class CarCardData {
         else aaAdd(l, "consumo", "Consumo promedio", avg.startsWith("Sin") ? "—" : avg, 0);
     }
 
-    /** Sin caja CAN: el viaje, que lo cuenta la app, y lo del motor si está el escáner. Con «Mantenimientos» llenan siempre los cuatro cuadros. */
+    /** Sin caja CAN: el viaje, que lo cuenta la app, y lo del motor si está el escáner. Con «Mantenimientos» llenan siempre los cuatro sitios. */
     private void tripItems(List<CarCard.Item> l) {
         if (aaFresh(Obd.COOLANT)) aaAdd(l, "motor", "Motor", Obd.COOLANT.full(), Obd.COOLANT.level);
         String trip = m.carInfo.tripFuelText();

@@ -120,13 +120,7 @@ final class Aauto {
         }
 
         private void card(Canvas c, float l, float t, float rt, float b, float rad) {
-            if (light) rr(c, l, t + rad * 0.12f, rt, b + rad * 0.2f, rad, 0x121C2230);
             rr(c, l, t, rt, b, rad, glass(light));
-            p.setStyle(Paint.Style.STROKE);
-            p.setStrokeWidth(Math.max(1f, s * 0.6f));
-            p.setColor(glassEdge(light));
-            r.set(l, t, rt, b);
-            c.drawRoundRect(r, rad, rad, p);
         }
 
         @Override protected void onDraw(Canvas c) {
@@ -137,7 +131,6 @@ final class Aauto {
                 try {
                     bg = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
                     paint(new Canvas(bg), w, h, light, Main.RED);
-                    Aurora.grain(bg, light ? 4 : 6);
                 } catch (Throwable e) { bg = null; }
             }
             r.set(0, 0, w, h);
