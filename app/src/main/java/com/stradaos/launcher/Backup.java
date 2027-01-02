@@ -38,7 +38,8 @@ public class Backup {
     /** Datos que no se copian ni se restauran: son de este equipo o de este momento (descargas, cachés, pruebas). */
     static final String[] SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen", "city_key", "city_name",
         "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo",
-        "map_win_proved", "map_win_failed", "map_win_ok", "map_win_tip", "cx5_win_259"};   // lo que se sabe de ESTA pantalla
+        "map_win_proved", "map_win_failed", "map_win_ok", "map_win_tip", "cx5_win_259", "try_", "phone_tip",
+        "voces_on"};   // lo que se sabe de ESTA pantalla
 
     static boolean skip(String k) {
         for (String p : SKIP) if (k.startsWith(p)) return true;
@@ -52,6 +53,7 @@ public class Backup {
         String version, device;
         int settings;
         boolean photo;
+        String kind = "";   // fork: "" las de siempre, sin protección; CopiaAuto.KIND o CopiaCompleta.KIND
     }
 
     // ───────────────────────── crear ─────────────────────────
@@ -207,21 +209,28 @@ public class Backup {
      */
     static File save(Context c, File root, String name, String json) throws Exception {
         Exception first = null;
-        try {
-            return writeFile(new File(root, "StradaOS"), name, json);
-        } catch (Exception e) { first = e; }
-        String rp = canon(root);
-        for (File d : appDirs(c)) {
-            if (d == null || !canon(d).startsWith(rp)) continue;
-            try { return writeFile(d, name, json); } catch (Exception ignored) { }
-        }
+        for (File d : dirs(c, root)) try { return writeFile(d, name, json); } catch (Exception e) { if (first == null) first = e; }
         throw first;
+    }
+
+    /** Fork: dónde se intenta guardar en esa memoria, en orden: la carpeta a la vista y la propia. */
+    static List<File> dirs(Context c, File root) {
+        ArrayList<File> l = new ArrayList<File>();
+        l.add(new File(root, "StradaOS"));
+        for (File d : appDirs(c)) if (d != null && canon(d).startsWith(canon(root))) l.add(d);
+        return l;
     }
 
     /** 2.60: quedó en la carpeta propia de StradaOS (Android/data/…), que Android borra al desinstalar. */
     static boolean fragile(String path) { return path != null && path.contains("/Android/data/"); }
 
-    private static synchronized File writeFile(File dir, String name, String json) throws Exception {
+    static File writeFile(File dir, String name, String json) throws Exception {
+        synchronized (WRITING) { return write(dir, name, json); }   // fork: aparte de restaurar, que corre en el hilo de la pantalla
+    }
+
+    private static final Object WRITING = new Object(), AUTOMATIC = new Object();
+
+    private static File write(File dir, String name, String json) throws Exception {
         if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new java.io.IOException("no se pudo crear " + dir);
         File tmp = new File(dir, name + ".tmp"), f = new File(dir, name);
         byte[] data = json.getBytes("UTF-8");
@@ -247,20 +256,24 @@ public class Backup {
     static volatile boolean autoFragile;
 
     /**
-     * Copia automática: un solo archivo (siempre el mismo nombre) en la memoria de la pantalla y en cada USB conectada.
+     * Copia automática: en la memoria de la pantalla y en cada USB conectada.
      * Devuelve cuántas se guardaron.
      */
-    static int auto(Context c) {
+    static int auto(Context c) { synchronized (AUTOMATIC) { return copyNow(c); } }
+
+    private static int copyNow(Context c) {
         int ok = 0;
         boolean safe = false;
         try {
-            String json = build(c);
+            if (Prestado.on(c)) return 0;   // fork: con el carro prestado no se copia
+            JSONObject copy = CopiaAuto.build(c, System.currentTimeMillis());   // fork: sin datos personales
+            String day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
             ArrayList<File> roots = new ArrayList<File>();
             roots.add(primary());
             roots.addAll(removable(c));
             for (File r : roots) {
                 try {
-                    File f = save(c, r, AUTO, json);
+                    File f = CopiaAuto.save(c, r, copy, day);
                     ok++;
                     safe |= !fragile(f.getAbsolutePath());
                 } catch (Throwable ignored) { }
@@ -345,6 +358,7 @@ public class Backup {
             i.version = root.optString("version", "");
             i.device = root.optString("device", "");
             i.settings = pr.length();
+            i.kind = root.optInt("format", 1) == CopiaAuto.FORMAT ? root.optString("kind") : "";
             i.photo = root.optString("photo", "").length() > 0;
             return i;
         } catch (Throwable e) { return null; }
@@ -363,6 +377,8 @@ public class Backup {
             pr = root.optJSONObject("prefs");
         } catch (Throwable e) { return "Este archivo no es una copia de seguridad de StradaOS"; }
         if (!"StradaOS".equals(root.optString("app")) || pr == null) return "Este archivo no es una copia de seguridad de StradaOS";
+        if (Prestado.on(c)) return PrestadoApps.SAY;   // fork: ni restaurar
+        if (CopiaAuto.is(root)) { return CopiaAuto.apply(c, root); }
         if (root.optInt("format", 1) > FORMAT) return "Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo";
         try {
             SharedPreferences p = c.getSharedPreferences("launcher", 0);

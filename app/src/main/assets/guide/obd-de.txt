@@ -41,7 +41,7 @@ Darunter stehen drei kleine Werte (zum Beispiel Geschwindigkeit, Motorlast oder 
 >> panel | Fahrzeugpanel öffnen
 
 == alertas | Warnungen und ihre Grenzwerte | Wann StradaOS warnt und wie du das änderst
-StradaOS überwacht die Daten während der Fahrt und warnt auf dem Bildschirm und per Sprache, auch wenn du gerade Waze nutzt oder Musik hörst.
+StradaOS überwacht die Daten während der Fahrt und warnt auf dem Bildschirm. Der Ton ist anfangs aus: Schalte ihn unter Warnungen → «Ton der Warnungen» ein, um Piepton und Sprache zu hören, auch in Waze oder bei Musik.
 - Warnung (gelb): Etwas ist nicht normal, zum Beispiel Kühlmittel über 100 °C.
 - Alarm (rot): Du musst handeln, zum Beispiel Kühlmittel über 106 °C oder eine Batterie, die nicht lädt. Wenn eingeschaltet, öffnet sich das Panel von selbst.
 - Es warnt auch, wenn das Kühlmittel sehr schnell steigt und wenn ein neuer Fehlercode auftaucht.

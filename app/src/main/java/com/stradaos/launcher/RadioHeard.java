@@ -63,7 +63,7 @@ final class RadioHeard {
         try { o.write((line + "\n").getBytes("UTF-8")); } finally { o.close(); }
         seen.add(line);
         up(key);
-        Log.i("TwRadio", "emisora oída: " + line.replace('\t', ' '));
+        Log.i("TwRadio", "emisora oída: " + key.substring(0, key.indexOf('\t')) + " " + text);   // sin la zona: el registro lo puede leer cualquiera con un cable
     }
 
     private static void up(String key) {

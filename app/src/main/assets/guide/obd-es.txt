@@ -41,7 +41,7 @@ Debajo hay tres datos chicos (por ejemplo velocidad, carga del motor o combustib
 >> panel | Abrir el panel del vehículo
 
 == alertas | Las alertas y sus límites | Cuándo avisa StradaOS y cómo cambiarlo
-StradaOS vigila los datos mientras conduces y avisa en pantalla y por voz, aunque estés en Waze o con música.
+StradaOS vigila los datos mientras conduces y avisa en pantalla. El sonido viene apagado: enciéndelo en Alertas → «Sonido de las alertas» para oír un pitido y la voz, aunque estés en Waze o con música.
 - Aviso (ámbar): algo se sale de lo normal; por ejemplo, el refrigerante sobre 100 °C.
 - Alerta (rojo): hay que actuar; por ejemplo, el refrigerante sobre 106 °C o la batería que no carga. Si lo tienes activado, el panel se abre solo.
 - También avisa si el refrigerante sube muy rápido y cuando aparece un código de falla nuevo.

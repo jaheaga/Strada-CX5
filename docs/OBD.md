@@ -31,18 +31,17 @@ pantalla de inicio: el vehículo se ve en un **panel que se despliega encima de 
 - **Datos en vivo con gráfico** (último minuto y medio): refrigerante, voltaje de batería, RPM, velocidad, carga del
   motor y combustible. Si el auto los tiene, también aire de admisión, corrección de mezcla corta y larga,
   acelerador, flujo de aire (MAF), aceite y temperatura exterior.
-- **Alertas con tono y voz**, aunque esté abierta otra app (Waze, música): corre en un servicio en primer plano con
+- **Alertas en pantalla**, y con tono y voz si se encienden «Dejar que suenen» y «Alertas del escáner» en *Alertas con sonido* (de fábrica, apagadas), aunque esté abierta otra app (Waze, música): corre en un servicio en primer plano con
   una notificación. Una alerta salta solo si el valor sigue fuera de rango un rato, para que un pico de un segundo
   no la dispare.
 
   | Dato | Aviso | Alerta | Condición |
   |---|---|---|---|
   | Refrigerante | 100 °C | 106 °C | también si sube más de 4 °C/min sobre 95 °C |
-  | Voltaje (ATRV del escáner) | 12,6 V o menos / 15,2 V o más | 11,8 V o menos / 15,8 V o más | lo bajo solo con el motor en marcha |
+  | Voltaje (ATRV del escáner) | 12,2 V o menos / 15,2 V o más | 11,8 V o menos / 15,8 V o más | lo bajo, con el motor en marcha y por 5 min (1 min en la alerta) |
   | Mezcla corta / larga | ±15 % / ±10 % | ±25 % / ±20 % | motor caliente y en marcha, por 30 s / 60 s |
   | RPM | 5200 | 6000 | |
   | Carga del motor | 92 % por 20 s | — | |
-  | Aire de admisión | 60 °C | 75 °C | |
   | Aceite (PID 5C) | 125 °C | 135 °C | pocos autos lo entregan |
   | Combustible | 15 % | 8 % | |
   | Código de falla nuevo | pendiente / leve | grave (según la tabla) | se revisa cada 30 s |
@@ -187,7 +186,7 @@ el Sorento sano sube de 90 a 96 °C a ~5 °C/min hasta que entra el electroventi
 | Sensor | PID | Fórmula | Unidad | Alertas |
 |--------|-----|---------|--------|---------|
 | Temperatura refrigerante | `0x05` | A − 40 | °C | >100 °C aviso / >106 °C crítico |
-| Tensión de batería | `0x42` / ATRV | A×256+B / 1000 | V | <12,6 V / >15,2 V aviso |
+| Tensión de batería | `0x42` / ATRV | A×256+B / 1000 | V | <12,2 V (5 min) / >15,2 V aviso |
 | RPM | `0x0C` | (A×256+B) / 4 | rpm | >5200 aviso / >6000 crítico |
 | Velocidad | `0x0D` | A | km/h | — |
 | Carga del motor | `0x04` | A × 100/255 | % | >92 % aviso (hold 20 s) |
@@ -204,7 +203,7 @@ Con la lectura agrupada, `0x06`, `0x14` y `0x49` pasan a leerse en cada vuelta (
 
 | Sensor | PID | Fórmula | Unidad | Alertas |
 |--------|-----|---------|--------|---------|
-| Temperatura aire admisión | `0x0F` | A − 40 | °C | >60 °C aviso / >75 °C (hold 20 s) |
+| Temperatura aire admisión | `0x0F` | A − 40 | °C | no avisa: solo es un dato |
 | Nivel de combustible | `0x2F` | A × 100/255 | % | <15 % aviso / <8 % crítico (hold 30 s) |
 | Corrección mezcla corta | `0x06` | (A−128) × 100/128 | % | ±15 % aviso / ±25 % crítico (hold 30 s) |
 | Corrección mezcla larga | `0x07` | (A−128) × 100/128 | % | ±10 % aviso / ±20 % crítico (hold 60 s) |
@@ -268,7 +267,7 @@ Nombre del archivo de preferencias: `launcher` (modo `MODE_PRIVATE`).
 | `obd_name` | String | — | Nombre legible del dispositivo (solo informativo) |
 | `obd_protocol` | String | `"auto"` | Protocolo CAN: `"auto"`, `"6"`, `"7"`, `"8"`, `"9"` |
 | `obd_displacement` | float | `2.4` | Cilindrada del motor en litros (para el cálculo del consumo por MAP) |
-| `obd_voice` | boolean | `true` | Avisos por voz (TTS) activados |
+| `obd_voice` | boolean | `false` | Voz (TTS) y pitido de las alertas; suena solo si además está encendido `voces_on` (general, `false`) |
 | `obd_autostart` | boolean | `true` | Iniciar el monitor automáticamente al abrir StradaOS |
 | `obd_vehicle` | String | `""` | Descripción del vehículo para la IA (ej: `"Kia Sorento 2010 2.4"`) |
 | `obd_panel_side` | String | `"auto"` | Lado del panel: `auto` (el del reproductor), `left`, `right` |
@@ -286,7 +285,7 @@ Nombre del archivo de preferencias: `launcher` (modo `MODE_PRIVATE`).
 | `obd_thr_<key>_abs1` | float | (fábrica) | Umbral de aviso por valor absoluto del sensor `<key>` |
 | `obd_thr_<key>_abs2` | float | (fábrica) | Umbral crítico por valor absoluto del sensor `<key>` |
 | `obd_alert_coolant_rise` | boolean | `true` | Alerta de subida rápida del refrigerante |
-| `obd_alert_dtc` | boolean | `true` | Aviso por voz al detectar un DTC nuevo |
+| `obd_alert_dtc` | boolean | `true` | Aviso al detectar un DTC nuevo |
 
 ### Claves de sensor (`<key>`)
 

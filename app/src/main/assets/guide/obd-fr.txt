@@ -41,7 +41,7 @@ En dessous, trois petites données (par exemple vitesse, charge moteur ou carbur
 >> panel | Ouvrir le panneau du véhicule
 
 == alertas | Les alertes et leurs seuils | Quand StradaOS prévient et comment le modifier
-StradaOS surveille les données pendant que vous conduisez et prévient à l'écran et à voix haute, même dans Waze ou avec de la musique.
+StradaOS surveille les données pendant que vous conduisez et prévient à l'écran. Le son est désactivé au départ : activez-le dans Alertes → «Son des alertes» pour entendre un bip et la voix, même dans Waze ou avec de la musique.
 - Avertissement (ambre) : quelque chose sort de l'ordinaire ; par exemple, le liquide de refroidissement au-dessus de 100 °C.
 - Alerte (rouge) : il faut agir ; par exemple, le liquide de refroidissement au-dessus de 106 °C ou une batterie qui ne charge pas. Si l'option est activée, le panneau s'ouvre tout seul.
 - Il prévient aussi si le liquide de refroidissement monte très vite et quand un nouveau code défaut apparaît.

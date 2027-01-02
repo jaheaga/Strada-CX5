@@ -1,0 +1,55 @@
+# prestado.sh
+Tu vehículo ofrece «Presté el carro»
+a los cinco intentos toca esperar
+al terminar vuelve todo, y no se perdió nada
+antes de prestar, todo a la vista
+dice qué no cubre, qué esconde y el PIN
+el PIN lo termina y dice cuánto anduvo
+el botón Strada solo muestra el préstamo
+el buscador abre y no trae los lugares del dueño
+esperando, ni con el bueno
+la lista completa
+la segunda vez no pide escoger el PIN
+pide el PIN dos veces
+prestado, Archivos: no
+prestado, Bluetooth: no
+prestado, Buscador: no
+prestado, Calendario: no
+prestado, Contactos: no
+prestado, Galería: no
+prestado, Mensajes: no
+prestado, Navegador: no
+prestado, Teléfono: no
+prestado, YouTube Music: si
+prestado: Waze se abre igual
+prestado: el botón de la barra no abre la app de Bluetooth
+prestado: la de Bluetooth sigue trabajando por detrás
+prestado: nada personal a la vista
+prestado: ninguna página de Ajustes se abre por su gancho (las fallas van arriba)
+si no coinciden, empieza de nuevo
+sigue abierta: Presté el carro
+sigue prestado al volver a encender
+un PIN malo no lo quita
+el aviso cabe entero
+letra más grande, claro: el aviso cabe entero
+letra más grande, claro: la lista cabe entera
+letra más grande, oscuro: el aviso cabe entero
+letra más grande, oscuro: la lista cabe entera
+prestado, Configuración: no
+prestado: el botón Android no abre los ajustes de Android
+pregunta de quién es el celular conectado
+StradaCaller sabe del préstamo, y que el celular no es del invitado
+el celular del invitado no se esconde
+se puede pedir una sola columna
+al terminar, los dos vuelven a cero
+letra más grande, claro: la pregunta cabe entera
+letra más grande, oscuro: la pregunta cabe entera
+sin prestar, los menús que cambian algo se abren
+sin prestar, el menú del aceite se abre
+sin prestar, mantener una app ofrece desinstalarla
+prestado, los menús que cambian algo no se abren
+prestado, el menú del aceite no se abre
+prestado, mantener una app no ofrece nada
+el buscador, con los lugares del dueño
+una ventana del dueño abierta
+al prestarlo se cierra lo que estaba abierto

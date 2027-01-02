@@ -1,0 +1,244 @@
+# El recorrido de siempre (recorrido.sh)
+Logan con la letra grande
+StradaCaller lee el tema claro
+StradaCaller lee el tema oscuro
+a mano, Mazda CX-5: Estado y consumo sin datos del carro
+a mano, Mazda CX-5: la tarjeta del inicio sin huecos
+a mano, Mazda CX-5: los menús siguen sin aparecer
+a mano, Otro: Estado y consumo sin datos del carro
+a mano, Otro: la tarjeta del inicio sin huecos
+a mano, Otro: los menús siguen sin aparecer
+a mano, Renault Logan: Estado y consumo sin datos del carro
+a mano, Renault Logan: la tarjeta del inicio sin huecos
+a mano, Renault Logan: los menús siguen sin aparecer
+anota las respuestas repetidas
+claro: Atrás vuelve a «Tu vehículo»
+claro: Alertas con sonido
+claro: las alertas con sonido vienen apagadas
+claro: Estado y consumo
+claro: Revisión con escáner
+claro: Sistema llama a la app por su nombre
+claro: Tropicana con su nombre completo
+claro: abrir la página no manda nada
+claro: al aceptar, cambia
+claro: al pasar a la radio se pausa la app
+claro: andando no la cambia
+claro: anota lo que mandan las emisoras
+claro: apaga CenterPoint
+claro: avisa antes de dejar el perfil propio
+claro: avisa si el carro no contesta
+claro: avisa si el carro no contesta
+claro: avisa si la unidad no lo confirma
+claro: aviso de falta de confirmación visible
+claro: balance: un paso a la derecha
+claro: balance: un paso adelante
+claro: balance: un paso atrás
+claro: balance: un paso de vuelta
+claro: cambia a AM
+claro: cambia a Plano y la unidad lo confirma
+claro: cambia una opción y el carro la confirma
+claro: cancelar no manda nada
+claro: canción del celular
+claro: con NavRadio+ sigue siendo la emisora
+claro: con una app fijada, el celular escogido se queda
+claro: con una app fijada, la radio escogida se queda
+claro: de AM a una favorita de FM
+claro: de la app a la radio
+claro: de la radio a la app con el selector
+claro: de los avisos también se vuelve
+claro: el Bose sale como lo dice el carro
+claro: el Bose sale como lo dice el carro
+claro: el botón Android abre los ajustes de Android
+claro: el botón Strada abre los ajustes de Strada
+claro: el cajón no queda debajo de la barra
+claro: el carro dice cómo está
+claro: el ecualizador sale como lo dice la unidad
+claro: el gancho 12 abre Estado y consumo
+claro: el gancho de fallas abre la revisión
+claro: el mapa propio mide lo mismo que la app del mapa
+claro: el volante busca la emisora que sigue
+claro: la app cerrada arranca desde el selector
+claro: la app de la pantalla en la tarjeta
+claro: la hora propia no asoma al reabrir la ventana del mapa
+claro: la hora propia no asoma al volver de otra app
+claro: la página sí preguntó cómo está
+claro: la segunda favorita va a su dial
+claro: la tarjeta del inicio abre Estado y consumo
+claro: la tarjeta es de la radio
+claro: logo sin nombre, por dial y ubicación
+claro: no insiste con la orden
+claro: no la da por hecha
+claro: nombre y logo de Bogotá solo con el dial
+claro: pausa del celular
+claro: perfil propio de fábrica
+claro: perfiles y aviso
+claro: radio en pausa
+claro: radio reanudada
+claro: reanuda el celular
+claro: reconoce el CX-5 por su caja
+claro: siguiente con NavRadio+
+claro: sin aceptar no manda nada
+claro: sin saber la velocidad tampoco
+claro: sin tocar AudioPilot
+claro: tras un aviso de la app, vuelve la radio
+claro: un paso, una orden
+claro: un toque, una orden
+claro: una sola hora al volver de otra app
+claro: una sola hora con el mapa propio
+claro: velocidad 30: no manda nada
+claro: velocidad nan: no manda nada
+claro: vuelve a Rock
+claro: vuelve a Strada después de arrancar la app
+claro: vuelve a encender CenterPoint
+claro: vuelve a encenderla
+claro: vuelve la canción del celular
+claro: y manda una sola orden
+claro: ya centrado no manda nada
+claro: «Tu vehículo» trae las tres páginas del carro
+claro: «‹ Tu vehículo» vuelve
+con datos que cambian, en vivo
+con el tiempo sabido, dice por dónde va
+con la caja 558 sí se anotan las órdenes al carro
+con la caja vuelve a preguntarle al carro
+con la caja, el CX-5 vuelve completo
+copia: guardar y restaurar las preferencias
+de vuelta al estilo de siempre
+el VIN dice otra marca: lo dice y ofrece volver
+el audio se calló
+el escáner repite: lo dice y no lo muestra en vivo
+el escáner vuelve solo
+el mapa simulado abrió en su ventana
+en Soacha, 107.4 es Radio Rumbo
+en Zipaquirá, 107.4 es Catedral Stereo
+en una llamada no se da por sonando
+estilo 1, claro: la música del celular
+estilo 1, claro: la radio
+estilo 1, claro: sigue al volver
+estilo 1, oscuro: la música del celular
+estilo 1, oscuro: la radio
+estilo 1, oscuro: sigue al volver
+la barra mide 59 px, como en el carro
+la canción del celular, sonando
+la lista de Bogotá pone nombre y logo
+la reversa puesta se cuenta
+la reversa quitada se cuenta
+la sesión dice pausa y el tiempo avanza (1)
+la sesión dice pausa y el tiempo avanza (2)
+la sesión dice pausa y el tiempo avanza (3)
+oscuro: Atrás vuelve a «Tu vehículo»
+oscuro: Alertas con sonido
+oscuro: las alertas con sonido vienen apagadas
+oscuro: Estado y consumo
+oscuro: Revisión con escáner
+oscuro: Sistema llama a la app por su nombre
+oscuro: Tropicana con su nombre completo
+oscuro: abrir la página no manda nada
+oscuro: al aceptar, cambia
+oscuro: al pasar a la radio se pausa la app
+oscuro: andando no la cambia
+oscuro: anota lo que mandan las emisoras
+oscuro: apaga CenterPoint
+oscuro: avisa antes de dejar el perfil propio
+oscuro: avisa si el carro no contesta
+oscuro: avisa si el carro no contesta
+oscuro: avisa si la unidad no lo confirma
+oscuro: aviso de falta de confirmación visible
+oscuro: balance: un paso a la derecha
+oscuro: balance: un paso adelante
+oscuro: balance: un paso atrás
+oscuro: balance: un paso de vuelta
+oscuro: cambia a AM
+oscuro: cambia a Plano y la unidad lo confirma
+oscuro: cambia una opción y el carro la confirma
+oscuro: cancelar no manda nada
+oscuro: canción del celular
+oscuro: con NavRadio+ sigue siendo la emisora
+oscuro: con una app fijada, el celular escogido se queda
+oscuro: con una app fijada, la radio escogida se queda
+oscuro: de AM a una favorita de FM
+oscuro: de la app a la radio
+oscuro: de la radio a la app con el selector
+oscuro: de los avisos también se vuelve
+oscuro: el Bose sale como lo dice el carro
+oscuro: el Bose sale como lo dice el carro
+oscuro: el botón Android abre los ajustes de Android
+oscuro: el botón Strada abre los ajustes de Strada
+oscuro: el cajón no queda debajo de la barra
+oscuro: el carro dice cómo está
+oscuro: el ecualizador sale como lo dice la unidad
+oscuro: el gancho 12 abre Estado y consumo
+oscuro: el gancho de fallas abre la revisión
+oscuro: el mapa propio mide lo mismo que la app del mapa
+oscuro: el volante busca la emisora que sigue
+oscuro: la app cerrada arranca desde el selector
+oscuro: la app de la pantalla en la tarjeta
+oscuro: la hora propia no asoma al reabrir la ventana del mapa
+oscuro: la hora propia no asoma al volver de otra app
+oscuro: la página sí preguntó cómo está
+oscuro: la segunda favorita va a su dial
+oscuro: la tarjeta del inicio abre Estado y consumo
+oscuro: la tarjeta es de la radio
+oscuro: logo sin nombre, por dial y ubicación
+oscuro: no insiste con la orden
+oscuro: no la da por hecha
+oscuro: nombre y logo de Bogotá solo con el dial
+oscuro: pausa del celular
+oscuro: perfil propio de fábrica
+oscuro: perfiles y aviso
+oscuro: radio en pausa
+oscuro: radio reanudada
+oscuro: reanuda el celular
+oscuro: reconoce el CX-5 por su caja
+oscuro: siguiente con NavRadio+
+oscuro: sin aceptar no manda nada
+oscuro: sin saber la velocidad tampoco
+oscuro: sin tocar AudioPilot
+oscuro: tras un aviso de la app, vuelve la radio
+oscuro: un paso, una orden
+oscuro: un toque, una orden
+oscuro: una sola hora al volver de otra app
+oscuro: una sola hora con el mapa propio
+oscuro: velocidad 30: no manda nada
+oscuro: velocidad nan: no manda nada
+oscuro: vuelve a Rock
+oscuro: vuelve a Strada después de arrancar la app
+oscuro: vuelve a encender CenterPoint
+oscuro: vuelve a encenderla
+oscuro: vuelve la canción del celular
+oscuro: y manda una sola orden
+oscuro: ya centrado no manda nada
+oscuro: «Tu vehículo» trae las tres páginas del carro
+oscuro: «‹ Tu vehículo» vuelve
+sigue abierta: a mano, Mazda CX-5
+sigue abierta: a mano, Otro
+sigue abierta: a mano, Renault Logan
+sigue abierta: barra con más botones
+sigue abierta: cambio de estilo de la música
+sigue abierta: claro: Ajustes 5 veces
+sigue abierta: claro: final
+sigue abierta: oscuro: Ajustes 5 veces
+sigue abierta: oscuro: final
+sigue abierta: pantalla apagada y encendida
+sigue abierta: perfil del carro
+sin caja: el inicio lleva la foto del carro, como en StradaOS
+sin caja: la página 13 no se abre
+sin caja: la página 14 no se abre
+sin caja: no hay revisión de computadores
+sin caja: «Tu vehículo» solo trae lo que hay
+sin la caja 558 no salió nada hacia el carro, ni escogiendo el CX-5 a mano
+sin saber por dónde va, no muestra tiempos
+sin tiempo y sin audio, en pausa
+sin tiempo, pero el audio sigue
+tras apagar la pantalla, la reversa no se sabe
+un aviso atrasado con la pantalla apagada no se cree
+un sonido corto no la da por sonando
+vuelve lo normal
+sin canción y sin ZLINK no se inventa nada
+a com.tw.bt se le pide la canción hasta tres veces, no sin parar
+suena por ZLINK y no se sabe qué canción
+se calló: queda en pausa
+se desconectó ZLINK: no queda nada pegado
+al volver al inicio, la canción sale en 5 s
+se va ZLINK y la canción sigue por Bluetooth
+y le pregunta al carro enseguida
+«Este es mi carro» devuelve los menús

@@ -38,7 +38,7 @@ final class CarSets {
 
     private static void settle() {
         if (want < 0) return;
-        if (Cx5Car.heardAt(Cx5Options.message(group, item)) >= since && Cx5Options.current(group, item) == want) clear();   // también si contestó tarde
+        if (MazdaCar.heardAt(MazdaOptions.message(group, item)) >= since && MazdaOptions.current(group, item) == want) clear();   // también si contestó tarde
         else if (SystemClock.elapsedRealtime() - since >= TELL) clear();
         else if (SystemClock.elapsedRealtime() - since >= WAIT - 50) lost = true;
     }

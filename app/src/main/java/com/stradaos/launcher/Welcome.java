@@ -277,6 +277,11 @@ final class Welcome extends View {
         private boolean ready, want, done, retried;
         private long wantAt, saidAt;
         private final Context app;
+        private static Voice now;
+
+        /** Fork: se apagó el sonido en Ajustes. */
+        static void hush() { if (now != null) now.shutdown(); }
+
         private AudioManager.OnAudioFocusChangeListener focus;
         /**
          * 2.47 (#118, AC8227L con Android 8.1): al encender, el motor de voz puede tardar más de 6 s en cargar o fallar
@@ -294,6 +299,7 @@ final class Welcome extends View {
             this.text = text;
             this.loc = loc;
             this.app = c.getApplicationContext();
+            now = this;
             create();
             h.postDelayed(new Runnable() { public void run() { shutdown(); } }, 45000);
         }
@@ -342,7 +348,7 @@ final class Welcome extends View {
 
         @SuppressWarnings("deprecation")
         private void say() {
-            if (done || tts == null) return;
+            if (done || tts == null || !Sonidos.can(app, Sonidos.WELCOME)) return;
             try {
                 try {
                     focus = new AudioManager.OnAudioFocusChangeListener() { public void onAudioFocusChange(int f) { } };
@@ -368,7 +374,7 @@ final class Welcome extends View {
                 tts.playSilence(450, TextToSpeech.QUEUE_FLUSH, p);
                 HashMap<String, String> ps = new HashMap<String, String>(p);
                 ps.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, "saludo");
-                tts.speak(text, TextToSpeech.QUEUE_ADD, ps);
+                Sonidos.speak(app, Sonidos.WELCOME, tts, text, TextToSpeech.QUEUE_ADD, ps);
                 // un silencio detrás: en algunas radios el sonido se corta al terminar y se comía el final del nombre
                 tts.playSilence(900, TextToSpeech.QUEUE_ADD, p);
             } catch (Throwable ignored) { }
@@ -393,6 +399,7 @@ final class Welcome extends View {
             tts = null;
             try { if (focus != null) ((AudioManager) app.getSystemService(Context.AUDIO_SERVICE)).abandonAudioFocus(focus); } catch (Throwable ignored) { }
             focus = null;
+            if (now == this) now = null;
         }
     }
 }

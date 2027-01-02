@@ -17,14 +17,14 @@ final class SourcePicker {
     LinearLayout aaSrc;
     private FrameLayout aaSrcBt, aaSrcRadio, aaSrcApp;
     private String aaSrcAppPkg;
+    private boolean plain;   // sobre una tarjeta blanca, sin carátula: los colores al revés
 
     void aaSrcBuild(FrameLayout card, float x) {
         aaSrc = null;
+        plain = false;
         if (!Tw.present) return;
         aaSrc = new LinearLayout(m);
-        GradientDrawable g = m.round(0x99181A1E, 23);
-        g.setStroke(Math.max(1, (int) m.s), 0x33FFFFFF);
-        aaSrc.setBackground(g);
+        aaSrcBack();
         aaSrcBt = aaSrcChip("bluetooth", "Bluetooth");
         aaSrcRadio = aaSrcChip("radio", "Radio");
         aaSrcBt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { AppSource.cancel(); TwSource.takeBt(m); } });
@@ -50,6 +50,21 @@ final class SourcePicker {
         } });
         m.placeWrap(card, aaSrc, x, 8);
         aaSrcLook();
+    }
+
+    private void aaSrcBack() {
+        GradientDrawable g = m.round(plain ? 0xFFEEF1F4 : 0xE01A1E24, 23);
+        if (!plain) g.setStroke(Math.max(1, (int) m.s), 0x33FFFFFF);
+        aaSrc.setBackground(g);
+    }
+
+    /** Sobre una tarjeta blanca (nada sonando, tema claro) o sobre la carátula. */
+    void plain(boolean on) {
+        if (aaSrc == null || plain == on) return;
+        plain = on;
+        aaSrcBack();
+        for (FrameLayout f : new FrameLayout[]{aaSrcBt, aaSrcRadio}) paint(f, f.isSelected());
+        aaSrcApp.setBackground(aaSrcApp.isSelected() ? m.round(plain ? 0xFF14161B : 0xFFFFFFFF, 23) : null);
     }
 
     private FrameLayout aaSrcChip(String ic, String name) {
@@ -86,13 +101,17 @@ final class SourcePicker {
             } catch (Throwable ignored) { }
         }
         boolean on = MediaWatcher.appOn && !TwSource.isBt() && !TwSource.isRadio();
-        if (aaSrcApp.isSelected() != on) { aaSrcApp.setSelected(on); aaSrcApp.setBackground(on ? m.round(0xFFFFFFFF, 23) : null); }
+        if (aaSrcApp.isSelected() != on) { aaSrcApp.setSelected(on); aaSrcApp.setBackground(on ? m.round(plain ? 0xFF14161B : 0xFFFFFFFF, 23) : null); }
     }
 
     private void aaSrcMark(FrameLayout f, boolean on) {
         if (f.isSelected() == on) return;
         f.setSelected(on);
-        f.setBackground(on ? m.round(0xFFFFFFFF, 23) : null);
-        ((ImageView) f.getChildAt(0)).setColorFilter(on ? 0xFF14161B : 0xFFE6E8EC);
+        paint(f, on);
+    }
+
+    private void paint(FrameLayout f, boolean on) {
+        f.setBackground(on ? m.round(plain ? 0xFF14161B : 0xFFFFFFFF, 23) : null);
+        ((ImageView) f.getChildAt(0)).setColorFilter(on != plain ? 0xFF14161B : 0xFFE6E8EC);
     }
 }

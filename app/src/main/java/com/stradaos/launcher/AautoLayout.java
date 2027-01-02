@@ -8,7 +8,7 @@ final class AautoLayout {
 
     private boolean aaRailLeft;
     float aaRailX, aaRailY, aaRailW, aaRailH;
-    float aaRailTop, aaRailEnd;   // la tarjeta de la barra: de dónde a dónde va
+    float aaRailTop, aaRailEnd;   // la barra: de dónde a dónde va
     float aaTopX, aaTopY, aaTopW, aaPlX, aaPlY, aaPlW, aaPlH, aaSpX, aaSpY, aaSpW, aaSpH;
     boolean aaMapCard;       // el mapa propio mide lo mismo que la ventana de Waze o Maps
     float aaMapX, aaMapW;    // el espacio entre la barra de apps y las tarjetas; adentro va la ventana
@@ -96,6 +96,11 @@ final class AautoLayout {
                 mapW -= (aaMapPad(true) + aaMapPad(false)) * d;
                 mapY = Math.max(8 * d, statusBarPx() / main.s);
                 mapH = Math.max(120, H - 8 * d - mapY);
+                // la tarjeta del carro termina a la par del mapa, con el mismo aire arriba que hay entre el mapa y la música, que no cambia
+                if (main.showCar) {
+                    aaSpY = aaPlY + aaPlH + gap + 5 * d;
+                    aaSpH = mapY + mapH - aaSpY;
+                }
             }
         }
         if (!main.noDock) {
@@ -103,11 +108,12 @@ final class AautoLayout {
             aaRailY = m; aaRailW = aaDockW; aaRailH = H - 2 * m;
             aaRailTop = aaRailY; aaRailEnd = aaRailY + aaRailH;
             if (aaMapCard) {
-                // fork (idea del dueño): la barra es otra tarjeta, a la altura del mapa; la hora queda afuera, en la franja de los
-                // íconos de Android. Un poco más ancha, con parte del aire que se le deja a la ventana del mapa
+                // fork (idea del dueño): la barra va a la altura del mapa; la hora queda afuera, en la franja de los
+                // íconos de Android. Más ancha, con el aire que se le deja a la ventana del mapa: quedan 9 entre las dos, como al otro lado
                 aaRailTop = mapY; aaRailEnd = mapY + mapH;
                 if (aaMapPad(aaRailLeft) > 5) {   // con las otras tarjetas al lado no hay de dónde
-                    aaRailW = aaDockW + 6;
+                    // en otra pantalla ese aire mide distinto: nunca se mete bajo el mapa
+                    aaRailW = aaDockW + Math.max(0, Math.min(14, aaMapPad(aaRailLeft) * main.getResources().getDisplayMetrics().density / main.s - 6));
                     aaRailX = aaRailLeft ? 3 : W0 - 3 - aaRailW;
                 }
             }

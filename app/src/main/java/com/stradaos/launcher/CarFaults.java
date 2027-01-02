@@ -9,39 +9,19 @@ import java.util.Locale;
  * Fork: las fallas guardadas en los otros computadores del carro (frenos, carrocería, dirección…), que la lectura de siempre no ve
  * porque solo le pregunta al motor. A mano y con el carro detenido. Solo lee (UDS 19 02): nunca borra ni abre sesiones de diagnóstico.
  *
- * Las direcciones son las que suelen usar Ford y Mazda; en este CX-5 están comprobadas 7E0, 7E1, 726 y 720. Un computador que no
- * contesta se informa así: «no contestó» no es «no tiene fallas».
+ * A qué computadores se les pregunta y qué quiere decir cada código está en MazdaModules. Un computador que no contesta se informa
+ * así: «no contestó» no es «no tiene fallas».
  */
 final class CarFaults {
     private CarFaults() { }
 
-    private static final String[][] MODULES = {
-        {"760", "Frenos y estabilidad"}, {"7E0", "Motor"}, {"7E1", "Caja automática"}, {"726", "Carrocería"}, {"7B7", "Carrocería trasera"}, {"720", "Tablero"},
-        {"730", "Dirección eléctrica"}, {"737", "Airbags"}, {"733", "Aire acondicionado"}, {"736", "Sensores de parqueo"},
-        {"764", "Radar delantero"}, {"706", "Cámara delantera"}, {"761", "Tracción AWD"}, {"731", "Llave y encendido"}, {"7A7", "Sonido"},
-    };
-
-    /** Qué parte es, dicho con palabras propias a partir del manual de taller del CX-5 2019. ▸ = además deja sin AUTO HOLD, que también exige que el freno de parqueo eléctrico esté sin fallas. */
-    private static final String[][] KNOWN = {
-        {"C1139", "botón del AUTO HOLD: quedó oprimido o hay un corto en su cable"}, {"C0040", "▸ interruptor del pedal del freno, o su cable"},
-        {"C0023", "señal de las luces de freno"}, {"C0044", "▸ sensor de presión del líquido de frenos"}, {"C0051", "▸ sensor de ángulo del timón"},
-        {"C1128", "▸ botón del freno de parqueo eléctrico"}, {"C112A", "▸ motor del freno de parqueo en mala posición"},
-        {"C2005", "▸ motor del freno de parqueo, trasero derecho"}, {"C2006", "▸ motor del freno de parqueo, trasero izquierdo"},
-        {"U2000", "▸ motor del freno de parqueo recalentado"}, {"U0417", "el freno de parqueo manda una señal errada"},
-        {"C1020", "▸ el freno de parqueo recibe una señal errada del computador de los frenos"},
-        {"C0030", "▸ sensor de velocidad, rueda delantera izquierda"}, {"C0031", "▸ sensor de velocidad, rueda delantera izquierda"},
-        {"C0033", "▸ sensor de velocidad, rueda delantera derecha"}, {"C0034", "▸ sensor de velocidad, rueda delantera derecha"},
-        {"C0036", "▸ sensor de velocidad, rueda trasera izquierda"}, {"C0037", "▸ sensor de velocidad, rueda trasera izquierda"},
-        {"C0039", "▸ sensor de velocidad, rueda trasera derecha"}, {"C003A", "▸ sensor de velocidad, rueda trasera derecha"},
-    };
-
     /** En el hilo del escáner. */
-    static void read(android.content.Context c, Elm elm, Cx5Scan job) throws IOException {
+    static void read(android.content.Context c, Elm elm, CarScan job) throws IOException {
         StringBuilder bad = new StringBuilder(), raw = new StringBuilder();
         List<String> clean = new ArrayList<String>(), mute = new ArrayList<String>(), other = new ArrayList<String>();
         boolean stopped = false;
         try {
-            List<String[]> all = new ArrayList<String[]>(java.util.Arrays.asList(MODULES));
+            List<String[]> all = new ArrayList<String[]>(java.util.Arrays.asList(MazdaModules.LIST));
             android.content.SharedPreferences prefs = c.getSharedPreferences("cx5_ecus", 0);
             String found = prefs.getString("found", null);
             boolean searched = found != null;
@@ -84,7 +64,7 @@ final class CarFaults {
             job.result = o.toString().trim();
         } finally {
             // el motor otra vez, y comprobado: si el escáner no lo confirma, se reconecta desde cero
-            if (!Cx5Tires.engine(elm) && !Cx5Tires.engine(elm)) throw new IOException("El escáner no volvió a leer el motor");
+            if (!CarScan.engine(elm) && !CarScan.engine(elm)) throw new IOException("El escáner no volvió a leer el motor");
         }
     }
 
@@ -96,7 +76,7 @@ final class CarFaults {
      * Los computadores que no están en la lista: el del freno de parqueo no aparece en ninguna parte con su dirección. A cada una se le
      * pregunta solo si está («3E 00»), que no lee ni cambia nada. Se hace una vez y se recuerda. null = se interrumpió.
      */
-    private static String search(Elm elm, Cx5Scan job) throws IOException {
+    private static String search(Elm elm, CarScan job) throws IOException {
         StringBuilder o = new StringBuilder();
         elm.cmd("ATST19", 1500);   // 100 ms por respuesta: el que está contesta mucho antes
         try {
@@ -104,7 +84,7 @@ final class CarFaults {
                 if (job.stop()) return null;
                 String id = String.format(Locale.US, "%03X", a);
                 boolean known = false;
-                for (String[] m : MODULES) if (m[0].equals(id) || Integer.parseInt(m[0], 16) + 8 == a) known = true;   // ni donde contesta otro
+                for (String[] m : MazdaModules.LIST) if (m[0].equals(id) || Integer.parseInt(m[0], 16) + 8 == a) known = true;   // ni donde contesta otro
                 if (o.indexOf(String.format(Locale.US, "%03X ", a - 8)) >= 0) known = true;
                 if (known) continue;
 
@@ -131,7 +111,7 @@ final class CarFaults {
      * están activas (bit 0) o confirmadas (bit 3): las demás son pruebas que aún no han corrido.
      */
     static List<String> parse(String reply) {
-        String s = Cx5Reply.payload(reply);
+        String s = CarReply.payload(reply);
         if (s == null || !s.startsWith("5902") || s.length() < 6 || (s.length() - 6) % 8 != 0) return null;
         List<String> l = new ArrayList<String>();
         for (int i = 6; i + 8 <= s.length(); i += 8) {
@@ -144,7 +124,7 @@ final class CarFaults {
 
     private static String describe(android.content.Context c, String x) {
         String code = x.substring(0, 5);
-        for (String[] k : KNOWN) if (k[0].equals(code)) return ": " + I18n.t(k[1]);
+        for (String[] k : MazdaModules.KNOWN) if (k[0].equals(code)) return ": " + I18n.t(k[1]);
         DtcInfo.Entry e = DtcInfo.get(c, code);
         if (e.es != null) return ": " + I18n.t(e.es);
         if (e.en != null) return ": " + e.en;

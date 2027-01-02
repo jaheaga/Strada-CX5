@@ -33,7 +33,7 @@ Restablecer ({})	Visszaállítás ({})
 Botón restablecido	Gomb visszaállítva
 Cerrar	Bezárás
 Cerrar  ✕	Bezárás  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOS-funkciók (Zene, Navigáció, Android Auto…)
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  StradaAuto-funkciók (Zene, Navigáció, Android Auto…)
 ¿Qué abre el botón {}?	Mit nyisson meg a(z) {}. gomb?
 Función del botón {}	{}. gomb funkciója
 Nombre del botón {} (vacío = el de la app)	{}. gomb neve (üres = az alkalmazás neve)
@@ -49,7 +49,7 @@ Buenas tardes	Szép napot
 Buenas noches	Szép estét
 Diagnóstico del reproductor	Lejátszó-diagnosztika
 Accesibilidad	Kisegítő lehetőségek
-Activa «Carátula de Android Auto» (StradaOS)	Kapcsold be az „Android Auto albumborító” (StradaOS) lehetőséget
+Activa «Carátula de Android Auto» (StradaAuto)	Kapcsold be az „Android Auto albumborító” (StradaAuto) lehetőséget
 No se pudo abrir Accesibilidad	Nem sikerült megnyitni a Kisegítő lehetőségeket
 Activa «Pista actual de AA» en Open Headunit	Kapcsold be az „AA current track” opciót az Open Headunitban
 «Ninguna aplic. funciona con este accesorio USB»	„Egyik telepített alkalmazás sem működik ezzel az USB-tartozékkal”
@@ -389,20 +389,20 @@ Tormenta	Vihar
 Mapa en vivo apagado	Élő térkép kikapcsolva
 Rendimiento	Teljesítmény
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Kapcsold ki, ha a kijelző lassú: egy díszítő térkép marad, és a sebességmérő tovább működik
-StradaOS aún no es tu pantalla de inicio	A StradaOS még nem a kezdőképernyőd
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Ezért jelenik meg a gyári menü, amikor beindítod az autót vagy megnyomod a Kezdőlap gombot.\n\nKoppints a „Beállítás most” gombra, válaszd a StradaOS-t, majd a „Mindig” lehetőséget.
+StradaAuto aún no es tu pantalla de inicio	A StradaAuto még nem a kezdőképernyőd
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	Ezért jelenik meg a gyári menü, amikor beindítod az autót vagy megnyomod a Kezdőlap gombot.\n\nKoppints a „Beállítás most” gombra, válaszd a StradaAuto-t, majd a „Mindig” lehetőséget.
 Fijar ahora	Beállítás most
 Ahora no	Most nem
 No volver a preguntar	Ne kérdezze újra
-Elige StradaOS y toca «Siempre»	Válaszd a StradaOS-t, és koppints a „Mindig” gombra
-Listo: StradaOS es tu pantalla de inicio	Kész: a StradaOS a kezdőképernyőd
-Fijar StradaOS a mano	A StradaOS kézi beállítása
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Egyes kijelzők nem mutatják a választólistát. Próbáld így:\n\n1. Nyomd meg a kijelző Kezdőlap gombját (a házikót). Ha megkérdezi, melyik alkalmazást használja, válaszd: StradaOS → Mindig.\n2. Ha nem kérdezi: a kijelző beállításaiban keresd meg az Alkalmazások → Alapértelmezett alkalmazások → Kezdőalkalmazás menüt, és válaszd a StradaOS-t.\n3. Android 10-en vagy újabban ne a kijelző gyári módjából válaszd („Launcher”, „Interface” vagy „UI”): egyes márkáknál emiatt más alkalmazások nem nyílnak meg. Android 4–9-en használhatod ezt a lehetőséget.\n\nHa a kijelződ indításkor mindig a gyári menüjére tér vissza, kapcsold be a „StradaOS megnyitása indításkor” lehetőséget a Beállítások → Rendszer menüben.
+Elige StradaAuto y toca «Siempre»	Válaszd a StradaAuto-t, és koppints a „Mindig” gombra
+Listo: StradaAuto es tu pantalla de inicio	Kész: a StradaAuto a kezdőképernyőd
+Fijar StradaAuto a mano	A StradaAuto kézi beállítása
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	Egyes kijelzők nem mutatják a választólistát. Próbáld így:\n\n1. Nyomd meg a kijelző Kezdőlap gombját (a házikót). Ha megkérdezi, melyik alkalmazást használja, válaszd: StradaAuto → Mindig.\n2. Ha nem kérdezi: a kijelző beállításaiban keresd meg az Alkalmazások → Alapértelmezett alkalmazások → Kezdőalkalmazás menüt, és válaszd a StradaAuto-t.\n3. Android 10-en vagy újabban ne a kijelző gyári módjából válaszd („Launcher”, „Interface” vagy „UI”): egyes márkáknál emiatt más alkalmazások nem nyílnak meg. Android 4–9-en használhatod ezt a lehetőséget.\n\nHa a kijelződ indításkor mindig a gyári menüjére tér vissza, kapcsold be a „StradaAuto megnyitása indításkor” lehetőséget a Beállítások → Rendszer menüben.
 Pantalla de inicio	Kezdőképernyő
 La que aparece al encender y al tocar Inicio	Ami indításkor és a Kezdőlap gomb megnyomásakor megjelenik
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	Másik · koppints a módosításhoz
-Abrir StradaOS al encender	StradaOS megnyitása indításkor
+Abrir StradaAuto al encender	StradaAuto megnyitása indításkor
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak (Android 4–9)
 ¿La música Bluetooth se corta o no aparece?	Akadozik vagy nem látszik a Bluetooth-zene?
 Qué hacer en cada caso	Mit tegyél az egyes esetekben
@@ -477,19 +477,19 @@ Apps ocultas en el cajón	A fiókból elrejtett alkalmazások
 Se muestran todas las apps	Minden alkalmazás látható
 Apps ocultas: {}	Rejtett alkalmazások: {}
 Desinstalar	Eltávolítás
-Salir de StradaOS	Kilépés a StradaOS-ből
+Salir de StradaAuto	Kilépés a StradaAuto-ból
 Abrir el launcher de fábrica	A gyári launcher megnyitása
-Sale de StradaOS sin desinstalarlo	Kilép a StradaOS-ből anélkül, hogy eltávolítaná
-Desactivar StradaOS	A StradaOS letiltása
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Ha a kijelző beragadt a StradaOS-be: kikapcsolja magát, Android-felugró ablakok nélkül
-Desinstalar StradaOS	A StradaOS eltávolítása
+Sale de StradaAuto sin desinstalarlo	Kilép a StradaAuto-ból anélkül, hogy eltávolítaná
+Desactivar StradaAuto	A StradaAuto letiltása
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	Ha a kijelző beragadt a StradaAuto-ba: kikapcsolja magát, Android-felugró ablakok nélkül
+Desinstalar StradaAuto	A StradaAuto eltávolítása
 Android pide confirmar	Az Android megerősítést kér
 No encontré otra pantalla de inicio en este equipo	Nem találtam másik kezdőképernyőt ezen az eszközön
 ¿Cuál es el launcher de fábrica?	Melyik a gyári launcher?
 No se pudo abrir	Nem sikerült megnyitni
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Nem találtam másik kezdőképernyőt: a StradaOS nem tiltható le ezen az eszközön
-¿Desactivar StradaOS?	Letiltod a StradaOS-t?
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	A StradaOS többé nem a kezdőképernyő, nem nyílik meg indításkor, és visszatér a gyári launcher. Nincs szüksége Android-megerősítésre, ezért akkor is működik, ha a kijelző beragadt.\n\nHa később újra használnád: távolítsd el a kijelző beállításaiból, és telepítsd újra.
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	Nem találtam másik kezdőképernyőt: a StradaAuto nem tiltható le ezen az eszközön
+¿Desactivar StradaAuto?	Letiltod a StradaAuto-t?
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	A StradaAuto többé nem a kezdőképernyő, nem nyílik meg indításkor, és visszatér a gyári launcher. Nincs szüksége Android-megerősítésre, ezért akkor is működik, ha a kijelző beragadt.\n\nHa később újra használnád: távolítsd el a kijelző beállításaiból, és telepítsd újra.
 Desactivar	Letiltás
 Diseño del inicio	Kezdőképernyő elrendezése
 Reproductor de música	Zenelejátszó
@@ -873,7 +873,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	Nem sikerült menteni a beállításokat
 La copia está dañada o incompleta	A biztonsági mentés sérült vagy hiányos
 Abrir una app al encender	Alkalmazás megnyitása indításkor
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	A StradaOS indításkor egy pillanatra megnyitja (például a rádiót, hogy elinduljon a lejátszás), majd visszatér a kezdőképernyőre
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	A StradaAuto indításkor egy pillanatra megnyitja (például a rádiót, hogy elinduljon a lejátszás), majd visszatér a kezdőképernyőre
 Copia de seguridad en un archivo (pantalla o USB)	Biztonsági mentés fájlba (kijelző vagy USB)
 en Android 10+ la carpeta se elige con el selector de archivos	Android 10+ esetén a mappát a fájlválasztóval választod ki
 Diseño vertical	Álló elrendezés
@@ -1212,7 +1212,7 @@ Estado	Állapot
 Abrir el panel del vehículo	A járműpanel megnyitása
 Medidores, alertas y códigos encima del tema que tengas	Műszerek, riasztások és kódok a témád felett
 Diagnóstico	Diagnosztika
-Qué vigila StradaOS y cuándo avisa por voz	Mit figyel a StradaOS, és mikor szól hangosan
+Qué vigila StradaOS y cuándo avisa	Mit figyel a StradaOS, és mikor figyelmeztet
 Todo normal	Minden rendben
 Qué significan y qué hacer; borrarlos con el motor apagado	Mit jelentenek és mit tegyél; leállított motornál töröld őket
 Cada dato que entrega tu auto, con gráficos	Minden adat, amit az autód ad, grafikonokkal
@@ -1222,7 +1222,7 @@ Motor, protocolo, panel y escaneo completo	Motor, protokoll, panel és teljes vi
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Párosított Bluetooth, Wi-Fi (IP és port) vagy egy szimulált autó kipróbáláshoz
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Párosítsd a szkennert a StradaOS elhagyása nélkül (PIN: 1234 vagy 0000)
 Reconectar	Újracsatlakozás
-Conectar al iniciar StradaOS	Csatlakozás a StradaOS indulásakor
+Conectar al iniciar StradaAuto	Csatlakozás a StradaAuto indulásakor
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	A riasztások más alkalmazásban is működnek (állandó értesítéssel)
 Cómo conectar el escáner	A szkenner csatlakoztatása
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Dugd a ELM327 szkennert az OBD-aljzatba (a kormány alatt), és kapcsold rá a gyújtást.\n2. Bluetooth: párosítsd 1234 vagy 0000 PIN-nel. Wi-Fi: csatlakoztasd a fejegységet a szkenner hálózatához, és add meg az IP-t és a portot (szinte mindig 192.168.0.10:35000).\n3. Válaszd ki fent a „Szkenner” menüben.
@@ -1231,7 +1231,7 @@ Todo normal por ahora	Egyelőre minden rendben
 Alerta	Riasztás
 Aviso	Figyelmeztetés
 Avisos	Figyelmeztetések
-Habla aunque estés en Waze o con música	Akkor is beszél, ha Waze-t használsz vagy zenét hallgatsz
+Voz y pitido. Apagado, solo se ven en la pantalla	Beszéd és sípolás. Kikapcsolva csak a kijelzőn látszanak
 Abrir el panel con una alerta grave	A panel megnyitása súlyos riasztáskor
 Por ejemplo, el motor muy caliente o la batería que no carga	Például nagyon forró motor vagy nem töltő akkumulátor
 Más de 4 °C por minuto con el motor caliente	Meleg motornál percenként több mint 4 °C
@@ -1310,6 +1310,7 @@ Escribe un número entre 0,5 y 8	Adj meg egy számot 0,5 és 8 között
 Conectando con el escáner…	Csatlakozás a szkennerhez…
 Conectado	Csatlakoztatva
 Esperando al auto (¿contacto apagado?)	Várakozás az autóra (le van véve a gyújtás?)
+Motor apagado o escáner sin datos nuevos	A motor áll, vagy nincs új adat az olvasótól
 Escáner conectado. Vigilando el motor.	A szkenner csatlakoztatva. A motor figyelése folyamatban.
 Se perdió la conexión con el escáner.	Megszakadt a kapcsolat a szkennerrel.
 Códigos borrados.	Kódok törölve.
@@ -1325,9 +1326,10 @@ Refrigerante alto: {}	Magas hűtőfolyadék-hőmérséklet: {}
 El refrigerante sube rápido: {}	A hűtőfolyadék gyorsan melegszik: {}
 Voltaje alto: {}	Magas feszültség: {}
 Voltaje bajo: {}	Alacsony feszültség: {}
+Batería baja con el motor apagado: {}	Alacsony akkufeszültség álló motornál: {}
+Enciende el motor o apaga la pantalla para no descargarla.	Indítsd be a motort, vagy kapcsold ki a kijelzőt, hogy ne merüljön le az akkumulátor.
 RPM muy altas: {}	Nagyon magas fordulatszám: {}
 Motor muy exigido: {}	A motor nagyon meg van terhelve: {}
-Aire de admisión muy caliente: {}	Nagyon forró beszívott levegő: {}
 Poco combustible: {}	Kevés üzemanyag: {}
 Aceite del motor muy caliente: {}	Nagyon forró motorolaj: {}
 Código de falla {}	Hibakód: {}
@@ -1338,9 +1340,9 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Csökkentsd a terhelést: kapcsolj vissza, kapcsold ki a klímát, és ellenőrizd, hogy bekapcsol-e a hűtőventilátor.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	A generátor túltölt, és károsíthatja az akkumulátort. Hamarosan ellenőriztesd.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	A generátor nem tölt rendesen: kapcsold ki, ami nem kell (klíma, extra lámpák), és menj szervizbe, mielőtt lemerül az akkumulátor. Ellenőrizd a szíjat.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	Az akkumulátor percek óta nem töltődik. Kapcsold ki, ami nem kell, és nézesd meg, amikor tudod.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Lassíts vagy kapcsolj feljebb. Lejtőn motorféket használj a piros tartomány elérése nélkül.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	A motor egy ideje teljes terhelésen jár. Hosszú emelkedőn kapcsolj vissza, és pihentesd a motort és a váltót.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	A motorba jutó levegő nagyon forró, ezért veszít a teljesítményéből. Ha állsz, állj olyan helyre, ahol jár a levegő.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Tankolj a következő kútnál. Hegyekben lehet, hogy nem lesz több.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	A motor kevesebb üzemanyagot kap a szükségesnél: vákuumszivárgás, üzemanyagszűrő vagy MAF-szenzor lehet. Emelkedőn veszíthet a teljesítményéből.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	A motor több üzemanyagot kap a szükségesnél: ellenőrizd a légszűrőt, a MAF-szenzort vagy egy szivárgó befecskendezőt.
@@ -1388,6 +1390,7 @@ Escáner	Szkenner
 Inteligencia artificial	Mesterséges intelligencia
 Sin configurar	Nincs beállítva
 Avisos por voz	Hangos riasztások
+Sonido de las alertas	Riasztások hangja
 Sí	Igen
 Registro de la conexión	Kapcsolatnapló
 Ajustes del vehículo	Jármű beállításai
@@ -1438,7 +1441,7 @@ Preguntar a la IA	Kérdezd az MI-t
 Ajustar esta alerta	A riasztás beállítása
 Alertas a vigilar	Figyelendő riasztások
 Subida rápida del refrigerante	A hűtőfolyadék gyors melegedése
-Códigos de falla nuevos (aviso por voz)	Új hibakódok (hangos figyelmeztetés)
+Avisar de códigos de falla nuevos	Figyelmeztetés új hibakódokra
 aviso	figyelmeztetés
 alerta	riasztás
 bajo	alacsony
@@ -2213,12 +2216,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Hiányzik a „Me
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak. Android 10 vagy újabb esetén a „Megjelenítés más alkalmazások fölött” engedélyt kéri
 Para pantallas que siempre arrancan en su menú de fábrica	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak
 Volver a StradaAuto al tocar Inicio	Visszatérés a StradaAuto-hoz a Kezdőlap gombbal
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	A StradaOS kisegítő lehetősége még nincs bekapcsolva: koppints a megnyitásához
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Olyan kijelzőkhöz, amelyek akkor is a gyári menübe térnek vissza, ha a StradaOS a launcher. A StradaOS kisegítő lehetőségét használja
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Android 10 óta egy alkalmazás csak akkor nyílhat meg magától bekapcsoláskor, ha megvan a „Megjelenítés más alkalmazások fölött” engedélye. A StradaOS csak erre használja.\n\nA megnyíló ablakban keresd meg a StradaOS-t, és kapcsold be.
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	A StradaAuto kisegítő lehetősége még nincs bekapcsolva: koppints a megnyitásához
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	Olyan kijelzőkhöz, amelyek akkor is a gyári menübe térnek vissza, ha a StradaAuto a launcher. A StradaAuto kisegítő lehetőségét használja
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	Android 10 óta egy alkalmazás csak akkor nyílhat meg magától bekapcsoláskor, ha megvan a „Megjelenítés más alkalmazások fölött” engedélye. A StradaAuto csak erre használja.\n\nA megnyíló ablakban keresd meg a StradaAuto-t, és kapcsold be.
 Abrir el ajuste	Beállítás megnyitása
 Esta pantalla no tiene ese ajuste	Ennek a kijelzőnek nincs ilyen beállítása
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Egyes kijelzők bekapcsoláskor vagy a Kezdőlap gombra a gyári menüt nyitják meg, akkor is, ha a StradaOS a launcher. Ezzel a StradaOS magától visszatér, amikor az a menü megjelenik.\n\nEhhez az Android kéri a StradaOS kisegítő lehetőségének („Android Auto albumborító”) bekapcsolását. Nem olvassa, amit beírsz, és semmit nem ment vagy küld el. A gyári menübe így jutsz: Beállítások → Rendszer → A gyári launcher megnyitása.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Egyes kijelzők bekapcsoláskor vagy a Kezdőlap gombra a gyári menüt nyitják meg, akkor is, ha a StradaAuto a launcher. Ezzel a StradaAuto magától visszatér, amikor az a menü megjelenik.\n\nEhhez az Android kéri a StradaAuto kisegítő lehetőségének („Android Auto albumborító”) bekapcsolását. Nem olvassa, amit beírsz, és semmit nem ment vagy küld el. A gyári menübe így jutsz: Beállítások → Rendszer → A gyári launcher megnyitása.
 Abrir Accesibilidad	Kisegítő lehetőségek megnyitása
 Pantalla TW (com.tw.bt): no aplica	TW kijelző (com.tw.bt): nem releváns
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW kijelző (com.tw.bt): kérések {} · üzenetek {}
@@ -2417,9 +2420,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	A(z) {} témával a térkép kitölti a teljes képernyőt
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	Teljes képernyős térkép, rajta folyékony üveggel. Nagy panel öt füllel: a lejátszó nagy borítóval és hullámzó idővonallal, a karbantartásaid, az időjárás, tizenkét alkalmazás-parancsikon, valamint a sebesség a motoradatokkal. Húzd át a másik oldalra vagy rejtsd el az ujjaddal, és minden átrendeződik. Alul vonalas sebességmérő az út sebességkorlátozásával, oldalt az alkalmazássáv az órával. Android 9-en vagy újabbon a térkép helyén a Waze, a Google Maps vagy más alkalmazás is megjelenhet.
 Mapa del inicio	Kezdőképernyő térképe
-Mapa de StradaOS	StradaOS-térkép
+Mapa de StradaAuto	StradaAuto-térkép
 Qué mapa se ve	Melyik térkép látszik
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	A StradaOS térképe vagy egy alkalmazás, például Waze vagy Google Maps, amely bekapcsoláskor magától megnyílik
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	A StradaAuto térképe vagy egy alkalmazás, például Waze vagy Google Maps, amely bekapcsoláskor magától megnyílik
 Para poner otra app hace falta Android 9 o más nuevo	Másik alkalmazáshoz Android 9 vagy újabb szükséges
 Falta encender las ventanas libres	A szabad ablakok ki vannak kapcsolva
 Toca para ver cómo	Koppints a lépésekhez
@@ -2520,7 +2523,7 @@ Tu viaje (GPS)	Az utad (GPS)
 Motor (escáner OBD)	Motor (OBD-olvasó)
 Poner el viaje en cero	Út nullázása
 Datos del inicio	A kezdőképernyő adatai
-Ajustes de StradaOS	StradaOS beállításai
+Ajustes de StradaAuto	StradaAuto beállításai
 Ajustes de la pantalla (Android)	A kijelző beállításai (Android)
 Ajustar	Módosítás
 Según la hora	Napszak szerint
@@ -2633,3 +2636,233 @@ Cambiar	Módosítás
 Solo con el carro detenido	Csak álló autóval
 Sin velocidad del GPS: no se puede cambiar	Nincs GPS-sebesség: nem módosítható
 Balance	Balansz
+Otro	Egyéb
+Distancia del viaje	Az út hossza
+Tiempo de viaje	Az út ideje
+Velocidad promedio	Átlagsebesség
+Al día	Rendben
+Pronto	Hamarosan
+Consumo del viaje, con el escáner	Az út fogyasztása, szkennerrel
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Automatikusan felismerve: {}. Az itteni választásod akkor számít, ha nem ismerhető fel
+Se reconoció solo: {}. Si no es, escógelo aquí	Automatikusan felismerve: {}. Ha nem ez az, válaszd ki itt
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Nem sikerült automatikusan felismerni. Kézi választásnál semmilyen parancs nem megy az autónak
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Az autó doboza és a szkenner nem egyezik: semmilyen parancs nem megy az autónak
+Este es mi carro	Ez az én autóm
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Az olvasó más márkájú autót olvasott. Ha másik autóba van dugva, válaszd le; ha ebben van, koppints ide
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	A szkenner számolja. A beállításhoz: induláskor nullázd a műszerfal átlagát, érkezéskor pedig koppints ide, és írd be, amit mutat
+También con un botón «Celular» en la barra	A sáv „Telefon” gombjával is
+Celular conectado: ábrelo en Ajustes, Conexión	Telefon csatlakoztatva: nyisd meg a Beállítások, Kapcsolat alatt
+Sin probar con StradaAuto	StradaAutóval nem tesztelve
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	A StradaOS Link külön alkalmazás a StradaOS-hez. Még nem ellenőriztük, hogy csatlakozik-e a StradaAutóhoz
+No disponible en esta pantalla	Ezen a képernyőn nem érhető el
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Az Androidjából hiányzik a szükséges titkosítás. Android 5 vagy újabb kell
+La última vez:	Utoljára:
+Agregar un celular	Telefon hozzáadása
+Muestra un código para leerlo con la app StradaMobile	Kódot mutat, amelyet a StradaMobile alkalmazás olvas be
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Ha eltávolítod, többé nem csatlakozhat ehhez a képernyőhöz. Az újbóli használathoz másik kódot kell beolvasni.
+Código para emparejar	Párosító kód
+1. Conecta esta pantalla al punto de acceso del celular.	1. Csatlakoztasd ezt a képernyőt a telefon hotspotjához.
+2. Abre StradaMobile y lee este código.	2. Nyisd meg a StradaMobile-t, és olvasd be ezt a kódot.
+Celular emparejado	Telefon párosítva
+El código se venció. Pide otro	A kód lejárt. Kérj másikat
+Sirve por {}	Érvényes: {}
+Prestar el carro	Autó kölcsönadása
+Presté el carro	Kölcsönadtam az autót
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Elrejti az úti célokat, a neved, a papírokat és a beállításokat, amíg be nem írod a PIN-t
+Escoger el PIN	PIN választása
+PIN para terminar	PIN a befejezéshez
+Escríbelo otra vez	Írd be újra
+No se pudo empezar	Nem sikerült elindítani
+No quedó quitado: no se pudo guardar. Prueba otra vez	Nem lett eltávolítva: nem sikerült menteni. Próbáld újra
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	Befejeződött, de nem sikerült menteni. Ha bekapcsoláskor még kölcsönadva szerepel, írd be újra a PIN-kódot
+El carro quedó prestado	Az autó mostantól kölcsönben van
+El carro está prestado	Az autó kölcsönben van
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	A tulajdonos beállításai és adatai rejtve vannak. A PIN-jével fejezhető be.
+Terminar con el PIN	Befejezés PIN-nel
+PIN del dueño	A tulajdonos PIN-je
+Ese no es	Nem ez az
+Demasiados intentos. Prueba otra vez en {} min	Túl sok próbálkozás. Próbáld újra {} perc múlva
+Mientras estuvo prestado	Amíg kölcsönben volt
+No se registró ningún recorrido.	Nem rögzítettünk utat.
+Andando	Menetidő
+Viajes	Utak
+Carro prestado	Autó kölcsönben
+Destino del celular	Úti cél a telefonról
+un punto en el mapa	egy pont a térképen
+Esa app no pudo abrir el destino	Ez az alkalmazás nem tudta megnyitni az úti célt
+Escoge de 4 a 8 números y toca OK	Válassz 4–8 számjegyet, és koppints az OK-ra
+No coinciden. Escoge de 4 a 8 números y toca OK	Nem egyeznek. Válassz 4–8 számjegyet, és koppints az OK-ra
+Escríbelo y toca OK	Írd be, és koppints az OK-ra
+Prestarlo	Kölcsönadom
+Cambiar el PIN	PIN módosítása
+Oculto mientras el carro está prestado	Rejtve, amíg az autó kölcsönben van
+Actualiza StradaMobile en el celular y lee el código otra vez.	Frissítsd a StradaMobile-t a telefonon, és olvasd be újra a kódot.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Nézd a telefont: olvasd be a kódot, és ha kéri, engedélyezd ezt a hálózatot.
+El celular no aceptó esta pantalla	A telefon nem fogadta el ezt a képernyőt
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Nyisd meg a StradaMobile-t. Ha a hálózat engedélyezését kéri, koppints rá. Ha újra párosítást kér, távolítsd el itt a telefont, és add hozzá újra
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Nem terjed ki a legutóbbi alkalmazásokra, az Android sávjára és a Bluetooth-alkalmazásra, ha hívás közben magától megjelenik.\n\nElrejti az úti céljaidat, a nevedet, a papírokat, a beállításokat és a személyes dolgaidat mutató alkalmazásokat.\n\nKölcsönadás előtt csatlakoztasd a másik telefont. 4–8 számjegyű PIN-nel ér véget: ha elfelejted, törölni kell a StradaAuto adatait.
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	A StradaAutóban: úti célok, név, címke, papírok és beállítások. Az útvonal leáll, és nem mentjük, merre jár a másik vezető.\n\nInnen nem nyílnak meg: névjegyek, telefon, üzenetek, fotók, a memóriában lévő videók és fájlok, levelezés, naptár, böngésző, Google, alkalmazásbolt, a kamera alkalmazása, StradaOS, az Android beállításai és a gyári Bluetooth-alkalmazás.\n\nMarad: Waze, Térkép, zene, rádió és videóalkalmazások. Mutatják a fiókodat, ha be van jelentkezve.
+Ver la lista	Lista megtekintése
+Qué se esconde	Mi lesz elrejtve
+¿El celular conectado es de quien se lleva el carro?	A csatlakoztatott telefon azé, aki elviszi az autót?
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	„Igen” esetén ez a személy látja a StradaCallerben a telefon névjegyeit és hívásait.\n\nHa a tiéd, vagy nincs csatlakoztatva egy sem, koppints a „Nem” gombra.
+Sí, es de esa persona	Igen, az övé
+Hacer una copia completa	Teljes mentés készítése
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	A neved, a helyeid és az autó fotója is. Jelszóval védve
+Después de restablecer la pantalla, o para pasar todo a otra	A fejegység visszaállítása után, vagy ha mindent átvinnél egy másikra
+Copias viejas sin protección	Régi, védelem nélküli mentések
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	Legutóbb nem sikerült menteni. A következő változáskor újra próbálja
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Nevek, helyek és kulcsok nélkül. A StradaAuto eltávolításakor törlődik: előtte készíts teljeset
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Álló autónál menti a beállításokat. Nincs benne név, hely, út vagy kulcs
+Guardada hoy a las {}	Mentve ma, {}
+Guardada el {}	Mentve: {}
+No se encontró ninguna	Nincs találat
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	1 mentésben látszik a neved és a helyeid. Döntsd el, törlöd-e
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	{} mentésben látszik a neved és a helyeid. Nézd meg, melyiket törlöd
+Contraseña de la copia completa	A teljes mentés jelszava
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Tartsd biztos helyen. Ha elfelejted, senki sem tudja megnyitni a mentést: sem te, sem a StradaAuto.
+Guardar la copia	Mentés készítése
+Protegiendo la copia…	A mentés védelme…
+No se pudo proteger la copia	Nem sikerült védeni a mentést
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	Az app újraindult mappaválasztás közben. Készítsd el újra a mentést
+¿Restaurar esta copia automática?	Visszaállítod ezt az automatikus mentést?
+Vuelven como estaban	Visszaáll
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Téma, alkalmazássáv, kedvenc adók, olaj, karbantartások és kilométeróra
+No cambian	Nem változik
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Név, helyek, utak, kulcsok és telefonok. Ez a mentés nem tartalmazza őket
+Mantenimientos sin su nombre	Karbantartások név nélkül
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	Az automatikus mentés nem őrzi meg a kézzel írt neveket. Ezért látod az „Egyéb karbantartás” nevet. Nyisd meg a Karbantartásoknál, és nevezd el újra.
+Otro mantenimiento	Egyéb karbantartás
+Contraseña de esta copia	Ennek a mentésnek a jelszava
+Es la que escogiste al hacerla.	Az, amelyet a készítésekor választottál.
+Abrir la copia	Mentés megnyitása
+Abriendo la copia…	Mentés megnyitása…
+Esa no es la contraseña, o el archivo está dañado	Nem ez a jelszó, vagy a fájl sérült
+Contraseña, mínimo 10 letras o números	Jelszó, legalább 10 betű vagy szám
+Escríbela otra vez	Írd be újra
+Contraseña	Jelszó
+Mostrar	Mutat
+No coincide con la primera	Nem egyezik az elsővel
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Aki megnyitja ezeket a fájlokat, látja a neved és a helyeid. Jelöld meg, melyeket törlöd.
+marcada	megjelölve
+sin marcar	nincs megjelölve
+Borrar 1 copia	1 mentés törlése
+Borrar {} copias	{} mentés törlése
+Marca primero cuáles	Előbb jelöld meg, melyeket
+Volver sin borrar	Vissza törlés nélkül
+En la pantalla	A fejegységen
+En la memoria USB	Az USB-meghajtón
+carpeta	mappa:
+completa	teljes
+¿Borrar 1 copia?	Törölsz 1 mentést?
+¿Borrar {} copias?	Törölsz {} mentést?
+No se pueden recuperar.	Nem lehet visszaállítani őket.
+No, conservarlas	Nem, maradjanak
+Sí, borrar	Igen, törlés
+Se borró 1 copia	1 mentés törölve
+Se borraron {} copias	{} mentés törölve
+Se borraron {} de {1}. Las demás siguen ahí	{1} közül {} törölve. A többi megmaradt
+Necesita Android 5 o más nuevo	Android 5 vagy újabb kell hozzá
+Quedaron copias sin borrar	Maradtak nem törölt mentések
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Az Android innen nem engedi törölni őket. Töröld a kijelző fájlkezelőjével.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Például USB-re. A StradaAuto eltávolítása után is megmarad
+Se puede borrar si desinstalas StradaAuto	A StradaAuto eltávolításakor törlődhet
+Se borra si desinstalas StradaAuto	A StradaAuto eltávolításakor törlődik
+Android Auto o CarPlay	Android Auto vagy CarPlay
+Celular conectado	Csatlakoztatott telefon
+Conecta un celular por Bluetooth para ver si se reconoce	Csatlakoztass egy telefont Bluetoothon, hogy kiderüljön, felismerhető-e
+Lo escogiste tú	Te választottad
+No se reconoció. Si quieres, escógelo aquí	Nem ismerhető fel. Itt kiválaszthatod
+Se reconoció solo. Si no es, cámbialo aquí	Automatikusan felismerve. Ha téves, itt módosíthatod
+Su nombre cambia con el celular conectado	A neve a csatlakoztatott telefontól függ
+# 2.61: datos propios del OBD (#152)
+Datos propios	Egyéni adatok
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Haladó: add hozzá a márkád saját adatait (váltó, tank…), vagy importálj egy Torque Pro listát
+En pausa	Szüneteltetve
+Volver a intentar	Újra
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	A szkenner kétszer megszakadt az adataid olvasása közben, ezért a StradaOS szüneteltette őket. Minden más tovább működik
+Tus datos	Saját adataid
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	A járműpanelen, az „Élő adatok” között és – ha kiválasztod – a felső sávon is megjelennek. Ha figyelmeztetést szeretnél, koppints az adatra, és válaszd a „Figyelmeztetések” lehetőséget
+Agregar un dato	Adat hozzáadása
+Con su cabecera, su PID y su fórmula	Fejléccel, PID-del és képlettel
+Importar una lista de Torque Pro	Torque Pro lista importálása
+Un archivo .csv de la memoria o de una USB	.csv fájl a tárhelyről vagy USB-ről
+Agregar ejemplos	Példák hozzáadása
+Cuatro datos que contesta el auto simulado, para conocer la función	Négy adat, amelyre a szimulált autó válaszol, a funkció megismeréséhez
+Eliminar todos	Összes törlése
+Qué son y de dónde salen	Mik ezek, és honnan származnak
+StradaOS solo lee: nunca cambia nada en el auto	A StradaOS csak olvas: soha nem változtat meg semmit az autóban
+Buscando listas…	Listák keresése…
+No se encontró ninguna lista	Nem található lista
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Másold a Torque Pro .csv fájlját a kijelző tárhelyére vagy USB-re, és próbáld újra.
+Elige la lista	Válaszd ki a listát
+Sin aviso	Nincs figyelmeztetés
+Quitar los avisos	Figyelmeztetések eltávolítása
+Revisa el dato	Ellenőrizd az adatot
+Cabecera (computador)	Fejléc (vezérlő)
+General	Általános
+Fórmula	Képlet
+Mínimo	Minimum
+Máximo	Maximum
+Leerlo	Olvasás
+Eliminar	Törlés
+Ya hay {} encendidos: apaga uno primero	Már {} be van kapcsolva: előbb kapcsolj ki egyet
+PID (en hexadecimal)	PID (hexadecimális)
+Aceite de la caja	Váltóolaj
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = motor · 7E1 = váltó · üres = általános
+21D9 o 221E1C	21D9 vagy 221E1C
+El máximo tiene que ser mayor que el mínimo	A maximumnak nagyobbnak kell lennie a minimumnál
+Ya hay {} datos guardados: elimina alguno	Már {} mentett adat van: törölj néhányat
+Quedó guardado, pero apagado: ya hay {} encendidos	Elmentve, de kikapcsolva: már {} be van kapcsolva
+¿Eliminar este dato?	Törlöd ezt az adatot?
+¿Eliminar todos tus datos?	Törlöd az összes saját adatodat?
+Se borran de esta pantalla. En el auto no cambia nada.	Erről a kijelzőről törlődnek. Az autóban semmi sem változik.
+Preguntándole al auto…	Az autó lekérdezése…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	A megadott minimumon és maximumon kívül esik: ellenőrizd a képletet
+El auto contestó. Falta la fórmula	Az autó válaszolt. Hiányzik a képlet
+Respuesta	Válasz
+El auto contestó	Az autó válaszolt
+No salió el dato	Nem érkezett adat
+El escáner no contestó a tiempo. Vuelve a intentarlo	A szkenner nem válaszolt időben. Próbáld újra
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Ez a fájl nem Torque Pro lista. .csv fájlnak kell lennie Name, ModeAndPID és Equation oszlopokkal.
+Datos agregados: {}	Hozzáadott adatok: {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Kikapcsolva maradtak: kapcsold be, amelyeket látni szeretnél, egyszerre legfeljebb {} adatot.
+No se agregaron porque pueden cambiar algo en el auto: {}	Nem lettek hozzáadva, mert megváltoztathatnak valamit az autóban: {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Nem lettek hozzáadva, mert a StradaOS nem érti a kódjukat vagy a képletüket: {}
+Ya los tenías: {}	Már megvoltak: {}
+Lista de Torque Pro	Torque Pro lista
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	A szabványos adatokon kívül sok autó mást is megad, márkától és modelltől függően: az automata váltó hőmérsékletét, a tankban lévő litereket, a turbónyomást…\n\nEgy ilyen olvasásához kell a fejléce (a vezérlő), a PID-je és a képlete. Más tulajdonosok a modelled fórumain teszik közzé őket, szinte mindig Torque Pro listaként (.csv): ezeket itt importálhatod.\n\n1. Add hozzá az adatot, vagy importáld a listát.\n2. Koppints rá, és járó motornál válaszd a „Kipróbálás” lehetőséget.\n3. Hasonlítsd össze egy másik szkennerrel vagy a várható értékkel: egy másik modell képlete hibás számot adhat.\n\nA StradaOS csak olvas. Azokat a kódokat, amelyek megváltoztathatnak valamit az autóban, nem küldi el.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Ez a szkenner nem engedi ezt a fejlécet (néhány nagyon egyszerű ELM327-nél előfordul)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Ez az autó nem használ CAN-t: itt csak fejléc nélküli egyéni adatok olvashatók
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Ez az autó 29 bites fejléceket használ, például 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	Ez az autó 3 jegyű fejléceket használ, például 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	Ez a szkenner nem tér vissza rendesen a normál olvasáshoz e fejléc használata után, ezért a StradaOS nem használja
+El escáner no volvió a la lectura normal	A szkenner nem tért vissza a normál olvasáshoz
+Se cortó la conexión con el escáner al pedir este dato	Megszakadt a kapcsolat a szkennerrel az adat kérése közben
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	A PID hexadecimális: 4 jegy (21D9) vagy 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Ez a kód megváltoztathat valamit az autóban. A StradaOS csak olvas, ezért nem küldi el
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	A fejlécnek diagnosztikainak kell lennie: 3 jegy (7E1), 29 bites autóknál 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	Az autóban nincs ilyen adat (elutasította)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	Az autó nem válaszolt. Ellenőrizd a fejlécet és a PID-et, és hogy jár-e a motor
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Nem értem a képletet. Példa: A*256+B vagy (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	A StradaOS még nem érti ezt a Torque függvényt: {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	A képlet a(z) {} bájtot használja, de az autó válasza nem tartalmaz ennyi bájtot
+La fórmula no da un número con esta respuesta	A képlet ezzel a válasszal nem ad számot
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	Használd ingyen a(z) {} témát {1} percig. Nem kerül semmibe, és kártyát sem kell megadnod.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	Minden téma csak egyszer próbálható ki, és a percek csak bekapcsolt kijelzőnél számítanak. A végén visszatér a mostani témád; menet közben csak akkor vált, amikor az autó megáll.
+Si empiezas, se termina la prueba de {}.	Ha elindítod, a(z) {} próbája véget ér.
+Empezar la prueba	Próba indítása
+¿Quieres probarlo antes?	Kipróbálnád előbb?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	A(z) {} témát ezen az eszközön már kipróbáltad. Az ingyenes próba témánként egyszer vehető igénybe.
+¿Vas a usar StradaOS en tu carro?	Az autódban fogod használni a StradaOS-t?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	A StradaOS az autó androidos kijelzőjére készült. Egy már nem használt tablet vagy telefon is megfelel, fekvő helyzetben a műszerfalra rögzítve.\n\nHa az autódban androidos kijelző van, telepítsd arra, hogy a legtöbbet hozd ki belőle.
+Usarla en este equipo	Használat ezen az eszközön
+Cómo instalarla en mi pantalla	Hogyan telepítsem a kijelzőmre
+Instalar StradaOS en la pantalla del carro	A StradaOS telepítése az autó kijelzőjére
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Az autó kijelzőjén nyisd meg a Google Playt, és keresd meg a „StradaOS” alkalmazást.\n2. Telepítsd, és válaszd kezdőképernyőnek.\n3. Ha vettél témát, jelentkezz be ott ugyanazzal a Google-fiókkal, és koppints a „Vásárlások visszaállítása” gombra.\n\nA teljes útmutató a stradaos.org oldalon található.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Az autó kijelzőjén nyisd meg a stradaos.org oldalt, és töltsd le a StradaOS-t. Itt is letöltheted, és pendrive-on átviheted a fájlt.\n2. A telepítéshez nyisd meg a fájlt. Android 4.1-től működik.\n3. Válaszd a StradaOS-t kezdőképernyőnek.
+Deshacer	Visszavonás
+Agregar a favoritas	Hozzáadás a kedvencekhez
+Quitar de favoritas	Eltávolítás a kedvencekből
+Toca la estrella y esta emisora queda aquí	Érintsd meg a csillagot, és ez az adó itt marad

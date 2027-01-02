@@ -33,7 +33,7 @@ Restablecer ({})	重置 ({})
 Botón restablecido	按钮已重置
 Cerrar	关闭
 Cerrar  ✕	关闭  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOS 功能（音乐、导航、Android Auto…）
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  StradaAuto 功能（音乐、导航、Android Auto…）
 ¿Qué abre el botón {}?	按钮 {} 打开什么？
 Función del botón {}	按钮 {} 的功能
 Nombre del botón {} (vacío = el de la app)	按钮 {} 名称（留空 = 应用名称）
@@ -49,7 +49,7 @@ Buenas tardes	下午好
 Buenas noches	晚上好
 Diagnóstico del reproductor	播放器诊断
 Accesibilidad	无障碍
-Activa «Carátula de Android Auto» (StradaOS)	开启“Android Auto 封面”（StradaOS）
+Activa «Carátula de Android Auto» (StradaAuto)	开启“Android Auto 封面”（StradaAuto）
 No se pudo abrir Accesibilidad	无法打开无障碍
 Activa «Pista actual de AA» en Open Headunit	在 Open Headunit 中开启“AA 当前曲目”
 «Ninguna aplic. funciona con este accesorio USB»	“没有已安装的应用适用于此 USB 配件”
@@ -389,20 +389,20 @@ Tormenta	暴风雨
 Mapa en vivo apagado	实时地图已关闭
 Rendimiento	性能
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	如果车机运行缓慢，请关闭它：会保留一张装饰地图，车速表仍可正常工作
-StradaOS aún no es tu pantalla de inicio	StradaOS 还不是你的主屏幕
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	因此启动车辆或点击主页时会出现原厂菜单。\n\n点击“立即设置”，选择 StradaOS，然后点击“始终”。
+StradaAuto aún no es tu pantalla de inicio	StradaAuto 还不是你的主屏幕
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	因此启动车辆或点击主页时会出现原厂菜单。\n\n点击“立即设置”，选择 StradaAuto，然后点击“始终”。
 Fijar ahora	立即设置
 Ahora no	暂不
 No volver a preguntar	不再询问
-Elige StradaOS y toca «Siempre»	选择 StradaOS 并点击“始终”
-Listo: StradaOS es tu pantalla de inicio	完成：StradaOS 已是你的主屏幕
-Fijar StradaOS a mano	手动设置 StradaOS
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	某些车机不会显示选择列表。请按以下方法操作：\n\n1. 点击车机的主页按钮（小房子图标）。如果询问使用哪个应用，选择 StradaOS → 始终。\n2. 如果没有询问：在车机设置中查找“应用 → 默认应用 → 主屏幕应用”（或“启动应用”），然后选择 StradaOS。\n3. 在 Android 10 及更高版本上，不要从车机的出厂模式（“Launcher”、“Interface”或“UI”）中选择：在某些品牌上，这会导致其他应用无法打开。在 Android 4 至 9 上可以使用该选项。\n\n如果你的车机启动时总是回到原厂菜单，请在“设置 → 系统”中开启“开机启动 StradaOS”。
+Elige StradaAuto y toca «Siempre»	选择 StradaAuto 并点击“始终”
+Listo: StradaAuto es tu pantalla de inicio	完成：StradaAuto 已是你的主屏幕
+Fijar StradaAuto a mano	手动设置 StradaAuto
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	某些车机不会显示选择列表。请按以下方法操作：\n\n1. 点击车机的主页按钮（小房子图标）。如果询问使用哪个应用，选择 StradaAuto → 始终。\n2. 如果没有询问：在车机设置中查找“应用 → 默认应用 → 主屏幕应用”（或“启动应用”），然后选择 StradaAuto。\n3. 在 Android 10 及更高版本上，不要从车机的出厂模式（“Launcher”、“Interface”或“UI”）中选择：在某些品牌上，这会导致其他应用无法打开。在 Android 4 至 9 上可以使用该选项。\n\n如果你的车机启动时总是回到原厂菜单，请在“设置 → 系统”中开启“开机启动 StradaAuto”。
 Pantalla de inicio	主屏幕
 La que aparece al encender y al tocar Inicio	启动时和点击主页时显示的界面
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	其他 · 点击更改
-Abrir StradaOS al encender	开机启动 StradaOS
+Abrir StradaAuto al encender	开机启动 StradaAuto
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	适用于启动时总是进入原厂菜单的车机（Android 4 至 9）
 ¿La música Bluetooth se corta o no aparece?	Bluetooth 音乐中断或不显示？
 Qué hacer en cada caso	各种情况的处理方法
@@ -480,19 +480,19 @@ Apps ocultas: {}	已隐藏应用：{}
 # 2.14: desinstalar desde el cajón
 Desinstalar	卸载
 # 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	退出 StradaOS
+Salir de StradaAuto	退出 StradaAuto
 Abrir el launcher de fábrica	打开原厂启动器
-Sale de StradaOS sin desinstalarlo	退出 StradaOS 但不卸载
-Desactivar StradaOS	停用 StradaOS
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	如果屏幕卡在 StradaOS：它会自动关闭，不会弹出 Android 窗口
-Desinstalar StradaOS	卸载 StradaOS
+Sale de StradaAuto sin desinstalarlo	退出 StradaAuto 但不卸载
+Desactivar StradaAuto	停用 StradaAuto
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	如果屏幕卡在 StradaAuto：它会自动关闭，不会弹出 Android 窗口
+Desinstalar StradaAuto	卸载 StradaAuto
 Android pide confirmar	Android 会要求确认
 No encontré otra pantalla de inicio en este equipo	在此设备上找不到其他主屏幕
 ¿Cuál es el launcher de fábrica?	哪个是原厂启动器？
 No se pudo abrir	无法打开
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	找不到其他主屏幕：在此设备上无法停用 StradaOS
-¿Desactivar StradaOS?	停用 StradaOS？
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS 将不再是主屏幕，开机时不再打开，并恢复原厂启动器。无需 Android 确认，因此即使屏幕卡住也能使用。\n\n如需日后再次使用：从屏幕设置中卸载后重新安装。
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	找不到其他主屏幕：在此设备上无法停用 StradaAuto
+¿Desactivar StradaAuto?	停用 StradaAuto？
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaAuto 将不再是主屏幕，开机时不再打开，并恢复原厂启动器。无需 Android 确认，因此即使屏幕卡住也能使用。\n\n如需日后再次使用：从屏幕设置中卸载后重新安装。
 Desactivar	停用
 # 2.15: diseño del inicio
 Diseño del inicio	主页布局
@@ -882,7 +882,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	无法保存设置
 La copia está dañada o incompleta	备份已损坏或不完整
 Abrir una app al encender	开机时打开应用
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS 启动时会短暂打开该应用（例如收音机，让它开始播放），然后返回主页
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaAuto 启动时会短暂打开该应用（例如收音机，让它开始播放），然后返回主页
 Copia de seguridad en un archivo (pantalla o USB)	备份到文件（车机或 USB）
 en Android 10+ la carpeta se elige con el selector de archivos	在 Android 10+ 上通过文件选择器选择文件夹
 Diseño vertical	竖屏布局
@@ -1228,7 +1228,7 @@ Estado	状态
 Abrir el panel del vehículo	打开车辆面板
 Medidores, alertas y códigos encima del tema que tengas	在当前主题之上显示仪表、警报和故障码
 Diagnóstico	诊断
-Qué vigila StradaOS y cuándo avisa por voz	StradaOS 监测哪些数据以及何时语音提醒
+Qué vigila StradaOS y cuándo avisa	StradaOS 监测哪些数据以及何时提醒
 Todo normal	一切正常
 Qué significan y qué hacer; borrarlos con el motor apagado	含义与处理方法；请在发动机熄火时清除
 Cada dato que entrega tu auto, con gráficos	车辆提供的每项数据，附图表
@@ -1238,7 +1238,7 @@ Motor, protocolo, panel y escaneo completo	发动机、协议、面板和完整�
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	已配对的蓝牙、Wi-Fi（IP 和端口）或用于测试的模拟车辆
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	无需离开 StradaOS 即可配对诊断仪（PIN 1234 或 0000）
 Reconectar	重新连接
-Conectar al iniciar StradaOS	StradaOS 启动时连接
+Conectar al iniciar StradaAuto	StradaAuto 启动时连接
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	即使在其他应用中警报也能工作（带常驻通知）
 Cómo conectar el escáner	如何连接诊断仪
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. 将 ELM327 诊断仪插入 OBD 接口（方向盘下方）并打开点火开关。\n2. 蓝牙：用 PIN 1234 或 0000 配对。Wi-Fi：将车机连接到诊断仪的网络并输入其 IP 和端口（几乎总是 192.168.0.10:35000）。\n3. 在上方“诊断仪”中选择它。
@@ -1247,7 +1247,7 @@ Todo normal por ahora	目前一切正常
 Alerta	警报
 Aviso	提醒
 Avisos	提醒
-Habla aunque estés en Waze o con música	使用 Waze 或播放音乐时也会播报
+Voz y pitido. Apagado, solo se ven en la pantalla	语音和提示音。关闭后仅在屏幕上显示
 Abrir el panel con una alerta grave	出现严重警报时打开面板
 Por ejemplo, el motor muy caliente o la batería que no carga	例如发动机过热或电瓶不充电
 Más de 4 °C por minuto con el motor caliente	发动机热车时每分钟上升超过 4 °C
@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	请输入 0.5 到 8 之间的数字
 Conectando con el escáner…	正在连接诊断仪…
 Conectado	已连接
 Esperando al auto (¿contacto apagado?)	等待车辆（点火开关关闭？）
+Motor apagado o escáner sin datos nuevos	发动机已关闭或扫描仪没有新数据
 Escáner conectado. Vigilando el motor.	诊断仪已连接。正在监测发动机。
 Se perdió la conexión con el escáner.	与诊断仪的连接已断开。
 Códigos borrados.	故障码已清除。
@@ -1341,9 +1342,10 @@ Refrigerante alto: {}	冷却液温度高：{}
 El refrigerante sube rápido: {}	冷却液温度快速上升：{}
 Voltaje alto: {}	电压过高：{}
 Voltaje bajo: {}	电压过低：{}
+Batería baja con el motor apagado: {}	发动机熄火时电瓶电量低: {}
+Enciende el motor o apaga la pantalla para no descargarla.	请启动发动机或关闭屏幕，以免电瓶耗尽。
 RPM muy altas: {}	转速过高：{}
 Motor muy exigido: {}	发动机负荷过大：{}
-Aire de admisión muy caliente: {}	进气温度过高：{}
 Poco combustible: {}	燃油不足：{}
 Aceite del motor muy caliente: {}	机油温度过高：{}
 Código de falla {}	故障码 {}
@@ -1354,9 +1356,9 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	降低负荷：换低挡、关闭空调，并确认电子风扇已启动。
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	发电机充电过度，可能损坏电瓶。请尽快检查。
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	发电机充电不正常：关闭不需要的设备（空调、额外灯光），在电瓶耗尽前前往维修厂。检查皮带。
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	电瓶已经几分钟没有充电。关闭不需要的设备，方便时请检查。
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	减速或换高挡。下坡时用发动机制动，不要进入红区。
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	发动机已满负荷运转一段时间。长上坡时换低挡，让发动机和变速箱休息。
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	进入发动机的空气很热，因此动力下降。如果停着，请移到通风处。
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	请在下一个加油站加油。山区可能再没有加油站。
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	发动机得到的燃油少于所需：可能是真空泄漏、燃油滤清器或 MAF 传感器问题。上坡时可能无力。
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	发动机得到的燃油多于所需：检查空气滤清器、MAF 传感器或是否有喷油嘴泄漏。
@@ -1404,6 +1406,7 @@ Escáner	诊断仪
 Inteligencia artificial	人工智能
 Sin configurar	未设置
 Avisos por voz	语音警报
+Sonido de las alertas	警报声音
 Sí	是
 Registro de la conexión	连接日志
 Ajustes del vehículo	车辆设置
@@ -1454,7 +1457,7 @@ Preguntar a la IA	询问 AI
 Ajustar esta alerta	调整此警报
 Alertas a vigilar	要监测的警报
 Subida rápida del refrigerante	冷却液温度快速上升
-Códigos de falla nuevos (aviso por voz)	新故障码（语音提醒）
+Avisar de códigos de falla nuevos	出现新故障码时提醒
 aviso	提醒
 alerta	警报
 bajo	低
@@ -2228,12 +2231,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	缺少“显示�
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	适用于总是启动到原厂菜单的屏幕。Android 10 或更高版本需要“显示在其他应用的上层”
 Para pantallas que siempre arrancan en su menú de fábrica	适用于总是启动到原厂菜单的屏幕
 Volver a StradaAuto al tocar Inicio	按主页键返回 StradaAuto
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	尚未开启 StradaOS 无障碍：点按以打开
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	适用于即使 StradaOS 是启动器也会回到原厂菜单的屏幕。使用 StradaOS 无障碍
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	从 Android 10 起，应用只有获得“显示在其他应用的上层”权限才能在开机时自动打开。StradaOS 仅为此使用该权限。\n\n在打开的窗口中找到 StradaOS 并开启。
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	尚未开启 StradaAuto 无障碍：点按以打开
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	适用于即使 StradaAuto 是启动器也会回到原厂菜单的屏幕。使用 StradaAuto 无障碍
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	从 Android 10 起，应用只有获得“显示在其他应用的上层”权限才能在开机时自动打开。StradaAuto 仅为此使用该权限。\n\n在打开的窗口中找到 StradaAuto 并开启。
 Abrir el ajuste	打开设置
 Esta pantalla no tiene ese ajuste	此屏幕没有该设置
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	有些屏幕即使 StradaOS 是启动器，开机或按主页键时也会打开原厂菜单。开启后，该菜单出现时 StradaOS 会自动返回。\n\n为此，Android 需要开启 StradaOS 无障碍（“Android Auto 专辑封面”）。它不会读取你输入的内容，也不会保存或发送任何信息。进入原厂菜单：设置 → 系统 → 打开原厂启动器。
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	有些屏幕即使 StradaAuto 是启动器，开机或按主页键时也会打开原厂菜单。开启后，该菜单出现时 StradaAuto 会自动返回。\n\n为此，Android 需要开启 StradaAuto 无障碍（“Android Auto 专辑封面”）。它不会读取你输入的内容，也不会保存或发送任何信息。进入原厂菜单：设置 → 系统 → 打开原厂启动器。
 Abrir Accesibilidad	打开无障碍
 Pantalla TW (com.tw.bt): no aplica	TW 屏幕 (com.tw.bt)：不适用
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	TW 屏幕 (com.tw.bt)：请求 {} · 消息 {}
@@ -2432,9 +2435,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	使用 {} 时，地图占满整个屏幕
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。在 Android 9 或更高版本上，还可以在地图位置显示 Waze、Google 地图或其他应用。
 Mapa del inicio	主屏幕地图
-Mapa de StradaOS	StradaOS 地图
+Mapa de StradaAuto	StradaAuto 地图
 Qué mapa se ve	显示哪个地图
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	StradaOS 地图，或 Waze、Google Maps 等开机后自动打开的应用
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	StradaAuto 地图，或 Waze、Google Maps 等开机后自动打开的应用
 Para poner otra app hace falta Android 9 o más nuevo	显示其他应用需要 Android 9 或更高版本
 Falta encender las ventanas libres	自由窗口尚未开启
 Toca para ver cómo	点按查看方法
@@ -2535,7 +2538,7 @@ Tu viaje (GPS)	您的行程（GPS）
 Motor (escáner OBD)	发动机（OBD 扫描仪）
 Poner el viaje en cero	行程清零
 Datos del inicio	主屏幕数据
-Ajustes de StradaOS	StradaOS 设置
+Ajustes de StradaAuto	StradaAuto 设置
 Ajustes de la pantalla (Android)	车机设置（Android）
 Ajustar	调整
 Según la hora	按时间
@@ -2648,3 +2651,233 @@ Cambiar	更改
 Solo con el carro detenido	仅限停车时
 Sin velocidad del GPS: no se puede cambiar	没有 GPS 速度：无法更改
 Balance	平衡
+Otro	其他
+Distancia del viaje	行程距离
+Tiempo de viaje	行程时间
+Velocidad promedio	平均速度
+Al día	正常
+Pronto	即将到期
+Consumo del viaje, con el escáner	行程油耗（使用扫描仪）
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	已自动识别：{}。无法识别时才使用你在此处的选择
+Se reconoció solo: {}. Si no es, escógelo aquí	已自动识别：{}。如果不对，请在这里选择
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	未能自动识别。手动选择时，不会向车辆发送任何指令
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	车辆 CAN 盒与扫描仪不一致：不会向车辆发送任何指令
+Este es mi carro	这是我的车
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	扫描仪读到了其他品牌的车。如果它插在别的车上，请断开；如果在这辆车上，请点这里
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	由扫描仪计算。如需校准：出发时将仪表盘平均油耗清零，到达后点按此处并输入仪表盘显示的数值
+También con un botón «Celular» en la barra	也可用栏上的“手机”按钮
+Celular conectado: ábrelo en Ajustes, Conexión	手机已连接：在“设置”的“连接”中打开
+Sin probar con StradaAuto	尚未在 StradaAuto 上测试
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link 是为 StradaOS 制作的独立应用。我们尚未确认它能否连接 StradaAuto
+No disponible en esta pantalla	此屏幕不可用
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	其 Android 缺少所需的加密功能，需要 Android 5 或更高版本
+La última vez:	上次：
+Agregar un celular	添加手机
+Muestra un código para leerlo con la app StradaMobile	显示供 StradaMobile 应用扫描的代码
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	移除后，它将无法再连接此屏幕。再次使用需要扫描新的代码。
+Código para emparejar	配对代码
+1. Conecta esta pantalla al punto de acceso del celular.	1. 将此屏幕连接到手机热点。
+2. Abre StradaMobile y lee este código.	2. 打开 StradaMobile 并扫描此代码。
+Celular emparejado	手机已配对
+El código se venció. Pide otro	代码已过期，请重新获取
+Sirve por {}	有效时间 {}
+Prestar el carro	借出车辆
+Presté el carro	我把车借出去了
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	在输入 PIN 之前，隐藏你的目的地、姓名、证件和设置
+Escoger el PIN	选择 PIN
+PIN para terminar	结束用的 PIN
+Escríbelo otra vez	再输入一次
+No se pudo empezar	无法开始
+No quedó quitado: no se pudo guardar. Prueba otra vez	未能移除：无法保存。请重试
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	已结束，但无法保存。如果开机后仍为借出状态，请再次输入 PIN
+El carro quedó prestado	车辆已借出
+El carro está prestado	车辆正在借出
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	车主的设置和个人信息已隐藏。用车主的 PIN 结束。
+Terminar con el PIN	用 PIN 结束
+PIN del dueño	车主的 PIN
+Ese no es	不正确
+Demasiados intentos. Prueba otra vez en {} min	尝试次数过多。请在 {} 分钟后重试
+Mientras estuvo prestado	借出期间
+No se registró ningún recorrido.	没有行驶记录。
+Andando	行驶时间
+Viajes	行程
+Carro prestado	已借出
+Destino del celular	来自手机的目的地
+un punto en el mapa	地图上的一个点
+Esa app no pudo abrir el destino	该应用无法打开目的地
+Escoge de 4 a 8 números y toca OK	选择 4 到 8 位数字并点按 OK
+No coinciden. Escoge de 4 a 8 números y toca OK	不一致。请选择 4 到 8 位数字并点按 OK
+Escríbelo y toca OK	输入后点按 OK
+Prestarlo	借出
+Cambiar el PIN	更改 PIN
+Oculto mientras el carro está prestado	车辆借出期间已隐藏
+Actualiza StradaMobile en el celular y lee el código otra vez.	请在手机上更新 StradaMobile，然后重新扫描代码。
+Mira el celular: lee el código y, si lo pide, permite esta red.	请看手机：扫描代码，如有提示，请允许此网络。
+El celular no aceptó esta pantalla	手机没有接受此屏幕
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	请打开 StradaMobile。如果提示允许此网络，请点按。如果提示重新配对，请在此移除手机并重新添加
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	不包括最近使用的应用、Android 状态栏，或来电时自动弹出的蓝牙应用。\n\n会隐藏你的目的地、姓名、证件、设置以及显示你个人内容的应用。\n\n借车前请先连接对方的手机。用 4 到 8 位数字的 PIN 结束：如果忘记，只能清除 StradaAuto 的数据。
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	StradaAuto 中：目的地、姓名、标签、证件和设置。路线会停止，也不会保存借车人去的地方。\n\n无法从这里打开：联系人、电话、短信、照片、存储中的视频和文件、邮件、日历、浏览器、Google、应用商店、摄像头应用、StradaOS、Android 设置或原厂蓝牙应用。\n\n仍可使用：Waze、地图、音乐、收音机和视频应用。如有你的账号会显示。
+Ver la lista	查看列表
+Qué se esconde	隐藏的内容
+¿El celular conectado es de quien se lleva el carro?	已连接的手机是借车人的吗？
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	选择“是”后，此人可在 StradaCaller 中看到该手机的联系人和通话。\n\n如果是你的手机，或没有连接手机，请点按“否”。
+Sí, es de esa persona	是，是他的手机
+Hacer una copia completa	创建完整备份
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	还包括你的名字、地点和车辆照片。用密码保护
+Después de restablecer la pantalla, o para pasar todo a otra	恢复出厂设置后使用，或将全部内容转移到另一台主机
+Copias viejas sin protección	未受保护的旧备份
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	上次未能保存。下次更改时会再试
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	不含名字、地点和密钥。卸载 StradaAuto 会删除它：请先创建完整备份
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	停车时保存你的设置。不含名字、地点、行程和密钥
+Guardada hoy a las {}	保存于今天 {}
+Guardada el {}	保存于 {}
+No se encontró ninguna	未找到
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	有 1 个备份明文显示你的名字和地点。请决定是否删除
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	有 {} 个备份明文显示你的名字和地点。请选择要删除的
+Contraseña de la copia completa	完整备份的密码
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	请妥善保管。如果忘记，谁都无法打开备份：你不行，StradaAuto 也不行。
+Guardar la copia	保存备份
+Protegiendo la copia…	正在保护备份…
+No se pudo proteger la copia	无法保护备份
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	选择文件夹时应用重启了。请重新备份
+¿Restaurar esta copia automática?	恢复此自动备份？
+Vuelven como estaban	恢复为原样
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	主题、应用栏、收藏电台、机油、保养和里程
+No cambian	保持不变
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	你的名字、地点、行程、密钥和手机。此备份不包含这些
+Mantenimientos sin su nombre	没有名称的保养项目
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	自动备份不保存你手动输入的名称，所以显示“其他保养”。请在保养中打开并重新命名。
+Otro mantenimiento	其他保养
+Contraseña de esta copia	此备份的密码
+Es la que escogiste al hacerla.	就是创建备份时你设置的密码。
+Abrir la copia	打开备份
+Abriendo la copia…	正在打开备份…
+Esa no es la contraseña, o el archivo está dañado	密码不对，或文件已损坏
+Contraseña, mínimo 10 letras o números	密码，至少 10 个字母或数字
+Escríbela otra vez	再输入一次
+Contraseña	密码
+Mostrar	显示
+No coincide con la primera	与第一次不一致
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	任何打开这些文件的人都能看到你的名字和地点。请勾选要删除的。
+marcada	已勾选
+sin marcar	未勾选
+Borrar 1 copia	删除 1 个备份
+Borrar {} copias	删除 {} 个备份
+Marca primero cuáles	请先勾选
+Volver sin borrar	返回，不删除
+En la pantalla	在主机上
+En la memoria USB	在 U 盘上
+carpeta	文件夹
+completa	完整
+¿Borrar 1 copia?	删除 1 个备份？
+¿Borrar {} copias?	删除 {} 个备份？
+No se pueden recuperar.	无法恢复。
+No, conservarlas	不，保留
+Sí, borrar	是，删除
+Se borró 1 copia	已删除 1 个备份
+Se borraron {} copias	已删除 {} 个备份
+Se borraron {} de {1}. Las demás siguen ahí	已删除 {1} 个中的 {} 个。其余仍在
+Necesita Android 5 o más nuevo	需要 Android 5 或更高版本
+Quedaron copias sin borrar	还有备份未删除
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android 不允许在此删除。请用屏幕的文件应用删除。
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	例如 U 盘。卸载 StradaAuto 后仍会保留
+Se puede borrar si desinstalas StradaAuto	卸载 StradaAuto 时可能会被删除
+Se borra si desinstalas StradaAuto	卸载 StradaAuto 时会被删除
+Android Auto o CarPlay	Android Auto 或 CarPlay
+Celular conectado	已连接的手机
+Conecta un celular por Bluetooth para ver si se reconoce	通过蓝牙连接手机，看看能否识别
+Lo escogiste tú	由你选择
+No se reconoció. Si quieres, escógelo aquí	未识别。可在此选择
+Se reconoció solo. Si no es, cámbialo aquí	已自动识别。如不正确，请在此更改
+Su nombre cambia con el celular conectado	名称会随所连接的手机而变化
+# 2.61: datos propios del OBD (#152)
+Datos propios	自定义数据
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	高级：添加你的品牌专有数据（变速箱、油箱…）或导入 Torque Pro 列表
+En pausa	已暂停
+Volver a intentar	重试
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	读取你的数据时诊断仪断开了两次，因此 StradaOS 已将其暂停。其他功能照常工作
+Tus datos	你的数据
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	它们也会显示在车辆面板和“实时数据”中；如果选中，还会显示在顶栏。要让某项数据发出提醒，请点按它并选择“提醒”
+Agregar un dato	添加数据
+Con su cabecera, su PID y su fórmula	包括报头、PID 和公式
+Importar una lista de Torque Pro	导入 Torque Pro 列表
+Un archivo .csv de la memoria o de una USB	来自存储或 U 盘的 .csv 文件
+Agregar ejemplos	添加示例
+Cuatro datos que contesta el auto simulado, para conocer la función	模拟车辆会应答的四项数据，用来了解此功能
+Eliminar todos	全部删除
+Qué son y de dónde salen	它们是什么，从哪里来
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS 只读取：绝不更改车辆中的任何内容
+Buscando listas…	正在查找列表…
+No se encontró ninguna lista	未找到列表
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	请将 Torque Pro 的 .csv 文件复制到屏幕存储或 U 盘，然后重试。
+Elige la lista	选择列表
+Sin aviso	无提醒
+Quitar los avisos	移除提醒
+Revisa el dato	检查数据
+Cabecera (computador)	报头（控制单元）
+General	通用
+Fórmula	公式
+Mínimo	最小值
+Máximo	最大值
+Leerlo	读取
+Eliminar	删除
+Ya hay {} encendidos: apaga uno primero	已开启 {} 项：请先关闭一项
+PID (en hexadecimal)	PID（十六进制）
+Aceite de la caja	变速箱油
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = 发动机 · 7E1 = 变速箱 · 留空 = 通用
+21D9 o 221E1C	21D9 或 221E1C
+El máximo tiene que ser mayor que el mínimo	最大值必须大于最小值
+Ya hay {} datos guardados: elimina alguno	已保存 {} 项数据：请删除一些
+Quedó guardado, pero apagado: ya hay {} encendidos	已保存但处于关闭状态：已开启 {} 项
+¿Eliminar este dato?	删除此数据？
+¿Eliminar todos tus datos?	删除你的所有数据？
+Se borran de esta pantalla. En el auto no cambia nada.	它们会从此屏幕中删除。车辆不会有任何变化。
+Preguntándole al auto…	正在询问车辆…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	超出你设置的最小值和最大值：请检查公式
+El auto contestó. Falta la fórmula	车辆已应答。缺少公式
+Respuesta	应答
+El auto contestó	车辆已应答
+No salió el dato	未获得数据
+El escáner no contestó a tiempo. Vuelve a intentarlo	诊断仪未及时应答。请重试
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	此文件不是 Torque Pro 列表。它必须是包含 Name、ModeAndPID 和 Equation 列的 .csv 文件。
+Datos agregados: {}	已添加数据：{}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	它们处于关闭状态：请开启你想查看的数据，最多同时 {} 项。
+No se agregaron porque pueden cambiar algo en el auto: {}	因可能更改车辆内容而未添加：{}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	因 StradaOS 无法识别其代码或公式而未添加：{}
+Ya los tenías: {}	已存在：{}
+Lista de Torque Pro	Torque Pro 列表
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	除标准数据外，许多车辆还提供因品牌和车型而异的其他数据：自动变速箱温度、油箱升数、涡轮压力…\n\n读取这些数据需要报头（控制单元）、PID 和公式。其他车主会在你的车型论坛上发布它们，通常是 Torque Pro 列表（.csv）：你可以在这里导入。\n\n1. 添加数据或导入列表。\n2. 在发动机运转时点按该数据并选择“测试”。\n3. 与其他诊断仪或预期值比较：其他车型的公式可能给出错误的数字。\n\nStradaOS 只读取。可能更改车辆内容的代码不会被发送。
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	此诊断仪不允许使用该报头（一些非常基础的 ELM327 会这样）
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	此车不使用 CAN：这里只能读取不带报头的自定义数据
+Este auto usa cabeceras de 29 bits, como 18DA10F1	此车使用 29 位报头，例如 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	此车使用 3 位数的报头，例如 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	使用该报头后，此诊断仪无法正常恢复常规读取，因此 StradaOS 不使用它
+El escáner no volvió a la lectura normal	诊断仪未恢复常规读取
+Se cortó la conexión con el escáner al pedir este dato	请求此数据时与诊断仪的连接中断
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	PID 使用十六进制：4 位（21D9）或 6 位（221E1C）
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	该代码可能更改车辆内容。StradaOS 只读取，因此不会发送它
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	报头必须是诊断报头：3 位（7E1），29 位车辆则为 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	车辆没有此数据（已拒绝）
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	车辆未应答。请检查报头和 PID，并确认发动机正在运转
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	无法识别公式。示例：A*256+B 或 (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS 尚不支持此 Torque 函数：{}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	公式使用了 {}，但车辆的应答没有那么多字节
+La fórmula no da un número con esta respuesta	公式无法用此应答得出数字
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	免费使用 {} {1} 分钟。不收取任何费用，也不需要绑定银行卡。
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	每个主题只能试用一次，只有屏幕亮着时才计时。结束后会恢复你现在的主题；如果正在行驶，会等停车后再切换。
+Si empiezas, se termina la prueba de {}.	如果现在开始，{} 的试用将结束。
+Empezar la prueba	开始试用
+¿Quieres probarlo antes?	想先试用一下吗？
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	你已经在这台设备上试用过 {}。每个主题只能免费试用一次。
+¿Vas a usar StradaOS en tu carro?	你要在车上使用 StradaOS 吗？
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	StradaOS 是为车载安卓屏幕设计的。也可以用闲置的平板或手机，横着固定在仪表台上。\n\n如果你的车有安卓屏幕，安装在那里效果更好。
+Usarla en este equipo	在这台设备上使用
+Cómo instalarla en mi pantalla	如何安装到我的车机
+Instalar StradaOS en la pantalla del carro	在车载屏幕上安装 StradaOS
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. 在车载屏幕上打开 Google Play，搜索“StradaOS”。\n2. 安装后将它设为主屏幕。\n3. 如果你购买过主题，请在那里登录同一个 Google 账号，然后点按“恢复购买”。\n\n完整指南见 stradaos.org。
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. 在车载屏幕上打开 stradaos.org 下载 StradaOS。也可以在这里下载，再用 U 盘拷过去。\n2. 打开文件进行安装。支持 Android 4.1 及以上版本。\n3. 将 StradaOS 设为主屏幕。
+Deshacer	撤销
+Agregar a favoritas	添加到收藏
+Quitar de favoritas	从收藏中移除
+Toca la estrella y esta emisora queda aquí	点按星标，此电台就会留在这里

@@ -33,7 +33,7 @@ Restablecer ({})	Réinitialiser ({})
 Botón restablecido	Bouton réinitialisé
 Cerrar	Fermer
 Cerrar  ✕	Fermer  ✕
-★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  Fonctions de StradaOS (Musique, Navigation, Android Auto…)
+★  Funciones de StradaAuto (Música, Navegación, Android Auto…)	★  Fonctions de StradaAuto (Musique, Navigation, Android Auto…)
 ¿Qué abre el botón {}?	Qu'ouvre le bouton {} ?
 Función del botón {}	Fonction du bouton {}
 Nombre del botón {} (vacío = el de la app)	Nom du bouton {} (vide = celui de l'appli)
@@ -49,7 +49,7 @@ Buenas tardes	Bon après-midi
 Buenas noches	Bonsoir
 Diagnóstico del reproductor	Diagnostic du lecteur
 Accesibilidad	Accessibilité
-Activa «Carátula de Android Auto» (StradaOS)	Activez « Pochette Android Auto » (StradaOS)
+Activa «Carátula de Android Auto» (StradaAuto)	Activez « Pochette Android Auto » (StradaAuto)
 No se pudo abrir Accesibilidad	Impossible d'ouvrir Accessibilité
 Activa «Pista actual de AA» en Open Headunit	Activez « Piste actuelle AA » dans Open Headunit
 «Ninguna aplic. funciona con este accesorio USB»	« Aucune appli installée ne fonctionne avec cet accessoire USB »
@@ -389,20 +389,20 @@ Tormenta	Orage
 Mapa en vivo apagado	Carte en direct désactivée
 Rendimiento	Performances
 Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Désactivez-la si l'écran est lent : une carte décorative reste affichée et le compteur continue de fonctionner
-StradaOS aún no es tu pantalla de inicio	StradaOS n'est pas encore votre écran d'accueil
-Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	C'est pourquoi le menu d'usine apparaît au démarrage de la voiture ou en touchant Accueil.\n\nTouchez « Définir maintenant », choisissez StradaOS puis « Toujours ».
+StradaAuto aún no es tu pantalla de inicio	StradaAuto n'est pas encore votre écran d'accueil
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaAuto y luego «Siempre».	C'est pourquoi le menu d'usine apparaît au démarrage de la voiture ou en touchant Accueil.\n\nTouchez « Définir maintenant », choisissez StradaAuto puis « Toujours ».
 Fijar ahora	Définir maintenant
 Ahora no	Pas maintenant
 No volver a preguntar	Ne plus demander
-Elige StradaOS y toca «Siempre»	Choisissez StradaOS et touchez « Toujours »
-Listo: StradaOS es tu pantalla de inicio	C'est fait : StradaOS est votre écran d'accueil
-Fijar StradaOS a mano	Définir StradaOS manuellement
-Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Certains écrans n'affichent pas la liste de choix. Essayez ainsi :\n\n1. Touchez le bouton Accueil (la maison) de l'écran. S'il demande quelle appli utiliser, choisissez StradaOS → Toujours.\n2. S'il ne demande rien : dans les réglages de l'écran, cherchez Applications → Applications par défaut → Écran d'accueil (ou « Appli d'accueil ») et choisissez StradaOS.\n3. Avec Android 10 ou plus récent, ne le choisissez pas depuis le mode usine de l'écran (« Launcher », « Interface » ou « UI ») : sur certaines marques, les autres applis ne peuvent alors plus s'ouvrir. Sur Android 4 à 9, vous pouvez utiliser cette option.\n\nSi votre écran revient toujours à son menu d'usine au démarrage, activez « Ouvrir StradaOS au démarrage » dans Réglages → Système.
+Elige StradaAuto y toca «Siempre»	Choisissez StradaAuto et touchez « Toujours »
+Listo: StradaAuto es tu pantalla de inicio	C'est fait : StradaAuto est votre écran d'accueil
+Fijar StradaAuto a mano	Définir StradaAuto manuellement
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaAuto → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaAuto.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaAuto al encender» en Ajustes → Sistema.	Certains écrans n'affichent pas la liste de choix. Essayez ainsi :\n\n1. Touchez le bouton Accueil (la maison) de l'écran. S'il demande quelle appli utiliser, choisissez StradaAuto → Toujours.\n2. S'il ne demande rien : dans les réglages de l'écran, cherchez Applications → Applications par défaut → Écran d'accueil (ou « Appli d'accueil ») et choisissez StradaAuto.\n3. Avec Android 10 ou plus récent, ne le choisissez pas depuis le mode usine de l'écran (« Launcher », « Interface » ou « UI ») : sur certaines marques, les autres applis ne peuvent alors plus s'ouvrir. Sur Android 4 à 9, vous pouvez utiliser cette option.\n\nSi votre écran revient toujours à son menu d'usine au démarrage, activez « Ouvrir StradaAuto au démarrage » dans Réglages → Système.
 Pantalla de inicio	Écran d'accueil
 La que aparece al encender y al tocar Inicio	Celui qui apparaît au démarrage et en touchant Accueil
-StradaOS ✓	StradaOS ✓
+StradaAuto ✓	StradaAuto ✓
 Otra · toca para cambiar	Autre · touchez pour changer
-Abrir StradaOS al encender	Ouvrir StradaOS au démarrage
+Abrir StradaAuto al encender	Ouvrir StradaAuto au démarrage
 Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Pour les écrans qui démarrent toujours sur leur menu d'usine (Android 4 à 9)
 ¿La música Bluetooth se corta o no aparece?	La musique Bluetooth se coupe ou n'apparaît pas ?
 Qué hacer en cada caso	Que faire dans chaque cas
@@ -480,19 +480,19 @@ Apps ocultas: {}	Applis masquées : {}
 # 2.14: desinstalar desde el cajón
 Desinstalar	Désinstaller
 # 2.14: salir de StradaOS (issue #9)
-Salir de StradaOS	Quitter StradaOS
+Salir de StradaAuto	Quitter StradaAuto
 Abrir el launcher de fábrica	Ouvrir le launcher d'usine
-Sale de StradaOS sin desinstalarlo	Quitte StradaOS sans le désinstaller
-Desactivar StradaOS	Désactiver StradaOS
-Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Si l'écran est resté bloqué sur StradaOS : il se désactive tout seul, sans fenêtres Android
-Desinstalar StradaOS	Désinstaller StradaOS
+Sale de StradaAuto sin desinstalarlo	Quitte StradaAuto sans le désinstaller
+Desactivar StradaAuto	Désactiver StradaAuto
+Si la pantalla quedó atrapada en StradaAuto: se apaga solo, sin ventanas de Android	Si l'écran est resté bloqué sur StradaAuto : il se désactive tout seul, sans fenêtres Android
+Desinstalar StradaAuto	Désinstaller StradaAuto
 Android pide confirmar	Android demande confirmation
 No encontré otra pantalla de inicio en este equipo	Aucun autre écran d'accueil trouvé sur cet appareil
 ¿Cuál es el launcher de fábrica?	Quel est le launcher d'usine ?
 No se pudo abrir	Impossible d'ouvrir
-No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Aucun autre écran d'accueil trouvé : StradaOS ne peut pas être désactivé sur cet appareil
-¿Desactivar StradaOS?	Désactiver StradaOS ?
-StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS cesse d'être l'écran d'accueil, ne s'ouvre plus au démarrage et le launcher d'usine revient. Aucune confirmation Android n'est demandée : cela fonctionne donc même si l'écran est resté bloqué.\n\nPour le réutiliser ensuite : désinstallez-le depuis les réglages de l'écran et réinstallez-le.
+No encontré otra pantalla de inicio: StradaAuto no se puede desactivar en este equipo	Aucun autre écran d'accueil trouvé : StradaAuto ne peut pas être désactivé sur cet appareil
+¿Desactivar StradaAuto?	Désactiver StradaAuto ?
+StradaAuto deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaAuto cesse d'être l'écran d'accueil, ne s'ouvre plus au démarrage et le launcher d'usine revient. Aucune confirmation Android n'est demandée : cela fonctionne donc même si l'écran est resté bloqué.\n\nPour le réutiliser ensuite : désinstallez-le depuis les réglages de l'écran et réinstallez-le.
 Desactivar	Désactiver
 # 2.15: diseño del inicio
 Diseño del inicio	Disposition de l'accueil
@@ -882,7 +882,7 @@ Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y
 No se pudo guardar la configuración	Impossible d'enregistrer les réglages
 La copia está dañada o incompleta	La sauvegarde est endommagée ou incomplète
 Abrir una app al encender	Ouvrir une appli au démarrage
-StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS l'ouvre un instant au démarrage (par exemple la radio, pour qu'elle commence à jouer) puis revient à l'accueil
+StradaAuto la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaAuto l'ouvre un instant au démarrage (par exemple la radio, pour qu'elle commence à jouer) puis revient à l'accueil
 Copia de seguridad en un archivo (pantalla o USB)	Sauvegarde dans un fichier (écran ou USB)
 en Android 10+ la carpeta se elige con el selector de archivos	sur Android 10+, le dossier se choisit avec le sélecteur de fichiers
 Diseño vertical	Disposition verticale
@@ -1228,7 +1228,7 @@ Estado	État
 Abrir el panel del vehículo	Ouvrir le panneau du véhicule
 Medidores, alertas y códigos encima del tema que tengas	Jauges, alertes et codes par-dessus votre thème
 Diagnóstico	Diagnostic
-Qué vigila StradaOS y cuándo avisa por voz	Ce que StradaOS surveille et quand il prévient à voix haute
+Qué vigila StradaOS y cuándo avisa	Ce que StradaOS surveille et quand il prévient
 Todo normal	Tout est normal
 Qué significan y qué hacer; borrarlos con el motor apagado	Ce qu'ils signifient et que faire ; effacez-les moteur coupé
 Cada dato que entrega tu auto, con gráficos	Chaque donnée fournie par votre voiture, avec graphiques
@@ -1238,7 +1238,7 @@ Motor, protocolo, panel y escaneo completo	Moteur, protocole, panneau et analyse
 Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Bluetooth appairé, Wi-Fi (IP et port) ou une voiture simulée pour essayer
 Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Appairez le scanner sans quitter StradaOS (code 1234 ou 0000)
 Reconectar	Reconnecter
-Conectar al iniciar StradaOS	Connecter au démarrage de StradaOS
+Conectar al iniciar StradaAuto	Connecter au démarrage de StradaAuto
 Las alertas funcionan aunque estés en otra app (con una notificación fija)	Les alertes fonctionnent même dans une autre app (avec une notification permanente)
 Cómo conectar el escáner	Comment connecter le scanner
 1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Branchez le scanner ELM327 sur la prise OBD (sous le volant) et mettez le contact.\n2. Bluetooth : appairez-le avec le code 1234 ou 0000. Wi-Fi : connectez l'autoradio au réseau du scanner et saisissez son IP et son port (presque toujours 192.168.0.10:35000).\n3. Choisissez-le ci-dessus dans « Scanner ».
@@ -1247,7 +1247,7 @@ Todo normal por ahora	Tout est normal pour l'instant
 Alerta	Alerte
 Aviso	Avertissement
 Avisos	Avertissements
-Habla aunque estés en Waze o con música	Parle même dans Waze ou avec la musique
+Voz y pitido. Apagado, solo se ven en la pantalla	Voix et bip. Désactivé, elles s'affichent seulement à l'écran
 Abrir el panel con una alerta grave	Ouvrir le panneau en cas d'alerte grave
 Por ejemplo, el motor muy caliente o la batería que no carga	Par exemple, moteur très chaud ou batterie qui ne charge pas
 Más de 4 °C por minuto con el motor caliente	Plus de 4 °C par minute moteur chaud
@@ -1326,6 +1326,7 @@ Escribe un número entre 0,5 y 8	Saisissez un nombre entre 0,5 et 8
 Conectando con el escáner…	Connexion au scanner…
 Conectado	Connecté
 Esperando al auto (¿contacto apagado?)	En attente de la voiture (contact coupé ?)
+Motor apagado o escáner sin datos nuevos	Moteur éteint ou aucune nouvelle donnée du lecteur
 Escáner conectado. Vigilando el motor.	Scanner connecté. Surveillance du moteur.
 Se perdió la conexión con el escáner.	Connexion au scanner perdue.
 Códigos borrados.	Codes effacés.
@@ -1341,9 +1342,10 @@ Refrigerante alto: {}	Liquide de refroidissement élevé : {}
 El refrigerante sube rápido: {}	Le liquide de refroidissement monte vite : {}
 Voltaje alto: {}	Tension élevée : {}
 Voltaje bajo: {}	Tension basse : {}
+Batería baja con el motor apagado: {}	Batterie faible, moteur éteint : {}
+Enciende el motor o apaga la pantalla para no descargarla.	Démarrez le moteur ou éteignez l'écran pour ne pas décharger la batterie.
 RPM muy altas: {}	Régime très élevé : {}
 Motor muy exigido: {}	Moteur très sollicité : {}
-Aire de admisión muy caliente: {}	Air d'admission très chaud : {}
 Poco combustible: {}	Carburant bas : {}
 Aceite del motor muy caliente: {}	Huile moteur très chaude : {}
 Código de falla {}	Code défaut {}
@@ -1354,9 +1356,9 @@ Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si s
 Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Soulagez le moteur : rapport inférieur, climatisation coupée et vérifiez que le ventilateur se déclenche.
 El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	L'alternateur charge trop et peut endommager la batterie. Faites-le vérifier bientôt.
 El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	L'alternateur ne charge pas bien : éteignez ce qui n'est pas utile (climatisation, feux additionnels) et allez au garage avant que la batterie ne se vide. Vérifiez la courroie.
+La batería lleva varios minutos sin cargar. Apaga lo que no necesites y hazla revisar cuando puedas.	La batterie ne charge plus depuis plusieurs minutes. Éteignez ce qui n'est pas utile et faites-la contrôler dès que possible.
 Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Ralentissez ou passez un rapport supérieur. En descente, utilisez le frein moteur sans entrer dans la zone rouge.
 El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Le moteur est à pleine charge depuis un moment. Dans les longues montées, rapport inférieur et laissez reposer moteur et boîte.
-El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	L'air qui entre dans le moteur est très chaud, il perd de la puissance. À l'arrêt, placez-vous où l'air circule.
 Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Faites le plein à la prochaine station. En montagne, il n'y en aura peut-être pas d'autre.
 El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Le moteur reçoit moins de carburant que nécessaire : fuite de dépression, filtre à carburant ou capteur MAF. Il peut perdre de la puissance en côte.
 El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Le moteur reçoit plus de carburant que nécessaire : vérifiez le filtre à air, le capteur MAF ou un injecteur qui fuit.
@@ -1404,6 +1406,7 @@ Escáner	Scanner
 Inteligencia artificial	Intelligence artificielle
 Sin configurar	Non configurée
 Avisos por voz	Alertes vocales
+Sonido de las alertas	Son des alertes
 Sí	Oui
 Registro de la conexión	Journal de connexion
 Ajustes del vehículo	Réglages du véhicule
@@ -1454,7 +1457,7 @@ Preguntar a la IA	Demander à l'IA
 Ajustar esta alerta	Régler cette alerte
 Alertas a vigilar	Alertes à surveiller
 Subida rápida del refrigerante	Montée rapide du liquide de refroidissement
-Códigos de falla nuevos (aviso por voz)	Nouveaux codes défaut (alerte vocale)
+Avisar de códigos de falla nuevos	Signaler les nouveaux codes défaut
 aviso	avertissement
 alerta	alerte
 bajo	bas
@@ -2228,12 +2231,12 @@ Falta el permiso «Mostrar sobre otras apps»: toca para darlo	Il manque l'autor
 Para pantallas que siempre arrancan en su menú de fábrica. En Android 10 o más pide «Mostrar sobre otras apps»	Pour les écrans qui démarrent toujours sur leur menu d'usine. Sous Android 10 ou plus récent, il demande « Afficher par-dessus les autres applis »
 Para pantallas que siempre arrancan en su menú de fábrica	Pour les écrans qui démarrent toujours sur leur menu d'usine
 Volver a StradaAuto al tocar Inicio	Revenir à StradaAuto avec Accueil
-Falta activar la Accesibilidad de StradaOS: toca para abrirla	L'Accessibilité de StradaOS n'est pas encore activée : touche pour l'ouvrir
-Para pantallas que vuelven a su menú de fábrica aunque StradaOS sea el launcher. Usa la Accesibilidad de StradaOS	Pour les écrans qui reviennent à leur menu d'usine même si StradaOS est le launcher. Utilise l'Accessibilité de StradaOS
-Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaOS lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaOS y actívalo.	Depuis Android 10, une app ne peut s'ouvrir seule au démarrage que si elle a l'autorisation « Afficher par-dessus les autres applis ». StradaOS l'utilise uniquement pour cela.\n\nDans la fenêtre qui s'ouvre, cherche StradaOS et active-le.
+Falta activar la Accesibilidad de StradaAuto: toca para abrirla	L'Accessibilité de StradaAuto n'est pas encore activée : touche pour l'ouvrir
+Para pantallas que vuelven a su menú de fábrica aunque StradaAuto sea el launcher. Usa la Accesibilidad de StradaAuto	Pour les écrans qui reviennent à leur menu d'usine même si StradaAuto est le launcher. Utilise l'Accessibilité de StradaAuto
+Desde Android 10, una app solo puede abrirse sola al encender si tiene el permiso «Mostrar sobre otras apps». StradaAuto lo usa únicamente para eso.\n\nEn la ventana que se abre, busca StradaAuto y actívalo.	Depuis Android 10, une app ne peut s'ouvrir seule au démarrage que si elle a l'autorisation « Afficher par-dessus les autres applis ». StradaAuto l'utilise uniquement pour cela.\n\nDans la fenêtre qui s'ouvre, cherche StradaAuto et active-le.
 Abrir el ajuste	Ouvrir le réglage
 Esta pantalla no tiene ese ajuste	Cet écran n'a pas ce réglage
-Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaOS sea el launcher. Con esto, StradaOS vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaOS («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Certains écrans ouvrent leur menu d'usine au démarrage ou quand tu touches Accueil, même si StradaOS est le launcher. Avec ceci, StradaOS revient tout seul quand ce menu apparaît.\n\nPour le voir, Android demande d'activer l'Accessibilité de StradaOS (« Pochette Android Auto »). Il ne lit pas ce que tu tapes et n'enregistre ni n'envoie rien. Pour entrer dans le menu d'usine : Réglages → Système → Ouvrir le launcher d'usine.
+Algunas pantallas abren su menú de fábrica al encender o al tocar Inicio aunque StradaAuto sea el launcher. Con esto, StradaAuto vuelve solo cuando aparece ese menú.\n\nPara verlo, Android pide activar la Accesibilidad de StradaAuto («Carátula de Android Auto»). No lee lo que escribes ni guarda ni envía nada. Para entrar al menú de fábrica: Ajustes → Sistema → Abrir el launcher de fábrica.	Certains écrans ouvrent leur menu d'usine au démarrage ou quand tu touches Accueil, même si StradaAuto est le launcher. Avec ceci, StradaAuto revient tout seul quand ce menu apparaît.\n\nPour le voir, Android demande d'activer l'Accessibilité de StradaAuto (« Pochette Android Auto »). Il ne lit pas ce que tu tapes et n'enregistre ni n'envoie rien. Pour entrer dans le menu d'usine : Réglages → Système → Ouvrir le launcher d'usine.
 Abrir Accesibilidad	Ouvrir l'Accessibilité
 Pantalla TW (com.tw.bt): no aplica	Écran TW (com.tw.bt) : non applicable
 Pantalla TW (com.tw.bt): pedidos {} · avisos {}	Écran TW (com.tw.bt) : demandes {} · messages {}
@@ -2432,9 +2435,9 @@ El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla
 Con {} el mapa llena toda la pantalla	Avec {}, la carte remplit tout l’écran
 El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	La carte en plein écran avec du verre liquide par-dessus. Un grand panneau à cinq onglets : le lecteur avec la grande pochette et la barre de progression en vague, vos entretiens, la météo, douze raccourcis vers vos applis et la vitesse avec les données du moteur. Faites-le passer de l’autre côté ou masquez-le du doigt et tout se réorganise. En bas, un compteur à traits avec la limite de la route et, sur le côté, la barre d’applis avec l’heure. Sous Android 9 ou plus récent, vous pouvez aussi afficher Waze, Google Maps ou une autre appli à la place de la carte.
 Mapa del inicio	Carte de l’accueil
-Mapa de StradaOS	Carte de StradaOS
+Mapa de StradaAuto	Carte de StradaAuto
 Qué mapa se ve	Quelle carte s’affiche
-El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Celle de StradaOS ou une appli comme Waze ou Google Maps, qui s’ouvre toute seule au démarrage
+El de StradaAuto o una app como Waze o Google Maps, que se abre sola al encender	Celle de StradaAuto ou une appli comme Waze ou Google Maps, qui s’ouvre toute seule au démarrage
 Para poner otra app hace falta Android 9 o más nuevo	Pour afficher une autre appli, il faut Android 9 ou plus récent
 Falta encender las ventanas libres	Les fenêtres libres sont désactivées
 Toca para ver cómo	Touchez pour voir comment
@@ -2535,7 +2538,7 @@ Tu viaje (GPS)	Votre trajet (GPS)
 Motor (escáner OBD)	Moteur (scanner OBD)
 Poner el viaje en cero	Remettre le trajet à zéro
 Datos del inicio	Données de l’accueil
-Ajustes de StradaOS	Réglages de StradaOS
+Ajustes de StradaAuto	Réglages de StradaAuto
 Ajustes de la pantalla (Android)	Paramètres de l’écran (Android)
 Ajustar	Ajuster
 Según la hora	Selon l’heure
@@ -2648,3 +2651,233 @@ Cambiar	Changer
 Solo con el carro detenido	Seulement à l'arrêt
 Sin velocidad del GPS: no se puede cambiar	Pas de vitesse GPS : changement impossible
 Balance	Balance
+Otro	Autre
+Distancia del viaje	Distance du trajet
+Tiempo de viaje	Durée du trajet
+Velocidad promedio	Vitesse moyenne
+Al día	À jour
+Pronto	Bientôt
+Consumo del viaje, con el escáner	Consommation du trajet, avec le scanner
+Se reconoció solo: {}. Lo que escojas aquí se usa cuando no se reconozca	Reconnu automatiquement : {}. Votre choix ici sert quand il n'est pas reconnu
+Se reconoció solo: {}. Si no es, escógelo aquí	Reconnu automatiquement : {}. Si ce n'est pas le bon, choisissez-le ici
+No se reconoció solo. Escogido a mano, no se le dan órdenes al carro	Non reconnu automatiquement. Choisi à la main, aucune commande n'est envoyée à la voiture
+La caja del carro y el escáner no coinciden: no se le dan órdenes al carro	Le boîtier de la voiture et le scanner ne concordent pas : aucune commande n'est envoyée à la voiture
+Este es mi carro	C'est ma voiture
+El escáner leyó un carro de otra marca. Si está conectado en otro, desconéctalo; si está en este, toca aquí	Le lecteur a lu une voiture d'une autre marque. S'il est branché sur une autre voiture, déconnectez-le ; s'il est sur celle-ci, touchez ici
+Lo calcula el escáner. Para ajustarlo: pon en cero el promedio del tablero al salir y, al llegar, toca aquí y escribe lo que marca	Calculé par le scanner. Pour l'ajuster : remettez à zéro la moyenne du tableau de bord au départ et, à l'arrivée, touchez ici et saisissez ce qu'il indique
+También con un botón «Celular» en la barra	Aussi avec un bouton « Téléphone » dans la barre
+Celular conectado: ábrelo en Ajustes, Conexión	Téléphone connecté : ouvre-le dans Réglages, Connexion
+Sin probar con StradaAuto	Non testé avec StradaAuto
+StradaOS Link es una app aparte, hecha para StradaOS. Todavía no hemos comprobado que se conecte con StradaAuto	StradaOS Link est une app à part, faite pour StradaOS. Nous n'avons pas encore vérifié qu'elle se connecte à StradaAuto
+No disponible en esta pantalla	Indisponible sur cet écran
+Su Android no trae el cifrado que se necesita. Hace falta Android 5 o más nuevo	Son Android n'a pas le chiffrement nécessaire. Il faut Android 5 ou plus récent
+La última vez:	Dernière fois :
+Agregar un celular	Ajouter un téléphone
+Muestra un código para leerlo con la app StradaMobile	Affiche un code à lire avec l'appli StradaMobile
+Si lo quitas, ya no podrá conectarse con esta pantalla. Para volver a usarlo hay que leer otro código.	Si tu le retires, il ne pourra plus se connecter à cet écran. Pour le réutiliser, il faudra lire un autre code.
+Código para emparejar	Code d'association
+1. Conecta esta pantalla al punto de acceso del celular.	1. Connecte cet écran au point d'accès du téléphone.
+2. Abre StradaMobile y lee este código.	2. Ouvre StradaMobile et lis ce code.
+Celular emparejado	Téléphone associé
+El código se venció. Pide otro	Le code a expiré. Demandes-en un autre
+Sirve por {}	Valable {}
+Prestar el carro	Prêter la voiture
+Presté el carro	J'ai prêté la voiture
+Esconde tus destinos, tu nombre, los papeles y los ajustes hasta que escribas tu PIN	Masque tes destinations, ton nom, les papiers et les réglages jusqu'à ce que tu saisisses ton PIN
+Escoger el PIN	Choisir le PIN
+PIN para terminar	PIN pour terminer
+Escríbelo otra vez	Saisis-le à nouveau
+No se pudo empezar	Impossible de commencer
+No quedó quitado: no se pudo guardar. Prueba otra vez	Il n'a pas été retiré : impossible d'enregistrer. Réessayez
+Terminó, pero no se pudo guardar. Si al encender sigue prestado, escribe el PIN otra vez	C'est terminé, mais impossible d'enregistrer. Si la voiture est encore prêtée au démarrage, saisissez à nouveau le PIN
+El carro quedó prestado	La voiture est maintenant prêtée
+El carro está prestado	La voiture est prêtée
+Los ajustes y lo personal del dueño están escondidos. Se quita con su PIN.	Les réglages et les données du propriétaire sont masqués. Cela se termine avec son PIN.
+Terminar con el PIN	Terminer avec le PIN
+PIN del dueño	PIN du propriétaire
+Ese no es	Ce n'est pas le bon
+Demasiados intentos. Prueba otra vez en {} min	Trop d'essais. Réessaie dans {} min
+Mientras estuvo prestado	Pendant le prêt
+No se registró ningún recorrido.	Aucun trajet enregistré.
+Andando	En route
+Viajes	Trajets
+Carro prestado	Voiture prêtée
+Destino del celular	Destination du téléphone
+un punto en el mapa	un point sur la carte
+Esa app no pudo abrir el destino	Cette appli n'a pas pu ouvrir la destination
+Escoge de 4 a 8 números y toca OK	Choisis 4 à 8 chiffres et touche OK
+No coinciden. Escoge de 4 a 8 números y toca OK	Ils ne correspondent pas. Choisis 4 à 8 chiffres et touche OK
+Escríbelo y toca OK	Saisis-le et touche OK
+Prestarlo	La prêter
+Cambiar el PIN	Changer le PIN
+Oculto mientras el carro está prestado	Masqué pendant le prêt de la voiture
+Actualiza StradaMobile en el celular y lee el código otra vez.	Mets à jour StradaMobile sur le téléphone et lis le code à nouveau.
+Mira el celular: lee el código y, si lo pide, permite esta red.	Regarde le téléphone : lis le code et, s'il le demande, autorise ce réseau.
+El celular no aceptó esta pantalla	Le téléphone n'a pas accepté cet écran
+Abre StradaMobile. Si pide permitir esta red, tócalo. Si pide emparejar otra vez, quita aquí el celular y agrégalo de nuevo	Ouvre StradaMobile. S'il demande d'autoriser ce réseau, touche-le. S'il demande d'associer à nouveau, retire le téléphone ici et ajoute-le de nouveau
+No cubre las apps recientes, la barra de Android ni la app de Bluetooth si sale sola en una llamada.\n\nEsconde tus destinos, tu nombre, los papeles, los ajustes y las apps que muestran cosas tuyas.\n\nConecta el otro celular antes de prestar. Termina con un PIN de 4 a 8 números: si lo olvidas, toca borrar los datos de StradaAuto.	Cela ne couvre pas les applis récentes, la barre d'Android ni l'appli Bluetooth si elle s'affiche seule pendant un appel.\n\nCela masque tes destinations, ton nom, les papiers, les réglages et les applis qui montrent tes affaires.\n\nConnecte l'autre téléphone avant de prêter. Cela se termine avec un PIN de 4 à 8 chiffres : si tu l'oublies, il faut effacer les données de StradaAuto.
+En StradaAuto: destinos, nombre, etiqueta, papeles y ajustes. La ruta se detiene y no se guarda a dónde vaya quien lo use.\n\nNo se abren desde aquí: contactos, teléfono, mensajes, fotos, videos y archivos de la memoria, correo, calendario, navegador, Google, la tienda de apps, la app de la cámara, StradaOS, los ajustes de Android ni la app de Bluetooth de fábrica.\n\nSiguen: Waze, Maps, la música, la radio y las apps de video. Muestran tu cuenta si la tienen.	Dans StradaAuto : destinations, nom, étiquette, papiers et réglages. L'itinéraire s'arrête et les trajets de l'autre conducteur ne sont pas enregistrés.\n\nNe s'ouvrent pas d'ici : contacts, téléphone, messages, photos, vidéos et fichiers en mémoire, courrier, calendrier, navigateur, Google, le magasin d'applis, l'appli de la caméra, StradaOS, les réglages d'Android ni l'appli Bluetooth d'origine.\n\nRestent : Waze, Maps, la musique, la radio et les applis de vidéo. Ils montrent ton compte s'il y est.
+Ver la lista	Voir la liste
+Qué se esconde	Ce qui est masqué
+¿El celular conectado es de quien se lleva el carro?	Le téléphone connecté est-il à la personne qui prend la voiture ?
+Con «Sí», esa persona ve en StradaCaller los contactos y las llamadas de ese celular.\n\nSi es el tuyo, o no hay ninguno conectado, toca «No».	Avec « Oui », cette personne voit dans StradaCaller les contacts et les appels de ce téléphone.\n\nSi c'est le tien, ou si aucun n'est connecté, touche « Non ».
+Sí, es de esa persona	Oui, c'est le sien
+Hacer una copia completa	Faire une sauvegarde complète
+También tu nombre, tus lugares y la foto del carro. Se protege con una contraseña	Aussi ton nom, tes lieux et la photo de la voiture. Protégée par un mot de passe
+Después de restablecer la pantalla, o para pasar todo a otra	Après avoir réinitialisé l'écran, ou pour tout passer sur un autre
+Copias viejas sin protección	Anciennes sauvegardes sans protection
+La última vez no se pudo guardar. Se intenta otra vez con el próximo cambio	La dernière n'a pas pu être enregistrée. Nouvel essai au prochain changement
+Sin nombres, lugares ni claves. Se borra si desinstalas StradaAuto: antes, haz una completa	Sans noms, lieux ni clés. Effacée si tu désinstalles StradaAuto : fais-en d'abord une complète
+Guarda tus ajustes con el carro quieto. No lleva nombres, lugares, viajes ni claves	Enregistre tes réglages à l'arrêt. Ni noms, ni lieux, ni trajets, ni clés
+Guardada hoy a las {}	Enregistrée aujourd'hui à {}
+Guardada el {}	Enregistrée le {}
+No se encontró ninguna	Aucune trouvée
+Hay 1 con tu nombre y tus lugares a la vista. Revisa si la borras	Il y en a 1 avec ton nom et tes lieux visibles. Vois si tu l'effaces
+Hay {} con tu nombre y tus lugares a la vista. Revisa cuáles borrar	Il y en a {} avec ton nom et tes lieux visibles. Vois lesquelles effacer
+Contraseña de la copia completa	Mot de passe de la sauvegarde complète
+Guárdala en un lugar seguro. Si la olvidas, nadie puede abrir la copia: ni tú, ni StradaAuto.	Garde-le en lieu sûr. Si tu l'oublies, personne ne peut ouvrir la sauvegarde : ni toi, ni StradaAuto.
+Guardar la copia	Enregistrer la sauvegarde
+Protegiendo la copia…	Protection de la sauvegarde…
+No se pudo proteger la copia	Impossible de protéger la sauvegarde
+La pantalla se reinició mientras escogías la carpeta. Haz la copia otra vez	L'appli a redémarré pendant le choix du dossier. Refais la sauvegarde
+¿Restaurar esta copia automática?	Restaurer cette sauvegarde automatique ?
+Vuelven como estaban	Reviennent comme avant
+Tema, barra de apps, emisoras favoritas, aceite, mantenimientos y kilometraje	Thème, barre d'applis, stations favorites, huile, entretiens et kilométrage
+No cambian	Ne changent pas
+Tu nombre, lugares, viajes, claves y celulares. Esta copia no los trae	Ton nom, tes lieux, trajets, clés et téléphones. Cette sauvegarde ne les contient pas
+Mantenimientos sin su nombre	Entretiens sans leur nom
+La copia automática no guarda los nombres que escribes a mano. Por eso sale «Otro mantenimiento». Ábrelo en Mantenimientos para ponerle el nombre otra vez.	La sauvegarde automatique ne garde pas les noms que tu écris. C'est pourquoi tu vois « Autre entretien ». Ouvre-le dans Entretiens pour le renommer.
+Otro mantenimiento	Autre entretien
+Contraseña de esta copia	Mot de passe de cette sauvegarde
+Es la que escogiste al hacerla.	C'est celui que tu as choisi en la faisant.
+Abrir la copia	Ouvrir la sauvegarde
+Abriendo la copia…	Ouverture de la sauvegarde…
+Esa no es la contraseña, o el archivo está dañado	Ce n'est pas le mot de passe, ou le fichier est abîmé
+Contraseña, mínimo 10 letras o números	Mot de passe, 10 lettres ou chiffres minimum
+Escríbela otra vez	Écris-le encore une fois
+Contraseña	Mot de passe
+Mostrar	Afficher
+No coincide con la primera	Différent du premier
+Cualquiera que abra estos archivos ve tu nombre y tus lugares. Marca las que quieras borrar.	Quiconque ouvre ces fichiers voit ton nom et tes lieux. Coche celles que tu veux effacer.
+marcada	cochée
+sin marcar	non cochée
+Borrar 1 copia	Effacer 1 sauvegarde
+Borrar {} copias	Effacer {} sauvegardes
+Marca primero cuáles	Coche d'abord lesquelles
+Volver sin borrar	Retour sans effacer
+En la pantalla	Sur l'écran
+En la memoria USB	Sur la clé USB
+carpeta	dossier
+completa	complète
+¿Borrar 1 copia?	Effacer 1 sauvegarde ?
+¿Borrar {} copias?	Effacer {} sauvegardes ?
+No se pueden recuperar.	Impossible de les récupérer.
+No, conservarlas	Non, les garder
+Sí, borrar	Oui, effacer
+Se borró 1 copia	1 sauvegarde effacée
+Se borraron {} copias	{} sauvegardes effacées
+Se borraron {} de {1}. Las demás siguen ahí	{} sur {1} effacées. Les autres sont toujours là
+Necesita Android 5 o más nuevo	Nécessite Android 5 ou plus récent
+Quedaron copias sin borrar	Des sauvegardes n'ont pas été effacées
+Android no deja borrarlas desde aquí. Bórralas con la app de archivos de la pantalla.	Android ne permet pas de les effacer d'ici. Effacez-les avec l'appli de fichiers de l'écran.
+Por ejemplo, en una USB. Sigue ahí si desinstalas StradaAuto	Par exemple, sur une clé USB. Elle reste si vous désinstallez StradaAuto
+Se puede borrar si desinstalas StradaAuto	Elle peut être effacée si vous désinstallez StradaAuto
+Se borra si desinstalas StradaAuto	Elle est effacée si vous désinstallez StradaAuto
+Android Auto o CarPlay	Android Auto ou CarPlay
+Celular conectado	Téléphone connecté
+Conecta un celular por Bluetooth para ver si se reconoce	Connectez un téléphone en Bluetooth pour voir s’il est reconnu
+Lo escogiste tú	Choisi par vous
+No se reconoció. Si quieres, escógelo aquí	Non reconnu. Vous pouvez le choisir ici
+Se reconoció solo. Si no es, cámbialo aquí	Reconnu automatiquement. Si ce n’est pas le bon, changez-le ici
+Su nombre cambia con el celular conectado	Son nom change selon le téléphone connecté
+# 2.61: datos propios del OBD (#152)
+Datos propios	Données personnalisées
+Avanzado: agrega los de tu marca (caja, tanque…) o importa una lista de Torque Pro	Avancé : ajoutez celles de votre marque (boîte, réservoir…) ou importez une liste Torque Pro
+En pausa	En pause
+Volver a intentar	Réessayer
+El escáner se desconectó dos veces al leer tus datos, así que StradaOS los dejó en pausa. Lo demás sigue funcionando	Le scanner s'est déconnecté deux fois en lisant vos données, StradaOS les a donc mises en pause. Le reste continue de fonctionner
+Tus datos	Vos données
+También salen en el panel del vehículo, en «Datos en vivo» y, si los eliges, en la barra de arriba. Para que uno avise, tócalo y elige «Avisos»	Elles apparaissent aussi dans le panneau du véhicule, dans « Données en direct » et, si vous les choisissez, dans la barre du haut. Pour qu'une donnée vous avertisse, touchez-la et choisissez « Avertissements »
+Agregar un dato	Ajouter une donnée
+Con su cabecera, su PID y su fórmula	Avec son en-tête, son PID et sa formule
+Importar una lista de Torque Pro	Importer une liste Torque Pro
+Un archivo .csv de la memoria o de una USB	Un fichier .csv de la mémoire ou d'une clé USB
+Agregar ejemplos	Ajouter des exemples
+Cuatro datos que contesta el auto simulado, para conocer la función	Quatre données auxquelles répond la voiture simulée, pour découvrir la fonction
+Eliminar todos	Tout supprimer
+Qué son y de dónde salen	Ce que c'est et d'où elles viennent
+StradaOS solo lee: nunca cambia nada en el auto	StradaOS ne fait que lire : il ne change jamais rien dans la voiture
+Buscando listas…	Recherche de listes…
+No se encontró ninguna lista	Aucune liste trouvée
+Copia el archivo .csv de Torque Pro en la memoria de la pantalla o en una USB y vuelve a intentarlo.	Copiez le fichier .csv de Torque Pro dans la mémoire de l'écran ou sur une clé USB et réessayez.
+Elige la lista	Choisissez la liste
+Sin aviso	Aucun avertissement
+Quitar los avisos	Retirer les avertissements
+Revisa el dato	Vérifiez la donnée
+Cabecera (computador)	En-tête (calculateur)
+General	Général
+Fórmula	Formule
+Mínimo	Minimum
+Máximo	Maximum
+Leerlo	La lire
+Eliminar	Supprimer
+Ya hay {} encendidos: apaga uno primero	Il y en a déjà {} activées : désactivez-en une d'abord
+PID (en hexadecimal)	PID (en hexadécimal)
+Aceite de la caja	Huile de boîte
+7E0 = motor · 7E1 = caja · vacío = general	7E0 = moteur · 7E1 = boîte · vide = général
+21D9 o 221E1C	21D9 ou 221E1C
+El máximo tiene que ser mayor que el mínimo	Le maximum doit être supérieur au minimum
+Ya hay {} datos guardados: elimina alguno	Il y a déjà {} données enregistrées : supprimez-en
+Quedó guardado, pero apagado: ya hay {} encendidos	Enregistrée, mais désactivée : il y en a déjà {} activées
+¿Eliminar este dato?	Supprimer cette donnée ?
+¿Eliminar todos tus datos?	Supprimer toutes vos données ?
+Se borran de esta pantalla. En el auto no cambia nada.	Elles sont supprimées de cet écran. Rien ne change dans la voiture.
+Preguntándole al auto…	Interrogation de la voiture…
+Está fuera del mínimo y el máximo que pusiste: revisa la fórmula	Hors du minimum et du maximum que vous avez fixés : vérifiez la formule
+El auto contestó. Falta la fórmula	La voiture a répondu. Il manque la formule
+Respuesta	Réponse
+El auto contestó	La voiture a répondu
+No salió el dato	Donnée non obtenue
+El escáner no contestó a tiempo. Vuelve a intentarlo	Le scanner n'a pas répondu à temps. Réessayez
+Este archivo no es una lista de Torque Pro. Tiene que ser un .csv con las columnas Name, ModeAndPID y Equation.	Ce fichier n'est pas une liste Torque Pro. Il faut un .csv avec les colonnes Name, ModeAndPID et Equation.
+Datos agregados: {}	Données ajoutées : {}
+Quedaron apagados: enciende los que quieras ver, hasta {} a la vez.	Elles sont restées désactivées : activez celles que vous voulez voir, jusqu'à {} à la fois.
+No se agregaron porque pueden cambiar algo en el auto: {}	Non ajoutées car elles peuvent changer quelque chose dans la voiture : {}
+No se agregaron porque StradaOS no entiende su código o su fórmula: {}	Non ajoutées car StradaOS ne comprend pas leur code ou leur formule : {}
+Ya los tenías: {}	Vous les aviez déjà : {}
+Lista de Torque Pro	Liste Torque Pro
+Además de los datos estándar, muchos autos entregan otros que cambian con la marca y el modelo: la temperatura de la caja automática, los litros del tanque, la presión de un turbo…\n\nPara leer uno hacen falta su cabecera (el computador), su PID y su fórmula. Los publican otros dueños en foros de tu modelo, casi siempre como listas para Torque Pro (.csv): puedes importarlas aquí.\n\n1. Agrega el dato o importa la lista.\n2. Tócalo y elige «Probar» con el motor en marcha.\n3. Compáralo con otro escáner o con lo esperable: una fórmula de otro modelo puede dar un número equivocado.\n\nStradaOS solo lee. Los códigos que pueden cambiar algo en el auto no se envían.	En plus des données standard, beaucoup de voitures en fournissent d'autres qui varient selon la marque et le modèle : la température de la boîte automatique, les litres du réservoir, la pression d'un turbo…\n\nPour en lire une, il faut son en-tête (le calculateur), son PID et sa formule. D'autres propriétaires les publient sur les forums de votre modèle, presque toujours sous forme de listes pour Torque Pro (.csv) : vous pouvez les importer ici.\n\n1. Ajoutez la donnée ou importez la liste.\n2. Touchez-la et choisissez « Tester » moteur en marche.\n3. Comparez avec un autre scanner ou avec la valeur attendue : la formule d'un autre modèle peut donner un nombre faux.\n\nStradaOS ne fait que lire. Les codes qui peuvent changer quelque chose dans la voiture ne sont pas envoyés.
+Este escáner no deja usar esa cabecera (les pasa a algunos ELM327 muy básicos)	Ce scanner ne permet pas d'utiliser cet en-tête (cela arrive avec certains ELM327 très basiques)
+Este auto no usa CAN: aquí solo se pueden leer datos propios sin cabecera	Cette voiture n'utilise pas le CAN : ici, on ne peut lire que des données personnalisées sans en-tête
+Este auto usa cabeceras de 29 bits, como 18DA10F1	Cette voiture utilise des en-têtes de 29 bits, comme 18DA10F1
+Este auto usa cabeceras de 3 cifras, como 7E0	Cette voiture utilise des en-têtes à 3 chiffres, comme 7E0
+Este escáner no vuelve bien a la lectura normal después de usar esa cabecera, así que StradaOS no la usa	Ce scanner ne revient pas correctement à la lecture normale après cet en-tête, StradaOS ne l'utilise donc pas
+El escáner no volvió a la lectura normal	Le scanner n'est pas revenu à la lecture normale
+Se cortó la conexión con el escáner al pedir este dato	La connexion avec le scanner a été coupée en demandant cette donnée
+El PID va en hexadecimal: 4 cifras (21D9) o 6 (221E1C)	Le PID s'écrit en hexadécimal : 4 chiffres (21D9) ou 6 (221E1C)
+Ese código puede cambiar algo en el auto. StradaOS solo lee, así que no lo envía	Ce code peut changer quelque chose dans la voiture. StradaOS ne fait que lire, il ne l'envoie donc pas
+La cabecera debe ser de diagnóstico: 3 cifras (7E1) o, en autos de 29 bits, 18DAxxF1	L'en-tête doit être de diagnostic : 3 chiffres (7E1) ou, pour les voitures 29 bits, 18DAxxF1
+El auto no tiene ese dato (lo rechazó)	La voiture n'a pas cette donnée (elle l'a refusée)
+El auto no contestó. Revisa la cabecera y el PID, y que el motor esté encendido	La voiture n'a pas répondu. Vérifiez l'en-tête et le PID, et que le moteur tourne
+No entiendo la fórmula. Ejemplo: A*256+B o (A-40)/2	Je ne comprends pas la formule. Exemple : A*256+B ou (A-40)/2
+StradaOS todavía no entiende esta función de Torque: {}	StradaOS ne comprend pas encore cette fonction de Torque : {}
+La fórmula usa {}, pero la respuesta del auto no trae tantos bytes	La formule utilise {}, mais la réponse de la voiture ne contient pas autant d'octets
+La fórmula no da un número con esta respuesta	La formule ne donne pas de nombre avec cette réponse
+# 2.61: prueba gratis de temas y aviso en celulares
+Usa {} gratis durante {1} minutos. No se cobra nada ni tienes que poner una tarjeta.	Utilisez {} gratuitement pendant {1} minutes. Rien n'est facturé et aucune carte n'est demandée.
+La prueba es una sola vez por tema y los minutos solo cuentan con la pantalla encendida. Al terminar vuelve el tema que tienes ahora; si vas andando, cambia cuando el carro se detenga.	L'essai n'est possible qu'une fois par thème et les minutes ne comptent que lorsque l'écran est allumé. À la fin, votre thème actuel revient ; si vous roulez, il change quand la voiture s'arrête.
+Si empiezas, se termina la prueba de {}.	Si vous commencez, l'essai de {} se termine.
+Empezar la prueba	Commencer l'essai
+¿Quieres probarlo antes?	Voulez-vous l'essayer avant ?
+Ya probaste {} en este equipo. La prueba gratis es una sola vez por tema.	Vous avez déjà essayé {} sur cet appareil. L'essai gratuit est possible une seule fois par thème.
+¿Vas a usar StradaOS en tu carro?	Allez-vous utiliser StradaOS dans votre voiture ?
+StradaOS está hecha para la pantalla Android del carro. También sirve una tablet o un celular que ya no uses, fijo en el tablero y acostado.\n\nSi tu carro tiene pantalla Android, instálala allá para aprovecharla mejor.	StradaOS est conçu pour l'écran Android de la voiture. Une tablette ou un téléphone que vous n'utilisez plus convient aussi, fixé au tableau de bord à l'horizontale.\n\nSi votre voiture a un écran Android, installez-le dessus pour en profiter au mieux.
+Usarla en este equipo	L'utiliser sur cet appareil
+Cómo instalarla en mi pantalla	Comment l'installer sur mon écran
+Instalar StradaOS en la pantalla del carro	Installer StradaOS sur l'écran de la voiture
+1. En la pantalla del carro, abre Google Play y busca «StradaOS».\n2. Instálala y elígela como pantalla de inicio.\n3. Si compraste un tema, entra allá con la misma cuenta de Google y toca «Restaurar compras».\n\nEn stradaos.org está la guía completa.	1. Sur l'écran de la voiture, ouvrez Google Play et cherchez « StradaOS ».\n2. Installez-le et choisissez-le comme écran d'accueil.\n3. Si vous avez acheté un thème, connectez-vous là-bas avec le même compte Google et touchez « Restaurer les achats ».\n\nLe guide complet est sur stradaos.org.
+1. En la pantalla del carro, abre stradaos.org y descarga StradaOS. También puedes descargarla aquí y pasar el archivo con una memoria USB.\n2. Ábrelo para instalarla. Funciona desde Android 4.1.\n3. Elige StradaOS como pantalla de inicio.	1. Sur l'écran de la voiture, ouvrez stradaos.org et téléchargez StradaOS. Vous pouvez aussi le télécharger ici et copier le fichier avec une clé USB.\n2. Ouvrez le fichier pour l'installer. Il fonctionne à partir d'Android 4.1.\n3. Choisissez StradaOS comme écran d'accueil.
+Deshacer	Annuler
+Agregar a favoritas	Ajouter aux favoris
+Quitar de favoritas	Retirer des favoris
+Toca la estrella y esta emisora queda aquí	Touchez l'étoile et cette station reste ici

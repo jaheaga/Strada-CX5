@@ -30,6 +30,7 @@ final class WinCorners {
         if (Build.VERSION.SDK_INT < 26 || r == null || !Modern.canOverlay(a)) { hide(); return; }
         if (r.equals(at) && views[0] != null) return;
         hide();
+        BordeVivo.want(a, r);
         int z = Math.round(radius);
         if (z < 4) return;
         try {
@@ -59,6 +60,7 @@ final class WinCorners {
     }
 
     static void hide() {
+        BordeVivo.want(null, null);
         at = null;
         for (int i = 0; i < 4; i++) {
             View v = views[i];

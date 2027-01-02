@@ -155,6 +155,7 @@ public class Nav {
     private static TextToSpeech tts;
     private static boolean ttsReady;
     private static String ttsLang;
+    private static int ttsTry;
     private static AudioManager duckAm;
     private static boolean hasAudioFocus;
     private static int speakSeq;
@@ -462,11 +463,11 @@ public class Nav {
     }
 
     public static void saveRecent(Context c, Place p) {
-        addPlaceToList(c, "nav_recents", p, 8);
+        if (!Prestado.on(c)) addPlaceToList(c, "nav_recents", p, 8);
     }
 
     public static Place savedPlace(Context c, String key) {
-        if (c == null || key == null) return null;
+        if (c == null || key == null || Prestado.on(c)) return null;
         try {
             String raw = c.getSharedPreferences("launcher", 0).getString(key, "");
             if (raw.length() == 0) return null;
@@ -477,7 +478,7 @@ public class Nav {
     }
 
     public static void setSavedPlace(Context c, String key, Place p) {
-        if (c == null || key == null) return;
+        if (c == null || key == null || Prestado.on(c)) return;   // fork: con el carro prestado no se guarda ni se pierde nada
         SharedPreferences.Editor ed = c.getSharedPreferences("launcher", 0).edit();
         if (p == null || p.name == null || p.name.length() == 0) {
             ed.remove(key).apply();
@@ -501,7 +502,7 @@ public class Nav {
     }
 
     public static boolean toggleFavorite(Context c, Place p) {
-        if (c == null || p == null || p.name == null || p.name.length() == 0) return false;
+        if (c == null || p == null || p.name == null || p.name.length() == 0 || Prestado.on(c)) return false;
         List<Place> list = favorites(c);
         for (int i = list.size() - 1; i >= 0; i--) {
             if (samePlace(list.get(i), p)) {
@@ -518,7 +519,7 @@ public class Nav {
 
     private static List<Place> readPlaces(Context c, String key) {
         List<Place> out = new ArrayList<Place>();
-        if (c == null) return out;
+        if (c == null || Prestado.on(c)) return out;
         try {
             SharedPreferences sp = c.getSharedPreferences("launcher", 0);
             JSONArray a = new JSONArray(sp.getString(key, "[]"));
@@ -2248,7 +2249,7 @@ public class Nav {
             if (over && (!speedingAlert || nowSp - lastSpeedChimeAt > 18000L)) {
                 lastSpeedChimeAt = nowSp;
                 if (sp != null && sp.getBoolean("nav_speed_sound", false)) {
-                    playAlertTone(c, Beep.TWO, 240);
+                    playAlertTone(c, Sonidos.LIMIT, Beep.TWO, 240);
                 }
             }
             speedingAlert = over;
@@ -2276,8 +2277,8 @@ public class Nav {
         if (foundCam != null && (foundCamIdx != lastCamIdx || nowSp - lastCamChimeAt > 35000L)) {
             lastCamIdx = foundCamIdx;
             lastCamChimeAt = nowSp;
-            playAlertTone(c, Beep.UP, 260);
-            if (c != null) speakRaw(c, I18n.t("Radar de velocidad adelante"));
+            playAlertTone(c, Sonidos.ROAD, Beep.UP, 260);
+            if (sp != null && Sonidos.chosen(sp, Sonidos.ROAD) == 2) speakRaw(c, Sonidos.ROAD, I18n.t("Radar de velocidad adelante"));
         }
 
         // desvío de ruta -> recalcular (conservando paradas aún pendientes). Con el carro andando se nota antes: si además va
@@ -2338,8 +2339,8 @@ public class Nav {
         }
     }
 
-    private static void playAlertTone(Context c, int kind, int ms) {
-        Beep.play(c, kind, ms);   // 2.49 (#129): con el audio pedido, ver Beep
+    private static void playAlertTone(Context c, String who, int kind, int ms) {
+        Beep.play(c, who, kind, ms);   // 2.49 (#129): con el audio pedido, ver Beep
     }
 
     /** Cada posición del GPS (con o sin ruta): dónde está el carro y, si va andando, hacia dónde. */
@@ -2485,18 +2486,23 @@ public class Nav {
         hasAudioFocus = false;
     }
 
-    public static void speakRaw(final Context c, final String text) {
+    /** Fork: las indicaciones de la ruta. Una alerta dice quién es (Sonidos). */
+    private static void speakRaw(Context c, String text) { speakRaw(c, Sonidos.ROUTE, text); }
+
+    static void speakRaw(final Context c, final String who, final String text) {
         if (c == null || text == null || text.length() == 0) return;
-        if (!c.getSharedPreferences("launcher", 0).getBoolean("nav_voice", true)) return;
+        if (!Sonidos.can(c, who)) return;   // fork
         final Context app = c.getApplicationContext();
         try {
             if (tts == null || !I18n.lang.equals(ttsLang)) {
                 shutdownTts();
                 ttsLang = I18n.lang;
+                final int id = ++ttsTry;
                 tts = new TextToSpeech(app, new TextToSpeech.OnInitListener() {
                     public void onInit(final int status) {
                         Runnable initTask = new Runnable() {
                             public void run() {
+                                if (id != ttsTry) return;   // contestó uno anterior (cambió el idioma): ya hay otro
                                 if (status == TextToSpeech.SUCCESS && tts != null) {
                                     try {
                                         int res = tts.setLanguage(I18n.loc);
@@ -2514,8 +2520,8 @@ public class Nav {
                                         });
                                     } catch (Throwable ignored) { }
                                     ttsReady = true;
-                                    doSpeak(app, text);
-                                }
+                                    doSpeak(app, who, text);
+                                } else shutdownTts();   // sin voz: se intenta otra vez con la próxima indicación, por si la instalan
                             }
                         };
                         if (tts != null) initTask.run();
@@ -2523,27 +2529,33 @@ public class Nav {
                     }
                 });
             } else if (ttsReady) {
-                doSpeak(app, text);
+                doSpeak(app, who, text);
             }
         } catch (Throwable ignored) { }
     }
 
     @SuppressWarnings("deprecation")
-    private static void doSpeak(Context c, String text) {
-        if (tts == null || !ttsReady) return;
+    private static void doSpeak(Context c, String who, String text) {
+        if (tts == null || !ttsReady || !Sonidos.can(c, who)) return;
         try {
             int timeoutMs = Math.max(3000, Math.min(14000, text.length() * 95 + 1800));
             requestNavFocus(c, timeoutMs);
             String uttId = "stradaos_nav_" + (++speakSeq);
             curUttId = uttId;
-            if (Build.VERSION.SDK_INT >= 21) {
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, uttId);
-            } else {
-                HashMap<String, String> params = new HashMap<String, String>(1);
-                params.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, uttId);
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, params);
-            }
+            HashMap<String, String> params = new HashMap<String, String>(1);
+            params.put(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, uttId);
+            speaking = who;
+            Sonidos.speak(c, who, tts, text, TextToSpeech.QUEUE_FLUSH, params);
         } catch (Throwable ignored) { }
+    }
+
+    private static String speaking;
+
+    /** Fork: se apagaron las alertas; una indicación de la ruta sigue hablando. */
+    static void hushAlert() {
+        if (tts == null || speaking == null || Sonidos.ROUTE.equals(speaking)) return;
+        try { tts.stop(); } catch (Throwable ignored) { }
+        abandonNavFocus();
     }
 
     public static void shutdownTts() {

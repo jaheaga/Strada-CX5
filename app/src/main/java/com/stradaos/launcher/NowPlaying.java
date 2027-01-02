@@ -103,7 +103,7 @@ public class NowPlaying {
         f.addAction(Tw.SEND_ID3);
         boolean tw = Tw.check(ctx);
         if (tw) TwSource.start();   // fork: reversa y fuente de sonido
-        if (tw) f.addAction(Tw.BT_CONNECTED);
+        if (tw) { f.addAction(Tw.BT_CONNECTED); f.addAction(Tw.CALL); }
         // 2.56.1 (Jeffer, NWD K2401): música USB de la app de fábrica com.nwd.android.music.ui (solo si está; ver NwdMusic)
         boolean nwdMusic = NwdMusic.check(ctx);
         if (nwdMusic) { f.addAction(NwdMusic.TIME); f.addAction(NwdMusic.DIED); }
@@ -235,6 +235,7 @@ public class NowPlaying {
         FytSound.stop();
         FactoryBt.stop();
         ui.removeCallbacks(twAsk);
+        ZlinkSuena.stop();
         ui.removeCallbacks(twPause);
         ui.removeCallbacks(nwdMusicAsk);
         ui.removeCallbacks(nwdMusicQuiet);
@@ -249,7 +250,7 @@ public class NowPlaying {
                 if (Tw.BT_CONNECTED.equals(i.getAction())) { handleVendor(Tw.BT_CONNECTED, null); return; }   // sin extras
                 Bundle x = i.getExtras();
                 String a = i.getAction();
-                for (String k : CASTS) if (k.equals(a)) { Projection.cast(a, x); return; }
+                for (String k : CASTS) if (k.equals(a)) { Projection.cast(a, x); ZlinkSuena.cast(ctx, a, x); return; }
                 if (NWD_ID3.equals(a) || NWD_ON.equals(a) || NWD_OFF.equals(a)) { handleNwd(a, x); return; }
                 if (NwdMusic.present && NwdMusic.DIED.equals(a)) { emit(NwdMusic.onDied()); return; }
                 if (x == null) return;
@@ -398,8 +399,10 @@ public class NowPlaying {
                 t.playing = true;
                 ui.removeCallbacks(twPause);
                 ui.postDelayed(twPause, 3000);
+                TwSuena.moved(twMovedAt);   // fork
                 TwSource.playing(ctx);   // fork: que suene sin abrir la app de fábrica
             } else if (twPlaying) t.playing = true;
+            if (TwSuena.on()) { t.playing = true; t.positionMs = -1; }   // fork: repite el último tiempo aunque la canción siga
             twLastPos = pos;
         }
         if (t.title == null && t.artist == null) {
@@ -407,6 +410,7 @@ public class NowPlaying {
             if (btTitle == null && btArtist == null) return true;
             btTitle = null; btArtist = null; twPlaying = false; twLastPos = -1;
             TwSource.gone();
+            TwSuena.gone();
             t.clear = true;
             t.playing = false;
         }
@@ -428,6 +432,7 @@ public class NowPlaying {
     /** Avisos propios de la pantalla (Bluetooth Autochips y widget multimedia Clinkway). */
     private boolean handleVendor(String a, Bundle x) {
         if (Tw.SEND_ID3.equals(a)) return handleTw(x);
+        if (Tw.CALL.equals(a)) { TwSuena.call(x.getInt("state", 0)); BordeVivo.call(x.getInt("state", 0)); return true; }   // fork: solo si hay llamada; no se lee de quién
         if (Tw.BT_CONNECTED.equals(a)) {
             ui.postDelayed(new Runnable() { public void run() { Tw.ask(ctx); } }, 1500);
             return true;

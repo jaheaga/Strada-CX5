@@ -41,7 +41,7 @@ Altında üç küçük veri vardır (örneğin hız, motor yükü veya yakıt): 
 >> panel | Araç panelini aç
 
 == alertas | Uyarılar ve sınırları | StradaOS ne zaman uyarır ve nasıl değiştirilir
-StradaOS siz sürerken verileri izler; Waze'deyken veya müzik dinlerken bile ekranda ve sesli olarak uyarır.
+StradaOS siz sürerken verileri izler ve ekranda uyarır. Ses başlangıçta kapalıdır: Waze'deyken veya müzik dinlerken bile bip ve ses duymak için Uyarılar → «Uyarı sesi» seçeneğini açın.
 - Uyarı (kehribar): bir şey normalin dışında; örneğin antifriz 100 °C'nin üzerinde.
 - Alarm (kırmızı): harekete geçmeniz gerekir; örneğin antifriz 106 °C'nin üzerinde ya da akü şarj olmuyor. Açıksa panel kendiliğinden açılır.
 - Antifriz çok hızlı yükselirse ve yeni bir arıza kodu çıkarsa da uyarır.

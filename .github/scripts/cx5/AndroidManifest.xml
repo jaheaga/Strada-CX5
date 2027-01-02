@@ -4,8 +4,11 @@
 <application android:label="ETIQUETA">
 <activity android:name="falso.A" android:exported="true" android:resizeableActivity="true" android:launchMode="singleTask" android:theme="@android:style/Theme.Material.Light.NoActionBar"
  android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout">
-<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="waze"/></intent-filter></activity>
+<activity android:name="falso.T" android:exported="true" android:taskAffinity="falso.t" android:launchMode="singleInstance" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
 <service android:name="falso.S" android:exported="true"/>
 <service android:name="com.tw.service.xt.CommandService" android:exported="true">
 <intent-filter><action android:name="com.tw.service.xt.CommandService.Bind"/></intent-filter></service>
+<receiver android:name="falso.R" android:exported="true"><intent-filter><action android:name="com.unisound.intent.action.GET_PAIR_INFO"/><action android:name="falso.CELULAR"/></intent-filter></receiver>
 </application></manifest>

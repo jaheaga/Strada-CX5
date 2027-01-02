@@ -41,7 +41,7 @@ Alatta három kis adat látható (például sebesség, motorterhelés vagy üzem
 >> panel | A járműpanel megnyitása
 
 == alertas | A riasztások és határértékeik | Mikor figyelmeztet a StradaOS, és hogyan módosítsd
-A StradaOS vezetés közben figyeli az adatokat, és a kijelzőn és hanggal is szól, akkor is, ha épp a Waze-t használod vagy zenét hallgatsz.
+A StradaOS vezetés közben figyeli az adatokat, és a kijelzőn figyelmeztet. A hang alapból ki van kapcsolva: a Riasztások → «Riasztások hangja» pontban kapcsold be, ha sípolást és beszédet is szeretnél, akár Waze vagy zene közben is.
 - Figyelmeztetés (borostyán): valami eltér a megszokottól; például a hűtőfolyadék 100 °C fölött van.
 - Riasztás (piros): cselekedni kell; például a hűtőfolyadék 106 °C fölött van, vagy az akkumulátor nem töltődik. Ha be van kapcsolva, a panel magától kinyílik.
 - Akkor is szól, ha a hűtőfolyadék nagyon gyorsan melegszik, és ha új hibakód jelenik meg.

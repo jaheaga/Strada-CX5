@@ -219,7 +219,7 @@ public class MediaWatcher {
             if (md == null) return false;
             for (String k : new String[]{MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE, MediaMetadata.METADATA_KEY_ARTIST}) {
                 String v = md.getString(k);
-                if (v != null && v.trim().length() > 0 && !blank(v)) return true;
+                if (v != null && v.trim().length() > 0 && !blank(v, tw(m))) return true;
             }
         } catch (Throwable ignored) { }
         return false;
@@ -427,11 +427,14 @@ public class MediaWatcher {
         return zlSince != 0;
     }
 
-    private static boolean blank(String v) {
+    /** La sesión del Bluetooth de las pantallas Topway. */
+    private static boolean tw(MediaController m) { return Tw.present && Tw.PKG.equals(m.getPackageName()); }
+
+    private static boolean blank(String v, boolean tw) {
         if (v == null) return false;
         v = v.trim();
-        // fork: com.tw.bt (TS10S) manda además «Unavailable» como artista y «Desconocido» en los dos al volver de la radio
-        return "Not Provided".equalsIgnoreCase(v) || "Unavailable".equalsIgnoreCase(v) || "Unknown".equalsIgnoreCase(v) || "Desconocido".equalsIgnoreCase(v);
+        // com.tw.bt (Topway TS10S, en español) manda además «Unavailable» como artista, y «Desconocido» en los dos al volver de la radio
+        return "Not Provided".equalsIgnoreCase(v) || tw && ("Unavailable".equalsIgnoreCase(v) || "Desconocido".equalsIgnoreCase(v));
     }
 
     private void emit() {
@@ -480,7 +483,8 @@ public class MediaWatcher {
                 if (t.artist == null) t.artist = m.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
                 t.album = m.getString(MediaMetadata.METADATA_KEY_ALBUM);
                 // 2.58 (#110): el Bluetooth de Android pone «Not Provided» cuando el celular no dice qué suena; no es una canción
-                if (blank(t.title) && (t.artist == null || t.artist.trim().length() == 0 || blank(t.artist))) {
+                boolean tw = tw(current);
+                if (blank(t.title, tw) && (t.artist == null || t.artist.trim().length() == 0 || blank(t.artist, tw))) {
                     t.title = t.artist = t.album = null;
                     noSong = true;
                 }
@@ -502,6 +506,8 @@ public class MediaWatcher {
                         pos += (long) ((SystemClock.elapsedRealtime() - st.getLastPositionUpdateTime()) * st.getPlaybackSpeed());
                     t.positionMs = pos;
                 }
+                // fork: com.tw.bt se queda diciendo «pausa» con la música sonando; el tiempo de su sesión tampoco sirve
+                if (isTwBt(current) && TwSuena.lies(t.playing, SystemClock.elapsedRealtime())) { t.playing = true; t.positionMs = -1; }
             }
         }
         // en pausa y sin canción: no se muestra nada (si otra fuente puso una canción, showTrack no la borra)

@@ -37,8 +37,8 @@ android {
         minSdk play ? 23 : 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
         targetSdk play ? 36 : 28
-        versionCode 214
-        versionName '1.4.0'   // numeración propia; la base oficial está en Updates.BASE
+        versionCode 258
+        versionName '1.5.0'   // numeración propia; la base oficial está en Updates.BASE
         manifestPlaceholders = [appLabel: 'StradaAuto']
     }
 
@@ -146,4 +146,11 @@ dependencies {
         implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
     }
     implementation files(layout.buildDirectory.file('intermediates/hiddenapi/stradaos-legacy-rc.jar')).builtBy(legacyJar)
+}
+
+// Fork: con el carro prestado, PrestadoPuerta reconoce las ventanas por el nombre de sus métodos. Con minifyEnabled cambian y se cerrarían todas.
+afterEvaluate {
+    android.buildTypes.each { t ->
+        if (t.minifyEnabled) throw new GradleException("minifyEnabled en «${t.name}»: antes hay que cambiar PrestadoPuerta, que usa los nombres de los métodos")
+    }
 }

@@ -1,0 +1,14 @@
+Name,ShortName,ModeAndPID,Equation,Min Value,Max Value,Units,Header
+Batería: carga,Bat %,224028,A*100/255,0,100,%,726
+Batería: voltaje,Bat V,22402A,INT16(A:B)/1000,0,20,V,726
+Batería: corriente,Bat A,22402B,INT24(A:B:C)/1000-2000,-75,75,A,726
+Batería: temperatura,Bat °C,224029,A-40,-40,100,°C,726
+Batería: edad,Bat edad,224027,INT16(A:B)*24,0,100000,h,726
+Aceite del motor: temperatura,Aceite °C,221310,INT16(A:B)/100-40,-40,150,°C,7E0
+Aceite del motor: presión,Aceite kPa,220415,SIGNED16(INT16(A:B)),0,1000,kPa,7E0
+Desde el cambio de aceite,Aceite km,220519,INT16(A:B)*4,0,20000,km,7E0
+Caja: temperatura del aceite,Caja °C,221E1C,SIGNED16(INT16(A:B))/16,-40,150,°C,7E1
+Caja: marcha,Marcha,221E12,A,0,70,,7E1
+Gasolina,Gasolina,2261B1,A,0,80,L,720
+Odómetro,Odómetro,22DD01,INT24(A:B:C),0,500000,km,720
+# Datos: OBDb/Mazda-CX-5 (CC BY-SA 4.0)
