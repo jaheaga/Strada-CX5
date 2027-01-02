@@ -49,7 +49,8 @@ final class CarCard {
     private final TextView[] label = new TextView[TILES], value = new TextView[TILES];
     private final String[] shown = new String[TILES];
     private int alarm = -1;
-    private boolean two;   // el aviso ocupa dos renglones y los dos últimos datos le dejan el sitio
+    private boolean two;   // el aviso ocupa varios renglones: abajo queda sitio para dos datos y los cuatro se turnan, de a dos
+    private int pair;      // cuáles se ven entonces: 0, los dos primeros; 1, los otros
 
     /** s: píxeles por unidad del tablero; w y h, en unidades. */
     CarCard(FrameLayout card, float w, float h, float s, float font, boolean light, int text, int soft, String unitName) {
@@ -64,7 +65,7 @@ final class CarCard {
         LinearLayout sp = new LinearLayout(c);
         sp.setOrientation(LinearLayout.VERTICAL);
         sp.setGravity(Gravity.CENTER);
-        speed = tv(Math.min(48, h * 0.36f), text, true);
+        speed = tv(Math.min(Math.min(48, h * 0.36f), sw / (1.8f * font)), text, true);   // que quepan tres cifras
         speed.setGravity(Gravity.CENTER);
         speed.setText("0");
         sp.addView(speed, new LinearLayout.LayoutParams(-1, -2));
@@ -115,21 +116,24 @@ final class CarCard {
         set(trip, fits ? tr : "");   // lo importante es lo primero; el viaje, si cabe
         // un aviso largo se lee entero, en dos renglones, y no recortado
         boolean big = bad && wide * 0.85f > room * 0.96f;
-        float lines = big ? room * 1.75f : room * 0.96f;   // entre dos renglones se pierde algo al partir por palabras
-        size(state, wide > lines ? z * Math.max(big ? 0.75f : 0.85f, lines / wide) : z);
+        float lines = big ? room * 2.5f : room * 0.96f;   // hasta tres renglones; algo se pierde al partir por palabras
+        size(state, big ? z * Math.max(0.75f, Math.min(0.92f, lines / wide)) : wide > lines ? z * Math.max(0.85f, lines / wide) : z);
         if (big == two) return;
         two = big;
+        pair = 0;
         state.setSingleLine(!big);
-        state.setMaxLines(big ? 2 : 1);
+        state.setMaxLines(big ? 3 : 1);
         state.setEllipsize(TextUtils.TruncateAt.END);
         View h = (View) state.getParent();
         h.getLayoutParams().height = px(big ? 68 : 30);
         h.requestLayout();
         for (int i = 0; i < TILES; i++) {
             ((FrameLayout.LayoutParams) box[i].getLayoutParams()).topMargin = px(TOP + (big ? 1 : i / 2) * row);
-            if (i > 1) box[i].setVisibility(big || shown[i] == null ? View.INVISIBLE : View.VISIBLE);
+            see(i);
         }
     }
+
+    private void see(int i) { box[i].setVisibility(shown[i] == null || two && i / 2 != pair ? View.INVISIBLE : View.VISIBLE); }
 
     /** El fondo de la tarjeta: el del tema o, con algo mal, ámbar o rojo apagado. */
     private void alarm(int level) {
@@ -139,16 +143,17 @@ final class CarCard {
         card.setBackground(shape(on ? level > 1 ? light ? 0xFFFFDAD6 : 0xFF3F1512 : light ? 0xFFFFE9BF : 0xFF3A2C0E : Aauto.glass(light), Aauto.R));
         line.setBackgroundColor(on ? Aurora.a(color(level), 0.35f) : light ? 0xFFD5DAE0 : 0xFF3A3E44);
         sign.setVisibility(on ? View.VISIBLE : View.GONE);
+        sign.invalidate();   // de ámbar a rojo ya estaba a la vista
         for (TextView t : label) t.setTextColor(on ? text : soft);
         unit.setTextColor(on ? text : soft);
     }
 
     /** Pone un dato en su sitio; si cambió cuál es, entra suave. null: queda vacío. */
     private void put(int i, Item it) {
-        box[i].setVisibility(it == null || two && i > 1 ? View.INVISIBLE : View.VISIBLE);
         String key = it == null ? null : it.key;
         boolean other = shown[i] != null && key != null && !key.equals(shown[i]);
         shown[i] = key;
+        see(i);
         if (it == null) return;
         set(label[i], it.label);
         set(value[i], it.value);
@@ -178,13 +183,14 @@ final class CarCard {
         return i.level > 0 && !due(i) || "motor".equals(i.key) || "consumo".equals(i.key) || "viaje".equals(i.key) || "auto".equals(i.key);
     }
 
-    private int next = TILES;   // a qué cuadro le toca cambiar
+    private int next = TILES;   // a qué sitio le toca cambiar
 
     /**
      * Reparte los datos: fijos, primero lo que está mal (rojo y luego ámbar) y después motor, consumo y autonomía, hasta tres;
-     * los cuadros que queden se turnan los demás, de a uno. turn: toca cambiar. Sin repetir ninguno.
+     * los sitios que queden se turnan los demás, de a uno. turn: toca cambiar. Sin repetir ninguno.
      */
     void show(List<Item> all, boolean turn) {
+        if (two && turn) { pair ^= 1; turn = pair == 0; }   // los últimos cambian mientras no se ven: así pasan todos
         List<Item> fix = new ArrayList<Item>(), rest = new ArrayList<Item>();
         for (int k = 2; k >= 0; k--) for (Item i : all) if (i.level == k && fixed(i)) fix.add(i);
         for (Item i : all) if (!fixed(i)) rest.add(i);
@@ -216,7 +222,7 @@ final class CarCard {
         return null;
     }
 
-    /** El que sigue de «key» y no está en otro cuadro; null si ya están todos. */
+    /** El que sigue de «key» y no está en otro sitio; null si ya están todos. */
     private static Item after(List<Item> l, String key, Item[] r) {
         int at = -1;
         for (int i = 0; i < l.size(); i++) if (l.get(i).key.equals(key)) at = i;

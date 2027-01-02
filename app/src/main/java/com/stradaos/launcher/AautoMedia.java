@@ -28,7 +28,7 @@ final class AautoMedia {
         final boolean full = style == 0;
         // con el disco y en modo claro, lo de encima se lee sobre el cristal de la tarjeta y no sobre la carátula: va con los colores del tema
         final boolean onGlass = !full && Main.LIGHT;
-        // Asegura que el cover y el degradado respeten las esquinas redondeadas de la tarjeta (18dp)
+        // Asegura que el cover y el degradado respeten las esquinas redondeadas de la tarjeta (Aauto.R)
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
             card.setClipToOutline(true);
         }
@@ -274,7 +274,7 @@ final class AautoMedia {
         wxBtn.setBackground(wxBg);
         FrameLayout wxIn = new FrameLayout(m);
         GradientDrawable wxInBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            new int[]{0xAA767e8f, 0x883A3E44});
+            Main.LIGHT ? new int[]{0xE64A505A, 0xE63A3E44} : new int[]{0xAA767e8f, 0x883A3E44});
         wxInBg.setCornerRadius((wxH * m.s) / 2f - wxInset);
         wxInBg.setStroke(Math.max(1, (int) m.s), 0x33FFFFFF);
         wxIn.setBackground(wxInBg);
