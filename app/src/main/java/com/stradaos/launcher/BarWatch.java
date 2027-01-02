@@ -11,17 +11,20 @@ final class BarWatch implements Runnable {
 
     private static final long SETTLE = 700, SETTLE_MAP = 4000;
     private long backAt = -SETTLE;
-    private boolean watching;
+    private boolean watching, wasOver;
 
     /** StradaOS vuelve a estar a la vista. */
     void back() { backAt = SystemClock.elapsedRealtime(); run(); }
 
     /** Android cambió sus barras: solo esconde; mostrarla otra vez le toca a la revisión de siempre. */
-    private final Runnable onBars = new Runnable() { public void run() {
+    void onBars() {
         drawer();
-        try { if (m.premium && Prem.aauto() && m.barsHidden() && MapWin.possible() && Bars.statusShown(m.getWindow())) clock(View.INVISIBLE); }
+        try { if (over() && Bars.statusShown(m.getWindow())) clock(View.INVISIBLE); }
         catch (Throwable ignored) { }
-    } };
+    }
+
+    /** La barra de Android va encima del inicio, que ya le deja su franja (Aauto con otra app en ventana). */
+    boolean over() { return Main.SDK >= 30 && m.premium && Prem.aauto() && m.barsHidden() && MapWin.possible(); }
 
     static final int LIGHT_BAR = 0x00002000;   // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23)
 
@@ -44,12 +47,13 @@ final class BarWatch implements Runnable {
     public void run() {
         m.h.removeCallbacks(this);
         drawer();
-        boolean over = Main.SDK >= 30 && MapWin.possible() && m.premium && Prem.aauto() && m.barsHidden();
+        boolean over = over();
+        if (over != wasOver) { wasOver = over; if (watching) m.getWindow().getDecorView().requestApplyInsets(); }   // otro tema: Android vuelve a repartir
         // cambió el modo claro u oscuro
         if (((m.getWindow().getDecorView().getSystemUiVisibility() & LIGHT_BAR) != 0) != barDarkIcons()) m.hideBars();
         // se sigue mirando mientras StradaOS esté a la vista: al despertar la unidad o cerrar un aviso, la barra vuelve sin avisar
         if (over && m.winStarted && !m.isFinishing()) {
-            if (!watching) try { Bars.watch(m.getWindow(), onBars); watching = true; } catch (Throwable ignored) { }
+            if (!watching) try { Bars.watch(m.getWindow(), this); watching = true; } catch (Throwable ignored) { }
             long from = m.winShown ? Math.max(backAt, m.winAt) : backAt;   // la ventana del mapa se abre también sin salir de StradaOS
             long wait = from + (m.winWant && m.winReady() ? SETTLE_MAP : SETTLE) - SystemClock.elapsedRealtime();
             m.h.postDelayed(this, wait > 0 ? wait : 1500);
